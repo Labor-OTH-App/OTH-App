@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/Widgets/NavigationMenu.dart';
 
 // Version 0.1
 void main() => runApp(OthApp());
@@ -30,9 +31,19 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text("Home Screen",),
+            NavigationMenu(),
+            Container(
+              margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
+              child: Text("Welcome to OTH App!",
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).primaryColor
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
           ],
         ),
       ),
