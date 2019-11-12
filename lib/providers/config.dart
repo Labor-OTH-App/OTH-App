@@ -6,8 +6,10 @@ class Config with ChangeNotifier {
   var _courses = [];
 
   var _selectedFaculty;
+  List<String> _selectedCourses = [];
 
   void setSelectedFaculty(String value) {
+    print("Faculty: $_selectedFaculty");
     _selectedFaculty = value;
     notifyListeners();
   }
@@ -16,6 +18,21 @@ class Config with ChangeNotifier {
     return _selectedFaculty;
   }
 
+  void addSelectedCourse(String course) {
+    print("Courses: $_selectedCourses");
+    _selectedCourses.add(course);
+    notifyListeners();
+  }
+
+  void removeSelectedCourse(String course) {
+    print("Courses: $_selectedCourses");
+    _selectedCourses.remove(course);
+    notifyListeners();
+  }
+
+  List<String> getSelectedCourses() {
+    return _selectedCourses;
+  }
 
   List<String> get faculties {
     return [..._faculties]; // Return deep copy to avoid changes
@@ -24,16 +41,6 @@ class Config with ChangeNotifier {
   List<String> get courses {
     return [..._courses];
   }
-
-  set selectedCourses(List<String> values) {
-    selectedCourses = values;
-    notifyListeners();
-  }
-
-  List<String> get selectedCourses {
-    return selectedCourses;
-  }
-
 
   void loadFaculties() {
     // Todo: Implement actual loading of the faculties

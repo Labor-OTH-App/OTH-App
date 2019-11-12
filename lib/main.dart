@@ -15,6 +15,9 @@ class OthApp extends StatelessWidget {
         primaryColor: Color(0xff474747),
       ),
       home: FirstConfigScreen(),
+      routes: {
+        "/homescreen": (ctx) => HomeScreen(),
+      },
     );
   }
 }

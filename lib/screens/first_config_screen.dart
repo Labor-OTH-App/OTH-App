@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/config.dart';
 import '../Widgets/faculty_selection.dart';
+import '../Widgets/course_selection.dart';
 
 
 class FirstConfigScreen extends StatefulWidget {
@@ -15,6 +16,9 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var deviceHeight = MediaQuery.of(context).size.height;
+    var deviceWidth = MediaQuery.of(context).size.width;
+
     return ChangeNotifierProvider.value(
       value: Config(),
       child: Scaffold(
@@ -23,7 +27,12 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: <Widget>[
-              FacultySelection(),
+              Container(
+              height: deviceHeight * 0.6,
+              width: deviceWidth * 0.8,
+              margin: EdgeInsets.symmetric(horizontal: 40),
+              child: isFaculty ? FacultySelection() : CourseSelection(),
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
@@ -35,7 +44,16 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                   SizedBox(width: 10),
                   RaisedButton(
                     child: Text("Bestätigen"),
-                    onPressed: () {},
+                    onPressed: () {
+                      if (isFaculty) {
+                        setState(() {
+                          isFaculty = false;
+                        });
+                      }
+                      else {
+                        Navigator.of(context).pushReplacementNamed("/homescreen");
+                      }
+                    },
                     color: Colors.white,
                   )
                 ],

@@ -10,11 +10,7 @@ class FacultySelection extends StatelessWidget {
     var config = Provider.of<Config>(context);
     config.loadFaculties();
 
-    var deviceHeight = MediaQuery.of(context).size.height;
-
-    return Container(
-      height: deviceHeight * 0.6,
-      child: Column(
+    return Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: <Widget>[
           Card(
@@ -51,7 +47,6 @@ class FacultySelection extends StatelessWidget {
             style: TextStyle(fontSize: 20, color: Colors.black),
           ),
         ],
-      ),
     );
   }
 }
