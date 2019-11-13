@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/Widgets/NavigationMenu.dart';
+import 'package:provider/provider.dart';
+
 
 import './screens/first_config_screen.dart';
+import './Widgets/NavigationMenu.dart';
+import './providers/config.dart';
 
 // Version 0.1
 void main() => runApp(OthApp());
@@ -9,20 +12,32 @@ void main() => runApp(OthApp());
 class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: "OTH App",
-      theme: ThemeData(
-        primaryColor: Color(0xff474747),
+    return ChangeNotifierProvider.value(
+      value: Config(),
+      child: Consumer<Config>(
+        builder: (ctx, config, _) => MaterialApp(
+          title: "OTH App",
+          theme: ThemeData(
+            primaryColor: Color(0xff474747),
+          ),
+          home: config.alreadyConfigured
+            ? HomeScreen()
+            : FutureBuilder(
+              future: config.checkForStoredConfig(),
+              builder: (ctx, configResultSnapshot) => FirstConfigScreen(),
+          ),
+          routes: {
+            HomeScreen.routeName: (ctx) => HomeScreen(),
+          },
+        ),
       ),
-      home: FirstConfigScreen(),
-      routes: {
-        "/homescreen": (ctx) => HomeScreen(),
-      },
     );
   }
 }
 
 class HomeScreen extends StatefulWidget {
+  static const routeName = "/home-screen";
+
   @override
   _HomeScreenState createState() => _HomeScreenState();
 }

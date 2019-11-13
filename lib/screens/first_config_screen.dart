@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/config.dart';
 import '../Widgets/faculty_selection.dart';
 import '../Widgets/course_selection.dart';
+import '../main.dart';
 
 
 class FirstConfigScreen extends StatefulWidget {
@@ -28,10 +29,10 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: <Widget>[
               Container(
-              height: deviceHeight * 0.6,
-              width: deviceWidth * 0.8,
-              margin: EdgeInsets.symmetric(horizontal: 40),
-              child: isFaculty ? FacultySelection() : CourseSelection(),
+                height: deviceHeight * 0.7,
+                width: deviceWidth * 0.8,
+                margin: EdgeInsets.symmetric(horizontal: 40),
+                child: isFaculty ? FacultySelection() : CourseSelection(),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -51,7 +52,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                         });
                       }
                       else {
-                        Navigator.of(context).pushReplacementNamed("/homescreen");
+                        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
                       }
                     },
                     color: Colors.white,

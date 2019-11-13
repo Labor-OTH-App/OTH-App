@@ -1,16 +1,34 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 
 class Config with ChangeNotifier {
   var _faculties = [];
   var _courses = [];
 
+
   var _selectedFaculty;
-  List<String> _selectedCourses = [];
+  List<String> _selectedCourses;
+
+  bool get alreadyConfigured {
+    return _selectedFaculty != null && _selectedCourses != null;
+  }
+
+  Future<void> checkForStoredConfig() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    if (prefs.containsKey("configData")) {
+      final extractedConfigData = json.decode(prefs.getString("configData"));
+
+      _selectedFaculty = extractedConfigData["selectedFaculty"];
+      _selectedCourses = extractedConfigData["selectedCourses"];
+    }
+  }
 
   void setSelectedFaculty(String value) {
-    print("Faculty: $_selectedFaculty");
     _selectedFaculty = value;
+    print("Faculty: $_selectedFaculty");
     notifyListeners();
   }
 
@@ -19,19 +37,20 @@ class Config with ChangeNotifier {
   }
 
   void addSelectedCourse(String course) {
-    print("Courses: $_selectedCourses");
+    if (_selectedCourses == null) _selectedCourses = [];
     _selectedCourses.add(course);
     notifyListeners();
   }
 
   void removeSelectedCourse(String course) {
-    print("Courses: $_selectedCourses");
-    _selectedCourses.remove(course);
-    notifyListeners();
+    if (_selectedCourses != null) {
+      _selectedCourses.remove(course);
+      notifyListeners();
+    }
   }
 
   List<String> getSelectedCourses() {
-    return _selectedCourses;
+    return _selectedCourses == null ? [] : _selectedCourses;
   }
 
   List<String> get faculties {
@@ -49,6 +68,8 @@ class Config with ChangeNotifier {
 
   void loadCourses() {
     // Todo: Implement actual loading of the courses
-    _courses = ["Mathematik I", "Programmieren I"];
+    _courses = ["Mathematik I", "Programmieren I", "Algorithmen",
+                "Betriebssysteme", "Kommunikationssysteme", "Verteilte Systeme",
+                "Compilerbau"];
   }
 }
