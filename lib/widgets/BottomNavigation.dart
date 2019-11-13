@@ -4,6 +4,7 @@ class BottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
+      type: BottomNavigationBarType.fixed,
       onTap: (tapIndex) {
         switch (tapIndex) {
           case 0:
@@ -25,6 +26,10 @@ class BottomNavigation extends StatelessWidget {
         BottomNavigationBarItem(
           icon: Icon(Icons.calendar_today),
           title: Text("Kalender"),
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.school),
+          title: Text("Studium"),
         ),
         BottomNavigationBarItem(
           icon: Icon(Icons.settings),
