@@ -20,9 +20,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     var deviceHeight = MediaQuery.of(context).size.height;
     var deviceWidth = MediaQuery.of(context).size.width;
 
-    return ChangeNotifierProvider.value(
-      value: Config(),
-      child: Scaffold(
+    return Scaffold(
         body: Container(
           margin: EdgeInsets.only(top: 40),
           child: Column(
@@ -43,26 +41,28 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                     color: Colors.white,
                   ),
                   SizedBox(width: 10),
-                  RaisedButton(
-                    child: Text("Bestätigen"),
-                    onPressed: () {
-                      if (isFaculty) {
-                        setState(() {
-                          isFaculty = false;
-                        });
-                      }
-                      else {
-                        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-                      }
-                    },
-                    color: Colors.white,
-                  )
+                  Consumer<Config>(
+                    builder: (ctx, config, _) => RaisedButton(
+                      child: Text("Bestätigen"),
+                      onPressed: () {
+                        if (isFaculty) {
+                          setState(() {
+                            isFaculty = false;
+                          });
+                        }
+                        else {
+                          config.storeConfigData();
+                          Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+                        }
+                      },
+                      color: Colors.white,
+                    ),
+                  ),
                 ],
               )
             ],
           ),
         ),
-      ),
     );
   }
 }

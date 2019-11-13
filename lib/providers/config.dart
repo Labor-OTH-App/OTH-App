@@ -7,23 +7,36 @@ class Config with ChangeNotifier {
   var _faculties = [];
   var _courses = [];
 
-
   var _selectedFaculty;
   List<String> _selectedCourses;
+  var loaded = false;
 
   bool get alreadyConfigured {
-    return _selectedFaculty != null && _selectedCourses != null;
+    return _selectedFaculty != null && _selectedCourses != null && loaded;
   }
 
-  Future<void> checkForStoredConfig() async {
+  Future<bool> checkForStoredConfig() async {
     final prefs = await SharedPreferences.getInstance();
 
     if (prefs.containsKey("configData")) {
       final extractedConfigData = json.decode(prefs.getString("configData"));
 
       _selectedFaculty = extractedConfigData["selectedFaculty"];
-      _selectedCourses = extractedConfigData["selectedCourses"];
+      _selectedCourses = List<String>.from(extractedConfigData["selectedCourses"]);
+      notifyListeners();
+      loaded = true;
+      return true;
     }
+    return false;
+  }
+
+  Future<void> storeConfigData() async {
+    final prefs = await SharedPreferences.getInstance();
+    final configData = json.encode({
+      "selectedFaculty": _selectedFaculty,
+      "selectedCourses": _selectedCourses,
+    });
+    prefs.setString("configData", configData);
   }
 
   void setSelectedFaculty(String value) {
