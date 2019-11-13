@@ -14,7 +14,7 @@ class CourseSelection extends StatelessWidget {
 
     return Column(
       children: <Widget>[
-        Text("Wähle deine Kurse", style: TextStyle(fontSize: 25),),
+        const Text("Wähle deine Kurse", style: TextStyle(fontSize: 25),),
         Container(
           height: deviceHeight * 0.65,
           child: ListView.builder(

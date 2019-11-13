@@ -7,7 +7,7 @@ import '../providers/config.dart';
 class FacultySelection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var config = Provider.of<Config>(context);
+    var config = Provider.of<Config>(context, listen: false);
     config.loadFaculties();
 
     return Column(
@@ -31,21 +31,23 @@ class FacultySelection extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ),
-          DropdownButton<String>(
-            elevation: 3,
-            hint: Text("Wähle deine Fakultät"),
-            items: config.faculties.map((value) {
-              return DropdownMenuItem<String>(
-                value: value,
-                child: Text(value),
-              );
-            }).toList(),
-            onChanged: (value) {
-              config.setSelectedFaculty(value);
-            },
-            value: config.getSelectedFaculty(),
-            style: TextStyle(fontSize: 20, color: Colors.black),
-          ),
+          Consumer<Config>(
+            builder: (ctx, config, _) => DropdownButton<String>(
+              elevation: 3,
+              hint: Text("Wähle deine Fakultät"),
+              items: config.faculties.map((value) {
+                return DropdownMenuItem<String>(
+                  value: value,
+                  child: Text(value),
+                );
+              }).toList(),
+              onChanged: (value) {
+                config.setSelectedFaculty(value);
+              },
+              value: config.getSelectedFaculty(),
+              style: TextStyle(fontSize: 20, color: Colors.black),
+            ),
+          )
         ],
     );
   }
