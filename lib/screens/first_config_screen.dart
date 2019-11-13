@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/config.dart';
-import '../Widgets/faculty_selection.dart';
-import '../Widgets/course_selection.dart';
+import '../widgets/faculty_selection.dart';
+import '../widgets/course_selection.dart';
 import '../main.dart';
 
 

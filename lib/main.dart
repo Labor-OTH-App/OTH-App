@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 
 import './screens/first_config_screen.dart';
-import './Widgets/NavigationMenu.dart';
+import './widgets/BottomNavigation.dart';
 import './providers/config.dart';
 
 // Version 0.1
@@ -50,23 +50,19 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text("OTH App"),
       ),
       body: Center(
-        child: Column(
-          children: <Widget>[
-            NavigationMenu(),
-            Container(
-              margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
-              child: Text("Welcome to OTH App!",
-                style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).primaryColor
-                ),
-                textAlign: TextAlign.center,
-              ),
+        child: Container(
+          margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
+          child: Text("Welcome to OTH App!",
+            style: TextStyle(
+              fontSize: 30,
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).primaryColor
             ),
-          ],
+            textAlign: TextAlign.center,
+          ),
         ),
       ),
+      bottomNavigationBar: BottomNavigation(),
     );
   }
 }
