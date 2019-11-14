@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/calendar_overview_screen.dart';
 import './widgets/BottomNavigation.dart';
 
 
@@ -15,7 +16,7 @@ class OthApp extends StatelessWidget {
       ),
       home: HomeScreen(),
       routes: {
-
+        CalendarOverviewScreen.routeName: (context) => CalendarOverviewScreen(),
       },
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/calendar_overview_screen.dart';
 
 class BottomNavigation extends StatelessWidget {
   @override
@@ -12,8 +13,12 @@ class BottomNavigation extends StatelessWidget {
             break;
           case 1:
             // Navigate to calendar
+            Navigator.of(context).pushNamed(CalendarOverviewScreen.routeName);
             break;
           case 2:
+            // Navigate to studies
+            break;
+          case 3:
             // Navigate to settings
             break;
         }
