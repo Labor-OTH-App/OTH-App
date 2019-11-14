@@ -32,17 +32,24 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                 margin: EdgeInsets.symmetric(horizontal: 40),
                 child: isFaculty ? FacultySelection() : CourseSelection(),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  RaisedButton(
-                    child: Text("Überspringen"),
-                    onPressed: () {},
-                    color: Colors.white,
-                  ),
-                  SizedBox(width: 10),
-                  Consumer<Config>(
-                    builder: (ctx, config, _) => RaisedButton(
+              Consumer<Config>(
+                builder: (ctx, config, _) => Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    RaisedButton(
+                      child: Text("Überspringen"),
+                      onPressed: () {
+                        // Clearing set information
+                        config.setSelectedFaculty("");
+                        config.setSelectedCourse([]);
+
+                        config.storeConfigData();
+                        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+                      },
+                      color: Colors.white,
+                    ),
+                    SizedBox(width: 10),
+                    RaisedButton(
                       child: Text("Bestätigen"),
                       onPressed: () {
                         if (isFaculty) {
@@ -57,9 +64,9 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                       },
                       color: Colors.white,
                     ),
-                  ),
-                ],
-              )
+                  ],
+                ),
+              ),
             ],
           ),
         ),

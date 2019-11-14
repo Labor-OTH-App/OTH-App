@@ -23,6 +23,10 @@ class Config with ChangeNotifier {
 
       _selectedFaculty = extractedConfigData["selectedFaculty"];
       _selectedCourses = List<String>.from(extractedConfigData["selectedCourses"]);
+
+      print(_selectedFaculty);
+      print(_selectedCourses);
+
       notifyListeners();
       loaded = true;
       return true;
@@ -33,20 +37,25 @@ class Config with ChangeNotifier {
   Future<void> storeConfigData() async {
     final prefs = await SharedPreferences.getInstance();
     final configData = json.encode({
-      "selectedFaculty": _selectedFaculty,
-      "selectedCourses": _selectedCourses,
+      "selectedFaculty": _selectedFaculty == null ? "" : _selectedFaculty,
+      "selectedCourses": _selectedCourses == null ? [] : _selectedCourses,
     });
     prefs.setString("configData", configData);
   }
 
+  // Had to use "manual" type of setters/getters here because the dart syntax
+  // caused problems while loading the data onto the screen (I have no idea why)
   void setSelectedFaculty(String value) {
     _selectedFaculty = value;
-    print("Faculty: $_selectedFaculty");
     notifyListeners();
   }
 
   String getSelectedFaculty() {
     return _selectedFaculty;
+  }
+
+  void setSelectedCourse(List<String> courses) {
+    _selectedCourses = courses;
   }
 
   void addSelectedCourse(String course) {
@@ -76,7 +85,7 @@ class Config with ChangeNotifier {
 
   void loadFaculties() {
     // Todo: Implement actual loading of the faculties
-    _faculties = ["Informtaik/Mathematik", "Betriebswirtschaft", "Mikrosystemtechnik"];
+    _faculties = ["Informatik/Mathematik", "Betriebswirtschaft", "Mikrosystemtechnik"];
   }
 
   void loadCourses() {

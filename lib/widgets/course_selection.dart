@@ -8,6 +8,9 @@ class CourseSelection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var config = Provider.of<Config>(context);
+
+    // Todo: Move somewhere else, since that has to make an http request later
+    // and will thus call notify listeners, which would call an infinite loop
     config.loadCourses();
 
     var deviceHeight = MediaQuery.of(context).size.height;

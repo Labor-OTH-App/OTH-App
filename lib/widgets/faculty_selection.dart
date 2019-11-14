@@ -8,6 +8,9 @@ class FacultySelection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var config = Provider.of<Config>(context, listen: false);
+
+    // Todo: Move somewhere else, since that has to make an http request later
+    // and will thus call notify listeners, which would call an infinite loop
     config.loadFaculties();
 
     return Column(
