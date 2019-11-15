@@ -14,23 +14,16 @@ class OthApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: Config(),
-      child: Consumer<Config>(
-        builder: (ctx, config, _) => MaterialApp(
+      child: MaterialApp(
           title: "OTH App",
           theme: ThemeData(
             primaryColor: Color(0xff474747),
           ),
-          home: config.alreadyConfigured
-            ? HomeScreen()
-            : FutureBuilder(
-              future: config.checkForStoredConfig(),
-              builder: (ctx, configResultSnapshot) => FirstConfigScreen(),
-            ),
+          home: HomeScreen(),
           routes: {
             HomeScreen.routeName: (ctx) => HomeScreen(),
           },
         ),
-      ),
     );
   }
 }
@@ -45,24 +38,34 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("OTH App"),
-      ),
-      body: Center(
-        child: Container(
-          margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
-          child: Text("Welcome to OTH App!",
-            style: TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).primaryColor
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ),
-      bottomNavigationBar: BottomNavigation(),
+    return FutureBuilder(
+      future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      builder: (ctx, configResultSnapshot) {
+        if (configResultSnapshot.connectionState == ConnectionState.done)
+          return !configResultSnapshot.data
+            ? FirstConfigScreen()
+            : Scaffold(
+                appBar: AppBar(
+                  title: Text("OTH App"),
+                ),
+                body: Center(
+                  child: Container(
+                    margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
+                    child: Text("Welcome to OTH App!",
+                      style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).primaryColor
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                bottomNavigationBar: BottomNavigation(),
+              );
+        else
+          return Scaffold();
+      },
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/config.dart';
@@ -47,4 +47,4 @@ class CourseSelection extends StatelessWidget {
       ],
     );
   }
-}
+}*/

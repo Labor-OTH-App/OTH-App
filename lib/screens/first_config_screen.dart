@@ -31,10 +31,6 @@ class FirstConfigScreen extends StatelessWidget {
                   RaisedButton(
                     child: Text("Überspringen"),
                     onPressed: () {
-                      // Clearing set information
-                      config.setSelectedFaculty("");
-                      config.setSelectedCourse([]);
-
                       config.storeConfigData();
                       Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
                     },
