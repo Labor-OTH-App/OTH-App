@@ -33,7 +33,7 @@ class FacultySelection extends StatelessWidget {
           ),
           Consumer<Config>(
             builder: (ctx, config, _) => config.faculties.isEmpty
-              ? CircularProgressIndicator()
+              ? Column(children: <Widget>[CircularProgressIndicator(), SizedBox(height: 10), Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))],)
               : DropdownButton<String>(
                 isExpanded: true,
                 elevation: 3,
