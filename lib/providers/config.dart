@@ -1,11 +1,21 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 
 class Config with ChangeNotifier {
-  var _faculties = [];
+  // Default, if the faculties could not be loaded from the backend
+  var _faculties = [{"id": "ANK", "name": "Angewandte Natur- und Kulturwissenschaften"},
+                    {"id": "ARC", "name": "Architektur"},
+                    {"id": "BW", "name": "Betriebswirtschaft"},
+                    {"id": "EI", "name": "Elektro- und Informationstechnik"},
+                    {"id": "MB", "name": "Maschinenbau"},
+                    {"id": "IM", "name": "Informatik und Mathematik"}];
+
   var _selectedFaculty = "";
+
+  final backendUrl = "http://im-vm-031.oth-regensburg.de/";
 
   Future<bool> checkForStoredConfig() async {
     final prefs = await SharedPreferences.getInstance();
@@ -41,12 +51,24 @@ class Config with ChangeNotifier {
     return _selectedFaculty == "" ? null : _selectedFaculty;
   }
 
-  List<String> get faculties {
-    return [..._faculties]; // Return deep copy to avoid changes
+  List<Map<String, String>> get faculties {
+    return [..._faculties]; // Return deep copy to avoid direct changes via reference
   }
 
-  void loadFaculties() {
+  void loadFaculties() async {
     // Todo: Implement actual loading of the faculties
-    _faculties = ["Informatik/Mathematik", "Betriebswirtschaft", "Mikrosystemtechnik"];
+
+    final facultyUrl = backendUrl + "v1/faculty";
+    final response = await http.get(facultyUrl);
+    final responseData = List<Map<dynamic, dynamic>>.from(json.decode(response.body));
+
+    // Manually parsing the response JSON because otherwise the data types were wrong
+    List<Map<String, String>> parsedData = [];
+    responseData.forEach((element) {
+      parsedData.add({"id": element["identifier"] as String, "name": element["name"] as String});
+    });
+
+    _faculties = parsedData;
+    notifyListeners();
   }
 }

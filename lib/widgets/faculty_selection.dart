@@ -8,9 +8,6 @@ class FacultySelection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var config = Provider.of<Config>(context, listen: false);
-
-    // Todo: Move somewhere else, since that has to make an http request later
-    // and will thus call notify listeners, which would call an infinite loop
     config.loadFaculties();
 
     return Column(
@@ -36,19 +33,20 @@ class FacultySelection extends StatelessWidget {
           ),
           Consumer<Config>(
             builder: (ctx, config, _) => DropdownButton<String>(
+              isExpanded: true,
               elevation: 3,
               hint: Text("Wähle deine Fakultät"),
-              items: config.faculties.map((value) {
+              items: config.faculties.map((faculty) {
                 return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(value),
+                  value: faculty["id"],
+                  child: Text(faculty["name"], overflow: TextOverflow.ellipsis,),
                 );
               }).toList(),
               onChanged: (value) {
                 config.setSelectedFaculty(value);
               },
               value: config.getSelectedFaculty(),
-              style: TextStyle(fontSize: 20, color: Colors.black),
+              style: TextStyle(fontSize: 15, color: Colors.black),
             ),
           )
         ],
