@@ -51,7 +51,7 @@ class Config with ChangeNotifier {
   }
 
   String getSelectedFaculty() {
-    return _selectedFaculty;
+    return _selectedFaculty == "" ? null : _selectedFaculty;
   }
 
   void setSelectedCourse(List<String> courses) {

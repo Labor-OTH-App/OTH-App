@@ -25,7 +25,7 @@ class OthApp extends StatelessWidget {
             : FutureBuilder(
               future: config.checkForStoredConfig(),
               builder: (ctx, configResultSnapshot) => FirstConfigScreen(),
-          ),
+            ),
           routes: {
             HomeScreen.routeName: (ctx) => HomeScreen(),
           },
