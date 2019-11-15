@@ -32,22 +32,24 @@ class FacultySelection extends StatelessWidget {
             ),
           ),
           Consumer<Config>(
-            builder: (ctx, config, _) => DropdownButton<String>(
-              isExpanded: true,
-              elevation: 3,
-              hint: Text("Wähle deine Fakultät"),
-              items: config.faculties.map((faculty) {
-                return DropdownMenuItem<String>(
-                  value: faculty["id"],
-                  child: Text(faculty["name"], overflow: TextOverflow.ellipsis,),
-                );
-              }).toList(),
-              onChanged: (value) {
-                config.setSelectedFaculty(value);
-              },
-              value: config.getSelectedFaculty(),
-              style: TextStyle(fontSize: 15, color: Colors.black),
-            ),
+            builder: (ctx, config, _) => config.faculties.isEmpty
+              ? CircularProgressIndicator()
+              : DropdownButton<String>(
+                isExpanded: true,
+                elevation: 3,
+                hint: Text("Wähle deine Fakultät"),
+                items: config.faculties.map((faculty) {
+                  return DropdownMenuItem<String>(
+                    value: faculty["id"],
+                    child: Text(faculty["name"], overflow: TextOverflow.ellipsis,),
+                  );
+                }).toList(),
+                onChanged: (value) {
+                  config.setSelectedFaculty(value);
+                },
+                value: config.getSelectedFaculty(),
+                style: TextStyle(fontSize: 15, color: Colors.black),
+              ),
           )
         ],
     );
