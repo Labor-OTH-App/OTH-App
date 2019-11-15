@@ -6,6 +6,14 @@ import 'package:http/http.dart' as http;
 
 class Config with ChangeNotifier {
   var _faculties = [];
+  final _defaultFaculties = [
+    {"id": "ANK", "name": "Angewandte Natur- und Kulturwissenschaften"},
+    {"id": "ARC", "name": "Architektur"},
+    {"id": "BW", "name": "Betriebswirtschaft"},
+    {"id": "EI", "name": "Elektro- und Informationstechnik"},
+    {"id": "MB", "name": "Maschinenbau"},
+    {"id": "IM", "name": "Informatik und Mathematik"}
+  ];
 
   var _selectedFaculty = "";
 
@@ -51,31 +59,36 @@ class Config with ChangeNotifier {
 
   void loadFaculties() async {
     final facultyUrl = backendUrl + "v1/faculty";
-    final response = await http.get(facultyUrl);
 
-    if (response.statusCode == 200) {
-      final responseData = List<Map<dynamic, dynamic>>.from(json.decode(response.body));
+    try {
+      final response = await http.get(facultyUrl).timeout(Duration(seconds: 5));
 
-      // Manually parsing the response JSON because otherwise the data types were wrong
-      List<Map<String, String>> parsedData = [];
-      responseData.forEach((element) {
-        parsedData.add({"id": element["identifier"] as String, "name": element["name"] as String});
-      });
+      if (response.statusCode == 200) {
+        final responseData = List<Map<dynamic, dynamic>>.from(
+            json.decode(response.body));
 
-      _faculties = parsedData;
+        // Manually parsing the response JSON because otherwise the data types were wrong
+        List<Map<String, String>> parsedData = [];
+        responseData.forEach((element) {
+          parsedData.add({
+            "id": element["identifier"] as String,
+            "name": element["name"] as String
+          });
+        });
+
+        _faculties = parsedData;
+      }
+      else {
+        // An error occurred, setting _faculties do hardcoded default
+        _faculties = _defaultFaculties;
+      }
     }
-    else {
+    catch (error) {
       // An error occurred, setting _faculties do hardcoded default
-      _faculties = [
-        {"id": "ANK", "name": "Angewandte Natur- und Kulturwissenschaften"},
-        {"id": "ARC", "name": "Architektur"},
-        {"id": "BW", "name": "Betriebswirtschaft"},
-        {"id": "EI", "name": "Elektro- und Informationstechnik"},
-        {"id": "MB", "name": "Maschinenbau"},
-        {"id": "IM", "name": "Informatik und Mathematik"}
-      ];
+      _faculties = _defaultFaculties;
     }
-
-    notifyListeners();
+    finally {
+      notifyListeners();
+    }
   }
 }
