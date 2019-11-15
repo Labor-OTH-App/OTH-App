@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 import './screens/first_config_screen.dart';
 import './widgets/BottomNavigation.dart';
 import './providers/config.dart';
@@ -38,6 +37,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
+    // FutureBuilder is used because there has to be checked asynchronously whether
+    // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
       future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
