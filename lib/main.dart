@@ -101,6 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   String buildText() {
+    // Todo: Update returns to reflect actual text when starting to use the actual widgets
     switch (_navigationIndex) {
       case 0:
         return "News";
