@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/screens/calendar_overview_screen.dart';
- import './widgets/BottomNavigation.dart';
+import 'package:oth_app/screens/event_detail_screen.dart';
+import './widgets/BottomNavigation.dart';
 
 
 // Version 0.1
@@ -18,6 +19,7 @@ class OthApp extends StatelessWidget {
       home: HomeScreen(),
       routes: {
         CalendarOverviewScreen.routeName: (context) => CalendarOverviewScreen(),
+        EventDetailScreen.routeName: (context) => EventDetailScreen(event: "Event x",),
       },
     );
   }
@@ -122,6 +124,12 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: buildContent(),
       bottomNavigationBar: BottomNavigation(this.updateIndex),
+      floatingActionButton: FloatingActionButton(
+        child: Icon(Icons.add),
+        onPressed: () {
+          Navigator.of(context).pushNamed(EventDetailScreen.routeName);
+        },
+      ),
     );
   }
 }
