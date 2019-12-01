@@ -57,7 +57,7 @@ class Config with ChangeNotifier {
     return [..._faculties]; // Return deep copy to avoid direct changes via reference
   }
 
-  void loadFaculties() async {
+  Future<void> loadFaculties() async {
     final facultyUrl = backendUrl + "v1/faculty";
 
     try {
