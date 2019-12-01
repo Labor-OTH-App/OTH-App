@@ -7,12 +7,12 @@ import 'package:http/http.dart' as http;
 class Config with ChangeNotifier {
   var _faculties = [];
   final _defaultFaculties = [
-    {"id": "ANK", "name": "Angewandte Natur- und Kulturwissenschaften"},
-    {"id": "ARC", "name": "Architektur"},
-    {"id": "BW", "name": "Betriebswirtschaft"},
-    {"id": "EI", "name": "Elektro- und Informationstechnik"},
-    {"id": "MB", "name": "Maschinenbau"},
-    {"id": "IM", "name": "Informatik und Mathematik"}
+    {'id': 'ANK', 'name': 'Angewandte Natur und Kulturwissenschaften'},
+    {'id': 'ARC', 'name': 'Architektur'},
+    {'id': 'BW', 'name': 'Betriebswirtschaft'},
+    {'id': 'EI', 'name': 'Elektro und Informationstechnik'},
+    {'id': 'MB', 'name': 'Maschinenbau'},
+    {'id': 'IM', 'name': 'Informatik und Mathematik'}
   ];
 
   var _selectedFaculty = "";

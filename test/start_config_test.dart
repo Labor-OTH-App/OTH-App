@@ -6,12 +6,12 @@ void main() {
   final config = Config();
 
   final faculties = [
-    {"id": "ANK", "name": "Angewandte Natur- und Kulturwissenschaften"},
-    {"id": "ARC", "name": "Architektur"},
-    {"id": "BW", "name": "Betriebswirtschaft"},
-    {"id": "EI", "name": "Elektro- und Informationstechnik"},
-    {"id": "MB", "name": "Maschinenbau"},
-    {"id": "IM", "name": "Informatik und Mathematik"}
+    {'id': 'ANK', 'name': 'Angewandte Natur und Kulturwissenschaften'},
+    {'id': 'ARC', 'name': 'Architektur'},
+    {'id': 'BW', 'name': 'Betriebswirtschaft'},
+    {'id': 'EI', 'name': 'Elektro und Informationstechnik'},
+    {'id': 'MB', 'name': 'Maschinenbau'},
+    {'id': 'IM', 'name': 'Informatik und Mathematik'}
   ];
 
   // Test the loading of the default faculties on timeout
