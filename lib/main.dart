@@ -10,8 +10,8 @@ class OthApp extends StatelessWidget {
     return MaterialApp(
       title: "OTH App",
       theme: ThemeData(
-        primaryColor: Color(0xff474747),
-        accentColor: Colors.amber,
+        primaryColor: Colors.black,
+        accentColor: Color(0xffC3C3C3),
       ),
       home: HomeScreen(),
       routes: {
@@ -28,7 +28,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
 
-  Widget _buildNavButton(Icon icon, String text) {
+  Widget _buildNavButton(Icon icon, String text, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
               iconSize: 65,
               color: Theme.of(context).primaryColor,
               icon: icon,
-              onPressed: () {},
+              onPressed: onPressed,
             ),
           ),
           Card(
@@ -68,15 +68,28 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
         title: Text("OTH App"),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            _buildNavButton(Icon(Icons.rss_feed), "NEWS-FEED"),
-            _buildNavButton(Icon(Icons.perm_contact_calendar), "KALENDER"),
-            _buildNavButton(Icon(Icons.fastfood), "MENSA PLAN"),
+            _buildNavButton(
+              Icon(Icons.rss_feed),
+              "NEWS-FEED",
+              () { /* Todo: Push Newsfeed screen */ },
+            ),
+            _buildNavButton(
+              Icon(Icons.perm_contact_calendar),
+              "KALENDER",
+              () { /* Todo: Push calendar screen */ },
+            ),
+            _buildNavButton(
+              Icon(Icons.fastfood),
+              "MENSA PLAN",
+              () { /* Todo: Push mensa plan screen */ },
+            ),
           ],
         ),
       ),
