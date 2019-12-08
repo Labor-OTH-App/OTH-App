@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import './widgets/BottomNavigation.dart';
 
 
 // Version 0.1
@@ -28,108 +27,65 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  var _navigationIndex = 0;
 
-  void updateIndex(int index) {
-    setState(() {
-      _navigationIndex = index;
-    });
-  }
-
-  Widget buildContent() {
-    // Todo: Remove temporary text style when using the actual widgets
-    var textStyle = TextStyle(
-        fontSize: 30,
-        fontWeight: FontWeight.bold,
-        color: Theme.of(context).primaryColor
+  Widget _buildNavButton(Icon icon, String text) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        children: <Widget>[
+          Container(
+            margin: EdgeInsets.only(bottom: 5),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Theme.of(context).accentColor,
+            ),
+            height: 100,
+            width: 100,
+            child: IconButton(
+              iconSize: 65,
+              color: Theme.of(context).primaryColor,
+              icon: icon,
+              onPressed: () {},
+            ),
+          ),
+          Card(
+            elevation: 2,
+            color: Theme.of(context).accentColor,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(23)
+            ),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 13),
+              child: Text(text),
+            ),
+          ),
+        ],
+      ),
     );
-
-    switch (_navigationIndex) {
-      case 0:
-        // Todo: Load actual news feed widget
-        return Center(
-          child: Container(
-            margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
-            child: Text("News Feed",
-              style: textStyle,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        );
-        break;
-      case 1:
-        // Todo: Load actual calendar widget
-        return Center(
-          child: Container(
-            margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
-            child: Text("Kalender",
-              style: textStyle,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        );
-        break;
-      case 2:
-        // Todo: Load actual studies widget
-        return Center(
-          child: Container(
-            margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
-            child: Text("Studium",
-              style: textStyle,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        );
-        break;
-      case 3:
-        // Todo: Load actual settings widget
-        return Center(
-          child: Container(
-            margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
-            child: Text("Einstellungen",
-              style: textStyle,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        );
-        break;
-      default:
-        // Todo: Load actual news widget (as default)
-        return Container(child: Text("News feed"),);
-        break;
-    }
   }
-
-  String buildText() {
-    // Todo: Update returns to reflect actual text when starting to use the actual widgets
-    switch (_navigationIndex) {
-      case 0:
-        return "News";
-        break;
-      case 1:
-        return "Kalender";
-        break;
-      case 2:
-        return "Studium";
-        break;
-      case 3:
-        return "Einstellungen";
-        break;
-      default:
-        return "News";
-        break;
-    }
-  }
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(buildText(),),
+        title: Text("OTH App"),
       ),
-      body: buildContent(),
-      bottomNavigationBar: BottomNavigation(this.updateIndex),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            _buildNavButton(Icon(Icons.rss_feed), "NEWS-FEED"),
+            _buildNavButton(Icon(Icons.perm_contact_calendar), "KALENDER"),
+            _buildNavButton(Icon(Icons.fastfood), "MENSA PLAN"),
+          ],
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        child: Icon(Icons.settings, size: 35,),
+        onPressed: () {
+          // Todo: Add pushing the settings screen
+        },
+      ),
     );
   }
 }
