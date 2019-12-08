@@ -52,11 +52,11 @@ class _HomeScreenState extends State<HomeScreen> {
             elevation: 2,
             color: Theme.of(context).accentColor,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(23)
+              borderRadius: BorderRadius.circular(25)
             ),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 13),
-              child: Text(text),
+              padding: EdgeInsets.symmetric(horizontal: 10),
+              child: Text(text, style: TextStyle(color: Colors.black54),),
             ),
           ),
         ],
