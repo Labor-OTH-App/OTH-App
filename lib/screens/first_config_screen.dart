@@ -9,41 +9,43 @@ import '../main.dart';
 class FirstConfigScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var deviceHeight = MediaQuery.of(context).size.height;
     var deviceWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
       body: Container(
         margin: EdgeInsets.only(top: 40),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
+            Image.asset(
+              "assets/images/othr_logo.png",
+              height: 225,
+              width: 225,
+            ),
             Container(
-              height: deviceHeight * 0.7,
-              width: deviceWidth * 0.8,
-              margin: EdgeInsets.symmetric(horizontal: 40),
+              width: deviceWidth * 0.7,
               child: FacultySelection(),
+              margin: EdgeInsets.symmetric(vertical: 45),
             ),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  RaisedButton(
-                    child: Text("Überspringen"),
-                    onPressed: () {
-                      config.storeConfigData();
-                      Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-                    },
-                    color: Colors.white,
-                  ),
-                  SizedBox(width: 10),
-                  RaisedButton(
-                    child: Text("Bestätigen"),
-                    onPressed: () {
-                      config.storeConfigData();
-                      Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-                    },
-                    color: Colors.white,
+                  Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Theme.of(context).accentColor,
+                    ),
+                    height: 65,
+                    width: 65,
+                    child: IconButton(
+                      icon: Icon(Icons.subdirectory_arrow_right,),
+                      iconSize: 35,
+                      onPressed: () {
+                        config.storeConfigData();
+                        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+                      },
+                    ),
                   ),
                 ],
               ),

@@ -16,7 +16,8 @@ class OthApp extends StatelessWidget {
       child: MaterialApp(
           title: "OTH App",
           theme: ThemeData(
-            primaryColor: Color(0xff474747),
+            primaryColor: Colors.black,
+            accentColor: Color(0xffC3C3C3),
           ),
           home: HomeScreen(),
           routes: {
