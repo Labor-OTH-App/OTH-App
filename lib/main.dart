@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import './screens/first_config_screen.dart';
+import './providers/config.dart';
 
 
 // Version 0.1
@@ -7,21 +10,26 @@ void main() => runApp(OthApp());
 class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: "OTH App",
-      theme: ThemeData(
-        primaryColor: Colors.black,
-        accentColor: Color(0xffC3C3C3),
-      ),
-      home: HomeScreen(),
-      routes: {
-
-      },
+    return ChangeNotifierProvider.value(
+      value: Config(),
+      child: MaterialApp(
+          title: "OTH App",
+          theme: ThemeData(
+            primaryColor: Colors.black,
+            accentColor: Color(0xffC3C3C3),
+          ),
+          home: HomeScreen(),
+          routes: {
+            HomeScreen.routeName: (ctx) => HomeScreen(),
+          },
+        ),
     );
   }
 }
 
 class HomeScreen extends StatefulWidget {
+  static const routeName = "/home-screen";
+
   @override
   _HomeScreenState createState() => _HomeScreenState();
 }
@@ -66,39 +74,51 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text("OTH App"),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            _buildNavButton(
-              Icon(Icons.rss_feed),
-              "NEWS-FEED",
-              () { /* Todo: Push Newsfeed screen */ },
-            ),
-            _buildNavButton(
-              Icon(Icons.perm_contact_calendar),
-              "KALENDER",
-              () { /* Todo: Push calendar screen */ },
-            ),
-            _buildNavButton(
-              Icon(Icons.fastfood),
-              "MENSA PLAN",
-              () { /* Todo: Push mensa plan screen */ },
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.settings, size: 35,),
-        onPressed: () {
-          // Todo: Add pushing the settings screen
-        },
-      ),
+    // FutureBuilder is used because there has to be checked asynchronously whether
+    // there is already configuration stored on the device (with shared_preferences)
+    return FutureBuilder(
+      future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      builder: (ctx, configResultSnapshot) {
+        if (configResultSnapshot.connectionState == ConnectionState.done)
+          return !configResultSnapshot.data
+            ? FirstConfigScreen()
+            : Scaffold(
+              appBar: AppBar(
+                centerTitle: true,
+                title: Text("OTH App"),
+              ),
+              body: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    _buildNavButton(
+                      Icon(Icons.rss_feed),
+                      "NEWS-FEED",
+                      () { /* Todo: Push Newsfeed screen */ },
+                    ),
+                    _buildNavButton(
+                      Icon(Icons.perm_contact_calendar),
+                      "KALENDER",
+                      () { /* Todo: Push calendar screen */ },
+                    ),
+                    _buildNavButton(
+                      Icon(Icons.fastfood),
+                      "MENSA PLAN",
+                      () { /* Todo: Push mensa plan screen */ },
+                    ),
+                  ],
+                ),
+              ),
+              floatingActionButton: FloatingActionButton(
+                child: Icon(Icons.settings, size: 35,),
+                onPressed: () {
+                  // Todo: Add pushing the settings screen
+                },
+              ),
+            );
+        else
+          return Scaffold();
+      },
     );
   }
 }

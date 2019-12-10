@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/config.dart';
+
+
+class FacultySelection extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    var config = Provider.of<Config>(context, listen: false);
+    config.loadFaculties();
+
+    return Column(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: <Widget>[
+          Consumer<Config>(
+            builder: (ctx, config, _) => config.faculties.isEmpty
+              ? Column(children: <Widget>[CircularProgressIndicator(), SizedBox(height: 10), Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))],)
+              : Card(
+                elevation: 2,
+                color: Theme.of(context).accentColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(23)
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10),
+                  child:DropdownButton<String>(
+                    isExpanded: true,
+                    hint: Text("FAKULTÄTEN",),
+                    items: config.faculties.map((faculty) {
+                      return DropdownMenuItem<String>(
+                        value: faculty["id"],
+                        child: Text(faculty["name"], overflow: TextOverflow.ellipsis,),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      config.setSelectedFaculty(value);
+                    },
+                    value: config.getSelectedFaculty(),
+                    style: TextStyle(fontSize: 15, color: Colors.black),
+                  ),
+                ),
+              ),
+          )
+        ],
+    );
+  }
+}
