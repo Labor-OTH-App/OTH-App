@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import './screens/first_config_screen.dart';
-import './widgets/BottomNavigation.dart';
 import './providers/config.dart';
 
 
