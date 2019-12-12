@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/mensaplan.dart';
 import './widgets/BottomNavigation.dart';
 
 
@@ -71,7 +72,8 @@ class _HomeScreenState extends State<HomeScreen> {
         break;
       case 2:
         // Todo: Load actual studies widget
-        return Center(
+        return MensaOverviewScreen();
+        /*return Center(
           child: Container(
             margin: EdgeInsets.symmetric(vertical: 25, horizontal: 0.0),
             child: Text("Studium",
@@ -79,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
               textAlign: TextAlign.center,
             ),
           ),
-        );
+        );*/
         break;
       case 3:
         // Todo: Load actual settings widget
