@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/providers/event_provider.dart';
 import 'package:oth_app/screens/calendar_overview_screen.dart';
 import 'package:oth_app/screens/event_detail_screen.dart';
+import 'package:provider/provider.dart';
 import './widgets/BottomNavigation.dart';
 
 
@@ -10,17 +12,22 @@ void main() => runApp(OthApp());
 class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: "OTH App",
-      theme: ThemeData(
-        primaryColor: Color(0xff474747),
-        accentColor: Colors.amber,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => EventProvider(),),
+      ],
+      child: MaterialApp(
+        title: "OTH App",
+        theme: ThemeData(
+          primaryColor: Color(0xff474747),
+          accentColor: Colors.amber,
+        ),
+        home: HomeScreen(),
+        routes: {
+          CalendarOverviewScreen.routeName: (context) => CalendarOverviewScreen(),
+          EventDetailScreen.routeName: (context) => EventDetailScreen(event: "Event x",),
+        },
       ),
-      home: HomeScreen(),
-      routes: {
-        CalendarOverviewScreen.routeName: (context) => CalendarOverviewScreen(),
-        EventDetailScreen.routeName: (context) => EventDetailScreen(event: "Event x",),
-      },
     );
   }
 }
@@ -124,12 +131,12 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: buildContent(),
       bottomNavigationBar: BottomNavigation(this.updateIndex),
-      floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.add),
-        onPressed: () {
-          Navigator.of(context).pushNamed(EventDetailScreen.routeName);
-        },
-      ),
+//      floatingActionButton: FloatingActionButton(
+//        child: Icon(Icons.add),
+//        onPressed: () {
+//          Navigator.of(context).pushNamed(EventDetailScreen.routeName);
+//        },
+//      ),
     );
   }
 }
