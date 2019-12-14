@@ -19,8 +19,8 @@ class FirstConfigScreen extends StatelessWidget {
           children: <Widget>[
             Image.asset(
               "assets/images/othr_logo.png",
-              height: 225,
-              width: 225,
+              height: 250,
+              width: 250,
             ),
             Container(
               width: deviceWidth * 0.7,
@@ -35,6 +35,13 @@ class FirstConfigScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Theme.of(context).accentColor,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black26,
+                          offset: new Offset(0.0, 5.0),
+                          blurRadius: 5.0,
+                        ),
+                      ],
                     ),
                     height: 65,
                     width: 65,

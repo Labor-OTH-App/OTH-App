@@ -20,7 +20,7 @@ class FacultySelection extends StatelessWidget {
                 elevation: 2,
                 color: Theme.of(context).accentColor,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(23)
+                  borderRadius: BorderRadius.circular(15)
                 ),
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 10),

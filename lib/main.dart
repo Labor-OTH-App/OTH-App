@@ -16,7 +16,8 @@ class OthApp extends StatelessWidget {
           title: "OTH App",
           theme: ThemeData(
             primaryColor: Colors.black,
-            accentColor: Color(0xffC3C3C3),
+            accentColor: Color(0xffF2F2F2),
+            canvasColor: Color(0xffE0E0E0),
           ),
           home: HomeScreen(),
           routes: {
@@ -46,6 +47,13 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Theme.of(context).accentColor,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  offset: new Offset(0.0, 5.0),
+                  blurRadius: 5.0,
+                ),
+              ],
             ),
             height: 100,
             width: 100,
@@ -57,14 +65,14 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           Card(
-            elevation: 2,
+            elevation: 4,
             color: Theme.of(context).accentColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(25)
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 10),
-              child: Text(text, style: TextStyle(color: Colors.black54),),
+              child: Text(text, style: TextStyle(color: Colors.black87),),
             ),
           ),
         ],
