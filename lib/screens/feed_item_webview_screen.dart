@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_webview_plugin/flutter_webview_plugin.dart';
+import 'package:oth_app/models/feed_item.dart';
+
+class FeedItemWebview extends StatelessWidget {
+  static const routeName = "/feed_item_webview";
+
+  FeedItem _getFeedItem(BuildContext context) {
+    return ModalRoute.of(context).settings.arguments;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    FeedItem feedItem = _getFeedItem(context);
+
+    return WebviewScaffold(
+      url: feedItem.link,
+      appBar: AppBar(
+        title: Text(feedItem.title),
+      ),
+    );
+  }
+}

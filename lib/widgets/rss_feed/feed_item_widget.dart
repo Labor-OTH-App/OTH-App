@@ -1,0 +1,29 @@
+import 'package:flutter/material.dart';
+import 'package:oth_app/models/feed_item.dart';
+import 'package:oth_app/screens/feed_item_webview_screen.dart';
+
+class FeedItemWidget extends StatelessWidget {
+  final FeedItem feedItem;
+
+  FeedItemWidget(this.feedItem);
+
+  void _openFeedItem(BuildContext context) {
+    Navigator.pushNamed(context, FeedItemWebview.routeName,
+        arguments: feedItem);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+        child: ListTile(
+      title: Text(
+        feedItem.title,
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.normal),
+      ),
+      //subtitle: Text(feedItem.description),
+      subtitle: Text(feedItem.date),
+      isThreeLine: true,
+      onTap: () => _openFeedItem(context),
+    ));
+  }
+}
