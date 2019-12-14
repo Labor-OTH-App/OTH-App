@@ -6,7 +6,9 @@ void main() {
   final config = Config();
 
   final faculties = [
-    {'id': 'ANK', 'name': 'Angewandte Natur und Kulturwissenschaften'},
+    {'id': 'ANK', 'name': 'Angew. Natur und Kulturwissenschaften'},
+    {'id': 'ASG', 'name': 'Angew. Sozial- und Gesundheitswissenschaften'},
+    {'id': 'BIW', 'name': 'Bauingenieurwesen'},
     {'id': 'ARC', 'name': 'Architektur'},
     {'id': 'BW', 'name': 'Betriebswirtschaft'},
     {'id': 'EI', 'name': 'Elektro und Informationstechnik'},
