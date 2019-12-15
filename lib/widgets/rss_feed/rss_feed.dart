@@ -48,14 +48,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget _appBarView() => AppBar(
         title: Text("News-Feed"),
         actions: <Widget>[
-          IconButton(
-            icon: const Icon(Icons.more_vert),
-            tooltip: 'Show Faculties',
-            onPressed: () {
-              // ToDO
-               //FacultySelection();
-            },
-          ),
+          MyPopupMenu(),
         ],
       );
 
@@ -67,3 +60,53 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget _buildFeedItem(BuildContext context, int index) =>
       FeedItemWidget(_feedItems[index]);
 }
+
+class MyPopupMenu extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    return PopupMenuButton<faculties>(
+      onSelected: (faculties option) {
+        print(option.toString());
+      },
+      itemBuilder: (BuildContext context) {
+        return <PopupMenuEntry<faculties>>[
+          PopupMenuItem(
+            child: Text('Angewandte Natur und Kulturwissenschaften'),
+            value: faculties.ANK,
+          ),
+          PopupMenuItem(
+            child: Text('Architektur'),
+            value: faculties.ARC,
+          ),
+          PopupMenuItem(
+            child: Text('Bauingenieurwesen'),
+            value: faculties.BAU,
+          ),
+          PopupMenuItem(
+            child: Text('Betriebswirtschaft'),
+            value: faculties.BW,
+          ),
+          PopupMenuItem(
+            child: Text('Elektro und Informationstechnik'),
+            value: faculties.EI,
+          ),
+          PopupMenuItem(
+            child: Text('Maschinenbau'),
+            value: faculties.MB,
+          ),
+          PopupMenuItem(
+            child: Text('Angewandte Sozial und Gesundheitswissenschaften'),
+            value: faculties.ASG,
+          ),
+          PopupMenuItem(
+            child: Text('Informatik und Mathematik'),
+            value: faculties.IM,
+          ),
+        ];
+      },
+    );
+  }
+}
+
+enum faculties { ANK, ARC, BAU, BW, EI, MB, ASG, IM }
