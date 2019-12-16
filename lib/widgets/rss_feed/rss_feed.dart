@@ -8,11 +8,10 @@ import 'package:oth_app/widgets/faculty_selection.dart';
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
-  /*
+/*
   final String rssFeedUrl;
   RssFeedScreen({this.rssFeedUrl});
 */
-
   final String rssFeedUrl =
       "https://www.oth-regensburg.de/fakultaeten/informatik-und-mathematik/schwarzes-brett/rss.xml";
 
@@ -64,9 +63,36 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 class MyPopupMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return PopupMenuButton<faculties>(
       onSelected: (faculties option) {
+        switch (option) {
+          case faculties.ANK:
+            // ...handle hurricane option
+
+            break;
+          case faculties.ARC:
+            // ...handle hurricane option
+            break;
+          case faculties.BAU:
+            // ...handle hurricane option
+            break;
+          case faculties.BW:
+            // ...handle hurricane option
+            break;
+          case faculties.EI:
+            // ...handle hurricane option
+            break;
+          case faculties.MB:
+            // ...handle hurricane option
+            break;
+          case faculties.ASG:
+            // ...handle hurricane option
+            break;
+          case faculties.IM:
+            // ...handle hurricane option
+
+            break;
+        }
         print(option.toString());
       },
       itemBuilder: (BuildContext context) {
@@ -83,10 +109,7 @@ class MyPopupMenu extends StatelessWidget {
             child: Text('Bauingenieurwesen'),
             value: faculties.BAU,
           ),
-          PopupMenuItem(
-            child: Text('Betriebswirtschaft'),
-            value: faculties.BW,
-          ),
+          PopupMenuItem(child: Text('Betriebswirtschaft'), value: faculties.BW),
           PopupMenuItem(
             child: Text('Elektro und Informationstechnik'),
             value: faculties.EI,

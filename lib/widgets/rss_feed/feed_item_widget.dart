@@ -20,8 +20,7 @@ class FeedItemWidget extends StatelessWidget {
         feedItem.title,
         style: TextStyle(fontSize: 20, fontWeight: FontWeight.normal),
       ),
-      //subtitle: Text(feedItem.description),
-      subtitle: Text(feedItem.date),
+      subtitle: Text(feedItem.description + " " + feedItem.date),
       isThreeLine: true,
       onTap: () => _openFeedItem(context),
     ));
