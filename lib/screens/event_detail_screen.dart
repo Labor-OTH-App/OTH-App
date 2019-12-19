@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/models/event.dart';
 
 class EventDetailScreen extends StatefulWidget {
   static const routeName = '/event-details';
 
   //todo: change datatyp to eventclass
-  final String event;
+  final Event event;
 
   EventDetailScreen({this.event});
 
@@ -19,7 +20,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       body: CustomScrollView(
         slivers: <Widget>[
           SliverAppBar(
-            title: Text('EventTitel'),
+            title: Text(widget.event.name),
             // todo: event put in real name
             backgroundColor: Theme.of(context).primaryColor,
             floating: false,
@@ -42,7 +43,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           ),
                           //todo: event time
                           title: Text(
-                            'Mittwoch, 11. Dezember 2019',
+                            widget.event.startDate.toIso8601String(),
                             style:
                                 TextStyle(color: Colors.white, fontSize: 20.0),
                           ),
@@ -60,7 +61,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           ),
                           //todo: event location
                           title: Text(
-                            'Seybothstraße 2, 93053 Regensburg',
+                            widget.event.location,
                             style:
                                 TextStyle(color: Colors.white, fontSize: 20.0),
                           ),
@@ -78,7 +79,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           ),
                           //todo: event contact
                           title: Text(
-                            'Ostbayerische Technische Hochschule Regensburg',
+                            widget.event.organiser,
                             style:
                                 TextStyle(color: Colors.white, fontSize: 20.0),
                           ),
@@ -97,6 +98,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           SliverList(
             delegate: SliverChildListDelegate(
               [
+                ListTile(
+                  title: Text(widget.event.description),
+                ),
                 ListTile(
                   title: Text(
                       'BeispielText: Du hast deine Veranstaltung über alle möglichen Social Media Kanäle geteilt. Jedem den du kennst davon erzählt und Pressemitteilungen zu deinem Event verschickt. Das heißt, potentiellen Ticketkäufer klicken gerade auf die Links zu deiner Event-Webseite oder gehen auf die Suche nach deinem Event im World Wide Web.Wie das Sprichwort so schön sagt, hat man nur eine Chance für den ersten Eindruck. Und das gilt auch für deinen Online-Auftritt! Wie deine Event-Webseite aussieht, wie intuitiv sie zu bedienen ist und wie einfach potentielle Ticketkäufer die Informationen finden, ist enorm wichtig.Ich habe mich in den tiefen des Internets auf die Suche nach wirklich gelungenen Event-Webseiten gemacht und bin fündig geworden! Hier sind 7 Beispiele wie wunderschöne Event-Webseiten aussehen können und was du mit dem Eventbrite Ticketshop Design alles schönes zaubern kannst!'

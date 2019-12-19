@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:oth_app/providers/event_provider.dart';
 import 'package:oth_app/screens/calendar_overview_screen.dart';
 import 'package:oth_app/screens/event_detail_screen.dart';
 import 'package:provider/provider.dart';
 import './widgets/BottomNavigation.dart';
+import 'models/event.dart';
 
 
 // Version 0.1
-void main() => runApp(OthApp());
+void main() {
+  initializeDateFormatting().then((_) => runApp(OthApp()));
+}
 
 class OthApp extends StatelessWidget {
   @override
@@ -23,9 +27,30 @@ class OthApp extends StatelessWidget {
           accentColor: Colors.amber,
         ),
         home: HomeScreen(),
+        onGenerateRoute: (settings) {
+          final arguments = settings.arguments;
+          switch (settings.name) {
+            case EventDetailScreen.routeName:
+              if (arguments is Event) {
+                return MaterialPageRoute(
+                  builder: (context) {
+                    return EventDetailScreen(
+                      event: arguments,
+                    );
+                  },
+                );
+              }
+              else {
+                // TODO: throw error
+                return null;
+              }
+              break;
+            default:
+              return null;
+          }
+        },
         routes: {
           CalendarOverviewScreen.routeName: (context) => CalendarOverviewScreen(),
-          EventDetailScreen.routeName: (context) => EventDetailScreen(event: "Event x",),
         },
       ),
     );
