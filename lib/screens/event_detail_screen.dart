@@ -79,7 +79,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           ),
                           //todo: event contact
                           title: Text(
-                            widget.event.organiser,
+                            widget.event.organizer.name,
                             style:
                                 TextStyle(color: Colors.white, fontSize: 20.0),
                           ),
