@@ -45,6 +45,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with Ti
       title: Center(child: Text('KALENDER')),
       actions: <Widget>[
         IconButton(
+          icon: const Icon(Icons.search),
+          tooltip: 'Suche für die Veranstaltungen',
+          onPressed: () {
+            // TODO: open filter popup
+            print('search pressed');
+          },
+        ),
+        IconButton(
           icon: const Icon(Icons.filter_list),
           tooltip: 'Filter für die Veranstaltungen',
           onPressed: () {
