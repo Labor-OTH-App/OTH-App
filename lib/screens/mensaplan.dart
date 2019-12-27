@@ -4,8 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:grouped_list/grouped_list.dart';
-import 'package:oth_app/models/MensaplanObjects.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/models/MensaplanObjects.dart';
 
 class MensaWidget extends StatelessWidget {
   @override
@@ -87,7 +87,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
             }).toList()));
 
         selectedCanteen = canteens[0];
-        selectedDate = selectedCanteen.dates[0];
+        selectedDate = _getFirstDateOrNull();
       } else {
         // If that response was not OK, throw an error.
         throw Exception('Failed to load post');
@@ -115,7 +115,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
         setState(() {
           selectedCanteen = canteen;
           if (!selectedCanteen.dates.contains(selectedDate)) {
-            selectedDate = selectedCanteen.dates.last;
+            selectedDate = _getLastDateOrNull();
           }
         });
       },
@@ -210,6 +210,26 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
           }
         },
       );
+    } else {
+      return Text("Keine Daten verfügbar");
+    }
+  }
+
+  String _getFirstDateOrNull() {
+    List<String> dates = selectedCanteen.dates;
+    if(dates.isNotEmpty) {
+      return dates.first;
+    } else {
+      return null;
+    }
+  }
+
+  String _getLastDateOrNull() {
+    List<String> dates = selectedCanteen.dates;
+    if(dates.isNotEmpty) {
+      return dates.last;
+    } else {
+      return null;
     }
   }
 }
