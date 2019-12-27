@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:oth_app/providers/event_provider.dart';
-import 'package:oth_app/screens/event_detail_screen.dart';
+import 'package:oth_app/widgets/event_list_tile.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -12,17 +12,16 @@ class CalendarOverviewScreen extends StatefulWidget {
   _CalendarOverviewScreenState createState() => _CalendarOverviewScreenState();
 }
 
-class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with TickerProviderStateMixin {
+class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
-  var _isExpanded = false;
-  CalendarController _calendarController;
-  final _months = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
-  final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+  var _calendarVisible = false;
   var _selectedMonth;
   DateTime _selectedDate;
-  Map<DateTime, List> _events = Map();
+  CalendarController _calendarController;
   ScrollController _scrollController;
-  final double _listTileHeight = 45.0;
+  final _months = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
+  final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+  Map<DateTime, List> _events = Map();
   Map<DateTime, double> _scrollOffsets = Map();
 
   @override
@@ -66,34 +65,36 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with Ti
 
   Widget _buildCalendarTitle() {
     return Padding(
-      padding: EdgeInsets.only(bottom: _isExpanded ? 0.0 : 8.0),
-      child: Card(
-        color: Colors.black,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8))
+      padding: EdgeInsets.only(bottom: _calendarVisible ? 0.0 : 8.0),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor,
+          borderRadius: BorderRadius.all(Radius.circular(8))
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             IconButton(
               icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
-              color: Colors.black,
+              color: Theme.of(context).primaryColor,
               onPressed: () {
                 _calendarController.setSelectedDay(DateTime(_selectedDate.month == 1 ? _selectedDate.year - 1 : _selectedDate.year, _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12));
               },
             ),
-            InkWell(
-              child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 18),),
-              onTap: () {
-                setState(() {
-                  _isExpanded = !_isExpanded;
-                });
-                print('Month pressed');
-              },
+            Expanded(
+              child: FlatButton(
+                child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 18, fontWeight: FontWeight.normal),),
+                onPressed: () {
+                  setState(() {
+                    _calendarVisible = !_calendarVisible;
+                  });
+                  print('Month pressed');
+                },
+              ),
             ),
             IconButton(
               icon: Icon(Icons.arrow_forward_ios, color: Colors.white,),
-              color: Colors.black,
+              color: Theme.of(context).primaryColor,
               onPressed: () {
                 _calendarController.setSelectedDay(DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year, _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12));
               },
@@ -137,34 +138,59 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with Ti
     );
   }
 
-  Widget _buildCalendar() {
+  Widget _buildCalendarDay(int day, Color color, bool border){
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
-      child: Card(
-        elevation: 4,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 8.0),
-          child: TableCalendar(
-            locale: 'de_DE',
-            calendarStyle: CalendarStyle(
-              selectedColor: Color.fromRGBO(79, 79, 79, 1),
-              markersColor: Color.fromRGBO(79, 79, 79, 1),
-              markersMaxAmount: 1,
-              markersPositionTop: -24,
-              markersPositionRight: 1,
-              outsideDaysVisible: false,
-              todayColor: Color.fromRGBO(196, 196, 196, 1),
-            ),
-            availableGestures: AvailableGestures.horizontalSwipe,
-            startingDayOfWeek: StartingDayOfWeek.monday,
-            headerVisible: false,
-            events: _events,
-            onVisibleDaysChanged: _handleMonthChange,
-            calendarController: _calendarController,
-            initialSelectedDay: _selectedDate,
-            onDaySelected: (DateTime date, List<dynamic> list) {
-              _selectedDate = date;
-              // TODO: scroll to specific day
+      padding: EdgeInsets.all(border ? 3.5 : 4.0),
+      child: Container(
+        decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(30),
+            border: border ? Border.all(
+                color: Color.fromRGBO(79, 79, 79, 1),
+                width: 2.0
+            ) : Border()
+        ),
+        child: Align(
+            alignment: Alignment.center,
+            child: Text(day.toString(),
+              style: TextStyle(fontSize: 14),)
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCalendar() {
+    return Visibility(
+      maintainAnimation: true,
+      maintainState: true,
+      visible: _calendarVisible,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 8.0),
+        child: Card(
+          elevation: 4,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: TableCalendar(
+              locale: 'de_DE',
+              calendarStyle: CalendarStyle(
+                selectedColor: Color.fromRGBO(79, 79, 79, 1),
+                markersColor: Color.fromRGBO(79, 79, 79, 1),
+                markersMaxAmount: 1,
+                markersPositionTop: -24,
+                markersPositionRight: 1,
+                outsideDaysVisible: false,
+                todayColor: Color.fromRGBO(196, 196, 196, 1),
+              ),
+              availableGestures: AvailableGestures.horizontalSwipe,
+              startingDayOfWeek: StartingDayOfWeek.monday,
+              headerVisible: false,
+              events: _events,
+              onVisibleDaysChanged: _handleMonthChange,
+              calendarController: _calendarController,
+              initialSelectedDay: _selectedDate,
+              onDaySelected: (DateTime date, List<dynamic> list) {
+                _selectedDate = date;
+                // TODO: scroll to specific day
 //                        List<DateTime> dates = _scrollOffsets.keys.toList();
 //                        DateTime key;
 //                        for(int i = 0; i < dates.length; i++) {
@@ -173,91 +199,35 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with Ti
 //                        }
 //                        if(_scrollOffsets[key] != null)
 //                          _scrollController.animateTo(_scrollOffsets[key], duration: Duration(milliseconds: 1), curve: Curves.ease);
-            },
-            builders: CalendarBuilders(
-              dayBuilder: (context, date, _) {
-                return Align(
-                  alignment: Alignment.topLeft,
-                  child: Container(
-                    height: 42,
-                    width: 42,
-                    child: Card(
-                      color: Color.fromRGBO(196, 196, 196, 1),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(21),
-                      ),
-                      child: Align(
-                          alignment: Alignment.center,
-                          child: Text(date.day.toString(),
-                            style: TextStyle(fontSize: 14),)
-                      ),
-                    ),
-                  ),
-                );
               },
-              selectedDayBuilder: (context, date, _) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 5.0, right: 2),
-                  child: Container(
-                    height: 36,
-                    width: 36,
-                    decoration: BoxDecoration(
-                        color: Color.fromRGBO(100, 100, 100, 1),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                            color: Color.fromRGBO(79, 79, 79, 1),
-                            width: 2.0
-                        )
-                    ),
-                    child: Align(
-                        alignment: Alignment.center,
-                        child: Text(date.day.toString(),
-                          style: TextStyle(fontSize: 14),)
-                    ),
-                  ),
-                );
-              },
-              dowWeekendBuilder: (context, day) {
-                return Center(child: Text(day, style: TextStyle(color: Color.fromRGBO(80, 80, 80, 1), fontWeight: FontWeight.w500),));
-              },
-              dowWeekdayBuilder: (context, day) {
-                return Center(child: Text(day, style: TextStyle(color: Colors.black, fontWeight: FontWeight.w500),));
-              },
-              markersBuilder: (context, date, events, holidays) {
-                final children = <Widget>[];
-                if (events.isNotEmpty) {
-                  children.add(
-                    Positioned(
-                      right: 1,
-                      bottom: 1,
-                      child: _buildEventsMarker(date, events),
-                    ),
+              builders: CalendarBuilders(
+                dayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(196, 196, 196, 1), false),
+                selectedDayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(100, 100, 100, 1), true),
+                todayDayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(196, 196, 196, 1), true),
+                dowWeekendBuilder: (context, day) {
+                  return Center(
+                      child: Text(day, style: TextStyle(color: Color.fromRGBO(80, 80, 80, 1), fontWeight: FontWeight.w500),)
                   );
-                }
-                return children;
-              },
-              todayDayBuilder: (context, date, _) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 5.0, right: 2),
-                  child: Container(
-                    height: 36,
-                    width: 36,
-                    decoration: BoxDecoration(
-                        color: Color.fromRGBO(196, 196, 196, 1),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                            color: Color.fromRGBO(79, 79, 79, 1),
-                            width: 2.0
-                        )
-                    ),
-                    child: Align(
-                        alignment: Alignment.center,
-                        child: Text(date.day.toString(),
-                          style: TextStyle(fontSize: 14),)
-                    ),
-                  ),
-                );
-              },
+                },
+                dowWeekdayBuilder: (context, day) {
+                  return Center(
+                      child: Text(day, style: TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.w500),)
+                  );
+                },
+                markersBuilder: (context, date, events, holidays) {
+                  final children = <Widget>[];
+                  if (events.isNotEmpty) {
+                    children.add(
+                      Positioned(
+                        right: 1,
+                        bottom: 1,
+                        child: _buildEventsMarker(date, events),
+                      ),
+                    );
+                  }
+                  return children;
+                },
+              ),
             ),
           ),
         ),
@@ -266,11 +236,20 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with Ti
   }
 
   Widget _buildSingleEventBlock(DateTime day, List<Event> eventsOfDay) {
+    List<Widget> tempEvents = [];
+    bool roundedCorners;
+    for(int i = 0; i < eventsOfDay.length; i++) {
+      // Rounded corners for last event tile
+      roundedCorners = i + 1 == eventsOfDay.length ? true : false;
+      i % 2 == 1 ?
+        tempEvents.add(EventTile(color: Color.fromRGBO(224, 224, 224, 1), event: eventsOfDay[i], roundedCorners: roundedCorners,))
+      : tempEvents.add(EventTile(color: Colors.white, event: eventsOfDay[i], roundedCorners: roundedCorners));
+    }
     return Stack(
       children: <Widget>[
         // Card with events of day
         Padding(
-          padding: const EdgeInsets.only(top: 8.0, left: 2.0),
+          padding: const EdgeInsets.only(top: 8.0, left: 3.0),
           child: Card(
             elevation: 8.0,
             shape: RoundedRectangleBorder(
@@ -278,29 +257,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with Ti
                   Radius.circular(8)),
             ),
             child: Padding(
-              padding: const EdgeInsets.only(top: 28.0, bottom: 8.0),
+              padding: const EdgeInsets.only(top: 32.0),
               child: Column(
-                children: eventsOfDay.map((event) {
-                  return Container(
-                    height: _listTileHeight,
-                    child: ListTile(
-                      title: Text(event.name),
-                      leading: Icon(Icons.event),
-                      trailing: IconButton(
-                        icon: Icon(Icons.more_horiz),
-                        onPressed: () {
-                          // TODO: handle tap
-                          print('more options pressed');
-                        },
-                      ),
-                      onTap: () {
-                        Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event);
-                        // TODO: handle tap
-                        print(event.name + ' tapped');
-                      },
-                    ),
-                  );
-                }).toList(),
+                children: tempEvents
               ),
             ),
           ),
@@ -316,14 +275,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with Ti
             height: 42,
             child: Card(
               elevation: 5,
-              color: Colors.black,
+              color: Theme.of(context).primaryColor,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(
                     Radius.circular(8)),
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 42, vertical: 6),
+                    horizontal: 42, vertical: 7),
                 child: Text(_days[day.weekday - 1],
                   style: TextStyle(fontSize: 16,
                       letterSpacing: 1.2,
@@ -387,7 +346,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> with Ti
                     // Calendar title
                     _buildCalendarTitle(),
                     // Calendar
-                    _isExpanded ? _buildCalendar() : Container(),
+                    _buildCalendar(),
                     // Events
                     Expanded(
                         child: _buildEventList(eventProvider.events)
