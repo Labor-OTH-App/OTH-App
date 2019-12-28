@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/src/rendering/sliver_persistent_header.dart';
 import 'package:oth_app/models/event.dart';
 
 class EventDetailScreen extends StatefulWidget {
@@ -19,82 +22,87 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     return Scaffold(
       body: CustomScrollView(
         slivers: <Widget>[
-          SliverAppBar(
-            title: Text(widget.event.name),
-            // todo: event put in real name
-            backgroundColor: Theme.of(context).primaryColor,
-            floating: false,
+//          SliverAppBar(
+//            title: Text(widget.event.name),
+//            // todo: event put in real name
+//            backgroundColor: Theme.of(context).primaryColor,
+//            floating: false,
+//            pinned: true,
+//            snap: false,
+//          ),
+          SliverPersistentHeader(
             pinned: true,
-            snap: false,
+            floating: false,
+            delegate: EventDetailPageHeader(minExtent: 90.0, maxExtent: 260.0, event: widget.event),
           ),
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                Container(
-                  color: Theme.of(context).primaryColor,
-                  child: Column(
-                    children: <Widget>[
-                      Container(
-                        height: 60,
-                        child: ListTile(
-                          leading: Icon(
-                            Icons.access_time,
-                            color: Colors.white,
-                          ),
-                          //todo: event time
-                          title: Text(
-                            widget.event.startDate.toIso8601String(),
-                            style:
-                                TextStyle(color: Colors.white, fontSize: 20.0),
-                          ),
-                          onTap: () {
-                            // Add your onTap code here!
-                          },
-                        ),
-                      ),
-                      Container(
-                        height: 60,
-                        child: ListTile(
-                          leading: Icon(
-                            Icons.location_on,
-                            color: Colors.white,
-                          ),
-                          //todo: event location
-                          title: Text(
-                            widget.event.location,
-                            style:
-                                TextStyle(color: Colors.white, fontSize: 20.0),
-                          ),
-                          onTap: () {
-                            // Add your onTap code here!
-                          },
-                        ),
-                      ),
-                      Container(
-                        height: 60,
-                        child: ListTile(
-                          leading: Icon(
-                            Icons.person_outline,
-                            color: Colors.white,
-                          ),
-                          //todo: event contact
-                          title: Text(
-                            widget.event.organizer.name,
-                            style:
-                                TextStyle(color: Colors.white, fontSize: 20.0),
-                          ),
-
-                          onTap: () {
-                            // Add your onTap code here!
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+//          SliverList(
+//            delegate: SliverChildListDelegate(
+//              [
+//                Container(
+//                  color: Theme.of(context).primaryColor,
+//                  child: Column(
+//                    children: <Widget>[
+//                      Container(
+//                        height: 60,
+//                        child: ListTile(
+//                          leading: Icon(
+//                            Icons.access_time,
+//                            color: Colors.white,
+//                          ),
+//                          //todo: event time
+//                          title: Text(
+//                            widget.event.startDate.toIso8601String(),
+//                            style:
+//                                TextStyle(color: Colors.white, fontSize: 20.0),
+//                          ),
+//                          onTap: () {
+//                            // Add your onTap code here!
+//                          },
+//                        ),
+//                      ),
+//                      Container(
+//                        height: 60,
+//                        child: ListTile(
+//                          leading: Icon(
+//                            Icons.location_on,
+//                            color: Colors.white,
+//                          ),
+//                          //todo: event location
+//                          title: Text(
+//                            widget.event.location,
+//                            style:
+//                                TextStyle(color: Colors.white, fontSize: 20.0),
+//                          ),
+//                          onTap: () {
+//                            // Add your onTap code here!
+//                          },
+//                        ),
+//                      ),
+//                      Container(
+//                        height: 60,
+//                        child: ListTile(
+//                          leading: Icon(
+//                            Icons.person_outline,
+//                            color: Colors.white,
+//                          ),
+//                          //todo: event contact
+//                          title: Text(
+//                            widget.event.organizer.name,
+//                            style:
+//                                TextStyle(color: Colors.white, fontSize: 20.0),
+//                          ),
+//
+//                          onTap: () {
+//                            // Add your onTap code here!
+//                          },
+//                        ),
+//                      ),
+//                    ],
+//                  ),
+//                ),
+//              ],
+//            ),
+//          ),
           SliverList(
             delegate: SliverChildListDelegate(
               [
@@ -128,4 +136,70 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       ),
     );
   }
+}
+
+class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
+
+  EventDetailPageHeader({this.minExtent, @required this.maxExtent, @required this.event});
+
+  final double minExtent;
+  final double maxExtent;
+  final Event event;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return Container(
+      color: Colors.black,
+      child: ListView(
+        children: <Widget>[
+          ListTile(
+            title: Text(event.name, style: TextStyle(color: Colors.white),),
+            leading: IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: Icon(Icons.arrow_back, color: Colors.white,),
+            ),
+          ),
+          ListTile(
+            title: Text(event.startDate.toIso8601String(), style: TextStyle(color: Colors.white.withOpacity(titleOpacity(shrinkOffset))),),
+            leading: Icon(
+              Icons.access_time,
+              color: Colors.white.withOpacity(titleOpacity(shrinkOffset)),
+            ),
+          ),
+          ListTile(
+            title: Text(event.location, style: TextStyle(color: Colors.white.withOpacity(titleOpacity(shrinkOffset))),),
+            leading: Icon(
+              Icons.location_on,
+              color: Colors.white.withOpacity(titleOpacity(shrinkOffset)),
+            ),
+          ),
+          ListTile(
+            title: Text(event.organizer.name, style: TextStyle(color: Colors.white.withOpacity(titleOpacity(shrinkOffset))),),
+            leading: Icon(
+              Icons.person_outline,
+              color: Colors.white.withOpacity(titleOpacity(shrinkOffset)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  double titleOpacity(double shrinkOffset) {
+    return 1.0 - max(0.0, shrinkOffset) / maxExtent;
+  }
+
+  @override
+  bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) {
+    return true;
+  }
+
+  @override
+  FloatingHeaderSnapConfiguration get snapConfiguration => null;
+
+  @override
+  OverScrollHeaderStretchConfiguration get stretchConfiguration => null;
+
+
+
 }
