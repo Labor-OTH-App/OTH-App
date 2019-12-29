@@ -14,13 +14,14 @@ class CalendarOverviewScreen extends StatefulWidget {
 
 class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
+  final _months = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
+  final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+
   var _calendarVisible = false;
   var _selectedMonth;
   DateTime _selectedDate;
   CalendarController _calendarController;
   ScrollController _scrollController;
-  final _months = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
-  final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
   Map<DateTime, List> _events = Map();
   Map<DateTime, double> _scrollOffsets = Map();
 
@@ -106,18 +107,20 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   void _handleMonthChange(DateTime first, DateTime last, CalendarFormat format) {
-    final DateTime selectDate = DateTime(first.year, first.month, first.day, 12);
-    _calendarController.setSelectedDay(selectDate);
-    _selectedDate = selectDate;
+    _selectedDate = DateTime(first.year, first.month, first.day, 12);
+    // update selected day of calendar to the first of the month
+    _calendarController.setSelectedDay(_selectedDate);
+    // update calendar title to the right month
     setState(() {
-      _selectedMonth = _months[selectDate.month - 1];
+      _selectedMonth = _months[_selectedDate.month - 1];
     });
+    // scroll to the top of the events list
     _scrollController.animateTo(0.0, duration: Duration(seconds: 1), curve: Curves.ease);
   }
 
   Widget _buildEventsMarker(DateTime date, List events) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 100),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: _calendarController.isSelected(date)
@@ -190,15 +193,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               initialSelectedDay: _selectedDate,
               onDaySelected: (DateTime date, List<dynamic> list) {
                 _selectedDate = date;
-                // TODO: scroll to specific day
-//                        List<DateTime> dates = _scrollOffsets.keys.toList();
-//                        DateTime key;
-//                        for(int i = 0; i < dates.length; i++) {
-//                          if(date.day == dates[i].day && date.month == dates[i].month && date.year == dates[i].year)
-//                            key = dates[i];
-//                        }
-//                        if(_scrollOffsets[key] != null)
-//                          _scrollController.animateTo(_scrollOffsets[key], duration: Duration(milliseconds: 1), curve: Curves.ease);
+                List<DateTime> dates = _scrollOffsets.keys.toList();
+                DateTime key;
+                for(int i = 0; i < dates.length; i++) {
+                  if(date.day == dates[i].day && date.month == dates[i].month && date.year == dates[i].year)
+                    key = dates[i];
+                }
+                if(_scrollOffsets[key] != null)
+                  _scrollController.animateTo(_scrollOffsets[key], duration: Duration(milliseconds: 10), curve: Curves.ease);
               },
               builders: CalendarBuilders(
                 dayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(196, 196, 196, 1), false),
@@ -313,17 +315,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildEventList(Map<DateTime, List<Event>> events) {
-    List<Widget> eventList = [];
-    List<DateTime> eventKeys = events.keys.toList();
-    for(int i = 0; i < eventKeys.length; i++) {
-      DateTime day = eventKeys[i];
-      eventList.add(
-          _buildSingleEventBlock(day, events[day])
-      );
-    }
-    return ListView(
-      controller: _scrollController,
-      children: eventList,
+    List<MapEntry> entries = events.entries.toList();
+    return ListView.builder(
+        controller: _scrollController,
+        itemCount: events.length,
+        itemBuilder: (ctx, index) {
+          return _buildSingleEventBlock(entries[index].key, entries[index].value);
+        }
     );
   }
 

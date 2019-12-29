@@ -1,31 +1,31 @@
+import 'dart:collection';
+
 import 'package:flutter/material.dart';
 import 'package:oth_app/models/event.dart';
 
 class EventProvider extends ChangeNotifier {
 
-  var _rawEvents = [];
-  var _scrollingOffsets = {};
-  var _events = {};
+  final List<Event> _rawEvents = [];
+  final Map<DateTime, double> _scrollingOffsets = {};
+  final Map<DateTime, List<Event>> _events = {};
 
   final _backendUrl = '';
 
-  Map<DateTime, List<Event>> get events {
-    return {..._events};
-  }
+  UnmodifiableMapView<DateTime, List<Event>> get events => UnmodifiableMapView(_events);
 
-  List<Event> get rawEvents {
-    return [..._rawEvents];
-  }
+  UnmodifiableListView<Event> get rawEvents => UnmodifiableListView(_rawEvents);
 
-  Map<DateTime, double> get scrollingOffsets {
-    return {..._scrollingOffsets};
-  }
+  UnmodifiableMapView<DateTime, double> get scrollingOffsets => UnmodifiableMapView(_scrollingOffsets);
 
   Future<bool> loadEventsOfMonth(int month, int year) async {
     final eventsUrl = _backendUrl + '';
 
+    if(_rawEvents.length > 0)
+      _rawEvents.clear();
+    if(_events.length > 0)
+      _events.clear();
     if(month == 12 && year == 2019) {
-      _rawEvents = [
+      _rawEvents.addAll([
         Event('1', [], 'Party', DateTime(2019, 12, 10, 10), DateTime(2019, 12, 10, 12), 'Mensa',
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de'), 'Blablabla'),
         Event('1', [], 'Infoveranstaltung', DateTime(2019, 12, 10, 11), DateTime(2019, 12, 10, 12), 'Mensa',
@@ -68,9 +68,9 @@ class EventProvider extends ChangeNotifier {
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de'), 'Blablabla'),
         Event('1', [], 'Party', DateTime(2019, 12, 18), DateTime(2019, 12, 18), 'Mensa',
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de'), 'Blablabla'),
-      ];
+      ]);
     } else if (month == 1 && year == 2020) {
-      _rawEvents = [
+      _rawEvents.addAll([
         Event('1', [], 'Party', DateTime(2020, 1, 1), DateTime(2020, 1, 1), 'Mensa',
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de'), 'Blablabla'),
         Event('1', [], 'Infoveranstaltung', DateTime(2020, 1, 1), DateTime(2020, 1, 1), 'Mensa',
@@ -109,10 +109,8 @@ class EventProvider extends ChangeNotifier {
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de'), 'Blablabla'),
         Event('1', [], 'Party', DateTime(2020, 1, 7), DateTime(2020, 1, 7), 'Mensa',
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de'), 'Blablabla'),
-      ];
+      ]);
     } else {
-      _rawEvents = [];
-      _events = {};
       return true;
     }
     _getScrollingOffsetsAndGroupedEvents();
@@ -123,9 +121,8 @@ class EventProvider extends ChangeNotifier {
 
   void _getScrollingOffsetsAndGroupedEvents() {
     List<Event> eventsOfDay = [];
-    _events = {};
     double offset = 0.0;
-    final double listTileHeight = 60.0;
+    final double listTileHeight = 45.0;
     for(int i = 0; i < _rawEvents.length; i++) {
       if(i == 0) {
         eventsOfDay.add(_rawEvents[i]);
@@ -137,7 +134,7 @@ class EventProvider extends ChangeNotifier {
         _events.addAll({_rawEvents[i - 1].startDate : eventsOfDay});
         eventsOfDay = [];
         eventsOfDay.add(_rawEvents[i]);
-        offset += 70;
+        offset += 48;
         _scrollingOffsets.addAll({_rawEvents[i].startDate : offset});
         offset += listTileHeight;
       }
