@@ -145,6 +145,7 @@ class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
   final double minExtent;
   final double maxExtent;
   final Event event;
+  final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
@@ -160,7 +161,8 @@ class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
             ),
           ),
           ListTile(
-            title: Text(event.startDate.toIso8601String(), style: TextStyle(color: Colors.white.withOpacity(titleOpacity(shrinkOffset))),),
+            title: Text(_getEventTimespanFormatted(), style: TextStyle(color: Colors.white.withOpacity(titleOpacity(shrinkOffset))),
+            ),
             leading: Icon(
               Icons.access_time,
               color: Colors.white.withOpacity(titleOpacity(shrinkOffset)),
@@ -185,6 +187,18 @@ class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
     );
   }
 
+  String _getEventTimespanFormatted() {
+    return '${_days[event.startDate.weekday - 1]}, '
+        '${event.startDate.day}.'
+        '${event.startDate.month}.'
+        '${event.startDate.year} '
+        '${event.startDate.hour}:'
+        '${event.startDate.minute < 10 ? '0' + event.startDate.minute.toString() : event.startDate.minute} - '
+        '${event.startDate.day == event.endDate.day ? event.endDate.hour
+        : '${event.endDate.day}.${event.endDate.month}. ${event.endDate.hour}'}:'
+        '${event.endDate.minute < 10 ? '0' + event.endDate.minute.toString() : event.endDate.minute} Uhr';
+  }
+
   double titleOpacity(double shrinkOffset) {
     return 1.0 - max(0.0, shrinkOffset) / maxExtent;
   }
@@ -199,7 +213,4 @@ class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
 
   @override
   OverScrollHeaderStretchConfiguration get stretchConfiguration => null;
-
-
-
 }
