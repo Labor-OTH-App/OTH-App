@@ -63,7 +63,7 @@ class Config with ChangeNotifier {
     final facultyUrl = backendUrl + "v1/faculty";
 
     try {
-      final response = await http.get(facultyUrl).timeout(Duration(seconds: 5));
+      final response = await http.get(facultyUrl).timeout(Duration(seconds: 2));
 
       if (response.statusCode == 200) {
         final responseData = List<Map<dynamic, dynamic>>.from(
