@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/first_config_screen.dart';
 
 
 class SettingsScreen extends StatelessWidget {
@@ -11,8 +12,26 @@ class SettingsScreen extends StatelessWidget {
         title: Text("Einstellungen"),
       ),
       body: Center(
-        child: Text("Settings"),
-      ),
+        child: Container(
+          height: MediaQuery.of(context).size.height * 0.85,
+          width: MediaQuery.of(context).size.width * 0.9,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              ListTile(
+                title: Text("Fakultätswahl"),
+                trailing: Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).pushReplacementNamed(FirstConfigScreen.routeName),
+              ),
+              Divider(color: Colors.black26,),
+              ListTile(
+                title: Text("Impressum"),
+                trailing: Icon(Icons.chevron_right),
+              ),
+            ],
+          ),
+        ),
+      )
     );
   }
 }

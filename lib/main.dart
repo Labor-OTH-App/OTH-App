@@ -23,6 +23,7 @@ class OthApp extends StatelessWidget {
           home: HomeScreen(),
           routes: {
             HomeScreen.routeName: (ctx) => HomeScreen(),
+            FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
             SettingsScreen.routeName: (ctx) => SettingsScreen(),
           },
         ),
