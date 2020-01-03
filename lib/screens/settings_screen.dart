@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/copyright_screen.dart';
 import 'package:oth_app/screens/first_config_screen.dart';
 
 
@@ -27,6 +28,7 @@ class SettingsScreen extends StatelessWidget {
               ListTile(
                 title: Text("Impressum"),
                 trailing: Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).pushNamed(CopyrightScreen.routeName),
               ),
             ],
           ),
