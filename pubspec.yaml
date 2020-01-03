@@ -48,6 +48,9 @@ flutter:
   assets:
     - assets/images/othr_logo.png
     - assets/icons/enter.png
+    - assets/icons/calendar.png
+    - assets/icons/mensa.png
+    - assets/icons/news.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

@@ -16,7 +16,8 @@ class OthApp extends StatelessWidget {
           title: "OTH App",
           theme: ThemeData(
             primaryColor: Colors.black,
-            accentColor: Color(0xffC3C3C3),
+            accentColor: Color(0xffF2F2F2),
+            canvasColor: Color(0xffE0E0E0),
           ),
           home: HomeScreen(),
           routes: {
@@ -36,7 +37,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
 
-  Widget _buildNavButton(Icon icon, String text, Function onPressed) {
+  Widget _buildNavButton(ImageIcon icon, String text, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -46,25 +47,32 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Theme.of(context).accentColor,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  offset: new Offset(0.0, 5.0),
+                  blurRadius: 5.0,
+                ),
+              ],
             ),
             height: 100,
             width: 100,
             child: IconButton(
-              iconSize: 65,
               color: Theme.of(context).primaryColor,
+              iconSize: 65,
               icon: icon,
               onPressed: onPressed,
             ),
           ),
           Card(
-            elevation: 2,
+            elevation: 4,
             color: Theme.of(context).accentColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(25)
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 10),
-              child: Text(text, style: TextStyle(color: Colors.black54),),
+              child: Text(text, style: TextStyle(color: Colors.black87),),
             ),
           ),
         ],
@@ -92,17 +100,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     _buildNavButton(
-                      Icon(Icons.rss_feed),
+                      ImageIcon(AssetImage("assets/icons/news.png")),
                       "NEWS-FEED",
                       () { /* Todo: Push Newsfeed screen */ },
                     ),
                     _buildNavButton(
-                      Icon(Icons.perm_contact_calendar),
+                      ImageIcon(AssetImage("assets/icons/calendar.png")),
                       "KALENDER",
                       () { /* Todo: Push calendar screen */ },
                     ),
                     _buildNavButton(
-                      Icon(Icons.fastfood),
+                      ImageIcon(AssetImage("assets/icons/mensa.png")),
                       "MENSA PLAN",
                       () { /* Todo: Push mensa plan screen */ },
                     ),
