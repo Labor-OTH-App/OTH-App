@@ -1,39 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/rss_feed_helpers.dart';
+import 'package:oth_app/models/faculty.dart';
 import 'package:oth_app/models/feed_item.dart';
+import 'package:oth_app/services/faculty_service.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
+import 'package:provider/provider.dart';
+import 'package:dio/dio.dart';
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
-/*
+  /*
   final String rssFeedUrl;
   RssFeedScreen({this.rssFeedUrl});
-*/
-  final String rssFeedUrl =
-      "https://www.oth-regensburg.de/fakultaeten/informatik-und-mathematik/schwarzes-brett/rss.xml";
+   */
+
 
   @override
   _RssFeedScreenState createState() => _RssFeedScreenState();
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
+  Config config;
   List<FeedItem> _feedItems = [];
 
   @override
   void initState() {
+    config = Provider.of<Config>(context, listen: false);
+
     _loadFeedItems();
 
     super.initState();
   }
 
   void _loadFeedItems() async {
-    final items = await RssFeedHelpers().getFeed(widget.rssFeedUrl);
+    String facultyRssUrl = await _getCurrentFacultyFeedUrl(config.getSelectedFaculty());
+    final items = await RssFeedHelpers().getFeed(facultyRssUrl);
+    //request data for faculty (with dio)
+
     setState(() {
       _feedItems = items;
     });
+  }
+
+  Future<String> _getCurrentFacultyFeedUrl(String facultyId) async {
+    Faculty faculty = await FacultyService().getFacultyById(facultyId);
+    if (faculty.feeds.length == 0)
+      return "";
+
+    return faculty.feeds[0].rssUrl;
   }
 
   @override
@@ -47,7 +64,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget _appBarView() => AppBar(
         title: Text("News-Feed"),
         actions: <Widget>[
-          MyPopupMenu(),
+          MyPopupMenu(updateFeed: _loadFeedItems),
         ],
       );
 
@@ -61,36 +78,45 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 }
 
 class MyPopupMenu extends StatelessWidget {
+  final VoidCallback updateFeed;
+
+  MyPopupMenu({this.updateFeed});
+
+  void _updateConfig(String value, Config config) {
+    config.setSelectedFaculty(value);
+    updateFeed();
+  }
+
   @override
   Widget build(BuildContext context) {
+    Config config = Provider.of<Config>(context, listen: false);
+
     return PopupMenuButton<faculties>(
       onSelected: (faculties option) {
         switch (option) {
           case faculties.ANK:
-            // ...handle hurricane option
-
+            _updateConfig("ANK", config);
             break;
           case faculties.ARC:
-            // ...handle hurricane option
+            _updateConfig("ARC", config);
             break;
           case faculties.BAU:
-            // ...handle hurricane option
+            _updateConfig("BAU", config);
             break;
           case faculties.BW:
-            // ...handle hurricane option
+            _updateConfig("BW", config);
             break;
           case faculties.EI:
-            // ...handle hurricane option
+            _updateConfig("EI", config);
             break;
           case faculties.MB:
-            // ...handle hurricane option
+            _updateConfig("MB", config);
             break;
           case faculties.ASG:
-            // ...handle hurricane option
+            _updateConfig("ASG", config);
             break;
           case faculties.IM:
-            // ...handle hurricane option
-
+            _updateConfig("IM", config);
             break;
         }
         print(option.toString());
