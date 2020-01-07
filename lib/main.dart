@@ -23,6 +23,7 @@ class OthApp extends StatelessWidget {
           home: HomeScreen(),
           routes: {
             HomeScreen.routeName: (ctx) => HomeScreen(),
+            MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
           },
         ),
     );
@@ -113,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     _buildNavButton(
                       ImageIcon(AssetImage("assets/icons/mensa.png")),
                       "MENSA PLAN",
-                      () { /* Todo: Push mensa plan screen */ },
+                      () { Navigator.pushNamed(context, MensaOverviewScreen.routeName); },
                     ),
                   ],
                 ),
