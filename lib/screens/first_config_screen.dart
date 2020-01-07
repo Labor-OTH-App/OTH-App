@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/config.dart';
+import '../widgets/faculty_selection.dart';
+import '../main.dart';
+
+
+class FirstConfigScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    var deviceWidth = MediaQuery.of(context).size.width;
+
+    return Scaffold(
+      body: Container(
+        margin: EdgeInsets.only(top: 40),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Image.asset(
+              "assets/images/othr_logo.png",
+              height: 250,
+              width: 250,
+            ),
+            Container(
+              width: deviceWidth * 0.7,
+              child: FacultySelection(),
+              margin: EdgeInsets.symmetric(vertical: 45),
+            ),
+            Consumer<Config>(
+              builder: (ctx, config, _) => Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Theme.of(context).accentColor,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black26,
+                          offset: new Offset(0.0, 5.0),
+                          blurRadius: 5.0,
+                        ),
+                      ],
+                    ),
+                    height: 65,
+                    width: 65,
+                    child: IconButton(
+                      icon: Image.asset("assets/icons/enter.png"),
+                      iconSize: 35,
+                      onPressed: () {
+                        config.storeConfigData();
+                        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
