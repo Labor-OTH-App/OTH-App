@@ -74,14 +74,28 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<Canteen>>(
-      future: futureCanteens,
-      builder: (context, snapshot) {
-        if (snapshot.hasData) {
-          return createOnlineWidget(snapshot.data);
-        } else {
-          return createOfflineWidget();
-        }
-      },
+        future: futureCanteens,
+        builder: (context, snapshot) {
+          return Scaffold(
+              appBar: _getAppBar(),
+              body: snapshot.hasData
+                  ? createOnlineWidget(snapshot.data)
+                  : createOfflineWidget());
+        });
+  }
+
+  AppBar _getAppBar() {
+    return AppBar(
+      title: Center(child: Text("MENSAPLAN")),
+      actions: <Widget>[
+        IconButton(
+          icon: const Icon(Icons.info),
+          tooltip: 'Allergene',
+          onPressed: () {
+            // Todo: open popup with allergene
+          },
+        )
+      ],
     );
   }
 
