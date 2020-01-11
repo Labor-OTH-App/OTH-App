@@ -88,15 +88,39 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     return AppBar(
       title: Center(child: Text("MENSAPLAN")),
       actions: <Widget>[
-        IconButton(
+        PopupMenuButton(
           icon: const Icon(Icons.info),
           tooltip: 'Allergene',
-          onPressed: () {
-            // Todo: open popup with allergene
-          },
+          itemBuilder: (BuildContext context) => _getFoodIngredients(),
         )
       ],
     );
+  }
+
+  List<PopupMenuItem> _getFoodIngredients() {
+    var ingredients = [
+      Ingredient("Schwein", Icon(Icons.map)),
+      Ingredient("Rind", Icon(Icons.map)),
+      Ingredient("Geflügel", Icon(Icons.map)),
+      Ingredient("Meerestier", Icon(Icons.map)),
+      Ingredient("Vegetarisch", Icon(Icons.map)),
+      Ingredient("Vegean", Icon(Icons.map)),
+    ];
+
+    return ingredients
+        .map((ingredient) => PopupMenuItem(
+              child: Row(children: <Widget>[
+                Container(
+                    margin: EdgeInsets.only(right: 8),
+                    child: IconTheme(
+                      data: IconThemeData(color: Colors.black),
+                      child: ingredient.icon,
+                    )),
+                Text(ingredient.name, style: TextStyle(color: Colors.black))
+              ]),
+              enabled: false,
+            ))
+        .toList();
   }
 
   Widget createOfflineWidget() {

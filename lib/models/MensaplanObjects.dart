@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class CanteenDTO {
   final int id;
   final String name;
@@ -16,6 +18,12 @@ class CanteenDTO {
   }
 }
 
+class Ingredient {
+  final String name;
+  final Icon icon;
+
+  Ingredient(this.name, this.icon);
+}
 
 class Canteen {
   final int id;
