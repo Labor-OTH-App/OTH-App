@@ -104,7 +104,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       Ingredient("Geflügel", Icon(Icons.map)),
       Ingredient("Meerestier", Icon(Icons.map)),
       Ingredient("Vegetarisch", Icon(Icons.map)),
-      Ingredient("Vegean", Icon(Icons.map)),
+      Ingredient("Vegan", Icon(Icons.map)),
     ];
 
     return ingredients
