@@ -89,8 +89,8 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       title: Center(child: Text("MENSAPLAN")),
       actions: <Widget>[
         PopupMenuButton(
-          icon: const Icon(Icons.info),
-          tooltip: 'Allergene',
+          icon: const Icon(Icons.info_outline),
+          tooltip: 'Inhaltsstoffe',
           itemBuilder: (BuildContext context) => _getFoodIngredients(),
         )
       ],
@@ -99,12 +99,12 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   List<PopupMenuItem> _getFoodIngredients() {
     var ingredients = [
-      Ingredient("Schwein", Icon(Icons.map)),
-      Ingredient("Rind", Icon(Icons.map)),
-      Ingredient("Geflügel", Icon(Icons.map)),
-      Ingredient("Meerestier", Icon(Icons.map)),
-      Ingredient("Vegetarisch", Icon(Icons.map)),
-      Ingredient("Vegan", Icon(Icons.map)),
+      Ingredient("Schwein", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/pig.png"))),
+      Ingredient("Rind", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/cow.png"))),
+      Ingredient("Geflügel", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"))),
+      Ingredient("Meerestier", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/fish.png"))),
+      Ingredient("Vegetarisch", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/leaf.png"))),
+      Ingredient("Vegan", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/leaf-1.png"))),
     ];
 
     return ingredients

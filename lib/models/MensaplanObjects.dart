@@ -20,7 +20,7 @@ class CanteenDTO {
 
 class Ingredient {
   final String name;
-  final Icon icon;
+  final ImageIcon icon;
 
   Ingredient(this.name, this.icon);
 }
