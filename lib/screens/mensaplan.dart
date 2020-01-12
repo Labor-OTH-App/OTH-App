@@ -20,6 +20,8 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   Future<List<Canteen>> futureCanteens;
   Canteen selectedCanteen;
   String selectedDate;
+  PageController foodListController = PageController();
+
 
   @override
   void initState() {
@@ -29,6 +31,11 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       selectedCanteen = canteens.first;
     }).then((_) {
       selectedDate = _getFirstDateOrNull();
+    });
+    foodListController.addListener(() {
+      setState(() {
+        selectedDate = selectedCanteen.dates[foodListController.page.toInt()];
+      });
     });
   }
 
@@ -46,6 +53,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
           selectedCanteen = canteen;
           if (!selectedCanteen.dates.contains(selectedDate)) {
             selectedDate = _getLastDateOrNull();
+            if (selectedDate != null) {
+              foodListController.jumpToPage(selectedCanteen.dates.indexOf(selectedDate));
+            }
           }
         });
       },
@@ -65,6 +75,8 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       onChanged: (String date) {
         setState(() {
           selectedDate = date;
+          var indexOfDate = selectedCanteen.dates.indexOf(selectedDate);
+          foodListController.jumpToPage(indexOfDate);
         });
       },
       value: selectedDate,
@@ -155,31 +167,39 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   Widget getFoodList() {
     if (selectedDate != null && selectedCanteen != null) {
-      return FutureBuilder<List<Food>>(
-        future: _mensaplanHelper.fetchFood(selectedCanteen.id, selectedDate),
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return GroupedListView<Food, String>(
-              elements: snapshot.data,
-              groupBy: (element) => element.category,
-              groupSeparatorBuilder: (element) => Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Text(
-                    element,
-                    style: Theme.of(context).textTheme.subtitle,
-                  )),
-              itemBuilder: (context, element) => ListTile(
-                title: Text(element.name),
-                subtitle: Text(element.ingredients.toSet().toString()),
+      return PageView.builder(
+          controller: foodListController,
+          itemCount: selectedCanteen.dates.length,
+          itemBuilder: (context, position) {
+            return Container(
+              child: FutureBuilder<List<Food>>(
+                future: _mensaplanHelper.fetchFood(
+                    selectedCanteen.id, selectedDate),
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    return GroupedListView<Food, String>(
+                      elements: snapshot.data,
+                      groupBy: (element) => element.category,
+                      groupSeparatorBuilder: (element) => Padding(
+                          padding: EdgeInsets.all(16),
+                          child: Text(
+                            element,
+                            style: Theme.of(context).textTheme.subtitle,
+                          )),
+                      itemBuilder: (context, element) => ListTile(
+                        title: Text(element.name),
+                        subtitle: Text(element.ingredients.toSet().toString()),
+                      ),
+                    );
+                  } else {
+                    return Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+                },
               ),
             );
-          } else {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
-          }
-        },
-      );
+          });
     } else {
       return Text("Keine Daten verfügbar");
     }
