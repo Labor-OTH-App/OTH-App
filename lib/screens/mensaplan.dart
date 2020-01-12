@@ -188,7 +188,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                           )),
                       itemBuilder: (context, element) => ListTile(
                         title: Text(element.name),
-                        subtitle: Text(element.ingredients.toSet().toString()),
+                        subtitle: formatAllergens(element.ingredients.toSet()),
+                        trailing: ImageIcon(AssetImage(
+                            "assets/icons/mensaplan_ingredients/pig.png")),
                       ),
                     );
                   } else {
@@ -221,5 +223,26 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     } else {
       return null;
     }
+  }
+
+  bool isAllergen(String allergen) {
+    var nonAllergens = [
+      "vegetarisch", "vegan",
+      "Geflügel", "Schweinefleisch", "Rindfleisch", "Fisch",
+      "Alkohol"];
+    return !nonAllergens.contains(allergen);
+  }
+
+  Text formatAllergens(Set<String> allergens) {
+    var formattedAllergens = "";
+    for (var allergen in allergens) {
+      if (isAllergen(allergen)) {
+        if (formattedAllergens.isEmpty) {
+          formattedAllergens = "A: ";
+        }
+        formattedAllergens = formattedAllergens + " " + allergen;
+      }
+    }
+    return Text(formattedAllergens);
   }
 }
