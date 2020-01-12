@@ -111,12 +111,15 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   List<PopupMenuItem> _getFoodIngredients() {
     var ingredients = [
-      Ingredient("Schwein", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/pig.png"))),
-      Ingredient("Rind", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/cow.png"))),
-      Ingredient("Geflügel", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"))),
-      Ingredient("Meerestier", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/fish.png"))),
-      Ingredient("Vegetarisch", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/leaf.png"))),
-      Ingredient("Vegan", ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/leaf-1.png"))),
+      Ingredient("Schwein", getIconFor("Schweinefleisch")),
+      Ingredient("Rind", getIconFor("Rindfleisch")),
+      Ingredient("Geflügel", getIconFor("Geflügel")),
+      //Ingredient("Alkohol", getIconFor("Alkohol")),
+      //Ingredient("Lamm", getIconFor("Lamm")),
+      //Ingredient("Wild", getIconFor("Wild")),
+      Ingredient("Meerestier", getIconFor("Fisch")),
+      Ingredient("Vegetarisch", getIconFor("vegetarisch")),
+      Ingredient("Vegan", getIconFor("vegan")),
     ];
 
     return ingredients
@@ -225,12 +228,46 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     }
   }
 
+  /**
+   * An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
+   */
   bool isAllergen(String allergen) {
     var nonAllergens = [
-      "vegetarisch", "vegan",
-      "Geflügel", "Schweinefleisch", "Rindfleisch", "Fisch",
-      "Alkohol"];
+      "vegetarisch",
+      "vegan",
+      "Geflügel",
+      "Schweinefleisch",
+      "Rindfleisch",
+      "Fisch",
+      "Alkohol"
+    ];
     return !nonAllergens.contains(allergen);
+  }
+
+  ImageIcon getIconFor(String name) {
+    switch (name) {
+      case "Rindfleisch":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/cow.png"));
+      case "Schweinefleisch":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/pig.png"));
+      case "Geflügel":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+      //case "Alkohol": return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+      //case "Lamm": return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+      //case "Wild": return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+      case "Fisch":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/fish.png"));
+      case "vegetarisch":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/leaf.png"));
+      case "vegan":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/leaf-1.png"));
+    }
   }
 
   Text formatAllergens(Set<String> allergens) {
