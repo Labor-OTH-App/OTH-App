@@ -5,13 +5,13 @@ import 'package:oth_app/models/MensaplanObjects.dart';
 
 class MensaplanHelper {
   final List<int> _canteenIds = [
-    314, // Cafeteria Prüfening
-    300, // OTH Regensburg abends
     195, // OTH Regensburg
-    319, // Cafeteria Sport Regensburg
+    300, // OTH Regensburg abends
+    314, // Cafeteria Prüfening
+    194, // Mensa Uni Regensburg
     316, // Cafeteria Chemie Regensburg
     315, // Cafeteria Philosophie-Theologie Regensburg
-    194, // Mensa Uni Regensburg
+    319, // Cafeteria Sport Regensburg
   ];
   Canteen _firstCanteen;
 
