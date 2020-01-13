@@ -63,23 +63,63 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     );
   }
 
-  DropdownButton<String> getDateDropdown() {
-    return DropdownButton<String>(
-      hint: Text("Datum:"),
-      items: selectedCanteen.dates.map((c) {
-        return new DropdownMenuItem<String>(
-          value: c,
-          child: new Text(formatDate(c)),
-        );
-      }).toList(),
-      onChanged: (String date) {
-        setState(() {
-          selectedDate = date;
-          var indexOfDate = selectedCanteen.dates.indexOf(selectedDate);
-          foodListController.jumpToPage(indexOfDate);
-        });
-      },
-      value: selectedDate,
+  Widget getDateDropdown() {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8.0),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor,
+            borderRadius: BorderRadius.all(Radius.circular(8))),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            IconButton(
+                icon: Icon(
+                  Icons.arrow_back_ios,
+                  color: Colors.white,
+                ),
+                color: Theme.of(context).primaryColor,
+                onPressed: () {
+                  setState(() {
+                    var dates = selectedCanteen.dates;
+                    var currentPage = foodListController.page.toInt();
+                    if (currentPage > 0) {
+                      selectedDate = dates[currentPage - 1];
+                      foodListController.jumpToPage(currentPage - 1);
+                    }
+                  });
+                }),
+            Expanded(
+              child: Text(
+                  formatDate(selectedDate),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: Colors.white,
+                      letterSpacing: 1.5,
+                      fontSize: 18,
+                      fontWeight: FontWeight.normal),
+                ),
+            ),
+            IconButton(
+              icon: Icon(
+                Icons.arrow_forward_ios,
+                color: Colors.white,
+              ),
+              color: Theme.of(context).primaryColor,
+              onPressed: () {
+                setState(() {
+                  var dates = selectedCanteen.dates;
+                  var currentPage = foodListController.page.toInt();
+                  if (currentPage + 1 < dates.length) {
+                    selectedDate = dates[currentPage + 1];
+                    foodListController.jumpToPage(currentPage + 1);
+                  }
+                });
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 
