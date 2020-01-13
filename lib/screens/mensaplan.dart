@@ -192,8 +192,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                       itemBuilder: (context, element) => ListTile(
                         title: Text(element.name),
                         subtitle: formatAllergens(element.ingredients.toSet()),
-                        trailing: ImageIcon(AssetImage(
-                            "assets/icons/mensaplan_ingredients/pig.png")),
+                        trailing: getTrailingOfFood(element),
                       ),
                     );
                   } else {
@@ -281,5 +280,33 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       }
     }
     return Text(formattedAllergens);
+  }
+
+  Widget getTrailingOfFood(Food food) {
+    return Column(
+      children: <Widget>[
+        formatFoodPrice(food.foodPrice.student),
+        Row(
+          children: getIngredientIconsFor(food),
+          mainAxisSize: MainAxisSize.min,
+        )
+      ],
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    );
+  }
+
+  List<ImageIcon> getIngredientIconsFor(Food food) {
+    var icons = <ImageIcon>[];
+    for (var ingredient in food.ingredients.toSet()) {
+      if (!isAllergen(ingredient)) {
+        icons.add(getIconFor(ingredient));
+      }
+    }
+    return icons;
+  }
+
+  Text formatFoodPrice(double student) {
+    var price = student.toString();
+    return Text(price + "0€");
   }
 }
