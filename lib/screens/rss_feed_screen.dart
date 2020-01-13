@@ -5,18 +5,11 @@ import 'package:oth_app/models/feed_item.dart';
 import 'package:oth_app/services/faculty_service.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
 import 'package:oth_app/providers/config.dart';
-import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:provider/provider.dart';
 import 'package:dio/dio.dart';
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
-
-  /*
-  final String rssFeedUrl;
-  RssFeedScreen({this.rssFeedUrl});
-   */
-
 
   @override
   _RssFeedScreenState createState() => _RssFeedScreenState();
@@ -29,17 +22,15 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   @override
   void initState() {
     config = Provider.of<Config>(context, listen: false);
-
     _loadFeedItems();
-
     super.initState();
   }
 
   void _loadFeedItems() async {
-    String facultyRssUrl = await _getCurrentFacultyFeedUrl(config.getSelectedFaculty());
+    String facultyRssUrl =
+        await _getCurrentFacultyFeedUrl(config.getSelectedFaculty());
     final items = await RssFeedHelpers().getFeed(facultyRssUrl);
     //request data for faculty (with dio)
-
     setState(() {
       _feedItems = items;
     });
@@ -47,8 +38,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   Future<String> _getCurrentFacultyFeedUrl(String facultyId) async {
     Faculty faculty = await FacultyService().getFacultyById(facultyId);
-    if (faculty.feeds.length == 0)
-      return "";
+    if (faculty.feeds.length == 0) return "";
 
     return faculty.feeds[0].rssUrl;
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/screens/feed_item_webview_screen.dart';
-import 'package:oth_app/widgets/rss_feed/rss_feed.dart';
+import 'package:oth_app/screens/rss_feed_screen.dart';
 import 'package:provider/provider.dart';
 import './screens/first_config_screen.dart';
 import './providers/config.dart';
