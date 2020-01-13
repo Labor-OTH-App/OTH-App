@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:oth_app/models/event.dart';
+import 'package:share/share.dart';
 
 class EventDetailScreen extends StatefulWidget {
   static const routeName = '/event-details';
@@ -145,7 +146,7 @@ class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
   final double minExtent;
   final double maxExtent;
   final Event event;
-  final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+  final _days = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
@@ -158,6 +159,10 @@ class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
             leading: IconButton(
               onPressed: () => Navigator.of(context).pop(),
               icon: Icon(Icons.arrow_back, color: Colors.white,),
+            ),
+            trailing: IconButton(
+              onPressed: () => _share(),
+              icon: Icon(Icons.share, color: Colors.white,),
             ),
           ),
           ListTile(
@@ -201,6 +206,18 @@ class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
 
   double titleOpacity(double shrinkOffset) {
     return 1.0 - max(0.0, shrinkOffset) / maxExtent;
+  }
+
+  Future<void> _share() {
+    return Share.share(''
+        '*Komm vorbei!*\n\n'
+        'Was?\n${event.name}\n\n'
+        'Wann?\n${_getEventTimespanFormatted()}\n\n'
+        'Wo?\n${event.location}\n\n'
+        'Wer?\n${event.organizer.name}\n\n\n'
+        'Mehr Infos unter _app deep link_\n'
+        'Geteilt über die OTH-App\n'
+        'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${event.name}');
   }
 
   @override
