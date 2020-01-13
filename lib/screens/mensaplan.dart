@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:grouped_list/grouped_list.dart';
+import "package:collection/collection.dart";
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/mensaplan_helper.dart';
 import 'package:oth_app/models/MensaplanObjects.dart';
@@ -22,7 +22,6 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   String selectedDate;
   PageController foodListController = PageController();
 
-
   @override
   void initState() {
     super.initState();
@@ -41,12 +40,18 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   DropdownButton<Canteen> getCanteenDropdown(List<Canteen> canteens) {
     return DropdownButton<Canteen>(
-      hint: Text("Ort:"),
       items: canteens.map((c) {
         return new DropdownMenuItem<Canteen>(
-          value: c,
-          child: new Text(c.name),
-        );
+            value: c,
+            child: new Text(
+              c.name,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: Colors.white,
+                  letterSpacing: 1.5,
+                  fontSize: 18,
+                  fontWeight: FontWeight.normal),
+            ));
       }).toList(),
       onChanged: (Canteen canteen) {
         setState(() {
@@ -54,12 +59,14 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
           if (!selectedCanteen.dates.contains(selectedDate)) {
             selectedDate = _getLastDateOrNull();
             if (selectedDate != null) {
-              foodListController.jumpToPage(selectedCanteen.dates.indexOf(selectedDate));
+              foodListController
+                  .jumpToPage(selectedCanteen.dates.indexOf(selectedDate));
             }
           }
         });
       },
       value: selectedCanteen,
+      style: TextStyle(fontSize: 15, color: Colors.white),
     );
   }
 
@@ -91,14 +98,14 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 }),
             Expanded(
               child: Text(
-                  formatDate(selectedDate),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: Colors.white,
-                      letterSpacing: 1.5,
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal),
-                ),
+                formatDate(selectedDate),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: Colors.white,
+                    letterSpacing: 1.5,
+                    fontSize: 18,
+                    fontWeight: FontWeight.normal),
+              ),
             ),
             IconButton(
               icon: Icon(
@@ -186,21 +193,25 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   Scaffold createOnlineWidget(List<Canteen> canteens) {
     return Scaffold(
-      appBar: AppBar(
-        actions: <Widget>[
-          Expanded(
-            flex: 1,
-            child: getCanteenDropdown(canteens),
-          ),
-          Expanded(
-            flex: 1,
-            //child: dates,
-            child: getDateDropdown(),
-          )
-        ],
-      ),
-      body: getFoodList(),
-    );
+        body: Column(
+      children: <Widget>[
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 8.0),
+          decoration: BoxDecoration(
+              color: Theme.of(context).primaryColor,
+              borderRadius: BorderRadius.all(Radius.circular(8))),
+          child: getCanteenDropdown(canteens),
+          margin: EdgeInsets.all(20.0),
+        ),
+        Container(
+          child: getDateDropdown(),
+          margin: EdgeInsets.all(20.0),
+        ),
+        Expanded(
+          child: getFoodList(),
+        )
+      ],
+    ));
   }
 
   String formatDate(String dateString) {
@@ -220,21 +231,12 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                     selectedCanteen.id, selectedDate),
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
-                    return GroupedListView<Food, String>(
-                      elements: snapshot.data,
-                      groupBy: (element) => element.category,
-                      groupSeparatorBuilder: (element) => Padding(
-                          padding: EdgeInsets.all(16),
-                          child: Text(
-                            element,
-                            style: Theme.of(context).textTheme.subtitle,
-                          )),
-                      itemBuilder: (context, element) => ListTile(
-                        title: Text(element.name),
-                        subtitle: formatAllergens(element.ingredients.toSet()),
-                        trailing: getTrailingOfFood(element),
-                      ),
-                    );
+                    return Container(
+                        margin: EdgeInsets.only(left: 8, right: 8),
+                        child: ListView(
+                          children: getFoodListWidgets(
+                              groupBy(snapshot.data, (val) => val.category)),
+                        ));
                   } else {
                     return Center(
                       child: CircularProgressIndicator(),
@@ -267,6 +269,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     }
   }
 
+// todo: add missing non allergens
   /**
    * An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
    */
@@ -294,9 +297,15 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       case "Geflügel":
         return ImageIcon(
             AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
-      //case "Alkohol": return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
-      //case "Lamm": return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
-      //case "Wild": return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+      case "Alkohol":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+      case "Lamm":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+      case "Wild":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
       case "Fisch":
         return ImageIcon(
             AssetImage("assets/icons/mensaplan_ingredients/fish.png"));
@@ -319,7 +328,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
         formattedAllergens = formattedAllergens + " " + allergen;
       }
     }
-    return Text(formattedAllergens);
+    return Text(formattedAllergens,
+        style: TextStyle(
+            color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal));
   }
 
   Widget getTrailingOfFood(Food food) {
@@ -348,5 +359,64 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   Text formatFoodPrice(double student) {
     var price = student.toString();
     return Text(price + "0€");
+  }
+
+  List<Widget> getFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
+    var widgetList = <Widget>[];
+    if (groupedFood.containsKey("Suppe")) {
+      widgetList.addAll(getFoodGroup("Suppe", groupedFood));
+    }
+    if (groupedFood.containsKey("Hauptgerichte")) {
+      widgetList.addAll(getFoodGroup("Hauptgerichte", groupedFood));
+    }
+    if (groupedFood.containsKey("Beilagen")) {
+      widgetList.addAll(getFoodGroup("Beilagen", groupedFood));
+    }
+    if (groupedFood.containsKey("Nachspeisen")) {
+      widgetList.addAll(getFoodGroup("Nachspeisen", groupedFood));
+    }
+    return widgetList;
+  }
+
+  List<Widget> getFoodGroup(String group, Map<dynamic, List<Food>> food) {
+    var widgetList = <Widget>[];
+    widgetList.add(Card(
+        child: Container(
+            decoration: BoxDecoration(
+              color: Colors.grey,
+              boxShadow: [
+                BoxShadow(
+                  blurRadius: 2.0,
+                )
+              ],
+            ),
+            child: Text(group,
+                //style: Theme.of(context).textTheme.subtitle,
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                    fontWeight: FontWeight.normal)))));
+    for (var food in food[group]) {
+      var card = Card(
+        child: Container(
+          decoration: new BoxDecoration(
+            color: Colors.white,
+            ),
+          child: ListTile(
+            title: Text(food.name,
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                    fontWeight: FontWeight.normal)),
+            subtitle: formatAllergens(food.ingredients.toSet()),
+            trailing: getTrailingOfFood(food),
+            contentPadding:
+                EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+          ),
+        ),
+      );
+      widgetList.add(card);
+    }
+    return widgetList;
   }
 }
