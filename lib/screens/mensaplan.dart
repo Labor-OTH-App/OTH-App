@@ -41,17 +41,18 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   DropdownButton<Canteen> getCanteenDropdown(List<Canteen> canteens) {
     return DropdownButton<Canteen>(
       items: canteens.map((c) {
-        return new DropdownMenuItem<Canteen>(
-            value: c,
-            child: new Text(
-              c.name,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: Colors.white,
-                  letterSpacing: 1.5,
-                  fontSize: 18,
-                  fontWeight: FontWeight.normal),
-            ));
+        return DropdownMenuItem<Canteen>(
+          value: c,
+          child: Text(
+            c.name,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: Colors.white,
+                letterSpacing: 1.5,
+                fontSize: 18,
+                fontWeight: FontWeight.normal),
+          ),
+        );
       }).toList(),
       onChanged: (Canteen canteen) {
         setState(() {
@@ -161,10 +162,16 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       Ingredient("Schwein", getIconFor("Schweinefleisch")),
       Ingredient("Rind", getIconFor("Rindfleisch")),
       Ingredient("Geflügel", getIconFor("Geflügel")),
-      //Ingredient("Alkohol", getIconFor("Alkohol")),
-      //Ingredient("Lamm", getIconFor("Lamm")),
-      //Ingredient("Wild", getIconFor("Wild")),
+      Ingredient("Lamm", getIconFor("Lamm")),
+      Ingredient("Wild", getIconFor("Wild")),
       Ingredient("Meerestier", getIconFor("Fisch")),
+      Ingredient("Alkohol", getIconFor("Alkohol")),
+      Ingredient("Mensa Vital", getIconFor("Mensa Vital")),
+      Ingredient("Aktionsgericht", getIconFor("Aktionsgericht")),
+      Ingredient(
+          "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
+          getIconFor(
+              "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen")),
       Ingredient("Vegetarisch", getIconFor("vegetarisch")),
       Ingredient("Vegan", getIconFor("vegan")),
     ];
@@ -178,7 +185,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                       data: IconThemeData(color: Colors.black),
                       child: ingredient.icon,
                     )),
-                Text(ingredient.name, style: TextStyle(color: Colors.black))
+                Expanded(
+                    child: Text(ingredient.name,
+                        style: TextStyle(color: Colors.black)))
               ]),
               enabled: false,
             ))
@@ -201,11 +210,11 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
               color: Theme.of(context).primaryColor,
               borderRadius: BorderRadius.all(Radius.circular(8))),
           child: getCanteenDropdown(canteens),
-          margin: EdgeInsets.all(20.0),
+          margin: EdgeInsets.only(top: 10.0, right: 8.0, left: 8.0),
         ),
         Container(
           child: getDateDropdown(),
-          margin: EdgeInsets.all(20.0),
+          margin: EdgeInsets.only(top: 10.0, right: 8.0, left: 8.0),
         ),
         Expanded(
           child: getFoodList(),
@@ -275,13 +284,18 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
    */
   bool isAllergen(String allergen) {
     var nonAllergens = [
-      "vegetarisch",
-      "vegan",
       "Geflügel",
       "Schweinefleisch",
       "Rindfleisch",
+      //Todo: Lamm + Wild
+      "Mensa Vital",
       "Fisch",
       "Alkohol"
+          "Mensa Vital",
+      "Aktionsgericht", // todo: schreibt man das so?
+      "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
+      "vegetarisch",
+      "vegan",
     ];
     return !nonAllergens.contains(allergen);
   }
@@ -299,16 +313,27 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
             AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
       case "Alkohol":
         return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+            AssetImage("assets/icons/mensaplan_ingredients/alcohol.png"));
       case "Lamm":
         return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+            AssetImage("assets/icons/mensaplan_ingredients/lamb.png"));
       case "Wild":
         return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
+            AssetImage("assets/icons/mensaplan_ingredients/deer.png"));
       case "Fisch":
         return ImageIcon(
             AssetImage("assets/icons/mensaplan_ingredients/fish.png"));
+
+      case "Mensa Vital":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/vital.png"));
+      case "Aktionsgericht":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/action.png"));
+      case "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/bio.png"));
+
       case "vegetarisch":
         return ImageIcon(
             AssetImage("assets/icons/mensaplan_ingredients/leaf.png"));
@@ -401,7 +426,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
         child: Container(
           decoration: new BoxDecoration(
             color: Colors.white,
-            ),
+          ),
           child: ListTile(
             title: Text(food.name,
                 style: TextStyle(

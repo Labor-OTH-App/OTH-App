@@ -59,6 +59,12 @@ flutter:
     - assets/icons/mensaplan_ingredients/info.png
     - assets/icons/mensaplan_ingredients/leaf.png
     - assets/icons/mensaplan_ingredients/leaf-1.png
+    - assets/icons/mensaplan_ingredients/action.png
+    - assets/icons/mensaplan_ingredients/alcohol.png
+    - assets/icons/mensaplan_ingredients/bio.png
+    - assets/icons/mensaplan_ingredients/deer.png
+    - assets/icons/mensaplan_ingredients/lamb.png
+    - assets/icons/mensaplan_ingredients/vital.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
