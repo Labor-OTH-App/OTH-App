@@ -30,6 +30,12 @@ class SettingsScreen extends StatelessWidget {
                 trailing: Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).pushNamed(CopyrightScreen.routeName),
               ),
+              Divider(color: Colors.black26,),
+              ListTile(
+                title: Text("Lizenzen"),
+                trailing: Icon(Icons.chevron_right),
+                onTap: () => showLicensePage(context: context, applicationName: "OTH App", applicationVersion: "1.0"),
+              ),
             ],
           ),
         ),
