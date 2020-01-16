@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import "package:collection/collection.dart";
@@ -38,36 +40,45 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     });
   }
 
-  DropdownButton<Canteen> getCanteenDropdown(List<Canteen> canteens) {
-    return DropdownButton<Canteen>(
-      items: canteens.map((c) {
-        return DropdownMenuItem<Canteen>(
-          value: c,
-          child: Text(
-            c.name,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                color: Colors.white,
-                letterSpacing: 1.5,
-                fontSize: 18,
-                fontWeight: FontWeight.normal),
-          ),
-        );
-      }).toList(),
-      onChanged: (Canteen canteen) {
-        setState(() {
-          selectedCanteen = canteen;
-          if (!selectedCanteen.dates.contains(selectedDate)) {
-            selectedDate = _getLastDateOrNull();
-            if (selectedDate != null) {
-              foodListController
-                  .jumpToPage(selectedCanteen.dates.indexOf(selectedDate));
-            }
-          }
-        });
-      },
-      value: selectedCanteen,
-      style: TextStyle(fontSize: 15, color: Colors.white),
+  Widget getCanteenDropdown(List<Canteen> canteens) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8.0),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor,
+            borderRadius: BorderRadius.all(Radius.circular(8))),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                selectedCanteen.name,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: Colors.white,
+                    letterSpacing: 1.5,
+                    fontSize: 18,
+                    fontWeight: FontWeight.normal),
+              ),
+            ),
+            PopupMenuButton<Canteen>(
+              icon: Transform.rotate(
+                  angle: 90 * pi / 180,
+                  child: IconButton(
+                    icon: Icon(
+                      Icons.arrow_forward_ios,
+                      color: Colors.white,
+                    ),
+                    onPressed: null,
+                  )),
+              itemBuilder: (BuildContext context) =>
+                  _getCanteenPopupItems(canteens),
+              onSelected: _select,
+              initialValue: selectedCanteen,
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -205,16 +216,12 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
         body: Column(
       children: <Widget>[
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 8.0),
-          decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor,
-              borderRadius: BorderRadius.all(Radius.circular(8))),
           child: getCanteenDropdown(canteens),
-          margin: EdgeInsets.only(top: 10.0, right: 8.0, left: 8.0),
+          margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
         ),
         Container(
           child: getDateDropdown(),
-          margin: EdgeInsets.only(top: 10.0, right: 8.0, left: 8.0),
+          margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
         ),
         Expanded(
           child: getFoodList(),
@@ -241,7 +248,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
                     return Container(
-                        margin: EdgeInsets.only(left: 8, right: 8),
+                        margin: EdgeInsets.only(left: 10, right: 10),
                         child: ListView(
                           children: getFoodListWidgets(
                               groupBy(snapshot.data, (val) => val.category)),
@@ -443,5 +450,27 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       widgetList.add(card);
     }
     return widgetList;
+  }
+
+  List<PopupMenuItem<Canteen>> _getCanteenPopupItems(List<Canteen> canteens) {
+    return canteens
+        .map((canteen) => PopupMenuItem<Canteen>(
+              value: canteen,
+              child: Text(canteen.name, style: TextStyle(color: Colors.black)),
+            ))
+        .toList();
+  }
+
+  void _select(Canteen canteen) {
+    setState(() {
+      selectedCanteen = canteen;
+      if (!selectedCanteen.dates.contains(selectedDate)) {
+        selectedDate = _getLastDateOrNull();
+        if (selectedDate != null) {
+          foodListController
+              .jumpToPage(selectedCanteen.dates.indexOf(selectedDate));
+        }
+      }
+    });
   }
 }
