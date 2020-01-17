@@ -10,7 +10,7 @@ class FacultyService {
     _dio = Dio();
 
     _dio.options = BaseOptions(
-      baseUrl: "http://im-vm-031.oth-regensburg.de/v1",
+      baseUrl: "https://im-vm-031.oth-regensburg.de/v1",
       contentType: ContentType.json.toString(),
       responseType: ResponseType.json,
       connectTimeout: 5000,
