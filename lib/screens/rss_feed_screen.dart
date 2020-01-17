@@ -80,8 +80,8 @@ class MyPopupMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Config config = Provider.of<Config>(context, listen: false);
-
     return PopupMenuButton<faculties>(
+      icon: const Icon(Icons.filter_list),
       onSelected: (faculties option) {
         switch (option) {
           case faculties.ANK:
