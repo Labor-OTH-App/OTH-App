@@ -378,8 +378,8 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     );
   }
 
-  List<ImageIcon> getIngredientIconsFor(Food food) {
-    var icons = <ImageIcon>[];
+  List<IconTheme> getIngredientIconsFor(Food food) {
+    var icons = <IconTheme>[];
     for (var ingredient in food.ingredients.toSet()) {
       if (!isAllergen(ingredient)) {
         icons.add(getIconFor(ingredient));
