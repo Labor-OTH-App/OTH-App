@@ -18,7 +18,7 @@ class FeedItemWidget extends StatelessWidget {
       child: ListTile(
         title: Text(
           feedItem.title,
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.normal),
+          style: TextStyle(fontSize: 20, color: Colors.black , fontWeight: FontWeight.normal),
         ),
         subtitle: Text(
           feedItem.description + " " + feedItem.date,
