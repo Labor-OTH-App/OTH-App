@@ -1,5 +1,5 @@
 import 'dart:math';
-
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import "package:collection/collection.dart";
@@ -232,7 +232,10 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   String formatDate(String dateString) {
     DateTime dateTime = DateTime.parse(dateString);
-    return DateFormat("E, d.M").format(dateTime);
+    initializeDateFormatting("de", null);
+    // var dateformat = new DateFormat.MEd("de");
+    var dateformat = new DateFormat.MMMMEEEEd("de");
+    return dateformat.format(dateTime);
   }
 
   Widget getFoodList() {
@@ -382,7 +385,11 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     var icons = <IconTheme>[];
     for (var ingredient in food.ingredients.toSet()) {
       if (!isAllergen(ingredient)) {
-        icons.add(getIconFor(ingredient));
+        var icon = getIconFor(ingredient);
+        icons.add(IconTheme(
+          data: IconThemeData(color: Colors.black),
+          child: icon,
+        ));
       }
     }
     return icons;
@@ -390,7 +397,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   Text formatFoodPrice(double student) {
     var price = student.toString();
-    return Text(price + "0€");
+    return Text(
+      price + "0€",
+    );
   }
 
   List<Widget> getFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
