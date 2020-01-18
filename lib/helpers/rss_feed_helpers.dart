@@ -11,7 +11,7 @@ class RssFeedHelpers {
     try {
       var request = await httpClient.getUrl(Uri.parse(rssFeedUrl));
       var response = await request.close();
-      if (response.statusCode == HttpStatus.OK) {
+      if (response.statusCode == HttpStatus.ok) {
         String rawOut = await response.transform(utf8.decoder).join();
         Iterable xmlOut = xml.parse(rawOut).findAllElements('item');
         xmlOut.map((node) => parseFeedItem(node)).forEach((a) => result.add(a));
@@ -32,7 +32,7 @@ class RssFeedHelpers {
     String description = xml.findElements('description').single.text;
     String link = xml.findElements('link').single.text;
     String dateRss = xml.findElements('pubDate').single.text;
-    String date = dateRss.substring(0, 22);
+    String date = dateRss.substring(5, 22);
 
     return new FeedItem(title, description, link, date);
   }

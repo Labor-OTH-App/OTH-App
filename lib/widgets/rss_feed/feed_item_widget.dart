@@ -15,19 +15,47 @@ class FeedItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: ListTile(
-        title: Text(
-          feedItem.title,
-          style: TextStyle(fontSize: 20, color: Colors.black , fontWeight: FontWeight.normal),
-        ),
-        subtitle: Text(
-          feedItem.description + " " + feedItem.date,
-          maxLines: 2, // Shows the lines of Text (for each FeedItem)
-        ),
-        isThreeLine: true,
-        onTap: () => _openFeedItem(context),
+      color: Colors.black,
+      child: Column(
+        children: <Widget>[
+          ListTile(
+            title: Text(
+              feedItem.title,
+              //maxLines: 2,
+              style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.white,
+                  fontWeight: FontWeight.normal),
+            ),
+            //isThreeLine: false,
+            onTap: () => _openFeedItem(context),
+          ),
+          Card(
+            child: Column(
+              children: <Widget>[
+                ListTile(
+                  title: Text(
+                    feedItem.description,
+                    maxLines: 5,
+                    style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.black,
+                        fontWeight: FontWeight.normal),
+                  ),
+                  subtitle: Text(
+                    feedItem.date,
+                    textAlign: TextAlign.right,
+                    style: TextStyle(
+                      color: Colors.black54,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
-      margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+      margin: EdgeInsets.only(top: 15.0, right: 10.0, left: 10.0),
     );
   }
 }

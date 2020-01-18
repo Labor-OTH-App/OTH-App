@@ -125,7 +125,9 @@ class MyPopupMenu extends StatelessWidget {
             child: Text('Bauingenieurwesen'),
             value: faculties.BAU,
           ),
-          PopupMenuItem(child: Text('Betriebswirtschaft'), value: faculties.BW),
+          PopupMenuItem(
+              child: Text('Betriebswirtschaft'),
+              value: faculties.BW),
           PopupMenuItem(
             child: Text('Elektro und Informationstechnik'),
             value: faculties.EI,
