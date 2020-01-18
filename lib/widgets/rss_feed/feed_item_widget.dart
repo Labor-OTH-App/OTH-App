@@ -49,6 +49,7 @@ class FeedItemWidget extends StatelessWidget {
                       color: Colors.black54,
                     ),
                   ),
+                  onTap: () => _openFeedItem(context),
                 ),
               ],
             ),

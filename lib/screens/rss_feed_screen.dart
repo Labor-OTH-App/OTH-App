@@ -91,7 +91,7 @@ class MyPopupMenu extends StatelessWidget {
             _updateConfig("ARC", config);
             break;
           case faculties.BAU:
-            _updateConfig("BAU", config);
+            //_updateConfig("BAU", config);
             break;
           case faculties.BW:
             _updateConfig("BW", config);
@@ -103,7 +103,7 @@ class MyPopupMenu extends StatelessWidget {
             _updateConfig("MB", config);
             break;
           case faculties.ASG:
-            _updateConfig("ASG", config);
+            //_updateConfig("ASG", config);
             break;
           case faculties.IM:
             _updateConfig("IM", config);
