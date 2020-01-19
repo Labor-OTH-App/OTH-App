@@ -30,10 +30,29 @@ class RssFeedHelpers {
   FeedItem parseFeedItem(xml.XmlElement xml) {
     String title = xml.findElements('title').single.text;
     String description = xml.findElements('description').single.text;
+    String contentEncoded = xml.findElements('content:encoded').single.text;
     String link = xml.findElements('link').single.text;
     String dateRss = xml.findElements('pubDate').single.text;
     String date = dateRss.substring(5, 22);
 
-    return new FeedItem(title, description, link, date);
+    String content = contentEncoded;
+
+    content = content.replaceAll("</p>", "");
+    content = content.replaceAll("<p>", "");
+    content = content.replaceAll("&nbsp;", "");
+    content = content.replaceAll("--&gt;", "");
+    content = content.replaceAll("href=", "");
+    content = content.replaceAll("<a", "");
+    content = content.replaceAll("</a>", "");
+    content = content.replaceAll("<a>", "");
+    content = content.replaceAll("href=", "");
+    content = content.replaceAll("&quot;", "");
+    content = content.replaceAll("target=", "");
+    content = content.replaceAll("_blank", "");
+    content = content.replaceAll("<br />", "");
+    content = content.replaceAll("<strong>", "");
+    content = content.replaceAll("</strong>", "");
+
+    return new FeedItem(title, description, link, date, content);
   }
 }

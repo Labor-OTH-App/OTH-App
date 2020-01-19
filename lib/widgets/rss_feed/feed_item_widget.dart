@@ -21,7 +21,8 @@ class FeedItemWidget extends StatelessWidget {
           ListTile(
             title: Text(
               feedItem.title,
-              //maxLines: 2,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                   fontSize: 18,
                   color: Colors.white,
@@ -35,8 +36,9 @@ class FeedItemWidget extends StatelessWidget {
               children: <Widget>[
                 ListTile(
                   title: Text(
-                    feedItem.description,
-                    maxLines: 5,
+                    feedItem.description + feedItem.content,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                         fontSize: 14,
                         color: Colors.black,

@@ -3,6 +3,7 @@ class FeedItem {
   String description;
   String link;
   String date;
+  String content;
 
-  FeedItem(this.title, this.description, this.link, this.date);
+  FeedItem(this.title, this.description, this.link, this.date, this.content);
 }
