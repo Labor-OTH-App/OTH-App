@@ -114,7 +114,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                     var currentPage = foodListController.page.toInt();
                     if (currentPage > 0) {
                       selectedDate = dates[currentPage - 1];
-                      foodListController.jumpToPage(currentPage - 1);
+                      foodListController.previousPage(
+                          duration: Duration(milliseconds: 250),
+                          curve: Curves.ease);
                     }
                   });
                 }),
@@ -141,7 +143,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                   var currentPage = foodListController.page.toInt();
                   if (currentPage + 1 < dates.length) {
                     selectedDate = dates[currentPage + 1];
-                    foodListController.jumpToPage(currentPage + 1);
+                    foodListController.nextPage(
+                        duration: Duration(milliseconds: 250),
+                        curve: Curves.ease);
                   }
                 });
               },
