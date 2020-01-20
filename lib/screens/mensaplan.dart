@@ -193,12 +193,12 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 Container(
                     margin: EdgeInsets.only(right: 8),
                     child: IconTheme(
-                      data: IconThemeData(color: Colors.black),
+                      data: IconThemeData(color: Theme.of(context).primaryColor),
                       child: ingredient.icon,
                     )),
                 Expanded(
                     child: Text(ingredient.name,
-                        style: TextStyle(color: Colors.black)))
+                        style: TextStyle(color: Theme.of(context).primaryColor)))
               ]),
               enabled: false,
             ))
@@ -387,7 +387,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       if (!isAllergen(ingredient)) {
         var icon = getIconFor(ingredient);
         icons.add(IconTheme(
-          data: IconThemeData(color: Colors.black),
+          data: IconThemeData(color: Theme.of(context).primaryColor),
           child: icon,
         ));
       }
@@ -434,7 +434,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
             child: Text(group,
                 //style: Theme.of(context).textTheme.subtitle,
                 style: TextStyle(
-                    color: Colors.black,
+                    color: Theme.of(context).primaryColor,
                     fontSize: 16,
                     fontWeight: FontWeight.normal)))));
     for (var food in food[group]) {
@@ -446,7 +446,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
           child: ListTile(
             title: Text(food.name,
                 style: TextStyle(
-                    color: Colors.black,
+                    color: Theme.of(context).primaryColor,
                     fontSize: 16,
                     fontWeight: FontWeight.normal)),
             subtitle: formatAllergens(food.ingredients.toSet()),
@@ -465,7 +465,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     return canteens
         .map((canteen) => PopupMenuItem<Canteen>(
               value: canteen,
-              child: Text(canteen.name, style: TextStyle(color: Colors.black)),
+              child: Text(canteen.name, style: TextStyle(color: Theme.of(context).primaryColor)),
             ))
         .toList();
   }
