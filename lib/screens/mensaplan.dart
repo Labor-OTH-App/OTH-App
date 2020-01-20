@@ -21,7 +21,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   Future<List<Canteen>> futureCanteens;
   Canteen selectedCanteen;
-  String selectedDate;
+  OpeningDate selectedDate;
   PageController foodListController = PageController();
 
   @override
@@ -30,12 +30,22 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     futureCanteens = _mensaplanHelper.fetchCanteens();
     futureCanteens.then((canteens) {
       selectedCanteen = canteens.first;
+      var openingDates = _mensaplanHelper.getOpeningDates();
+      for (var canteen in canteens) {
+        var canteenDates = canteen.dates.map((e) => DateTime.parse(e.date));
+        for (var date in openingDates) {
+          if (!canteenDates.contains(date)) {
+            addDateOnRightPosition(canteen, date);
+          }
+        }
+      }
     }).then((_) {
       selectedDate = _getFirstDateOrNull();
     });
     foodListController.addListener(() {
       setState(() {
-        selectedDate = selectedCanteen.dates[foodListController.page.toInt()];
+        var indexOfDate = selectedCanteen.dates.map((e) => e.date).toList().indexOf(selectedDate.date);
+        selectedDate = selectedCanteen.dates[indexOfDate];
       });
     });
   }
@@ -110,7 +120,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 }),
             Expanded(
               child: Text(
-                formatDate(selectedDate),
+                formatDate(selectedDate.date),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     color: Colors.white,
@@ -193,12 +203,14 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 Container(
                     margin: EdgeInsets.only(right: 8),
                     child: IconTheme(
-                      data: IconThemeData(color: Theme.of(context).primaryColor),
+                      data:
+                          IconThemeData(color: Theme.of(context).primaryColor),
                       child: ingredient.icon,
                     )),
                 Expanded(
                     child: Text(ingredient.name,
-                        style: TextStyle(color: Theme.of(context).primaryColor)))
+                        style:
+                            TextStyle(color: Theme.of(context).primaryColor)))
               ]),
               enabled: false,
             ))
@@ -257,9 +269,14 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                               groupBy(snapshot.data, (val) => val.category)),
                         ));
                   } else {
-                    return Center(
-                      child: CircularProgressIndicator(),
-                    );
+                    if (selectedDate.closed) {
+                      return Center(
+                          child: new Text("Mensaplan (noch) nicht verfügbar",));
+                    } else {
+                      return Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
                   }
                 },
               ),
@@ -270,19 +287,10 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     }
   }
 
-  String _getFirstDateOrNull() {
-    List<String> dates = selectedCanteen.dates;
+  OpeningDate _getFirstDateOrNull() {
+    List<OpeningDate> dates = selectedCanteen.dates;
     if (dates.isNotEmpty) {
       return dates.first;
-    } else {
-      return null;
-    }
-  }
-
-  String _getLastDateOrNull() {
-    List<String> dates = selectedCanteen.dates;
-    if (dates.isNotEmpty) {
-      return dates.last;
     } else {
       return null;
     }
@@ -465,7 +473,8 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     return canteens
         .map((canteen) => PopupMenuItem<Canteen>(
               value: canteen,
-              child: Text(canteen.name, style: TextStyle(color: Theme.of(context).primaryColor)),
+              child: Text(canteen.name,
+                  style: TextStyle(color: Theme.of(context).primaryColor)),
             ))
         .toList();
   }
@@ -473,13 +482,24 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   void _select(Canteen canteen) {
     setState(() {
       selectedCanteen = canteen;
-      if (!selectedCanteen.dates.contains(selectedDate)) {
-        selectedDate = _getLastDateOrNull();
-        if (selectedDate != null) {
-          foodListController
-              .jumpToPage(selectedCanteen.dates.indexOf(selectedDate));
-        }
-      }
+      var canteenDates = selectedCanteen.dates.map((e) => e.date).toList();
+      var indexOfDate = canteenDates.indexOf(selectedDate.date);
+      foodListController.jumpToPage(indexOfDate);
     });
+  }
+
+  void addDateOnRightPosition(Canteen selectedCanteen, DateTime dateTime) {
+    var formattedDate = new DateFormat("y-MM-d", null).format(dateTime);
+
+    OpeningDate date = new OpeningDate(formattedDate, true);
+    var canteenDates = selectedCanteen.dates;
+    for (var i = 0; i < canteenDates.length; i++) {
+      var dateAtIndex = DateTime.parse(canteenDates[i].date);
+      if (dateAtIndex.isAfter(dateTime)) {
+        selectedCanteen.dates.insert(i, date);
+        return;
+      }
+    }
+    canteenDates.insert(canteenDates.length, date);
   }
 }

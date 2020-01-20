@@ -30,9 +30,9 @@ class Canteen {
   final String name;
   final String city;
   final String address;
-  final List<String> dates;
+  final List<OpeningDate> dates;
 
-  Canteen(CanteenDTO canteenDTO, List<String> dates)
+  Canteen(CanteenDTO canteenDTO, List<OpeningDate> dates)
       : id = canteenDTO.id,
         name = canteenDTO.name,
         city = canteenDTO.city,
@@ -68,13 +68,13 @@ class FoodPrice {
   FoodPrice(this.student, this.employees, this.pupils, this.others);
 }
 
-class OpeningDatesDTO {
+class OpeningDate {
   final String date;
   final bool closed;
 
-  OpeningDatesDTO(this.date, this.closed);
+  OpeningDate(this.date, this.closed);
 
-  factory OpeningDatesDTO.fromJson(Map<String, dynamic> json) {
-    return new OpeningDatesDTO(json['date'], json['closed']);
+  factory OpeningDate.fromJson(Map<String, dynamic> json) {
+    return new OpeningDate(json['date'], json['closed']);
   }
 }
