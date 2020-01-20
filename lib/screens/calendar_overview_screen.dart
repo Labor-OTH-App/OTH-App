@@ -17,7 +17,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   final _months = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
   final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 
-  var _calendarVisible = false;
+  var _calendarVisible = true;
   var _selectedMonth;
   DateTime _selectedDate;
   CalendarController _calendarController;
@@ -118,29 +118,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _scrollController.animateTo(0.0, duration: Duration(seconds: 1), curve: Curves.ease);
   }
 
-  Widget _buildEventsMarker(DateTime date, List events) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 100),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: _calendarController.isSelected(date)
-            ? Color.fromRGBO(79, 79, 79, 1)
-            : _calendarController.isToday(date) ? Color.fromRGBO(79, 79, 79, 1) : Color.fromRGBO(140, 140, 140, 1),
-      ),
-      width: 16.0,
-      height: 16.0,
-      child: Center(
-        child: Text(
-          '${events.length}',
-          style: TextStyle().copyWith(
-            color: Colors.white,
-            fontSize: 12.0,
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildCalendarDay(int day, Color color, bool border){
     return Padding(
       padding: EdgeInsets.all(border ? 3.5 : 4.0),
@@ -156,7 +133,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         child: Align(
             alignment: Alignment.center,
             child: Text(day.toString(),
-              style: TextStyle(fontSize: 14),)
+              style: TextStyle(fontSize: 14, color: color == Color.fromRGBO(80, 80, 80, 1) ? Colors.white : Colors.black),)
         ),
       ),
     );
@@ -177,10 +154,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               locale: 'de_DE',
               calendarStyle: CalendarStyle(
                 selectedColor: Color.fromRGBO(79, 79, 79, 1),
-                markersColor: Color.fromRGBO(79, 79, 79, 1),
-                markersMaxAmount: 1,
-                markersPositionTop: -24,
-                markersPositionRight: 1,
                 outsideDaysVisible: false,
                 todayColor: Color.fromRGBO(196, 196, 196, 1),
               ),
@@ -204,7 +177,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               },
               builders: CalendarBuilders(
                 dayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(196, 196, 196, 1), false),
-                selectedDayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(100, 100, 100, 1), true),
+                selectedDayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(80, 80, 80, 1), true),
                 todayDayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(196, 196, 196, 1), true),
                 dowWeekendBuilder: (context, day) {
                   return Center(
@@ -217,17 +190,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                   );
                 },
                 markersBuilder: (context, date, events, holidays) {
-                  final children = <Widget>[];
-                  if (events.isNotEmpty) {
-                    children.add(
-                      Positioned(
-                        right: 1,
-                        bottom: 1,
-                        child: _buildEventsMarker(date, events),
-                      ),
-                    );
-                  }
-                  return children;
+                  return [];
                 },
               ),
             ),
@@ -259,7 +222,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                   Radius.circular(8)),
             ),
             child: Padding(
-              padding: const EdgeInsets.only(top: 32.0),
+              padding: const EdgeInsets.only(top: 26.0),
               child: Column(
                 children: tempEvents
               ),
@@ -337,7 +300,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             return Scaffold(
               appBar: _buildAppBar(),
               body: Padding(
-                padding: const EdgeInsets.all(14.0),
+                padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.max,
                   children: <Widget>[

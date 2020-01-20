@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:oth_app/providers/event_provider.dart';
@@ -11,7 +12,13 @@ import 'models/event.dart';
 
 // Version 0.1
 void main() {
-  initializeDateFormatting().then((_) => runApp(OthApp()));
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]).then((_) {
+    initializeDateFormatting().then((_) => runApp(OthApp()));
+  });
 }
 
 class OthApp extends StatelessWidget {

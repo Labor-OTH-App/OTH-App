@@ -122,7 +122,7 @@ class EventProvider extends ChangeNotifier {
   void _getScrollingOffsetsAndGroupedEvents() {
     List<Event> eventsOfDay = [];
     double offset = 0.0;
-    final double listTileHeight = 45.0;
+    final double listTileHeight = 68.0;
     for(int i = 0; i < _rawEvents.length; i++) {
       if(i == 0) {
         eventsOfDay.add(_rawEvents[i]);
@@ -134,7 +134,7 @@ class EventProvider extends ChangeNotifier {
         _events.addAll({_rawEvents[i - 1].startDate : eventsOfDay});
         eventsOfDay = [];
         eventsOfDay.add(_rawEvents[i]);
-        offset += 48;
+        offset += 42;
         _scrollingOffsets.addAll({_rawEvents[i].startDate : offset});
         offset += listTileHeight;
       }

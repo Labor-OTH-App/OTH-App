@@ -7,9 +7,26 @@ class EventTile extends StatelessWidget {
   final Event event;
   final Color color;
   final bool roundedCorners;
-  final double _listTileHeight = 45.0;
+  final double _listTileHeight = 68.0;
 
   const EventTile({Key key, this.event, this.color, this.roundedCorners}) : super(key: key);
+
+  String _getTimespanFromDates(DateTime startDate, DateTime endDate) {
+    String timespan ='';
+    if(startDate.hour == 0 && startDate.minute == 0 && endDate.hour == 0 && endDate.minute == 0)
+      return 'ganztägig';
+    timespan += '${startDate.hour}:';
+    if(startDate.minute != 0)
+      timespan += '${startDate.minute} - ';
+    else
+      timespan += '00 - ';
+    timespan += '${endDate.hour}:';
+    if(endDate.minute != 0)
+      timespan += '${endDate.minute} Uhr';
+    else
+      timespan += '00 Uhr';
+    return timespan;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,24 +41,9 @@ class EventTile extends StatelessWidget {
       ),
       height: _listTileHeight,
       child: ListTile(
-        title: Padding(
-          padding: const EdgeInsets.only(bottom: 10.0),
-          child: Text(event.name),
-        ),
-        leading: Padding(
-          padding: const EdgeInsets.only(bottom: 10.0),
-          child: Icon(Icons.event),
-        ),
-        trailing: Padding(
-          padding: const EdgeInsets.only(bottom: 10.0),
-          child: IconButton(
-            icon: Icon(Icons.more_horiz),
-            onPressed: () {
-              // TODO: handle tap
-              print('more options pressed');
-            },
-          ),
-        ),
+        contentPadding: const EdgeInsets.only(left: 47.0),
+        title: Text(event.name, maxLines: 1, overflow: TextOverflow.ellipsis,),
+        subtitle: Text(_getTimespanFromDates(event.startDate, event.endDate)),
         onTap: () {
           Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event);
           // TODO: handle tap
