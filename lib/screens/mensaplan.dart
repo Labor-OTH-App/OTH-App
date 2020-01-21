@@ -309,12 +309,13 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       "Geflügel",
       "Schweinefleisch",
       "Rindfleisch",
-      //Todo: Lamm + Wild
+      "Lamm",
+      "Wild",
       "Mensa Vital",
       "Fisch",
-      "Alkohol"
-          "Mensa Vital",
-      "Aktionsgericht", // todo: schreibt man das so?
+      "Alkohol",
+      "Mensa Vital",
+      "Aktionsgericht",
       "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
       "vegetarisch",
       "vegan",
