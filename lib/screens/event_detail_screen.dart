@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:share/share.dart';
 
@@ -26,113 +27,76 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       }
     );
   }
+  
+  String _getEventTimespanFormatted() {
+    return DateFormat.yMMMEd("de_DE")
+        .format(widget.event.startDate)
+        .toString() +
+        "  " +
+        DateFormat.jm("de_DE").format(widget.event.startDate).toString() +
+        " - " +
+        DateFormat.jm("de_DE").format(widget.event.endDate).toString() +
+        " Uhr";
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: CustomScrollView(
-        slivers: <Widget>[
-//          SliverAppBar(
-//            title: Text(widget.event.name),
-//            // todo: event put in real name
-//            backgroundColor: Theme.of(context).primaryColor,
-//            floating: false,
-//            pinned: true,
-//            snap: false,
-//          ),
-          SliverPersistentHeader(
-            pinned: true,
-            floating: false,
-            delegate: EventDetailPageHeader(minExtent: 90.0, maxExtent: 260.0, event: widget.event),
+      appBar: AppBar(
+        title: Text(widget.event.name),
+        backgroundColor: Theme.of(context).primaryColor,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Card(
+          elevation: 8.0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(8)),
           ),
-//          SliverList(
-//            delegate: SliverChildListDelegate(
-//              [
-//                Container(
-//                  color: Theme.of(context).primaryColor,
-//                  child: Column(
-//                    children: <Widget>[
-//                      Container(
-//                        height: 60,
-//                        child: ListTile(
-//                          leading: Icon(
-//                            Icons.access_time,
-//                            color: Colors.white,
-//                          ),
-//                          //todo: event time
-//                          title: Text(
-//                            widget.event.startDate.toIso8601String(),
-//                            style:
-//                                TextStyle(color: Colors.white, fontSize: 20.0),
-//                          ),
-//                          onTap: () {
-//                            // Add your onTap code here!
-//                          },
-//                        ),
-//                      ),
-//                      Container(
-//                        height: 60,
-//                        child: ListTile(
-//                          leading: Icon(
-//                            Icons.location_on,
-//                            color: Colors.white,
-//                          ),
-//                          //todo: event location
-//                          title: Text(
-//                            widget.event.location,
-//                            style:
-//                                TextStyle(color: Colors.white, fontSize: 20.0),
-//                          ),
-//                          onTap: () {
-//                            // Add your onTap code here!
-//                          },
-//                        ),
-//                      ),
-//                      Container(
-//                        height: 60,
-//                        child: ListTile(
-//                          leading: Icon(
-//                            Icons.person_outline,
-//                            color: Colors.white,
-//                          ),
-//                          //todo: event contact
-//                          title: Text(
-//                            widget.event.organizer.name,
-//                            style:
-//                                TextStyle(color: Colors.white, fontSize: 20.0),
-//                          ),
-//
-//                          onTap: () {
-//                            // Add your onTap code here!
-//                          },
-//                        ),
-//                      ),
-//                    ],
-//                  ),
-//                ),
-//              ],
-//            ),
-//          ),
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                ListTile(
-                  title: Text(widget.event.description),
+          child: CustomScrollView(
+            slivers: <Widget>[
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    ListTile(
+                      leading: Icon(Icons.person, color: Colors.black),
+                      title: Text(
+                        widget.event.organizer.name,
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                    ListTile(
+                      leading: Icon(Icons.access_time, color: Colors.black),
+                      title: Text(
+                        _getEventTimespanFormatted(),
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                    ListTile(
+                      leading: Icon(Icons.location_on, color: Colors.black),
+                      title: Text(
+                        widget.event.location,
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                    ListTile(
+                      leading: Icon(Icons.info, color: Colors.black),
+                      title: Padding(
+                        padding: const EdgeInsets.only(top: 8.0),
+                        child: Text(
+                          "${widget.event.description}"
+                              'BeispielText: Du hast deine Veranstaltung über alle möglichen Social Media Kanäle geteilt. Jedem den du kennst davon erzählt und Pressemitteilungen zu deinem Event verschickt. Das heißt, potentiellen Ticketkäufer klicken gerade auf die Links zu deiner Event-Webseite oder gehen auf die Suche nach deinem Event im World Wide Web.Wie das Sprichwort so schön sagt, hat man nur eine Chance für den ersten Eindruck. Und das gilt auch für deinen Online-Auftritt! Wie deine Event-Webseite aussieht, wie intuitiv sie zu bedienen ist und wie einfach potentielle Ticketkäufer die Informationen finden, ist enorm wichtig.Ich habe mich in den tiefen des Internets auf die Suche nach wirklich gelungenen Event-Webseiten gemacht und bin fündig geworden! Hier sind 7 Beispiele wie wunderschöne Event-Webseiten aussehen können und was du mit dem Eventbrite Ticketshop Design alles schönes zaubern kannst!'
+                              'Du hast deine Veranstaltung über alle möglichen Social Media Kanäle geteilt. Jedem den du kennst davon erzählt und Pressemitteilungen zu deinem Event verschickt. ',
+                          style: TextStyle(color: Colors.black),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                ListTile(
-                  title: Text(
-                      'BeispielText: Du hast deine Veranstaltung über alle möglichen Social Media Kanäle geteilt. Jedem den du kennst davon erzählt und Pressemitteilungen zu deinem Event verschickt. Das heißt, potentiellen Ticketkäufer klicken gerade auf die Links zu deiner Event-Webseite oder gehen auf die Suche nach deinem Event im World Wide Web.Wie das Sprichwort so schön sagt, hat man nur eine Chance für den ersten Eindruck. Und das gilt auch für deinen Online-Auftritt! Wie deine Event-Webseite aussieht, wie intuitiv sie zu bedienen ist und wie einfach potentielle Ticketkäufer die Informationen finden, ist enorm wichtig.Ich habe mich in den tiefen des Internets auf die Suche nach wirklich gelungenen Event-Webseiten gemacht und bin fündig geworden! Hier sind 7 Beispiele wie wunderschöne Event-Webseiten aussehen können und was du mit dem Eventbrite Ticketshop Design alles schönes zaubern kannst!'
-                      'Du hast deine Veranstaltung über alle möglichen Social Media Kanäle geteilt. Jedem den du kennst davon erzählt und Pressemitteilungen zu deinem Event verschickt. '),
-                ),
-                ListTile(
-                  title: Text(
-                      'Du hast deine Veranstaltung über alle möglichen Social Media Kanäle geteilt. Jedem den du kennst davon erzählt und Pressemitteilungen zu deinem Event verschickt. Das heißt, potentiellen Ticketkäufer klicken gerade auf die Links zu deiner Event-Webseite oder gehen auf die Suche nach deinem Event im World Wide Web.Wie das Sprichwort so schön sagt, hat man nur eine Chance für den ersten Eindruck. Und das gilt auch für deinen Online-Auftritt! Wie deine Event-Webseite aussieht, wie intuitiv sie zu bedienen ist und wie einfach potentielle Ticketkäufer die Informationen finden, ist enorm wichtig.Ich habe mich in den tiefen des Internets auf die Suche nach wirklich gelungenen Event-Webseiten gemacht und bin fündig geworden! Hier sind 7 Beispiele wie wunderschöne Event-Webseiten aussehen können und was du mit dem Eventbrite Ticketshop Design alles schönes zaubern kannst!'
-                      'Du hast deine Veranstaltung über alle möglichen Social Media Kanäle geteilt. Jedem den du kennst davon erzählt und Pressemitteilungen zu deinem Event verschickt. '),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
