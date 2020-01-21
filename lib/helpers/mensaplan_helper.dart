@@ -14,6 +14,11 @@ class MensaplanHelper {
     319, // Cafeteria Sport Regensburg
   ];
   Canteen _firstCanteen;
+  List<DateTime> _openingDates = new List();
+
+  List<DateTime> getOpeningDates() {
+    return _openingDates;
+  }
 
   Future<List<Canteen>> fetchCanteens() async {
     List<Canteen> canteens = List();
@@ -24,23 +29,22 @@ class MensaplanHelper {
       if (responseCanteen.statusCode == 200) {
         if (responseDates.statusCode == 200) {
           CanteenDTO canteenDTO =
-          CanteenDTO.fromJson(json.decode(responseCanteen.body));
+              CanteenDTO.fromJson(json.decode(responseCanteen.body));
 
-          List<OpeningDatesDTO> datesDTO = new List();
+          List<OpeningDate> dates = new List();
           for (var dateJson in json.decode(responseDates.body)) {
-            OpeningDatesDTO dateDTO = OpeningDatesDTO.fromJson(dateJson);
-            if (!dateDTO.closed) {
-              datesDTO.add(dateDTO);
+            OpeningDate date = OpeningDate.fromJson(dateJson);
+
+            var dateTime = DateTime.parse(date.date);
+            if (!_openingDates.contains(dateTime)) {
+              _openingDates.add(dateTime);
             }
+            dates.add(date);
           }
 
-          canteens.add(Canteen(
-              canteenDTO,
-              datesDTO.map((f) {
-                return f.date;
-              }).toList()));
+          canteens.add(Canteen(canteenDTO, dates));
         } else {
-          throw Exception('Failed to load dates data. Reason: ' +
+          throw Exception('Failed to load dates : ' +
               responseDates.reasonPhrase);
         }
       } else {
@@ -56,9 +60,9 @@ class MensaplanHelper {
     return _firstCanteen;
   }
 
-  Future<List<Food>> fetchFood(int canteenId, String date) async {
+  Future<List<Food>> fetchFood(int canteenId, OpeningDate date) async {
     List<Food> foodList = List();
-    final responseFood = await _fetchFood(canteenId, date);
+    final responseFood = await _fetchFood(canteenId, date.date);
     if (responseFood.statusCode == 200) {
       for (var food in json.decode(responseFood.body)) {
         foodList.add(Food.fromJson(food));
@@ -82,4 +86,6 @@ class MensaplanHelper {
     return http.get(
         "https://openmensa.org/api/v2/canteens/$canteenId/days/$date/meals");
   }
+
+
 }
