@@ -217,7 +217,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           padding: const EdgeInsets.only(top: 8.0, left: 3.0),
           child: Card(
             elevation: 8.0,
-            shape: RoundedRectangleBorder(
+            shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.all(
                   Radius.circular(8)),
             ),
@@ -241,7 +241,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             child: Card(
               elevation: 5,
               color: Theme.of(context).primaryColor,
-              shape: RoundedRectangleBorder(
+              shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(
                     Radius.circular(8)),
               ),
@@ -249,7 +249,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                 padding: const EdgeInsets.symmetric(
                     horizontal: 42, vertical: 7),
                 child: Text(_days[day.weekday - 1],
-                  style: TextStyle(fontSize: 16,
+                  style: const TextStyle(fontSize: 16,
                       letterSpacing: 1.2,
                       color: Colors.white),),
               ),
@@ -262,7 +262,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           width: 50,
           child: Card(
             elevation: 5,
-            color: Color.fromRGBO(196, 196, 196, 1),
+            color: const Color.fromRGBO(196, 196, 196, 1),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(25)
             ),

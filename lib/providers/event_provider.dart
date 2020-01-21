@@ -107,7 +107,7 @@ class EventProvider extends ChangeNotifier {
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de', 'blabla'), 'Blablabla'),
         Event('1', [], 'Kneipentour', DateTime(2020, 1, 7), DateTime(2020, 1, 7), 'Mensa',
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de', 'blabla'), 'Blablabla'),
-        Event('1', [], 'Party', DateTime(2020, 1, 7), DateTime(2020, 1, 7), 'Mensa',
+        Event('1', [], 'Party', DateTime(2020, 1, 21, 13, 33), DateTime(2020, 1, 21, 13, 35), 'Mensa',
             Organizer('Fachschaft Mathematik und Informatik', 'fachschaftei@st.oth-regensburg.de', 'blabla'), 'Blablabla'),
       ]);
     } else {
