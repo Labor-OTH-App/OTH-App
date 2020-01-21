@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/models/feed_item.dart';
 import 'package:oth_app/screens/feed_item_webview_screen.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class FeedItemWidget extends StatelessWidget {
   final FeedItem feedItem;
@@ -39,9 +38,12 @@ class FeedItemWidget extends StatelessWidget {
                 ListTile(
                   title: Html(
                     data: feedItem.description + feedItem.content,
+                    linkStyle: const TextStyle(
+                      color: Colors.black,
+                    ),
                     onLinkTap: (link) async {
                       {
-                        await launch(link);
+                        _openFeedItem(context);
                       }
                     },
                   ),
