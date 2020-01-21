@@ -16,6 +16,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   final _months = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
   final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+  final _calendarDayColor = Color.fromRGBO(196, 196, 196, 1);
+  final _calendarTodaySelectedDayColor = Color.fromRGBO(80, 80, 80, 1);
+  final _secondEventTileColor = Color.fromRGBO(224, 224, 224, 1);
 
   var _calendarVisible = true;
   var _selectedMonth;
@@ -42,7 +45,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: Center(child: Text('KALENDER')),
+      title: const Center(child: Text('KALENDER')),
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.search),
@@ -70,13 +73,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       child: Container(
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
-          borderRadius: BorderRadius.all(Radius.circular(8))
+          borderRadius: const BorderRadius.all(Radius.circular(8))
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             IconButton(
-              icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
+              icon: const Icon(Icons.arrow_back_ios, color: Colors.white,),
               color: Theme.of(context).primaryColor,
               onPressed: () {
                 _calendarController.setSelectedDay(DateTime(_selectedDate.month == 1 ? _selectedDate.year - 1 : _selectedDate.year, _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12));
@@ -84,7 +87,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             ),
             Expanded(
               child: FlatButton(
-                child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 18, fontWeight: FontWeight.normal),),
+                child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: const TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 18, fontWeight: FontWeight.normal),),
                 onPressed: () {
                   setState(() {
                     _calendarVisible = !_calendarVisible;
@@ -94,7 +97,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               ),
             ),
             IconButton(
-              icon: Icon(Icons.arrow_forward_ios, color: Colors.white,),
+              icon: const Icon(Icons.arrow_forward_ios, color: Colors.white,),
               color: Theme.of(context).primaryColor,
               onPressed: () {
                 _calendarController.setSelectedDay(DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year, _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12));
@@ -115,7 +118,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       _selectedMonth = _months[_selectedDate.month - 1];
     });
     // scroll to the top of the events list
-    _scrollController.animateTo(0.0, duration: Duration(seconds: 1), curve: Curves.ease);
+    _scrollController.animateTo(0.0, duration: const Duration(seconds: 1), curve: Curves.ease);
   }
 
   Widget _buildCalendarDay(int day, Color color, bool border){
@@ -126,14 +129,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             color: color,
             borderRadius: BorderRadius.circular(30),
             border: border ? Border.all(
-                color: Color.fromRGBO(79, 79, 79, 1),
+                color: _calendarTodaySelectedDayColor,
                 width: 2.0
-            ) : Border()
+            ) : const Border()
         ),
         child: Align(
             alignment: Alignment.center,
             child: Text(day.toString(),
-              style: TextStyle(fontSize: 14, color: color == Color.fromRGBO(80, 80, 80, 1) ? Colors.white : Colors.black),)
+              style: TextStyle(fontSize: 14, color: color == _calendarTodaySelectedDayColor ? Colors.white : Colors.black),)
         ),
       ),
     );
@@ -153,9 +156,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             child: TableCalendar(
               locale: 'de_DE',
               calendarStyle: CalendarStyle(
-                selectedColor: Color.fromRGBO(79, 79, 79, 1),
+                selectedColor: _calendarTodaySelectedDayColor,
                 outsideDaysVisible: false,
-                todayColor: Color.fromRGBO(196, 196, 196, 1),
+                todayColor: _calendarDayColor,
               ),
               availableGestures: AvailableGestures.horizontalSwipe,
               startingDayOfWeek: StartingDayOfWeek.monday,
@@ -173,15 +176,15 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                     key = dates[i];
                 }
                 if(_scrollOffsets[key] != null)
-                  _scrollController.animateTo(_scrollOffsets[key], duration: Duration(milliseconds: 10), curve: Curves.ease);
+                  _scrollController.animateTo(_scrollOffsets[key], duration: const Duration(milliseconds: 10), curve: Curves.ease);
               },
               builders: CalendarBuilders(
-                dayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(196, 196, 196, 1), false),
-                selectedDayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(80, 80, 80, 1), true),
-                todayDayBuilder: (context, date, _) => _buildCalendarDay(date.day, Color.fromRGBO(196, 196, 196, 1), true),
+                dayBuilder: (context, date, _) => _buildCalendarDay(date.day, _calendarDayColor, false),
+                selectedDayBuilder: (context, date, _) => _buildCalendarDay(date.day, _calendarTodaySelectedDayColor, true),
+                todayDayBuilder: (context, date, _) => _buildCalendarDay(date.day, _calendarDayColor, true),
                 dowWeekendBuilder: (context, day) {
                   return Center(
-                      child: Text(day, style: TextStyle(color: Color.fromRGBO(80, 80, 80, 1), fontWeight: FontWeight.w500),)
+                      child: Text(day, style: TextStyle(color: _calendarTodaySelectedDayColor, fontWeight: FontWeight.w500),)
                   );
                 },
                 dowWeekdayBuilder: (context, day) {
@@ -207,7 +210,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       // Rounded corners for last event tile
       roundedCorners = i + 1 == eventsOfDay.length ? true : false;
       i % 2 == 1 ?
-        tempEvents.add(EventTile(color: Color.fromRGBO(224, 224, 224, 1), event: eventsOfDay[i], roundedCorners: roundedCorners,))
+        tempEvents.add(EventTile(color: _secondEventTileColor, event: eventsOfDay[i], roundedCorners: roundedCorners,))
       : tempEvents.add(EventTile(color: Colors.white, event: eventsOfDay[i], roundedCorners: roundedCorners));
     }
     return Stack(
@@ -262,7 +265,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           width: 50,
           child: Card(
             elevation: 5,
-            color: const Color.fromRGBO(196, 196, 196, 1),
+            color: _calendarDayColor,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(25)
             ),

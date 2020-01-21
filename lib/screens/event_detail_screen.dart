@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -39,12 +38,30 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         " Uhr";
   }
 
+  Future<void> _share() {
+    return Share.share(''
+        '*Komm vorbei!*\n\n'
+        'Was?\n${widget.event.name}\n\n'
+        'Wann?\n${_getEventTimespanFormatted()}\n\n'
+        'Wo?\n${widget.event.location}\n\n'
+        'Wer?\n${widget.event.organizer.name}\n\n\n'
+        'Mehr Infos unter _app deep link_\n'
+        'Geteilt über die OTH-App\n'
+        'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.event.name),
         backgroundColor: Theme.of(context).primaryColor,
+        actions: <Widget>[
+          IconButton(
+            onPressed: _share,
+            icon: Icon(Icons.share, color: Colors.white,),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -129,7 +146,6 @@ class _MyDialogState extends State<MyDialog> {
   DateTime _date;
   bool _isButtonDisabled;
   Event _event;
-  final _days = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
   @override
   void initState() {
@@ -157,11 +173,11 @@ class _MyDialogState extends State<MyDialog> {
     await _flutterLocalNotificationsPlugin.schedule(
         0,
         _event.name,
-        'Beginnt am ${_days[_event.startDate.weekday - 1]}, ${_event.startDate.day}.${_event.startDate.month}.${_event.startDate.year} ${_event.startDate.hour == 0
+        'Beginnt am ${DateFormat.yMMMEd("de_DE")
+            .format(_event.startDate)
+            .toString()} ${_event.startDate.hour == 0
             ? '(ganztägig)'
-            : 'um ${_event.startDate.hour}:${_event.startDate.minute == 0
-            ? '00'
-            : '${_event.startDate.minute}'}'}',
+            : 'um ${DateFormat.jm("de_DE").format(widget.event.startDate).toString()} Uhr'}',
         _date,
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
@@ -263,98 +279,4 @@ class _MyDialogState extends State<MyDialog> {
       ],
     );
   }
-}
-
-
-class EventDetailPageHeader implements SliverPersistentHeaderDelegate {
-
-  EventDetailPageHeader({this.minExtent, @required this.maxExtent, @required this.event});
-
-  final double minExtent;
-  final double maxExtent;
-  final Event event;
-  final _days = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-
-  @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: Colors.black,
-      child: ListView(
-        children: <Widget>[
-          ListTile(
-            title: Text(event.name, style: TextStyle(color: Colors.white),),
-            leading: IconButton(
-              onPressed: () => Navigator.of(context).pop(),
-              icon: Icon(Icons.arrow_back, color: Colors.white,),
-            ),
-            trailing: IconButton(
-              onPressed: () => _share(),
-              icon: Icon(Icons.share, color: Colors.white,),
-            ),
-          ),
-          ListTile(
-            title: Text(_getEventTimespanFormatted(), style: TextStyle(color: Colors.white.withOpacity(titleOpacity(shrinkOffset))),
-            ),
-            leading: Icon(
-              Icons.access_time,
-              color: Colors.white.withOpacity(titleOpacity(shrinkOffset)),
-            ),
-          ),
-          ListTile(
-            title: Text(event.location, style: TextStyle(color: Colors.white.withOpacity(titleOpacity(shrinkOffset))),),
-            leading: Icon(
-              Icons.location_on,
-              color: Colors.white.withOpacity(titleOpacity(shrinkOffset)),
-            ),
-          ),
-          ListTile(
-            title: Text(event.organizer.name, style: TextStyle(color: Colors.white.withOpacity(titleOpacity(shrinkOffset))),),
-            leading: Icon(
-              Icons.person_outline,
-              color: Colors.white.withOpacity(titleOpacity(shrinkOffset)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _getEventTimespanFormatted() {
-    return '${_days[event.startDate.weekday - 1]}, '
-        '${event.startDate.day}.'
-        '${event.startDate.month}.'
-        '${event.startDate.year} '
-        '${event.startDate.hour}:'
-        '${event.startDate.minute < 10 ? '0' + event.startDate.minute.toString() : event.startDate.minute} - '
-        '${event.startDate.day == event.endDate.day ? event.endDate.hour
-        : '${event.endDate.day}.${event.endDate.month}. ${event.endDate.hour}'}:'
-        '${event.endDate.minute < 10 ? '0' + event.endDate.minute.toString() : event.endDate.minute} Uhr';
-  }
-
-  double titleOpacity(double shrinkOffset) {
-    return 1.0 - max(0.0, shrinkOffset) / maxExtent;
-  }
-
-  Future<void> _share() {
-    return Share.share(''
-        '*Komm vorbei!*\n\n'
-        'Was?\n${event.name}\n\n'
-        'Wann?\n${_getEventTimespanFormatted()}\n\n'
-        'Wo?\n${event.location}\n\n'
-        'Wer?\n${event.organizer.name}\n\n\n'
-        'Mehr Infos unter _app deep link_\n'
-        'Geteilt über die OTH-App\n'
-        'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${event.name}');
-  }
-
-  @override
-  bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) {
-    return true;
-  }
-
-  @override
-  FloatingHeaderSnapConfiguration get snapConfiguration => null;
-
-  @override
-  OverScrollHeaderStretchConfiguration get stretchConfiguration => null;
 }
