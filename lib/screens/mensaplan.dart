@@ -6,6 +6,7 @@ import "package:collection/collection.dart";
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/mensaplan_helper.dart';
 import 'package:oth_app/models/MensaplanObjects.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class MensaOverviewScreen extends StatefulWidget {
   static const routeName = "/mensaplan";
@@ -18,6 +19,8 @@ class MensaOverviewScreen extends StatefulWidget {
 
 class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   final MensaplanHelper _mensaplanHelper = new MensaplanHelper();
+  SharedPreferences _prefs;
+  static const recentSelectedCanteen = "SELECTED_CANTEEN";
 
   Future<List<Canteen>> futureCanteens;
   Canteen selectedCanteen;
@@ -28,8 +31,15 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   void initState() {
     super.initState();
     futureCanteens = _mensaplanHelper.fetchCanteens();
-    futureCanteens.then((canteens) {
-      selectedCanteen = canteens.first;
+    futureCanteens.then((canteens) async {
+      _prefs = await SharedPreferences.getInstance();
+      if (_prefs.containsKey(recentSelectedCanteen)) {
+        var key = _prefs.getInt(recentSelectedCanteen);
+        selectedCanteen = canteens.firstWhere((x) => x.id == key,
+            orElse: () => canteens.first);
+      } else {
+        selectedCanteen = canteens.first;
+      }
       var openingDates = _mensaplanHelper.getOpeningDates();
       for (var canteen in canteens) {
         var canteenDates = canteen.dates.map((e) => DateTime.parse(e.date));
@@ -487,6 +497,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   void _select(Canteen canteen) {
     setState(() {
       selectedCanteen = canteen;
+      if (_prefs != null) {
+        _prefs.setInt(recentSelectedCanteen, selectedCanteen.id);
+      }
       var canteenDates = selectedCanteen.dates.map((e) => e.date).toList();
       var indexOfDate = canteenDates.indexOf(selectedDate.date);
       foodListController.jumpToPage(indexOfDate);
