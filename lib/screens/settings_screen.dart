@@ -19,22 +19,33 @@ class SettingsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
-              ListTile(
-                title: Text("Fakultätswahl"),
-                trailing: Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).pushReplacementNamed(FirstConfigScreen.routeName),
+              SizedBox(height: 5,),
+              GestureDetector(
+                child: Card(
+                  child: Center(
+                    heightFactor: 1.75,
+                    child: Text(
+                      "Fakultätswahl",
+                      style: TextStyle(color: Theme.of(context).accentColor, fontSize: 20),
+                    ),
+                  ),
+                  color: Theme.of(context).primaryColor,
+                ),
+                onTap: () => Navigator.of(context).pushReplacementNamed(FirstConfigScreen.routeName)
               ),
-              Divider(color: Colors.black26,),
-              ListTile(
-                title: Text("Impressum"),
-                trailing: Icon(Icons.chevron_right),
+              SizedBox(height: 10,),
+              GestureDetector(
+                child: Card(
+                  child: Center(
+                    heightFactor: 1.75,
+                    child: Text(
+                      "Impressum",
+                      style: TextStyle(color: Theme.of(context).accentColor, fontSize: 20),
+                    ),
+                  ),
+                  color: Theme.of(context).primaryColor,
+                ),
                 onTap: () => Navigator.of(context).pushNamed(CopyrightScreen.routeName),
-              ),
-              Divider(color: Colors.black26,),
-              ListTile(
-                title: Text("Lizenzen"),
-                trailing: Icon(Icons.chevron_right),
-                onTap: () => showLicensePage(context: context, applicationName: "OTH App", applicationVersion: "1.0"),
               ),
             ],
           ),
