@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:oth_app/models/MensaplanObjects.dart';
+import 'package:oth_app/models/mensaplan_objects.dart';
 
 class MensaplanHelper {
   final List<int> _canteenIds = [

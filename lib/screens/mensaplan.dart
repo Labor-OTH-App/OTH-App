@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import "package:collection/collection.dart";
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/mensaplan_helper.dart';
-import 'package:oth_app/models/MensaplanObjects.dart';
+import 'package:oth_app/models/mensaplan_objects.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MensaOverviewScreen extends StatefulWidget {
