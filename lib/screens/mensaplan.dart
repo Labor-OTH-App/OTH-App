@@ -507,7 +507,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   }
 
   void addDateOnRightPosition(Canteen selectedCanteen, DateTime dateTime) {
-    var formattedDate = new DateFormat("y-MM-d", null).format(dateTime);
+    var formattedDate = new DateFormat("yyyy-MM-dd", null).format(dateTime);
 
     OpeningDate date = new OpeningDate(formattedDate, true);
     var canteenDates = selectedCanteen.dates;
