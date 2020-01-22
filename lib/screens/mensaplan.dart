@@ -459,7 +459,8 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 style: TextStyle(
                     color: Theme.of(context).primaryColor,
                     fontSize: 16,
-                    fontWeight: FontWeight.normal)))));
+                    fontWeight: FontWeight.normal)),
+        padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),)));
     for (var food in food[group]) {
       var card = Card(
         child: Container(
