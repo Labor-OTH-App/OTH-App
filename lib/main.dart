@@ -160,7 +160,7 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _buildNavButton(Icon icon, String text, Function onPressed) {
+  Widget _buildNavButton(ImageIcon icon, String text, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -183,10 +183,8 @@ class _HomeScreenState extends State<HomeScreen> {
             height: 100,
             width: 100,
             child: IconButton(
+              color: Theme.of(context).primaryColor,
               iconSize: 65,
-              color: Theme
-                  .of(context)
-                  .primaryColor,
               icon: icon,
               onPressed: onPressed,
             ),
@@ -197,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 .of(context)
                 .accentColor,
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(25)
+              borderRadius: BorderRadius.circular(25)
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 10),
@@ -214,52 +212,45 @@ class _HomeScreenState extends State<HomeScreen> {
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
-      future: Provider.of<Config>(context, listen: false)
-          .checkForStoredConfig(),
+      future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done)
           return !configResultSnapshot.data
-              ? FirstConfigScreen()
-              : Scaffold(
-            appBar: AppBar(
-              centerTitle: true,
-              title: Text("OTH App"),
-            ),
-            body: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  _buildNavButton(
-                    Icon(Icons.rss_feed),
-                    "NEWS-FEED",
-                        () {
-                      /* Todo: Push Newsfeed screen */
-                    },
-                  ),
-                  _buildNavButton(
-                    Icon(Icons.perm_contact_calendar),
-                    "KALENDER",
-                        () {
-                      Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
-                    },
-                  ),
-                  _buildNavButton(
-                    Icon(Icons.fastfood),
-                    "MENSA PLAN",
-                        () {
-                      /* Todo: Push mensa plan screen */
-                    },
-                  ),
-                ],
+            ? FirstConfigScreen()
+            : Scaffold(
+              appBar: AppBar(
+                centerTitle: true,
+                title: Text("OTH App"),
               ),
-            ),
-            floatingActionButton: FloatingActionButton(
-              child: Icon(Icons.settings, size: 35,),
-              onPressed: () {
-                // Todo: Add pushing the settings screen
-              },
-            ),
-          );
+              body: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    _buildNavButton(
+                      ImageIcon(AssetImage("assets/icons/news.png")),
+                      "NEWS-FEED",
+                      () { /* Todo: Push Newsfeed screen */ },
+                    ),
+                    _buildNavButton(
+                      ImageIcon(AssetImage("assets/icons/calendar.png")),
+                      "KALENDER",
+                      () { Navigator.pushNamed(context, CalendarOverviewScreen.routeName); },
+                    ),
+                    _buildNavButton(
+                      ImageIcon(AssetImage("assets/icons/mensa.png")),
+                      "MENSA PLAN",
+                      () { /* Todo: Push mensa plan screen */ },
+                    ),
+                  ],
+                ),
+              ),
+              floatingActionButton: FloatingActionButton(
+                child: Icon(Icons.settings, size: 35,),
+                onPressed: () {
+                  // Todo: Add pushing the settings screen
+                },
+              ),
+            );
         else
           return Scaffold();
       },

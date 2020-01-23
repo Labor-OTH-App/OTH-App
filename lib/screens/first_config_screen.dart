@@ -46,7 +46,7 @@ class FirstConfigScreen extends StatelessWidget {
                     height: 65,
                     width: 65,
                     child: IconButton(
-                      icon: Icon(Icons.subdirectory_arrow_right,),
+                      icon: Image.asset("assets/icons/enter.png"),
                       iconSize: 35,
                       onPressed: () {
                         config.storeConfigData();
