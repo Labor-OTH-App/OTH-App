@@ -12,12 +12,6 @@ class EventTile extends StatelessWidget {
 
   const EventTile({Key key, this.event, this.color, this.roundedCorners}) : super(key: key);
 
-  String _getTimespanFromDates(DateTime startDate, DateTime endDate) {
-    if(startDate.hour == 0 && startDate.minute == 0 && endDate.hour == 0 && endDate.minute == 0)
-      return 'ganztägig';
-    return '${DateFormat.jm("de_DE").format(event.startDate).toString()} - ${DateFormat.jm("de_DE").format(event.endDate).toString()} Uhr';
-  }
-
   @override
   Widget build(BuildContext context) {
     //TODO: rebuild with custom ListTile
@@ -33,7 +27,7 @@ class EventTile extends StatelessWidget {
       child: ListTile(
         contentPadding: const EdgeInsets.only(left: 47.0),
         title: Text(event.name, maxLines: 1, overflow: TextOverflow.ellipsis,),
-        subtitle: Text(_getTimespanFromDates(event.startDate, event.endDate)),
+        subtitle: Text(event.allDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'),
         onTap: () {
           Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event);
         },

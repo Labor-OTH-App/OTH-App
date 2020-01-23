@@ -1,46 +1,52 @@
 class Event {
-  String id;
+  String eventId;
+  String eventType;
   List<String> categories;
   String name;
-  DateTime startDate;
-  DateTime endDate;
+  DateTime startTime;
+  DateTime endTime;
+  bool allDay;
   String location;
   Organizer organizer;
   String description;
 
-  Event(this.id, this.categories, this.name, this.startDate, this.endDate, this.location, this.organizer,
+  Event(this.eventId, this.categories, this.name, this.startTime, this.endTime, this.allDay, this.location, this.organizer,
       this.description);
 
   Event.fromJson(Map<String, dynamic> data) {
-    this.id = data['id'];
+    this.eventId = data['eventId'];
+    this.eventType = data['eventType'];
     this.categories = List.from(data['categories']);
     this.name = data['name'];
-    this.startDate = DateTime.parse(data['start']);
-    this.endDate = DateTime.parse(data['end']);
+    this.startTime = DateTime.parse(data['startTime']);
+    this.endTime = DateTime.parse(data['endTime']);
+    this.allDay = data['allDay'].toString().toLowerCase() == 'true';
     this.location = data['location'];
     this.organizer = Organizer.fromJson(data['organizer']);
-    this.description = data['subject'];
+    this.description = data['description'];
   }
 
   String toJsonString() {
-    return '{"id" : "$id", "categories" : $categories, "name" : "$name", "start" : "$startDate", "end" : "$endDate", "location" : "$location", "organizer" : ${organizer.toJsonString()}, "subject" : "$description"}';
+    return '{"eventId" : "$eventId", "eventType" : "$eventType", "categories" : $categories, "name" : "$name", "startTime" : "$startTime", "endTime" : "$endTime", "allDay" : "$allDay", "location" : "$location", "organizer" : ${organizer.toJsonString()}, "description" : "$description"}';
   }
 
   @override
   String toString() {
-    return 'Event{id: $id, categories: $categories, name: $name, startDate: $startDate, endDate: $endDate, location: $location, organiser: $organizer, description: $description}';
+    return 'Event{eventId: $eventId, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, location: $location, organiser: $organizer, description: $description}';
   }
 
   Map<String, dynamic> toMap() {
     var map = Map<String, dynamic>();
-    map['id'] = id;
+    map['eventId'] = eventId;
+    map['eventType'] = eventType;
     map['categories'] = categories;
-    map['subject'] = name;
-    map['start'] = startDate;
-    map['end'] = endDate;
+    map['name'] = name;
+    map['startTime'] = startTime.toIso8601String();
+    map['endTime'] = endTime.toIso8601String();
+    map['allDay'] = allDay;
     map['location'] = location;
     map['organizer'] = organizer.toMap();
-    map['body'] = description;
+    map['description'] = description;
     return map;
   }
 }
@@ -53,7 +59,7 @@ class Organizer {
   Organizer(this.name, this.email, this.description);
 
   Organizer.fromJson(Map<String, dynamic> data) {
-    this.name = data['name'];
+    this.name = data['name'] ?? 'no name';
     this.email = data['email'];
     this.description = data['description'];
   }

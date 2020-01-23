@@ -3,10 +3,13 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:oth_app/blocs/calendar_bloc.dart';
+import 'package:oth_app/data/event_store.dart';
+import 'package:oth_app/repositories/calendar_repository.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:oth_app/providers/event_provider.dart';
 import 'package:oth_app/screens/calendar_overview_screen.dart';
 import 'package:oth_app/screens/event_detail_screen.dart';
 import 'package:rxdart/rxdart.dart';
@@ -70,45 +73,47 @@ void main() async {
 class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => Config(),),
-        ChangeNotifierProvider(create: (_) => EventProvider(),),
-      ],
-      child: MaterialApp(
-        title: "OTH App",
-        theme: ThemeData(
-          primaryColor: Colors.black,
-          accentColor: Color(0xffF2F2F2),
-          canvasColor: Color(0xffE0E0E0),
-        ),
-        home: HomeScreen(),
-        onGenerateRoute: (settings) {
-          final arguments = settings.arguments;
-          switch (settings.name) {
-            case EventDetailScreen.routeName:
-              if (arguments is Event) {
-                return MaterialPageRoute(
-                  builder: (context) {
-                    return EventDetailScreen(
-                      event: arguments,
-                    );
-                  },
-                );
-              }
-              else {
-                // TODO: throw error
+    return BlocProvider<CalendarBloc>(
+      create: (context) => CalendarBloc(calendarRepo: CalendarRepo(), eventStore: EventStore()),
+      child: MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => Config(),),
+        ],
+        child: MaterialApp(
+          title: "OTH App",
+          theme: ThemeData(
+            primaryColor: Colors.black,
+            accentColor: Color(0xffF2F2F2),
+            canvasColor: Color(0xffE0E0E0),
+          ),
+          home: HomeScreen(),
+          onGenerateRoute: (settings) {
+            final arguments = settings.arguments;
+            switch (settings.name) {
+              case EventDetailScreen.routeName:
+                if (arguments is Event) {
+                  return MaterialPageRoute(
+                    builder: (context) {
+                      return EventDetailScreen(
+                        event: arguments,
+                      );
+                    },
+                  );
+                }
+                else {
+                  // TODO: throw error
+                  return null;
+                }
+                break;
+              default:
                 return null;
-              }
-              break;
-            default:
-              return null;
-          }
-        },
-        routes: {
-          HomeScreen.routeName: (ctx) => HomeScreen(),
-          CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
-        },
+            }
+          },
+          routes: {
+            HomeScreen.routeName: (ctx) => HomeScreen(),
+            CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+          },
+        ),
       ),
     );
   }

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar_event.dart';
+import 'package:oth_app/blocs/calendar_state.dart';
 import 'package:oth_app/models/event.dart';
-import 'package:oth_app/providers/event_provider.dart';
 import 'package:oth_app/widgets/event_list_tile.dart';
-import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalendarOverviewScreen extends StatefulWidget {
@@ -25,8 +27,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   DateTime _selectedDate;
   CalendarController _calendarController;
   ScrollController _scrollController;
-  Map<DateTime, List> _events = Map();
-  Map<DateTime, double> _scrollOffsets = Map();
 
   @override
   void initState() {
@@ -35,6 +35,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _selectedDate = DateTime.now();
     _selectedMonth = _months[_selectedDate.month - 1];
     _scrollController = ScrollController();
+    BlocProvider.of<CalendarBloc>(context).add(LoadEvents(DateTime(_selectedDate.year, _selectedDate.month), DateTime(_selectedDate.year, _selectedDate.month + 1, 0)));
   }
 
   @override
@@ -68,6 +69,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildCalendarTitle() {
+    final calendarBloc = BlocProvider.of<CalendarBloc>(context);
     return Padding(
       padding: EdgeInsets.only(bottom: _calendarVisible ? 0.0 : 8.0),
       child: Container(
@@ -82,7 +84,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               icon: const Icon(Icons.arrow_back_ios, color: Colors.white,),
               color: Theme.of(context).primaryColor,
               onPressed: () {
-                _calendarController.setSelectedDay(DateTime(_selectedDate.month == 1 ? _selectedDate.year - 1 : _selectedDate.year, _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12));
+                DateTime newDate = DateTime(_selectedDate.month == 1 ? _selectedDate.year - 1 : _selectedDate.year, _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12);
+                calendarBloc.add(LoadEvents(newDate, DateTime(newDate.year, newDate.month + 1, 0)));
+                _calendarController.setSelectedDay(newDate);
               },
             ),
             Expanded(
@@ -100,7 +104,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               icon: const Icon(Icons.arrow_forward_ios, color: Colors.white,),
               color: Theme.of(context).primaryColor,
               onPressed: () {
-                _calendarController.setSelectedDay(DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year, _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12));
+                DateTime newDate = DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year, _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12);
+                calendarBloc.add(LoadEvents(newDate, DateTime(newDate.year, newDate.month + 1, 0)));
+                _calendarController.setSelectedDay(newDate);
               },
             ),
           ],
@@ -111,6 +117,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   void _handleMonthChange(DateTime first, DateTime last, CalendarFormat format) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
+    BlocProvider.of<CalendarBloc>(context).add(LoadEvents(first, last));
     // update selected day of calendar to the first of the month
     _calendarController.setSelectedDay(_selectedDate);
     // update calendar title to the right month
@@ -142,7 +149,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildCalendar() {
+  Widget _buildCalendar(Map<DateTime, double> scrollingOffsets) {
     return Visibility(
       maintainAnimation: true,
       maintainState: true,
@@ -163,20 +170,19 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               availableGestures: AvailableGestures.horizontalSwipe,
               startingDayOfWeek: StartingDayOfWeek.monday,
               headerVisible: false,
-              events: _events,
               onVisibleDaysChanged: _handleMonthChange,
               calendarController: _calendarController,
               initialSelectedDay: _selectedDate,
               onDaySelected: (DateTime date, List<dynamic> list) {
                 _selectedDate = date;
-                List<DateTime> dates = _scrollOffsets.keys.toList();
+                List<DateTime> dates = scrollingOffsets.keys.toList();
                 DateTime key;
                 for(int i = 0; i < dates.length; i++) {
                   if(date.day == dates[i].day && date.month == dates[i].month && date.year == dates[i].year)
                     key = dates[i];
                 }
-                if(_scrollOffsets[key] != null)
-                  _scrollController.animateTo(_scrollOffsets[key], duration: const Duration(milliseconds: 10), curve: Curves.ease);
+                if(scrollingOffsets[key] != null)
+                  _scrollController.animateTo(scrollingOffsets[key], duration: const Duration(milliseconds: 10), curve: Curves.ease);
               },
               builders: CalendarBuilders(
                 dayBuilder: (context, date, _) => _buildCalendarDay(date.day, _calendarDayColor, false),
@@ -293,38 +299,53 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var eventProvider = Provider.of<EventProvider>(context);
-    return FutureBuilder(
-        future: eventProvider.loadEventsOfMonth(_selectedDate.month, _selectedDate.year),
-        builder: (ctx, snapshot) {
-          if(snapshot.hasData) {
-            _events.addAll(eventProvider.events);
-            _scrollOffsets.addAll(eventProvider.scrollingOffsets);
-            return Scaffold(
-              appBar: _buildAppBar(),
-              body: Padding(
-                padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
+    final calendarBloc = BlocProvider.of<CalendarBloc>(context);
+    return Scaffold(
+      appBar: _buildAppBar(),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
+        child: BlocBuilder<CalendarBloc, CalendarState>(
+          bloc: calendarBloc,
+          builder: (BuildContext context, CalendarState state) {
+            if(state is CalendarEventsLoading) {
+              return Center(
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    // Calendar title
-                    _buildCalendarTitle(),
-                    // Calendar
-                    _buildCalendar(),
-                    // Events
-                    Expanded(
-                        child: _buildEventList(eventProvider.events)
-                    )
+                    CircularProgressIndicator(backgroundColor: Colors.black,),
+                    SizedBox(height: 10.0,),
+                    Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
                   ],
                 ),
+              );
+            } else if(state is CalendarEventsLoaded) {
+              return Column(
+                mainAxisSize: MainAxisSize.max,
+                children: <Widget>[
+                  // Calendar title
+                  _buildCalendarTitle(),
+                  // Calendar
+                  _buildCalendar(state.getScrollingOffsets),
+                  // Events
+                  Expanded(
+                    child: _buildEventList(state.getEventsMappedToDays),
+                  ),
+                ],
+              );
+            }
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Icon(Icons.error, size: 60.0,),
+                  SizedBox(height: 10.0,),
+                  Text('Fehler beim Laden der Veranstaltungen...', style: TextStyle(fontSize: 18)),
+                ],
               ),
             );
-          } else {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
           }
-        }
+        ),
+      ),
     );
   }
 }
