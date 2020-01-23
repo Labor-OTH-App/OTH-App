@@ -7,6 +7,8 @@ import '../main.dart';
 
 
 class FirstConfigScreen extends StatefulWidget {
+  static const routeName = "/first-config-screen";
+    
   final bool redo;
 
   FirstConfigScreen({Key key, this.redo = false}) : super(key: key);
@@ -88,7 +90,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                       iconSize: 35,
                       onPressed: () {
                         config.storeConfigData();
-                        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+                        Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
                       },
                     ),
                   ),
