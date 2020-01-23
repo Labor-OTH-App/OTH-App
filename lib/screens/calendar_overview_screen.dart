@@ -73,7 +73,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return FilterDialog();
+          return FilterDialog(selectedDate: _selectedDate,);
         }
     );
   }

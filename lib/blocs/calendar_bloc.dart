@@ -11,6 +11,10 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
 
   final CalendarRepo calendarRepo;
   final EventStore eventStore;
+  final List<String> _categories = ['Fachschaftsveranstaltung', 'Fakultät A', 'Fakultät ANK', 'Fakultät Bau', 'Fakultät BW', 'Fakultät EI',
+    'Fakultät IM', 'Fakultät MB', 'Fakultätsveranstaltung', 'Freizeitvergnügen', 'Gesunde Hochschule', 'Infoveranstaltung',
+    'Internationals welcome', 'Party', 'Schulung', 'Sonstiges', 'StuV', 'Vortrag'];
+
 
   CalendarBloc({@required this.calendarRepo, @required this.eventStore})
       : assert(calendarRepo != null && eventStore != null);
@@ -20,11 +24,10 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
 
   @override
   Stream<CalendarState> mapEventToState(CalendarEvent event) async* {
+    final prefs = await SharedPreferences.getInstance();
     if(event is LoadEvents) {
       yield CalendarEventsLoading();
       print('trying to load events from ${event.startTime.toIso8601String()} until ${event.endTime.toIso8601String()}');
-
-      final prefs = await SharedPreferences.getInstance();
 
       if(prefs.containsKey('deltaToken')) {
         print('delta token exists already');
@@ -45,9 +48,18 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
                 print('changed events were stored locally');
               }
 
-              // get all events from local storage
+              // check for filters
+              List<String> filters = [];
+              for(int i = 0; i < _categories.length; i++) {
+                if(prefs.containsKey(_categories[i])) {
+                  if(prefs.getBool(_categories[i]) == true)
+                    filters.add(_categories[i]);
+                }
+              }
+
+              // get all filtered events from local storage
               print('trying to get all events from local storage');
-              events = await eventStore.getEventsOfMonth(event.startTime);
+              events = await eventStore.getFilteredEventsOfMonth(event.startTime, filters);
               print('events loaded from local storage:\n${events.toString()}');
 
               if(events.length == 0) {
@@ -100,7 +112,17 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       yield CalendarEventsLoading();
       print('trying to get offline stored events');
       try {
-        List<Event> events = await eventStore.getEventsOfMonth(event.startTime);
+
+        // check for filters
+        List<String> filters = [];
+        for(int i = 0; i < _categories.length; i++) {
+          if(prefs.containsKey(_categories[i])) {
+            if(prefs.getBool(_categories[i]) == true)
+              filters.add(_categories[i]);
+          }
+        }
+
+        List<Event> events = await eventStore.getFilteredEventsOfMonth(event.startTime, filters);
 
         if(events.length == 0) {
           print('no events for this month stored');
@@ -115,10 +137,6 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         yield CalendarEventsLoadingError();
       }
     }
-//    if(event is FilterEvents) {
-//      // TODO: filter events
-//      yield CalendarEventsLoaded();
-//    }
   }
 
   List _getScrollingOffsetsAndGroupedEvents(List<Event> events) {

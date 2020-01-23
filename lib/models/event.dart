@@ -10,7 +10,7 @@ class Event {
   Organizer organizer;
   String description;
 
-  Event(this.eventId, this.categories, this.name, this.startTime, this.endTime, this.allDay, this.location, this.organizer,
+  Event(this.eventId, this.eventType, this.categories, this.name, this.startTime, this.endTime, this.allDay, this.location, this.organizer,
       this.description);
 
   Event.fromJson(Map<String, dynamic> data) {
@@ -32,7 +32,7 @@ class Event {
 
   @override
   String toString() {
-    return 'Event{eventId: $eventId, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, location: $location, organiser: $organizer, description: $description}';
+    return 'Event{eventId: $eventId, eventType: $eventType, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, allDay: $allDay, location: $location, organizer: ${organizer.toString()}, description: $description}';
   }
 
   Map<String, dynamic> toMap() {

@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar_event.dart';
 import 'package:oth_app/providers/filter_provider.dart';
 import 'package:provider/provider.dart';
 
 class FilterDialog extends StatefulWidget {
+  final DateTime selectedDate;
+
+  FilterDialog({@required this.selectedDate});
+
   @override
   _FilterDialogState createState() => _FilterDialogState();
 }
@@ -24,7 +31,7 @@ class _FilterDialogState extends State<FilterDialog> {
             return FilterList(
               categories: filterProvider.categories,
               values: filterProvider.filterValues,
-              onValueChange: (values) {
+              onValuesChanged: (values) {
                 _values = values;
               },
             );
@@ -43,6 +50,7 @@ class _FilterDialogState extends State<FilterDialog> {
           child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             filterProvider.storeSelectedFilters(_values);
+            BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(DateTime(widget.selectedDate.year, widget.selectedDate.month, 1)));
             Navigator.of(context).pop();
           },
         )
@@ -54,9 +62,9 @@ class _FilterDialogState extends State<FilterDialog> {
 class FilterList extends StatefulWidget {
   final List<String> categories;
   final List<bool> values;
-  final Function(List<bool>) onValueChange;
+  final Function(List<bool>) onValuesChanged;
 
-  FilterList({@required this.categories, @required this.values, @required this.onValueChange});
+  FilterList({@required this.categories, @required this.values, @required this.onValuesChanged});
 
   @override
   _FilterListState createState() => _FilterListState();
@@ -70,6 +78,7 @@ class _FilterListState extends State<FilterList> {
 
   @override
   void initState() {
+    super.initState();
     _categories = widget.categories;
     _values = widget.values;
   }
@@ -88,39 +97,43 @@ class _FilterListState extends State<FilterList> {
         });
       }
     }
+    widget.onValuesChanged(_values);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        CheckboxListTile(
-          activeColor: Theme.of(context).primaryColor,
-          value: _values.every((value) {
-            return value == true;
-          }),
-          onChanged: (allSelected) => _handleAllSelected(allSelected),
-          title: const Text('Alle auswählen'),
-        ),
-        ListView.builder(
-          shrinkWrap: true,
-          itemBuilder: (context, index) {
+    return Container(
+      child: ListView.builder(
+        shrinkWrap: true,
+        primary: true,
+        itemCount: _categories.length + 1,
+        itemBuilder: (context, index) {
+          if(index == 0) {
             return CheckboxListTile(
               activeColor: Theme.of(context).primaryColor,
-              value: _values[index],
+              value: _values.every((value) {
+                return value == true;
+              }),
+              onChanged: (allSelected) => _handleAllSelected(allSelected),
+              title: const Text('Alle auswählen'),
+            );
+          } else {
+            return CheckboxListTile(
+              activeColor: Theme
+                  .of(context)
+                  .primaryColor,
+              value: _values[index - 1],
               onChanged: (changedValue) {
                 setState(() {
-                  _values[index] = changedValue;
-                  widget.onValueChange(_values);
+                  _values[index - 1] = changedValue;
+                  widget.onValuesChanged(_values);
                 });
               },
-              title: Text(_categories[index]),
+              title: Text(_categories[index - 1]),
             );
-          },
-          itemCount: _categories.length,
-        ),
-      ],
+          }
+        },
+      ),
     );
   }
 }

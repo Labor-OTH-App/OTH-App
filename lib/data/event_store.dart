@@ -57,6 +57,27 @@ class EventStore {
     }).toList();
   }
 
+  Future<List<Event>> getFilteredEventsOfMonth(DateTime date, List<String> categories) async {
+    final finder = Finder(filter: Filter.and([
+      Filter.matches('startTime', date.toIso8601String().substring(0, 7)),
+      Filter.custom((snapshot) {
+        return Event.fromJson(snapshot.value).categories.any((category) {
+          return categories.contains(category);
+        });
+      }),
+    ]));
+    final recordSnapshots = await _eventStore.find(
+        await _db,
+        finder: finder
+    );
+
+    print('get events of month from db');
+    return recordSnapshots.map((snapshot) {
+      final event = Event.fromJson(snapshot.value);
+      return event;
+    }).toList();
+  }
+
   Future<List<Event>> getEventsOfMonth(DateTime date) async {
     final finder = Finder(filter: Filter.matches('startTime', date.toIso8601String().substring(0, 7)));
     final recordSnapshots = await _eventStore.find(
@@ -64,11 +85,9 @@ class EventStore {
         finder: finder
     );
 
-    print('$recordSnapshots \n get events of month from db');
+    print('get events of month from db');
     return recordSnapshots.map((snapshot) {
-      print(snapshot.value);
       final event = Event.fromJson(snapshot.value);
-      print(event.toString());
       return event;
     }).toList();
   }
