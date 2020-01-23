@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/screens/mensaplan.dart';
+import 'package:oth_app/screens/mensaplan_screen.dart';
 import 'package:provider/provider.dart';
 import './screens/first_config_screen.dart';
 import './providers/config.dart';
