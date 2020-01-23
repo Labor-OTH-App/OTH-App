@@ -19,7 +19,7 @@ class Config with ChangeNotifier {
 
   var _selectedFaculty = "";
 
-  final backendUrl = "http://im-vm-031.oth-regensburg.de/";
+  final backendUrl = "https://im-vm-031.oth-regensburg.de/";
 
   Future<bool> checkForStoredConfig() async {
     final prefs = await SharedPreferences.getInstance();
@@ -28,8 +28,6 @@ class Config with ChangeNotifier {
       final extractedConfigData = json.decode(prefs.getString("configData"));
 
       _selectedFaculty = extractedConfigData["selectedFaculty"];
-
-      print(_selectedFaculty);
 
       return true;
     }
