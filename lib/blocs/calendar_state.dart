@@ -25,4 +25,6 @@ class CalendarEventsLoaded extends CalendarState {
   List<Object> get props => [_eventsMappedToDays, _scrollingOffsets];
 }
 
+class NoInternetConnection extends CalendarState {}
+
 class CalendarEventsLoadingError extends CalendarState {}

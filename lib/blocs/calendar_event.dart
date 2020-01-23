@@ -17,4 +17,13 @@ class LoadEvents extends CalendarEvent {
   List<Object> get props => [startTime, endTime];
 }
 
+class LoadEventsOnlyOffline extends CalendarEvent {
+  final DateTime startTime;
+
+  LoadEventsOnlyOffline(this.startTime);
+
+  @override
+  List<Object> get props => [startTime];
+}
+
 class FilterEvents extends CalendarEvent {}

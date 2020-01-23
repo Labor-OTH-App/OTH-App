@@ -65,22 +65,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
             throw('Delta Token is null');
         } catch (_) {
           print('couldn\'t fetch events');
-          print('trying to get offline stored events');
-          try {
-            List<Event> events = await eventStore.getEventsOfMonth(event.startTime);
-
-            if(events.length == 0) {
-              print('no events for this month stored');
-              yield CalendarEventsLoaded({}, {});
-            } else {
-              // calculate scrolling offsets and group events by days
-              List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
-
-              yield CalendarEventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
-            }
-          } catch (_) {
-            yield CalendarEventsLoadingError();
-          }
+          yield NoInternetConnection();
         }
       } else {
         try {
@@ -107,23 +92,27 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
             throw('Events and Token is null');
         } catch (_) {
           print('couldn\'t fetch events');
-          print('trying to get offline stored events');
-          try {
-            List<Event> events = await eventStore.getEventsOfMonth(event.startTime);
-
-            if(events.length == 0) {
-              print('no events for this month stored');
-              yield CalendarEventsLoaded({}, {});
-            } else {
-              // calculate scrolling offsets and group events by days
-              List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
-
-              yield CalendarEventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
-            }
-          } catch (_) {
-            yield CalendarEventsLoadingError();
-          }
+          yield NoInternetConnection();
         }
+      }
+    }
+    if(event is LoadEventsOnlyOffline) {
+      yield CalendarEventsLoading();
+      print('trying to get offline stored events');
+      try {
+        List<Event> events = await eventStore.getEventsOfMonth(event.startTime);
+
+        if(events.length == 0) {
+          print('no events for this month stored');
+          yield CalendarEventsLoaded({}, {});
+        } else {
+          // calculate scrolling offsets and group events by days
+          List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
+
+          yield CalendarEventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
+        }
+      } catch (_) {
+        yield CalendarEventsLoadingError();
       }
     }
 //    if(event is FilterEvents) {

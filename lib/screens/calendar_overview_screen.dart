@@ -332,6 +332,24 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                   ),
                 ],
               );
+            } else if(state is NoInternetConnection) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Icon(Icons.error, size: 60.0,),
+                    SizedBox(height: 10.0,),
+                    Text('Keine Internetverbindung...\n', style: TextStyle(fontSize: 18)),
+                    Text('Es werden nur lokal gespeicherte Events angezeigt.', style: TextStyle(fontSize: 18)),
+                    SizedBox(height: 10.0,),
+                    RaisedButton(
+                      color: _calendarDayColor,
+                      child: Text('Ok', style: TextStyle(fontSize: 18)),
+                      onPressed: () => calendarBloc.add(LoadEventsOnlyOffline(DateTime(_selectedDate.year, _selectedDate.month, 1))),
+                    )
+                  ],
+                ),
+              );
             }
             return Center(
               child: Column(
