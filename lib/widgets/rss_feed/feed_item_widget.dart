@@ -9,7 +9,7 @@ class FeedItemWidget extends StatelessWidget {
   FeedItemWidget(this.feedItem);
 
   void _openFeedItem(BuildContext context) {
-    Navigator.pushNamed(context, FeedItemWebview.routeName,
+    Navigator.pushNamed(context, FeedItemWebviewScreen.routeName,
         arguments: feedItem);
   }
 
@@ -77,7 +77,6 @@ class FeedItemWidget extends StatelessWidget {
             ),
           ),
         ),
-        //  show title of feed
       ],
     );
   }

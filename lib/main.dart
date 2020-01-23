@@ -24,7 +24,7 @@ class OthApp extends StatelessWidget {
         routes: {
           HomeScreen.routeName: (ctx) => HomeScreen(),
           RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
-          FeedItemWebview.routeName: (ctx) => FeedItemWebview(),
+          FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
         },
       ),
     );

@@ -109,7 +109,6 @@ class MyPopupMenu extends StatelessWidget {
             _updateConfig("IM", config);
             break;
         }
-        print(option.toString());
       },
       itemBuilder: (BuildContext context) {
         return <PopupMenuEntry<faculties>>[
