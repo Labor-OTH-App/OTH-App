@@ -31,7 +31,9 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   color: Theme.of(context).primaryColor,
                 ),
-                onTap: () => Navigator.of(context).pushReplacementNamed(FirstConfigScreen.routeName)
+                onTap: () {
+                  Navigator.of(context).push( MaterialPageRoute(builder: (context) => FirstConfigScreen(redo: true)) );
+                }
               ),
               SizedBox(height: 10,),
               GestureDetector(
