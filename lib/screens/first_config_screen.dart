@@ -6,12 +6,50 @@ import '../widgets/faculty_selection.dart';
 import '../main.dart';
 
 
-class FirstConfigScreen extends StatelessWidget {
+class FirstConfigScreen extends StatefulWidget {
   static const routeName = "/first-config-screen";
+    
+  final bool redo;
+
+  FirstConfigScreen({Key key, this.redo = false}) : super(key: key);
+
+  @override
+  _FirstConfigScreenState createState() => _FirstConfigScreenState();
+}
+
+class _FirstConfigScreenState extends State<FirstConfigScreen> {
+  bool localRedo;
+
+  void _showDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("Willkommen"),
+          content: Text("Die Studierendenvertretung begrüßt euch zur offiziellen App der OTH"),
+          actions: <Widget>[
+            FlatButton(
+              child: Text("Ok"),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            )
+          ],
+        );
+      }
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     var deviceWidth = MediaQuery.of(context).size.width;
+
+    localRedo = widget.redo;
+
+    if (!widget.redo) {
+      Future.delayed(Duration(seconds: 1), () => _showDialog(context));
+      localRedo = true;
+    }
 
     return Scaffold(
       body: Container(
