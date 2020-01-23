@@ -35,7 +35,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _selectedDate = DateTime.now();
     _selectedMonth = _months[_selectedDate.month - 1];
     _scrollController = ScrollController();
-    BlocProvider.of<CalendarBloc>(context).add(LoadEvents(DateTime(_selectedDate.year, _selectedDate.month), DateTime(_selectedDate.year, _selectedDate.month + 1, 0)));
+    BlocProvider.of<CalendarBloc>(context).add(LoadEvents(DateTime(2020, 01), DateTime(2030, 03)));
   }
 
   @override
@@ -85,7 +85,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               color: Theme.of(context).primaryColor,
               onPressed: () {
                 DateTime newDate = DateTime(_selectedDate.month == 1 ? _selectedDate.year - 1 : _selectedDate.year, _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12);
-                calendarBloc.add(LoadEvents(newDate, DateTime(newDate.year, newDate.month + 1, 0)));
+                calendarBloc.add(LoadEventsOnlyOffline(newDate));
                 _calendarController.setSelectedDay(newDate);
               },
             ),
@@ -105,7 +105,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               color: Theme.of(context).primaryColor,
               onPressed: () {
                 DateTime newDate = DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year, _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12);
-                calendarBloc.add(LoadEvents(newDate, DateTime(newDate.year, newDate.month + 1, 0)));
+                calendarBloc.add(LoadEventsOnlyOffline(newDate));
                 _calendarController.setSelectedDay(newDate);
               },
             ),
@@ -117,7 +117,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   void _handleMonthChange(DateTime first, DateTime last, CalendarFormat format) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
-    BlocProvider.of<CalendarBloc>(context).add(LoadEvents(first, last));
+    BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(first));
     // update selected day of calendar to the first of the month
     _calendarController.setSelectedDay(_selectedDate);
     // update calendar title to the right month
