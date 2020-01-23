@@ -7,6 +7,8 @@ import '../main.dart';
 
 
 class FirstConfigScreen extends StatelessWidget {
+  static const routeName = "/first-config-screen";
+
   @override
   Widget build(BuildContext context) {
     var deviceWidth = MediaQuery.of(context).size.width;
@@ -50,7 +52,7 @@ class FirstConfigScreen extends StatelessWidget {
                       iconSize: 35,
                       onPressed: () {
                         config.storeConfigData();
-                        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+                        Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
                       },
                     ),
                   ),

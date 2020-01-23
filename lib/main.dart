@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/copyright_screen.dart';
+import 'package:oth_app/screens/settings_screen.dart';
 import 'package:provider/provider.dart';
 import './screens/first_config_screen.dart';
 import './providers/config.dart';
@@ -22,6 +24,9 @@ class OthApp extends StatelessWidget {
           home: HomeScreen(),
           routes: {
             HomeScreen.routeName: (ctx) => HomeScreen(),
+            FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
+            CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+            SettingsScreen.routeName: (ctx) => SettingsScreen(),
           },
         ),
     );
@@ -120,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
               floatingActionButton: FloatingActionButton(
                 child: Icon(Icons.settings, size: 35,),
                 onPressed: () {
-                  // Todo: Add pushing the settings screen
+                  Navigator.of(context).pushNamed(SettingsScreen.routeName);
                 },
               ),
             );
