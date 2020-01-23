@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/calendar_bloc.dart';
 import 'package:oth_app/data/event_store.dart';
+import 'package:oth_app/providers/filter_provider.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -78,6 +79,7 @@ class OthApp extends StatelessWidget {
       child: MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => Config(),),
+          ChangeNotifierProvider(create: (_) => FilterProvider(),),
         ],
         child: MaterialApp(
           title: "OTH App",

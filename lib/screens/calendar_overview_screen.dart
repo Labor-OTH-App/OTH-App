@@ -5,6 +5,7 @@ import 'package:oth_app/blocs/calendar_event.dart';
 import 'package:oth_app/blocs/calendar_state.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:oth_app/widgets/event_list_tile.dart';
+import 'package:oth_app/widgets/filter_dialog.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalendarOverviewScreen extends StatefulWidget {
@@ -60,11 +61,20 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           icon: const Icon(Icons.filter_list),
           tooltip: 'Filter für die Veranstaltungen',
           onPressed: () {
-            // TODO: open filter popup
+            _showFilterDialog();
             print('filter pressed');
           },
         )
       ],
+    );
+  }
+
+  void _showFilterDialog() {
+    showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return FilterDialog();
+        }
     );
   }
 
