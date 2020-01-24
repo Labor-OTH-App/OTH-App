@@ -27,7 +27,7 @@ class EventTile extends StatelessWidget {
       child: ListTile(
         contentPadding: const EdgeInsets.only(left: 47.0),
         title: Text(event.name, maxLines: 1, overflow: TextOverflow.ellipsis,),
-        subtitle: Text(event.allDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'),
+        subtitle: Text(event.isAllDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'),
         onTap: () {
           Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event);
         },

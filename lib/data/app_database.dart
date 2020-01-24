@@ -25,7 +25,6 @@ class AppDatabase {
   Future<Database> _initDatabase() async {
     final appDocumentDir = await getApplicationDocumentsDirectory();
     final dbPath = join(appDocumentDir.path, 'database.db');
-    print(dbPath);
     final database = await databaseFactoryIo.openDatabase(dbPath);
     return database;
   }

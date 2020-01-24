@@ -10,7 +10,7 @@ import 'package:share/share.dart';
 import 'package:uuid/uuid.dart';
 
 class EventDetailScreen extends StatefulWidget {
-  static const routeName = '/event-details';
+  static const routeName = '/event-details-screen';
 
   final Event event;
 
@@ -35,7 +35,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   String _getEventTimespanFormatted() {
     String temp = DateFormat.yMMMEd("de_DE").format(widget.event.startTime).toString();
-    if(widget.event.allDay)
+    if(widget.event.isAllDay)
       return temp + ' (ganztägig)';
     return temp +
         "\n" +
@@ -205,7 +205,7 @@ class _MyDialogState extends State<MyDialog> {
         _event.name,
         'Beginnt am ${DateFormat.yMMMEd("de_DE")
             .format(_event.startTime)
-            .toString()} ${_event.allDay
+            .toString()} ${_event.isAllDay
             ? '(ganztägig)'
             : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
         _date,

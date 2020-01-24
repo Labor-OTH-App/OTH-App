@@ -44,23 +44,19 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
               List<Event> events = eventsAndToken['events'];
               if(events.length != 0) {
                 // store changed events locally
-                await eventStore.update(events);
+                await eventStore.insert(events);
                 print('changed events were stored locally');
               }
 
               // check for filters
-              List<String> filters = [];
-              for(int i = 0; i < _categories.length; i++) {
-                if(prefs.containsKey(_categories[i])) {
-                  if(prefs.getBool(_categories[i]) == true)
-                    filters.add(_categories[i]);
-                }
-              }
+              List<String> filters = _categories
+                  .where((category) => prefs.containsKey(category))
+                  .where((category) => prefs.getBool(category)).toList();
 
               // get all filtered events from local storage
               print('trying to get all events from local storage');
-              events = await eventStore.getFilteredEventsOfMonth(event.startTime, filters);
-              print('events loaded from local storage:\n${events.toString()}');
+              events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.startTime, filters) : await eventStore.getEventsOfMonth(event.startTime);
+              print('${events.length} events loaded from local storage:\n${events.toString()}');
 
               if(events.length == 0) {
                 print('no events for this month stored');
@@ -96,6 +92,9 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
             // save events locally
             await eventStore.insert(events);
 
+            // get all events from local storage
+            events = await eventStore.getEventsOfMonth(event.startTime);
+
             // calculate scrolling offsets and group events by days
             List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
 
@@ -114,15 +113,11 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       try {
 
         // check for filters
-        List<String> filters = [];
-        for(int i = 0; i < _categories.length; i++) {
-          if(prefs.containsKey(_categories[i])) {
-            if(prefs.getBool(_categories[i]) == true)
-              filters.add(_categories[i]);
-          }
-        }
+        List<String> filters = _categories
+            .where((category) => prefs.containsKey(category))
+            .where((category) => prefs.getBool(category)).toList();
 
-        List<Event> events = await eventStore.getFilteredEventsOfMonth(event.startTime, filters);
+        List<Event> events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.startTime, filters) : await eventStore.getEventsOfMonth(event.startTime);
 
         if(events.length == 0) {
           print('no events for this month stored');

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
 import 'package:oth_app/models/event.dart';
 
 class CalendarRepo {
@@ -22,11 +22,11 @@ class CalendarRepo {
     final uri = Uri.https(_backendUrl, '/v1/eventcalendar/event', queryParameters);
     print('URI: ' + uri.toString());
 
-    final response = await http.get(uri, headers: {HttpHeaders.contentTypeHeader: 'application/json'}).timeout(Duration(seconds: 5));
+    final Response response = await Dio().getUri(uri, options: Options(headers: {HttpHeaders.contentTypeHeader: 'application/json'})).timeout(Duration(seconds: 5));
 
     if(response.statusCode != 200)
       throw Exception();
-    return parsedJson(response.body);
+    return parsedJson(response.toString());
   }
 
   Map<String, Object> parsedJson(String body) {

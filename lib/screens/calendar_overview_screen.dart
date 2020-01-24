@@ -9,7 +9,7 @@ import 'package:oth_app/widgets/filter_dialog.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CalendarOverviewScreen extends StatefulWidget {
-  static const routeName = '/calendar-overview';
+  static const routeName = '/calendar-overview-screen';
 
   @override
   _CalendarOverviewScreenState createState() => _CalendarOverviewScreenState();
@@ -53,7 +53,22 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           icon: const Icon(Icons.search),
           tooltip: 'Suche für die Veranstaltungen',
           onPressed: () {
-            // TODO: open filter popup
+            showDialog(
+              context: context,
+              builder: (ctx) {
+                // TODO: implement search
+                return AlertDialog(
+                  title: Text('Feature folgt'),
+                  content: Text('Die Suche wird nach dem nächsten Update funktionsfähig sein.'),
+                  actions: <Widget>[
+                    FlatButton(
+                      child: Text('Ok'),
+                      onPressed: () => Navigator.of(context).pop(),
+                    )
+                  ],
+                );
+              }
+            );
             print('search pressed');
           },
         ),
@@ -307,6 +322,68 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
+  Widget _buildCalendarLoadingState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          CircularProgressIndicator(backgroundColor: Colors.black,),
+          SizedBox(height: 10.0,),
+          Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCalendarEventsLoadedState(CalendarEventsLoaded state) {
+    return Column(
+      mainAxisSize: MainAxisSize.max,
+      children: <Widget>[
+        // Calendar title
+        _buildCalendarTitle(),
+        // Calendar
+        _buildCalendar(state.getScrollingOffsets),
+        // Events
+        Expanded(
+          child: _buildEventList(state.getEventsMappedToDays),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildOfflineWarningState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Icon(Icons.error, size: 60.0,),
+          SizedBox(height: 10.0,),
+          Text('Keine Internetverbindung...\n', style: TextStyle(fontSize: 18)),
+          Text('Es werden nur lokal gespeicherte Events angezeigt.', style: TextStyle(fontSize: 18)),
+          SizedBox(height: 10.0,),
+          RaisedButton(
+            color: _calendarDayColor,
+            child: Text('Ok', style: TextStyle(fontSize: 18)),
+            onPressed: () => BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(DateTime(_selectedDate.year, _selectedDate.month, 1))),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDefaultErrorState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Icon(Icons.error, size: 60.0,),
+          SizedBox(height: 10.0,),
+          Text('Fehler beim Laden der Veranstaltungen...', style: TextStyle(fontSize: 18)),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final calendarBloc = BlocProvider.of<CalendarBloc>(context);
@@ -318,59 +395,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           bloc: calendarBloc,
           builder: (BuildContext context, CalendarState state) {
             if(state is CalendarEventsLoading) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    CircularProgressIndicator(backgroundColor: Colors.black,),
-                    SizedBox(height: 10.0,),
-                    Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
-                  ],
-                ),
-              );
+              return _buildCalendarLoadingState();
             } else if(state is CalendarEventsLoaded) {
-              return Column(
-                mainAxisSize: MainAxisSize.max,
-                children: <Widget>[
-                  // Calendar title
-                  _buildCalendarTitle(),
-                  // Calendar
-                  _buildCalendar(state.getScrollingOffsets),
-                  // Events
-                  Expanded(
-                    child: _buildEventList(state.getEventsMappedToDays),
-                  ),
-                ],
-              );
+              return _buildCalendarEventsLoadedState(state);
             } else if(state is NoInternetConnection) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Icon(Icons.error, size: 60.0,),
-                    SizedBox(height: 10.0,),
-                    Text('Keine Internetverbindung...\n', style: TextStyle(fontSize: 18)),
-                    Text('Es werden nur lokal gespeicherte Events angezeigt.', style: TextStyle(fontSize: 18)),
-                    SizedBox(height: 10.0,),
-                    RaisedButton(
-                      color: _calendarDayColor,
-                      child: Text('Ok', style: TextStyle(fontSize: 18)),
-                      onPressed: () => calendarBloc.add(LoadEventsOnlyOffline(DateTime(_selectedDate.year, _selectedDate.month, 1))),
-                    )
-                  ],
-                ),
-              );
+              return _buildOfflineWarningState();
             }
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Icon(Icons.error, size: 60.0,),
-                  SizedBox(height: 10.0,),
-                  Text('Fehler beim Laden der Veranstaltungen...', style: TextStyle(fontSize: 18)),
-                ],
-              ),
-            );
+            return _buildDefaultErrorState();
           }
         ),
       ),

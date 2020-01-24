@@ -45,14 +45,21 @@ class ReceivedNotification {
 
 // Version 0.1
 void main() async {
+
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Android initialization settings of local notifications
   var initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
+
+  // iOS initialization settings of local notifications
   var initializationSettingsIOS = IOSInitializationSettings(
-      onDidReceiveLocalNotification:
-          (int id, String title, String body, String payload) async {
-        didReceiveLocalNotificationSubject.add(ReceivedNotification(
-            id: id, title: title, body: body, payload: payload));
+      onDidReceiveLocalNotification: (int id, String title, String body, String payload) async {
+        didReceiveLocalNotificationSubject.add(
+            ReceivedNotification(id: id, title: title, body: body, payload: payload)
+        );
       });
+
+  // initialize the settings
   var initializationSettings = InitializationSettings(
       initializationSettingsAndroid, initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
@@ -63,10 +70,12 @@ void main() async {
         selectNotificationSubject.add(payload);
       });
 
+  // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) {
+    // initialize date format for the calendar
     initializeDateFormatting().then((_) => runApp(OthApp()));
   });
 }
