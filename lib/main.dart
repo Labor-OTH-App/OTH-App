@@ -44,7 +44,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  Widget _buildNavButton(Icon icon, String text, Function onPressed) {
+  Widget _buildNavButton(ImageIcon icon, String text, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -110,21 +110,21 @@ class _HomeScreenState extends State<HomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         _buildNavButton(
-                          Icon(Icons.rss_feed),
+                          ImageIcon(AssetImage("assets/icons/news.png")),
                           "NEWS-FEED",
                           () {
                             Navigator.pushNamed(context, RssFeedScreen.routeName);
                           },
                         ),
                         _buildNavButton(
-                          Icon(Icons.perm_contact_calendar),
+                          ImageIcon(AssetImage("assets/icons/calendar.png")),
                           "KALENDER",
                           () {
                             /* Todo: Push calendar screen */
                           },
                         ),
                         _buildNavButton(
-                          Icon(Icons.fastfood),
+                          ImageIcon(AssetImage("assets/icons/mensa.png")),
                           "MENSA PLAN",
                           () {
                             /* Todo: Push mensa plan screen */
