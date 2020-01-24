@@ -9,6 +9,11 @@ import 'package:oth_app/blocs/calendar_bloc.dart';
 import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/providers/filter_provider.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
+import 'package:oth_app/screens/mensaplan_screen.dart';
+import 'package:oth_app/screens/feed_item_webview_screen.dart';
+import 'package:oth_app/screens/rss_feed_screen.dart';
+import 'package:oth_app/screens/copyright_screen.dart';
+import 'package:oth_app/screens/settings_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:oth_app/screens/calendar_overview_screen.dart';
@@ -41,7 +46,6 @@ class ReceivedNotification {
         @required this.body,
         @required this.payload});
 }
-
 
 // Version 0.1
 void main() async {
@@ -123,6 +127,12 @@ class OthApp extends StatelessWidget {
           routes: {
             HomeScreen.routeName: (ctx) => HomeScreen(),
             CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+            MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
+            FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
+            CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+            SettingsScreen.routeName: (ctx) => SettingsScreen(),
+            RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
+            FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
           },
         ),
       ),
@@ -138,7 +148,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -194,23 +203,22 @@ class _HomeScreenState extends State<HomeScreen> {
             height: 100,
             width: 100,
             child: IconButton(
-              color: Theme.of(context).primaryColor,
               iconSize: 65,
+              color: Theme.of(context).primaryColor,
               icon: icon,
               onPressed: onPressed,
             ),
           ),
           Card(
             elevation: 4,
-            color: Theme
-                .of(context)
-                .accentColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(25)
-            ),
+            color: Theme.of(context).accentColor,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 10),
-              child: Text(text, style: TextStyle(color: Colors.black87),),
+              child: Text(
+                text,
+                style: TextStyle(color: Colors.black87),
+              ),
             ),
           ),
         ],
@@ -223,45 +231,52 @@ class _HomeScreenState extends State<HomeScreen> {
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
-      future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      future:
+          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done)
           return !configResultSnapshot.data
-            ? FirstConfigScreen()
-            : Scaffold(
-              appBar: AppBar(
-                centerTitle: true,
-                title: Text("OTH App"),
-              ),
-              body: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    _buildNavButton(
-                      ImageIcon(AssetImage("assets/icons/news.png")),
-                      "NEWS-FEED",
-                      () { /* Todo: Push Newsfeed screen */ },
+              ? FirstConfigScreen()
+              : Scaffold(
+                  appBar: AppBar(
+                    centerTitle: true,
+                    title: Text("OTH App"),
+                  ),
+                  body: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        _buildNavButton(
+                          ImageIcon(AssetImage("assets/icons/news.png")),
+                          "NEWS-FEED",
+                          () {
+                            Navigator.pushNamed(context, RssFeedScreen.routeName);
+                          },
+                        ),
+                        _buildNavButton(
+                          ImageIcon(AssetImage("assets/icons/calendar.png")),
+                          "KALENDER",
+                          () {
+                            Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
+                          },
+                        ),
+                        _buildNavButton(
+                          ImageIcon(AssetImage("assets/icons/mensa.png")),
+                          "MENSA PLAN",
+                          () {
+                            Navigator.pushNamed(context, MensaOverviewScreen.routeName);
+                          },
+                        ),
+                      ],
                     ),
-                    _buildNavButton(
-                      ImageIcon(AssetImage("assets/icons/calendar.png")),
-                      "KALENDER",
-                      () { Navigator.pushNamed(context, CalendarOverviewScreen.routeName); },
-                    ),
-                    _buildNavButton(
-                      ImageIcon(AssetImage("assets/icons/mensa.png")),
-                      "MENSA PLAN",
-                      () { /* Todo: Push mensa plan screen */ },
-                    ),
-                  ],
-                ),
-              ),
-              floatingActionButton: FloatingActionButton(
-                child: Icon(Icons.settings, size: 35,),
-                onPressed: () {
-                  // Todo: Add pushing the settings screen
-                },
-              ),
-            );
+                  ),
+                  floatingActionButton: FloatingActionButton(
+                    child: Icon(Icons.settings, size: 35,),
+                    onPressed: () {
+                      Navigator.of(context).pushNamed(SettingsScreen.routeName);
+                    },
+                  ),
+                );
         else
           return Scaffold();
       },

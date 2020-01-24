@@ -38,10 +38,21 @@ dependencies:
   flutter_bloc: ^3.1.0
   equatable: ^1.0.2
   flutter_html: ^0.11.1
+  grouped_list: ^1.2.1
+  xml: ^3.5.0
+  flutter_webview_plugin: ^0.3.9+1
+  flutter_html: ^0.11.1
+  url_launcher: ^5.4.1
+  flutter_launcher_icons: ^0.7.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+flutter_icons:
+  image_path: "assets/icons/app_icon.png"
+  android: true
+  ios: true
 
 
 # For information on the generic Dart part of this file, see the
@@ -62,6 +73,19 @@ flutter:
     - assets/icons/calendar.png
     - assets/icons/mensa.png
     - assets/icons/news.png
+    - assets/icons/mensaplan_ingredients/pig.png
+    - assets/icons/mensaplan_ingredients/chicken.png
+    - assets/icons/mensaplan_ingredients/cow.png
+    - assets/icons/mensaplan_ingredients/fish.png
+    - assets/icons/mensaplan_ingredients/info.png
+    - assets/icons/mensaplan_ingredients/leaf.png
+    - assets/icons/mensaplan_ingredients/leaf-1.png
+    - assets/icons/mensaplan_ingredients/action.png
+    - assets/icons/mensaplan_ingredients/alcohol.png
+    - assets/icons/mensaplan_ingredients/bio.png
+    - assets/icons/mensaplan_ingredients/deer.png
+    - assets/icons/mensaplan_ingredients/lamb.png
+    - assets/icons/mensaplan_ingredients/vital.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
