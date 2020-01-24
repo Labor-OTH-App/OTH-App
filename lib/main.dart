@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/mensaplan_screen.dart';
 import 'package:oth_app/screens/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/rss_feed_screen.dart';
 import 'package:oth_app/screens/copyright_screen.dart';
@@ -25,6 +26,7 @@ class OthApp extends StatelessWidget {
           home: HomeScreen(),
           routes: {
             HomeScreen.routeName: (ctx) => HomeScreen(),
+            MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
             FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
             CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
             SettingsScreen.routeName: (ctx) => SettingsScreen(),
@@ -127,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ImageIcon(AssetImage("assets/icons/mensa.png")),
                           "MENSA PLAN",
                           () {
-                            /* Todo: Push mensa plan screen */
+                            Navigator.pushNamed(context, MensaOverviewScreen.routeName);
                           },
                         ),
                       ],

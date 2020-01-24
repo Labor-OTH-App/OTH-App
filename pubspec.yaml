@@ -24,6 +24,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^0.1.2
   intl: ^0.16.0
+  grouped_list: ^1.2.1
   provider: ^3.0.0
   shared_preferences: ^0.5.4+1
   http: ^0.12.0+2
@@ -62,6 +63,19 @@ flutter:
     - assets/icons/calendar.png
     - assets/icons/mensa.png
     - assets/icons/news.png
+    - assets/icons/mensaplan_ingredients/pig.png
+    - assets/icons/mensaplan_ingredients/chicken.png
+    - assets/icons/mensaplan_ingredients/cow.png
+    - assets/icons/mensaplan_ingredients/fish.png
+    - assets/icons/mensaplan_ingredients/info.png
+    - assets/icons/mensaplan_ingredients/leaf.png
+    - assets/icons/mensaplan_ingredients/leaf-1.png
+    - assets/icons/mensaplan_ingredients/action.png
+    - assets/icons/mensaplan_ingredients/alcohol.png
+    - assets/icons/mensaplan_ingredients/bio.png
+    - assets/icons/mensaplan_ingredients/deer.png
+    - assets/icons/mensaplan_ingredients/lamb.png
+    - assets/icons/mensaplan_ingredients/vital.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
