@@ -29,8 +29,6 @@ class Config with ChangeNotifier {
 
       _selectedFaculty = extractedConfigData["selectedFaculty"];
 
-      print(_selectedFaculty);
-
       return true;
     }
     return false;

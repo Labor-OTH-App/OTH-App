@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/screens/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/rss_feed_screen.dart';
+import 'package:oth_app/screens/copyright_screen.dart';
+import 'package:oth_app/screens/settings_screen.dart';
 import 'package:provider/provider.dart';
 import './screens/first_config_screen.dart';
 import './providers/config.dart';
@@ -14,11 +16,19 @@ class OthApp extends StatelessWidget {
     return ChangeNotifierProvider.value(
       value: Config(),
       child: MaterialApp(
-        title: "OTH App",
-        theme: ThemeData(
-          primaryColor: Colors.black,
-          accentColor: Color(0xffF2F2F2),
-          canvasColor: Color(0xffE0E0E0),
+          title: "OTH App",
+          theme: ThemeData(
+            primaryColor: Colors.black,
+            accentColor: Color(0xffF2F2F2),
+            canvasColor: Color(0xffE0E0E0),
+          ),
+          home: HomeScreen(),
+          routes: {
+            HomeScreen.routeName: (ctx) => HomeScreen(),
+            FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
+            CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+            SettingsScreen.routeName: (ctx) => SettingsScreen(),
+          },
         ),
         home: HomeScreen(),
         routes: {
@@ -130,12 +140,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   floatingActionButton: FloatingActionButton(
-                    child: Icon(
-                      Icons.settings,
-                      size: 35,
-                    ),
+                    child: Icon(Icons.settings, size: 35,),
                     onPressed: () {
-                      // Todo: Add pushing the settings screen
+                      Navigator.of(context).pushNamed(SettingsScreen.routeName);
                     },
                   ),
                 );
