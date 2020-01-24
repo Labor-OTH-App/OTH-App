@@ -1,0 +1,329 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:intl/intl.dart';
+import 'package:oth_app/models/event.dart';
+import 'package:share/share.dart';
+import 'package:uuid/uuid.dart';
+
+class EventDetailScreen extends StatefulWidget {
+  static const routeName = '/event-details-screen';
+
+  final Event event;
+
+  EventDetailScreen({@required this.event});
+
+  @override
+  _EventDetailScreenState createState() => _EventDetailScreenState();
+}
+
+class _EventDetailScreenState extends State<EventDetailScreen> {
+
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  void _showNotificationDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext ctx) {
+        return MyDialog(event: widget.event, scaffoldState: _scaffoldKey,);
+      }
+    );
+  }
+
+  String _getEventTimespanFormatted() {
+    String temp = DateFormat.yMMMEd("de_DE").format(widget.event.startTime).toString();
+    if(widget.event.isAllDay)
+      return temp + ' (ganztägig)';
+    return temp +
+        "\n" +
+        DateFormat.jm("de_DE").format(widget.event.startTime).toString() +
+        " - " +
+        DateFormat.jm("de_DE").format(widget.event.endTime).toString() +
+        " Uhr";
+  }
+
+  Future<void> _share() {
+    return Share.share(''
+        '*Komm vorbei!*\n\n'
+        'Was?\n${widget.event.name}\n\n'
+        'Wann?\n${_getEventTimespanFormatted()}\n\n'
+        'Wo?\n${widget.event.location}\n\n'
+        'Wer?\n${widget.event.organizer.name}\n\n\n'
+        //'Mehr Infos unter _app deep link_\n'
+        'Geteilt über die OTH-App\n'
+        'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: _scaffoldKey,
+      appBar: AppBar(
+        title: Text(widget.event.name),
+        backgroundColor: Theme.of(context).primaryColor,
+        actions: <Widget>[
+          IconButton(
+            onPressed: _share,
+            icon: Icon(Icons.share, color: Colors.white,),
+          ),
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Card(
+          elevation: 8.0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(8)),
+          ),
+          child: CustomScrollView(
+            slivers: <Widget>[
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    ListTile(
+                      leading: Icon(Icons.person, color: Colors.black),
+                      title: Text(
+                        widget.event.organizer.name,
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                    ListTile(
+                      leading: Icon(Icons.access_time, color: Colors.black),
+                      title: Text(
+                        _getEventTimespanFormatted(),
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                    ListTile(
+                      leading: Icon(Icons.location_on, color: Colors.black),
+                      title: Text(
+                        widget.event.location,
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                    ListTile(
+                      leading: Icon(Icons.info, color: Colors.black),
+                      title: Padding(
+                        padding: const EdgeInsets.only(top: 8.0),
+                        child: Html(data:
+                            """
+                            ${widget.event.description}
+                            """,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Platform.isIOS ? showDialog(context: context, builder: (context) {
+            return AlertDialog(
+              title: Text('iOS Unterstützung'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text('Dieses Feature wird für iOS noch nicht unterstützt, aber folgt in der nächsten Version.')
+                ],
+              ),
+              actions: <Widget>[
+                FlatButton(
+                  child: Text('Ok'),
+                  onPressed: () => Navigator.of(context).pop(),
+                )
+              ],
+            );
+          })
+              : _showNotificationDialog();
+        },
+        child: Icon(
+          Icons.alarm,
+          size: 35,
+        ),
+        backgroundColor: Theme.of(context).accentColor,
+      ),
+    );
+  }
+}
+
+class MyDialog extends StatefulWidget {
+  final Event event;
+  final GlobalKey<ScaffoldState> scaffoldState;
+
+  MyDialog({@required this.event, this.scaffoldState});
+
+  @override
+  _MyDialogState createState() => _MyDialogState();
+}
+
+class _MyDialogState extends State<MyDialog> {
+
+  TextEditingController _controller;
+  int _radioValue = 1;
+  String _earlier = '1';
+  DateTime _date;
+  bool _isButtonDisabled;
+  Event _event;
+  int uuid;
+  bool _eventIsInPast;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: '1');
+    _isButtonDisabled = false;
+    _event = widget.event;
+    _eventIsInPast = _event.startTime.compareTo(DateTime.now()) < 0;
+  }
+
+  void _handleRadioValueChange(int value) {
+    setState(() {
+      _radioValue = value;
+    });
+  }
+
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+
+  Future<void> _scheduleNotification() async {
+    uuid = Uuid().hashCode;
+    print(uuid);
+    var androidPlatformChannelSpecifics = AndroidNotificationDetails(
+        'oth_app_channel_id', 'oth_app', 'OTH-App lokale Benachrichtigungen bei Events',
+        importance: Importance.Max, priority: Priority.High, ticker: 'ticker');
+    var iOSPlatformChannelSpecifics = IOSNotificationDetails();
+    var platformChannelSpecifics = NotificationDetails(
+        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
+    await _flutterLocalNotificationsPlugin.schedule(
+        uuid,
+        _event.name,
+        'Beginnt am ${DateFormat.yMMMEd("de_DE")
+            .format(_event.startTime)
+            .toString()} ${_event.isAllDay
+            ? '(ganztägig)'
+            : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
+        _date,
+        platformChannelSpecifics,
+        androidAllowWhileIdle: true,
+        payload: _event.toJsonString());
+  }
+
+  void _setNotification() {
+    int earlier = int.parse(_earlier);
+    Duration duration;
+    switch(_radioValue) {
+      case 0:
+        duration = Duration(seconds: earlier);
+        break;
+      case 1:
+        duration = Duration(hours: earlier);
+        break;
+      case 2:
+        duration = Duration(days: earlier);
+        break;
+      case 3:
+        duration = Duration(days: earlier * 7);
+        break;
+    }
+    _date = _event.startTime.subtract(duration);
+    _scheduleNotification();
+    Navigator.of(context).pop();
+    widget.scaffoldState.currentState.showSnackBar(
+      SnackBar(
+        content: Text('Benachrichtigung gesetzt'),
+        duration: Duration(seconds: 3),
+        action: SnackBarAction(
+          onPressed: () => _flutterLocalNotificationsPlugin.cancel(uuid),
+          label: 'Rückgängig',
+        ),
+      )
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Benachrichtigung setzen'),
+      content: _eventIsInPast
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text('Die Veranstaltung war leider bereits...\n\nSie können Erinnerungen nur für zukünftige Events setzen.',),
+            ],
+          )
+      : SingleChildScrollView(
+        child: Column(
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: TextField(
+                controller: _controller,
+                keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.done,
+                cursorColor: Theme.of(context).primaryColor,
+                decoration: InputDecoration(icon: Icon(Icons.access_alarm)),
+                maxLines: 1,
+                onChanged: (text) {
+                  _earlier = text;
+                  setState(() {
+                    _isButtonDisabled = !RegExp(r'^[0-9]*$').hasMatch(_earlier) || _earlier.length == 0;
+                  });
+                },
+                onSubmitted: (text) {
+                  _earlier = text;
+                  if(!_isButtonDisabled)
+                    _setNotification();
+                },
+              ),
+            ),
+            SizedBox(height: 10.0,),
+            RadioListTile(
+              activeColor: Theme.of(context).primaryColor,
+              groupValue: _radioValue,
+              value: 0,
+              onChanged: _handleRadioValueChange,
+              title: const Text('Minuten vorher'),
+            ),
+            RadioListTile(
+              activeColor: Theme.of(context).primaryColor,
+              groupValue: _radioValue,
+              value: 1,
+              onChanged: _handleRadioValueChange,
+              title: const Text('Stunden'),
+            ),
+            RadioListTile(
+              activeColor: Theme.of(context).primaryColor,
+              groupValue: _radioValue,
+              value: 2,
+              onChanged: _handleRadioValueChange,
+              title: const Text('Tage'),
+            ),
+            RadioListTile(
+              activeColor: Theme.of(context).primaryColor,
+              groupValue: _radioValue,
+              value: 3,
+              onChanged: _handleRadioValueChange,
+              title: const Text('Wochen'),
+            ),
+          ],
+        ),
+      ),
+      actions: <Widget>[
+        FlatButton(
+          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        FlatButton(
+          child: Text('Ok', style: TextStyle(color: _isButtonDisabled ? Colors.grey : Theme.of(context).primaryColor),),
+          onPressed: _isButtonDisabled ? null : _eventIsInPast ? Navigator.of(context).pop : _setNotification,
+        )
+      ],
+    );
+  }
+}
