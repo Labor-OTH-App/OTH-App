@@ -28,15 +28,10 @@ class OthApp extends StatelessWidget {
             FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
             CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
             SettingsScreen.routeName: (ctx) => SettingsScreen(),
+            RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
+            FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
           },
         ),
-        home: HomeScreen(),
-        routes: {
-          HomeScreen.routeName: (ctx) => HomeScreen(),
-          RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
-          FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
-        },
-      ),
     );
   }
 }
@@ -118,8 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icon(Icons.rss_feed),
                           "NEWS-FEED",
                           () {
-                            /* Todo: Push Newsfeed screen */
-                            Navigator.pushNamed(context, '/rss_feed_screen');
+                            Navigator.pushNamed(context, RssFeedScreen.routeName);
                           },
                         ),
                         _buildNavButton(
