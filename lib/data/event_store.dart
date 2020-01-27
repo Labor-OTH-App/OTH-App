@@ -17,9 +17,11 @@ class EventStore {
 
   Future insert(List<Event> events) async {
     for (Event event in events) {
-      int i = await _eventStore.add(await _db, event.toMap());
-      print('inserted into db: ' + '${event.toMap()}');
-      print('result: ' + i.toString());
+      if(event.eventType == 'delete')
+        await delete(event);
+      else {
+        await _eventStore.add(await _db, event.toMap());
+      }
     }
     print('inserted ${events.length} events into db');
   }
