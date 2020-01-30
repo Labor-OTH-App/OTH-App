@@ -42,6 +42,11 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
 
             if(eventsAndToken != null) {
               List<Event> events = eventsAndToken['events'];
+              String deltaToken = eventsAndToken['deltaToken'];
+
+              // save new delta token
+              prefs.setString('deltaToken', deltaToken);
+
               if(events.length != 0) {
                 // store changed events locally
                 await eventStore.insert(events);
