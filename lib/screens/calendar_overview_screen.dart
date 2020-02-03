@@ -36,7 +36,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _selectedDate = DateTime.now();
     _selectedMonth = _months[_selectedDate.month - 1];
     _scrollController = ScrollController();
-    BlocProvider.of<CalendarBloc>(context).add(LoadEvents(DateTime(2020, 01), DateTime(2030, 03)));
+    BlocProvider.of<CalendarBloc>(context).add(LoadEvents(_selectedDate));
   }
 
   @override

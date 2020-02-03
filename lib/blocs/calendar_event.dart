@@ -8,13 +8,12 @@ abstract class CalendarEvent extends Equatable {
 }
 
 class LoadEvents extends CalendarEvent {
-  final DateTime startTime;
-  final DateTime endTime;
+  final DateTime currentMonth;
 
-  LoadEvents(this.startTime, this.endTime);
+  LoadEvents(this.currentMonth);
 
   @override
-  List<Object> get props => [startTime, endTime];
+  List<Object> get props => [currentMonth];
 }
 
 class LoadEventsOnlyOffline extends CalendarEvent {

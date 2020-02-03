@@ -27,7 +27,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     final prefs = await SharedPreferences.getInstance();
     if(event is LoadEvents) {
       yield CalendarEventsLoading();
-      print('trying to load events from ${event.startTime.toIso8601String()} until ${event.endTime.toIso8601String()}');
+      print('trying to load events from ${event.currentMonth.toIso8601String()}');
 
       if(prefs.containsKey('deltaToken')) {
         print('delta token exists already');
@@ -37,8 +37,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
           String deltaToken = prefs.getString('deltaToken');
 
           if(deltaToken != null) {
-            Map<String, Object> eventsAndToken = await calendarRepo.getEvents(
-                event.startTime, event.endTime, deltaToken);
+            Map<String, Object> eventsAndToken = await calendarRepo.getEvents(deltaToken);
 
             if(eventsAndToken != null) {
               List<Event> events = eventsAndToken['events'];
@@ -60,7 +59,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
 
               // get all filtered events from local storage
               print('trying to get all events from local storage');
-              events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.startTime, filters) : await eventStore.getEventsOfMonth(event.startTime);
+              events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.currentMonth, filters) : await eventStore.getEventsOfMonth(event.currentMonth);
               print('${events.length} events loaded from local storage:\n${events.toString()}');
 
               if(events.length == 0) {
@@ -83,7 +82,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       } else {
         try {
           print('trying to get events and token from api...');
-          Map<String, Object> eventsAndToken = await calendarRepo.getEvents(event.startTime, event.endTime);
+          Map<String, Object> eventsAndToken = await calendarRepo.getEvents();
 
           if(eventsAndToken != null) {
             print('got events and token');
@@ -98,7 +97,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
             await eventStore.insert(events);
 
             // get all events from local storage
-            events = await eventStore.getEventsOfMonth(event.startTime);
+            events = await eventStore.getEventsOfMonth(event.currentMonth);
 
             // calculate scrolling offsets and group events by days
             List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);

@@ -74,10 +74,11 @@ class EventStore {
     );
 
     print('get events of month from db');
-    return recordSnapshots.map((snapshot) {
+    return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);
       return event;
-    }).toList();
+    }).toList());
+
   }
 
   Future<List<Event>> getEventsOfMonth(DateTime date) async {
@@ -88,9 +89,16 @@ class EventStore {
     );
 
     print('get events of month from db');
-    return recordSnapshots.map((snapshot) {
+    return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);
       return event;
-    }).toList();
+    }).toList());
+  }
+
+  List<Event> _sortEvents(List<Event> events) {
+    events.sort((a, b) {
+      return a.startTime.compareTo(b.startTime);
+    });
+    return events;
   }
 }
