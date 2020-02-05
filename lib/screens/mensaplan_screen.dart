@@ -52,23 +52,6 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     }).then((_) {
       selectedDate = _getFirstDateOrNull();
     });
-/*    foodListController.addListener(() {
-      setState(() {
-        var page = foodListController.page;
-        var pageAsInt = page.toInt();
-
-        if (page - pageAsInt.toDouble() == 0.0) {
-          var indexOfDate = selectedCanteen.dates
-              .map((e) => e.date)
-              .toList()
-              .indexOf(selectedDate.date);
-          selectedDate = selectedCanteen.dates[indexOfDate];
-          print('Index Date ' + indexOfDate.toString());
-
-          print('Index Page: ' + foodListController.page.toInt().toString());
-        }
-      });
-    });*/
   }
 
   Widget getCanteenDropdown(List<Canteen> canteens) {
