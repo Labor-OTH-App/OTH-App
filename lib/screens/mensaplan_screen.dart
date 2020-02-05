@@ -52,12 +52,23 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     }).then((_) {
       selectedDate = _getFirstDateOrNull();
     });
-    foodListController.addListener(() {
+/*    foodListController.addListener(() {
       setState(() {
-        var indexOfDate = selectedCanteen.dates.map((e) => e.date).toList().indexOf(selectedDate.date);
-        selectedDate = selectedCanteen.dates[indexOfDate];
+        var page = foodListController.page;
+        var pageAsInt = page.toInt();
+
+        if (page - pageAsInt.toDouble() == 0.0) {
+          var indexOfDate = selectedCanteen.dates
+              .map((e) => e.date)
+              .toList()
+              .indexOf(selectedDate.date);
+          selectedDate = selectedCanteen.dates[indexOfDate];
+          print('Index Date ' + indexOfDate.toString());
+
+          print('Index Page: ' + foodListController.page.toInt().toString());
+        }
       });
-    });
+    });*/
   }
 
   Widget getCanteenDropdown(List<Canteen> canteens) {
@@ -119,16 +130,14 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 ),
                 color: Theme.of(context).primaryColor,
                 onPressed: () {
-                  setState(() {
-                    var dates = selectedCanteen.dates;
-                    var currentPage = foodListController.page.toInt();
-                    if (currentPage > 0) {
-                      selectedDate = dates[currentPage - 1];
-                      foodListController.previousPage(
-                          duration: Duration(milliseconds: 250),
-                          curve: Curves.ease);
-                    }
-                  });
+                  var dates = selectedCanteen.dates;
+                  var currentPage = foodListController.page.toInt();
+                  if (currentPage > 0) {
+                    selectedDate = dates[currentPage - 1];
+                    foodListController.previousPage(
+                        duration: Duration(milliseconds: 250),
+                        curve: Curves.ease);
+                  }
                 }),
             Expanded(
               child: Text(
@@ -148,22 +157,26 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
               ),
               color: Theme.of(context).primaryColor,
               onPressed: () {
-                setState(() {
-                  var dates = selectedCanteen.dates;
-                  var currentPage = foodListController.page.toInt();
-                  if (currentPage + 1 < dates.length) {
-                    selectedDate = dates[currentPage + 1];
-                    foodListController.nextPage(
-                        duration: Duration(milliseconds: 250),
-                        curve: Curves.ease);
-                  }
-                });
+                var dates = selectedCanteen.dates;
+                var currentPage = foodListController.page.toInt();
+                if (currentPage + 1 < dates.length) {
+                  selectedDate = dates[currentPage + 1];
+                  foodListController.nextPage(
+                      duration: Duration(milliseconds: 250),
+                      curve: Curves.ease);
+                }
               },
             ),
           ],
         ),
       ),
     );
+  }
+
+  void _pageChanged(int newPage) {
+    setState(() {
+      selectedDate = selectedCanteen.dates[newPage];
+    });
   }
 
   @override
@@ -267,6 +280,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   Widget getFoodList() {
     if (selectedDate != null && selectedCanteen != null) {
       return PageView.builder(
+          onPageChanged: _pageChanged,
           controller: foodListController,
           itemCount: selectedCanteen.dates.length,
           itemBuilder: (context, position) {
@@ -285,7 +299,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                   } else {
                     if (selectedDate.closed) {
                       return Center(
-                          child: new Text("Mensaplan (noch) nicht verfügbar",));
+                          child: new Text(
+                        "Mensaplan (noch) nicht verfügbar",
+                      ));
                     } else {
                       return Center(
                         child: CircularProgressIndicator(),
@@ -446,21 +462,22 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     var widgetList = <Widget>[];
     widgetList.add(Card(
         child: Container(
-            decoration: BoxDecoration(
-              color: Colors.grey,
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 2.0,
-                )
-              ],
-            ),
-            child: Text(group,
-                //style: Theme.of(context).textTheme.subtitle,
-                style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontSize: 16,
-                    fontWeight: FontWeight.normal)),
-        padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),)));
+      decoration: BoxDecoration(
+        color: Colors.grey,
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 2.0,
+          )
+        ],
+      ),
+      child: Text(group,
+          //style: Theme.of(context).textTheme.subtitle,
+          style: TextStyle(
+              color: Theme.of(context).primaryColor,
+              fontSize: 16,
+              fontWeight: FontWeight.normal)),
+      padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+    )));
     for (var food in food[group]) {
       var card = Card(
         child: Container(
