@@ -62,6 +62,9 @@ class MensaplanHelper {
 
   Future<List<Food>> fetchFood(int canteenId, OpeningDate date) async {
     List<Food> foodList = List();
+    if (date.closed) {
+      return foodList;
+    }
     final responseFood = await _fetchFood(canteenId, date.date);
     if (responseFood.statusCode == 200) {
       for (var food in json.decode(responseFood.body)) {

@@ -272,7 +272,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 future: _mensaplanHelper.fetchFood(
                     selectedCanteen.id, selectedDate),
                 builder: (context, snapshot) {
-                  if (snapshot.hasData) {
+                  if (snapshot.hasData && snapshot.data.isNotEmpty) {
                     return Container(
                         margin: EdgeInsets.only(left: 10, right: 10),
                         child: ListView(
@@ -503,6 +503,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       }
       var canteenDates = selectedCanteen.dates.map((e) => e.date).toList();
       var indexOfDate = canteenDates.indexOf(selectedDate.date);
+      selectedDate = selectedCanteen.dates[indexOfDate];
       foodListController.jumpToPage(indexOfDate);
     });
   }
