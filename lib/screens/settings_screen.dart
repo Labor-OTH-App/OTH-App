@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/acknowledgements_screen.dart';
 import 'package:oth_app/screens/copyright_screen.dart';
 import 'package:oth_app/screens/first_config_screen.dart';
 
@@ -6,8 +7,27 @@ import 'package:oth_app/screens/first_config_screen.dart';
 class SettingsScreen extends StatelessWidget {
   static const routeName = "/settings-screen";
 
+  Widget _buildSettingsEntry(String title, Color textColor, Color backgroundColor, Function onPressed) {
+    return GestureDetector(
+        child: Card(
+          child: Center(
+            heightFactor: 1.75,
+            child: Text(
+              title,
+              style: TextStyle(color: textColor, fontSize: 20),
+            ),
+          ),
+          color: backgroundColor,
+        ),
+        onTap: onPressed
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    var boxColor = Theme.of(context).primaryColor;
+    var textColor = Theme.of(context).accentColor;
+
     return Scaffold(
       appBar: AppBar(
         title: Text("Einstellungen"),
@@ -20,35 +40,11 @@ class SettingsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
               SizedBox(height: 5,),
-              GestureDetector(
-                child: Card(
-                  child: Center(
-                    heightFactor: 1.75,
-                    child: Text(
-                      "Fakultätswahl",
-                      style: TextStyle(color: Theme.of(context).accentColor, fontSize: 20),
-                    ),
-                  ),
-                  color: Theme.of(context).primaryColor,
-                ),
-                onTap: () {
-                  Navigator.of(context).push( MaterialPageRoute(builder: (context) => FirstConfigScreen(redo: true)) );
-                }
-              ),
+              _buildSettingsEntry("Fakultätswahl", textColor, boxColor,  () => Navigator.of(context).push( MaterialPageRoute(builder: (context) => FirstConfigScreen(redo: true))) ),
               SizedBox(height: 10,),
-              GestureDetector(
-                child: Card(
-                  child: Center(
-                    heightFactor: 1.75,
-                    child: Text(
-                      "Impressum",
-                      style: TextStyle(color: Theme.of(context).accentColor, fontSize: 20),
-                    ),
-                  ),
-                  color: Theme.of(context).primaryColor,
-                ),
-                onTap: () => Navigator.of(context).pushNamed(CopyrightScreen.routeName),
-              ),
+              _buildSettingsEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
+              SizedBox(height: 10,),
+              _buildSettingsEntry("Danksagungen", textColor, boxColor, () => Navigator.of(context).pushNamed(AcknowledgementsScreen.routeName)),
             ],
           ),
         ),
