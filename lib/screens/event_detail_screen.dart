@@ -98,6 +98,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 delegate: SliverChildListDelegate(
                   [
                     ListTile(
+                      leading: Icon(Icons.label_important, color: Colors.black),
+                      title: Text(
+                        widget.event.name,
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                    ListTile(
                       leading: Icon(Icons.person, color: Colors.black),
                       title: Text(
                         widget.event.organizer.name,
