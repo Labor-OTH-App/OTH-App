@@ -17,9 +17,11 @@ class EventStore {
 
   Future insert(List<Event> events) async {
     for (Event event in events) {
-      int i = await _eventStore.add(await _db, event.toMap());
-      print('inserted into db: ' + '${event.toMap()}');
-      print('result: ' + i.toString());
+      if(event.eventType == 'delete')
+        await delete(event);
+      else {
+        await _eventStore.add(await _db, event.toMap());
+      }
     }
     print('inserted ${events.length} events into db');
   }
@@ -72,10 +74,11 @@ class EventStore {
     );
 
     print('get events of month from db');
-    return recordSnapshots.map((snapshot) {
+    return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);
       return event;
-    }).toList();
+    }).toList());
+
   }
 
   Future<List<Event>> getEventsOfMonth(DateTime date) async {
@@ -86,9 +89,16 @@ class EventStore {
     );
 
     print('get events of month from db');
-    return recordSnapshots.map((snapshot) {
+    return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);
       return event;
-    }).toList();
+    }).toList());
+  }
+
+  List<Event> _sortEvents(List<Event> events) {
+    events.sort((a, b) {
+      return a.startTime.compareTo(b.startTime);
+    });
+    return events;
   }
 }

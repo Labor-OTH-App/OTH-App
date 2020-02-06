@@ -18,14 +18,15 @@ class Event {
   Event.fromJson(Map<String, dynamic> data) {
     this.eventId = data['eventId'];
     this.eventType = data['eventType'];
-    this.categories = List.from(data['categories']);
-    this.name = data['name'];
+    // default category : 'Sonstiges'
+    this.categories = List.from(data['categories']) == null ? ['Sonstiges'] : (List.from(data['categories']).length == 0 ? ['Sonstiges'] : List.from(data['categories']));
+    this.name = data['name'] ?? 'kein Name festgelegt';
     this.startTime = DateTime.parse(data['startTime']);
     this.endTime = DateTime.parse(data['endTime']);
     this.isAllDay = data['isAllDay'].toString().toLowerCase() == 'true';
-    this.location = data['location'];
+    this.location = data['location'] ?? 'keine Ortsangabe';
     this.organizer = Organizer.fromJson(data['organizer']);
-    this.description = data['description'];
+    this.description = data['description'] ?? 'keine Beschreibung';
   }
 
   String toJsonString() {
