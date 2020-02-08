@@ -1,6 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:load/load.dart';
 import 'package:oth_app/helpers/rss_feed_helpers.dart';
 import 'package:oth_app/models/faculty.dart';
 import 'package:oth_app/models/feed_item.dart';
@@ -49,10 +50,19 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: LoadingProvider(
+      body: new RefreshIndicator(
         child: _feedItemsListView(),
+        onRefresh: _onRefresh,
       ),
     );
+  }
+
+  Future<Null> _onRefresh() {
+    Completer<Null> completer = new Completer<Null>();
+    Timer timer = new Timer(new Duration(seconds: 1), () {
+      completer.complete();
+    });
+    return completer.future;
   }
 
   Widget _appBarView() => AppBar(
@@ -81,6 +91,32 @@ class MyPopupMenu extends StatelessWidget {
     updateFeed();
   }
 
+  showAlertDialog(BuildContext context) {
+    // set up the button
+    Widget okButton = FlatButton(
+      child: Text("OK"),
+      onPressed: () {
+        Navigator.of(context).pop(); // dismiss dialog
+      },
+    );
+    // set up the AlertDialog
+    AlertDialog alert = AlertDialog(
+      title: Text("Keine News"),
+      content: Text(
+          "Für die Fakultäten Bauingenieurwesen sowie Angewandte Sozial und Gesundheitswissenschaften gibt es im Moment noch keinen News Feed."),
+      actions: [
+        okButton,
+      ],
+    );
+    // show the dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     Config config = Provider.of<Config>(context, listen: false);
@@ -90,33 +126,29 @@ class MyPopupMenu extends StatelessWidget {
         switch (option) {
           case faculties.ANK:
             _updateConfig("ANK", config);
-            showCustomLoadingWidget(Container());
             break;
           case faculties.ARC:
             _updateConfig("ARC", config);
-            showCustomLoadingWidget(Container());
             break;
           case faculties.BAU:
             //_updateConfig("BAU", config);
+            showAlertDialog(context);
             break;
           case faculties.BW:
             _updateConfig("BW", config);
-            showCustomLoadingWidget(Container());
             break;
           case faculties.EI:
             _updateConfig("EI", config);
-            showCustomLoadingWidget(Container());
             break;
           case faculties.MB:
             _updateConfig("MB", config);
-            showCustomLoadingWidget(Container());
             break;
           case faculties.ASG:
             //_updateConfig("ASG", config);
+            showAlertDialog(context);
             break;
           case faculties.IM:
             _updateConfig("IM", config);
-            showCustomLoadingWidget(Container());
             break;
         }
       },
