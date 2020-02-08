@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:load/load.dart';
 import 'package:oth_app/helpers/rss_feed_helpers.dart';
 import 'package:oth_app/models/faculty.dart';
 import 'package:oth_app/models/feed_item.dart';
@@ -47,7 +49,9 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: _feedItemsListView(),
+      body: LoadingProvider(
+        child: _feedItemsListView(),
+      ),
     );
   }
 
@@ -86,27 +90,33 @@ class MyPopupMenu extends StatelessWidget {
         switch (option) {
           case faculties.ANK:
             _updateConfig("ANK", config);
+            showCustomLoadingWidget(Container());
             break;
           case faculties.ARC:
             _updateConfig("ARC", config);
+            showCustomLoadingWidget(Container());
             break;
           case faculties.BAU:
             //_updateConfig("BAU", config);
             break;
           case faculties.BW:
             _updateConfig("BW", config);
+            showCustomLoadingWidget(Container());
             break;
           case faculties.EI:
             _updateConfig("EI", config);
+            showCustomLoadingWidget(Container());
             break;
           case faculties.MB:
             _updateConfig("MB", config);
+            showCustomLoadingWidget(Container());
             break;
           case faculties.ASG:
             //_updateConfig("ASG", config);
             break;
           case faculties.IM:
             _updateConfig("IM", config);
+            showCustomLoadingWidget(Container());
             break;
         }
       },
@@ -124,9 +134,7 @@ class MyPopupMenu extends StatelessWidget {
             child: Text('Bauingenieurwesen'),
             value: faculties.BAU,
           ),
-          PopupMenuItem(
-              child: Text('Betriebswirtschaft'),
-              value: faculties.BW),
+          PopupMenuItem(child: Text('Betriebswirtschaft'), value: faculties.BW),
           PopupMenuItem(
             child: Text('Elektro und Informationstechnik'),
             value: faculties.EI,
