@@ -66,12 +66,15 @@ class FeedItemWidget extends StatelessWidget {
               child: Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
-                child: Text(
-                  feedItem.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontSize: 16, letterSpacing: 1.2, color: Colors.white),
+                child: InkWell(
+                  onTap: () => _openFeedItem(context),
+                  child: Text(
+                    feedItem.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 16, letterSpacing: 1.2, color: Colors.white),
+                  ),
                 ),
               ),
             ),
