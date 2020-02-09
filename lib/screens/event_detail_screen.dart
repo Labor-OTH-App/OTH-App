@@ -8,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:share/share.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
 class EventDetailScreen extends StatefulWidget {
@@ -56,6 +57,44 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     //'Mehr Infos unter _app deep link_\n'
         'Geteilt über die OTH-App\n'
         'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
+  }
+
+  void _openOrganizerPopUp() {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text(widget.event.organizer.name),
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(widget.event.organizer.description),
+                SizedBox(height: 18.0,),
+                Text('Kontakt:', style: TextStyle(fontWeight: FontWeight.bold),),
+                GestureDetector(
+                  child: Text(widget.event.organizer.email, style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline),),
+                  onTap: _launchURL,
+                ),
+              ],
+            ),
+            actions: <Widget>[
+              FlatButton(
+                child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+                onPressed: () => Navigator.of(context).pop(),
+              )
+            ],
+          );
+        });
+  }
+
+  _launchURL() async {
+    String url = 'mailto:<${widget.event.organizer.email}>?body=\n\n\n\n\nVersendet über die OTH-App';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
   }
 
   @override
@@ -110,6 +149,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         widget.event.organizer.name,
                         style: TextStyle(color: Colors.black),
                       ),
+                      onTap: _openOrganizerPopUp,
                     ),
                     ListTile(
                       leading: Icon(Icons.access_time, color: Colors.black),
@@ -217,7 +257,6 @@ class _NotificationDialogState extends State<NotificationDialog> {
 
   Future<void> _scheduleNotification() async {
     uuid = Uuid().hashCode;
-    print(uuid);
     var androidPlatformChannelSpecifics = AndroidNotificationDetails(
         'oth_app_channel_id', 'oth_app', 'OTH-App lokale Benachrichtigungen bei Events',
         importance: Importance.Max, priority: Priority.High, ticker: 'ticker');

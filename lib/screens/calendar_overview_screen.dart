@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar_event.dart';
 import 'package:oth_app/blocs/calendar_state.dart';
 import 'package:oth_app/models/event.dart';
+import 'package:oth_app/screens/event_detail_screen.dart';
 import 'package:oth_app/widgets/event_list_tile.dart';
 import 'package:oth_app/widgets/filter_dialog.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -28,6 +30,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   DateTime _selectedDate;
   CalendarController _calendarController;
   ScrollController _scrollController;
+  String query = '';
 
   @override
   void initState() {
@@ -52,23 +55,17 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         IconButton(
           icon: const Icon(Icons.search),
           tooltip: 'Suche für die Veranstaltungen',
-          onPressed: () {
-            showDialog(
-              context: context,
-              builder: (ctx) {
-                // TODO: implement search
-                return AlertDialog(
-                  title: Text('Feature folgt'),
-                  content: Text('Die Suche wird nach dem nächsten Update funktionsfähig sein.'),
-                  actions: <Widget>[
-                    FlatButton(
-                      child: Text('Ok'),
-                      onPressed: () => Navigator.of(context).pop(),
-                    )
-                  ],
-                );
-              }
-            );
+          onPressed: () async {
+            final String selected = await showSearch(
+              context: context, delegate: _MySearchDelegate());
+            if(selected != null && selected != query) {
+              setState(() {
+                query = selected;
+              });
+            }
+            if(selected == null) {
+              BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(_selectedDate));
+            }
             print('search pressed');
           },
         ),
@@ -406,5 +403,128 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         ),
       ),
     );
+  }
+}
+
+class _MySearchDelegate extends SearchDelegate<String> {
+
+  _MySearchDelegate() : super(searchFieldLabel: 'Suche');
+
+  Widget _buildCalendarSearchingState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          CircularProgressIndicator(backgroundColor: Colors.black,),
+          SizedBox(height: 10.0,),
+          Text('Suche nach Veranstaltungen...', style: TextStyle(fontSize: 18)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDefaultErrorState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Icon(Icons.error, size: 60.0,),
+          SizedBox(height: 10.0,),
+          Text('Fehler beim Laden der Veranstaltungen...', style: TextStyle(fontSize: 18)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCalendarEventsSearchResultsState(List<Event> events) {
+    return events.length == 0 ?
+    // no search results
+    Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Icon(Icons.search, size: 60.0,),
+          SizedBox(height: 10.0,),
+          Text('Leider keine Veranstaltung mit dem Namen \'$query\' gefunden...', style: TextStyle(fontSize: 18), textAlign: TextAlign.center,),
+        ],
+      ),
+    )
+    // list of search results
+    : ListView.separated(
+      itemCount: events.length,
+      itemBuilder: (context, index) {
+        var event = events[index];
+        return ListTile(
+          isThreeLine: true,
+          title: Text(event.name),
+          subtitle: Text(DateFormat.yMMMEd("de_DE").format(event.startTime).toString() + '\n' + (event.isAllDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr')),
+          onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event),
+        );
+      },
+      separatorBuilder: (context, index) {
+        return Divider(color: Colors.black45,);
+      },
+    );
+  }
+
+  @override
+  List<Widget> buildActions(BuildContext context) {
+    return <Widget>[
+      IconButton(
+        tooltip: 'Löschen',
+        icon: const Icon((Icons.clear)),
+        onPressed: () {
+          query = '';
+          showSuggestions(context);
+        },
+      )
+    ];
+  }
+
+  @override
+  Widget buildLeading(BuildContext context) {
+    return IconButton(
+      icon: AnimatedIcon(
+          icon: AnimatedIcons.menu_arrow, progress: transitionAnimation),
+      onPressed: () {
+        close(context, null);
+      },
+    );
+  }
+
+  @override
+  Widget buildResults(BuildContext context) {
+    final calendarBloc = BlocProvider.of<CalendarBloc>(context);
+    calendarBloc.add(SearchEvents(query));
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
+      child: BlocBuilder<CalendarBloc, CalendarState>(
+          bloc: calendarBloc,
+          builder: (BuildContext context, CalendarState state) {
+            if(state is CalendarEventsSearching) {
+              return _buildCalendarSearchingState();
+            } else if(state is CalendarEventsSeachResults) {
+              return _buildCalendarEventsSearchResultsState(state.getResults);
+            } else if(state is CalendarEventsLoadingError) {
+              return _buildDefaultErrorState();
+            }
+            return Container();
+          }
+      ),
+    );
+  }
+
+  @override
+  Widget buildSuggestions(BuildContext context) {
+    return Container();
+  }
+
+  @override
+  ThemeData appBarTheme(BuildContext context) {
+    assert(context != null);
+    final newTextTheme = Theme.of(context).textTheme.apply(bodyColor: Colors.white, displayColor: Colors.white);
+    final ThemeData theme = Theme.of(context).copyWith(textTheme: newTextTheme, inputDecorationTheme: InputDecorationTheme(hintStyle: Theme.of(context).textTheme.title.copyWith(color: Colors.white70)));
+    assert(theme != null);
+    return theme;
   }
 }

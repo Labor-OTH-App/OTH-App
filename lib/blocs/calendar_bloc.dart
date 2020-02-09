@@ -134,6 +134,26 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         }
       } catch (_) {
         yield CalendarEventsLoadingError();
+
+      }
+    }
+    if(event is SearchEvents) {
+      yield CalendarEventsSearching();
+      print('searching for events');
+
+      try {
+
+        List<Event> events = await eventStore.getSearchedEvents(event.searchTerm);
+
+        if(events.length == 0) {
+          print('no events found');
+          yield CalendarEventsSeachResults([]);
+        } else {
+          yield CalendarEventsSeachResults(events);
+        }
+      } catch (_) {
+        yield CalendarEventsLoadingError();
+
       }
     }
   }

@@ -30,7 +30,12 @@ class Event {
   }
 
   String toJsonString() {
-    return '{"eventId" : "$eventId", "eventType" : "$eventType", "categories" : $categories, "name" : "$name", "startTime" : "$startTime", "endTime" : "$endTime", "isAllDay" : "$isAllDay", "location" : "$location", "organizer" : ${organizer.toJsonString()}, "description" : "$description"}';
+    String jsonCategories = '';
+    this.categories.forEach((category) => jsonCategories += '\"$category\",');
+
+    String jsonDescription = '';
+    this.description.split('\n').forEach((string) => jsonDescription += string.replaceAll('"', '\\"').trim());
+    return '{"eventId" : "$eventId", "eventType" : "$eventType", "categories" : [${jsonCategories.substring(0, jsonCategories.length - 1)}], "name" : "$name", "startTime" : "$startTime", "endTime" : "$endTime", "isAllDay" : "$isAllDay", "location" : "$location", "organizer" : ${organizer.toJsonString()}, "description" : "$jsonDescription"}';
   }
 
   @override
