@@ -8,10 +8,10 @@ class CalendarRepo {
 
   final _backendUrl = 'im-vm-031.oth-regensburg.de';
 
-  Future<Map<String, dynamic>> getEvents(DateTime startTime, DateTime endTime, [String deltaToken = '']) async {
+  Future<Map<String, dynamic>> getEvents([String deltaToken = '']) async {
     var queryParameters = {
-      'minStartDate': '${startTime.toIso8601String().substring(0, 10)}',
-      'maxStartDate': '${endTime.toIso8601String().substring(0, 10)}',
+      'minStartDate': '2020-01-01',
+      'maxStartDate': '2030-01-01',
     };
 
     if(deltaToken != '')
