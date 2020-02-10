@@ -113,14 +113,9 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                 ),
                 color: Theme.of(context).primaryColor,
                 onPressed: () {
-                  var dates = selectedCanteen.dates;
-                  var currentPage = foodListController.page.toInt();
-                  if (currentPage > 0) {
-                    selectedDate = dates[currentPage - 1];
-                    foodListController.previousPage(
-                        duration: Duration(milliseconds: 250),
-                        curve: Curves.ease);
-                  }
+                  foodListController.previousPage(
+                      duration: Duration(milliseconds: 250),
+                      curve: Curves.ease);
                 }),
             Expanded(
               child: Text(
@@ -140,14 +135,8 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
               ),
               color: Theme.of(context).primaryColor,
               onPressed: () {
-                var dates = selectedCanteen.dates;
-                var currentPage = foodListController.page.toInt();
-                if (currentPage + 1 < dates.length) {
-                  selectedDate = dates[currentPage + 1];
-                  foodListController.nextPage(
-                      duration: Duration(milliseconds: 250),
-                      curve: Curves.ease);
-                }
+                foodListController.nextPage(
+                    duration: Duration(milliseconds: 250), curve: Curves.ease);
               },
             ),
           ],
