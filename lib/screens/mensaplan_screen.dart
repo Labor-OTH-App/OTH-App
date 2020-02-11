@@ -55,45 +55,56 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   }
 
   Widget getCanteenDropdown(List<Canteen> canteens) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 8.0),
-      child: Container(
-        decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
-            borderRadius: BorderRadius.all(Radius.circular(8))),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Expanded(
+    return Container(
+      decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor,
+          borderRadius: BorderRadius.all(Radius.circular(8))),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<Canteen>(
+          value: selectedCanteen,
+          isExpanded: true,
+          icon: Transform.rotate(
+              angle: 90 * pi / 180,
+              child: IconButton(
+                icon: Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.white,
+                ),
+                onPressed: null,
+              )),
+          onChanged: _select,
+          style: _getTextStyle(Theme.of(context).primaryColor, 18),
+          selectedItemBuilder: (BuildContext context) {
+            return canteens.map((Canteen canteen) {
+              return Padding(
+                  padding: EdgeInsets.only(left: 5.0, right: 5.0),
+                  child: Center(
+                      child: Text(
+                canteen.name,
+                overflow: TextOverflow.ellipsis,
+                style: _getTextStyle(Colors.white, 18),
+              )));
+            }).toList();
+          },
+          items: canteens.map<DropdownMenuItem<Canteen>>((Canteen canteen) {
+            return DropdownMenuItem<Canteen>(
+              value: canteen,
               child: Text(
-                selectedCanteen.name,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    color: Colors.white,
-                    letterSpacing: 1.5,
-                    fontSize: 18,
-                    fontWeight: FontWeight.normal),
+                canteen.name,
               ),
-            ),
-            PopupMenuButton<Canteen>(
-              icon: Transform.rotate(
-                  angle: 90 * pi / 180,
-                  child: IconButton(
-                    icon: Icon(
-                      Icons.arrow_forward_ios,
-                      color: Colors.white,
-                    ),
-                    onPressed: null,
-                  )),
-              itemBuilder: (BuildContext context) =>
-                  _getCanteenPopupItems(canteens),
-              onSelected: _select,
-              initialValue: selectedCanteen,
-            ),
-          ],
+            );
+          }).toList(),
         ),
       ),
     );
+  }
+
+  TextStyle _getTextStyle(Color color, double fontSize) {
+    return TextStyle(
+        color: color,
+        letterSpacing: 1.5,
+        fontSize: fontSize,
+        fontWeight: FontWeight.normal);
   }
 
   Widget getDateDropdown() {
@@ -472,16 +483,6 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       widgetList.add(card);
     }
     return widgetList;
-  }
-
-  List<PopupMenuItem<Canteen>> _getCanteenPopupItems(List<Canteen> canteens) {
-    return canteens
-        .map((canteen) => PopupMenuItem<Canteen>(
-              value: canteen,
-              child: Text(canteen.name,
-                  style: TextStyle(color: Theme.of(context).primaryColor)),
-            ))
-        .toList();
   }
 
   void _select(Canteen canteen) {
