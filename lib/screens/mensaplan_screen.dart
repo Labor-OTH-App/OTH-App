@@ -80,10 +80,10 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                   padding: EdgeInsets.only(left: 5.0, right: 5.0),
                   child: Center(
                       child: Text(
-                canteen.name,
-                overflow: TextOverflow.ellipsis,
-                style: _getTextStyle(Colors.white, 18),
-              )));
+                    canteen.name,
+                    overflow: TextOverflow.ellipsis,
+                    style: _getTextStyle(Colors.white, 18),
+                  )));
             }).toList();
           },
           items: canteens.map<DropdownMenuItem<Canteen>>((Canteen canteen) {
@@ -228,8 +228,23 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
   }
 
   Widget createOfflineWidget() {
+    return getMensaplanLoadingIndicator('Lade Mensaplan...');
+  }
+
+  Center getMensaplanLoadingIndicator(String text) {
     return Center(
-      child: CircularProgressIndicator(),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          CircularProgressIndicator(
+            backgroundColor: Colors.black,
+          ),
+          SizedBox(
+            height: 10.0,
+          ),
+          Text(text, style: TextStyle(fontSize: 18)),
+        ],
+      ),
     );
   }
 
@@ -286,9 +301,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                         "Mensaplan (noch) nicht verfügbar",
                       ));
                     } else {
-                      return Center(
-                        child: CircularProgressIndicator(),
-                      );
+                      return getMensaplanLoadingIndicator('Lade Essen...');
                     }
                   }
                 },
