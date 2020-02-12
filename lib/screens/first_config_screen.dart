@@ -72,11 +72,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
               height: 250,
               width: 250,
             ),
-            Container(
-              width: deviceWidth * 0.7,
-              child: FacultySelection(),
-              margin: EdgeInsets.symmetric(vertical: 45),
-            ),
+            FacultySelection(),
+            SizedBox(height: 45),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
