@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/screens/acknowledgements_screen.dart';
 import 'package:oth_app/screens/copyright_screen.dart';
+import 'package:oth_app/screens/dsgvo_statement_screen.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
@@ -68,6 +69,8 @@ class SettingsScreen extends StatelessWidget {
               _buildSettingsEntry("Fakultätsauswahl", textColor, boxColor,  () => _showRedoFacultyDialog(context)),
               SizedBox(height: 10,),
               _buildSettingsEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
+              SizedBox(height: 10,),
+              _buildSettingsEntry("DSGVO Statement", textColor, boxColor, () => Navigator.of(context).pushNamed(DsgvoStatementScreen.routeName)),
               SizedBox(height: 10,),
               _buildSettingsEntry("Danksagungen", textColor, boxColor, () => Navigator.of(context).pushNamed(AcknowledgementsScreen.routeName)),
             ],

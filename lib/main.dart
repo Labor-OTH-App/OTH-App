@@ -10,6 +10,7 @@ import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/providers/filter_provider.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 import 'package:oth_app/screens/acknowledgements_screen.dart';
+import 'package:oth_app/screens/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/mensaplan_screen.dart';
 import 'package:oth_app/screens/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/rss_feed_screen.dart';
@@ -131,6 +132,7 @@ class OthApp extends StatelessWidget {
             MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
             FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
             CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+            DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
             AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
             SettingsScreen.routeName: (ctx) => SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
