@@ -20,20 +20,13 @@ class FirstConfigScreen extends StatefulWidget {
 class _FirstConfigScreenState extends State<FirstConfigScreen> {
   bool localRedo;
 
-  void _showDialog(BuildContext context) {
+  void _showAlertDialog(BuildContext context, String title, String description) {
     showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text("Liebe Kommilitonin,\nLieber Kommilitone,"),
-          content: Text("dies ist unsere OTH-App, von Studierenden für Studierende. "
-                        "Wir arbeiten kontinuierlich an weiteren Funktionen und Verbesserungen "
-                        "damit du deinen Studienalltag bestmöglichst meistern und genießen kannst. "
-                        "Unser unendlicher Dank gilt außerdem allen EntwicklerInnen und UnterstützerInnen!\n\n"
-                        "Viel Spaß mit der App wünscht dir,\n"
-                        "deine Studierendenvertretung",
-            textAlign: TextAlign.justify,
-          ),
+          title: Text(title),
+          content: Text(description, textAlign: TextAlign.justify,),
           actions: <Widget>[
             FlatButton(
               child: Text("Ok"),
@@ -47,6 +40,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     );
   }
 
+
   @override
   Widget build(BuildContext context) {
     var deviceWidth = MediaQuery.of(context).size.width;
@@ -54,7 +48,16 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     localRedo = widget.redo;
 
     if (!widget.redo) {
-      Future.delayed(Duration(seconds: 1), () => _showDialog(context));
+      Future.delayed(Duration(seconds: 1), () {
+        var title = "Liebe Kommilitonin,\nLieber Kommilitone,";
+        var description = ("dies ist unsere OTH-App, von Studierenden für Studierende. "
+                           "Wir arbeiten kontinuierlich an weiteren Funktionen und Verbesserungen "
+                           "damit du deinen Studienalltag bestmöglichst meistern und genießen kannst. "
+                           "Unser unendlicher Dank gilt außerdem allen EntwicklerInnen und UnterstützerInnen!\n\n"
+                           "Viel Spaß mit der App wünscht dir,\n"
+                           "deine Studierendenvertretung");
+        _showAlertDialog(context, title, description);
+      });
       localRedo = true;
     }
 
@@ -96,8 +99,15 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                       icon: Image.asset("assets/icons/enter.png"),
                       iconSize: 35,
                       onPressed: () {
-                        config.storeConfigData();
-                        Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
+                        if (config.getSelectedFaculty() == null) {
+                          var title = "Fehler";
+                          var description = "Bitte wählen sie eine Fakultät!";
+                          _showAlertDialog(context, title, description);
+                        }
+                        else {
+                          config.storeConfigData();
+                          Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
+                        }
                       },
                     ),
                   ),
