@@ -65,7 +65,7 @@ class SettingsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
               SizedBox(height: 5,),
-              _buildSettingsEntry("Fakultätswahl", textColor, boxColor,  () => _showRedoFacultyDialog(context)),
+              _buildSettingsEntry("Fakultätsauswahl", textColor, boxColor,  () => _showRedoFacultyDialog(context)),
               SizedBox(height: 10,),
               _buildSettingsEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
               SizedBox(height: 10,),
