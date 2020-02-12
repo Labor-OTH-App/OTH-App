@@ -43,8 +43,6 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var deviceWidth = MediaQuery.of(context).size.width;
-
     localRedo = widget.redo;
 
     if (!widget.redo) {
