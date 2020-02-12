@@ -47,6 +47,26 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     );
   }
 
+  void _showErrorDialog(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text("Fehler"),
+            content: Text("Bitte wählen sie eine Fakultät!"),
+            actions: <Widget>[
+              FlatButton(
+                child: Text("Ok"),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              )
+            ],
+          );
+        }
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     var deviceWidth = MediaQuery.of(context).size.width;
@@ -96,8 +116,13 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                       icon: Image.asset("assets/icons/enter.png"),
                       iconSize: 35,
                       onPressed: () {
-                        config.storeConfigData();
-                        Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
+                        if (config.getSelectedFaculty() == null) {
+                          _showErrorDialog(context);
+                        }
+                        else {
+                          config.storeConfigData();
+                          Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
+                        }
                       },
                     ),
                   ),
