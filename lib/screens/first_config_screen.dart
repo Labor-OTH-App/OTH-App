@@ -8,7 +8,7 @@ import '../main.dart';
 
 class FirstConfigScreen extends StatefulWidget {
   static const routeName = "/first-config-screen";
-    
+
   final bool redo;
 
   FirstConfigScreen({Key key, this.redo = false}) : super(key: key);
@@ -25,8 +25,15 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text("Willkommen"),
-          content: Text("Die Studierendenvertretung begrüßt euch zur offiziellen App der OTH"),
+          title: Text("Liebe Kommilitonin,\nLieber Kommilitone,"),
+          content: Text("dies ist unsere OTH-App, von Studierenden für Studierende. "
+                        "Wir arbeiten kontinuierlich an weiteren Funktionen und Verbesserungen "
+                        "damit du deinen Studienalltag bestmöglichst meistern und genießen kannst. "
+                        "Unser unendlicher Dank gilt außerdem allen EntwicklerInnen und UnterstützerInnen!\n\n"
+                        "Viel Spaß mit der App wünscht dir,\n"
+                        "deine Studierendenvertretung",
+            textAlign: TextAlign.justify,
+          ),
           actions: <Widget>[
             FlatButton(
               child: Text("Ok"),
