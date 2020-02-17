@@ -19,15 +19,18 @@ class CopyrightScreen extends StatelessWidget {
               // Todo: Fix indent
               Text("Impressum\n", style: TextStyle(fontWeight: FontWeight.bold),),
               Text("Informationen gemäß § 5 Telemediengesetz und § 55 Rundfunkstaatsvertrag\n\n"),
-              Text("Herausgeber\n", style: TextStyle(fontWeight: FontWeight.bold),),
-              Text("Ostbayerische Technische Hochschule Regensburg                   \n"
-                   "Prüfeninger Str. 58\n"
-                   "93049 Regensburg\n"
-                   "Telefon +49 (0) 941 943 02\n"
-                   "Telefax +49 (0) 941 943 – 1422\n"
-                   "E-Mail: praesident@oth-regensburg.de\n"
-                   "Internet: www.oth-regensburg.de\n"
-                   "USt-ID-Nr.: DE 250211285\n\n"
+              Align(alignment: Alignment.topLeft, child: Text("Herausgeber\n", style: TextStyle(fontWeight: FontWeight.bold),)),
+              Align(
+                alignment: Alignment.topLeft,
+                child: Text("Ostbayerische Technische Hochschule Regensburg\n"
+                 "Prüfeninger Str. 58\n"
+                 "93049 Regensburg\n"
+                 "Telefon +49 (0) 941 943 02\n"
+                 "Telefax +49 (0) 941 943 – 1422\n"
+                 "E-Mail: praesident@oth-regensburg.de\n"
+                 "Internet: www.oth-regensburg.de\n"
+                 "USt-ID-Nr.: DE 250211285\n\n"
+                ),
               ),
               Text("Design und Programmierung\n", style: TextStyle(fontWeight: FontWeight.bold),),
               Text("Fakultät Informatik und Mathematik\n"
