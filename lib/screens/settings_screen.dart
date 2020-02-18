@@ -70,7 +70,7 @@ class SettingsScreen extends StatelessWidget {
               SizedBox(height: 10,),
               _buildSettingsEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
               SizedBox(height: 10,),
-              _buildSettingsEntry("DSGVO Statement", textColor, boxColor, () => Navigator.of(context).pushNamed(DsgvoStatementScreen.routeName)),
+              _buildSettingsEntry("Datenschutzerklärung", textColor, boxColor, () => Navigator.of(context).pushNamed(DsgvoStatementScreen.routeName)),
               SizedBox(height: 10,),
               _buildSettingsEntry("Danksagungen", textColor, boxColor, () => Navigator.of(context).pushNamed(AcknowledgementsScreen.routeName)),
             ],
