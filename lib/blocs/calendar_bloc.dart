@@ -165,24 +165,25 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     double offset = 0.0;
     final double listTileHeight = 68.0;
     for(int i = 0; i < events.length; i++) {
+      Event currentEvent = events[i];
       if(i == 0) {
-        eventsOfDay.add(events[i]);
+        eventsOfDay.add(currentEvent);
         offset += listTileHeight;
-      } else if(events[i].startTime.day == events[i - 1].startTime.day) {
-        eventsOfDay.add(events[i]);
+      } else if(currentEvent.startTime.day == events[i - 1].startTime.day) {
+        eventsOfDay.add(currentEvent);
         offset += listTileHeight;
       } else {
         eventsMappedToDays.addAll({events[i - 1].startTime : eventsOfDay});
         eventsOfDay = [];
-        eventsOfDay.add(events[i]);
+        eventsOfDay.add(currentEvent);
         offset += 42;
-        scrollingOffsets.addAll({events[i].startTime : offset});
+        scrollingOffsets.addAll({DateTime.utc(currentEvent.startTime.year, currentEvent.startTime.month, currentEvent.startTime.day, 12) : offset});
         offset += listTileHeight;
       }
       if(i == events.length - 1)
-        eventsMappedToDays.addAll({events[i].startTime : eventsOfDay});
+        eventsMappedToDays.addAll({currentEvent.startTime : eventsOfDay});
     }
-    scrollingOffsets.addAll({events[0].startTime : 0.0});
+    scrollingOffsets.addAll({DateTime.utc(events[0].startTime.year, events[0].startTime.month, events[0].startTime.day, 12) : 0.0});
     return [eventsMappedToDays, scrollingOffsets];
   }
 }
