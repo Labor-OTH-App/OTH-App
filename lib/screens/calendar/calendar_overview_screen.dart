@@ -5,9 +5,9 @@ import 'package:oth_app/blocs/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar_event.dart';
 import 'package:oth_app/blocs/calendar_state.dart';
 import 'package:oth_app/models/event.dart';
-import 'package:oth_app/screens/event_detail_screen.dart';
-import 'package:oth_app/widgets/event_list_tile.dart';
-import 'package:oth_app/widgets/filter_dialog.dart';
+import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+import 'package:oth_app/widgets/calendar/event_list_tile.dart';
+import 'package:oth_app/widgets/calendar/filter_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -28,7 +28,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   var _calendarVisible = false;
   var _selectedMonth;
-  Map<DateTime, double> _scrollingOffsets;
   DateTime _selectedDate;
   CalendarController _calendarController;
   ScrollController _scrollController;
@@ -36,7 +35,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   @override
   void initState() {
-    _initCalendarAndScrollToToday();
     super.initState();
     _calendarController = CalendarController();
     DateTime now = DateTime.now();
@@ -53,30 +51,62 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   void _initCalendarAndScrollToToday() async {
-    if(!await _checkForCalendarAlreadyExpanded()) {
-      await Future.delayed(Duration(seconds: 1));
-      setState(() {
-        _calendarVisible = true;
-      });
-    }
-    await Future.delayed(Duration(seconds: 1));
-    if(_scrollingOffsets[_selectedDate] != null) {
-      _scrollController.jumpTo(_scrollingOffsets[_selectedDate]);
+    CalendarState state = BlocProvider.of<CalendarBloc>(context).state;
+    if(state is CalendarEventsLoaded) {
+      Map<DateTime, double> scrollingOffsets = state.getScrollingOffsets;
+      if (!await _checkCalendarDemoDisabled()) {
+        // delay
+        await Future.delayed(Duration(seconds: 1));
+        // begin slide down animation for calendar
+        setState(() {
+          _calendarVisible = true;
+        });
+        // scroll to events of today
+        if (scrollingOffsets[_selectedDate] != null) {
+          _scrollController.jumpTo(scrollingOffsets[_selectedDate]);
+        }
+      } else {
+        // scroll to events of today
+        if (scrollingOffsets[_selectedDate] != null) {
+          _scrollController.jumpTo(scrollingOffsets[_selectedDate]);
+        }
+      }
     }
   }
 
-  Future<void> _saveCalendarExpanded() async {
+  Future<void> _disableCalendarDemo() async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setBool('calendarExpanded', true);
   }
 
-  Future<bool> _checkForCalendarAlreadyExpanded() async {
+  Future<bool> _checkCalendarDemoDisabled() async {
     final prefs = await SharedPreferences.getInstance();
-
     if (prefs.containsKey('calendarExpanded')) {
       return true;
     }
     return false;
+  }
+
+  void _openSearchScreen() async {
+    final String selected = await showSearch(
+        context: context, delegate: _MySearchDelegate());
+    if(selected != null && selected != query) {
+      setState(() {
+        query = selected;
+      });
+    }
+    if(selected == null) {
+      BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(_selectedDate));
+    }
+  }
+
+  void _showFilterDialog() {
+    showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return FilterDialog(selectedDate: _selectedDate,);
+        }
+    );
   }
 
   Widget _buildAppBar() {
@@ -86,19 +116,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         IconButton(
           icon: const Icon(Icons.search),
           tooltip: 'Suche für die Veranstaltungen',
-          onPressed: () async {
-            final String selected = await showSearch(
-              context: context, delegate: _MySearchDelegate());
-            if(selected != null && selected != query) {
-              setState(() {
-                query = selected;
-              });
-            }
-            if(selected == null) {
-              BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(_selectedDate));
-            }
-            print('search pressed');
-          },
+          onPressed: _openSearchScreen,
         ),
         IconButton(
           icon: const Icon(Icons.filter_list),
@@ -112,17 +130,40 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  void _showFilterDialog() {
-    showDialog(
-        context: context,
-        builder: (BuildContext ctx) {
-          return FilterDialog(selectedDate: _selectedDate,);
-        }
+  Widget _buildCalendarTitleArrow(IconData arrow) {
+    return IconButton(
+      icon: Icon(arrow, color: Colors.white,),
+      color: Theme.of(context).primaryColor,
+      onPressed: () {
+        // get new date depending on the direction
+        DateTime newDate =
+        arrow == Icons.arrow_back_ios ?
+        DateTime(_selectedDate.month == 1 ? _selectedDate.year - 1 : _selectedDate.year,
+            _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12) :
+        DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year,
+            _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12);
+        // trigger event
+        BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(newDate));
+        _calendarController.setSelectedDay(newDate);
+      },
+    );
+  }
+
+  Widget _buildCalendarTitleText() {
+    return Expanded(
+      child: FlatButton(
+        child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: const TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 18, fontWeight: FontWeight.normal),),
+        onPressed: () {
+          setState(() {
+            _calendarVisible = !_calendarVisible;
+          });
+          _disableCalendarDemo();
+        },
+      ),
     );
   }
 
   Widget _buildCalendarTitle() {
-    final calendarBloc = BlocProvider.of<CalendarBloc>(context);
     return Padding(
       padding: EdgeInsets.only(left: 4.0, right: 4.0),
       child: Container(
@@ -133,43 +174,16 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            IconButton(
-              icon: const Icon(Icons.arrow_back_ios, color: Colors.white,),
-              color: Theme.of(context).primaryColor,
-              onPressed: () {
-                DateTime newDate = DateTime(_selectedDate.month == 1 ? _selectedDate.year - 1 : _selectedDate.year, _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12);
-                calendarBloc.add(LoadEventsOnlyOffline(newDate));
-                _calendarController.setSelectedDay(newDate);
-              },
-            ),
-            Expanded(
-              child: FlatButton(
-                child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: const TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 18, fontWeight: FontWeight.normal),),
-                onPressed: () {
-                  setState(() {
-                    _calendarVisible = !_calendarVisible;
-                  });
-                  if(_calendarVisible)_saveCalendarExpanded();
-                  print('Month pressed');
-                },
-              ),
-            ),
-            IconButton(
-              icon: const Icon(Icons.arrow_forward_ios, color: Colors.white,),
-              color: Theme.of(context).primaryColor,
-              onPressed: () {
-                DateTime newDate = DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year, _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12);
-                calendarBloc.add(LoadEventsOnlyOffline(newDate));
-                _calendarController.setSelectedDay(newDate);
-              },
-            ),
+            _buildCalendarTitleArrow(Icons.arrow_back_ios),
+            _buildCalendarTitleText(),
+            _buildCalendarTitleArrow(Icons.arrow_forward_ios),
           ],
         ),
       ),
     );
   }
 
-  void _handleMonthChange(DateTime first, DateTime last, CalendarFormat format) {
+  void _handleHorizontalSwipeInCalendar(DateTime first, DateTime last, CalendarFormat format) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
     BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(first));
     // update selected day of calendar to the first of the month
@@ -182,7 +196,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _scrollController.jumpTo(0.0);
   }
 
-  Widget _buildCalendarDay(int day, Color color, bool border){
+  Widget _buildCalendarWeekdayText(BuildContext context, String day, Color color) {
+    return Center(
+        child: Text(day, style: TextStyle(color: color, fontWeight: FontWeight.w500),)
+    );
+  }
+
+  Widget _buildCalendarDayCircle(int day, Color color, bool border){
     return Padding(
       padding: EdgeInsets.all(border ? 3.5 : 4.0),
       child: Container(
@@ -204,7 +224,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildCalendar(Map<DateTime, double> scrollingOffsets) {
-    _scrollingOffsets = scrollingOffsets;
     return AnimatedCrossFade(
       crossFadeState: _calendarVisible ? CrossFadeState.showSecond : CrossFadeState.showFirst,
       duration: Duration(milliseconds: 500),
@@ -212,6 +231,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       secondChild: Card(
         elevation: 4,
         child: Padding(
+          // large padding so it looks like it is placed underneath the title without cutting anything
           padding: const EdgeInsets.only(top: 52.0),
           child: TableCalendar(
             locale: 'de_DE',
@@ -223,7 +243,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             availableGestures: AvailableGestures.horizontalSwipe,
             startingDayOfWeek: StartingDayOfWeek.monday,
             headerVisible: false,
-            onVisibleDaysChanged: _handleMonthChange,
+            onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
             calendarController: _calendarController,
             initialSelectedDay: _selectedDate,
             onDaySelected: (DateTime date, List<dynamic> list) {
@@ -232,19 +252,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                 _scrollController.jumpTo(scrollingOffsets[_selectedDate]);
             },
             builders: CalendarBuilders(
-              dayBuilder: (context, date, _) => _buildCalendarDay(date.day, _calendarDayColor, false),
-              selectedDayBuilder: (context, date, _) => _buildCalendarDay(date.day, _calendarTodaySelectedDayColor, true),
-              todayDayBuilder: (context, date, _) => _buildCalendarDay(date.day, _calendarDayColor, true),
-              dowWeekendBuilder: (context, day) {
-                return Center(
-                    child: Text(day, style: TextStyle(color: _calendarTodaySelectedDayColor, fontWeight: FontWeight.w500),)
-                );
-              },
-              dowWeekdayBuilder: (context, day) {
-                return Center(
-                    child: Text(day, style: TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.w500),)
-                );
-              },
+              dayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarDayColor, false),
+              selectedDayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarTodaySelectedDayColor, true),
+              todayDayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarDayColor, true),
+              dowWeekendBuilder: (context, day) => _buildCalendarWeekdayText(context, day, _calendarTodaySelectedDayColor),
+              dowWeekdayBuilder: (context, day) => _buildCalendarWeekdayText(context, day, Theme.of(context).primaryColor),
               markersBuilder: (context, date, events, holidays) {
                 return [];
               },
@@ -266,93 +278,108 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildSingleEventBlock(DateTime day, List<Event> eventsOfDay) {
-    List<Widget> tempEvents = [];
+  Widget _buildCardWithEventTiles(List<Event> eventsOfDay) {
+    List<EventTile> eventTiles = [];
     bool roundedCorners;
     for(int i = 0; i < eventsOfDay.length; i++) {
       // Rounded corners for last event tile
       roundedCorners = i + 1 == eventsOfDay.length ? true : false;
+      // different color for every 2nd event
       i % 2 == 1 ?
-        tempEvents.add(EventTile(color: _secondEventTileColor, event: eventsOfDay[i], roundedCorners: roundedCorners,))
-      : tempEvents.add(EventTile(color: Colors.white, event: eventsOfDay[i], roundedCorners: roundedCorners));
+      eventTiles.add(EventTile(color: _secondEventTileColor, event: eventsOfDay[i], roundedCorners: roundedCorners,))
+          : eventTiles.add(EventTile(color: Colors.white, event: eventsOfDay[i], roundedCorners: roundedCorners));
     }
+    return Padding(
+      padding: const EdgeInsets.only(top: 8.0, left: 3.0),
+      child: Card(
+        elevation: 8.0,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+              Radius.circular(8)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 26.0),
+          child: Column(
+              children: eventTiles
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCardWithNameOfDay(DateTime day) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 5.5, left: 7.0),
+      child: Container(
+        width: MediaQuery
+            .of(context)
+            .size
+            .width,
+        height: 42,
+        child: Card(
+          elevation: 5,
+          color: Theme.of(context).primaryColor,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(
+                Radius.circular(8)),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: 42, vertical: 7),
+            child: Text(_days[day.weekday - 1],
+              style: const TextStyle(fontSize: 16,
+                  letterSpacing: 1.2,
+                  color: Colors.white),),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCircleWithDayNumber(DateTime day) {
+    return Container(
+      height: 50,
+      width: 50,
+      child: Card(
+        elevation: 5,
+        color: _calendarDayColor,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(25)
+        ),
+        child: Align(
+            alignment: Alignment.center,
+            child: Text(day.day.toString(),
+              style: TextStyle(fontSize: 18),)
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSingleEventBlock(DateTime day, List<Event> eventsOfDay) {
     return Stack(
       children: <Widget>[
         // Card with events of day
-        Padding(
-          padding: const EdgeInsets.only(top: 8.0, left: 3.0),
-          child: Card(
-            elevation: 8.0,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(
-                  Radius.circular(8)),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 26.0),
-              child: Column(
-                children: tempEvents
-              ),
-            ),
-          ),
-        ),
+        _buildCardWithEventTiles(eventsOfDay),
         // Divider inform of the day name
-        Padding(
-          padding: const EdgeInsets.only(top: 5.5, left: 7.0),
-          child: Container(
-            width: MediaQuery
-                .of(context)
-                .size
-                .width,
-            height: 42,
-            child: Card(
-              elevation: 5,
-              color: Theme.of(context).primaryColor,
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(
-                    Radius.circular(8)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 42, vertical: 7),
-                child: Text(_days[day.weekday - 1],
-                  style: const TextStyle(fontSize: 16,
-                      letterSpacing: 1.2,
-                      color: Colors.white),),
-              ),
-            ),
-          ),
-        ),
+        _buildCardWithNameOfDay(day),
         // Divider inform of the day
-        Container(
-          height: 50,
-          width: 50,
-          child: Card(
-            elevation: 5,
-            color: _calendarDayColor,
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(25)
-            ),
-            child: Align(
-                alignment: Alignment.center,
-                child: Text(day.day.toString(),
-                  style: TextStyle(fontSize: 18),)
-            ),
-          ),
-        )
+        _buildCircleWithDayNumber(day)
       ],
     );
   }
 
   Widget _buildEventList(Map<DateTime, List<Event>> events) {
     List<MapEntry> entries = events.entries.toList();
-    return Padding(
-      padding: const EdgeInsets.only(top: 4.0),
-      child: ListView.builder(
-          controller: _scrollController,
-          itemCount: events.length,
-          itemBuilder: (ctx, index) {
-            return _buildSingleEventBlock(entries[index].key, entries[index].value);
-          }
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 4.0),
+        child: ListView.builder(
+            controller: _scrollController,
+            itemCount: events.length,
+            itemBuilder: (ctx, index) {
+              return _buildSingleEventBlock(entries[index].key, entries[index].value);
+            }
+        ),
       ),
     );
   }
@@ -376,9 +403,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       children: <Widget>[
         _buildCalendarWidget(state),
         // Events
-        Expanded(
-          child: _buildEventList(state.getEventsMappedToDays),
-        ),
+        _buildEventList(state.getEventsMappedToDays),
       ],
     );
   }
@@ -418,17 +443,17 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final calendarBloc = BlocProvider.of<CalendarBloc>(context);
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
         child: BlocBuilder<CalendarBloc, CalendarState>(
-          bloc: calendarBloc,
+          bloc: BlocProvider.of<CalendarBloc>(context),
           builder: (BuildContext context, CalendarState state) {
             if(state is CalendarEventsLoading) {
               return _buildCalendarLoadingState();
             } else if(state is CalendarEventsLoaded) {
+              _initCalendarAndScrollToToday();
               return _buildCalendarEventsLoadedState(state);
             } else if(state is NoInternetConnection) {
               return _buildOfflineWarningState();
