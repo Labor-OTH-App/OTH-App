@@ -164,6 +164,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     Map<DateTime, double> scrollingOffsets = {};
     double offset = 0.0;
     final double listTileHeight = 68.0;
+    scrollingOffsets.addAll({DateTime.utc(events[0].startTime.year, events[0].startTime.month, events[0].startTime.day, 12) : 0.0});
     for(int i = 0; i < events.length; i++) {
       Event currentEvent = events[i];
       if(i == 0) {
@@ -183,7 +184,6 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       if(i == events.length - 1)
         eventsMappedToDays.addAll({currentEvent.startTime : eventsOfDay});
     }
-    scrollingOffsets.addAll({DateTime.utc(events[0].startTime.year, events[0].startTime.month, events[0].startTime.day, 12) : 0.0});
     return [eventsMappedToDays, scrollingOffsets];
   }
 }

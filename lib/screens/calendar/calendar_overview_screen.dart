@@ -50,27 +50,29 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     super.dispose();
   }
 
-  void _initCalendarAndScrollToToday() async {
-    CalendarState state = BlocProvider.of<CalendarBloc>(context).state;
-    if(state is CalendarEventsLoaded) {
-      Map<DateTime, double> scrollingOffsets = state.getScrollingOffsets;
-      if (!await _checkCalendarDemoDisabled()) {
-        // delay
-        await Future.delayed(Duration(seconds: 1));
-        // begin slide down animation for calendar
-        setState(() {
-          _calendarVisible = true;
-        });
-        // scroll to events of today
-        if (scrollingOffsets[_selectedDate] != null) {
-          _scrollController.jumpTo(scrollingOffsets[_selectedDate]);
-        }
-      } else {
-        // scroll to events of today
-        if (scrollingOffsets[_selectedDate] != null) {
-          _scrollController.jumpTo(scrollingOffsets[_selectedDate]);
+  void _setInitialScrollingOffset(Map<DateTime, double> scrollingOffsets) {
+    if (scrollingOffsets.length > 0) {
+      DateTime temp;
+      for (int i = _selectedDate.day; i <=
+          scrollingOffsets.keys.last.day; i++) {
+        temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
+        if (scrollingOffsets[temp] != null) {
+          _scrollController =
+              ScrollController(initialScrollOffset: scrollingOffsets[temp]);
+          break;
         }
       }
+    }
+  }
+
+  void _startCalendarDemo() async {
+    if (!await _checkCalendarDemoDisabled()) {
+      // delay
+      await Future.delayed(Duration(seconds: 1));
+      // begin slide down animation for calendar
+      setState(() {
+        _calendarVisible = true;
+      });
     }
   }
 
@@ -223,10 +225,35 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
+  void _onDaySelected(DateTime date, List<dynamic> list, Map<DateTime, double> scrollingOffsets) {
+    _selectedDate = date;
+    if (scrollingOffsets.length > 0) {
+      DateTime temp;
+      if(_selectedDate.day <= scrollingOffsets.keys.last.day) {
+        for (int i = _selectedDate.day; i <=
+            scrollingOffsets.keys.last.day; i++) {
+          temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
+          if (scrollingOffsets[temp] != null) {
+            _scrollController.jumpTo(scrollingOffsets[temp]);
+            break;
+          }
+        }
+      } else {
+        for(int i = _selectedDate.day; i >= scrollingOffsets.keys.first.day; i--) {
+          temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
+          if (scrollingOffsets[temp] != null) {
+            _scrollController.jumpTo(scrollingOffsets[temp]);
+            break;
+          }
+        }
+      }
+    }
+  }
+
   Widget _buildCalendar(Map<DateTime, double> scrollingOffsets) {
     return AnimatedCrossFade(
       crossFadeState: _calendarVisible ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-      duration: Duration(milliseconds: 500),
+      duration: Duration(milliseconds: 300),
       firstChild: Container(),
       secondChild: Card(
         elevation: 4,
@@ -246,11 +273,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
             calendarController: _calendarController,
             initialSelectedDay: _selectedDate,
-            onDaySelected: (DateTime date, List<dynamic> list) {
-              _selectedDate = date;
-              if(scrollingOffsets[_selectedDate] != null)
-                _scrollController.jumpTo(scrollingOffsets[_selectedDate]);
-            },
+            onDaySelected: (DateTime date, List<dynamic> list) => _onDaySelected(date, list, scrollingOffsets),
             builders: CalendarBuilders(
               dayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarDayColor, false),
               selectedDayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarTodaySelectedDayColor, true),
@@ -453,7 +476,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             if(state is CalendarEventsLoading) {
               return _buildCalendarLoadingState();
             } else if(state is CalendarEventsLoaded) {
-              _initCalendarAndScrollToToday();
+              _startCalendarDemo();
+              _setInitialScrollingOffset(state.getScrollingOffsets);
               return _buildCalendarEventsLoadedState(state);
             } else if(state is NoInternetConnection) {
               return _buildOfflineWarningState();
