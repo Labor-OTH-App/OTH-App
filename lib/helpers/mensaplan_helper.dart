@@ -1,17 +1,18 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'package:oth_app/models/mensaplan_objects.dart';
 
 class MensaplanHelper {
-  final List<int> _canteenIds = [
-    195, // OTH Regensburg
-    300, // OTH Regensburg abends
-    314, // Cafeteria Prüfening
-    194, // Mensa Uni Regensburg
-    316, // Cafeteria Chemie Regensburg
-    315, // Cafeteria Philosophie-Theologie Regensburg
-    319, // Cafeteria Sport Regensburg
+  final List<CanteenDTO> _canteenListDTO = [
+    CanteenDTO(id: 195, name: 'Mensa OTH Regensburg'),
+    CanteenDTO(id: 300, name: 'Abendsmensa OTH Regensburg'),
+    CanteenDTO(id: 314, name: 'Cafeteria Prüfening Regensburg'),
+    CanteenDTO(id: 194, name: 'Mensa UNI Regensburg'),
+    CanteenDTO(id: 316, name: 'Cafeteria Chemie Regensburg'),
+    CanteenDTO(id: 315, name: 'Cafeteria Philosophie-Theologie Regensburg'),
+    CanteenDTO(id: 319, name: 'Cafeteria Sport Regensburg')
   ];
   Canteen _firstCanteen;
   List<DateTime> _openingDates = new List();
@@ -21,38 +22,15 @@ class MensaplanHelper {
   }
 
   Future<List<Canteen>> fetchCanteens() async {
+    var start = DateTime.now();
     List<Canteen> canteens = List();
-    for (var canteenId in _canteenIds) {
-      final responseCanteen = await _fetchCanteenInfo(canteenId);
-      final responseDates = await _fetchOpeningDates(canteenId);
-
-      if (responseCanteen.statusCode == 200) {
-        if (responseDates.statusCode == 200) {
-          CanteenDTO canteenDTO =
-              CanteenDTO.fromJson(json.decode(responseCanteen.body));
-
-          List<OpeningDate> dates = new List();
-          for (var dateJson in json.decode(responseDates.body)) {
-            OpeningDate date = OpeningDate.fromJson(dateJson);
-
-            var dateTime = DateTime.parse(date.date);
-            if (!_openingDates.contains(dateTime)) {
-              _openingDates.add(dateTime);
-            }
-            dates.add(date);
-          }
-
-          canteens.add(Canteen(canteenDTO, dates));
-        } else {
-          throw Exception('Failed to load dates : ' +
-              responseDates.reasonPhrase);
-        }
-      } else {
-        throw Exception('Failed to load canteen data. Reason: ' +
-            responseCanteen.reasonPhrase);
-      }
+    for (var canteenDTO in _canteenListDTO) {
+      canteens.add(Canteen(canteenDTO, getDatesForCurrentAndNextWeek()));
     }
+
     _firstCanteen = canteens[0];
+    print('fetchCanteens(): ' +
+        (DateTime.now().difference(start).inMilliseconds).toString());
     return canteens;
   }
 
@@ -61,6 +39,7 @@ class MensaplanHelper {
   }
 
   Future<List<Food>> fetchFood(int canteenId, OpeningDate date) async {
+    var start = DateTime.now();
     List<Food> foodList = List();
     if (date.closed) {
       return foodList;
@@ -71,24 +50,46 @@ class MensaplanHelper {
         foodList.add(Food.fromJson(food));
       }
     } else {
-      throw Exception(
-          'Failed to load food. Reason: ' + responseFood.reasonPhrase);
+      return List();
     }
+    print('fetchFood(): ' +
+        (DateTime.now().difference(start).inMilliseconds).toString());
     return foodList;
   }
 
-  Future<http.Response> _fetchCanteenInfo(int canteenId) {
-    return http.get("https://openmensa.org/api/v2/canteens/$canteenId");
-  }
+  List<OpeningDate> getDatesForCurrentAndNextWeek() {
+    List<DateTime> dateList = [];
+    DateTime currentDate = DateTime.now();
+    if (currentDate.weekday != DateTime.sunday) {
+      dateList.add(currentDate);
+    }
+    currentDate = currentDate.add(Duration(days: 1));
 
-  Future<http.Response> _fetchOpeningDates(int canteenId) {
-    return http.get("https://openmensa.org/api/v2/canteens/$canteenId/days");
+    // Add days of current week
+    while (currentDate.weekday != DateTime.monday) {
+      if (currentDate.weekday != DateTime.sunday) {
+        dateList.add(currentDate);
+      }
+      currentDate = currentDate.add(Duration(days: 1));
+    }
+
+    // Add days of next week
+    while (currentDate.weekday != DateTime.sunday) {
+      dateList.add(currentDate);
+      currentDate = currentDate.add(Duration(days: 1));
+    }
+
+    var formattedDates = dateList
+        .map((dateTime) => new DateFormat("yyyy-MM-dd", null).format(dateTime))
+        .toList();
+    var openingDates = formattedDates
+        .map((formattedDate) => new OpeningDate(formattedDate, false))
+        .toList();
+    return openingDates;
   }
 
   Future<http.Response> _fetchFood(int canteenId, String date) {
     return http.get(
         "https://openmensa.org/api/v2/canteens/$canteenId/days/$date/meals");
   }
-
-
 }

@@ -295,7 +295,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                               groupBy(snapshot.data, (val) => val.category)),
                         ));
                   } else {
-                    if (selectedDate.closed) {
+                    if (snapshot.hasData && snapshot.data.isEmpty) {
                       return Center(
                           child: new Text(
                         "Mensaplan (noch) nicht verfügbar",
@@ -322,7 +322,6 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     }
   }
 
-// todo: add missing non allergens
   /**
    * An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
    */
