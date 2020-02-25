@@ -429,11 +429,13 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     return icons;
   }
 
-  Text formatFoodPrice(double student) {
-    var price = student.toString();
-    return Text(
-      price + "0€",
-    );
+  Text formatFoodPrice(double studentPrice) {
+    var price = studentPrice.toString();
+    if (studentPrice == 0) {
+      return Text("n.a.");
+    } else {
+      return Text(price + "0€");
+    }
   }
 
   List<Widget> getFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
