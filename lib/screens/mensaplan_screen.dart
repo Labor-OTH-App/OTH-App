@@ -417,7 +417,11 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   List<IconTheme> getIngredientIconsFor(Food food) {
     var icons = <IconTheme>[];
-    for (var ingredient in food.ingredients.toSet()) {
+    var ingredients = food.ingredients.toSet();
+    if (ingredients.contains('vegetarisch') && ingredients.contains('vegan')) {
+      ingredients.remove('vegetarisch');
+    }
+    for (var ingredient in ingredients) {
       if (!isAllergen(ingredient)) {
         var icon = getIconFor(ingredient);
         icons.add(IconTheme(
