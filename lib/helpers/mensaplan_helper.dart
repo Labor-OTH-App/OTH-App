@@ -35,8 +35,11 @@ class MensaplanHelper {
     return _firstCanteen;
   }
 
-  Future<List<Food>> fetchFood(int canteenId, OpeningDate date) async {
-    var start = DateTime.now();
+  Future<List<Food>> fetchFood(Canteen canteen, OpeningDate date, int position) async {
+    var canteenId = canteen.id;
+    if (!arePositionsEqual(canteen, date, position)) {
+      throw Exception('The position and selected date do not match');
+    }
     List<Food> foodList = List();
     if (date.closed) {
       return foodList;
@@ -49,8 +52,6 @@ class MensaplanHelper {
     } else {
       return List();
     }
-    print('fetchFood(): ' +
-        (DateTime.now().difference(start).inMilliseconds).toString());
     return foodList;
   }
 
@@ -85,5 +86,11 @@ class MensaplanHelper {
   Future<http.Response> _fetchFood(int canteenId, String date) {
     return http.get(
         "https://openmensa.org/api/v2/canteens/$canteenId/days/$date/meals");
+  }
+
+  bool arePositionsEqual(Canteen canteen, OpeningDate date, int position) {
+    var dateStrings = canteen.dates.map((openingDate) => openingDate.date).toList();
+    var indexOfDate = dateStrings.indexOf(date.date);
+    return indexOfDate == position;
   }
 }

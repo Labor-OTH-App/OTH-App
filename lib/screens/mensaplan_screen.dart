@@ -13,11 +13,11 @@ class MensaOverviewScreen extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() {
-    return _MensaMensaOverviewScreenState();
+    return _MensaOverviewScreenState();
   }
 }
 
-class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
+class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
   final MensaplanHelper _mensaplanHelper = new MensaplanHelper();
   SharedPreferences _prefs;
   static const recentSelectedCanteen = "SELECTED_CANTEEN";
@@ -285,7 +285,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
             return Container(
               child: FutureBuilder<List<Food>>(
                 future: _mensaplanHelper.fetchFood(
-                    selectedCanteen.id, selectedDate),
+                    selectedCanteen, selectedDate, position),
                 builder: (context, snapshot) {
                   if (snapshot.hasData && snapshot.data.isNotEmpty) {
                     return Container(
@@ -295,7 +295,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
                               groupBy(snapshot.data, (val) => val.category)),
                         ));
                   } else {
-                    if (snapshot.hasData && snapshot.data.isEmpty) {
+                    if (!snapshot.hasError && snapshot.hasData && snapshot.data.isEmpty) {
                       return Center(
                           child: new Text(
                         "Mensaplan (noch) nicht verfügbar",
@@ -505,10 +505,6 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
       if (_prefs != null) {
         _prefs.setInt(recentSelectedCanteen, selectedCanteen.id);
       }
-      var canteenDates = selectedCanteen.dates.map((e) => e.date).toList();
-      var indexOfDate = canteenDates.indexOf(selectedDate.date);
-      selectedDate = selectedCanteen.dates[indexOfDate];
-      foodListController.jumpToPage(indexOfDate);
     });
   }
 
