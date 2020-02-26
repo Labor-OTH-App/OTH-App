@@ -107,44 +107,49 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
             borderRadius: BorderRadius.all(Radius.circular(8))),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            IconButton(
-                icon: Icon(
-                  Icons.arrow_back_ios,
-                  color: Colors.white,
-                ),
-                color: Theme.of(context).primaryColor,
-                onPressed: () {
-                  foodListController.previousPage(
-                      duration: Duration(milliseconds: 250),
-                      curve: Curves.ease);
-                }),
-            Expanded(
-              child: Text(
-                formatDate(selectedDate.date),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    color: Colors.white,
-                    letterSpacing: 1.5,
-                    fontSize: 18,
-                    fontWeight: FontWeight.normal),
-              ),
-            ),
-            IconButton(
-              icon: Icon(
-                Icons.arrow_forward_ios,
-                color: Colors.white,
-              ),
-              color: Theme.of(context).primaryColor,
-              onPressed: () {
-                foodListController.nextPage(
-                    duration: Duration(milliseconds: 250), curve: Curves.ease);
-              },
-            ),
-          ],
+          children: getWidgetsOfDateDropdown(),
         ),
       ),
     );
+  }
+
+  List<Widget> getWidgetsOfDateDropdown() {
+    var widgetList = <Widget>[];
+    if (selectedCanteen != null && selectedDate != null && _mensaplanHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) > 0) {
+      widgetList.add(IconButton(
+          icon: Icon(Icons.arrow_back_ios),
+          color: Colors.white,
+          onPressed: () {
+            foodListController.previousPage(
+                duration: Duration(milliseconds: 250), curve: Curves.ease);
+          }));
+    }
+
+    widgetList.add(Expanded(
+      child: Text(
+        formatDate(selectedDate.date),
+        textAlign: TextAlign.center,
+        style: TextStyle(
+            color: Colors.white,
+            letterSpacing: 1.5,
+            fontSize: 18,
+            fontWeight: FontWeight.normal),
+      ),
+    ));
+
+    if (selectedCanteen == null || selectedDate == null ||
+        _mensaplanHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) < (selectedCanteen.dates.length - 1)) {
+      widgetList.add(IconButton(
+        icon: Icon(Icons.arrow_forward_ios),
+        color: Colors.white,
+        onPressed: () {
+          foodListController.nextPage(
+              duration: Duration(milliseconds: 250), curve: Curves.ease);
+        },
+      ));
+    }
+
+    return widgetList;
   }
 
   void _pageChanged(int newPage) {

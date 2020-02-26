@@ -78,8 +78,11 @@ class MensaplanHelper {
   }
 
   bool arePositionsEqual(Canteen canteen, OpeningDate date, int position) {
+    return getIndexOfOpeningDate(canteen, date) == position;
+  }
+
+  int getIndexOfOpeningDate(Canteen canteen, OpeningDate date) {
     var dateStrings = canteen.dates.map((openingDate) => openingDate.date).toList();
-    var indexOfDate = dateStrings.indexOf(date.date);
-    return indexOfDate == position;
+    return dateStrings.indexOf(date.date);
   }
 }
