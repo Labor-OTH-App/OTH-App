@@ -326,7 +326,7 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
    * An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
    */
   bool isAllergen(String allergen) {
-    var nonAllergens = [
+    const nonAllergens = [
       "Geflügel",
       "Schweinefleisch",
       "Rindfleisch",
@@ -391,10 +391,10 @@ class _MensaMensaOverviewScreenState extends State<MensaOverviewScreen> {
     var formattedAllergens = "";
     for (var allergen in allergens) {
       if (isAllergen(allergen)) {
-        if (formattedAllergens.isEmpty) {
-          formattedAllergens = "A: ";
+        if (formattedAllergens.isNotEmpty) {
+          formattedAllergens = formattedAllergens + ", ";
         }
-        formattedAllergens = formattedAllergens + " " + allergen;
+        formattedAllergens = formattedAllergens + allergen;
       }
     }
     return Text(formattedAllergens,

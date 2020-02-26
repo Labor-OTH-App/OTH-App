@@ -22,15 +22,12 @@ class MensaplanHelper {
   }
 
   Future<List<Canteen>> fetchCanteens() async {
-    var start = DateTime.now();
     List<Canteen> canteens = List();
     for (var canteenDTO in _canteenListDTO) {
       canteens.add(Canteen(canteenDTO, getDatesForCurrentAndNextWeek()));
     }
 
     _firstCanteen = canteens[0];
-    print('fetchCanteens(): ' +
-        (DateTime.now().difference(start).inMilliseconds).toString());
     return canteens;
   }
 
@@ -79,13 +76,10 @@ class MensaplanHelper {
       currentDate = currentDate.add(Duration(days: 1));
     }
 
-    var formattedDates = dateList
+    return dateList
         .map((dateTime) => new DateFormat("yyyy-MM-dd", null).format(dateTime))
-        .toList();
-    var openingDates = formattedDates
         .map((formattedDate) => new OpeningDate(formattedDate, false))
         .toList();
-    return openingDates;
   }
 
   Future<http.Response> _fetchFood(int canteenId, String date) {
