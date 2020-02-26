@@ -14,12 +14,6 @@ class MensaplanHelper {
     CanteenDTO(id: 315, name: 'Cafeteria Philosophie-Theologie Regensburg'),
     CanteenDTO(id: 319, name: 'Cafeteria Sport Regensburg')
   ];
-  Canteen _firstCanteen;
-  List<DateTime> _openingDates = new List();
-
-  List<DateTime> getOpeningDates() {
-    return _openingDates;
-  }
 
   Future<List<Canteen>> fetchCanteens() async {
     List<Canteen> canteens = List();
@@ -27,12 +21,7 @@ class MensaplanHelper {
       canteens.add(Canteen(canteenDTO, getDatesForCurrentAndNextWeek()));
     }
 
-    _firstCanteen = canteens[0];
     return canteens;
-  }
-
-  Canteen getFirstCanteen() {
-    return _firstCanteen;
   }
 
   Future<List<Food>> fetchFood(Canteen canteen, OpeningDate date, int position) async {

@@ -40,15 +40,6 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
       } else {
         selectedCanteen = canteens.first;
       }
-      var openingDates = _mensaplanHelper.getOpeningDates();
-      for (var canteen in canteens) {
-        var canteenDates = canteen.dates.map((e) => DateTime.parse(e.date));
-        for (var date in openingDates) {
-          if (!canteenDates.contains(date)) {
-            addDateOnRightPosition(canteen, date);
-          }
-        }
-      }
     }).then((_) {
       selectedDate = _getFirstDateOrNull();
     });
@@ -295,7 +286,9 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
                               groupBy(snapshot.data, (val) => val.category)),
                         ));
                   } else {
-                    if (!snapshot.hasError && snapshot.hasData && snapshot.data.isEmpty) {
+                    if (!snapshot.hasError &&
+                        snapshot.hasData &&
+                        snapshot.data.isEmpty) {
                       return Center(
                           child: new Text(
                         "Mensaplan (noch) nicht verfügbar",
@@ -510,20 +503,5 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
         _prefs.setInt(recentSelectedCanteen, selectedCanteen.id);
       }
     });
-  }
-
-  void addDateOnRightPosition(Canteen selectedCanteen, DateTime dateTime) {
-    var formattedDate = new DateFormat("yyyy-MM-dd", null).format(dateTime);
-
-    OpeningDate date = new OpeningDate(formattedDate, true);
-    var canteenDates = selectedCanteen.dates;
-    for (var i = 0; i < canteenDates.length; i++) {
-      var dateAtIndex = DateTime.parse(canteenDates[i].date);
-      if (dateAtIndex.isAfter(dateTime)) {
-        selectedCanteen.dates.insert(i, date);
-        return;
-      }
-    }
-    canteenDates.insert(canteenDates.length, date);
   }
 }
