@@ -404,6 +404,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
           mainAxisSize: MainAxisSize.min,
         )
       ],
+      crossAxisAlignment: CrossAxisAlignment.end,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
     );
   }
