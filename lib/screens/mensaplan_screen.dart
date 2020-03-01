@@ -72,22 +72,21 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
   Scaffold createOnlineWidget(List<Canteen> canteens) {
     return Scaffold(
         body: Column(
-          children: <Widget>[
-            Container(
-              child: getCanteenDropdown(canteens),
-              margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
-            ),
-            Container(
-              child: createDateNavigationBox(),
-              margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
-            ),
-            Expanded(
-              child: getFoodList(),
-            )
-          ],
-        ));
+      children: <Widget>[
+        Container(
+          child: createCanteenDropdown(canteens),
+          margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+        ),
+        Container(
+          child: createDateNavigationBox(),
+          margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+        ),
+        Expanded(
+          child: getFoodList(),
+        )
+      ],
+    ));
   }
-
 
   /*********************************
    *           APP BAR
@@ -100,18 +99,18 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
         PopupMenuButton(
           icon: const Icon(Icons.info_outline),
           tooltip: 'Inhaltsstoffe',
-          itemBuilder: (BuildContext context) => _foodlistHelper.getFoodIngredients(),
+          itemBuilder: (BuildContext context) =>
+              _foodlistHelper.getFoodIngredients(),
         )
       ],
     );
   }
 
-
   /*********************************
    *        CANTEEN DROPDOWN
    *********************************/
 
-  Widget getCanteenDropdown(List<Canteen> canteens) {
+  Widget createCanteenDropdown(List<Canteen> canteens) {
     return Container(
       decoration: BoxDecoration(
           color: primaryColorOfTheme,
@@ -130,7 +129,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
                 onPressed: null,
               )),
           onChanged: _select,
-          style: _getTextStyle(primaryColorOfTheme, 18),
+          style: TextStyle(fontSize: 15, color: Colors.black),
           selectedItemBuilder: (BuildContext context) {
             return canteens.map((Canteen canteen) {
               return Padding(
@@ -172,7 +171,6 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
         fontSize: fontSize,
         fontWeight: FontWeight.normal);
   }
-
 
   /*********************************
    *      DATE NAVIGATION BOX
@@ -281,7 +279,8 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
                         "Mensaplan (noch) nicht verfügbar",
                       ));
                     } else {
-                      return _mensaplanHelper.getMensaplanLoadingIndicator('Lade Essen...');
+                      return _mensaplanHelper
+                          .getMensaplanLoadingIndicator('Lade Essen...');
                     }
                   }
                 },
@@ -298,5 +297,4 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
       selectedDate = selectedCanteen.dates[newPage];
     });
   }
-
 }
