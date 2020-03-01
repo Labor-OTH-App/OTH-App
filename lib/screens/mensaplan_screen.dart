@@ -193,15 +193,27 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
 
   List<Widget> createWidgetsOfDateNavigationBox() {
     var widgetList = <Widget>[];
-    if (selectedCanteen != null && selectedDate != null && _mensaplanHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) > 0) {
-      widgetList.add(IconButton(
-          icon: Icon(Icons.arrow_back_ios),
-          color: Colors.white,
-          onPressed: () {
+    var color;
+    var isDisabled;
+    if (selectedCanteen != null &&
+        selectedDate != null &&
+        _mensaplanHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) >
+            0) {
+      color = Colors.white;
+      isDisabled = false;
+    } else {
+      color = Colors.black;
+      isDisabled = true;
+    }
+    widgetList.add(IconButton(
+        icon: Icon(Icons.arrow_back_ios),
+        color: color,
+        onPressed: () {
+          if (!isDisabled) {
             foodListController.previousPage(
                 duration: Duration(milliseconds: 250), curve: Curves.ease);
-          }));
-    }
+          }
+        }));
 
     widgetList.add(Expanded(
       child: Text(
@@ -215,17 +227,27 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
       ),
     ));
 
-    if (selectedCanteen == null || selectedDate == null ||
-        _mensaplanHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) < (selectedCanteen.dates.length - 1)) {
-      widgetList.add(IconButton(
-        icon: Icon(Icons.arrow_forward_ios),
-        color: Colors.white,
-        onPressed: () {
+    if (selectedCanteen == null ||
+        selectedDate == null ||
+        _mensaplanHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) <
+            (selectedCanteen.dates.length - 1)) {
+      color = Colors.white;
+      isDisabled = false;
+    } else {
+      color = Colors.black;
+      isDisabled = true;
+    }
+
+    widgetList.add(IconButton(
+      icon: Icon(Icons.arrow_forward_ios),
+      color: color,
+      onPressed: () {
+        if (!isDisabled) {
           foodListController.nextPage(
               duration: Duration(milliseconds: 250), curve: Curves.ease);
-        },
-      ));
-    }
+        }
+      },
+    ));
 
     return widgetList;
   }
