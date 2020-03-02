@@ -19,7 +19,9 @@ class EventStore {
     for (Event event in events) {
       if(event.eventType == 'delete')
         await delete(event);
-      else {
+      else if(event.eventType == 'seriesMaster'){
+        // ignore
+      } else {
         await _eventStore.add(await _db, event.toMap());
       }
     }

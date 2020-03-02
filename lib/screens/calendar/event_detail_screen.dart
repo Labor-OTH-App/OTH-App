@@ -144,6 +144,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ),
                     ),
                     ListTile(
+                      trailing: Icon(Icons.more_horiz, color: Colors.black,),
                       leading: Icon(Icons.person, color: Colors.black),
                       title: Text(
                         widget.event.organizer.name,
