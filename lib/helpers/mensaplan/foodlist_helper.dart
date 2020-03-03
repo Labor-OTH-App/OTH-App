@@ -135,6 +135,7 @@ class FoodlistHelper {
             color: Colors.white,
           ),
           child: ListTile(
+            dense: true,
             title: Text(food.name,
                 style: TextStyle(
                     color: primaryColorOfTheme,
