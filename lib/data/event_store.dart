@@ -20,7 +20,10 @@ class EventStore {
       if(event.eventType == 'delete')
         await delete(event);
       else if(event.eventType == 'seriesMaster'){
-        // ignore
+        // delete all occurrences
+        List<Event> toDelete = await getAllOccurrencesOfMaster(event.eventId);
+        for(Event occurrence in toDelete)
+          await delete(occurrence);
       } else {
         await _eventStore.add(await _db, event.toMap());
       }
@@ -41,7 +44,7 @@ class EventStore {
   }
 
   Future delete(Event event) async {
-    final finder = Finder(filter: Filter.matches('id', event.eventId));
+    final finder = Finder(filter: Filter.matches('eventId', event.eventId));
     await _eventStore.delete(
         await _db,
         finder: finder
@@ -110,6 +113,19 @@ class EventStore {
       final event = Event.fromJson(snapshot.value);
       return event;
     }).toList());
+  }
+
+  Future<List<Event>> getAllOccurrencesOfMaster(String masterId) async {
+    final finder = Finder(filter: Filter.matches('masterId', masterId));
+    final recordSnapshots = await _eventStore.find(
+        await _db,
+        finder: finder
+    );
+
+    return recordSnapshots.map((snapshot) {
+      final event = Event.fromJson(snapshot.value);
+      return event;
+    }).toList();
   }
 
   List<Event> _sortEvents(List<Event> events) {

@@ -52,6 +52,7 @@ class CalendarRepo {
               mappedMaster['eventType'] = event['eventType'];
               mappedMaster['startTime'] = event['startTime'];
               mappedMaster['endTime'] = event['endTime'];
+              mappedMaster.addAll({'masterId' : event['masterId']});
               parsedEvents.add(Event.fromJson(mappedMaster));
               break;
             }
