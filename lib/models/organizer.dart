@@ -7,7 +7,7 @@ class Organizer {
 
   Organizer.fromJson(Map<String, dynamic> data) {
     this.name = data['name'] ?? 'kein Name angegeben';
-    this.email = data['email'];
+    this.email = data['email'] ?? 'keine E-Mail angegeben';
     this.description = data['description'] ?? 'keine Beschreibung';
   }
 

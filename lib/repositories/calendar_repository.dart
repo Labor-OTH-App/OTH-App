@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/models/event.dart';
 
 class CalendarRepo {
@@ -39,10 +40,40 @@ class CalendarRepo {
 
     // parse to Event
     List<Event> parsedEvents = [];
-    events.forEach((event) {
-      parsedEvents.add(Event.fromJson(event));
-    });
-
+    if(events.length > 0) {
+      events.forEach((event) {
+        // handle different eventTypes
+        switch (event['eventType']) {
+          case 'occurrence':
+            {
+              Event master = parsedEvents.firstWhere((master) {
+                return master.eventId == event['masterId'];
+              });
+              Map<String, dynamic> mappedMaster = master.toMap();
+              mappedMaster['eventType'] = event['eventType'];
+              mappedMaster['startTime'] = event['startTime'];
+              mappedMaster['endTime'] = event['endTime'];
+              mappedMaster.addAll({'masterId' : event['masterId']});
+              parsedEvents.add(Event.fromJson(mappedMaster));
+              break;
+            }
+          case 'exception':
+            {
+              final mappedEvent = Map<String, dynamic>.from(event);
+              parsedEvents.add(Event.fromJson(mappedEvent));
+              break;
+            }
+          case 'delete':
+            {
+              EventStore().delete(event['eventId']);
+              break;
+            }
+          default:
+            parsedEvents.add(Event.fromJson(event));
+            break;
+        }
+      });
+    }
     // construct map
     return {
       "events" : parsedEvents,

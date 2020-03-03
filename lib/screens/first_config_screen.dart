@@ -26,7 +26,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
       builder: (context) {
         return AlertDialog(
           title: Text(title),
-          content: Text(description, textAlign: TextAlign.justify,),
+          content: Text(description,),
           actions: <Widget>[
             FlatButton(
               child: Text("Ok"),
@@ -55,7 +55,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                            "damit du deinen Studienalltag bestmöglichst meistern und genießen kannst. "
                            "Unser unendlicher Dank gilt außerdem allen EntwicklerInnen und UnterstützerInnen!\n\n"
                            "Viel Spaß mit der App wünscht dir,\n"
-                           "deine Studierendenvertretung");
+                           "deine Studierendenvertretung!");
         _showAlertDialog(context, title, description);
       });
       localRedo = true;
