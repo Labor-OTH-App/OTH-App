@@ -60,7 +60,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
               // get all filtered events from local storage
               print('trying to get all events from local storage');
               events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.currentMonth, filters) : await eventStore.getEventsOfMonth(event.currentMonth);
-              print('${events.length} events loaded from local storage:\n${events.toString()}');
+              print('${events.length} events loaded from local storage');
 
               if(events.length == 0) {
                 print('no events for this month stored');
