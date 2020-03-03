@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/models/event.dart';
 
 class CalendarRepo {
@@ -59,8 +60,12 @@ class CalendarRepo {
           case 'exception':
             {
               final mappedEvent = Map<String, dynamic>.from(event);
-              mappedEvent.remove('masterId');
               parsedEvents.add(Event.fromJson(mappedEvent));
+              break;
+            }
+          case 'delete':
+            {
+              EventStore().delete(event['eventId']);
               break;
             }
           default:

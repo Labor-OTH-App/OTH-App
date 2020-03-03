@@ -17,13 +17,11 @@ class EventStore {
 
   Future insert(List<Event> events) async {
     for (Event event in events) {
-      if(event.eventType == 'delete')
-        await delete(event);
-      else if(event.eventType == 'seriesMaster'){
+      if(event.eventType == 'seriesMaster'){
         // delete all occurrences
         List<Event> toDelete = await getAllOccurrencesOfMaster(event.eventId);
         for(Event occurrence in toDelete)
-          await delete(occurrence);
+          await delete(occurrence.eventId);
       } else {
         await _eventStore.add(await _db, event.toMap());
       }
@@ -43,12 +41,20 @@ class EventStore {
     print('updated db');
   }
 
-  Future delete(Event event) async {
-    final finder = Finder(filter: Filter.matches('eventId', event.eventId));
-    await _eventStore.delete(
+  Future delete(String eventId) async {
+    final finder = Finder(filter: Filter.matches('eventId', eventId));
+    int result = await _eventStore.delete(
         await _db,
         finder: finder
     );
+    print(result);
+    if(result == 0) {
+      final finder = Finder(filter: Filter.matches('masterId', eventId));
+      await _eventStore.delete(
+          await _db,
+          finder: finder
+      );
+    }
   }
 
   Future deleteAll() async {
