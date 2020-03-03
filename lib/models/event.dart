@@ -19,18 +19,23 @@ class Event {
     this.eventId = data['eventId'];
     this.eventType = data['eventType'];
     // default category : 'Sonstiges'
-    this.categories = List.from(data['categories']) == null ? ['Sonstiges'] : (List.from(data['categories']).length == 0 ? ['Sonstiges'] : List.from(data['categories']));
-    this.name = data['name'] ?? 'kein Name festgelegt';
+    this.categories = (List.from(data['categories']) == null || List.from(data['categories']).length == 0) ? ['Sonstiges'] : List.from(data['categories']);
+    this.name = _checkNullOrEmpty(data['name']) ? 'kein Name festgelegt' : data['name'];
     this.startTime = DateTime.parse(data['startTime']);
     this.endTime = DateTime.parse(data['endTime']);
     this.isAllDay = data['isAllDay'].toString().toLowerCase() == 'true';
-    this.location = data['location'] ?? 'keine Ortsangabe';
+    this.location = _checkNullOrEmpty(data['location']) ? 'keine Ortsangabe' : data['location'];
     this.organizer = Organizer.fromJson(data['organizer']);
-    this.description = data['description'] ?? 'keine Beschreibung';
+    this.description = _checkNullOrEmpty(data['description']) ? 'keine Beschreibung' : data['description'];
   }
 
   String toJsonString() {
-    return '{"eventId" : "$eventId", "eventType" : "$eventType", "categories" : $categories, "name" : "$name", "startTime" : "$startTime", "endTime" : "$endTime", "isAllDay" : "$isAllDay", "location" : "$location", "organizer" : ${organizer.toJsonString()}, "description" : "$description"}';
+    String jsonCategories = '';
+    this.categories.forEach((category) => jsonCategories += '\"$category\",');
+
+    String jsonDescription = '';
+    this.description.split('\n').forEach((string) => jsonDescription += string.replaceAll('"', '\\"').trim());
+    return '{"eventId" : "$eventId", "eventType" : "$eventType", "categories" : [${jsonCategories.substring(0, jsonCategories.length - 1)}], "name" : "$name", "startTime" : "$startTime", "endTime" : "$endTime", "isAllDay" : "$isAllDay", "location" : "$location", "organizer" : ${organizer.toJsonString()}, "description" : "$jsonDescription"}';
   }
 
   @override
@@ -51,5 +56,9 @@ class Event {
     map['organizer'] = organizer.toMap();
     map['description'] = description;
     return map;
+  }
+
+  bool _checkNullOrEmpty(String value) {
+    return value == null || value == '';
   }
 }

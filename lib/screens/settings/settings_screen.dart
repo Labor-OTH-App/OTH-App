@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/screens/acknowledgements_screen.dart';
-import 'package:oth_app/screens/copyright_screen.dart';
+import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
+import 'package:oth_app/screens/settings/copyright_screen.dart';
 import 'package:oth_app/screens/first_config_screen.dart';
 
 

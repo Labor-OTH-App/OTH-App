@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/event.dart';
-import 'package:oth_app/screens/event_detail_screen.dart';
+import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class EventTile extends StatelessWidget {
 

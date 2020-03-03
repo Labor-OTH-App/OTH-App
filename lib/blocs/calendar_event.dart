@@ -26,3 +26,12 @@ class LoadEventsOnlyOffline extends CalendarEvent {
 }
 
 class FilterEvents extends CalendarEvent {}
+
+class SearchEvents extends CalendarEvent {
+  final String searchTerm;
+
+  SearchEvents(this.searchTerm);
+
+  @override
+  List<Object> get props => [searchTerm];
+}
