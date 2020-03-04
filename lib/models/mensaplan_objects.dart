@@ -32,7 +32,6 @@ class Canteen {
         this.dates = dates;
 }
 
-
 class Food {
   final String name;
   final String category;
