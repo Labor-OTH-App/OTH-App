@@ -1,22 +1,22 @@
 import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/event.dart';
 
-abstract class CalendarState extends Equatable {
-  const CalendarState();
+abstract class EventsState extends Equatable {
+  const EventsState();
 
   @override
   List<Object> get props => [];
 }
 
-class CalendarUninitialized extends CalendarState {}
+class EventsUninitialized extends EventsState {}
 
-class CalendarEventsLoading extends CalendarState {}
+class EventsLoading extends EventsState {}
 
-class CalendarEventsLoaded extends CalendarState {
+class EventsLoaded extends EventsState {
   final Map<DateTime, List<Event>> _eventsMappedToDays;
   final Map<DateTime, double> _scrollingOffsets;
 
-  CalendarEventsLoaded(this._eventsMappedToDays, this._scrollingOffsets);
+  EventsLoaded(this._eventsMappedToDays, this._scrollingOffsets);
 
   Map<DateTime, List<Event>> get getEventsMappedToDays => _eventsMappedToDays;
   Map<DateTime, double> get getScrollingOffsets => _scrollingOffsets;
@@ -25,12 +25,12 @@ class CalendarEventsLoaded extends CalendarState {
   List<Object> get props => [_eventsMappedToDays, _scrollingOffsets];
 }
 
-class CalendarEventsSearching extends CalendarState {}
+class EventsSearching extends EventsState {}
 
-class CalendarEventsSeachResults extends CalendarState {
+class EventsSeachResults extends EventsState {
   final List<Event> _results;
 
-  CalendarEventsSeachResults(this._results);
+  EventsSeachResults(this._results);
 
   List<Event> get getResults => _results;
 
@@ -38,6 +38,6 @@ class CalendarEventsSeachResults extends CalendarState {
   List<Object> get props => [_results];
 }
 
-class NoInternetConnection extends CalendarState {}
+class NoInternetConnection extends EventsState {}
 
-class CalendarEventsLoadingError extends CalendarState {}
+class EventsLoadingError extends EventsState {}
