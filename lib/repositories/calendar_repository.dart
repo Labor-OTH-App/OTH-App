@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/models/event.dart';
 
 class CalendarRepo {
@@ -26,10 +27,10 @@ class CalendarRepo {
 
     if(response.statusCode != 200)
       throw Exception();
-    return parsedJson(response.toString());
+    return await parsedJson(response.toString());
   }
 
-  Map<String, Object> parsedJson(String body) {
+  Future<Map<String, Object>> parsedJson(String body) async {
     // decode json
     final jsonDecoded = Map<dynamic, dynamic>.from(json.decode(body));
 
@@ -40,8 +41,8 @@ class CalendarRepo {
     // parse to Event
     List<Event> parsedEvents = [];
     if(events.length > 0) {
-      events.forEach((event) {
-        // handle different eventTypes
+      for(int i = 0; i < events.length; i++) {
+        var event = events[i];
         switch (event['eventType']) {
           case 'occurrence':
             {
@@ -52,21 +53,26 @@ class CalendarRepo {
               mappedMaster['eventType'] = event['eventType'];
               mappedMaster['startTime'] = event['startTime'];
               mappedMaster['endTime'] = event['endTime'];
+              mappedMaster.addAll({'masterId' : event['masterId']});
               parsedEvents.add(Event.fromJson(mappedMaster));
               break;
             }
           case 'exception':
             {
               final mappedEvent = Map<String, dynamic>.from(event);
-              mappedEvent.remove('masterId');
               parsedEvents.add(Event.fromJson(mappedEvent));
+              break;
+            }
+          case 'delete':
+            {
+              await EventStore().delete(event['eventId']);
               break;
             }
           default:
             parsedEvents.add(Event.fromJson(event));
             break;
         }
-      });
+      }
     }
     // construct map
     return {

@@ -17,10 +17,9 @@ class EventStore {
 
   Future insert(List<Event> events) async {
     for (Event event in events) {
-      if(event.eventType == 'delete')
-        await delete(event);
-      else if(event.eventType == 'seriesMaster'){
-        // ignore
+      if(event.eventType == 'seriesMaster'){
+        // delete all events of master
+        await delete(event.eventId);
       } else {
         await _eventStore.add(await _db, event.toMap());
       }
@@ -40,11 +39,16 @@ class EventStore {
     print('updated db');
   }
 
-  Future delete(Event event) async {
-    final finder = Finder(filter: Filter.matches('id', event.eventId));
+  Future delete(String eventId) async {
+    final finder = Finder(filter: Filter.matches('eventId', eventId));
     await _eventStore.delete(
         await _db,
         finder: finder
+    );
+    final masterFinder = Finder(filter: Filter.matches('masterId', eventId));
+    await _eventStore.delete(
+        await _db,
+        finder: masterFinder
     );
   }
 
@@ -70,42 +74,6 @@ class EventStore {
         finder: finder
     );
 
-    return _sortEvents(recordSnapshots.map((snapshot) {
-      final event = Event.fromJson(snapshot.value);
-      return event;
-    }).toList());
-  }
-
-  Future<List<Event>> getFilteredEventsOfMonth(DateTime date, List<String> categories) async {
-    final finder = Finder(filter: Filter.and([
-      Filter.matches('startTime', date.toIso8601String().substring(0, 7)),
-      Filter.custom((snapshot) {
-        return Event.fromJson(snapshot.value).categories.any((category) {
-          return categories.contains(category);
-        });
-      }),
-    ]));
-    final recordSnapshots = await _eventStore.find(
-        await _db,
-        finder: finder
-    );
-
-    print('get events of month from db');
-    return _sortEvents(recordSnapshots.map((snapshot) {
-      final event = Event.fromJson(snapshot.value);
-      return event;
-    }).toList());
-
-  }
-
-  Future<List<Event>> getEventsOfMonth(DateTime date) async {
-    final finder = Finder(filter: Filter.matches('startTime', date.toIso8601String().substring(0, 7)));
-    final recordSnapshots = await _eventStore.find(
-        await _db,
-        finder: finder
-    );
-
-    print('get events of month from db');
     return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);
       return event;

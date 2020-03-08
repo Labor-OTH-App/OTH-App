@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/calendar_bloc.dart';
-import 'package:oth_app/blocs/calendar_event.dart';
+import 'package:oth_app/blocs/events/events_bloc.dart';
+import 'package:oth_app/blocs/events/events_event.dart';
 import 'package:oth_app/providers/filter_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -50,7 +50,7 @@ class _FilterDialogState extends State<FilterDialog> {
           child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             filterProvider.storeSelectedFilters(_values);
-            BlocProvider.of<CalendarBloc>(context).add(LoadEventsOnlyOffline(DateTime(widget.selectedDate.year, widget.selectedDate.month, 1)));
+            BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(DateTime(widget.selectedDate.year, widget.selectedDate.month, 1)));
             Navigator.of(context).pop();
           },
         )
