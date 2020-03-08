@@ -16,7 +16,7 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
   final CalendarBloc calendarBloc;
   final List<String> _categories = ['Fachschaftsveranstaltung', 'Fakultät A', 'Fakultät ANK', 'Fakultät Bau', 'Fakultät BW', 'Fakultät EI',
     'Fakultät IM', 'Fakultät MB', 'Fakultätsveranstaltung', 'Freizeitvergnügen', 'Gesunde Hochschule', 'Infoveranstaltung',
-    'Internationals welcome', 'Party', 'Schulung', 'Sonstiges', 'StuV', 'Vortrag'];
+    'Internationals welcome', 'Party', 'Schulung/Seminar', 'Sonstiges', 'StuV', 'Vortrag'];
   List<Event> _allCachedEvents;
   List<Event> _eventsOfCurrentMonth = [];
 
