@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
-<<<<<<< HEAD:lib/screens/settings/settings_screen.dart
 import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/copyright_screen.dart';
-import 'package:oth_app/screens/first_config_screen.dart';
-=======
-import 'package:oth_app/screens/acknowledgements_screen.dart';
-import 'package:oth_app/screens/copyright_screen.dart';
 import 'package:oth_app/screens/dsgvo_statement_screen.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
->>>>>>> Settings_Fixes:lib/screens/settings_screen.dart
 
 
 class SettingsScreen extends StatelessWidget {

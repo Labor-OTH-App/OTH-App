@@ -1,29 +1,30 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
+import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+
 import 'package:oth_app/blocs/events/events_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/data/event_store.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/providers/filter_provider.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
-import 'package:oth_app/screens/acknowledgements_screen.dart';
 import 'package:oth_app/screens/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/mensaplan_screen.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/settings/copyright_screen.dart';
+import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
-import 'package:provider/provider.dart';
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:rxdart/rxdart.dart';
-import './screens/first_config_screen.dart';
-import './providers/config.dart';
+import 'package:oth_app/screens//first_config_screen.dart';
 import 'models/event.dart';
 
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../providers/config.dart';
-import '../widgets/faculty_selection.dart';
-import '../main.dart';
+import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/widgets/faculty_selection.dart';
+import 'package:oth_app/main.dart';
 
 
 class FirstConfigScreen extends StatelessWidget {
@@ -15,7 +15,7 @@ class FirstConfigScreen extends StatelessWidget {
         builder: (context) {
           return AlertDialog(
             title: Text(title),
-            content: Text(description, textAlign: TextAlign.justify,),
+            content: Text(description,),
             actions: <Widget>[
               FlatButton(
                 child: Text("Ok"),
@@ -29,10 +29,8 @@ class FirstConfigScreen extends StatelessWidget {
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     Future.delayed(Duration(seconds: 1), () {
       var title = "Liebe Kommilitonin,\nLieber Kommilitone,";
       var description = ("dies ist unsere OTH-App, von Studierenden für Studierende. "
