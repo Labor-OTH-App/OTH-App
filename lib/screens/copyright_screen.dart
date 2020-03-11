@@ -39,7 +39,7 @@ class CopyrightScreen extends StatelessWidget {
                    "Sie nimmt eigene Angelegenheiten als Körperschaft (Körperschaftsangelegenheiten), staatliche Angelegenheitenals staatliche Einrichtung wahr – Art. 12 Abs. 1 Bayerisches Hochschulgesetz.\n\n"
               ),
               Align(alignment: Alignment.topLeft, child: Text("Vertretungsberechtigte Person\n", style: TextStyle(fontWeight: FontWeight.bold),),),
-              Text("ie Ostbayerische Technische Hochschule Regensburg wird vom Vorsitzenden der Hochschulleitung, Herrn Präsident Prof. Dr. Wolfgang Baier, gesetzlich vertreten.\n\n"),
+              Text("Die Ostbayerische Technische Hochschule Regensburg wird vom Vorsitzenden der Hochschulleitung, Herrn Präsident Prof. Dr. Wolfgang Baier, gesetzlich vertreten.\n\n"),
               Align(alignment: Alignment.topLeft, child: Text("Aufsichtsbehörde\n", style: TextStyle(fontWeight: FontWeight.bold),),),
               Text("Bayerisches Staatsministerium für Wissenschaft und Kunst\n"
                    "Salvatorstraße 2\n"
