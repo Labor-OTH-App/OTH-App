@@ -3,8 +3,30 @@ import 'package:oth_app/models/mensaplan_objects.dart';
 
 class FoodlistHelper {
   final primaryColorOfTheme;
+  final nonAllergens = [
+    "Geflügel",
+    "Schweinefleisch",
+    "Rindfleisch",
+    "Lamm",
+    "Wild",
+    "Mensa Vital",
+    "Fisch",
+    "Alkohol",
+    "Mensa Vital",
+    "Aktionsgericht",
+    "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
+    "vegetarisch",
+    "vegan",
+  ];
 
   FoodlistHelper(this.primaryColorOfTheme);
+
+  /**
+   * An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
+   */
+  bool isAllergen(String allergen) {
+    return !nonAllergens.contains(allergen);
+  }
 
   List<PopupMenuItem> getFoodIngredients() {
     var ingredients = [
@@ -41,28 +63,6 @@ class FoodlistHelper {
               enabled: false,
             ))
         .toList();
-  }
-
-  /**
-   * An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
-   */
-  bool isAllergen(String allergen) {
-    const nonAllergens = [
-      "Geflügel",
-      "Schweinefleisch",
-      "Rindfleisch",
-      "Lamm",
-      "Wild",
-      "Mensa Vital",
-      "Fisch",
-      "Alkohol",
-      "Mensa Vital",
-      "Aktionsgericht",
-      "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
-      "vegetarisch",
-      "vegan",
-    ];
-    return !nonAllergens.contains(allergen);
   }
 
   ImageIcon getIconFor(String name) {
