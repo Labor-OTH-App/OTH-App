@@ -66,7 +66,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
   }
 
   Widget createOfflineWidget() {
-    return _mensaplanHelper.getMensaplanLoadingIndicator('Lade Mensaplan...');
+    return getMensaplanLoadingIndicator('Lade Mensaplan...');
   }
 
   Scaffold createOnlineWidget(List<Canteen> canteens) {
@@ -301,8 +301,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
                         "Mensaplan (noch) nicht verfügbar",
                       ));
                     } else {
-                      return _mensaplanHelper
-                          .getMensaplanLoadingIndicator('Lade Essen...');
+                      return getMensaplanLoadingIndicator('Lade Essen...');
                     }
                   }
                 },
@@ -318,5 +317,26 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
     setState(() {
       selectedDate = selectedCanteen.dates[newPage];
     });
+  }
+
+  /*********************************
+   *          GENERAL
+   *********************************/
+
+  Center getMensaplanLoadingIndicator(String text) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          CircularProgressIndicator(
+            backgroundColor: Colors.black,
+          ),
+          SizedBox(
+            height: 10.0,
+          ),
+          Text(text, style: TextStyle(fontSize: 18)),
+        ],
+      ),
+    );
   }
 }
