@@ -108,7 +108,7 @@ class FoodlistHelper {
     }
   }
 
-  List<Widget> getFoodGroup(String group, Map<dynamic, List<Food>> food) {
+  List<Widget> getFoodGroup(String group, Map<dynamic, List<Food>> foodlist) {
     var widgetList = <Widget>[];
     widgetList.add(Card(
         child: Container(
@@ -126,8 +126,9 @@ class FoodlistHelper {
           padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
         )
     ));
-    for (var food in food[group]) {
-      var card = Card(
+
+    widgetList.addAll(
+      foodlist[group].map((food) => Card(
         child: Container(
           decoration: new BoxDecoration(color: Colors.white),
           child: ListTile(
@@ -142,12 +143,12 @@ class FoodlistHelper {
             subtitle: formatAllergens(food.ingredients.toSet()),
             trailing: getTrailingOfFood(food),
             contentPadding:
-                EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+            EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
           ),
         ),
-      );
-      widgetList.add(card);
-    }
+      ))
+    );
+
     return widgetList;
   }
 
