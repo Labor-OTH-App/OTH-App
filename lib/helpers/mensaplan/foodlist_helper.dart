@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/models/mensaplan_objects.dart';
 
 class FoodlistHelper {
-  final primaryColorOfTheme;
-  final nonAllergens = [
+  static const nonAllergens = [
     "Geflügel",
     "Schweinefleisch",
     "Rindfleisch",
@@ -18,6 +17,7 @@ class FoodlistHelper {
     "vegetarisch",
     "vegan",
   ];
+  final primaryColorOfTheme;
 
   FoodlistHelper(this.primaryColorOfTheme);
 
