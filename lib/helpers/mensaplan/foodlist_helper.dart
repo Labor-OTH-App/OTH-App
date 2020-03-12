@@ -112,35 +112,33 @@ class FoodlistHelper {
     var widgetList = <Widget>[];
     widgetList.add(Card(
         child: Container(
-      decoration: BoxDecoration(
-        color: Colors.grey,
-        boxShadow: [
-          BoxShadow(
-            blurRadius: 2.0,
-          )
-        ],
-      ),
-      child: Text(group,
-          //style: Theme.of(context).textTheme.subtitle,
-          style: TextStyle(
+          child: Text(group,
+            style: TextStyle(
               color: primaryColorOfTheme,
               fontSize: 16,
-              fontWeight: FontWeight.normal)),
-      padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
-    )));
+              fontWeight: FontWeight.normal
+            )
+          ),
+          decoration: BoxDecoration(
+              color: Colors.grey,
+              boxShadow: [BoxShadow(blurRadius: 2.0)]
+          ),
+          padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+        )
+    ));
     for (var food in food[group]) {
       var card = Card(
         child: Container(
-          decoration: new BoxDecoration(
-            color: Colors.white,
-          ),
+          decoration: new BoxDecoration(color: Colors.white),
           child: ListTile(
             dense: true,
-            title: Text(food.name,
+            title: Text(
+                food.name,
                 style: TextStyle(
                     color: primaryColorOfTheme,
                     fontSize: 16,
-                    fontWeight: FontWeight.normal)),
+                    fontWeight: FontWeight.normal)
+            ),
             subtitle: formatAllergens(food.ingredients.toSet()),
             trailing: getTrailingOfFood(food),
             contentPadding:
