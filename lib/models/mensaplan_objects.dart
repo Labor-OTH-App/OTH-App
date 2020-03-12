@@ -3,17 +3,13 @@ import 'package:flutter/material.dart';
 class CanteenDTO {
   final int id;
   final String name;
-  final String city;
-  final String address;
 
-  CanteenDTO({this.id, this.name, this.city, this.address});
+  CanteenDTO({this.id, this.name});
 
   factory CanteenDTO.fromJson(Map<String, dynamic> json) {
     return CanteenDTO(
       id: json['id'],
       name: json['name'],
-      city: json['city'],
-      address: json['address'],
     );
   }
 }
@@ -28,18 +24,13 @@ class Ingredient {
 class Canteen {
   final int id;
   final String name;
-  final String city;
-  final String address;
   final List<OpeningDate> dates;
 
   Canteen(CanteenDTO canteenDTO, List<OpeningDate> dates)
       : id = canteenDTO.id,
         name = canteenDTO.name,
-        city = canteenDTO.city,
-        address = canteenDTO.address,
         this.dates = dates;
 }
-
 
 class Food {
   final String name;
