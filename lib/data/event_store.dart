@@ -17,9 +17,12 @@ class EventStore {
 
   Future insert(List<Event> events) async {
     for (Event event in events) {
-      int i = await _eventStore.add(await _db, event.toMap());
-      print('inserted into db: ' + '${event.toMap()}');
-      print('result: ' + i.toString());
+      if(event.eventType == 'seriesMaster'){
+        // delete all events of master
+        await delete(event.eventId);
+      } else {
+        await _eventStore.add(await _db, event.toMap());
+      }
     }
     print('inserted ${events.length} events into db');
   }
@@ -36,11 +39,16 @@ class EventStore {
     print('updated db');
   }
 
-  Future delete(Event event) async {
-    final finder = Finder(filter: Filter.matches('id', event.eventId));
+  Future delete(String eventId) async {
+    final finder = Finder(filter: Filter.matches('eventId', eventId));
     await _eventStore.delete(
         await _db,
         finder: finder
+    );
+    final masterFinder = Finder(filter: Filter.matches('masterId', eventId));
+    await _eventStore.delete(
+        await _db,
+        finder: masterFinder
     );
   }
 
@@ -51,10 +59,25 @@ class EventStore {
   Future<List<Event>> getAll() async {
     final recordSnapshots = await _eventStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
+    return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);
       return event;
-    }).toList();
+    }).toList());
+  }
+
+  Future<List<Event>> getSearchedEvents(String searchTerm) async {
+    final finder = Finder(filter: Filter.custom((snapshot) {
+      return Event.fromJson(snapshot.value).name.toLowerCase().contains(searchTerm.toLowerCase());
+    }));
+    final recordSnapshots = await _eventStore.find(
+        await _db,
+        finder: finder
+    );
+
+    return _sortEvents(recordSnapshots.map((snapshot) {
+      final event = Event.fromJson(snapshot.value);
+      return event;
+    }).toList());
   }
 
   Future<List<Event>> getFilteredEventsOfMonth(DateTime date, List<String> categories) async {
@@ -72,10 +95,11 @@ class EventStore {
     );
 
     print('get events of month from db');
-    return recordSnapshots.map((snapshot) {
+    return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);
       return event;
-    }).toList();
+    }).toList());
+
   }
 
   Future<List<Event>> getEventsOfMonth(DateTime date) async {
@@ -86,9 +110,16 @@ class EventStore {
     );
 
     print('get events of month from db');
-    return recordSnapshots.map((snapshot) {
+    return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);
       return event;
-    }).toList();
+    }).toList());
+  }
+
+  List<Event> _sortEvents(List<Event> events) {
+    events.sort((a, b) {
+      return a.startTime.compareTo(b.startTime);
+    });
+    return events;
   }
 }

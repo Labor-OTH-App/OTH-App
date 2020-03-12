@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:add_2_calendar/add_2_calendar.dart' as add2;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:share/share.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
 class EventDetailScreen extends StatefulWidget {
@@ -26,10 +28,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   void _showNotificationDialog() {
     showDialog(
-      context: context,
-      builder: (BuildContext ctx) {
-        return MyDialog(event: widget.event, scaffoldState: _scaffoldKey,);
-      }
+        context: context,
+        builder: (BuildContext ctx) {
+          return NotificationDialog(event: widget.event, scaffoldState: _scaffoldKey,);
+        }
     );
   }
 
@@ -52,9 +54,47 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         'Wann?\n${_getEventTimespanFormatted()}\n\n'
         'Wo?\n${widget.event.location}\n\n'
         'Wer?\n${widget.event.organizer.name}\n\n\n'
-        //'Mehr Infos unter _app deep link_\n'
+    //'Mehr Infos unter _app deep link_\n'
         'Geteilt über die OTH-App\n'
         'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
+  }
+
+  void _openOrganizerPopUp() {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: Text(widget.event.organizer.name),
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(widget.event.organizer.description),
+                SizedBox(height: 18.0,),
+                Text('Kontakt:', style: TextStyle(fontWeight: FontWeight.bold),),
+                GestureDetector(
+                  child: Text(widget.event.organizer.email, style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline),),
+                  onTap: _launchURL,
+                ),
+              ],
+            ),
+            actions: <Widget>[
+              FlatButton(
+                child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+                onPressed: () => Navigator.of(context).pop(),
+              )
+            ],
+          );
+        });
+  }
+
+  _launchURL() async {
+    String url = 'mailto:<${widget.event.organizer.email}>?body=\n\n\n\n\nVersendet über die OTH-App';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
   }
 
   @override
@@ -68,6 +108,19 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           IconButton(
             onPressed: _share,
             icon: Icon(Icons.share, color: Colors.white,),
+          ),
+          IconButton(
+            onPressed: () {
+              add2.Add2Calendar.addEvent2Cal(add2.Event(
+                  title: widget.event.name,
+                  description: widget.event.description,
+                  location: widget.event.location,
+                  startDate: widget.event.startTime,
+                  endDate: widget.event.endTime,
+                  allDay: widget.event.isAllDay
+              ));
+            },
+            icon: Icon(Icons.add, color: Colors.white,),
           ),
         ],
       ),
@@ -84,11 +137,20 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 delegate: SliverChildListDelegate(
                   [
                     ListTile(
+                      leading: Icon(Icons.label_important, color: Colors.black),
+                      title: Text(
+                        widget.event.name,
+                        style: TextStyle(color: Colors.black),
+                      ),
+                    ),
+                    ListTile(
+                      trailing: Icon(Icons.more_horiz, color: Colors.black,),
                       leading: Icon(Icons.person, color: Colors.black),
                       title: Text(
                         widget.event.organizer.name,
                         style: TextStyle(color: Colors.black),
                       ),
+                      onTap: _openOrganizerPopUp,
                     ),
                     ListTile(
                       leading: Icon(Icons.access_time, color: Colors.black),
@@ -122,48 +184,51 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Platform.isIOS ? showDialog(context: context, builder: (context) {
-            return AlertDialog(
-              title: Text('iOS Unterstützung'),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text('Dieses Feature wird für iOS noch nicht unterstützt, aber folgt in der nächsten Version.')
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 8.0, right: 8.0),
+        child: FloatingActionButton(
+          onPressed: () {
+            Platform.isIOS ? showDialog(context: context, builder: (context) {
+              return AlertDialog(
+                title: Text('iOS Unterstützung'),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text('Dieses Feature wird für iOS noch nicht unterstützt, aber folgt in der nächsten Version.')
+                  ],
+                ),
+                actions: <Widget>[
+                  FlatButton(
+                    child: Text('Ok'),
+                    onPressed: () => Navigator.of(context).pop(),
+                  )
                 ],
-              ),
-              actions: <Widget>[
-                FlatButton(
-                  child: Text('Ok'),
-                  onPressed: () => Navigator.of(context).pop(),
-                )
-              ],
-            );
-          })
-              : _showNotificationDialog();
-        },
-        child: Icon(
-          Icons.alarm,
-          size: 35,
+              );
+            })
+                : _showNotificationDialog();
+          },
+          child: Icon(
+            Icons.alarm,
+            size: 35,
+          ),
+          backgroundColor: Theme.of(context).accentColor,
         ),
-        backgroundColor: Theme.of(context).accentColor,
       ),
     );
   }
 }
 
-class MyDialog extends StatefulWidget {
+class NotificationDialog extends StatefulWidget {
   final Event event;
   final GlobalKey<ScaffoldState> scaffoldState;
 
-  MyDialog({@required this.event, this.scaffoldState});
+  NotificationDialog({@required this.event, this.scaffoldState});
 
   @override
-  _MyDialogState createState() => _MyDialogState();
+  _NotificationDialogState createState() => _NotificationDialogState();
 }
 
-class _MyDialogState extends State<MyDialog> {
+class _NotificationDialogState extends State<NotificationDialog> {
 
   TextEditingController _controller;
   int _radioValue = 1;
@@ -193,7 +258,6 @@ class _MyDialogState extends State<MyDialog> {
 
   Future<void> _scheduleNotification() async {
     uuid = Uuid().hashCode;
-    print(uuid);
     var androidPlatformChannelSpecifics = AndroidNotificationDetails(
         'oth_app_channel_id', 'oth_app', 'OTH-App lokale Benachrichtigungen bei Events',
         importance: Importance.Max, priority: Priority.High, ticker: 'ticker');

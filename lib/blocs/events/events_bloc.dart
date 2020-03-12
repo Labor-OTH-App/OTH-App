@@ -1,33 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/calendar_event.dart';
-import 'package:oth_app/blocs/calendar_state.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/events/events_event.dart';
+import 'package:oth_app/blocs/events/events_state.dart';
 import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
+class EventsBloc extends Bloc<EventsEvent, EventsState> {
 
   final CalendarRepo calendarRepo;
   final EventStore eventStore;
+  final CalendarBloc calendarBloc;
   final List<String> _categories = ['Fachschaftsveranstaltung', 'Fakultät A', 'Fakultät ANK', 'Fakultät Bau', 'Fakultät BW', 'Fakultät EI',
     'Fakultät IM', 'Fakultät MB', 'Fakultätsveranstaltung', 'Freizeitvergnügen', 'Gesunde Hochschule', 'Infoveranstaltung',
     'Internationals welcome', 'Party', 'Schulung', 'Sonstiges', 'StuV', 'Vortrag'];
 
 
-  CalendarBloc({@required this.calendarRepo, @required this.eventStore})
+  EventsBloc({@required this.calendarRepo, @required this.eventStore, @required this.calendarBloc})
       : assert(calendarRepo != null && eventStore != null);
 
   @override
-  CalendarState get initialState => CalendarUninitialized();
+  EventsState get initialState => EventsUninitialized();
 
   @override
-  Stream<CalendarState> mapEventToState(CalendarEvent event) async* {
+  Stream<EventsState> mapEventToState(EventsEvent event) async* {
     final prefs = await SharedPreferences.getInstance();
     if(event is LoadEvents) {
-      yield CalendarEventsLoading();
-      print('trying to load events from ${event.startTime.toIso8601String()} until ${event.endTime.toIso8601String()}');
+      yield EventsLoading();
+      print('trying to load events from ${event.currentMonth.toIso8601String()}');
 
       if(prefs.containsKey('deltaToken')) {
         print('delta token exists already');
@@ -37,11 +40,15 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
           String deltaToken = prefs.getString('deltaToken');
 
           if(deltaToken != null) {
-            Map<String, Object> eventsAndToken = await calendarRepo.getEvents(
-                event.startTime, event.endTime, deltaToken);
+            Map<String, Object> eventsAndToken = await calendarRepo.getEvents(deltaToken);
 
             if(eventsAndToken != null) {
               List<Event> events = eventsAndToken['events'];
+              String deltaToken = eventsAndToken['deltaToken'];
+
+              // save new delta token
+              prefs.setString('deltaToken', deltaToken);
+
               if(events.length != 0) {
                 // store changed events locally
                 await eventStore.insert(events);
@@ -55,17 +62,18 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
 
               // get all filtered events from local storage
               print('trying to get all events from local storage');
-              events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.startTime, filters) : await eventStore.getEventsOfMonth(event.startTime);
-              print('${events.length} events loaded from local storage:\n${events.toString()}');
+              events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.currentMonth, filters) : await eventStore.getEventsOfMonth(event.currentMonth);
+              print('${events.length} events loaded from local storage');
 
               if(events.length == 0) {
                 print('no events for this month stored');
-                yield CalendarEventsLoaded({}, {});
+                yield EventsLoaded({}, {});
               } else {
                 // calculate scrolling offsets and group events by days
                 List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
 
-                yield CalendarEventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
+                calendarBloc.add(SetScrollingOffsets(scrollingOffsetsAndGroupedEvents[1]));
+                yield EventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
               }
             } else
               throw('Events and Token is null');
@@ -78,7 +86,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       } else {
         try {
           print('trying to get events and token from api...');
-          Map<String, Object> eventsAndToken = await calendarRepo.getEvents(event.startTime, event.endTime);
+          Map<String, Object> eventsAndToken = await calendarRepo.getEvents();
 
           if(eventsAndToken != null) {
             print('got events and token');
@@ -93,12 +101,13 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
             await eventStore.insert(events);
 
             // get all events from local storage
-            events = await eventStore.getEventsOfMonth(event.startTime);
+            events = await eventStore.getEventsOfMonth(event.currentMonth);
 
             // calculate scrolling offsets and group events by days
             List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
 
-            yield CalendarEventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
+            calendarBloc.add(SetScrollingOffsets(scrollingOffsetsAndGroupedEvents[1]));
+            yield EventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
           } else
             throw('Events and Token is null');
         } catch (_) {
@@ -108,7 +117,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       }
     }
     if(event is LoadEventsOnlyOffline) {
-      yield CalendarEventsLoading();
+      yield EventsLoading();
       print('trying to get offline stored events');
       try {
 
@@ -121,15 +130,36 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
 
         if(events.length == 0) {
           print('no events for this month stored');
-          yield CalendarEventsLoaded({}, {});
+          yield EventsLoaded({}, {});
         } else {
           // calculate scrolling offsets and group events by days
           List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
 
-          yield CalendarEventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
+          calendarBloc.add(SetScrollingOffsets(scrollingOffsetsAndGroupedEvents[1]));
+          yield EventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
         }
       } catch (_) {
-        yield CalendarEventsLoadingError();
+        yield EventsLoadingError();
+
+      }
+    }
+    if(event is SearchEvents) {
+      yield EventsSearching();
+      print('searching for events');
+
+      try {
+
+        List<Event> events = await eventStore.getSearchedEvents(event.searchTerm);
+
+        if(events.length == 0) {
+          print('no events found');
+          yield EventsSeachResults([]);
+        } else {
+          yield EventsSeachResults(events);
+        }
+      } catch (_) {
+        yield EventsLoadingError();
+
       }
     }
   }
@@ -140,25 +170,26 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     Map<DateTime, double> scrollingOffsets = {};
     double offset = 0.0;
     final double listTileHeight = 68.0;
+    scrollingOffsets.addAll({DateTime.utc(events[0].startTime.year, events[0].startTime.month, events[0].startTime.day, 12) : 0.0});
     for(int i = 0; i < events.length; i++) {
+      Event currentEvent = events[i];
       if(i == 0) {
-        eventsOfDay.add(events[i]);
+        eventsOfDay.add(currentEvent);
         offset += listTileHeight;
-      } else if(events[i].startTime.day == events[i - 1].startTime.day) {
-        eventsOfDay.add(events[i]);
+      } else if(currentEvent.startTime.day == events[i - 1].startTime.day) {
+        eventsOfDay.add(currentEvent);
         offset += listTileHeight;
       } else {
         eventsMappedToDays.addAll({events[i - 1].startTime : eventsOfDay});
         eventsOfDay = [];
-        eventsOfDay.add(events[i]);
+        eventsOfDay.add(currentEvent);
         offset += 42;
-        scrollingOffsets.addAll({events[i].startTime : offset});
+        scrollingOffsets.addAll({DateTime.utc(currentEvent.startTime.year, currentEvent.startTime.month, currentEvent.startTime.day, 12) : offset});
         offset += listTileHeight;
       }
       if(i == events.length - 1)
-        eventsMappedToDays.addAll({events[i].startTime : eventsOfDay});
+        eventsMappedToDays.addAll({currentEvent.startTime : eventsOfDay});
     }
-    scrollingOffsets.addAll({events[0].startTime : 0.0});
     return [eventsMappedToDays, scrollingOffsets];
   }
 }

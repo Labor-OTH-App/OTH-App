@@ -2,16 +2,17 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/models/event.dart';
 
 class CalendarRepo {
 
   final _backendUrl = 'im-vm-031.oth-regensburg.de';
 
-  Future<Map<String, dynamic>> getEvents(DateTime startTime, DateTime endTime, [String deltaToken = '']) async {
+  Future<Map<String, dynamic>> getEvents([String deltaToken = '']) async {
     var queryParameters = {
-      'minStartDate': '${startTime.toIso8601String().substring(0, 10)}',
-      'maxStartDate': '${endTime.toIso8601String().substring(0, 10)}',
+      'minStartDate': '2020-01-01',
+      'maxStartDate': '2030-01-01',
     };
 
     if(deltaToken != '')
@@ -26,10 +27,10 @@ class CalendarRepo {
 
     if(response.statusCode != 200)
       throw Exception();
-    return parsedJson(response.toString());
+    return await parsedJson(response.toString());
   }
 
-  Map<String, Object> parsedJson(String body) {
+  Future<Map<String, Object>> parsedJson(String body) async {
     // decode json
     final jsonDecoded = Map<dynamic, dynamic>.from(json.decode(body));
 
@@ -39,10 +40,40 @@ class CalendarRepo {
 
     // parse to Event
     List<Event> parsedEvents = [];
-    events.forEach((event) {
-      parsedEvents.add(Event.fromJson(event));
-    });
-
+    if(events.length > 0) {
+      for(int i = 0; i < events.length; i++) {
+        var event = events[i];
+        switch (event['eventType']) {
+          case 'occurrence':
+            {
+              Event master = parsedEvents.firstWhere((master) {
+                return master.eventId == event['masterId'];
+              });
+              Map<String, dynamic> mappedMaster = master.toMap();
+              mappedMaster['eventType'] = event['eventType'];
+              mappedMaster['startTime'] = event['startTime'];
+              mappedMaster['endTime'] = event['endTime'];
+              mappedMaster.addAll({'masterId' : event['masterId']});
+              parsedEvents.add(Event.fromJson(mappedMaster));
+              break;
+            }
+          case 'exception':
+            {
+              final mappedEvent = Map<String, dynamic>.from(event);
+              parsedEvents.add(Event.fromJson(mappedEvent));
+              break;
+            }
+          case 'delete':
+            {
+              await EventStore().delete(event['eventId']);
+              break;
+            }
+          default:
+            parsedEvents.add(Event.fromJson(event));
+            break;
+        }
+      }
+    }
     // construct map
     return {
       "events" : parsedEvents,
