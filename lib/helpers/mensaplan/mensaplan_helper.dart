@@ -34,7 +34,9 @@ class MensaplanHelper {
     if (date.closed) {
       return foodList;
     }
-    final responseFood = await _fetchFood(canteenId, date.date);
+    var dateString = date.date;
+    final responseFood = await http.get(
+        "https://openmensa.org/api/v2/canteens/$canteenId/days/$dateString/meals");
     if (responseFood.statusCode == 200) {
       for (var food in json.decode(responseFood.body)) {
         foodList.add(Food.fromJson(food));
@@ -71,11 +73,6 @@ class MensaplanHelper {
         .map((dateTime) => new DateFormat("yyyy-MM-dd", null).format(dateTime))
         .map((formattedDate) => new OpeningDate(formattedDate, false))
         .toList();
-  }
-
-  Future<http.Response> _fetchFood(int canteenId, String date) {
-    return http.get(
-        "https://openmensa.org/api/v2/canteens/$canteenId/days/$date/meals");
   }
 
   bool arePositionsEqual(Canteen canteen, OpeningDate date, int position) {
