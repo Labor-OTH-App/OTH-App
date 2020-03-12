@@ -167,21 +167,19 @@ class FoodlistHelper {
   }
 
   List<IconTheme> getIngredientIconsFor(Food food) {
-    var icons = <IconTheme>[];
     var ingredients = food.ingredients.toSet();
     if (ingredients.contains('vegetarisch') && ingredients.contains('vegan')) {
       ingredients.remove('vegetarisch');
     }
-    ingredients.forEach((String ingredient) {
-      if (!isAllergen(ingredient)) {
-        var icon = getIconFor(ingredient);
-        icons.add(IconTheme(
-          data: IconThemeData(color: primaryColorOfTheme),
-          child: icon,
-        ));
-      }
-    });
-    return icons;
+
+    return ingredients
+        .where((ingredient) => !isAllergen(ingredient))
+        .map((ingredient) =>
+          IconTheme(
+            data: IconThemeData(color: primaryColorOfTheme),
+            child: getIconFor(ingredient),
+          ))
+        .toList();
   }
 
   Text formatAllergens(Set<String> allergens) {
