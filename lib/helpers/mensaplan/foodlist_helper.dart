@@ -172,7 +172,7 @@ class FoodlistHelper {
     if (ingredients.contains('vegetarisch') && ingredients.contains('vegan')) {
       ingredients.remove('vegetarisch');
     }
-    for (var ingredient in ingredients) {
+    ingredients.forEach((String ingredient) {
       if (!isAllergen(ingredient)) {
         var icon = getIconFor(ingredient);
         icons.add(IconTheme(
@@ -180,7 +180,7 @@ class FoodlistHelper {
           child: icon,
         ));
       }
-    }
+    });
     return icons;
   }
 
