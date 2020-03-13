@@ -1,13 +1,13 @@
 import 'package:equatable/equatable.dart';
 
-abstract class CalendarEvent extends Equatable {
-  const CalendarEvent();
+abstract class EventsEvent extends Equatable {
+  const EventsEvent();
 
   @override
   List<Object> get props => [];
 }
 
-class LoadEvents extends CalendarEvent {
+class LoadEvents extends EventsEvent {
   final DateTime currentMonth;
 
   LoadEvents(this.currentMonth);
@@ -16,7 +16,7 @@ class LoadEvents extends CalendarEvent {
   List<Object> get props => [currentMonth];
 }
 
-class LoadEventsOnlyOffline extends CalendarEvent {
+class LoadEventsOnlyOffline extends EventsEvent {
   final DateTime startTime;
 
   LoadEventsOnlyOffline(this.startTime);
@@ -25,9 +25,9 @@ class LoadEventsOnlyOffline extends CalendarEvent {
   List<Object> get props => [startTime];
 }
 
-class FilterEvents extends CalendarEvent {}
+class FilterEvents extends EventsEvent {}
 
-class SearchEvents extends CalendarEvent {
+class SearchEvents extends EventsEvent {
   final String searchTerm;
 
   SearchEvents(this.searchTerm);

@@ -27,10 +27,10 @@ class CalendarRepo {
 
     if(response.statusCode != 200)
       throw Exception();
-    return parsedJson(response.toString());
+    return await parsedJson(response.toString());
   }
 
-  Map<String, Object> parsedJson(String body) {
+  Future<Map<String, Object>> parsedJson(String body) async {
     // decode json
     final jsonDecoded = Map<dynamic, dynamic>.from(json.decode(body));
 
@@ -41,8 +41,8 @@ class CalendarRepo {
     // parse to Event
     List<Event> parsedEvents = [];
     if(events.length > 0) {
-      events.forEach((event) {
-        // handle different eventTypes
+      for(int i = 0; i < events.length; i++) {
+        var event = events[i];
         switch (event['eventType']) {
           case 'occurrence':
             {
@@ -65,14 +65,14 @@ class CalendarRepo {
             }
           case 'delete':
             {
-              EventStore().delete(event['eventId']);
+              await EventStore().delete(event['eventId']);
               break;
             }
           default:
             parsedEvents.add(Event.fromJson(event));
             break;
         }
-      });
+      }
     }
     // construct map
     return {

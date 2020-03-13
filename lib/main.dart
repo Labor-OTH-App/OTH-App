@@ -1,27 +1,30 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
+import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:oth_app/blocs/calendar_bloc.dart';
+
+import 'package:oth_app/blocs/events/events_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/data/event_store.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/providers/filter_provider.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
-import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
+import 'package:oth_app/screens/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/mensaplan_screen.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/settings/copyright_screen.dart';
+import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
-import 'package:provider/provider.dart';
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:rxdart/rxdart.dart';
-import './screens/first_config_screen.dart';
-import './providers/config.dart';
+import 'package:oth_app/screens//first_config_screen.dart';
 import 'models/event.dart';
 
 
@@ -89,53 +92,57 @@ class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<CalendarBloc>(
-      create: (context) => CalendarBloc(calendarRepo: CalendarRepo(), eventStore: EventStore()),
-      child: MultiProvider(
-        providers: [
-          ChangeNotifierProvider(create: (_) => Config(),),
-          ChangeNotifierProvider(create: (_) => FilterProvider(),),
-        ],
-        child: MaterialApp(
-          title: "OTH App",
-          theme: ThemeData(
-            primaryColor: Colors.black,
-            accentColor: Color(0xffF2F2F2),
-            canvasColor: Color(0xffE0E0E0),
-          ),
-          home: HomeScreen(),
-          onGenerateRoute: (settings) {
-            final arguments = settings.arguments;
-            switch (settings.name) {
-              case EventDetailScreen.routeName:
-                if (arguments is Event) {
-                  return MaterialPageRoute(
-                    builder: (context) {
-                      return EventDetailScreen(
-                        event: arguments,
-                      );
-                    },
-                  );
-                }
-                else {
-                  // TODO: throw error
+      create: (context) => CalendarBloc(),
+      child: BlocProvider<EventsBloc>(
+        create: (context) => EventsBloc(calendarRepo: CalendarRepo(), eventStore: EventStore(), calendarBloc: BlocProvider.of<CalendarBloc>(context)),
+        child: MultiProvider(
+          providers: [
+            ChangeNotifierProvider(create: (_) => Config(),),
+            ChangeNotifierProvider(create: (_) => FilterProvider(),),
+          ],
+          child: MaterialApp(
+            title: "OTH App",
+            theme: ThemeData(
+              primaryColor: Colors.black,
+              accentColor: Color(0xffF2F2F2),
+              canvasColor: Color(0xffE0E0E0),
+            ),
+            home: HomeScreen(),
+            onGenerateRoute: (settings) {
+              final arguments = settings.arguments;
+              switch (settings.name) {
+                case EventDetailScreen.routeName:
+                  if (arguments is Event) {
+                    return MaterialPageRoute(
+                      builder: (context) {
+                        return EventDetailScreen(
+                          event: arguments,
+                        );
+                      },
+                    );
+                  }
+                  else {
+                    // TODO: throw error
+                    return null;
+                  }
+                  break;
+                default:
                   return null;
-                }
-                break;
-              default:
-                return null;
-            }
-          },
-          routes: {
-            HomeScreen.routeName: (ctx) => HomeScreen(),
-            CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
-            MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
-            FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
-            CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
-            AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
-            SettingsScreen.routeName: (ctx) => SettingsScreen(),
-            RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
-            FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
-          },
+              }
+            },
+            routes: {
+              HomeScreen.routeName: (ctx) => HomeScreen(),
+              CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+              MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
+              FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
+              CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+              DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
+              AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
+              SettingsScreen.routeName: (ctx) => SettingsScreen(),
+              RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
+              FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
+            },
+          ),
         ),
       ),
     );

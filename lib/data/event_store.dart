@@ -18,10 +18,8 @@ class EventStore {
   Future insert(List<Event> events) async {
     for (Event event in events) {
       if(event.eventType == 'seriesMaster'){
-        // delete all occurrences
-        List<Event> toDelete = await getAllOccurrencesOfMaster(event.eventId);
-        for(Event occurrence in toDelete)
-          await delete(occurrence.eventId);
+        // delete all events of master
+        await delete(event.eventId);
       } else {
         await _eventStore.add(await _db, event.toMap());
       }
@@ -43,18 +41,15 @@ class EventStore {
 
   Future delete(String eventId) async {
     final finder = Finder(filter: Filter.matches('eventId', eventId));
-    int result = await _eventStore.delete(
+    await _eventStore.delete(
         await _db,
         finder: finder
     );
-    print(result);
-    if(result == 0) {
-      final finder = Finder(filter: Filter.matches('masterId', eventId));
-      await _eventStore.delete(
-          await _db,
-          finder: finder
-      );
-    }
+    final masterFinder = Finder(filter: Filter.matches('masterId', eventId));
+    await _eventStore.delete(
+        await _db,
+        finder: masterFinder
+    );
   }
 
   Future deleteAll() async {
@@ -119,19 +114,6 @@ class EventStore {
       final event = Event.fromJson(snapshot.value);
       return event;
     }).toList());
-  }
-
-  Future<List<Event>> getAllOccurrencesOfMaster(String masterId) async {
-    final finder = Finder(filter: Filter.matches('masterId', masterId));
-    final recordSnapshots = await _eventStore.find(
-        await _db,
-        finder: finder
-    );
-
-    return recordSnapshots.map((snapshot) {
-      final event = Event.fromJson(snapshot.value);
-      return event;
-    }).toList();
   }
 
   List<Event> _sortEvents(List<Event> events) {
