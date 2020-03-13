@@ -1,41 +1,294 @@
-import 'package:flutter/material.dart';
+import 'dart:convert';
 
-// Version 0.1
-void main() => runApp(OthApp());
+import 'package:rxdart/rxdart.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+import 'package:oth_app/blocs/events/events_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/data/event_store.dart';
+import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/providers/filter_provider.dart';
+import 'package:oth_app/repositories/calendar_repository.dart';
+import 'package:oth_app/screens/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/mensaplan_screen.dart';
+import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
+import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
+import 'package:oth_app/screens/settings/copyright_screen.dart';
+import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
+import 'package:oth_app/screens/settings/settings_screen.dart';
+import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+import 'package:oth_app/screens//first_config_screen.dart';
+import 'models/event.dart';
+
+
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+FlutterLocalNotificationsPlugin();
+
+// Streams are created so that app can respond to notification-related events since the plugin is initialised in the `main` function
+final BehaviorSubject<ReceivedNotification> didReceiveLocalNotificationSubject =
+BehaviorSubject<ReceivedNotification>();
+
+final BehaviorSubject<String> selectNotificationSubject =
+BehaviorSubject<String>();
+
+class ReceivedNotification {
+  final int id;
+  final String title;
+  final String body;
+  final String payload;
+
+  ReceivedNotification(
+      {@required this.id,
+        @required this.title,
+        @required this.body,
+        @required this.payload});
+}
+
+// Version 1.0
+void main() async {
+
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Android initialization settings of local notifications
+  var initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
+
+  // iOS initialization settings of local notifications
+  var initializationSettingsIOS = IOSInitializationSettings(
+      onDidReceiveLocalNotification: (int id, String title, String body, String payload) async {
+        didReceiveLocalNotificationSubject.add(
+            ReceivedNotification(id: id, title: title, body: body, payload: payload)
+        );
+      });
+
+  // initialize the settings
+  var initializationSettings = InitializationSettings(
+      initializationSettingsAndroid, initializationSettingsIOS);
+  await flutterLocalNotificationsPlugin.initialize(initializationSettings,
+      onSelectNotification: (String payload) async {
+        if (payload != null) {
+          debugPrint('notification payload: ' + payload);
+        }
+        selectNotificationSubject.add(payload);
+      });
+
+  // restrict the app orientation to portrait
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]).then((_) {
+    // initialize date format for the calendar
+    initializeDateFormatting().then((_) => runApp(OthApp()));
+  });
+}
 
 class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: "OTH App",
-      theme: ThemeData(
-        primaryColor: Color(0xff474747),
+    return BlocProvider<CalendarBloc>(
+      create: (context) => CalendarBloc(),
+      child: BlocProvider<EventsBloc>(
+        create: (context) => EventsBloc(calendarRepo: CalendarRepo(), eventStore: EventStore(), calendarBloc: BlocProvider.of<CalendarBloc>(context)),
+        child: MultiProvider(
+          providers: [
+            ChangeNotifierProvider(create: (_) => Config(),),
+            ChangeNotifierProvider(create: (_) => FilterProvider(),),
+          ],
+          child: MaterialApp(
+            title: "OTH App",
+            theme: ThemeData(
+              primaryColor: Colors.black,
+              accentColor: Color(0xffF2F2F2),
+              canvasColor: Color(0xffE0E0E0),
+            ),
+            home: HomeScreen(),
+            onGenerateRoute: (settings) {
+              final arguments = settings.arguments;
+              switch (settings.name) {
+                case EventDetailScreen.routeName:
+                  if (arguments is Event) {
+                    return MaterialPageRoute(
+                      builder: (context) {
+                        return EventDetailScreen(
+                          event: arguments,
+                        );
+                      },
+                    );
+                  }
+                  else {
+                    // TODO: throw error
+                    return null;
+                  }
+                  break;
+                default:
+                  return null;
+              }
+            },
+            routes: {
+              HomeScreen.routeName: (ctx) => HomeScreen(),
+              CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+              MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
+              FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
+              CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+              DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
+              AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
+              SettingsScreen.routeName: (ctx) => SettingsScreen(),
+              RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
+              FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
+            },
+          ),
+        ),
       ),
-      home: HomeScreen(),
     );
   }
 }
 
 class HomeScreen extends StatefulWidget {
+  static const routeName = "/home-screen";
+
   @override
   _HomeScreenState createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("OTH App"),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text("Home Screen",),
+  void initState() {
+    super.initState();
+    didReceiveLocalNotificationSubject.stream
+        .listen((ReceivedNotification receivedNotification) async {
+      await showDialog(
+        context: context,
+        builder: (BuildContext context) => CupertinoAlertDialog(
+          title: receivedNotification.title != null
+              ? Text(receivedNotification.title)
+              : null,
+          content: receivedNotification.body != null
+              ? Text(receivedNotification.body)
+              : null,
+          actions: [
+            CupertinoDialogAction(
+              isDefaultAction: true,
+              child: Text('Ok'),
+              onPressed: () async {
+                Navigator.of(context, rootNavigator: true).pop();
+                await Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: Event.fromJson(json.decode(receivedNotification.payload)));
+              },
+            )
           ],
         ),
+      );
+    });
+    selectNotificationSubject.stream.listen((String payload) async {
+      await Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: Event.fromJson(json.decode(payload)));
+    });
+  }
+
+  Widget _buildNavButton(ImageIcon icon, String text, Function onPressed) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        children: <Widget>[
+          Container(
+            margin: EdgeInsets.only(bottom: 5),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Theme
+                  .of(context)
+                  .accentColor,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  offset: new Offset(0.0, 5.0),
+                  blurRadius: 5.0,
+                ),
+              ],
+            ),
+            height: 100,
+            width: 100,
+            child: IconButton(
+              iconSize: 65,
+              color: Theme.of(context).primaryColor,
+              icon: icon,
+              onPressed: onPressed,
+            ),
+          ),
+          Card(
+            elevation: 4,
+            color: Theme.of(context).accentColor,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10),
+              child: Text(
+                text,
+                style: TextStyle(color: Colors.black87),
+              ),
+            ),
+          ),
+        ],
       ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // FutureBuilder is used because there has to be checked asynchronously whether
+    // there is already configuration stored on the device (with shared_preferences)
+    return FutureBuilder(
+      future:
+          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      builder: (ctx, configResultSnapshot) {
+        if (configResultSnapshot.connectionState == ConnectionState.done)
+          return !configResultSnapshot.data
+              ? FirstConfigScreen()
+              : Scaffold(
+                  appBar: AppBar(
+                    centerTitle: true,
+                    title: Text("OTH App"),
+                  ),
+                  body: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        _buildNavButton(
+                          ImageIcon(AssetImage("assets/icons/news.png")),
+                          "NEWS-FEED",
+                          () {
+                            Navigator.pushNamed(context, RssFeedScreen.routeName);
+                          },
+                        ),
+                        _buildNavButton(
+                          ImageIcon(AssetImage("assets/icons/calendar.png")),
+                          "KALENDER",
+                          () {
+                            Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
+                          },
+                        ),
+                        _buildNavButton(
+                          ImageIcon(AssetImage("assets/icons/mensa.png")),
+                          "MENSA PLAN",
+                          () {
+                            Navigator.pushNamed(context, MensaOverviewScreen.routeName);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                  floatingActionButton: FloatingActionButton(
+                    child: Icon(Icons.settings, size: 35,),
+                    onPressed: () {
+                      Navigator.of(context).pushNamed(SettingsScreen.routeName);
+                    },
+                  ),
+                );
+        else
+          return Scaffold();
+      },
     );
   }
 }
