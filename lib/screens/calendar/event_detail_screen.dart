@@ -62,7 +62,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   void _setOrganizerDescription() {
     String description = 'keine Beschreibung';
     String name = widget.event.organizer.name;
-    name.toLowerCase().trim();
+    name = name.toLowerCase().trim();
     switch(name) {
       case 'campus regensburg e.v.':
         description = 'Förderung von Kunst und Kultur sowie des studentischen Engagements '
