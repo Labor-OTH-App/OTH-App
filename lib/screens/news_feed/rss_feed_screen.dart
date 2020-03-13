@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/rss_feed_helpers.dart';
 import 'package:oth_app/models/faculty.dart';
@@ -47,8 +50,19 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: _feedItemsListView(),
+      body: new RefreshIndicator(
+        child: _feedItemsListView(),
+        onRefresh: _onRefresh,
+      ),
     );
+  }
+
+  Future<Null> _onRefresh() {
+    Completer<Null> completer = new Completer<Null>();
+    Timer timer = new Timer(new Duration(seconds: 1), () {
+      completer.complete();
+    });
+    return completer.future;
   }
 
   Widget _appBarView() => AppBar(
@@ -77,6 +91,32 @@ class MyPopupMenu extends StatelessWidget {
     updateFeed();
   }
 
+  showAlertDialog(BuildContext context) {
+    // set up the button
+    Widget okButton = FlatButton(
+      child: Text("OK"),
+      onPressed: () {
+        Navigator.of(context).pop(); // dismiss dialog
+      },
+    );
+    // set up the AlertDialog
+    AlertDialog alert = AlertDialog(
+      title: Text("Keine News"),
+      content: Text(
+          "Im Moment gibt es noch nicht für alle Fakultäten einen Newsfeed, aber wir arbeiten daran."),
+      actions: [
+        okButton,
+      ],
+    );
+    // show the dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     Config config = Provider.of<Config>(context, listen: false);
@@ -92,6 +132,7 @@ class MyPopupMenu extends StatelessWidget {
             break;
           case faculties.BAU:
             //_updateConfig("BAU", config);
+            showAlertDialog(context);
             break;
           case faculties.BW:
             _updateConfig("BW", config);
@@ -100,10 +141,12 @@ class MyPopupMenu extends StatelessWidget {
             _updateConfig("EI", config);
             break;
           case faculties.MB:
-            _updateConfig("MB", config);
+            //_updateConfig("MB", config);
+            showAlertDialog(context);
             break;
           case faculties.ASG:
             //_updateConfig("ASG", config);
+            showAlertDialog(context);
             break;
           case faculties.IM:
             _updateConfig("IM", config);
