@@ -96,9 +96,10 @@ class _CalendarState extends State<Calendar> {
         DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year,
             _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12);
         // trigger event
-        BlocProvider.of<EventsBloc>(context).add(LoadEventsOnlyOffline(newDate));
+        BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(newDate));
         BlocProvider.of<CalendarBloc>(context).add(ChangeMonth());
         _calendarController.setSelectedDay(newDate);
+        widget.selectedDateCallback(newDate);
       },
     );
   }
@@ -140,7 +141,7 @@ class _CalendarState extends State<Calendar> {
   void _handleHorizontalSwipeInCalendar(DateTime first, DateTime last, CalendarFormat format) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
     widget.selectedDateCallback(_selectedDate);
-    BlocProvider.of<EventsBloc>(context).add(LoadEventsOnlyOffline(first));
+    BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(first));
     BlocProvider.of<CalendarBloc>(context).add(ChangeMonth());
     // update selected day of calendar to the first of the month
     _calendarController.setSelectedDay(_selectedDate);
@@ -184,27 +185,7 @@ class _CalendarState extends State<Calendar> {
       _selectedDate = date;
     });
     widget.selectedDateCallback(_selectedDate);
-    if (scrollingOffsets != null && scrollingOffsets.length > 0) {
-      DateTime temp;
-      if(_selectedDate.day <= scrollingOffsets.keys.last.day) {
-        for (int i = _selectedDate.day; i <=
-            scrollingOffsets.keys.last.day; i++) {
-          temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-          if (scrollingOffsets[temp] != null) {
-            widget.scrollToOffset(scrollingOffsets[temp]);
-            break;
-          }
-        }
-      } else {
-        for(int i = _selectedDate.day; i >= scrollingOffsets.keys.first.day; i--) {
-          temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-          if (scrollingOffsets[temp] != null) {
-            widget.scrollToOffset(scrollingOffsets[temp]);
-            break;
-          }
-        }
-      }
-    }
+    widget.scrollToOffset();
   }
 
   Widget _buildCalendar({Map<DateTime, double> scrollingOffsets}) {
@@ -282,4 +263,4 @@ class _CalendarState extends State<Calendar> {
   }
 }
 
-typedef ScrollToOffsetCallback = void Function(double offset);
+typedef ScrollToOffsetCallback = void Function([double]);

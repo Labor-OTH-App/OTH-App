@@ -16,7 +16,9 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
   final CalendarBloc calendarBloc;
   final List<String> _categories = ['Fachschaftsveranstaltung', 'Fakultät A', 'Fakultät ANK', 'Fakultät Bau', 'Fakultät BW', 'Fakultät EI',
     'Fakultät IM', 'Fakultät MB', 'Fakultätsveranstaltung', 'Freizeitvergnügen', 'Gesunde Hochschule', 'Infoveranstaltung',
-    'Internationals welcome', 'Party', 'Schulung', 'Sonstiges', 'StuV', 'Vortrag'];
+    'Internationals welcome', 'Party', 'Schulung/Seminar', 'Sonstiges', 'StuV', 'Vortrag'];
+  List<Event> _allCachedEvents;
+  List<Event> _eventsOfCurrentMonth = [];
 
 
   EventsBloc({@required this.calendarRepo, @required this.eventStore, @required this.calendarBloc})
@@ -28,7 +30,7 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
   @override
   Stream<EventsState> mapEventToState(EventsEvent event) async* {
     final prefs = await SharedPreferences.getInstance();
-    if(event is LoadEvents) {
+    if(event is LoadAllEvents) {
       yield EventsLoading();
       print('trying to load events from ${event.currentMonth.toIso8601String()}');
 
@@ -55,22 +57,18 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
                 print('changed events were stored locally');
               }
 
-              // check for filters
-              List<String> filters = _categories
-                  .where((category) => prefs.containsKey(category))
-                  .where((category) => prefs.getBool(category)).toList();
-
-              // get all filtered events from local storage
+              // get all events from local storage
               print('trying to get all events from local storage');
-              events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.currentMonth, filters) : await eventStore.getEventsOfMonth(event.currentMonth);
-              print('${events.length} events loaded from local storage');
+              _allCachedEvents = await eventStore.getAll();
+              await _setEventsOfMonth(event.currentMonth);
+              print('${_allCachedEvents.length} events loaded from local storage');
 
-              if(events.length == 0) {
+              if(_eventsOfCurrentMonth.length == 0) {
                 print('no events for this month stored');
                 yield EventsLoaded({}, {});
               } else {
                 // calculate scrolling offsets and group events by days
-                List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
+                List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(_eventsOfCurrentMonth);
 
                 calendarBloc.add(SetScrollingOffsets(scrollingOffsetsAndGroupedEvents[1]));
                 yield EventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
@@ -101,10 +99,12 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
             await eventStore.insert(events);
 
             // get all events from local storage
-            events = await eventStore.getEventsOfMonth(event.currentMonth);
+            events = await eventStore.getAll();
+            _allCachedEvents = events;
+            await _setEventsOfMonth(event.currentMonth);
 
             // calculate scrolling offsets and group events by days
-            List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
+            List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(_eventsOfCurrentMonth);
 
             calendarBloc.add(SetScrollingOffsets(scrollingOffsetsAndGroupedEvents[1]));
             yield EventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
@@ -121,26 +121,40 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
       print('trying to get offline stored events');
       try {
 
-        // check for filters
-        List<String> filters = _categories
-            .where((category) => prefs.containsKey(category))
-            .where((category) => prefs.getBool(category)).toList();
+        _allCachedEvents = await eventStore.getAll();
+        await _setEventsOfMonth(event.startTime);
 
-        List<Event> events = filters.length > 0 ? await eventStore.getFilteredEventsOfMonth(event.startTime, filters) : await eventStore.getEventsOfMonth(event.startTime);
-
-        if(events.length == 0) {
+        if(_eventsOfCurrentMonth.length == 0) {
           print('no events for this month stored');
           yield EventsLoaded({}, {});
         } else {
           // calculate scrolling offsets and group events by days
-          List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(events);
+          List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(
+              _eventsOfCurrentMonth);
 
-          calendarBloc.add(SetScrollingOffsets(scrollingOffsetsAndGroupedEvents[1]));
-          yield EventsLoaded(scrollingOffsetsAndGroupedEvents[0], scrollingOffsetsAndGroupedEvents[1]);
+          calendarBloc.add(
+              SetScrollingOffsets(scrollingOffsetsAndGroupedEvents[1]));
+          yield EventsLoaded(scrollingOffsetsAndGroupedEvents[0],
+              scrollingOffsetsAndGroupedEvents[1]);
         }
       } catch (_) {
         yield EventsLoadingError();
 
+      }
+    }
+    if(event is LoadEventsOfMonth) {
+      await _setEventsOfMonth(event.currentMonth);
+      if(_eventsOfCurrentMonth.length == 0) {
+        yield EventsLoaded({}, {});
+      } else {
+        // calculate scrolling offsets and group events by days
+        List scrollingOffsetsAndGroupedEvents = _getScrollingOffsetsAndGroupedEvents(
+            _eventsOfCurrentMonth);
+
+        calendarBloc.add(
+            SetScrollingOffsets(scrollingOffsetsAndGroupedEvents[1]));
+        yield EventsLoaded(scrollingOffsetsAndGroupedEvents[0],
+            scrollingOffsetsAndGroupedEvents[1]);
       }
     }
     if(event is SearchEvents) {
@@ -162,6 +176,32 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
 
       }
     }
+  }
+
+  Future<void> _setEventsOfMonth(DateTime selectedDate) async {
+    // check for filters
+    final prefs = await SharedPreferences.getInstance();
+    List<String> filters;
+    if(prefs.containsKey(_categories[0])) {
+      filters = _categories
+          .where((category) => prefs.containsKey(category))
+          .where((category) => prefs.getBool(category)).toList();
+    }
+
+    // clear current list of events
+    _eventsOfCurrentMonth.clear();
+    _allCachedEvents.forEach((event) {
+      if(event.startTime.year == selectedDate.year && event.startTime.month == selectedDate.month) {
+        if(filters != null) {
+          if (event.categories.any((category) {
+            return filters.contains(category);
+          })) {
+            _eventsOfCurrentMonth.add(event);
+          }
+        } else
+          _eventsOfCurrentMonth.add(event);
+      }
+    });
   }
 
   List _getScrollingOffsetsAndGroupedEvents(List<Event> events) {

@@ -59,24 +59,128 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
   }
 
+  void _setOrganizerDescription() {
+    String description = 'keine Beschreibung';
+    String name = widget.event.organizer.name;
+    name.toLowerCase().trim();
+    switch(name) {
+      case 'campus regensburg e.v.':
+        description = 'Förderung von Kunst und Kultur sowie des studentischen Engagements '
+            'am Campus der Regensburger Hochschulen.\n\nOrganisator des Campusfests mit Bands wie '
+            'KYTES, COSBY, TONY CASANOVA, THE HIRSCHEFFEKT, uvm. Wir freuen uns immer über neue '
+            'Mitglieder aller Studienrichtungen, die das kulturelle Leben am Campus bereichern wollen. '
+            'Vom Bandbooking über die Technik, PR/Social Media und Sponsoring bis zum Finanzierungsplan '
+            'gibt es vielfältige Möglichkeiten sich einzubringen.';
+        break;
+      case 'uso':
+        description = 'Wir, die USO (Unabhängige Studentenorganisation der Hochschule Regensburg),'
+            ' sind ein gemeinnütziger Verein, dessen Vereinszweck die Studentenhilfe ist. '
+            'Unsere Mitglieder sind Studierende aus allen Fachbereichen der Hochschule Regensburg,'
+            ' welche euch während eurer Studienzeit unterstützen und vertreten.\n\n'
+            'Mit Anliegen, Wünschen und Ideen könnt ihr jederzeit zu uns kommen. Unser Hauptziel'
+            ' ist es, EUCH Studenten das Studium so angenehm wie möglich zu machen und eure '
+            'Interessen zu vertreten.\n\n Die USO versucht mit den Aktionen die sie den Studenten'
+            ' bietet die Verständigung und Begegnung der Studenten untereinander zu verbessern.'
+            ' Dass Feiern ein wichtiger Aspekt ist, bei dem man sich ungezwungen begegnen kann'
+            ' ist ja klar, und deswegen veranstaltet die USO auch regelmäßig Feste wie:\n\n'
+            ' - das berühmt berüchtigte OTH-Fest\n - Mithilfe beim Campusfest\n - Schafkopfturnier\n'
+            ' - Kneipenrallye\n - uvm.';
+        break;
+      case 'aiesec':
+        description = 'AIESEC ist eine globale, studentische Non-Profit Organisation mit dem Ziel,'
+            ' interkulturellen Austausch zwischen jungen Menschen auf der ganzen Welt zu fördern.\n'
+            ' - 70 Jahre Erfahrung im interkulturellen Austausch\n - 70.000 aktive Mitglieder in 108 Ländern weltweit\n'
+            ' - 37x in Deutschland\n\n\nWas bieten wir an?\n\nVermittlung von sozialen Projekten im'
+            ' Ausland im Zeitraum von 6-8 Wochen. Interessant für jeden, der eine einzigartige'
+            ' Auslandserfahrung machen möchte, bei der man eine neue Kultur kennen lernt und die'
+            ' Möglichkeit hat, sich über sein Studium hinaus weiter zu entwickeln.\n\n\n'
+            'Mitmachen bei AIESEC\n\nAIESEC bietet Studenten die Möglichkeit, sich auf lokaler'
+            ' Ebene in einer internationalen Organisation zu engagieren, und dabei neben seinem'
+            ' Studium wichtige Skills und Erfahrung im Bereich Sales, Projektmanagement,'
+            ' Finance oder HR zu sammeln. Mitgliedschaft bei AIESEC ist immer am Anfang jedes'
+            ' Semesters möglich.';
+        break;
+      case 'feb e.v.':
+        description = 'Das Ziel des FEB e.V. ist es, den Studiengang EB Regensburg als '
+            'Qualitätssiegel für leistungsbereite und engagierte Persönlichkeiten zu etablieren'
+            ' sowie daran zu arbeiten den Studiengang stetig zu verbessern. Zudem soll durch'
+            ' gemeinsame Events, offene Alumni-Vorträge und ein eigenes Mentoring-Programm der'
+            ' Zusammenhalt der „EB-Familie“ gestärkt werden und die Studierenden aus dem ersten'
+            ' Studienabschnitt optimal auf ihre Auslandsaufenthalte vorbereitet werden.';
+        break;
+      case 'intouchconsult e.v.':
+        description = 'intouchCONSULT e.V. ist eine studentische Unternehmensberatung der OTH'
+            ' und Universität Regensburg.\n In unserem Verein haben sich mehr als 60 Studierende '
+            'zusammengeschlossen, um wertvolle Praxiserfahrung außerhalb des Studiums zu sammeln.\n'
+            'Dies geschieht vor allem durch Beratungsprojekte, die wir für Unternehmen'
+            ' durchführen, aber auch durch zahlreiche Kontakte zu anderen studentischen'
+            ' Initiativen und Verbänden. Die Idee einer studentischen Unternehmensberatung'
+            ' stellt schon seit Jahrzehnten in ganz Europa eine Erfolgsgeschichte dar.'
+            ' Interdisziplinarität wird bei intouchCONSULT e.V. großgeschrieben. Denn bei uns'
+            ' arbeiten Wirtschaftswissenschaftler, Geisteswissenschaftler und Naturwissenschaftler'
+            ' zusammen, um so die Stärken jeder einzelnen Teildisziplin bestmöglich auszuschöpfen.'
+            ' Seit unserer Gründung im Jahr 1992 haben wir mehr als 150 Projekte für regionale und'
+            ' internationale Unternehmen erfolgreich durchgeführt. Dabei stehen wir professionellen'
+            ' Unternehmensberatungen in Sachen Qualität und Professionalität in nichts nach.\n\n'
+            'Du hast Lust Teil des Teams zu werden und dich zu engagieren?\n\nDann melde dich'
+            ' gerne bei uns oder komm doch einfach mal vorbei!';
+        break;
+      case 'irm network e.v.':
+        description = 'Der IRM Network e. V. vernetzt seit seiner Gründung im Jahr 2013'
+            ' Studierende, Alumni und Freunde des Studienganges International Relations and'
+            ' Management (IRM) nachhaltig. Durch regelmäßig stattfindende Gastvorträge, Symposien,'
+            ' Alumni-Events und weitere Veranstaltungen festigt das IRM network langjährige'
+            ' Beziehungen zwischen den IRMlern und bietet Austauschmöglichkeiten mit international'
+            ' tätigen Unternehmen und Organisationen.';
+        break;
+      case 'katholische hochschulgemeinde':
+        description = 'In der Katholischen Hochschulgemeinde Regensburg (KHG) sind alle'
+            ' willkommen, die an den Regensburger Hochschulen studieren, lehren und arbeiten.\n\n'
+            'Wir sind sind als Hochschulgemeinde gemeinsam unterwegs im Leben und im Glauben,'
+            ' erfinden uns dabei immer wieder neu, so manches bleibt aber auch gleich:'
+            ' Bei uns ist jeder willkommen!';
+        break;
+      case 'verein der freunde der oth regensburg e.v.':
+        description = 'Ein starkes Netzwerk zwischen Hochschule, Wirtschaft, Studierenden und Alumni\n\n'
+            'Der Verein der Freunde der OTH Regensburg e.V. ist eigentlich gar kein „richtiger"'
+            ' studentischer Verein. Vielmehr versammeln sich hier unter dem Motto „Fördern.'
+            ' Vernetzen. Mitwirken“ (ehemalige) Studierende, Freunde und Förderer unserer Hochschule.'
+            ' Insbesondere bei abwechslungsreichen Stammtischen mit Firmenexkursionen und'
+            ' Veranstaltungen zu aktuellen Themen bietet sich die Möglichkeit, bereits während des'
+            ' Studiums das persönliche Netzwerk für Beruf und Karriere auf- und auszubauen. Auch wer'
+            ' über das Studienende hinaus mit der OTH Regensburg in Kontakt bleiben will, findet hier'
+            ' einen geeigneten Ort.\n\nZiele des Vereins sind neben der Förderung des Netzwerks zwischen'
+            ' Studierenden, Unternehmen und Alumni vor allem die vielfältige Unterstützung der Hochschule'
+            ' und ihrer Studierenden. Realisiert wird dies durch verschiedene Förderangebote, die'
+            ' insbesondere während des Studiums interessant sind. So werden zum Beispiel studentische'
+            ' Projekte, wie Exkursionen und Veranstaltungen, finanziell unterstützt sowie Preise, wie'
+            ' der (Preis für studentisches Engagement, Science Award, Diversity-Preis sowie'
+            ' Deutschlandstipendien, vergeben.';
+    }
+    widget.event.organizer.description = description;
+  }
+
   void _openOrganizerPopUp() {
+    _setOrganizerDescription();
     showDialog(
         context: context,
         builder: (context) {
           return AlertDialog(
             title: Text(widget.event.organizer.name),
-            content: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(widget.event.organizer.description),
-                SizedBox(height: 18.0,),
-                Text('Kontakt:', style: TextStyle(fontWeight: FontWeight.bold),),
-                GestureDetector(
-                  child: Text(widget.event.organizer.email, style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline),),
-                  onTap: _launchURL,
-                ),
-              ],
+            content: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(widget.event.organizer.description),
+                  SizedBox(height: 18.0,),
+                  Text('Kontakt:', style: TextStyle(fontWeight: FontWeight.bold),),
+                  GestureDetector(
+                    child: Text(widget.event.organizer.email, style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline),),
+                    onTap: _launchURL,
+                  ),
+                ],
+              ),
             ),
             actions: <Widget>[
               FlatButton(

@@ -28,6 +28,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   DateTime _selectedDate;
   ScrollController _scrollController;
   String query = '';
+  Map<DateTime, double> _scrollingOffsets = {};
 
   @override
   void initState() {
@@ -35,25 +36,25 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
-    BlocProvider.of<EventsBloc>(context).add(LoadEvents(_selectedDate));
+    BlocProvider.of<EventsBloc>(context).add(LoadAllEvents(_selectedDate));
     BlocProvider.of<CalendarBloc>(context).add(ChangeMonth());
   }
 
-  _setNewDate(DateTime newDate) {
+  void _setNewDate(DateTime newDate) {
     setState(() {
       _selectedDate = newDate;
     });
   }
 
-  void _setInitialScrollingOffset(Map<DateTime, double> scrollingOffsets) {
-    if (scrollingOffsets.length > 0) {
+  void _setInitialScrollingOffset() {
+    if (_scrollingOffsets.length > 0) {
       DateTime temp;
       for (int i = _selectedDate.day; i <=
-          scrollingOffsets.keys.last.day; i++) {
+          _scrollingOffsets.keys.last.day; i++) {
         temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-        if (scrollingOffsets[temp] != null) {
+        if (_scrollingOffsets[temp] != null) {
           _scrollController =
-              ScrollController(initialScrollOffset: scrollingOffsets[temp]);
+              ScrollController(initialScrollOffset: _scrollingOffsets[temp]);
           break;
         }
       }
@@ -69,7 +70,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       });
     }
     if(selected == null) {
-      BlocProvider.of<EventsBloc>(context).add(LoadEventsOnlyOffline(_selectedDate));
+      BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(_selectedDate));
     }
   }
 
@@ -80,6 +81,53 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           return FilterDialog(selectedDate: _selectedDate,);
         }
     );
+  }
+
+  void _scrollToOffset([double offset]) {
+    // check if offset is given
+    if(offset == null) {
+      // scroll to cached offset of selected day
+      double offsetValue;
+      // check if there are stored offsets for the current month
+      if (_scrollingOffsets != null && _scrollingOffsets.length > 0) {
+        DateTime temp;
+        // check if there is an offset stored later then the currently selected day
+        if (_selectedDate.day <= _scrollingOffsets.keys.last.day) {
+          for (int i = _selectedDate.day; i <=
+              _scrollingOffsets.keys.last.day; i++) {
+            // scroll to the next stored offset or to max extent of the list
+            temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
+            offsetValue = _scrollingOffsets[temp];
+            if (offsetValue != null) {
+              // check if offset is too high
+              if (offsetValue < _scrollController.position.maxScrollExtent)
+                _scrollController.jumpTo(offsetValue);
+              else
+                _scrollController.jumpTo(
+                    _scrollController.position.maxScrollExtent);
+              break;
+            }
+          }
+        } else {
+          // scroll to the offset stored before the currently selected day
+          for (int i = _selectedDate.day; i >=
+              _scrollingOffsets.keys.first.day; i--) {
+            temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
+            offsetValue = _scrollingOffsets[temp];
+            if (offsetValue != null) {
+              // check if offset is too high
+              if (offsetValue < _scrollController.position.maxScrollExtent)
+                _scrollController.jumpTo(offsetValue);
+              else
+                _scrollController.jumpTo(
+                    _scrollController.position.maxScrollExtent);
+              break;
+            }
+          }
+        }
+      }
+    } else
+      _scrollController.jumpTo(offset);
   }
 
   Widget _buildAppBar() {
@@ -101,14 +149,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         )
       ],
     );
-  }
-
-  void _scrollToOffset(double offset) {
-    // check if offset is too high
-    if(offset < _scrollController.position.maxScrollExtent)
-      _scrollController.jumpTo(offset);
-    else
-      _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
   }
 
   Widget _buildCardWithEventTiles(List<Event> eventsOfDay) {
@@ -201,22 +241,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildEventList(Map<DateTime, List<Event>> events) {
-    List<MapEntry> entries = events.entries.toList();
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.only(top: 4.0),
-        child: ListView.builder(
-            controller: _scrollController,
-            itemCount: events.length,
-            itemBuilder: (ctx, index) {
-              return _buildSingleEventBlock(entries[index].key, entries[index].value);
-            }
-        ),
-      ),
-    );
-  }
-
   Widget _buildEventsLoadingState() {
     return Expanded(
       child: Column(
@@ -231,7 +255,21 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildEventsLoadedState(EventsLoaded state) {
-    return _buildEventList(state.getEventsMappedToDays);
+    _scrollingOffsets = state.getScrollingOffsets;
+    _setInitialScrollingOffset();
+    List<MapEntry> entries = state.getEventsMappedToDays.entries.toList();
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 4.0),
+        child: ListView.builder(
+            controller: _scrollController,
+            itemCount: entries.length,
+            itemBuilder: (ctx, index) {
+              return _buildSingleEventBlock(entries[index].key, entries[index].value);
+            }
+        ),
+      ),
+    );
   }
 
   Widget _buildOfflineWarningState() {
@@ -282,7 +320,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                 if(state is EventsLoading) {
                   return _buildEventsLoadingState();
                 } else if(state is EventsLoaded) {
-                  _setInitialScrollingOffset(state.getScrollingOffsets);
                   return _buildEventsLoadedState(state);
                 } else if(state is NoInternetConnection) {
                   return _buildOfflineWarningState();
@@ -385,12 +422,12 @@ class _MySearchDelegate extends SearchDelegate<String> {
 
   @override
   Widget buildResults(BuildContext context) {
-    final calendarBloc = BlocProvider.of<EventsBloc>(context);
-    calendarBloc.add(SearchEvents(query));
+    final eventsBloc = BlocProvider.of<EventsBloc>(context);
+    eventsBloc.add(SearchEvents(query));
     return Padding(
       padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
       child: BlocBuilder<EventsBloc, EventsState>(
-          bloc: calendarBloc,
+          bloc: eventsBloc,
           builder: (BuildContext context, EventsState state) {
             if(state is EventsSearching) {
               return _buildCalendarSearchingState();

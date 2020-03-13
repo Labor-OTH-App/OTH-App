@@ -50,7 +50,7 @@ class _FilterDialogState extends State<FilterDialog> {
           child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             filterProvider.storeSelectedFilters(_values);
-            BlocProvider.of<EventsBloc>(context).add(LoadEventsOnlyOffline(DateTime(widget.selectedDate.year, widget.selectedDate.month, 1)));
+            BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(DateTime(widget.selectedDate.year, widget.selectedDate.month, 1)));
             Navigator.of(context).pop();
           },
         )

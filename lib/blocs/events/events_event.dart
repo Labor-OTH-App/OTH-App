@@ -7,10 +7,19 @@ abstract class EventsEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class LoadEvents extends EventsEvent {
+class LoadAllEvents extends EventsEvent {
   final DateTime currentMonth;
 
-  LoadEvents(this.currentMonth);
+  LoadAllEvents(this.currentMonth);
+
+  @override
+  List<Object> get props => [currentMonth];
+}
+
+class LoadEventsOfMonth extends EventsEvent {
+  final DateTime currentMonth;
+
+  LoadEventsOfMonth(this.currentMonth);
 
   @override
   List<Object> get props => [currentMonth];
