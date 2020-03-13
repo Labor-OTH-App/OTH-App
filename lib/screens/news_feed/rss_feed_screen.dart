@@ -103,7 +103,7 @@ class MyPopupMenu extends StatelessWidget {
     AlertDialog alert = AlertDialog(
       title: Text("Keine News"),
       content: Text(
-          "Für die Fakultäten Bauingenieurwesen sowie Angewandte Sozial und Gesundheitswissenschaften gibt es im Moment noch keinen News Feed."),
+          "Im Moment gibt es noch nicht für alle Fakultäten einen Newsfeed, aber wir arbeiten daran."),
       actions: [
         okButton,
       ],
@@ -141,7 +141,8 @@ class MyPopupMenu extends StatelessWidget {
             _updateConfig("EI", config);
             break;
           case faculties.MB:
-            _updateConfig("MB", config);
+            //_updateConfig("MB", config);
+            showAlertDialog(context);
             break;
           case faculties.ASG:
             //_updateConfig("ASG", config);
@@ -166,7 +167,9 @@ class MyPopupMenu extends StatelessWidget {
             child: Text('Bauingenieurwesen'),
             value: faculties.BAU,
           ),
-          PopupMenuItem(child: Text('Betriebswirtschaft'), value: faculties.BW),
+          PopupMenuItem(
+              child: Text('Betriebswirtschaft'),
+              value: faculties.BW),
           PopupMenuItem(
             child: Text('Elektro und Informationstechnik'),
             value: faculties.EI,
