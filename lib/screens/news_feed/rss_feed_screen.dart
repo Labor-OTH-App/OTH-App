@@ -151,9 +151,6 @@ class MyPopupMenu extends StatelessWidget {
           case faculties.IM:
             _updateConfig("IM", config);
             break;
-          case faculties.AL:
-            _updateConfig("AL", config);
-            break;
         }
       },
       itemBuilder: (BuildContext context) {
@@ -189,14 +186,10 @@ class MyPopupMenu extends StatelessWidget {
             child: Text('Informatik und Mathematik'),
             value: faculties.IM,
           ),
-          PopupMenuItem(
-            child: Text('Alumni'),
-            value: faculties.AL,
-          ),
         ];
       },
     );
   }
 }
 
-enum faculties { ANK, ARC, BAU, BW, EI, MB, ASG, IM, AL}
+enum faculties { ANK, ARC, BAU, BW, EI, MB, ASG, IM }
