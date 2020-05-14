@@ -26,7 +26,7 @@ class Event {
     this.endTime = DateTime.parse(data['endTime']);
     this.isAllDay = data['isAllDay'].toString().toLowerCase() == 'true';
     this.location = _checkNullOrEmpty(data['location']) ? 'keine Ortsangabe' : data['location'];
-    this.organizer = Organizer.fromJson(data['organizer']);
+    this.organizer = data['organizer'] != null ? Organizer.fromJson(data['organizer']) : Organizer.fallback();
     this.description = _checkNullOrEmpty(data['description']) ? 'keine Beschreibung' : data['description'];
     this.masterId = data['masterId'] ?? 'noMaster';
   }
