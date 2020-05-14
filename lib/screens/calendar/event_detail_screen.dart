@@ -140,6 +140,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ' erfinden uns dabei immer wieder neu, so manches bleibt aber auch gleich:'
             ' Bei uns ist jeder willkommen!';
         break;
+      case 'katholischehochschulgemeinde':
+        description = 'In der Katholischen Hochschulgemeinde Regensburg (KHG) sind alle'
+            ' willkommen, die an den Regensburger Hochschulen studieren, lehren und arbeiten.\n\n'
+            'Wir sind sind als Hochschulgemeinde gemeinsam unterwegs im Leben und im Glauben,'
+            ' erfinden uns dabei immer wieder neu, so manches bleibt aber auch gleich:'
+            ' Bei uns ist jeder willkommen!';
+        break;
       case 'verein der freunde der oth regensburg e.v.':
         description = 'Ein starkes Netzwerk zwischen Hochschule, Wirtschaft, Studierenden und Alumni\n\n'
             'Der Verein der Freunde der OTH Regensburg e.V. ist eigentlich gar kein „richtiger"'
@@ -175,10 +182,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   Text(widget.event.organizer.description),
                   SizedBox(height: 18.0,),
                   Text('Kontakt:', style: TextStyle(fontWeight: FontWeight.bold),),
-                  GestureDetector(
+                  widget.event.organizer.email != "keine Email-Adresse angegeben" ? GestureDetector(
                     child: Text(widget.event.organizer.email, style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline),),
                     onTap: _launchURL,
-                  ),
+                  )
+                  : Text(widget.event.organizer.email),
                 ],
               ),
             ),
