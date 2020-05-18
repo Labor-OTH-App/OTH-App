@@ -141,8 +141,8 @@ class MyPopupMenu extends StatelessWidget {
             _updateConfig("EI", config);
             break;
           case faculties.MB:
-            //_updateConfig("MB", config);
-            showAlertDialog(context);
+            _updateConfig("MB", config);
+            //showAlertDialog(context);
             break;
           case faculties.ASG:
             //_updateConfig("ASG", config);
