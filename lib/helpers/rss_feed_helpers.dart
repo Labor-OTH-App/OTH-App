@@ -30,7 +30,13 @@ class RssFeedHelpers {
   FeedItem parseFeedItem(xml.XmlElement xml) {
     String title = xml.findElements('title').single.text;
     String descriptiontext = xml.findElements('description').single.text;
-    String content = xml.findElements('content:encoded').single.text;
+
+    var contentElements = xml.findElements('content:encoded');
+    String content = "";
+    if (contentElements.isNotEmpty) {
+      content = contentElements.first.text;
+    }
+
     String link = xml.findElements('link').single.text;
     String dateRss = xml.findElements('pubDate').single.text;
 
