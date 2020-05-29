@@ -19,7 +19,7 @@ class AcknowledgementsScreen extends StatelessWidget {
               Image.asset(
                 "assets/images/studv_logo.png",
               ),
-              Text(""),
+              SizedBox(height: 20,),
               Text("Im Namen aller Studierenden der OTH-Regensburg dankt die Studierendenvertretung allen Helfern und Helferinnen, der Hochschulleitung und vor allem den Entwicklerinnen und Entwicklern selbst für Ihre tatkräftige Unterstützung bei der Realisierung der OTH-App.\n"),
               Text("Die ursprüngliche, lang überfällige, Idee einer Campus App entstammte der Studierendenvertretung bereits vor längerer Zeit. Im Wintersemester 18/19 nahm dies erste konkretere Züge an, als im Rahmen eines Studienmoduls in der Fakultät IM Studierende erste Klickdummies erstellten. Adrian Hammes und Simon Schwarzmann ebneten somit den Weg, dass im Wintersemester 19/20 endlich mit der konkreten Programmierung einer App gestartet werden konnte.\n"),
               Text("Wir bedanken uns bei den Professoren Dr. Markus Heckner und Dr. Daniel Jobst, welche mit dem Projekt OTH-App einen wichtigen Grundstein legten. Im weiteren Verlauf sorgten sie außerdem für die organisatorischen und rechtlichen Rahmenbedingungen für eine erfolgreiche Fertigstellung.\n"),
