@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -72,25 +71,26 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
   Scaffold createOnlineWidget(List<Canteen> canteens) {
     return Scaffold(
         body: Column(
-      children: <Widget>[
-        Container(
-          child: createCanteenDropdown(canteens),
-          margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
-        ),
-        Container(
-          child: createDateNavigationBox(),
-          margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
-        ),
-        Expanded(
-          child: getFoodList(),
-        )
-      ],
-    ));
+        children: <Widget>[
+          Container(
+            child: createCanteenSelectionButton(canteens),
+            margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+          ),
+          Container(
+            child: createDateNavigationBox(),
+            margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+          ),
+          Expanded(
+            child: getFoodList(),
+          )
+        ],
+      ),
+    );
   }
 
-  /*********************************
-   *           APP BAR
-   *********************************/
+  ///*********************************
+  ///             APP BAR
+  ///*********************************
 
   AppBar _getAppBar() {
     return AppBar(
@@ -106,52 +106,58 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
     );
   }
 
-  /*********************************
-   *        CANTEEN DROPDOWN
-   *********************************/
+  ///*********************************
+  ///        CANTEEN SELECTION
+  ///*********************************
 
-  Widget createCanteenDropdown(List<Canteen> canteens) {
-    return Container(
-      decoration: BoxDecoration(
-          color: primaryColorOfTheme,
-          borderRadius: BorderRadius.all(Radius.circular(8))),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<Canteen>(
-          value: selectedCanteen,
-          isExpanded: true,
-          icon: Transform.rotate(
-              angle: 90 * pi / 180,
-              child: IconButton(
-                icon: Icon(
-                  Icons.arrow_forward_ios,
-                  color: Colors.white,
-                ),
-                onPressed: null,
-              )),
-          onChanged: _select,
-          style: TextStyle(fontSize: 15, color: Colors.black),
-          selectedItemBuilder: (BuildContext context) {
-            return canteens.map((Canteen canteen) {
-              return Padding(
-                  padding: EdgeInsets.only(left: 5.0, right: 5.0),
-                  child: Center(
-                      child: Text(
-                    canteen.name,
-                    overflow: TextOverflow.ellipsis,
-                    style: _getTextStyle(Colors.white, 18),
-                  )));
-            }).toList();
-          },
-          items: canteens.map<DropdownMenuItem<Canteen>>((Canteen canteen) {
-            return DropdownMenuItem<Canteen>(
-              value: canteen,
-              child: Text(
-                canteen.name,
-              ),
-            );
-          }).toList(),
+  Widget createCanteenSelectionDialog(List<Canteen> canteens) {
+    return AlertDialog(
+      title: Text("Wähle deine Mensa"),
+      content: SingleChildScrollView(
+        child: Container(
+          height: 320,
+          child: ListView.builder(
+            itemCount: canteens.length,
+            itemBuilder: (context, index) {
+              return ListTile(
+                title: Text(canteens[index].name),
+                onTap: () => _select(canteens[index]),
+              );
+            },
+          ),
         ),
       ),
+    );
+  }
+
+  Widget createCanteenSelectionButton(List<Canteen> canteens) {
+    return Container(
+        decoration: BoxDecoration(
+          color: primaryColorOfTheme,
+          borderRadius: BorderRadius.all(Radius.circular(8)),
+        ),
+        child: InkWell(
+          child: Padding(
+            padding: const EdgeInsets.all(13.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: <Widget>[
+                Expanded(
+                  child: Center(
+                    child: Text(
+                      selectedCanteen.name,
+                      style: _getTextStyle(Colors.white, 18),),
+                  ),
+                ),
+                Icon(Icons.arrow_forward_ios, color: Colors.white,),
+              ],
+            ),
+          ),
+          onTap: () => showDialog(
+            context: context,
+            builder: (ctx) => createCanteenSelectionDialog(canteens),
+          ),
+        ),
     );
   }
 
@@ -162,6 +168,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
         _prefs.setInt(recentSelectedCanteen, selectedCanteen.id);
       }
     });
+    Navigator.of(context).pop();
   }
 
   TextStyle _getTextStyle(Color color, double fontSize) {
@@ -172,9 +179,9 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
         fontWeight: FontWeight.normal);
   }
 
-  /*********************************
-   *      DATE NAVIGATION BOX
-   *********************************/
+  ///*********************************
+  ///      DATE NAVIGATION BOX
+  ///*********************************
 
   Widget createDateNavigationBox() {
     return Padding(
