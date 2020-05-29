@@ -142,11 +142,11 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
             child: Row(
               children: <Widget>[
                 Expanded(
-                  child: Center(
-                    child: Text(
-                      selectedCanteen.name,
-                      overflow: TextOverflow.ellipsis,
-                      style: _getTextStyle(Colors.white, 18),),
+                  child: Text(
+                    selectedCanteen.name,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: _getTextStyle(Colors.white, 18),
                   ),
                 ),
                 Icon(Icons.arrow_forward_ios, color: Colors.white,),
