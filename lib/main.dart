@@ -15,7 +15,7 @@ import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/providers/filter_provider.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
-import 'package:oth_app/screens/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/mensaplan_screen.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
