@@ -140,12 +140,12 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
           child: Padding(
             padding: const EdgeInsets.all(13.0),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: <Widget>[
                 Expanded(
                   child: Center(
                     child: Text(
                       selectedCanteen.name,
+                      overflow: TextOverflow.ellipsis,
                       style: _getTextStyle(Colors.white, 18),),
                   ),
                 ),
