@@ -141,8 +141,7 @@ class MyPopupMenu extends StatelessWidget {
             _updateConfig("EI", config);
             break;
           case faculties.MB:
-            //_updateConfig("MB", config);
-            showAlertDialog(context);
+            _updateConfig("MB", config);
             break;
           case faculties.ASG:
             //_updateConfig("ASG", config);
@@ -154,7 +153,6 @@ class MyPopupMenu extends StatelessWidget {
           case faculties.AL:
             _updateConfig("AL", config);
             break;
-
         }
       },
       itemBuilder: (BuildContext context) {
@@ -171,9 +169,7 @@ class MyPopupMenu extends StatelessWidget {
             child: Text('Bauingenieurwesen'),
             value: faculties.BAU,
           ),
-          PopupMenuItem(
-              child: Text('Betriebswirtschaft'),
-              value: faculties.BW),
+          PopupMenuItem(child: Text('Betriebswirtschaft'), value: faculties.BW),
           PopupMenuItem(
             child: Text('Elektro und Informationstechnik'),
             value: faculties.EI,
