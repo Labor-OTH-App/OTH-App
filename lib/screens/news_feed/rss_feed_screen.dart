@@ -2,14 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/helpers/rss_feed_helpers.dart';
 import 'package:oth_app/models/faculty.dart';
+import 'package:oth_app/models/feed.dart';
 import 'package:oth_app/models/feed_item.dart';
-import 'package:oth_app/services/faculty_service.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
-import 'package:oth_app/providers/config.dart';
-import 'package:provider/provider.dart';
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
@@ -19,31 +18,28 @@ class RssFeedScreen extends StatefulWidget {
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
-  Config config;
   List<FeedItem> _feedItems = [];
 
   @override
   void initState() {
-    config = Provider.of<Config>(context, listen: false);
     _loadFeedItems();
     super.initState();
   }
 
-  void _loadFeedItems() async {
-    String facultyRssUrl =
-        await _getCurrentFacultyFeedUrl(config.getSelectedFaculty());
-    final items = await RssFeedHelpers().getFeed(facultyRssUrl);
-    //request data for faculty (with dio)
+  Future<void> _loadFeedItems() async {
+    List<Faculty> faculties = await FacultyStore.instance.getAll();
+    List<FeedItem> feedItems = [];
+    for(Faculty f in faculties) {
+      if(f.selectedInFeed) {
+        for (Feed feed in f.feeds) {
+          feedItems.addAll(await RssFeedHelpers().getFeed(feed.rssUrl));
+        }
+      }
+    }
+    feedItems.sort((item1, item2) => item2.date.compareTo(item1.date));
     setState(() {
-      _feedItems = items;
+      _feedItems = feedItems;
     });
-  }
-
-  Future<String> _getCurrentFacultyFeedUrl(String facultyId) async {
-    Faculty faculty = await FacultyService().getFacultyById(facultyId);
-    if (faculty.feeds.length == 0) return "";
-
-    return faculty.feeds[0].rssUrl;
   }
 
   @override
@@ -51,18 +47,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     return Scaffold(
       appBar: _appBarView(),
       body: new RefreshIndicator(
+        color: Theme.of(context).primaryColor,
         child: _feedItemsListView(),
-        onRefresh: _onRefresh,
+        onRefresh: _loadFeedItems,
       ),
     );
-  }
-
-  Future<Null> _onRefresh() {
-    Completer<Null> completer = new Completer<Null>();
-    Timer timer = new Timer(new Duration(seconds: 1), () {
-      completer.complete();
-    });
-    return completer.future;
   }
 
   Widget _appBarView() => AppBar(
@@ -74,7 +63,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
               showDialog(
                   context: context,
                   builder: (BuildContext ctx) {
-                    return FacultyFilterDialog();
+                    return FacultyFilterDialog(onSaved: _loadFeedItems,);
                   }
               );
             },

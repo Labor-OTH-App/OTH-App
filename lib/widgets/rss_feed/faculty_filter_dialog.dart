@@ -7,6 +7,10 @@ import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/faculty.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
+  final VoidCallback onSaved;
+
+  FacultyFilterDialog({@required this.onSaved});
+
   @override
   _FacultyFilterDialogState createState() => _FacultyFilterDialogState();
 }
@@ -50,6 +54,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
           onPressed: () async {
             if(_faculties.length > 0) {
               await FacultyStore.instance.update(_faculties, saveFeedSelection: false);
+              widget.onSaved();
               BlocProvider.of<FacultyBloc>(context).add(UpdateFaculties());
             }
             Navigator.of(context).pop();
