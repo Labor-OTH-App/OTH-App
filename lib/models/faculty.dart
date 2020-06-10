@@ -6,7 +6,7 @@ class Faculty {
   List<Feed> feeds;
   bool selectedInFeed;
 
-  Faculty({this.name, this.identifier, this.feeds});
+  Faculty({this.name, this.identifier, this.feeds, this.selectedInFeed});
   Faculty.fromJson(Map<String, dynamic> data) {
     this.name = data["name"];
     this.identifier = data["identifier"];
