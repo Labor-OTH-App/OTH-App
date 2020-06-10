@@ -65,7 +65,7 @@ class CalendarRepo {
             }
           case 'delete':
             {
-              await EventStore().delete(event['eventId']);
+              await EventStore.instance.delete(event['eventId']);
               break;
             }
           default:

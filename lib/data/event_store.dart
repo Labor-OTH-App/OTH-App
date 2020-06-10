@@ -9,10 +9,8 @@ class EventStore {
   final _eventStore = intMapStoreFactory.store(NAME);
   Future<Database> get _db async => await AppDatabase.instance.database;
 
+  static final instance = EventStore._();
   EventStore._();
-
-  factory EventStore() => _singleton;
-  static final _singleton = EventStore._();
 
 
   Future insert(List<Event> events) async {

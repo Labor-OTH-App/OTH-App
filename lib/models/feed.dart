@@ -7,4 +7,9 @@ class Feed{
     this.rssUrl = data["rss"];
     this.type = data["type"];
   }
+
+  Map<String, dynamic> toMap() => {
+    "rss" : rssUrl,
+    "type" : type,
+  };
 }
