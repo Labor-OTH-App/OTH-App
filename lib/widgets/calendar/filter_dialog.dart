@@ -103,6 +103,8 @@ class _FilterListState extends State<FilterList> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: MediaQuery.of(context).size.width * 0.9,
+      height: MediaQuery.of(context).size.height * 0.9,
       child: ListView.builder(
         shrinkWrap: true,
         primary: true,

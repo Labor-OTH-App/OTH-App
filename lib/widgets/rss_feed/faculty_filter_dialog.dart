@@ -112,43 +112,47 @@ class _FacultyListState extends State<FacultyList> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      shrinkWrap: true,
-      primary: true,
-      itemCount: _faculties.length + 1,
-      itemBuilder: (context, index) {
-        if(index == 0) {
-          return CheckboxListTile(
-            activeColor: Theme.of(context).primaryColor,
-            value: _faculties.every((faculty) {
-              return faculty.selectedInFeed == true;
-            }),
-            onChanged: (allSelected) => _handleAllSelected(allSelected),
-            title: const Text('Alle auswählen'),
-          );
-        } else if(!["BAU", "ASG"].contains(_faculties[index - 1].identifier)) {
-          return CheckboxListTile(
-            activeColor: Theme
-                .of(context)
-                .primaryColor,
-            value: _faculties[index - 1].selectedInFeed,
-            onChanged: (changedValue) async {
-              setState(() {
-                _faculties[index - 1].selectedInFeed = changedValue;
-              });
-            },
-            title: Text(_faculties[index - 1].name),
-          );
-        } else {
-          return CheckboxListTile(
-            activeColor: Theme
-                .of(context)
-                .primaryColor,
-            value: _faculties[index - 1].selectedInFeed,
-            title: Text(_faculties[index - 1].name),
-          );
-        }
-      },
+    return Container(
+      width: MediaQuery.of(context).size.width * 0.9,
+      height: MediaQuery.of(context).size.height * 0.9,
+      child: ListView.builder(
+        shrinkWrap: true,
+        primary: true,
+        itemCount: _faculties.length + 1,
+        itemBuilder: (context, index) {
+          if(index == 0) {
+            return CheckboxListTile(
+              activeColor: Theme.of(context).primaryColor,
+              value: _faculties.every((faculty) {
+                return faculty.selectedInFeed == true;
+              }),
+              onChanged: (allSelected) => _handleAllSelected(allSelected),
+              title: const Text('Alle auswählen'),
+            );
+          } else if(!["BAU", "ASG"].contains(_faculties[index - 1].identifier)) {
+            return CheckboxListTile(
+              activeColor: Theme
+                  .of(context)
+                  .primaryColor,
+              value: _faculties[index - 1].selectedInFeed,
+              onChanged: (changedValue) async {
+                setState(() {
+                  _faculties[index - 1].selectedInFeed = changedValue;
+                });
+              },
+              title: Text(_faculties[index - 1].name),
+            );
+          } else {
+            return CheckboxListTile(
+              activeColor: Theme
+                  .of(context)
+                  .primaryColor,
+              value: _faculties[index - 1].selectedInFeed,
+              title: Text(_faculties[index - 1].name),
+            );
+          }
+        },
+      ),
     );
   }
 }
