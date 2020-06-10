@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/models/feed_item.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -36,7 +37,7 @@ class FeedItemWidget extends StatelessWidget {
                     },
                   ),
                   subtitle: Text(
-                    feedItem.date,
+                    DateFormat.yMMMEd("de_DE").format(feedItem.date).toString(),
                     textAlign: TextAlign.right,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
