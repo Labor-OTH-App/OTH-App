@@ -25,19 +25,6 @@ class EventsLoaded extends EventsState {
   List<Object> get props => [_eventsMappedToDays, _scrollingOffsets];
 }
 
-class EventsSearching extends EventsState {}
-
-class EventsSeachResults extends EventsState {
-  final List<Event> _results;
-
-  EventsSeachResults(this._results);
-
-  List<Event> get getResults => _results;
-
-  @override
-  List<Object> get props => [_results];
-}
-
 class NoInternetConnection extends EventsState {}
 
 class EventsLoadingError extends EventsState {}

@@ -35,12 +35,3 @@ class LoadEventsOnlyOffline extends EventsEvent {
 }
 
 class FilterEvents extends EventsEvent {}
-
-class SearchEvents extends EventsEvent {
-  final String searchTerm;
-
-  SearchEvents(this.searchTerm);
-
-  @override
-  List<Object> get props => [searchTerm];
-}

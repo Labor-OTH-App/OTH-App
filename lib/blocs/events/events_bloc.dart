@@ -157,25 +157,6 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
             scrollingOffsetsAndGroupedEvents[1]);
       }
     }
-    if(event is SearchEvents) {
-      yield EventsSearching();
-      print('searching for events');
-
-      try {
-
-        List<Event> events = await eventStore.getSearchedEvents(event.searchTerm);
-
-        if(events.length == 0) {
-          print('no events found');
-          yield EventsSeachResults([]);
-        } else {
-          yield EventsSeachResults(events);
-        }
-      } catch (_) {
-        yield EventsLoadingError();
-
-      }
-    }
   }
 
   Future<void> _setEventsOfMonth(DateTime selectedDate) async {

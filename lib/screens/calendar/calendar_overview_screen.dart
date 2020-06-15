@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/events/events_bloc.dart';
 import 'package:oth_app/blocs/events/events_event.dart';
 import 'package:oth_app/blocs/events/events_state.dart';
+import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
@@ -26,7 +27,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   DateTime _selectedDate;
   ScrollController _scrollController;
-  String query = '';
   Map<DateTime, double> _scrollingOffsets = {};
 
   @override
@@ -59,16 +59,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   void _openSearchScreen() async {
-    final String selected = await showSearch(
+    await showSearch(
         context: context, delegate: _MySearchDelegate());
-    if(selected != null && selected != query) {
-      setState(() {
-        query = selected;
-      });
-    }
-    if(selected == null) {
-      BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(_selectedDate));
-    }
   }
 
   void _showFilterDialog() {
@@ -362,23 +354,56 @@ class _MySearchDelegate extends SearchDelegate<String> {
   }
 
   Widget _buildCalendarEventsSearchResultsState(List<Event> events) {
-    return events.length == 0 ?
-    // no search results
-    Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Icon(Icons.search, size: 60.0,),
-          SizedBox(height: 10.0,),
-          Text('Leider keine Veranstaltung mit dem Namen \'$query\' gefunden...', style: TextStyle(fontSize: 18), textAlign: TextAlign.center,),
+    List<Event> eventsInFuture = [];
+    List<Event> eventsInPast = [];
+    DateTime now = DateTime.now();
+    for(Event e in events) {
+      if(e.startTime.difference(now).isNegative)
+        eventsInPast.add(e);
+      else
+        eventsInFuture.add(e);
+    }
+    eventsInPast.sort((e1, e2) => e2.startTime.difference(now).compareTo(e1.startTime.difference(now)));
+    events = eventsInFuture + eventsInPast;
+    if(events.length > 0) {
+      return ListView(
+        primary: true,
+        children: [
+          eventsInFuture.length > 0 ? _buildTitle("Bevorstehende Veranstaltungen:") : Container(),
+          eventsInFuture.length > 0 ? _buildEvents(eventsInFuture) : Container(),
+          eventsInPast.length > 0 ? _buildTitle("Vergangene Veranstaltungen:") : Container(),
+          eventsInPast.length > 0 ? _buildEvents(eventsInPast) : Container(),
         ],
-      ),
-    )
-    // list of search results
-    : ListView.separated(
+      );
+    } else {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Icon(Icons.search, size: 60.0,),
+            SizedBox(height: 10.0,),
+            Text('Leider keine Veranstaltung mit dem Namen \'$query\' gefunden...', style: TextStyle(fontSize: 18), textAlign: TextAlign.center,),
+          ],
+        ),
+      );
+    }
+  }
+
+  Widget _buildTitle(String text) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 8.0),
+      child: Text(text,
+        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
+    );
+  }
+
+  Widget _buildEvents(List<Event> events) {
+    return ListView.separated(
+      primary: false,
+      shrinkWrap: true,
       itemCount: events.length,
       itemBuilder: (context, index) {
-        var event = events[index];
+        Event event = events[index];
         return ListTile(
           isThreeLine: true,
           title: Text(event.name),
@@ -387,7 +412,7 @@ class _MySearchDelegate extends SearchDelegate<String> {
         );
       },
       separatorBuilder: (context, index) {
-        return Divider(color: Colors.black45,);
+        return Divider(color: Colors.black,);
       },
     );
   }
@@ -419,23 +444,21 @@ class _MySearchDelegate extends SearchDelegate<String> {
 
   @override
   Widget buildResults(BuildContext context) {
-    final eventsBloc = BlocProvider.of<EventsBloc>(context);
-    eventsBloc.add(SearchEvents(query));
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
-      child: BlocBuilder<EventsBloc, EventsState>(
-          bloc: eventsBloc,
-          builder: (BuildContext context, EventsState state) {
-            if(state is EventsSearching) {
-              return _buildCalendarSearchingState();
-            } else if(state is EventsSeachResults) {
-              return _buildCalendarEventsSearchResultsState(state.getResults);
-            } else if(state is EventsLoadingError) {
-              return _buildDefaultErrorState();
-            }
-            return Container();
-          }
-      ),
+    return FutureBuilder(
+      future: EventStore.instance.getSearchedEvents(query),
+      builder: (context, snapshot) {
+        if(snapshot.connectionState == ConnectionState.waiting) {
+          return _buildCalendarSearchingState();
+        }
+        if(snapshot.hasData ?? false) {
+          List<Event> events = snapshot.data;
+          return _buildCalendarEventsSearchResultsState(events);
+        }
+        if(snapshot.hasError ?? false) {
+          return _buildDefaultErrorState();
+        }
+        return Container();
+      },
     );
   }
 
