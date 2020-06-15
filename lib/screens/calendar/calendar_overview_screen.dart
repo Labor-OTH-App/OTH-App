@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
-import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/events/events_bloc.dart';
 import 'package:oth_app/blocs/events/events_event.dart';
 import 'package:oth_app/blocs/events/events_state.dart';
@@ -37,8 +35,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
-    BlocProvider.of<EventsBloc>(context).add(LoadAllEvents(_selectedDate));
-    BlocProvider.of<CalendarBloc>(context).add(ChangeMonth());
   }
 
   void _setNewDate(DateTime newDate) {

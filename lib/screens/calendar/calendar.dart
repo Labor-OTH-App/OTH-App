@@ -67,7 +67,9 @@ class _CalendarState extends State<Calendar> {
     final prefs = await SharedPreferences.getInstance();
     bool loadedState = prefs.getBool('calendarExpanded');
     if(loadedState != null && await _checkCalendarDemoDisabled())
-      _calendarVisible = loadedState;
+      setState(() {
+        _calendarVisible = loadedState;
+      });
   }
 
   Future<void> _disableCalendarDemo() async {
