@@ -4,7 +4,7 @@ import 'package:oth_app/models/event.dart';
 import 'package:sembast/sembast.dart';
 
 class EventStore {
-  static const NAME = "events";
+  static const NAME = "events_store";
 
   final _eventStore = intMapStoreFactory.store(NAME);
   Future<Database> get _db async => await AppDatabase.instance.database;

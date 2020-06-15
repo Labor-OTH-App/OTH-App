@@ -2,11 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/helpers/rss_feed_helpers.dart';
-import 'package:oth_app/models/faculty.dart';
-import 'package:oth_app/models/feed.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/data/data_bloc.dart';
+import 'package:oth_app/blocs/data/data_event.dart';
+import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/models/feed_item.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
 
@@ -18,28 +19,19 @@ class RssFeedScreen extends StatefulWidget {
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
-  List<FeedItem> _feedItems = [];
+
+  Completer<void> _refreshCompleter;
 
   @override
   void initState() {
-    _loadFeedItems();
+    _refreshCompleter = Completer<void>();
+
     super.initState();
   }
 
-  Future<void> _loadFeedItems() async {
-    List<Faculty> faculties = await FacultyStore.instance.getAll();
-    List<FeedItem> feedItems = [];
-    for(Faculty f in faculties) {
-      if(f.selectedInFeed) {
-        for (Feed feed in f.feeds) {
-          feedItems.addAll(await RssFeedHelpers().getFeed(feed.rssUrl));
-        }
-      }
-    }
-    feedItems.sort((item1, item2) => item2.date.compareTo(item1.date));
-    setState(() {
-      _feedItems = feedItems;
-    });
+  Future _refresh() async {
+    BlocProvider.of<DataBloc>(context).add(UpdateData());
+    return _refreshCompleter.future;
   }
 
   @override
@@ -49,7 +41,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       body: new RefreshIndicator(
         color: Theme.of(context).primaryColor,
         child: _feedItemsListView(),
-        onRefresh: _loadFeedItems,
+        onRefresh: _refresh,
       ),
     );
   }
@@ -63,7 +55,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
               showDialog(
                   context: context,
                   builder: (BuildContext ctx) {
-                    return FacultyFilterDialog(onSaved: _loadFeedItems,);
+                    return FacultyFilterDialog();
                   }
               );
             },
@@ -71,11 +63,43 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
         ],
       );
 
-  Widget _feedItemsListView() => ListView.builder(
-        itemCount: _feedItems.length,
-        itemBuilder: _buildFeedItem,
-      );
+  Widget _feedItemsListView() {
+    return BlocBuilder(
+      bloc: BlocProvider.of<DataBloc>(context),
+      builder: (BuildContext context, DataState state) {
+        if (state is DataUninitialized) {
+          return _getLoadingContent();
+        } else if (state is DataLoading) {
+          return _getLoadingContent();
+        } else if (state is DataLoaded) {
+          _refreshCompleter.complete();
+          _refreshCompleter = Completer();
 
-  Widget _buildFeedItem(BuildContext context, int index) =>
-      FeedItemWidget(_feedItems[index]);
+          return _getLoadedContent(state.feedItems);
+        } else if (state is DataFailed) {
+          return _getErrorContent();
+        }
+
+        return _getErrorContent();
+      },
+    );
+  }
+
+  Widget _getLoadingContent() {
+    return Center(child: LoadingIndicator(context).get(),);
+  }
+
+  Widget _getErrorContent() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+    );
+  }
+
+  Widget _getLoadedContent(List<FeedItem> feedItems) {
+    return ListView.builder(
+      itemCount: feedItems.length,
+      itemBuilder: (BuildContext context, int index) => FeedItemWidget(feedItems[index]),
+    );
+  }
 }

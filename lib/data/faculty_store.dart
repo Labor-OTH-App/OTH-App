@@ -4,7 +4,7 @@ import 'package:oth_app/models/faculty.dart';
 import 'package:sembast/sembast.dart';
 
 class FacultyStore {
-  static const NAME = "faculties";
+  static const NAME = "faculties_store";
 
   static final instance = FacultyStore._();
   FacultyStore._();

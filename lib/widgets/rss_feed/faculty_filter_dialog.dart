@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/faculties/faculty_bloc.dart';
-import 'package:oth_app/blocs/faculties/faculty_event.dart';
-import 'package:oth_app/blocs/faculties/faculty_state.dart';
+import 'package:oth_app/blocs/data/data_bloc.dart';
+import 'package:oth_app/blocs/data/data_event.dart';
+import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/faculty.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
-  final VoidCallback onSaved;
-
-  FacultyFilterDialog({@required this.onSaved});
-
   @override
   _FacultyFilterDialogState createState() => _FacultyFilterDialogState();
 }
@@ -24,18 +21,18 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     return AlertDialog(
       title: const Text("News Feed Auswahl"),
       content: BlocBuilder(
-        bloc: BlocProvider.of<FacultyBloc>(context),
-        builder: (BuildContext context, FacultyState state) {
-          if (state is FacultyUninitialized) {
+        bloc: BlocProvider.of<DataBloc>(context),
+        builder: (BuildContext context, DataState state) {
+          if (state is DataUninitialized) {
             return _getLoadingContent();
-          } else if (state is FacultiesLoading) {
+          } else if (state is DataLoading) {
             return _getLoadingContent();
-          } else if (state is FacultiesLoaded) {
+          } else if (state is DataLoaded) {
             for(Faculty f in state.faculties) {
               _faculties.add(Faculty.fromJson(f.toMap()));
             }
             return FacultyList(faculties: _faculties);
-          } else if (state is FacultiesFailed) {
+          } else if (state is DataFailed) {
             return _getErrorContent();
           }
 
@@ -54,8 +51,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
           onPressed: () async {
             if(_faculties.length > 0) {
               await FacultyStore.instance.update(_faculties, saveFeedSelection: false);
-              widget.onSaved();
-              BlocProvider.of<FacultyBloc>(context).add(UpdateFaculties());
+              BlocProvider.of<DataBloc>(context).add(UpdateData());
             }
             Navigator.of(context).pop();
           },
@@ -63,8 +59,9 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       ],
     );
   }
+
   Widget _getLoadingContent() {
-    return Center(child: CircularProgressIndicator(),);
+    return Center(child: LoadingIndicator(context).get(),);
   }
 
   Widget _getErrorContent() {

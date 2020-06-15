@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/events/events_bloc.dart';
 import 'package:oth_app/blocs/events/events_event.dart';
 import 'package:oth_app/providers/filter_provider.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
 
 class FilterDialog extends StatefulWidget {
@@ -37,7 +38,7 @@ class _FilterDialogState extends State<FilterDialog> {
             );
           }
           else {
-            return Center(child: CircularProgressIndicator(),);
+            return Center(child: LoadingIndicator(context).get(),);
           }
         },
       ),

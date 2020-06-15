@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/mensaplan/foodlist_helper.dart';
 import 'package:oth_app/helpers/mensaplan/mensaplan_helper.dart';
 import 'package:oth_app/models/mensaplan_objects.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MensaOverviewScreen extends StatefulWidget {
@@ -328,9 +329,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          CircularProgressIndicator(
-            backgroundColor: Colors.black,
-          ),
+          LoadingIndicator(context).get(),
           SizedBox(
             height: 10.0,
           ),

@@ -1,0 +1,33 @@
+import 'package:equatable/equatable.dart';
+import 'package:oth_app/models/faculty.dart';
+import 'package:oth_app/models/feed_item.dart';
+
+abstract class DataState extends Equatable {
+  DataState([List props = const []]) : super(props);
+}
+
+class DataUninitialized extends DataState {
+  @override
+  String toString() => 'DataUninitialized';
+}
+
+class DataLoaded extends DataState {
+  final List<Faculty> faculties;
+  final List<FeedItem> feedItems;
+
+  DataLoaded(this.faculties, this.feedItems);
+
+  @override
+  String toString() =>
+      'DataLoaded { Data: ${faculties.toString()}, ${feedItems.toString()} } ';
+}
+
+class DataLoading extends DataState {
+  @override
+  String toString() => 'DataLoading';
+}
+
+class DataFailed extends DataState {
+  @override
+  String toString() => 'DataFailed';
+}

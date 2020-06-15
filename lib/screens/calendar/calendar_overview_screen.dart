@@ -11,6 +11,7 @@ import 'package:oth_app/screens/calendar/calendar.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 import 'package:oth_app/widgets/calendar/event_list_tile.dart';
 import 'package:oth_app/widgets/calendar/filter_dialog.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 
 class CalendarOverviewScreen extends StatefulWidget {
   static const routeName = '/calendar-overview-screen';
@@ -246,7 +247,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          CircularProgressIndicator(backgroundColor: Colors.black,),
+          LoadingIndicator(context).get(),
           SizedBox(height: 10.0,),
           Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
         ],

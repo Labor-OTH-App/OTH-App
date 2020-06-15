@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/faculties/faculty_bloc.dart';
-import 'package:oth_app/blocs/faculties/faculty_event.dart';
+import 'package:oth_app/blocs/data/data_bloc.dart';
+import 'package:oth_app/blocs/data/data_event.dart';
 
 class DataHelper {
   static void initBlocs(BuildContext context) async {
-    _initFaculties(context);
+    _initData(context);
   }
 
-  static void _initFaculties(BuildContext context) {
-    FacultyBloc facultyBloc = BlocProvider.of<FacultyBloc>(context);
-    facultyBloc.add(InitFaculties());
+  static void _initData(BuildContext context) {
+    DataBloc dataBloc = BlocProvider.of<DataBloc>(context);
+    dataBloc.add(InitData());
   }
 }

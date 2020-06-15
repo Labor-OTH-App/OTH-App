@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:oth_app/blocs/faculties/faculty_bloc.dart';
+import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
@@ -101,8 +101,8 @@ class OthApp extends StatelessWidget {
             eventStore: EventStore.instance,
             calendarBloc: BlocProvider.of<CalendarBloc>(context)
         ),
-        child: BlocProvider<FacultyBloc>(
-          create: (context) => FacultyBloc(),
+        child: BlocProvider<DataBloc>(
+          create: (context) => DataBloc(),
           child: MultiProvider(
             providers: [
               ChangeNotifierProvider(create: (_) => Config(),),
