@@ -9,7 +9,7 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 import 'package:oth_app/widgets/calendar/event_list_tile.dart';
-import 'package:oth_app/widgets/calendar/filter_dialog.dart';
+import 'package:oth_app/widgets/calendar/event_category_dialog.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class CalendarOverviewScreen extends StatefulWidget {
@@ -67,7 +67,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return FilterDialog(selectedDate: _selectedDate,);
+          return EventCategoryDialog(selectedDate: _selectedDate,);
         }
     );
   }

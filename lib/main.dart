@@ -16,7 +16,6 @@ import 'package:oth_app/blocs/events/events_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/providers/config.dart';
-import 'package:oth_app/providers/filter_provider.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/mensaplan_screen.dart';
@@ -106,7 +105,6 @@ class OthApp extends StatelessWidget {
           child: MultiProvider(
             providers: [
               ChangeNotifierProvider(create: (_) => Config(),),
-              ChangeNotifierProvider(create: (_) => FilterProvider(),),
             ],
             child: MaterialApp(
               title: "OTH App",

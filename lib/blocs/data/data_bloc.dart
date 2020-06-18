@@ -2,24 +2,29 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/data/event_category_store.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
 import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
+import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
+import 'package:oth_app/services/calendar_service.dart';
 
 class DataBloc extends Bloc<DataEvent, DataState> {
 
   FacultyRepository _facultyRepository;
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
+  EventCategoriesStore _eventCategoriesStore;
 
   DataBloc() {
     _facultyRepository = FacultyRepository.instance;
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
+    _eventCategoriesStore = EventCategoriesStore.instance;
   }
 
   @override
@@ -32,16 +37,19 @@ class DataBloc extends Bloc<DataEvent, DataState> {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _newsFeedStore.getAll();
-        if(faculties.length > 0 || feedItems.length > 0)
-          yield DataLoaded(faculties, feedItems);
+        List<EventCategory> eventCategories = await _eventCategoriesStore.getAll();
+        if(faculties.length > 0 || feedItems.length > 0 || eventCategories.length > 0)
+          yield DataLoaded(faculties, feedItems, eventCategories);
       } catch (error) {
         print(error);
       }
       try {
         List<Faculty> faculties = await _facultyRepository.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
+        List<EventCategory> eventCategories = await CalendarService().getAllCategories();
+        _eventCategoriesStore.update(eventCategories, saveSelection: true);
         yield DataLoading();
-        yield DataLoaded(faculties, feedItems);
+        yield DataLoaded(faculties, feedItems, eventCategories);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
@@ -50,8 +58,9 @@ class DataBloc extends Bloc<DataEvent, DataState> {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
+        List<EventCategory> eventCategories = await _eventCategoriesStore.getAll();
         yield DataLoading();
-        yield DataLoaded(faculties, feedItems);
+        yield DataLoaded(faculties, feedItems, eventCategories);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);

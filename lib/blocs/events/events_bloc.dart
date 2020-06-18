@@ -1,11 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/events/events_event.dart';
 import 'package:oth_app/blocs/events/events_state.dart';
+import 'package:oth_app/data/event_category_store.dart';
 import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,9 +17,6 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
   final CalendarRepo calendarRepo;
   final EventStore eventStore;
   final CalendarBloc calendarBloc;
-  final List<String> _categories = ['Fachschaftsveranstaltung', 'Fakultät A', 'Fakultät ANK', 'Fakultät Bau', 'Fakultät BW', 'Fakultät EI',
-    'Fakultät IM', 'Fakultät MB', 'Fakultätsveranstaltung', 'Freizeitvergnügen', 'Gesunde Hochschule', 'Infoveranstaltung',
-    'Internationals welcome', 'Party', 'Schulung/Seminar', 'Sonstiges', 'StuV', 'Vortrag'];
   List<Event> _allCachedEvents;
   List<Event> _eventsOfCurrentMonth = [];
 
@@ -161,12 +161,13 @@ class EventsBloc extends Bloc<EventsEvent, EventsState> {
 
   Future<void> _setEventsOfMonth(DateTime selectedDate) async {
     // check for filters
-    final prefs = await SharedPreferences.getInstance();
-    List<String> filters;
-    if(prefs.containsKey(_categories[0])) {
-      filters = _categories
-          .where((category) => prefs.containsKey(category))
-          .where((category) => prefs.getBool(category)).toList();
+    List<EventCategory> categories = await EventCategoriesStore.instance.getAll();
+    List<String> filters = [];
+    if(categories.length > 0) {
+      for(EventCategory category in categories) {
+        if(category.isSelected)
+          filters.add(category.name);
+      }
     }
 
     // clear current list of events
