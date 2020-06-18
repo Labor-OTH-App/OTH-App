@@ -4,10 +4,10 @@ import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
-import 'package:oth_app/helpers/rss_feed_helpers.dart';
-import 'package:oth_app/models/faculty.dart';
-import 'package:oth_app/models/feed.dart';
-import 'package:oth_app/models/feed_item.dart';
+import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/news_feed/feed.dart';
+import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
 
 class DataBloc extends Bloc<DataEvent, DataState> {

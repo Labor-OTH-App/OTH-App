@@ -1,4 +1,4 @@
-import 'package:oth_app/models/feed.dart';
+import 'package:oth_app/models/news_feed/feed.dart';
 
 class Faculty {
   String name;

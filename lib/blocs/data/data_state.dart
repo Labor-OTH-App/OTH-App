@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/faculty.dart';
-import 'package:oth_app/models/feed_item.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/news_feed/feed_item.dart';
 
 abstract class DataState extends Equatable {
   DataState([List props = const []]) : super(props);

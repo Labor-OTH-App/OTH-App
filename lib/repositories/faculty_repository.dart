@@ -1,5 +1,5 @@
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/models/faculty.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/services/faculty_service.dart';
 
 class FacultyRepository {

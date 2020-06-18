@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
-import 'package:oth_app/models/feed_item.dart';
+import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';

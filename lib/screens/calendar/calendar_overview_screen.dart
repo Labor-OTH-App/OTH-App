@@ -5,7 +5,7 @@ import 'package:oth_app/blocs/events/events_event.dart';
 import 'package:oth_app/blocs/events/events_state.dart';
 import 'package:oth_app/data/event_store.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
-import 'package:oth_app/models/event.dart';
+import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 import 'package:oth_app/widgets/calendar/event_list_tile.dart';

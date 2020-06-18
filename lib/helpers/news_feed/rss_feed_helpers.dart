@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:convert';
 import 'package:intl/intl.dart';
-import 'package:oth_app/models/feed_item.dart';
+import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart' as xml;
 
 class RssFeedHelpers {

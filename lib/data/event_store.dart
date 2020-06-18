@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:oth_app/data/app_database.dart';
-import 'package:oth_app/models/event.dart';
+import 'package:oth_app/models/calendar/event.dart';
 import 'package:sembast/sembast.dart';
 
 class EventStore {

@@ -6,7 +6,9 @@ import "package:collection/collection.dart";
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/mensaplan/foodlist_helper.dart';
 import 'package:oth_app/helpers/mensaplan/mensaplan_helper.dart';
-import 'package:oth_app/models/mensaplan_objects.dart';
+import 'package:oth_app/models/mensaplan/canteen.dart';
+import 'package:oth_app/models/mensaplan/food.dart';
+import 'package:oth_app/models/mensaplan/opening_date.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

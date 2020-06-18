@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
+import 'package:oth_app/models/calendar/event.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -27,7 +28,6 @@ import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 import 'package:oth_app/screens//first_config_screen.dart';
-import 'models/event.dart';
 
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/event.dart';
+import 'package:oth_app/models/calendar/event.dart';
 
 abstract class EventsState extends Equatable {
   const EventsState();

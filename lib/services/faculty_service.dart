@@ -1,5 +1,5 @@
 import 'package:oth_app/config/api_config.dart';
-import 'package:oth_app/models/faculty.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/services/base_service.dart';
 
 class FacultyService {

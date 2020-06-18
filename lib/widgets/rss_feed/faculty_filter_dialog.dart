@@ -4,7 +4,7 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/models/faculty.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class FacultyFilterDialog extends StatefulWidget {

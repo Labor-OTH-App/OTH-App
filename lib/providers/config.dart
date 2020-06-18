@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/models/faculty.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/models/mensaplan_objects.dart';
+import 'package:oth_app/models/mensaplan/food.dart';
+import 'package:oth_app/models/mensaplan/ingredient.dart';
 
 class FoodlistHelper {
   static const nonAllergens = [

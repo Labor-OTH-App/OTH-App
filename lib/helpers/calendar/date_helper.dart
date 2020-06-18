@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import 'package:oth_app/models/event.dart';
+import 'package:oth_app/models/calendar/event.dart';
 
 class DateHelper {
   static String getFormattedDateString(Event event) {
