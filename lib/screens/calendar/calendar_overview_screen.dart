@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/events/events_bloc.dart';
 import 'package:oth_app/blocs/events/events_event.dart';
 import 'package:oth_app/blocs/events/events_state.dart';
 import 'package:oth_app/data/event_store.dart';
+import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
@@ -407,7 +407,7 @@ class _MySearchDelegate extends SearchDelegate<String> {
         return ListTile(
           isThreeLine: true,
           title: Text(event.name),
-          subtitle: Text(DateFormat.yMMMEd("de_DE").format(event.startTime).toString() + '\n' + (event.isAllDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr')),
+          subtitle: Text(DateHelper.getFormattedDateString(event)),
           onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event),
         );
       },
@@ -471,7 +471,7 @@ class _MySearchDelegate extends SearchDelegate<String> {
   ThemeData appBarTheme(BuildContext context) {
     assert(context != null);
     final newTextTheme = Theme.of(context).textTheme.apply(bodyColor: Colors.white, displayColor: Colors.white);
-    final ThemeData theme = Theme.of(context).copyWith(textTheme: newTextTheme, inputDecorationTheme: InputDecorationTheme(hintStyle: Theme.of(context).textTheme.title.copyWith(color: Colors.white70)));
+    final ThemeData theme = Theme.of(context).copyWith(textTheme: newTextTheme, inputDecorationTheme: InputDecorationTheme(hintStyle: Theme.of(context).textTheme.headline6.copyWith(color: Colors.white70)));
     assert(theme != null);
     return theme;
   }

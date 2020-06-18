@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:share/share.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -35,23 +36,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     );
   }
 
-  String _getEventTimespanFormatted() {
-    String temp = DateFormat.yMMMEd("de_DE").format(widget.event.startTime).toString();
-    if(widget.event.isAllDay)
-      return temp + ' (ganztägig)';
-    return temp +
-        "\n" +
-        DateFormat.jm("de_DE").format(widget.event.startTime).toString() +
-        " - " +
-        DateFormat.jm("de_DE").format(widget.event.endTime).toString() +
-        " Uhr";
-  }
-
   Future<void> _share() {
     return Share.share(''
         '*Komm vorbei!*\n\n'
         'Was?\n${widget.event.name}\n\n'
-        'Wann?\n${_getEventTimespanFormatted()}\n\n'
+        'Wann?\n${DateHelper.getFormattedDateString(widget.event)}\n\n'
         'Wo?\n${widget.event.location}\n\n'
         'Wer?\n${widget.event.organizer.name}\n\n\n'
     //'Mehr Infos unter _app deep link_\n'
@@ -267,7 +256,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     ListTile(
                       leading: Icon(Icons.access_time, color: Colors.black),
                       title: Text(
-                        _getEventTimespanFormatted(),
+                        DateHelper.getFormattedDateString(widget.event),
                         style: TextStyle(color: Colors.black),
                       ),
                     ),

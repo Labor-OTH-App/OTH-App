@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/event.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
@@ -27,7 +27,7 @@ class EventTile extends StatelessWidget {
       child: ListTile(
         contentPadding: const EdgeInsets.only(left: 47.0),
         title: Text(event.name, maxLines: 1, overflow: TextOverflow.ellipsis,),
-        subtitle: Text(event.isAllDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'),
+        subtitle: Text(DateHelper.getFormattedHourString(event)),
         onTap: () {
           Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event);
         },
