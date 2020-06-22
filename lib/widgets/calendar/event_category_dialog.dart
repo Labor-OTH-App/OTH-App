@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
-import 'package:oth_app/blocs/events/events_bloc.dart';
-import 'package:oth_app/blocs/events/events_event.dart';
-import 'package:oth_app/data/event_category_store.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
@@ -56,9 +56,9 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
           child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () async {
             if(_eventCategories.length > 0) {
-              await EventCategoriesStore.instance.update(_eventCategories, saveSelection: false);
+              await CalendarCategoriesStore.instance.update(_eventCategories, saveSelection: false);
               BlocProvider.of<DataBloc>(context).add(UpdateData());
-              BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(DateTime(widget.selectedDate.year, widget.selectedDate.month, 1)));
+              BlocProvider.of<CalendarBloc>(context).add(UpdateCalendar());
             }
             Navigator.of(context).pop();
           },

@@ -64,7 +64,7 @@ class EventTile extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.only(left: 42.0),
+                padding: const EdgeInsets.only(left: 42.0, right: 8.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/events/events_bloc.dart';
-import 'package:oth_app/blocs/events/events_event.dart';
-import 'package:oth_app/blocs/events/events_state.dart';
-import 'package:oth_app/data/event_store.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_state.dart';
+import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
@@ -27,6 +26,10 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   DateTime _selectedDate;
   ScrollController _scrollController;
+  List<Event> _allEvents;
+  List<Event> _eventsOfMonth = [];
+  List<String> _filters;
+  Map<DateTime, List<Event>> _eventsMappedToDays = {};
   Map<DateTime, double> _scrollingOffsets = {};
 
   @override
@@ -41,6 +44,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     setState(() {
       _selectedDate = newDate;
     });
+    _setEventsOfMonth();
+    _setScrollingOffsetsAndGroupedEvents();
   }
 
   void _setInitialScrollingOffset() {
@@ -117,6 +122,63 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       }
     } else
       _scrollController.jumpTo(offset);
+  }
+
+  void _setEventsOfMonth() {
+    // clear current list of events
+    _eventsOfMonth.clear();
+    _allEvents.forEach((event) {
+      if(event.startTime.year == _selectedDate.year && event.startTime.month == _selectedDate.month) {
+        if(_filters != null) {
+          if (event.categories.any((category) {
+            return _filters.contains(category);
+          })) {
+            _eventsOfMonth.add(event);
+          }
+        } else
+          _eventsOfMonth.add(event);
+      }
+    });
+  }
+
+  void _setScrollingOffsetsAndGroupedEvents() {
+    _scrollingOffsets.clear();
+    _eventsMappedToDays.clear();
+    if(_eventsOfMonth.length > 0) {
+      List<Event> eventsOfDay = [];
+      double offset = 0.0;
+      final double listTileHeight = 68.0;
+      _scrollingOffsets.addAll({
+        DateTime.utc(
+            _eventsOfMonth[0].startTime.year, _eventsOfMonth[0].startTime.month,
+            _eventsOfMonth[0].startTime.day, 12): 0.0
+      });
+      for (int i = 0; i < _eventsOfMonth.length; i++) {
+        Event currentEvent = _eventsOfMonth[i];
+        if (i == 0) {
+          eventsOfDay.add(currentEvent);
+          offset += listTileHeight;
+        } else
+        if (currentEvent.startTime.day == _eventsOfMonth[i - 1].startTime.day) {
+          eventsOfDay.add(currentEvent);
+          offset += listTileHeight;
+        } else {
+          _eventsMappedToDays.addAll(
+              {_eventsOfMonth[i - 1].startTime: eventsOfDay});
+          eventsOfDay = [];
+          eventsOfDay.add(currentEvent);
+          offset += 42;
+          _scrollingOffsets.addAll({
+            DateTime.utc(
+                currentEvent.startTime.year, currentEvent.startTime.month,
+                currentEvent.startTime.day, 12): offset
+          });
+          offset += listTileHeight;
+        }
+        if (i == _eventsOfMonth.length - 1)
+          _eventsMappedToDays.addAll({currentEvent.startTime: eventsOfDay});
+      }
+    }
   }
 
   Widget _buildAppBar() {
@@ -230,7 +292,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildEventsLoadingState() {
+  Widget _buildCalendarLoadingState() {
     return Expanded(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -243,10 +305,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildEventsLoadedState(EventsLoaded state) {
-    _scrollingOffsets = state.getScrollingOffsets;
+  Widget _buildCalendarLoadedState() {
     _setInitialScrollingOffset();
-    List<MapEntry> entries = state.getEventsMappedToDays.entries.toList();
+    List<MapEntry> entries = _eventsMappedToDays.entries.toList();
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.only(top: 4.0),
@@ -257,26 +318,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               return _buildSingleEventBlock(entries[index].key, entries[index].value);
             }
         ),
-      ),
-    );
-  }
-
-  Widget _buildOfflineWarningState() {
-    return Expanded(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Icon(Icons.error, size: 60.0,),
-          SizedBox(height: 10.0,),
-          Text('Keine Internetverbindung...\n', style: TextStyle(fontSize: 18)),
-          Text('Es werden nur lokal gespeicherte Events angezeigt.', style: TextStyle(fontSize: 18)),
-          SizedBox(height: 10.0,),
-          RaisedButton(
-            color: _calendarDayColor,
-            child: Text('Ok', style: TextStyle(fontSize: 18)),
-            onPressed: () => BlocProvider.of<EventsBloc>(context).add(LoadEventsOnlyOffline(DateTime(_selectedDate.year, _selectedDate.month, 1))),
-          )
-        ],
       ),
     );
   }
@@ -303,15 +344,17 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         child: Column(
           children: <Widget>[
             Calendar(scrollToOffset: _scrollToOffset, selectedDateCallback: _setNewDate,),
-            BlocBuilder<EventsBloc, EventsState>(
-              bloc: BlocProvider.of<EventsBloc>(context),
-              builder: (BuildContext context, EventsState state) {
-                if(state is EventsLoading) {
-                  return _buildEventsLoadingState();
-                } else if(state is EventsLoaded) {
-                  return _buildEventsLoadedState(state);
-                } else if(state is NoInternetConnection) {
-                  return _buildOfflineWarningState();
+            BlocBuilder<CalendarBloc, CalendarState>(
+              bloc: BlocProvider.of<CalendarBloc>(context),
+              builder: (BuildContext context, CalendarState state) {
+                if(state is CalendarLoading) {
+                  return _buildCalendarLoadingState();
+                } else if(state is CalendarLoaded) {
+                  _allEvents = state.events;
+                  _filters = state.filters;
+                  _setEventsOfMonth();
+                  _setScrollingOffsetsAndGroupedEvents();
+                  return _buildCalendarLoadedState();
                 }
                 return _buildDefaultErrorState();
               }
@@ -445,7 +488,7 @@ class _MySearchDelegate extends SearchDelegate<String> {
   @override
   Widget buildResults(BuildContext context) {
     return FutureBuilder(
-      future: EventStore.instance.getSearchedEvents(query),
+      future: CalendarStore.instance.getSearchedEvents(query),
       builder: (context, snapshot) {
         if(snapshot.connectionState == ConnectionState.waiting) {
           return _buildCalendarSearchingState();

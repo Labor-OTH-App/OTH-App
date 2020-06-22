@@ -1,10 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
-import 'package:oth_app/blocs/calendar/calendar_event.dart';
-import 'package:oth_app/blocs/calendar/calendar_state.dart';
-import 'package:oth_app/blocs/events/events_bloc.dart';
-import 'package:oth_app/blocs/events/events_event.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -97,9 +91,7 @@ class _CalendarState extends State<Calendar> {
             _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12) :
         DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year,
             _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12);
-        // trigger event
-        BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(newDate));
-        BlocProvider.of<CalendarBloc>(context).add(ChangeMonth());
+
         _calendarController.setSelectedDay(newDate);
         widget.selectedDateCallback(newDate);
       },
@@ -143,8 +135,6 @@ class _CalendarState extends State<Calendar> {
   void _handleHorizontalSwipeInCalendar(DateTime first, DateTime last, CalendarFormat format) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
     widget.selectedDateCallback(_selectedDate);
-    BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(first));
-    BlocProvider.of<CalendarBloc>(context).add(ChangeMonth());
     // update selected day of calendar to the first of the month
     _calendarController.setSelectedDay(_selectedDate);
     // update calendar title to the right month
@@ -182,7 +172,7 @@ class _CalendarState extends State<Calendar> {
     );
   }
 
-  void _onDaySelected(DateTime date, Map<DateTime, double> scrollingOffsets) {
+  void _onDaySelected(DateTime date) {
     setState(() {
       _selectedDate = date;
     });
@@ -190,7 +180,7 @@ class _CalendarState extends State<Calendar> {
     widget.scrollToOffset();
   }
 
-  Widget _buildCalendar({Map<DateTime, double> scrollingOffsets}) {
+  Widget _buildCalendar() {
     return AnimatedCrossFade(
       crossFadeState: _calendarVisible ? CrossFadeState.showSecond : CrossFadeState.showFirst,
       duration: Duration(milliseconds: 300),
@@ -213,7 +203,7 @@ class _CalendarState extends State<Calendar> {
             onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
             calendarController: _calendarController,
             initialSelectedDay: _selectedDate,
-            onDaySelected: (DateTime date, List<dynamic> list) => _onDaySelected(date, scrollingOffsets),
+            onDaySelected: (DateTime date, List<dynamic> list) => _onDaySelected(date),
             builders: CalendarBuilders(
               dayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarDayColor, false),
               selectedDayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarTodaySelectedDayColor, true),
@@ -230,37 +220,22 @@ class _CalendarState extends State<Calendar> {
     );
   }
 
-  Widget _buildCalendarWidget({Map<DateTime, double> scrollingOffsets}) {
+  Widget _buildCalendarWidget() {
     return Stack(
       children: <Widget>[
         // Calendar
-        scrollingOffsets != null ? _buildCalendar(scrollingOffsets: scrollingOffsets) : _buildCalendar(),
+        _buildCalendar(),
         // Calendar title
         _buildCalendarTitle(),
       ],
     );
   }
 
-  Widget _buildCalendarOffsetsLoadedState(Map<DateTime, double> scrollingOffsets) {
-    return _buildCalendarWidget(scrollingOffsets: scrollingOffsets);
-  }
-
-  Widget _buildCalendarOffsetsLoadingState() {
-    return _buildCalendarWidget();
-  }
-
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: _saveCalendarVisibleState,
-      child: BlocBuilder<CalendarBloc, CalendarState>(
-        bloc: BlocProvider.of<CalendarBloc>(context),
-        builder: (BuildContext context, CalendarState state) {
-          if(state is CalendarOffsetsLoaded)
-            return _buildCalendarOffsetsLoadedState(state.getScrollingOffsets);
-          return _buildCalendarOffsetsLoadingState();
-        },
-      ),
+      child: _buildCalendarWidget(),
     );
   }
 }

@@ -1,83 +1,48 @@
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:dio/dio.dart';
-import 'package:oth_app/data/event_store.dart';
+import 'package:oth_app/data/calendar_category_store.dart';
+import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/models/calendar/event_category.dart';
+import 'package:oth_app/services/calendar_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class CalendarRepo {
+class CalendarRepository {
+  CalendarStore _calendarStore;
+  CalendarService _calendarService;
+  CalendarCategoriesStore _calendarCategoriesStore;
 
-  final _backendUrl = 'im-vm-031.oth-regensburg.de';
-
-  Future<Map<String, dynamic>> getEvents([String deltaToken = '']) async {
-    var queryParameters = {
-      'minStartDate': '2020-01-01',
-      'maxStartDate': '2030-01-01',
-    };
-
-    if(deltaToken != '')
-      queryParameters.addAll({
-        'deltaToken': deltaToken,
-      });
-
-    final uri = Uri.https(_backendUrl, '/v1/eventcalendar/event', queryParameters);
-    print('URI: ' + uri.toString());
-
-    final Response response = await Dio().getUri(uri, options: Options(headers: {HttpHeaders.contentTypeHeader: 'application/json'})).timeout(Duration(seconds: 5));
-
-    if(response.statusCode != 200)
-      throw Exception();
-    return await parsedJson(response.toString());
+  CalendarRepository._() {
+    _calendarStore = CalendarStore.instance;
+    _calendarService = CalendarService();
+    _calendarCategoriesStore = CalendarCategoriesStore.instance;
   }
 
-  Future<Map<String, Object>> parsedJson(String body) async {
-    // decode json
-    final jsonDecoded = Map<dynamic, dynamic>.from(json.decode(body));
+  static final CalendarRepository instance = CalendarRepository._();
 
-    // get events and deltaToken
-    List events = List.from(jsonDecoded['events']);
-    String deltaToken = jsonDecoded['deltaToken'];
+  Future<List<Event>> getEvents() async {
 
-    // parse to Event
-    List<Event> parsedEvents = [];
-    if(events.length > 0) {
-      for(int i = 0; i < events.length; i++) {
-        var event = events[i];
-        switch (event['eventType']) {
-          case 'occurrence':
-            {
-              Event master = parsedEvents.firstWhere((master) {
-                return master.eventId == event['masterId'];
-              });
-              Map<String, dynamic> mappedMaster = master.toMap();
-              mappedMaster['eventType'] = event['eventType'];
-              mappedMaster['startTime'] = event['startTime'];
-              mappedMaster['endTime'] = event['endTime'];
-              mappedMaster.addAll({'masterId' : event['masterId']});
-              parsedEvents.add(Event.fromJson(mappedMaster));
-              break;
-            }
-          case 'exception':
-            {
-              final mappedEvent = Map<String, dynamic>.from(event);
-              parsedEvents.add(Event.fromJson(mappedEvent));
-              break;
-            }
-          case 'delete':
-            {
-              await EventStore.instance.delete(event['eventId']);
-              break;
-            }
-          default:
-            parsedEvents.add(Event.fromJson(event));
-            break;
-        }
-      }
+    final prefs = await SharedPreferences.getInstance();
+
+    List<Event> events = [];
+    if(prefs.containsKey('deltaToken')) {
+      events = await _calendarService.getEvents(deltaToken: prefs.getString('deltaToken'));
+    } else {
+      events = await _calendarService.getEvents();
     }
-    // construct map
-    return {
-      "events" : parsedEvents,
-      "deltaToken" : deltaToken,
-    };
+
+    if(events.length > 0) {
+      await _calendarStore.insert(events);
+    }
+
+    events = await _calendarStore.getAll();
+
+    return events;
+  }
+
+  Future<List<EventCategory>> getAllCategories() async {
+    List<EventCategory> eventCategories = await _calendarService.getAllCategories();
+
+    _calendarCategoriesStore.update(eventCategories, saveSelection: true);
+
+    return eventCategories;
   }
 }
