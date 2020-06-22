@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -152,7 +153,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
         ),
         child: InkWell(
           child: Padding(
-            padding: const EdgeInsets.all(13.0),
+            padding: const EdgeInsets.all(2.5),
             child: Row(
               children: <Widget>[
                 Expanded(
@@ -163,7 +164,16 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
                     style: _getTextStyle(Colors.white, 18),
                   ),
                 ),
-                Icon(Icons.arrow_forward_ios, color: Colors.white,),
+                Transform.rotate(
+                  angle: 90 * pi / 180,
+                  child: IconButton(
+                    icon: Icon(
+                      Icons.arrow_forward_ios,
+                      color: Colors.white,
+                    ),
+                    onPressed: null,
+                  ),
+                ),
               ],
             ),
           ),
