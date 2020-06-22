@@ -28,6 +28,12 @@ class EventTile extends StatelessWidget {
           faculty = f;
           break;
         }
+        if(f.identifier == "ARC") {
+          if(event.categories.contains("Fakultät A")) {
+            faculty = f;
+            break;
+          }
+        }
       }
     }
     return InkWell(
