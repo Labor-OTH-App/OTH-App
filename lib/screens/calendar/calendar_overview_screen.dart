@@ -27,8 +27,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   List<Event> _allEvents;
   List<Event> _eventsOfMonth = [];
   List<String> _filters;
-  Map<DateTime, List<Event>> _eventsMappedToDays = {};
-  Map<DateTime, double> _scrollingOffsets = {};
+  Map<int, List<Event>> _eventsMappedToDays = {};
+  Map<int, double> _scrollingOffsets = {};
 
   @override
   void initState() {
@@ -42,19 +42,20 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     setState(() {
       _selectedDate = newDate;
     });
-    _setEventsOfMonth();
-    _setScrollingOffsetsAndGroupedEvents();
+    if(_selectedDate.month != newDate.month) {
+      _setEventsOfMonth();
+      _setScrollingOffsetsAndGroupedEvents();
+    }
   }
 
   void _setInitialScrollingOffset() {
     if (_scrollingOffsets.length > 0) {
-      DateTime temp;
       for (int i = _selectedDate.day; i <=
-          _scrollingOffsets.keys.last.day; i++) {
-        temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-        if (_scrollingOffsets[temp] != null) {
+          _scrollingOffsets.keys.last; i++) {
+        if (_scrollingOffsets[i] != null) {
           _scrollController =
-              ScrollController(initialScrollOffset: _scrollingOffsets[temp]);
+              ScrollController(initialScrollOffset: _scrollingOffsets[i]);
+          print(_scrollingOffsets[i]);
           break;
         }
       }
@@ -82,14 +83,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       double offsetValue;
       // check if there are stored offsets for the current month
       if (_scrollingOffsets != null && _scrollingOffsets.length > 0) {
-        DateTime temp;
         // check if there is an offset stored later then the currently selected day
-        if (_selectedDate.day <= _scrollingOffsets.keys.last.day) {
+        if (_selectedDate.day <= _scrollingOffsets.keys.last) {
           for (int i = _selectedDate.day; i <=
-              _scrollingOffsets.keys.last.day; i++) {
+              _scrollingOffsets.keys.last; i++) {
             // scroll to the next stored offset or to max extent of the list
-            temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-            offsetValue = _scrollingOffsets[temp];
+            offsetValue = _scrollingOffsets[i];
+            print(offsetValue);
             if (offsetValue != null) {
               // check if offset is too high
               if (offsetValue < _scrollController.position.maxScrollExtent)
@@ -103,9 +103,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         } else {
           // scroll to the offset stored before the currently selected day
           for (int i = _selectedDate.day; i >=
-              _scrollingOffsets.keys.first.day; i--) {
-            temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-            offsetValue = _scrollingOffsets[temp];
+              _scrollingOffsets.keys.first; i--) {
+            offsetValue = _scrollingOffsets[i];
             if (offsetValue != null) {
               // check if offset is too high
               if (offsetValue < _scrollController.position.maxScrollExtent)
@@ -126,7 +125,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     // clear current list of events
     _eventsOfMonth.clear();
     _allEvents.forEach((event) {
-      if(event.startTime.year == _selectedDate.year && event.startTime.month == _selectedDate.month) {
+      if(event.startTime.year == _selectedDate.year && event.startTime.month == _selectedDate.month || event.endTime.year == _selectedDate.year && event.endTime.month == _selectedDate.month && event.endTime.difference(event.startTime).inHours > 24 || event.endTime.isAfter(_selectedDate) && event.startTime.isBefore(_selectedDate)) {
         if(_filters != null) {
           if (event.categories.any((category) {
             return _filters.contains(category);
@@ -139,42 +138,58 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     });
   }
 
+  int _getDaysOfMonth() {
+    if(_selectedDate.month == 12)
+      return DateTime(_selectedDate.year + 1, 1, 1).difference(DateTime(_selectedDate.year, _selectedDate.month, 1)).inDays;
+    return DateTime(_selectedDate.year, _selectedDate.month + 1, 1).difference(DateTime(_selectedDate.year, _selectedDate.month, 1)).inDays;
+  }
+
   void _setScrollingOffsetsAndGroupedEvents() {
     _scrollingOffsets.clear();
     _eventsMappedToDays.clear();
     if(_eventsOfMonth.length > 0) {
-      List<Event> eventsOfDay = [];
       double offset = 0.0;
       final double listTileHeight = 68.0;
-      _scrollingOffsets.addAll({
-        DateTime.utc(
-            _eventsOfMonth[0].startTime.year, _eventsOfMonth[0].startTime.month,
-            _eventsOfMonth[0].startTime.day, 12): 0.0
-      });
-      for (int i = 0; i < _eventsOfMonth.length; i++) {
-        Event currentEvent = _eventsOfMonth[i];
-        if (i == 0) {
-          eventsOfDay.add(currentEvent);
-          offset += listTileHeight;
-        } else
-        if (currentEvent.startTime.day == _eventsOfMonth[i - 1].startTime.day) {
-          eventsOfDay.add(currentEvent);
-          offset += listTileHeight;
-        } else {
-          _eventsMappedToDays.addAll(
-              {_eventsOfMonth[i - 1].startTime: eventsOfDay});
-          eventsOfDay = [];
-          eventsOfDay.add(currentEvent);
-          offset += 42;
-          _scrollingOffsets.addAll({
-            DateTime.utc(
-                currentEvent.startTime.year, currentEvent.startTime.month,
-                currentEvent.startTime.day, 12): offset
-          });
-          offset += listTileHeight;
+      _scrollingOffsets.addAll({1 : offset});
+
+      for(int i = 1; i <= _getDaysOfMonth(); i++) {
+        List<Event> eventsOfDay = [];
+        for(Event event in _eventsOfMonth) {
+          if(event.startTime.month == _selectedDate.month && event.endTime.month == _selectedDate.month) {
+            // same month
+            if(event.startTime.day <= i && event.endTime.day >= (event.isAllDay ? i + 1 : i)) {
+              if(!(event.startTime.day != i && event.endTime.day == i && event.endTime.hour < 7))
+                eventsOfDay.add(event);
+            }
+          } else {
+            // monthly overlapping
+            if((event.endTime.month - _selectedDate.month).abs() >= 1) {
+              // everyday of the month
+              if(event.startTime.month == _selectedDate.month) {
+                if(event.startTime.day <= i)
+                  eventsOfDay.add(event);
+              } else {
+                eventsOfDay.add(event);
+              }
+
+            } else {
+              // only specific days of month
+              if(event.endTime.day >= (event.isAllDay ? i + 1 : i))
+
+                eventsOfDay.add(event);
+
+            }
+          }
         }
-        if (i == _eventsOfMonth.length - 1)
-          _eventsMappedToDays.addAll({currentEvent.startTime: eventsOfDay});
+
+        if(eventsOfDay.length > 0) {
+          offset += eventsOfDay.length * listTileHeight + 42;
+          _scrollingOffsets.addAll({i + 1: offset});
+          _eventsMappedToDays.addAll({i: eventsOfDay});
+        } else {
+          _scrollingOffsets.remove(offset);
+          _scrollingOffsets.addAll({i + 1: offset});
+        }
       }
     }
   }
@@ -229,7 +244,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildCardWithNameOfDay(DateTime day) {
+  Widget _buildCardWithNameOfDay(int day) {
     return Padding(
       padding: const EdgeInsets.only(top: 5.5, left: 7.0),
       child: Container(
@@ -248,7 +263,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(
                 horizontal: 42, vertical: 7),
-            child: Text(_days[day.weekday - 1],
+            child: Text(_days[DateTime(_selectedDate.year, _selectedDate.month, day).weekday - 1],
               style: const TextStyle(fontSize: 16,
                   letterSpacing: 1.2,
                   color: Colors.white),),
@@ -258,7 +273,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildCircleWithDayNumber(DateTime day) {
+  Widget _buildCircleWithDayNumber(int day) {
     return Container(
       height: 50,
       width: 50,
@@ -270,14 +285,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         ),
         child: Align(
             alignment: Alignment.center,
-            child: Text(day.day.toString(),
+            child: Text(day.toString(),
               style: TextStyle(fontSize: 18),)
         ),
       ),
     );
   }
 
-  Widget _buildSingleEventBlock(DateTime day, List<Event> eventsOfDay) {
+  Widget _buildSingleEventBlock(int day, List<Event> eventsOfDay) {
     return Stack(
       children: <Widget>[
         // Card with events of day
