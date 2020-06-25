@@ -14,6 +14,7 @@ void main() {
     {'id': 'MB', 'name': 'Maschinenbau'},
     {'id': 'ASG', 'name': 'Angewandte Sozial und Gesundheitswissenschaften'},
     {'id': 'IM', 'name': 'Informatik und Mathematik'},
+    {'id': 'AL', 'name': 'Alumni'}
   ];
 
   // Test the loading of the default faculties on timeout
