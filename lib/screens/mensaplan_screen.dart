@@ -115,33 +115,29 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
     return AlertDialog(
       title: Text("Wähle deine Mensa"),
       content: SingleChildScrollView(
-        child: Column(
-          children: <Widget>[
-            Container(
-              height: MediaQuery.of(context).size.height * 0.5,
-              child: ListView.builder(
-                itemCount: canteens.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 5.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).canvasColor,
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
-                      ),
-                      child: ListTile(
-                        title: Text(canteens[index].name, textAlign: TextAlign.center, style: TextStyle(fontSize: 17, letterSpacing: 0.5),),
-                        onTap: () => _select(canteens[index]),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            Icon(Icons.keyboard_arrow_down, size: 45,),
-          ],
+        child: Container(
+          height: MediaQuery.of(context).size.height * 0.6,
+          child: ListView.builder(
+            itemCount: canteens.length,
+            itemBuilder: (context, index) {
+              return RadioListTile(
+                title: Text(canteens[index].name),
+                activeColor: Colors.black,
+                value: canteens[index],
+                groupValue: selectedCanteen,
+                onChanged: (canteen) => _select(canteen),
+                controlAffinity: ListTileControlAffinity.trailing,
+              );
+            },
+          ),
         ),
       ),
+      actions: <Widget>[
+        FlatButton(
+          child: Text("Ok", style: TextStyle(color: Colors.black)),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ],
     );
   }
 
