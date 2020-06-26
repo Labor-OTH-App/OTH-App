@@ -69,6 +69,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/othr_logo.png
+    - assets/images/studv_logo.png
     - assets/icons/enter.png
     - assets/icons/calendar.png
     - assets/icons/mensa.png
