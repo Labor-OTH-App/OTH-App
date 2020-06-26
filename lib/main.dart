@@ -240,8 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
-      future:
-          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done)
           return !configResultSnapshot.data
@@ -252,29 +251,48 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: Text("OTH App"),
                   ),
                   body: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: <Widget>[
-                        _buildNavButton(
-                          ImageIcon(AssetImage("assets/icons/news.png")),
-                          "NEWS-FEED",
-                          () {
-                            Navigator.pushNamed(context, RssFeedScreen.routeName);
-                          },
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            _buildNavButton(
+                              ImageIcon(AssetImage("assets/icons/news.png")),
+                              "NEUIGKEITEN",
+                              () => Navigator.pushNamed(context, RssFeedScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              ImageIcon(AssetImage("assets/icons/calendar.png")),
+                              "KALENDER",
+                              () => Navigator.pushNamed(context, CalendarOverviewScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              ImageIcon(AssetImage("assets/icons/mensa.png")),
+                              "MENSA-PLAN",
+                              () => Navigator.pushNamed(context, MensaOverviewScreen.routeName),
+                            ),
+                          ],
                         ),
-                        _buildNavButton(
-                          ImageIcon(AssetImage("assets/icons/calendar.png")),
-                          "KALENDER",
-                          () {
-                            Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
-                          },
-                        ),
-                        _buildNavButton(
-                          ImageIcon(AssetImage("assets/icons/mensa.png")),
-                          "MENSA PLAN",
-                          () {
-                            Navigator.pushNamed(context, MensaOverviewScreen.routeName);
-                          },
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            _buildNavButton(
+                              ImageIcon(AssetImage("assets/icons/news.png")),
+                              "STUNDENPLAN",
+                              () => {} // Navigator.pushNamed(context, TimetableScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              ImageIcon(AssetImage("assets/icons/calendar.png")),
+                              "RAUMSSUCHE",
+                              () => {} // Navigator.pushNamed(context, RoomfinderScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              ImageIcon(AssetImage("assets/icons/mensa.png")),
+                              "JOBBÖRSE",
+                              () => {} // Navigator.pushNamed(context, JobsearchScreen.routeName),
+                            ),
+                          ],
                         ),
                       ],
                     ),
