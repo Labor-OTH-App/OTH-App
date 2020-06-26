@@ -173,7 +173,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   Text('Kontakt:', style: TextStyle(fontWeight: FontWeight.bold),),
                   widget.event.organizer.email != "keine Email-Adresse angegeben" ? GestureDetector(
                     child: Text(widget.event.organizer.email, style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline),),
-                    onTap: _launchURL,
+                    onTap: () => _launchURL("mailto:<${widget.event.organizer.email}>?body=\n\n\n\n\nVersendet über die OTH-App"),
                   )
                   : Text(widget.event.organizer.email),
                 ],
@@ -189,8 +189,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         });
   }
 
-  _launchURL() async {
-    String url = 'mailto:<${widget.event.organizer.email}>?body=\n\n\n\n\nVersendet über die OTH-App';
+  _launchURL(String url) async {
     if (await canLaunch(url)) {
       await launch(url);
     } else {
@@ -275,6 +274,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             """
                             ${widget.event.description}
                             """,
+                          onLinkTap: _launchURL,
                         ),
                       ),
                     ),
