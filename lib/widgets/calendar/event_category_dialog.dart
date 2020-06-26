@@ -117,6 +117,7 @@ class _FilterListState extends State<FilterList> {
 
   @override
   Widget build(BuildContext context) {
+    _eventCategories.sort((c1, c2) => c1.name.compareTo(c2.name));
     return Container(
       width: MediaQuery.of(context).size.width * 0.9,
       height: MediaQuery.of(context).size.height * 0.9,

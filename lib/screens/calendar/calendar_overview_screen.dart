@@ -55,7 +55,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         if (_scrollingOffsets[i] != null) {
           _scrollController =
               ScrollController(initialScrollOffset: _scrollingOffsets[i]);
-          print(_scrollingOffsets[i]);
           break;
         }
       }
@@ -89,7 +88,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               _scrollingOffsets.keys.last; i++) {
             // scroll to the next stored offset or to max extent of the list
             offsetValue = _scrollingOffsets[i];
-            print(offsetValue);
             if (offsetValue != null) {
               // check if offset is too high
               if (offsetValue < _scrollController.position.maxScrollExtent)
@@ -208,7 +206,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           tooltip: 'Filter für die Veranstaltungen',
           onPressed: () {
             _showFilterDialog();
-            print('filter pressed');
           },
         )
       ],
