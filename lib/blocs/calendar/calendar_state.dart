@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:oth_app/models/calendar/event.dart';
 
 abstract class CalendarState extends Equatable {
   const CalendarState();
@@ -9,15 +10,19 @@ abstract class CalendarState extends Equatable {
 
 class CalendarUninitialized extends CalendarState {}
 
-class CalendarOffsetsLoading extends CalendarState {}
+class CalendarLoading extends CalendarState {}
 
-class CalendarOffsetsLoaded extends CalendarState {
-  final Map<DateTime, double> _scrollingOffsets;
+class CalendarLoaded extends CalendarState {
+  final List<Event> _events;
+  final List<String> _filters;
 
-  CalendarOffsetsLoaded(this._scrollingOffsets);
+  CalendarLoaded(this._events, this._filters);
 
-  Map<DateTime, double> get getScrollingOffsets => _scrollingOffsets;
+  List<Event> get events => _events;
+  List<String> get filters => _filters;
 
   @override
-  List<Object> get props => [_scrollingOffsets];
+  List<Object> get props => [_events, _filters];
 }
+
+class CalendarLoadingError extends CalendarState {}

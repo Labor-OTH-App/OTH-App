@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
-import 'package:oth_app/blocs/calendar/calendar_event.dart';
-import 'package:oth_app/blocs/events/events_bloc.dart';
-import 'package:oth_app/blocs/events/events_event.dart';
-import 'package:oth_app/blocs/events/events_state.dart';
-import 'package:oth_app/models/event.dart';
+import 'package:oth_app/blocs/calendar/calendar_state.dart';
+import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
-import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+import 'package:oth_app/screens/calendar/calendar_search_delegate.dart';
 import 'package:oth_app/widgets/calendar/event_list_tile.dart';
-import 'package:oth_app/widgets/calendar/filter_dialog.dart';
+import 'package:oth_app/widgets/calendar/event_category_dialog.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 
 class CalendarOverviewScreen extends StatefulWidget {
   static const routeName = '/calendar-overview-screen';
@@ -27,8 +24,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   DateTime _selectedDate;
   ScrollController _scrollController;
-  String query = '';
-  Map<DateTime, double> _scrollingOffsets = {};
+  List<Event> _allEvents;
+  List<Event> _eventsOfMonth = [];
+  List<String> _filters;
+  Map<int, List<Event>> _eventsMappedToDays = {};
+  Map<int, double> _scrollingOffsets = {};
 
   @override
   void initState() {
@@ -36,25 +36,25 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
-    BlocProvider.of<EventsBloc>(context).add(LoadAllEvents(_selectedDate));
-    BlocProvider.of<CalendarBloc>(context).add(ChangeMonth());
   }
 
   void _setNewDate(DateTime newDate) {
     setState(() {
       _selectedDate = newDate;
     });
+    if(_selectedDate.month != newDate.month) {
+      _setEventsOfMonth();
+      _setScrollingOffsetsAndGroupedEvents();
+    }
   }
 
   void _setInitialScrollingOffset() {
     if (_scrollingOffsets.length > 0) {
-      DateTime temp;
       for (int i = _selectedDate.day; i <=
-          _scrollingOffsets.keys.last.day; i++) {
-        temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-        if (_scrollingOffsets[temp] != null) {
+          _scrollingOffsets.keys.last; i++) {
+        if (_scrollingOffsets[i] != null) {
           _scrollController =
-              ScrollController(initialScrollOffset: _scrollingOffsets[temp]);
+              ScrollController(initialScrollOffset: _scrollingOffsets[i]);
           break;
         }
       }
@@ -62,23 +62,15 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   void _openSearchScreen() async {
-    final String selected = await showSearch(
-        context: context, delegate: _MySearchDelegate());
-    if(selected != null && selected != query) {
-      setState(() {
-        query = selected;
-      });
-    }
-    if(selected == null) {
-      BlocProvider.of<EventsBloc>(context).add(LoadEventsOfMonth(_selectedDate));
-    }
+    await showSearch(
+        context: context, delegate: CalendarSearchDelegate());
   }
 
   void _showFilterDialog() {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return FilterDialog(selectedDate: _selectedDate,);
+          return EventCategoryDialog(selectedDate: _selectedDate,);
         }
     );
   }
@@ -90,14 +82,12 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       double offsetValue;
       // check if there are stored offsets for the current month
       if (_scrollingOffsets != null && _scrollingOffsets.length > 0) {
-        DateTime temp;
         // check if there is an offset stored later then the currently selected day
-        if (_selectedDate.day <= _scrollingOffsets.keys.last.day) {
+        if (_selectedDate.day <= _scrollingOffsets.keys.last) {
           for (int i = _selectedDate.day; i <=
-              _scrollingOffsets.keys.last.day; i++) {
+              _scrollingOffsets.keys.last; i++) {
             // scroll to the next stored offset or to max extent of the list
-            temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-            offsetValue = _scrollingOffsets[temp];
+            offsetValue = _scrollingOffsets[i];
             if (offsetValue != null) {
               // check if offset is too high
               if (offsetValue < _scrollController.position.maxScrollExtent)
@@ -111,9 +101,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         } else {
           // scroll to the offset stored before the currently selected day
           for (int i = _selectedDate.day; i >=
-              _scrollingOffsets.keys.first.day; i--) {
-            temp = DateTime.utc(_selectedDate.year, _selectedDate.month, i, 12);
-            offsetValue = _scrollingOffsets[temp];
+              _scrollingOffsets.keys.first; i--) {
+            offsetValue = _scrollingOffsets[i];
             if (offsetValue != null) {
               // check if offset is too high
               if (offsetValue < _scrollController.position.maxScrollExtent)
@@ -130,6 +119,79 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       _scrollController.jumpTo(offset);
   }
 
+  void _setEventsOfMonth() {
+    // clear current list of events
+    _eventsOfMonth.clear();
+    _allEvents.forEach((event) {
+      if(event.startTime.year == _selectedDate.year && event.startTime.month == _selectedDate.month || event.endTime.year == _selectedDate.year && event.endTime.month == _selectedDate.month && event.endTime.difference(event.startTime).inHours > 24 || event.endTime.isAfter(_selectedDate) && event.startTime.isBefore(_selectedDate)) {
+        if(_filters != null) {
+          if (event.categories.any((category) {
+            return _filters.contains(category);
+          })) {
+            _eventsOfMonth.add(event);
+          }
+        } else
+          _eventsOfMonth.add(event);
+      }
+    });
+  }
+
+  int _getDaysOfMonth() {
+    if(_selectedDate.month == 12)
+      return DateTime(_selectedDate.year + 1, 1, 1).difference(DateTime(_selectedDate.year, _selectedDate.month, 1)).inDays;
+    return DateTime(_selectedDate.year, _selectedDate.month + 1, 1).difference(DateTime(_selectedDate.year, _selectedDate.month, 1)).inDays;
+  }
+
+  void _setScrollingOffsetsAndGroupedEvents() {
+    _scrollingOffsets.clear();
+    _eventsMappedToDays.clear();
+    if(_eventsOfMonth.length > 0) {
+      double offset = 0.0;
+      final double listTileHeight = 68.0;
+      _scrollingOffsets.addAll({1 : offset});
+
+      for(int i = 1; i <= _getDaysOfMonth(); i++) {
+        List<Event> eventsOfDay = [];
+        for(Event event in _eventsOfMonth) {
+          if(event.startTime.month == _selectedDate.month && event.endTime.month == _selectedDate.month) {
+            // same month
+            if(event.startTime.day <= i && event.endTime.day >= (event.isAllDay ? i + 1 : i)) {
+              if(!(event.startTime.day != i && event.endTime.day == i && event.endTime.hour < 7))
+                eventsOfDay.add(event);
+            }
+          } else {
+            // monthly overlapping
+            if((event.endTime.month - _selectedDate.month).abs() >= 1) {
+              // everyday of the month
+              if(event.startTime.month == _selectedDate.month) {
+                if(event.startTime.day <= i)
+                  eventsOfDay.add(event);
+              } else {
+                eventsOfDay.add(event);
+              }
+
+            } else {
+              // only specific days of month
+              if(event.endTime.day >= (event.isAllDay ? i + 1 : i))
+
+                eventsOfDay.add(event);
+
+            }
+          }
+        }
+
+        if(eventsOfDay.length > 0) {
+          offset += eventsOfDay.length * listTileHeight + 42;
+          _scrollingOffsets.addAll({i + 1: offset});
+          _eventsMappedToDays.addAll({i: eventsOfDay});
+        } else {
+          _scrollingOffsets.remove(offset);
+          _scrollingOffsets.addAll({i + 1: offset});
+        }
+      }
+    }
+  }
+
   Widget _buildAppBar() {
     return AppBar(
       title: const Center(child: Text('KALENDER')),
@@ -144,7 +206,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           tooltip: 'Filter für die Veranstaltungen',
           onPressed: () {
             _showFilterDialog();
-            print('filter pressed');
           },
         )
       ],
@@ -180,7 +241,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildCardWithNameOfDay(DateTime day) {
+  Widget _buildCardWithNameOfDay(int day) {
     return Padding(
       padding: const EdgeInsets.only(top: 5.5, left: 7.0),
       child: Container(
@@ -199,7 +260,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(
                 horizontal: 42, vertical: 7),
-            child: Text(_days[day.weekday - 1],
+            child: Text(_days[DateTime(_selectedDate.year, _selectedDate.month, day).weekday - 1],
               style: const TextStyle(fontSize: 16,
                   letterSpacing: 1.2,
                   color: Colors.white),),
@@ -209,7 +270,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildCircleWithDayNumber(DateTime day) {
+  Widget _buildCircleWithDayNumber(int day) {
     return Container(
       height: 50,
       width: 50,
@@ -221,14 +282,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         ),
         child: Align(
             alignment: Alignment.center,
-            child: Text(day.day.toString(),
+            child: Text(day.toString(),
               style: TextStyle(fontSize: 18),)
         ),
       ),
     );
   }
 
-  Widget _buildSingleEventBlock(DateTime day, List<Event> eventsOfDay) {
+  Widget _buildSingleEventBlock(int day, List<Event> eventsOfDay) {
     return Stack(
       children: <Widget>[
         // Card with events of day
@@ -241,12 +302,12 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildEventsLoadingState() {
+  Widget _buildCalendarLoadingState() {
     return Expanded(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          CircularProgressIndicator(backgroundColor: Colors.black,),
+          LoadingIndicator(context).get(),
           SizedBox(height: 10.0,),
           Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
         ],
@@ -254,10 +315,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildEventsLoadedState(EventsLoaded state) {
-    _scrollingOffsets = state.getScrollingOffsets;
+  Widget _buildCalendarLoadedState() {
     _setInitialScrollingOffset();
-    List<MapEntry> entries = state.getEventsMappedToDays.entries.toList();
+    List<MapEntry> entries = _eventsMappedToDays.entries.toList();
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.only(top: 4.0),
@@ -268,26 +328,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               return _buildSingleEventBlock(entries[index].key, entries[index].value);
             }
         ),
-      ),
-    );
-  }
-
-  Widget _buildOfflineWarningState() {
-    return Expanded(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Icon(Icons.error, size: 60.0,),
-          SizedBox(height: 10.0,),
-          Text('Keine Internetverbindung...\n', style: TextStyle(fontSize: 18)),
-          Text('Es werden nur lokal gespeicherte Events angezeigt.', style: TextStyle(fontSize: 18)),
-          SizedBox(height: 10.0,),
-          RaisedButton(
-            color: _calendarDayColor,
-            child: Text('Ok', style: TextStyle(fontSize: 18)),
-            onPressed: () => BlocProvider.of<EventsBloc>(context).add(LoadEventsOnlyOffline(DateTime(_selectedDate.year, _selectedDate.month, 1))),
-          )
-        ],
       ),
     );
   }
@@ -314,15 +354,17 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         child: Column(
           children: <Widget>[
             Calendar(scrollToOffset: _scrollToOffset, selectedDateCallback: _setNewDate,),
-            BlocBuilder<EventsBloc, EventsState>(
-              bloc: BlocProvider.of<EventsBloc>(context),
-              builder: (BuildContext context, EventsState state) {
-                if(state is EventsLoading) {
-                  return _buildEventsLoadingState();
-                } else if(state is EventsLoaded) {
-                  return _buildEventsLoadedState(state);
-                } else if(state is NoInternetConnection) {
-                  return _buildOfflineWarningState();
+            BlocBuilder<CalendarBloc, CalendarState>(
+              bloc: BlocProvider.of<CalendarBloc>(context),
+              builder: (BuildContext context, CalendarState state) {
+                if(state is CalendarLoading) {
+                  return _buildCalendarLoadingState();
+                } else if(state is CalendarLoaded) {
+                  _allEvents = state.events;
+                  _filters = state.filters;
+                  _setEventsOfMonth();
+                  _setScrollingOffsetsAndGroupedEvents();
+                  return _buildCalendarLoadedState();
                 }
                 return _buildDefaultErrorState();
               }
@@ -331,128 +373,5 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         ),
       ),
     );
-  }
-}
-
-class _MySearchDelegate extends SearchDelegate<String> {
-
-  _MySearchDelegate() : super(searchFieldLabel: 'Suche');
-
-  Widget _buildCalendarSearchingState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          CircularProgressIndicator(backgroundColor: Colors.black,),
-          SizedBox(height: 10.0,),
-          Text('Suche nach Veranstaltungen...', style: TextStyle(fontSize: 18)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDefaultErrorState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Icon(Icons.error, size: 60.0,),
-          SizedBox(height: 10.0,),
-          Text('Fehler beim Laden der Veranstaltungen...', style: TextStyle(fontSize: 18)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCalendarEventsSearchResultsState(List<Event> events) {
-    return events.length == 0 ?
-    // no search results
-    Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Icon(Icons.search, size: 60.0,),
-          SizedBox(height: 10.0,),
-          Text('Leider keine Veranstaltung mit dem Namen \'$query\' gefunden...', style: TextStyle(fontSize: 18), textAlign: TextAlign.center,),
-        ],
-      ),
-    )
-    // list of search results
-    : ListView.separated(
-      itemCount: events.length,
-      itemBuilder: (context, index) {
-        var event = events[index];
-        return ListTile(
-          isThreeLine: true,
-          title: Text(event.name),
-          subtitle: Text(DateFormat.yMMMEd("de_DE").format(event.startTime).toString() + '\n' + (event.isAllDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr')),
-          onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event),
-        );
-      },
-      separatorBuilder: (context, index) {
-        return Divider(color: Colors.black45,);
-      },
-    );
-  }
-
-  @override
-  List<Widget> buildActions(BuildContext context) {
-    return <Widget>[
-      IconButton(
-        tooltip: 'Löschen',
-        icon: const Icon((Icons.clear)),
-        onPressed: () {
-          query = '';
-          showSuggestions(context);
-        },
-      )
-    ];
-  }
-
-  @override
-  Widget buildLeading(BuildContext context) {
-    return IconButton(
-      icon: AnimatedIcon(
-          icon: AnimatedIcons.menu_arrow, progress: transitionAnimation),
-      onPressed: () {
-        close(context, null);
-      },
-    );
-  }
-
-  @override
-  Widget buildResults(BuildContext context) {
-    final eventsBloc = BlocProvider.of<EventsBloc>(context);
-    eventsBloc.add(SearchEvents(query));
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
-      child: BlocBuilder<EventsBloc, EventsState>(
-          bloc: eventsBloc,
-          builder: (BuildContext context, EventsState state) {
-            if(state is EventsSearching) {
-              return _buildCalendarSearchingState();
-            } else if(state is EventsSeachResults) {
-              return _buildCalendarEventsSearchResultsState(state.getResults);
-            } else if(state is EventsLoadingError) {
-              return _buildDefaultErrorState();
-            }
-            return Container();
-          }
-      ),
-    );
-  }
-
-  @override
-  Widget buildSuggestions(BuildContext context) {
-    return Container();
-  }
-
-  @override
-  ThemeData appBarTheme(BuildContext context) {
-    assert(context != null);
-    final newTextTheme = Theme.of(context).textTheme.apply(bodyColor: Colors.white, displayColor: Colors.white);
-    final ThemeData theme = Theme.of(context).copyWith(textTheme: newTextTheme, inputDecorationTheme: InputDecorationTheme(hintStyle: Theme.of(context).textTheme.title.copyWith(color: Colors.white70)));
-    assert(theme != null);
-    return theme;
   }
 }
