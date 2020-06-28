@@ -1,9 +1,13 @@
 import 'dart:io';
 import 'dart:convert';
-import 'package:oth_app/models/feed_item.dart';
+import 'package:intl/intl.dart';
+import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart' as xml;
 
 class RssFeedHelpers {
+
+  List<String> months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dez"];
+
   Future<List<FeedItem>> getFeed(String rssFeedUrl) async {
     var httpClient = new HttpClient();
     List<FeedItem> result = [];
@@ -40,9 +44,17 @@ class RssFeedHelpers {
     String link = xml.findElements('link').single.text;
     String dateRss = xml.findElements('pubDate').single.text;
 
-    String date = dateRss.substring(5, 22);
+    DateFormat dateFormat = DateFormat("yyyy-MM-dd HH:mm:ss");
+    String year = dateRss.substring(12, 16);
+    String month = (months.indexOf(dateRss.substring(8, 11)) + 1).toString();
+    if(month.length == 1)
+      month = "0" + month;
+    String day = dateRss.substring(5, 7);
+    String hour = dateRss.substring(17, 19);
+    String minute = dateRss.substring(20, 22);
+    String second = dateRss.substring(23, 25);
+    DateTime date = dateFormat.parse("$year-$month-$day $hour:$minute:$second");
     String description = "<p>" + descriptiontext + "</p>";
-
 
     return new FeedItem(title, description, link, date, content);
   }

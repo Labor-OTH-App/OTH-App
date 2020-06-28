@@ -11,6 +11,12 @@ class Organizer {
     this.description = data['description'] ?? 'keine Beschreibung';
   }
 
+  Organizer.fallback() {
+    name = "kein Name angegeben";
+    email = "keine Email-Adresse angegeben";
+    description = "keine Beschreibung verfügbar";
+  }
+
   String toJsonString() {
     return '{ "name" : "$name", "email" : "$email", "description" : "$description"}';
   }

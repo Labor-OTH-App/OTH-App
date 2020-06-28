@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/screens/settings/copyright_screen.dart';
-import 'package:oth_app/screens/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
