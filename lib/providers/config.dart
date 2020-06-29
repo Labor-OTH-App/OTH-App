@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:oth_app/data/faculty_store.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
-
+// TODO: restructure config to use faculty bloc and service
 class Config with ChangeNotifier {
   var _faculties = [];
   final _defaultFaculties = [
@@ -14,7 +16,8 @@ class Config with ChangeNotifier {
     {'id': 'EI', 'name': 'Elektro und Informationstechnik'},
     {'id': 'MB', 'name': 'Maschinenbau'},
     {'id': 'ASG', 'name': 'Angewandte Sozial und Gesundheitswissenschaften'},
-    {'id': 'IM', 'name': 'Informatik und Mathematik'}
+    {'id': 'IM', 'name': 'Informatik und Mathematik'},
+    {'id': 'AL', 'name': 'Alumni'}
   ];
 
   var _selectedFaculty = "";
@@ -40,6 +43,20 @@ class Config with ChangeNotifier {
       "selectedFaculty": _selectedFaculty,
     });
     prefs.setString("configData", configData);
+    List<Faculty> faculties = await FacultyStore.instance.getAll();
+    if(faculties.length > 0) {
+      for(Faculty f in faculties) {
+        if(f.identifier == _selectedFaculty)
+          f.selectedInFeed = true;
+      }
+      await FacultyStore.instance.update(faculties, saveFeedSelection: false);
+    } else {
+      await FacultyStore.instance.insert(
+          [
+            Faculty(identifier: _selectedFaculty, selectedInFeed: true, name: "", feeds: [])
+          ]
+      );
+    }
   }
 
   // Had to use "manual" type of setters/getters here because the dart syntax

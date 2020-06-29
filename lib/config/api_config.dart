@@ -1,0 +1,30 @@
+class APIConfig {
+
+  ///
+  /// Base API Url and Version Path
+  ///
+  static const ApiMode API_MODE = ApiMode.Stg;
+
+  static const String PROD_API_URL = "https://im-vm-031.oth-regensburg.de/";
+  static const String STG_API_URL = "https://im-vm-031-staging.hs-regensburg.de/";
+
+  static const String API_VERSION_PATH = "/v1";
+
+  ///
+  /// Paths for faculty endpoint
+  ///
+  static const String FACULTY_PATH = "/faculty";
+
+  ///
+  /// Paths for event calendar endpoint
+  ///
+  static const String CALENDAR_CATEGORY = "/eventcalendar/category";
+  static const String CALENDAR_EVENT = "/eventcalendar/event";
+  static const String CALENDAR_ORGANIZER = "/eventcalendar/organizer";
+
+}
+
+enum ApiMode {
+  Prod,
+  Stg,
+}

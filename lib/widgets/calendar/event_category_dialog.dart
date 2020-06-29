@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/data/data_bloc.dart';
+import 'package:oth_app/blocs/data/data_event.dart';
+import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/data/calendar_category_store.dart';
+import 'package:oth_app/models/calendar/event_category.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
+
+class EventCategoryDialog extends StatefulWidget {
+  final DateTime selectedDate;
+
+  EventCategoryDialog({@required this.selectedDate});
+
+  @override
+  _EventCategoryDialogState createState() => _EventCategoryDialogState();
+}
+
+class _EventCategoryDialogState extends State<EventCategoryDialog> {
+
+  List<EventCategory> _eventCategories = [];
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text("News Feed Auswahl"),
+      content: BlocBuilder(
+        bloc: BlocProvider.of<DataBloc>(context),
+        builder: (BuildContext context, DataState state) {
+          if (state is DataUninitialized) {
+            return _getLoadingContent();
+          } else if (state is DataLoading) {
+            return _getLoadingContent();
+          } else if (state is DataLoaded) {
+            for(EventCategory f in state.eventCategories) {
+              _eventCategories.add(EventCategory.fromJson(f.toMap()));
+            }
+            return FilterList(eventCategories: _eventCategories);
+          } else if (state is DataFailed) {
+            return _getErrorContent();
+          }
+
+          return _getErrorContent();
+        },
+      ),
+      actions: <Widget>[
+        FlatButton(
+          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+        FlatButton(
+          child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+          onPressed: () async {
+            if(_eventCategories.length > 0) {
+              await CalendarCategoriesStore.instance.update(_eventCategories, saveSelection: false);
+              BlocProvider.of<DataBloc>(context).add(UpdateData());
+              BlocProvider.of<CalendarBloc>(context).add(UpdateCalendar());
+            }
+            Navigator.of(context).pop();
+          },
+        )
+      ],
+    );
+  }
+
+  Widget _getLoadingContent() {
+    return Center(child: LoadingIndicator(context).get(),);
+  }
+
+  Widget _getErrorContent() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+    );
+  }
+}
+
+class FilterList extends StatefulWidget {
+  final List<EventCategory> eventCategories;
+
+  FilterList({@required this.eventCategories});
+
+  @override
+  _FilterListState createState() => _FilterListState();
+}
+
+class _FilterListState extends State<FilterList> {
+
+  List<EventCategory> _eventCategories;
+
+
+  @override
+  void initState() {
+    super.initState();
+    _eventCategories = widget.eventCategories;
+  }
+
+  void _handleAllSelected(bool allSelected) {
+    if(allSelected) {
+      for(int i = 0; i < _eventCategories.length; i++) {
+        setState(() {
+          _eventCategories[i].isSelected = true;
+        });
+      }
+    } else {
+      for(int i = 0; i < _eventCategories.length; i++) {
+        setState(() {
+          _eventCategories[i].isSelected = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _eventCategories.sort((c1, c2) => c1.name.compareTo(c2.name));
+    return Container(
+      width: MediaQuery.of(context).size.width * 0.9,
+      height: MediaQuery.of(context).size.height * 0.9,
+      child: ListView.builder(
+        shrinkWrap: true,
+        primary: true,
+        itemCount: _eventCategories.length + 1,
+        itemBuilder: (context, index) {
+          if(index == 0) {
+            return CheckboxListTile(
+              activeColor: Theme.of(context).primaryColor,
+              value: _eventCategories.every((value) {
+                return value.isSelected == true;
+              }),
+              onChanged: (allSelected) => _handleAllSelected(allSelected),
+              title: const Text('Alle auswählen'),
+            );
+          } else {
+            return CheckboxListTile(
+              activeColor: Theme
+                  .of(context)
+                  .primaryColor,
+              value: _eventCategories[index - 1].isSelected,
+              onChanged: (changedValue) {
+                setState(() {
+                  _eventCategories[index - 1].isSelected = changedValue;
+                });
+              },
+              title: Text(_eventCategories[index - 1].name),
+            );
+          }
+        },
+      ),
+    );
+  }
+}
+

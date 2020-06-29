@@ -1,36 +1,40 @@
-import 'dart:io';
-
-import 'package:dio/dio.dart';
-import 'package:oth_app/models/faculty.dart';
+import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/services/base_service.dart';
 
 class FacultyService {
-  Dio _dio;
+  BaseService _baseService = BaseService();
 
-  FacultyService() {
-    _dio = Dio();
+  Future<List<Faculty>> getAllFaculties({int requestCount : 0}) async {
+    try {
+      final res = await _baseService.get(APIConfig.FACULTY_PATH, requestCount: requestCount);
+      final data = res.data;
 
-    _dio.options = BaseOptions(
-      baseUrl: "https://im-vm-031.oth-regensburg.de/v1",
-      contentType: ContentType.json.toString(),
-      responseType: ResponseType.json,
-      connectTimeout: 5000,
-      receiveTimeout: 5000,
-    );
+      assert(data is List);
+
+
+      List<Faculty> faculties = [];
+      for (var v in res.data) {
+        Faculty faculty = Faculty.fromJson(v);
+        faculties.add(faculty);
+      }
+
+      return faculties;
+    } catch (error) {
+      return Future.error(error);
+    }
   }
 
-  Future<List<Faculty>> getAllFaculties() async {
-    Response res = await _dio.get("/faculty");
-    final data = res.data;
+  Future<Faculty> getFacultyById(String id, {int requestCount : 0}) async {
+    try {
+      String path = APIConfig.FACULTY_PATH + "/" + id;
+      final res = await _baseService.get(path, requestCount: requestCount);
+      final data = res.data;
 
-    assert(data is List);
-
-    return data.map<List<Faculty>>((faculty) => Faculty.fromJson(faculty)).toList();
-  }
-
-  Future<Faculty> getFacultyById(String id) async {
-    Response res = await _dio.get("/faculty/" + id);
-    final data = res.data;
-    return Faculty.fromJson(data);
+      return Faculty.fromJson(data);
+    } catch (error) {
+      return Future.error(error);
+    }
   }
 
 }
