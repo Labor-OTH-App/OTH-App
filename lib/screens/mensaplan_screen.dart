@@ -117,22 +117,22 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
   Widget createCanteenSelectionDialog(List<Canteen> canteens) {
     return AlertDialog(
       title: Text("Wähle deine Mensa"),
-      content: SingleChildScrollView(
-        child: Container(
-          height: MediaQuery.of(context).size.height * 0.6,
-          child: ListView.builder(
-            itemCount: canteens.length,
-            itemBuilder: (context, index) {
-              return RadioListTile(
-                title: Text(canteens[index].name),
-                activeColor: Colors.black,
-                value: canteens[index],
-                groupValue: selectedCanteen,
-                onChanged: (canteen) => _select(canteen),
-                controlAffinity: ListTileControlAffinity.trailing,
-              );
-            },
-          ),
+      content: Container(
+        height: MediaQuery.of(context).size.height * 0.6,
+        width: MediaQuery.of(context).size.height * 0.9,
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: canteens.length,
+          itemBuilder: (context, index) {
+            return RadioListTile(
+              title: Text(canteens[index].name),
+              activeColor: Colors.black,
+              value: canteens[index],
+              groupValue: selectedCanteen,
+              onChanged: (canteen) => _select(canteen),
+              controlAffinity: ListTileControlAffinity.trailing,
+            );
+          },
         ),
       ),
       actions: <Widget>[
