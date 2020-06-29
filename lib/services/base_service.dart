@@ -1,0 +1,70 @@
+import 'dart:async';
+import 'dart:io';
+import 'package:dio/dio.dart';
+import 'package:oth_app/helpers/api_config_helper.dart';
+
+enum ResponseError { Other, Timeout }
+
+class BaseService {
+
+  factory BaseService() => _singleton;
+  static final BaseService _singleton = BaseService._();
+
+  BaseService._() {}
+
+  Dio _getDio() {
+    Dio dio = Dio();
+
+    dio.options = BaseOptions(
+      baseUrl: ApiConfigHelper.getApiUrl(),
+      contentType: ContentType.json.toString(),
+      responseType: ResponseType.json,
+      connectTimeout: 220000,
+      receiveTimeout: 220000,
+    );
+
+    return dio;
+  }
+
+  Future<Response> get(String path, {Map query, int requestCount : 0}) async {
+    try {
+      return await _getDio().get(
+        path,
+        queryParameters: query,
+        options: Options(
+          contentType: ContentType.json.toString(),
+        ),
+      );
+    } catch (error, stacktrace) {
+      final parsedError = _parseError(error, stacktrace);
+      if (error is ResponseError) {
+        if (error == ResponseError.Timeout) {
+          if (requestCount > 0) {
+            await Future.delayed(Duration(milliseconds: 50));
+            return get(path, query: query, requestCount: --requestCount);
+          }
+        }
+      }
+      return Future.error(parsedError);
+    }
+  }
+
+  dynamic _parseError(error, stacktrace) {
+    if (error is DioError) {
+      if (error.type == DioErrorType.RESPONSE) {
+        return error;
+      } else if (error.type == DioErrorType.CONNECT_TIMEOUT ||
+          error.type == DioErrorType.SEND_TIMEOUT ||
+          error.type == DioErrorType.RECEIVE_TIMEOUT) {
+        return ResponseError.Timeout;
+      } else if (error.type == DioErrorType.DEFAULT) {
+        if (error.error is SocketException) {
+          if (error.error.osError.errorCode == 7) {
+            return ResponseError.Timeout;
+          }
+        }
+      }
+    }
+    return error;
+  }
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/config.dart';
@@ -18,7 +19,7 @@ class FacultySelection extends StatelessWidget {
           children: <Widget>[
             Consumer<Config>(
               builder: (ctx, config, _) => config.faculties.isEmpty
-                ? Column(children: <Widget>[CircularProgressIndicator(), SizedBox(height: 10), Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))],)
+                ? Column(children: <Widget>[LoadingIndicator(context).get(), SizedBox(height: 10), Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))],)
                 : Card(
                   elevation: 2,
                   color: Theme.of(context).accentColor,

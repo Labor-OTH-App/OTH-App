@@ -2,7 +2,10 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
-import 'package:oth_app/models/mensaplan_objects.dart';
+import 'package:oth_app/models/mensaplan/canteen.dart';
+import 'package:oth_app/models/mensaplan/canteen_dto.dart';
+import 'package:oth_app/models/mensaplan/food.dart';
+import 'package:oth_app/models/mensaplan/opening_date.dart';
 
 class MensaplanHelper {
   final List<CanteenDTO> _canteenListDTO = [

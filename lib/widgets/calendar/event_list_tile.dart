@@ -1,6 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:oth_app/models/event.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/data/data_bloc.dart';
+import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/helpers/calendar/date_helper.dart';
+import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class EventTile extends StatelessWidget {
@@ -14,23 +19,64 @@ class EventTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //TODO: rebuild with custom ListTile
-    return Container(
-      decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(roundedCorners ? 8.0 : 0.0),
-            bottomRight: Radius.circular(roundedCorners ? 8.0 : 0.0),
-          )
-      ),
-      height: _listTileHeight,
-      child: ListTile(
-        contentPadding: const EdgeInsets.only(left: 47.0),
-        title: Text(event.name, maxLines: 1, overflow: TextOverflow.ellipsis,),
-        subtitle: Text(event.isAllDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'),
-        onTap: () {
-          Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event);
-        },
+    DataBloc dataBloc = BlocProvider.of<DataBloc>(context);
+    DataState state = dataBloc.state;
+    Faculty faculty;
+    if(state is DataLoaded) {
+      for(Faculty f in state.faculties) {
+        if(event.categories.contains("Fakultät " + f.identifier)) {
+          faculty = f;
+          break;
+        }
+        if(f.identifier == "ARC") {
+          if(event.categories.contains("Fakultät A")) {
+            faculty = f;
+            break;
+          }
+        }
+      }
+    }
+    return InkWell(
+      onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event),
+      child: Container(
+        decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(roundedCorners ? 8.0 : 0.0),
+              bottomRight: Radius.circular(roundedCorners ? 8.0 : 0.0),
+            )
+        ),
+        height: _listTileHeight,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 6.0, bottom: 4.0),
+              child: Container(
+                width: 5,
+                height: _listTileHeight,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4.0),
+                    color: faculty != null ? faculty.color : Colors.transparent
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 42.0, right: 8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(event.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.subtitle1,),
+                    Text(DateHelper.getFormattedHourString(event), style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).textTheme.caption.color),),
+                  ],
+                ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
