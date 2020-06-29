@@ -2,7 +2,7 @@ import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/services/base_service.dart';
 
-class RoomService {
+class RoomFinderService {
   BaseService _baseService = BaseService();
 
   Future<List<Room>> getAllRooms({int requestCount: 0}) async {
@@ -13,7 +13,6 @@ class RoomService {
 
       assert(data is List);
 
-
       List<Room> rooms = [];
       for (var v in res.data) {
         Room room = Room.fromJson(v);
@@ -21,6 +20,18 @@ class RoomService {
       }
 
       return rooms;
+    } catch (error) {
+      return Future.error(error);
+    }
+  }
+
+  Future<Room> getRoomsById(String id, {int requestCount : 0}) async {
+    try {
+      String path = APIConfig.ROOMFINDER_PATH + "/" + id;
+      final res = await _baseService.get(path, requestCount: requestCount);
+      final data = res.data;
+
+      return Room.fromJson(data);
     } catch (error) {
       return Future.error(error);
     }

@@ -43,9 +43,9 @@ class Config with ChangeNotifier {
       "selectedFaculty": _selectedFaculty,
     });
     prefs.setString("configData", configData);
-    List<Room> faculties = await FacultyStore.instance.getAll();
+    List<Faculty> faculties = await FacultyStore.instance.getAll();
     if(faculties.length > 0) {
-      for(Room f in faculties) {
+      for(Faculty f in faculties) {
         if(f.identifier == _selectedFaculty)
           f.selectedInFeed = true;
       }
@@ -53,7 +53,7 @@ class Config with ChangeNotifier {
     } else {
       await FacultyStore.instance.insert(
           [
-            Room(identifier: _selectedFaculty, selectedInFeed: true, name: "", feeds: [])
+            Faculty(identifier: _selectedFaculty, selectedInFeed: true, name: "", feeds: [])
           ]
       );
     }

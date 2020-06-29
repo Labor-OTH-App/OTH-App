@@ -13,7 +13,7 @@ class DataUninitialized extends DataState {
 }
 
 class DataLoaded extends DataState {
-  final List<Room> faculties;
+  final List<Faculty> faculties;
   final List<FeedItem> feedItems;
   final List<EventCategory> eventCategories;
 

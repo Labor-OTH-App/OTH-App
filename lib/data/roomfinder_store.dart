@@ -1,52 +1,52 @@
 import 'dart:async';
 import 'package:oth_app/data/app_database.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:sembast/sembast.dart';
 
-class RoomStore {
+class RoomFinderStore {
   static const NAME = "rooms_store";
 
-  static final instance = RoomStore._();
-  RoomStore._();
+  static final instance = RoomFinderStore._();
+  RoomFinderStore._();
 
-  final _roomStore = intMapStoreFactory.store(NAME);
+  final _roomFinderStore = intMapStoreFactory.store(NAME);
   Future<Database> get _db async => await AppDatabase.instance.database;
 
-  factory RoomStore() => _singleton;
-  static final _singleton = RoomStore._();
+  factory RoomFinderStore() => _singleton;
+  static final _singleton = RoomFinderStore._();
 
 
   Future insert(List<Room> rooms) async {
     for (Room room in rooms) {
-      await _roomStore.add(await _db, room.toMap());
+      await _roomFinderStore.add(await _db, room.toMap());
     }
   }
 
   Future update(List<Room> rooms) async {
     Database db = await _db;
     await db.transaction((txn) async {
-      await _roomStore.delete(txn);
+      await _roomFinderStore.delete(txn);
 
       for (Room room in rooms){
-        await _roomStore.add(txn, room.toMap());
+        await _roomFinderStore.add(txn, room.toMap());
       }
     });
   }
 
   Future delete(Room room) async {
-    final finder = Finder(filter: Filter.matches('identifier', room.identifier));
-    await _roomStore.delete(
+    final finder = Finder(filter: Filter.matches('roomName', room.roomName));
+    await _roomFinderStore.delete(
         await _db,
         finder: finder
     );
   }
 
   Future deleteAll() async {
-    await _roomStore.delete(await _db);
+    await _roomFinderStore.delete(await _db);
   }
 
   Future<List<Room>> getAll() async {
-    final recordSnapshots = await _roomStore.find(await _db);
+    final recordSnapshots = await _roomFinderStore.find(await _db);
 
     return recordSnapshots.map((snapshot) {
       final room = Room.fromJson(snapshot.value);

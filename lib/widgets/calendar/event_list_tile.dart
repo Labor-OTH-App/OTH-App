@@ -21,9 +21,9 @@ class EventTile extends StatelessWidget {
   Widget build(BuildContext context) {
     DataBloc dataBloc = BlocProvider.of<DataBloc>(context);
     DataState state = dataBloc.state;
-    Room faculty;
+    Faculty faculty;
     if(state is DataLoaded) {
-      for(Room f in state.faculties) {
+      for(Faculty f in state.faculties) {
         if(event.categories.contains("Fakultät " + f.identifier)) {
           faculty = f;
           break;
