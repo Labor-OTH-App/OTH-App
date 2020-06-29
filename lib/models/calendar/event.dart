@@ -1,4 +1,4 @@
-import 'package:oth_app/models/organizer.dart';
+import 'package:oth_app/models/calendar/organizer.dart';
 
 class Event {
   String eventId;
