@@ -37,7 +37,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     if (event is InitData) {
       yield DataLoading();
       try {
-        List<Faculty> faculties = await _facultyStore.getAll();
+        List<Room> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _newsFeedStore.getAll();
         List<EventCategory> eventCategories = await _eventCategoriesStore.getAll();
         if(faculties.length > 0 || feedItems.length > 0 || eventCategories.length > 0)
@@ -47,7 +47,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
         print(stacktrace);
       }
       try {
-        List<Faculty> faculties = await _facultyRepository.getAll();
+        List<Room> faculties = await _facultyRepository.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
         List<EventCategory> eventCategories = await _calendarRepository.getAllCategories();
         yield DataLoading();
@@ -58,7 +58,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
       }
     } else if (event is UpdateData) {
       try {
-        List<Faculty> faculties = await _facultyStore.getAll();
+        List<Room> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
         List<EventCategory> eventCategories = await _eventCategoriesStore.getAll();
         yield DataLoading();
@@ -70,9 +70,9 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     }
   }
 
-  Future<List<FeedItem>> _loadFeedItems(List<Faculty> faculties) async {
+  Future<List<FeedItem>> _loadFeedItems(List<Room> faculties) async {
     List<FeedItem> feedItems = [];
-    for(Faculty f in faculties) {
+    for(Room f in faculties) {
       if(f.selectedInFeed) {
         for (Feed feed in f.feeds) {
           feedItems.addAll(await RssFeedHelpers().getFeed(feed.rssUrl));

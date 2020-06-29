@@ -16,16 +16,16 @@ class FacultyStore {
   static final _singleton = FacultyStore._();
 
 
-  Future insert(List<Faculty> faculties) async {
-    for (Faculty faculty in faculties) {
+  Future insert(List<Room> faculties) async {
+    for (Room faculty in faculties) {
       await _facultyStore.add(await _db, faculty.toMap());
     }
   }
 
-  Future update(List<Faculty> faculties, {bool saveFeedSelection}) async {
+  Future update(List<Room> faculties, {bool saveFeedSelection}) async {
     if(saveFeedSelection) {
-      List<Faculty> savedFaculties = await getAll();
-      for (Faculty faculty in savedFaculties) {
+      List<Room> savedFaculties = await getAll();
+      for (Room faculty in savedFaculties) {
         if (faculty.selectedInFeed) {
           int index = faculties.indexWhere((f) =>
           f.identifier == faculty.identifier);
@@ -37,13 +37,13 @@ class FacultyStore {
     await db.transaction((txn) async {
       await _facultyStore.delete(txn);
 
-      for (Faculty faculty in faculties){
+      for (Room faculty in faculties){
         await _facultyStore.add(txn, faculty.toMap());
       }
     });
   }
 
-  Future delete(Faculty faculty) async {
+  Future delete(Room faculty) async {
     final finder = Finder(filter: Filter.matches('identifier', faculty.identifier));
     await _facultyStore.delete(
         await _db,
@@ -55,11 +55,11 @@ class FacultyStore {
     await _facultyStore.delete(await _db);
   }
 
-  Future<List<Faculty>> getAll() async {
+  Future<List<Room>> getAll() async {
     final recordSnapshots = await _facultyStore.find(await _db);
 
     return recordSnapshots.map((snapshot) {
-      final faculty = Faculty.fromJson(snapshot.value);
+      final faculty = Room.fromJson(snapshot.value);
       return faculty;
     }).toList();
   }

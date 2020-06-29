@@ -14,7 +14,7 @@ class FacultyFilterDialog extends StatefulWidget {
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
 
-  List<Faculty> _faculties = [];
+  List<Room> _faculties = [];
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +28,8 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
           } else if (state is DataLoading) {
             return _getLoadingContent();
           } else if (state is DataLoaded) {
-            for(Faculty f in state.faculties) {
-              _faculties.add(Faculty.fromJson(f.toMap()));
+            for(Room f in state.faculties) {
+              _faculties.add(Room.fromJson(f.toMap()));
             }
             return FacultyList(faculties: _faculties);
           } else if (state is DataFailed) {
@@ -73,7 +73,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
 }
 
 class FacultyList extends StatefulWidget {
-  final List<Faculty> faculties;
+  final List<Room> faculties;
 
   FacultyList({@required this.faculties});
 
@@ -83,7 +83,7 @@ class FacultyList extends StatefulWidget {
 
 class _FacultyListState extends State<FacultyList> {
 
-  List<Faculty> _faculties;
+  List<Room> _faculties;
 
   @override
   void initState() {
