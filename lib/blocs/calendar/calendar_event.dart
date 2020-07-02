@@ -7,15 +7,6 @@ abstract class CalendarEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class ChangeMonth extends CalendarEvent {
-}
+class InitCalendar extends CalendarEvent {}
 
-class SetScrollingOffsets extends CalendarEvent {
-  final Map<DateTime, double> scrollingOffsets;
-
-  SetScrollingOffsets(this.scrollingOffsets);
-
-  @override
-  List<Object> get props => [scrollingOffsets];
-
-}
+class UpdateCalendar extends CalendarEvent {}

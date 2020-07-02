@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_webview_plugin/flutter_webview_plugin.dart';
-import 'package:oth_app/models/feed_item.dart';
+import 'package:oth_app/models/news_feed/feed_item.dart';
 
 class FeedItemWebviewScreen extends StatelessWidget {
   static const routeName = "/feed_item_webview_screen";
