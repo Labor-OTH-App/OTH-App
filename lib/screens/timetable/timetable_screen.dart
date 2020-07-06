@@ -115,7 +115,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Widget _getMonth() {
     return Container(
       decoration: BoxDecoration(
-          color: Colors.black,
+          color: Theme.of(context).primaryColor,
           borderRadius: const BorderRadius.all(Radius.circular(8))
       ),
       child: Padding(
@@ -164,8 +164,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _getDays() {
     return Container(
+      height: 64,
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: Theme.of(context).primaryColor,
         borderRadius: const BorderRadius.all(Radius.circular(8))
       ),
       child: Padding(
@@ -179,15 +180,43 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   List<Widget> _getTextForDay() {
     return List.generate(6, (index) {
-      return Container(
-        width: _timeSlotWidth,
-        child: Column(
-          children: [
-            Text(DAYS[index], style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
-            Text(_startDateOfWeek.add(Duration(days: index)).day.toString(), style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE - 4))
-          ],
-        ),
-      );
+      DateTime date = _startDateOfWeek.add(Duration(days: index));
+      if(date.day == _today.day && date.month == _today.month && date.year == _today.year) {
+        return Container(
+          width: _timeSlotWidth,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(DAYS[index], style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+              Container(
+                height: 24,
+                width: 24,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12)
+                ),
+                child: Center(child: Text(date.day.toString(), style: TextStyle(color: Theme.of(context).primaryColor, fontSize: TITLE_FONT_SIZE - 4)))
+              )
+            ],
+          ),
+        );
+      } else {
+        return Container(
+          width: _timeSlotWidth,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(DAYS[index], style: TextStyle(
+                  color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4.0),
+                child: Text(date.day.toString(), style: TextStyle(
+                    color: Colors.white, fontSize: TITLE_FONT_SIZE - 4)),
+              )
+            ],
+          ),
+        );
+      }
     });
   }
 
