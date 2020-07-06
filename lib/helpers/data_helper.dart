@@ -4,11 +4,14 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_event.dart';
 
 class DataHelper {
   static void initBlocs(BuildContext context) async {
     _initData(context);
     _initCalendar(context);
+    _initTimetable(context);
   }
 
   static void _initData(BuildContext context) {
@@ -18,5 +21,9 @@ class DataHelper {
 
   static void _initCalendar(BuildContext context) {
     BlocProvider.of<CalendarBloc>(context).add(InitCalendar());
+  }
+
+  static void _initTimetable(BuildContext context) {
+    BlocProvider.of<TimetableBloc>(context).add(InitTimetable());
   }
 }
