@@ -1,3 +1,5 @@
+import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+
 class Occurrence {
   String id;
   bool exercise;
@@ -5,9 +7,9 @@ class Occurrence {
   DateTime startTime;
   DateTime endTime;
   Repetition repetition;
-  String occurrenceNote;
+  List<TimetableOccurrence> timetableOccurrences;
 
-  Occurrence({this. id, this.exercise, this.room, this.startTime, this.endTime, this.repetition, this.occurrenceNote});
+  Occurrence({this. id, this.exercise, this.room, this.startTime, this.endTime, this.repetition, this.timetableOccurrences});
   Occurrence.fromJson(Map<String, dynamic> data) {
     this.id = data["id"];
     this.exercise = data["exercise"];
@@ -15,7 +17,7 @@ class Occurrence {
     this.startTime = DateTime.parse(data["startTime"]);
     this.endTime = DateTime.parse(data["endTime"]);
     this.repetition = _enumDecode(RepetitionEnumMap, data["repetition"]);
-    this.occurrenceNote = data["occurrenceNote"];
+    this.timetableOccurrences = data["timetableOccurrences"].map<TimetableOccurrence>((event) => TimetableOccurrence.fromJson(event)).toList();
   }
 
   Map<String, dynamic> toMap() => {
@@ -25,7 +27,7 @@ class Occurrence {
     "startTime" : startTime.toIso8601String(),
     "endTime" : endTime.toIso8601String(),
     "repetition" : RepetitionEnumMap[repetition],
-    "occurrenceNote" : occurrenceNote,
+    "timetableOccurrences" : timetableOccurrences.map((e) => e.toMap()).toList(),
   };
 
   static T _enumDecode<T>(
