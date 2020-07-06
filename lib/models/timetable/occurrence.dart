@@ -1,4 +1,5 @@
 class Occurrence {
+  String id;
   bool exercise;
   String room;
   DateTime startTime;
@@ -6,8 +7,9 @@ class Occurrence {
   Repetition repetition;
   String occurrenceNote;
 
-  Occurrence({this.exercise, this.room, this.startTime, this.endTime, this.repetition, this.occurrenceNote});
+  Occurrence({this. id, this.exercise, this.room, this.startTime, this.endTime, this.repetition, this.occurrenceNote});
   Occurrence.fromJson(Map<String, dynamic> data) {
+    this.id = data["id"];
     this.exercise = data["exercise"];
     this.room = data["room"];
     this.startTime = DateTime.parse(data["startTime"]);
@@ -17,6 +19,7 @@ class Occurrence {
   }
 
   Map<String, dynamic> toMap() => {
+    "id": id,
     "exercise" : exercise,
     "room" : room,
     "startTime" : startTime.toIso8601String(),

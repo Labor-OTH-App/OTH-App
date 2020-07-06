@@ -1,0 +1,56 @@
+import 'dart:async';
+import 'package:oth_app/data/app_database.dart';
+import 'package:oth_app/models/timetable/subject.dart';
+import 'package:sembast/sembast.dart';
+
+class TimetableStore {
+  static const NAME = "timetable_store";
+
+  static final instance = TimetableStore._();
+  TimetableStore._();
+
+  final _timetableStore = intMapStoreFactory.store(NAME);
+  Future<Database> get _db async => await AppDatabase.instance.database;
+
+  factory TimetableStore() => _singleton;
+  static final _singleton = TimetableStore._();
+
+
+  Future insert(List<Subject> subjects) async {
+    for (Subject subject in subjects) {
+      await _timetableStore.add(await _db, subject.toMap());
+    }
+  }
+
+  Future update(List<Subject> subjects) async {
+    Database db = await _db;
+    await db.transaction((txn) async {
+      await _timetableStore.delete(txn);
+
+      for (Subject subject in subjects){
+        await _timetableStore.add(txn, subject.toMap());
+      }
+    });
+  }
+
+  Future delete(Subject subject) async {
+    final finder = Finder(filter: Filter.matches('id', subject.id));
+    await _timetableStore.delete(
+        await _db,
+        finder: finder
+    );
+  }
+
+  Future deleteAll() async {
+    await _timetableStore.delete(await _db);
+  }
+
+  Future<List<Subject>> getAll() async {
+    final recordSnapshots = await _timetableStore.find(await _db);
+
+    return recordSnapshots.map((snapshot) {
+      final subject = Subject.fromJson(snapshot.value);
+      return subject;
+    }).toList();
+  }
+}
