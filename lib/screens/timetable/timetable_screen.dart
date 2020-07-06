@@ -11,12 +11,15 @@ class TimetableScreen extends StatefulWidget {
 class _TimetableScreenState extends State<TimetableScreen> {
 
   static const DAYS = ["M", "D", "M", "D", "F", "S"];
+  static const MONTHS = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
   static const TIME_SLOT_HEIGHT = 80.0;
   static const BREAK_SLOT_HEIGHT = 8.0;
+  static const TITLE_FONT_SIZE = 18.0;
   double _timeSlotWidth;
   PageController _pageViewController;
   DateTime _today;
   DateTime _startDateOfWeek;
+  String _currentMonth;
 
   @override
   void initState() {
@@ -24,6 +27,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     _pageViewController = PageController();
     _today = DateTime.now();
     _setStartDateOfWeek();
+    _currentMonth = MONTHS[_startDateOfWeek.month - 1];
   }
 
 
@@ -44,15 +48,52 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
   }
 
+  void _openAddingSubjectScreen() {
+    // TODO: open adding screen
+  }
+  
+  void _openPreviousPage() {
+    _pageViewController.animateToPage(
+      (_pageViewController.page - 1).toInt(),
+      duration: Duration(milliseconds: 300),
+      curve: Curves.ease,);
+  }
+
+  void _openNextPage() {
+    _pageViewController.animateToPage(
+      (_pageViewController.page + 1).toInt(),
+      duration: Duration(milliseconds: 300),
+      curve: Curves.ease,);
+  }
+
+  void _onPageChanged(int page) {
+    if(page > _pageViewController.page) {
+      setState(() {
+        _startDateOfWeek = _startDateOfWeek.add(Duration(days: 7));
+      });
+    } else {
+      setState(() {
+        _startDateOfWeek = _startDateOfWeek.subtract(Duration(days: 7));
+      });
+    }
+    if(_currentMonth != MONTHS[_startDateOfWeek.month - 1]) {
+      setState(() {
+        _currentMonth = MONTHS[_startDateOfWeek.month - 1];
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 0.0),
-        child: PageView.builder(
-          controller: _pageViewController,
-          itemBuilder: _buildTimetablePage,
+        child: Stack(
+          children: [
+            _getMonth(),
+            _getTimetable(),
+          ],
         ),
       ),
     );
@@ -61,10 +102,58 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Widget _buildAppBar() {
     return AppBar(
       title: const Center(child: Text('Stundenplan')),
+      actions: <Widget>[
+        IconButton(
+          icon: const Icon(Icons.add),
+          tooltip: 'Fach hinzufügen',
+          onPressed: _openAddingSubjectScreen,
+        ),
+      ],
     );
   }
 
-  Widget _buildTimetablePage(BuildContext context, int index) {
+  Widget _getMonth() {
+    return Container(
+      decoration: BoxDecoration(
+          color: Colors.black,
+          borderRadius: const BorderRadius.all(Radius.circular(8))
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: _getNextButtonsAndMonth(),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _getNextButtonsAndMonth() {
+    List<Widget> widgets = [];
+    widgets.add(InkWell(
+        onTap: _openPreviousPage,
+        child: Icon(Icons.navigate_before, color: Colors.white,)),
+    );
+    widgets.add(Text(_currentMonth, style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),));
+    widgets.add(InkWell(
+        onTap: _openNextPage,
+        child: Icon(Icons.navigate_next, color: Colors.white,)),
+    );
+    return widgets;
+  }
+
+  Widget _getTimetable() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 28.0),
+      child: PageView.builder(
+        onPageChanged: _onPageChanged,
+        controller: _pageViewController,
+        itemBuilder: _buildTimetablePage,
+      ),
+    );
+  }
+
+  Widget _buildTimetablePage(BuildContext context, int week) {
     return Column(
       children: [
         _getDays(),
@@ -80,9 +169,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
         borderRadius: const BorderRadius.all(Radius.circular(8))
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(24.0, 8.0, 8.0, 8.0),
+        padding: EdgeInsets.fromLTRB(_timeSlotWidth, 8.0, 0.0, 8.0),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: _getTextForDay(),
         ),
       ),
@@ -91,11 +179,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   List<Widget> _getTextForDay() {
     return List.generate(6, (index) {
-      return Column(
-        children: [
-          Text(DAYS[index], style: TextStyle(color: Colors.white)),
-          Text(_startDateOfWeek.add(Duration(days: index)).day.toString(), style: TextStyle(color: Colors.white))
-        ],
+      return Container(
+        width: _timeSlotWidth,
+        child: Column(
+          children: [
+            Text(DAYS[index], style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+            Text(_startDateOfWeek.add(Duration(days: index)).day.toString(), style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE - 4))
+          ],
+        ),
       );
     });
   }
