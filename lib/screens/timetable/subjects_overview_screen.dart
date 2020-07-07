@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/timetable/delete_subject_dialog.dart';
 
 class SubjectsOverviewScreen extends StatefulWidget {
@@ -21,8 +22,12 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   static const COLOR_CONTAINER_WIDTH = 14.0;
   List<Subject> _subjects;
 
-  void _addSubject() {
+  void _editSubject(Subject subject) {
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: subject);
+  }
 
+  void _addSubject() {
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
   }
 
   void _deleteSubject(Subject subject) async {
@@ -84,68 +89,71 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   }
 
   Widget _subjectListTile(Subject subject) {
-    return Container(
-      height: 70,
-      decoration: BoxDecoration(
-        color: SUBJECT_TILE_COLOR,
-        borderRadius: const BorderRadius.all(Radius.circular(SUBJECT_TILE_BORDER_RADIUS)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 2,
-            spreadRadius: 0,
-          )
-        ]
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: COLOR_CONTAINER_WIDTH,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                      color: subject.color,
-                      width: COLOR_CONTAINER_WIDTH / 2,
-                      style: BorderStyle.solid
-                  ),
-                  borderRadius: BorderRadius.horizontal(
-                    left: Radius.circular(SUBJECT_TILE_BORDER_RADIUS),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(subject.name, style: TextStyle(fontSize: NAME_FONT_SIZE),),
-                    Text(subject.professor, style: TextStyle(fontSize: PROF_FONT_SIZE),),
-                  ],
-                ),
-              )
-            ],
-          ),
-          InkWell(
-            onTap: () => _deleteSubject(subject),
-            child: Container(
-              width: 60,
-              child: Center(
-                child: Container(
-                  height: 40,
-                  width: 40,
+    return InkWell(
+      onTap: () => _editSubject(subject),
+      child: Container(
+        height: 70,
+        decoration: BoxDecoration(
+          color: SUBJECT_TILE_COLOR,
+          borderRadius: const BorderRadius.all(Radius.circular(SUBJECT_TILE_BORDER_RADIUS)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 2,
+              spreadRadius: 0,
+            )
+          ]
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: COLOR_CONTAINER_WIDTH,
                   decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(20)),
-                      color: Colors.white
+                    border: Border.all(
+                        color: subject.color,
+                        width: COLOR_CONTAINER_WIDTH / 2,
+                        style: BorderStyle.solid
+                    ),
+                    borderRadius: BorderRadius.horizontal(
+                      left: Radius.circular(SUBJECT_TILE_BORDER_RADIUS),
+                    ),
                   ),
-                  child: Center(child: Icon(Icons.delete, color: Theme.of(context).primaryColor,))
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(subject.name, style: TextStyle(fontSize: NAME_FONT_SIZE),),
+                      Text(subject.professor, style: TextStyle(fontSize: PROF_FONT_SIZE),),
+                    ],
+                  ),
+                )
+              ],
+            ),
+            InkWell(
+              onTap: () => _deleteSubject(subject),
+              child: Container(
+                width: 60,
+                child: Center(
+                  child: Container(
+                    height: 40,
+                    width: 40,
+                    decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(Radius.circular(20)),
+                        color: Colors.white
+                    ),
+                    child: Center(child: Icon(Icons.delete, color: Theme.of(context).primaryColor,))
+                  ),
                 ),
               ),
-            ),
-          )
-        ],
+            )
+          ],
+        ),
       ),
     );
   }
