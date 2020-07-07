@@ -31,7 +31,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     _occurrence = widget.occurrence;
     _dayController = TextEditingController(text: _newOccurrence() ? null : DAYS[_occurrence.startTime.weekday - 1]);
     _repetitionController = TextEditingController(text: _newOccurrence() ? null : REPETITION[RepetitionEnumMap[_occurrence.repetition]]);
-    _exerciseValue = _occurrence.exercise ?? false;
+    _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
   }
 
   bool _newOccurrence() {
