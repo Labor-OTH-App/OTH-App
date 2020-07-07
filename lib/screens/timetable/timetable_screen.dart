@@ -1,5 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_event.dart';
+import 'package:oth_app/blocs/timetable/timetable_state.dart';
+import 'package:oth_app/models/timetable/occurrence.dart';
+import 'package:oth_app/models/timetable/subject.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -12,14 +18,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   static const DAYS = ["M", "D", "M", "D", "F", "S"];
   static const MONTHS = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
+  static const START_TIMES = ["8:15", "10:00", "11:45", "13:30", "15:15", "17:00", "18:45"];
+  static const END_TIMES = ["9:45", "11:30", "13:15", "15:00", "16:45", "18:30", "20:15"];
   static const TIME_SLOT_HEIGHT = 80.0;
-  static const BREAK_SLOT_HEIGHT = 8.0;
+  static const BREAK_SLOT_HEIGHT = 4.0;
   static const TITLE_FONT_SIZE = 18.0;
   double _timeSlotWidth;
   PageController _pageViewController;
   DateTime _today;
   DateTime _startDateOfWeek;
   String _currentMonth;
+  List<Subject> _subjects;
 
   @override
   void initState() {
@@ -50,6 +59,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _openAddingSubjectScreen() {
     // TODO: open adding screen
+    BlocProvider.of<TimetableBloc>(context).add(MockTimetableData());
   }
   
   void _openPreviousPage() {
@@ -221,76 +231,117 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _getTimetableForDays() {
+    return BlocBuilder<TimetableBloc, TimetableState>(
+        bloc: BlocProvider.of<TimetableBloc>(context),
+        builder: (BuildContext context, TimetableState state) {
+          if(state is TimetableLoading) {
+            return _buildTimetableLoadingState();
+          } else if(state is TimetableLoaded) {
+            _subjects = state.subjects;
+            return _buildTimetableLoadedState();
+          }
+          return _buildDefaultErrorState();
+        }
+    );
+  }
+
+  Widget _buildTimetableLoadingState() {
     return Expanded(
       child: ListView.builder(
         shrinkWrap: true,
-        itemCount: 13,
+        itemCount: START_TIMES.length,
         itemBuilder: _buildLectures,
       ),
     );
   }
 
-  Widget _buildLectures(BuildContext context, int index) {
-    if(index % 2 != 0) {
-      return Container(
-        height: BREAK_SLOT_HEIGHT,
-        color: Colors.white,
-      );
-    } else {
-      return SizedBox(
-        height: TIME_SLOT_HEIGHT,
-        child: Row(
-          children: _getTimeSlots(index),
-        ),
-      );
-    }
+  Widget _buildTimetableLoadedState() {
+    return Expanded(
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: START_TIMES.length,
+        itemBuilder: _buildLectures,
+      ),
+    );
   }
 
-  List<Widget> _getTimeSlots(int index) {
+  Widget _buildDefaultErrorState() {
+    return Center(
+      child: Text("Error"),
+    );
+  }
+
+  Widget _buildLectures(BuildContext context, int numberOfClass) {
+    return Column(
+      children: [
+        Container(
+          height: BREAK_SLOT_HEIGHT,
+          color: Colors.white,
+        ),
+        SizedBox(
+          height: TIME_SLOT_HEIGHT,
+          child: Row(
+            children: _getTimeSlots(numberOfClass),
+          ),
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _getTimeSlots(int numberOfClass) {
     List<Widget> slots = [];
-    slots.add(_getLectureTime(index));
-    slots.addAll(List.generate(6, (index) {
-      return Container(
-        width: _timeSlotWidth,
-        color: index % 2 == 0 ? Color.fromRGBO(224, 224, 224, 1) : Color.fromRGBO(242, 242, 242, 1),
-      );
-    }));
+    slots.add(_getLectureTime(numberOfClass));
+    if(_subjects != null && _subjects.length > 0) {
+      slots.addAll(List.generate(6, (index) {
+        for(Subject subject in _subjects) {
+          for(Occurrence occurrence in subject.occurrences) {
+            if(occurrence.startTime.weekday == index + 1 && occurrence.startTime.hour.toString() == START_TIMES[numberOfClass].split(":").first) {
+              return Container(
+                width: _timeSlotWidth,
+                color: index % 2 == 0 ? Color.fromRGBO(224, 224, 224, 1) : Color.fromRGBO(242, 242, 242, 1),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 1.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                        color: subject.color,
+                        gradient: occurrence.exercise ? LinearGradient(
+                          colors: [subject.color, Colors.white],
+                          begin: Alignment.centerRight,
+                          end: Alignment(0.5, 0.2),
+                          tileMode: TileMode.mirror
+                        ) : null,
+                        borderRadius: const BorderRadius.all(Radius.circular(12))
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(subject.shortName, style: TextStyle(fontWeight: FontWeight.bold),),
+                        Text(occurrence.room, style: TextStyle(fontWeight: FontWeight.w500),),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }
+          }
+        }
+        return Container(
+          width: _timeSlotWidth,
+          color: index % 2 == 0 ? Color.fromRGBO(224, 224, 224, 1) : Color.fromRGBO(242, 242, 242, 1),
+        );
+      }));
+    } else {
+      slots.addAll(List.generate(6, (index) {
+        return Container(
+          width: _timeSlotWidth,
+          color: index % 2 == 0 ? Color.fromRGBO(224, 224, 224, 1) : Color.fromRGBO(242, 242, 242, 1),
+        );
+      }));
+    }
     return slots;
   }
 
   Widget _getLectureTime(int index) {
-    String startTime = "";
-    String endTime = "";
-    switch(index) {
-      case 0:
-        startTime = "8:15";
-        endTime = "9:45";
-        break;
-      case 2:
-        startTime = "10:00";
-        endTime = "11:30";
-        break;
-      case 4:
-        startTime = "11:45";
-        endTime = "13:15";
-        break;
-      case 6:
-        startTime = "13:30";
-        endTime = "15:00";
-        break;
-      case 8:
-        startTime = "15:15";
-        endTime = "16:45";
-        break;
-      case 10:
-        startTime = "17:00";
-        endTime = "18:30";
-        break;
-      case 12:
-        startTime = "18:45";
-        endTime = "20:15";
-        break;
-    }
     return Container(
       width: _timeSlotWidth,
       color: Color.fromRGBO(242, 242, 242, 1),
@@ -299,8 +350,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(startTime),
-            Text(endTime),
+            Text(START_TIMES[index]),
+            Text(END_TIMES[index]),
           ],
         ),
       ),

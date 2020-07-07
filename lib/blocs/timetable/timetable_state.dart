@@ -17,7 +17,7 @@ class TimetableLoaded extends TimetableState {
 
   TimetableLoaded(this._subjects);
 
-  List<Subject> get events => _subjects;
+  List<Subject> get subjects => _subjects;
 
   @override
   List<Object> get props => [_subjects];
