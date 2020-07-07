@@ -39,6 +39,27 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     });
   }
 
+  String _validateName(String name) {
+    if(name == null || name == "") {
+      return "Du musst den Namen der Veranstaltung angeben.";
+    }
+    return null;
+  }
+
+  String _validateShortName(String shortName) {
+    if(shortName == null || shortName == "") {
+      return "Du musst ein Kürzel angeben.";
+    }
+    return null;
+  }
+
+  String _validateProfessor(String professor) {
+    if(professor == null || professor == "") {
+      return "Du musst einen Professor angeben.";
+    }
+    return null;
+  }
+
   void _addOccurrence() {
    setState(() {
      _newOccurrenceCounter++;
@@ -110,6 +131,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                   labelText: "Name der Veranstaltung"
                 ),
                 initialValue: _newSubject() ? null : _subject.name,
+                validator: _validateName,
               ),
             ),
             Container(
@@ -120,6 +142,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                     labelText: "Kürzel"
                 ),
                 initialValue: _newSubject() ? null : _subject.shortName,
+                validator: _validateShortName,
               ),
             )
           ],
@@ -130,6 +153,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
               labelText: "Name des Professors"
           ),
           initialValue: _newSubject() ? null : _subject.professor,
+          validator: _validateProfessor,
         ),
         TextFormField(
           decoration: InputDecoration(
