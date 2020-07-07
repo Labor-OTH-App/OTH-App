@@ -6,6 +6,7 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
@@ -142,6 +143,7 @@ class OthApp extends StatelessWidget {
                 RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
                 FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
                 TimetableScreen.routeName: (ctx) => TimetableScreen(),
+                AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
               },
             ),
           ),
