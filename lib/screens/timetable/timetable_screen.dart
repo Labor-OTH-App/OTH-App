@@ -6,7 +6,7 @@ import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
-import 'package:oth_app/screens/timetable/add_subject_screen.dart';
+import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -59,9 +59,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _openAddingSubjectScreen() {
-    // TODO: open adding screen
     BlocProvider.of<TimetableBloc>(context).add(MockTimetableData());
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
+    Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
   }
   
   void _openPreviousPage() {

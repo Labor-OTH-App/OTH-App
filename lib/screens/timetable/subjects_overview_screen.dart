@@ -5,14 +5,14 @@ import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/widgets/timetable/delete_subject_dialog.dart';
 
-class AddSubjectScreen extends StatefulWidget {
-  static const routeName = '/add-subject-screen';
+class SubjectsOverviewScreen extends StatefulWidget {
+  static const routeName = '/subjects-overview-screen';
 
   @override
-  _AddSubjectScreenState createState() => _AddSubjectScreenState();
+  _SubjectsOverviewScreenState createState() => _SubjectsOverviewScreenState();
 }
 
-class _AddSubjectScreenState extends State<AddSubjectScreen> {
+class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
 
   static const SUBJECT_TILE_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const SUBJECT_TILE_BORDER_RADIUS = 8.0;
