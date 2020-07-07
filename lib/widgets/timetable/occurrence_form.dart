@@ -38,6 +38,41 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return _occurrence == null;
   }
 
+  String _validateDay(String day) {
+    if(day == null || day == "") {
+      return "Du musst den Tag der Veranstaltung angeben.";
+    }
+    return null;
+  }
+
+  String _validateStartTime(DateTime startTime) {
+    if(startTime == null || startTime.isBefore(DateTime(startTime.year, startTime.month, startTime.day, 8, 15)) || startTime.isAfter(DateTime(startTime.year, startTime.month, startTime.day, 18, 45))) {
+      return "Du musst eine reguläre Startzeit angeben.";
+    }
+    return null;
+  }
+
+  String _validateEndTime(DateTime endTime) {
+    if(endTime == null || endTime.isBefore(DateTime(endTime.year, endTime.month, endTime.day, 9, 45)) || endTime.isAfter(DateTime(endTime.year, endTime.month, endTime.day, 20, 15))) {
+      return "Du musst einen reguläre Endzeitpunkt angeben.";
+    }
+    return null;
+  }
+
+  String _validateRoom(String room) {
+    if(room == null || room == "") {
+      return "Du musst den Raum der Veranstaltung angeben.";
+    }
+    return null;
+  }
+
+  String _validateRepetition(String repetition) {
+    if(repetition == null || repetition == "") {
+      return "Du musst den Namen der Veranstaltung angeben.";
+    }
+    return null;
+  }
+
   void _openDaySelectionDialog(int selectedWeekday) async {
     final result = await showDialog(
         context: context,
@@ -81,6 +116,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                       suffixIcon: Icon(Icons.arrow_drop_down, size: 42,),
                     ),
                     controller: _dayController,
+                    validator: _validateDay,
                   ),
                 ),
               ),
@@ -125,6 +161,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                   labelText: "Raum",
                 ),
                 initialValue: _newOccurrence() ? null : _occurrence.room,
+                validator: _validateRoom,
               ),
             ),
           ],
@@ -139,6 +176,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                   suffixIcon: Icon(Icons.arrow_drop_down, size: 42,)
               ),
               controller: _repetitionController,
+              validator: _validateRepetition,
             ),
           ),
         ),
@@ -163,6 +201,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           labelText: labelText
       ),
       initialValue: initialDate,
+      validator: labelText == "Startzeit" ? _validateStartTime : _validateEndTime,
     );
   }
 }
