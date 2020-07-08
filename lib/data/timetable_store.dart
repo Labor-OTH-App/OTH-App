@@ -22,13 +22,20 @@ class TimetableStore {
     }
   }
 
-  Future update(List<Subject> subjects) async {
+  Future update(Subject subject) async {
+    List<Subject> storedSubjects = await getAll();
+    if(storedSubjects.any((element) => element.id == subject.id)) {
+      int index = storedSubjects.indexWhere((element) => element.id == subject.id);
+      storedSubjects[index] = subject;
+    } else {
+      storedSubjects.add(subject);
+    }
     Database db = await _db;
     await db.transaction((txn) async {
       await _timetableStore.delete(txn);
 
-      for (Subject subject in subjects){
-        await _timetableStore.add(txn, subject.toMap());
+      for (Subject s in storedSubjects){
+        await _timetableStore.add(txn, s.toMap());
       }
     });
   }
