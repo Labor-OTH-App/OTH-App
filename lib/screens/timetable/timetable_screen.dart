@@ -2,10 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
-import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 
 class TimetableScreen extends StatefulWidget {
@@ -59,7 +59,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _openAddingSubjectScreen() {
-    BlocProvider.of<TimetableBloc>(context).add(MockTimetableData());
     Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
   }
   
@@ -92,6 +91,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
         _currentMonth = MONTHS[_startDateOfWeek.month - 1];
       });
     }
+  }
+
+  bool _occurrenceDateIsInWeek(DateTime startTime) {
+    return startTime.isBefore(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 18, 45).add(Duration(days: 5))) &&
+    startTime.isAfter(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 8, 15));
   }
 
   @override
@@ -296,33 +300,42 @@ class _TimetableScreenState extends State<TimetableScreen> {
       slots.addAll(List.generate(6, (index) {
         for(Subject subject in _subjects) {
           for(Occurrence occurrence in subject.occurrences) {
-            if(occurrence.startTime.weekday == index + 1 && occurrence.startTime.hour.toString() == START_TIMES[numberOfClass].split(":").first) {
-              return Container(
-                width: _timeSlotWidth,
-                color: index % 2 == 0 ? Color.fromRGBO(224, 224, 224, 1) : Color.fromRGBO(242, 242, 242, 1),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 1.0),
-                  child: Container(
-                    decoration: BoxDecoration(
-                        color: subject.color,
-                        gradient: occurrence.exercise ? LinearGradient(
-                          colors: [subject.color, Colors.white],
-                          begin: Alignment.centerRight,
-                          end: Alignment(0.5, 0.2),
-                          tileMode: TileMode.mirror
-                        ) : null,
-                        borderRadius: const BorderRadius.all(Radius.circular(12))
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(subject.shortName, style: TextStyle(fontWeight: FontWeight.bold),),
-                        Text(occurrence.room, style: TextStyle(fontWeight: FontWeight.w500),),
-                      ],
+            for(TimetableOccurrence timetableOccurrence in occurrence.timetableOccurrences) {
+              if (_occurrenceDateIsInWeek(timetableOccurrence.startTime) &&
+                  timetableOccurrence.startTime.weekday == index + 1 &&
+                  timetableOccurrence.startTime.hour.toString() == START_TIMES[numberOfClass].split(":").first) {
+                return Container(
+                  width: _timeSlotWidth,
+                  color: index % 2 == 0
+                      ? Color.fromRGBO(224, 224, 224, 1)
+                      : Color.fromRGBO(242, 242, 242, 1),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 1.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: subject.color,
+                          gradient: occurrence.exercise ? LinearGradient(
+                              colors: [subject.color, Colors.white],
+                              begin: Alignment.centerRight,
+                              end: Alignment(0.5, 0.2),
+                              tileMode: TileMode.mirror
+                          ) : null,
+                          borderRadius: const BorderRadius.all(
+                              Radius.circular(12))
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(subject.shortName,
+                            style: TextStyle(fontWeight: FontWeight.bold),),
+                          Text(occurrence.room,
+                            style: TextStyle(fontWeight: FontWeight.w500),),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              );
+                );
+              }
             }
           }
         }
