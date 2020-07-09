@@ -271,8 +271,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _buildDefaultErrorState() {
-    return Center(
-      child: Text("Error"),
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
     );
   }
 
