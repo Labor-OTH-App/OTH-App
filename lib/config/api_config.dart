@@ -18,7 +18,7 @@ class APIConfig {
   ///
   /// Paths for roomfinder endpoint
   ///
-  static const String ROOMFINDER_PATH = "/roomfinder";
+  static const String ROOMFINDER_PATH = "/freerooms";
 
   ///
   /// Paths for event calendar endpoint

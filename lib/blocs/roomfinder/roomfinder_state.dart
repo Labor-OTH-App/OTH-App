@@ -14,15 +14,13 @@ class RoomFinderLoading extends RoomFinderState {}
 
 class RoomFinderLoaded extends RoomFinderState {
   final List<Room> _rooms;
-  final List<String> _filters;
 
-  RoomFinderLoaded(this._rooms, this._filters);
+  RoomFinderLoaded(this._rooms);
 
   List<Room> get rooms => _rooms;
-  List<String> get filters => _filters;
 
   @override
-  List<Object> get props => [_rooms, _filters];
+  List<Object> get props => [_rooms];
 }
 
 class RoomFinderLoadingError extends RoomFinderState {}

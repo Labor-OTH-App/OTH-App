@@ -34,7 +34,7 @@ class RoomFinderStore {
   }
 
   Future delete(Room room) async {
-    final finder = Finder(filter: Filter.matches('roomName', room.roomName));
+    final finder = Finder(filter: Filter.matches('Name', room.roomName));
     await _roomFinderStore.delete(
         await _db,
         finder: finder

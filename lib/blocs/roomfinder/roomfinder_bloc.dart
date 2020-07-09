@@ -25,8 +25,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
       try {
         List<Room> rooms = await _roomFinderStore.getAll();
         if (rooms.length > 0) {
-          List<String> filters = await _getFilters();
-          yield RoomFinderLoaded(rooms, filters);
+          yield RoomFinderLoaded(rooms);
         }
       } catch (error, stacktrace) {
         print(error);
@@ -35,9 +34,8 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
 
       try {
         List<Room> rooms = await _roomFinderRepository.getAll();
-        List<String> filters = await _getFilters();
         yield RoomFinderLoading();
-        yield RoomFinderLoaded(rooms, filters);
+        yield RoomFinderLoaded(rooms);
 
       } catch (error, stacktrace) {
         print(error);
@@ -47,26 +45,13 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
     if(event is UpdateRoomFinder) {
       try {
         List<Room> rooms = await _roomFinderRepository.getAll();
-        List<String> filters = await _getFilters();
         yield RoomFinderLoading();
-        yield RoomFinderLoaded(rooms, filters);
+        yield RoomFinderLoaded(rooms);
 
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
       }
     }
-  }
-
-  Future<List<String>> _getFilters() async {
-    List<EventCategory> categories = await CalendarCategoriesStore.instance.getAll();
-    List<String> filters = [];
-    if(categories.length > 0) {
-      for(EventCategory category in categories) {
-        if(category.isSelected)
-          filters.add(category.name);
-      }
-    }
-    return filters;
   }
 }
