@@ -152,9 +152,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   List<Widget> _getListView() {
     List<Widget> widgets = [];
     widgets.add(SubjectForm(subject: _subject));
-    widgets.add(Text("Vorkommen", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),));
-    for (Occurrence occurrence in _subject.occurrences) {
-      widgets.add(OccurrenceForm(occurrence: occurrence,));
+    for (int i = 0; i < _subject.occurrences.length; i++) {
+      if(i == 0)
+        widgets.add(OccurrenceForm(occurrence: _subject.occurrences[i], withTitle: true,));
+      else
+        widgets.add(OccurrenceForm(occurrence: _subject.occurrences[i], withTitle: false,));
     }
     widgets.add(_getAddOccurrenceButton());
     return widgets;
@@ -164,7 +166,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return InkWell(
       onTap: _addOccurrence,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 18.0),
+        padding: const EdgeInsets.only(top: 2.0, bottom: 18.0),
         child: Icon(Icons.add, size: 30,),
       ),
     );
