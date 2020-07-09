@@ -300,41 +300,47 @@ class _TimetableScreenState extends State<TimetableScreen> {
       slots.addAll(List.generate(6, (index) {
         for(Subject subject in _subjects) {
           for(Occurrence occurrence in subject.occurrences) {
-            for(TimetableOccurrence timetableOccurrence in occurrence.timetableOccurrences) {
-              if (_occurrenceDateIsInWeek(timetableOccurrence.startTime) &&
-                  timetableOccurrence.startTime.weekday == index + 1 &&
-                  timetableOccurrence.startTime.hour.toString() == START_TIMES[numberOfClass].split(":").first) {
-                return Container(
-                  width: _timeSlotWidth,
-                  color: index % 2 == 0
-                      ? Color.fromRGBO(224, 224, 224, 1)
-                      : Color.fromRGBO(242, 242, 242, 1),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 1.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                          color: subject.color,
-                          gradient: occurrence.exercise ? LinearGradient(
-                              colors: [subject.color, Colors.white],
-                              begin: Alignment.centerRight,
-                              end: Alignment(0.5, 0.2),
-                              tileMode: TileMode.mirror
-                          ) : null,
-                          borderRadius: const BorderRadius.all(
-                              Radius.circular(12))
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(subject.shortName,
-                            style: TextStyle(fontWeight: FontWeight.bold),),
-                          Text(occurrence.room,
-                            style: TextStyle(fontWeight: FontWeight.w500),),
-                        ],
+            if(occurrence.timetableOccurrences != null) {
+              for (TimetableOccurrence timetableOccurrence in occurrence
+                  .timetableOccurrences) {
+                if (_occurrenceDateIsInWeek(timetableOccurrence.startTime) &&
+                    timetableOccurrence.startTime.weekday == index + 1 &&
+                    timetableOccurrence.startTime.hour.toString() ==
+                        START_TIMES[numberOfClass]
+                            .split(":")
+                            .first) {
+                  return Container(
+                    width: _timeSlotWidth,
+                    color: index % 2 == 0
+                        ? Color.fromRGBO(224, 224, 224, 1)
+                        : Color.fromRGBO(242, 242, 242, 1),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 1.0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                            color: subject.color,
+                            gradient: occurrence.exercise ? LinearGradient(
+                                colors: [subject.color, Colors.white],
+                                begin: Alignment.centerRight,
+                                end: Alignment(0.5, 0.2),
+                                tileMode: TileMode.mirror
+                            ) : null,
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(12))
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(subject.shortName,
+                              style: TextStyle(fontWeight: FontWeight.bold),),
+                            Text(occurrence.room,
+                              style: TextStyle(fontWeight: FontWeight.w500),),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                );
+                  );
+                }
               }
             }
           }

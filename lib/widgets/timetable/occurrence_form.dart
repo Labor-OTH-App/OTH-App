@@ -35,7 +35,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   bool _newOccurrence() {
-    return _occurrence == null;
+    return widget.occurrence.room == null;
   }
 
   String _validateDay(String day) {
@@ -45,11 +45,32 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return null;
   }
 
+  void _saveDay(String day) {
+    int weekday = DAYS.indexWhere((d) => d == day) + 1;
+    DateTime now = DateTime.now();
+    if(now.weekday - weekday < 0) {
+      _occurrence.startTime =
+          now.add(Duration(days: (now.weekday - weekday).abs()));
+      _occurrence.endTime =
+          now.add(Duration(days: 7 - (now.weekday - weekday)));
+    } else {
+      _occurrence.startTime =
+          now.add(Duration(days: 7 - (now.weekday - weekday)));
+      _occurrence.endTime =
+          now.add(Duration(days: 7 - (now.weekday - weekday)));
+    }
+  }
+
   String _validateStartTime(DateTime startTime) {
     if(startTime == null || startTime.isBefore(DateTime(startTime.year, startTime.month, startTime.day, 8, 15)) || startTime.isAfter(DateTime(startTime.year, startTime.month, startTime.day, 18, 45))) {
       return "Du musst eine reguläre Startzeit angeben.";
     }
     return null;
+  }
+
+  void _saveStartTime(DateTime startTime) {
+    DateTime savedStartTime = _occurrence.startTime;
+    _occurrence.startTime = DateTime(savedStartTime.year, savedStartTime.month, savedStartTime.day, startTime.hour, startTime.minute);
   }
 
   String _validateEndTime(DateTime endTime) {
@@ -59,11 +80,20 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return null;
   }
 
+  void _saveEndTime(DateTime endTime) {
+    DateTime savedEndTime = _occurrence.endTime;
+    _occurrence.endTime = DateTime(savedEndTime.year, savedEndTime.month, savedEndTime.day, endTime.hour, endTime.minute);
+  }
+
   String _validateRoom(String room) {
     if(room == null || room == "") {
       return "Du musst den Raum der Veranstaltung angeben.";
     }
     return null;
+  }
+
+  void _saveRoom(String room) {
+    _occurrence.room = room;
   }
 
   String _validateRepetition(String repetition) {
@@ -73,26 +103,40 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return null;
   }
 
+  void _saveRepetition(String repetition) {
+    int rep = REPETITION.indexWhere((r) => r == repetition);
+    _occurrence.repetition = Occurrence.enumDecode(RepetitionEnumMap, rep);
+    _occurrence.exercise = _exerciseValue;
+  }
+
   void _openDaySelectionDialog(int selectedWeekday) async {
-    final result = await showDialog(
-        context: context,
-        builder: (BuildContext ctx) {
-          return DaySelectionDialog(selectedWeekday: selectedWeekday,);
-        }
-    );
-    if(result != null)
-      _dayController.text = DAYS[result];
+    FocusScope.of(context).requestFocus(new FocusNode());
+
+    await Future.delayed(Duration(milliseconds: 80), () async {
+      final result = await showDialog(
+          context: context,
+          builder: (BuildContext ctx) {
+            return DaySelectionDialog(selectedWeekday: selectedWeekday,);
+          }
+      );
+      if(result != null)
+        _dayController.text = DAYS[result];
+    });
   }
 
   void _openRepetitionSelectionDialog(int selectedRepetition) async {
-    final result = await showDialog(
-        context: context,
-        builder: (BuildContext ctx) {
-          return RepetitionSelectionDialog(selectedRepetition: selectedRepetition,);
-        }
-    );
-    if(result != null)
-      _repetitionController.text = REPETITION[result];
+    FocusScope.of(context).requestFocus(new FocusNode());
+
+    await Future.delayed(Duration(milliseconds: 80), () async {
+      final result = await showDialog(
+          context: context,
+          builder: (BuildContext ctx) {
+            return RepetitionSelectionDialog(selectedRepetition: selectedRepetition,);
+          }
+      );
+      if(result != null)
+        _repetitionController.text = REPETITION[result];
+    });
   }
 
   @override
@@ -117,6 +161,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                     ),
                     controller: _dayController,
                     validator: _validateDay,
+                    onSaved: _saveDay,
                   ),
                 ),
               ),
@@ -147,11 +192,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           children: [
             Container(
                 width: (MediaQuery.of(context).size.width - 62) / 3,
-                child: _getTimeField("Startzeit", _newOccurrence() ? null : _occurrence.startTime)
+                child: _getTimeField("Beginn", _newOccurrence() ? null : _occurrence.startTime)
             ),
             Container(
                 width: (MediaQuery.of(context).size.width - 62) / 3,
-                child: _getTimeField("Endzeit", _newOccurrence() ? null : _occurrence.endTime)
+                child: _getTimeField("Ende", _newOccurrence() ? null : _occurrence.endTime)
             ),
             Container(
               width: (MediaQuery.of(context).size.width - 62) / 3,
@@ -162,6 +207,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                 ),
                 initialValue: _newOccurrence() ? null : _occurrence.room,
                 validator: _validateRoom,
+                onSaved: _saveRoom,
               ),
             ),
           ],
@@ -177,6 +223,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               ),
               controller: _repetitionController,
               validator: _validateRepetition,
+              onSaved: _saveRepetition,
             ),
           ),
         ),
@@ -201,7 +248,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           labelText: labelText
       ),
       initialValue: initialDate,
-      validator: labelText == "Startzeit" ? _validateStartTime : _validateEndTime,
+      validator: labelText == "Beginn" ? _validateStartTime : _validateEndTime,
+      onSaved: labelText == "Beginn" ? _saveStartTime : _saveEndTime,
     );
   }
 }

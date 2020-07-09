@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_event.dart';
+import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
+import 'package:uuid/uuid.dart';
 
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
@@ -15,22 +21,23 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   final _formKey = GlobalKey<FormState>();
   Subject _subject;
   Color _selectedColor;
-  int _newOccurrenceCounter = 1;
-
-
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _subject = ModalRoute.of(context).settings.arguments;
+    if(_subject == null) {
+      _subject = ModalRoute.of(context).settings.arguments;
+      if(_subject == null)
+        _subject = Subject(id: Uuid().v1(), name: "", shortName: "", professor: "", generalNote: "", occurrences: [Occurrence(id: Uuid().v1())]);
+    }
   }
 
-  bool _newSubject() {
-    return _subject == null;
+  Future<bool> _onWillPop() async {
+    for(int i = 0; i < _subject.occurrences.length; i++) {
+      if(_subject.occurrences[i].room == null)
+        _subject.occurrences.removeAt(i);
+    }
+    return true;
   }
 
   void _selectColor(Color color) {
@@ -46,11 +53,19 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return null;
   }
 
+  void _saveName(String name) {
+    _subject.name = name;
+  }
+
   String _validateShortName(String shortName) {
     if(shortName == null || shortName == "") {
       return "Du musst ein Kürzel angeben.";
     }
     return null;
+  }
+
+  void _saveShortName(String shortName) {
+    _subject.shortName = shortName;
   }
 
   String _validateProfessor(String professor) {
@@ -60,14 +75,91 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return null;
   }
 
+  void _saveProfessor(String professor) {
+    _subject.professor = professor;
+  }
+
+  void _saveGeneralNote(String note) {
+    _subject.generalNote = note;
+  }
+
   void _addOccurrence() {
    setState(() {
-     _newOccurrenceCounter++;
+     _subject.occurrences.add(Occurrence(id: Uuid().v1()));
    });
   }
 
-  void _saveSubject() {
+  void _saveSubject() async {
+    if(_formKey.currentState.validate()) {
+      _formKey.currentState.save();
 
+      if(_subject.color == null)
+        _subject.color = _selectedColor;
+
+      _createTimetableOccurrences();
+
+      await TimetableStore.instance.update(_subject);
+      BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+      Navigator.of(context).pop();
+    }
+  }
+
+  void _createTimetableOccurrences() {
+    for(Occurrence o in _subject.occurrences) {
+      switch (o.repetition) {
+        case Repetition.once:
+          o.timetableOccurrences = [TimetableOccurrence(
+              id: Uuid().v1(),
+              room: o.room,
+              name: _subject.name,
+              shortName: _subject.shortName,
+              exercise: o.exercise,
+              professor: _subject.professor,
+              startTime: o.startTime,
+              endTime: o.endTime)
+          ];
+          break;
+        case Repetition.weekly:
+          o.timetableOccurrences = List.generate(20, (index) {
+            return TimetableOccurrence(
+                id: Uuid().v1(),
+                room: o.room,
+                name: _subject.name,
+                shortName: _subject.shortName,
+                exercise: o.exercise,
+                professor: _subject.professor,
+                startTime: o.startTime.add(Duration(days: index * 7)),
+                endTime: o.endTime.add(Duration(days: index * 7)));
+          });
+          break;
+        case Repetition.twoWeekly:
+          o.timetableOccurrences = List.generate(20, (index) {
+            return TimetableOccurrence(
+                id: Uuid().v1(),
+                room: o.room,
+                name: _subject.name,
+                shortName: _subject.shortName,
+                exercise: o.exercise,
+                professor: _subject.professor,
+                startTime: o.startTime.add(Duration(days: index * 14)),
+                endTime: o.endTime.add(Duration(days: index * 14)));
+          });
+          break;
+        case Repetition.monthly:
+          o.timetableOccurrences = List.generate(20, (index) {
+            return TimetableOccurrence(
+                id: Uuid().v1(),
+                room: o.room,
+                name: _subject.name,
+                shortName: _subject.shortName,
+                exercise: o.exercise,
+                professor: _subject.professor,
+                startTime: o.startTime.add(Duration(days: index * 28)),
+                endTime: o.endTime.add(Duration(days: index * 28)));
+          });
+          break;
+      }
+    }
   }
 
   @override
@@ -89,10 +181,13 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Widget _buildForm() {
-    return Form(
-      key: _formKey,
-      child: ListView(
-        children: _getListView(),
+    return WillPopScope(
+      onWillPop: _onWillPop,
+      child: Form(
+        key: _formKey,
+        child: ListView(
+          children: _getListView(),
+        ),
       ),
     );
   }
@@ -101,14 +196,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     List<Widget> widgets = [];
     widgets.add(_getSubjectForm());
     widgets.add(Text("Vorkommen", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),));
-    if(!_newSubject()) {
-      for (Occurrence occurrence in _subject.occurrences) {
-        widgets.add(OccurrenceForm(occurrence: occurrence,));
-      }
-    } else {
-      for (int i = 0; i < _newOccurrenceCounter; i++) {
-        widgets.add(OccurrenceForm());
-      }
+    for (Occurrence occurrence in _subject.occurrences) {
+      widgets.add(OccurrenceForm(occurrence: occurrence,));
     }
     widgets.add(_getAddOccurrenceButton());
     return widgets;
@@ -130,8 +219,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                   hintText: "Name",
                   labelText: "Name der Veranstaltung"
                 ),
-                initialValue: _newSubject() ? null : _subject.name,
+                initialValue: _subject.name,
                 validator: _validateName,
+                onSaved: _saveName,
               ),
             ),
             Container(
@@ -141,8 +231,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                     hintText: "Kürzel",
                     labelText: "Kürzel"
                 ),
-                initialValue: _newSubject() ? null : _subject.shortName,
+                initialValue: _subject.shortName,
                 validator: _validateShortName,
+                onSaved: _saveShortName,
               ),
             )
           ],
@@ -152,17 +243,19 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
               hintText: "Professor",
               labelText: "Name des Professors"
           ),
-          initialValue: _newSubject() ? null : _subject.professor,
+          initialValue: _subject.professor,
           validator: _validateProfessor,
+          onSaved: _saveProfessor,
         ),
         TextFormField(
           decoration: InputDecoration(
               hintText: "Notiz",
               labelText: "Allgemeine Notiz",
           ),
-          initialValue: _newSubject() ? null : _subject.generalNote,
+          initialValue: _subject.generalNote,
           maxLines: null,
           keyboardType: TextInputType.multiline,
+          onSaved: _saveGeneralNote,
         ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 12.0),

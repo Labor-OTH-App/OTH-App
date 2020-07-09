@@ -16,7 +16,7 @@ class Occurrence {
     this.room = data["room"];
     this.startTime = DateTime.parse(data["startTime"]);
     this.endTime = DateTime.parse(data["endTime"]);
-    this.repetition = _enumDecode(RepetitionEnumMap, data["repetition"]);
+    this.repetition = enumDecode(RepetitionEnumMap, data["repetition"]);
     this.timetableOccurrences = data["timetableOccurrences"].map<TimetableOccurrence>((event) => TimetableOccurrence.fromJson(event)).toList();
   }
 
@@ -30,7 +30,7 @@ class Occurrence {
     "timetableOccurrences" : timetableOccurrences.map((e) => e.toMap()).toList(),
   };
 
-  static T _enumDecode<T>(
+  static T enumDecode<T>(
       Map<T, dynamic> enumValues,
       dynamic source, {
         T unknownValue,
