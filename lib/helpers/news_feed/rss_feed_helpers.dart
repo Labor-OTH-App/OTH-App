@@ -40,6 +40,7 @@ class RssFeedHelpers {
     if (contentElements.isNotEmpty) {
       content = contentElements.first.text;
     }
+
     String link = xml.findElements('link').single.text;
     String dateRss = xml.findElements('pubDate').single.text;
 

@@ -126,7 +126,7 @@ class _FacultyListState extends State<FacultyList> {
               onChanged: (allSelected) => _handleAllSelected(allSelected),
               title: const Text('Alle auswählen'),
             );
-          } else if(!["BAU", "ASG"].contains(_faculties[index - 1].identifier)) {
+          } else if(!["ASG"].contains(_faculties[index - 1].identifier)) {
             return CheckboxListTile(
               activeColor: Theme
                   .of(context)
