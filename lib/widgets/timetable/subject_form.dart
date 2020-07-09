@@ -17,6 +17,10 @@ class SubjectForm extends StatefulWidget {
 class _SubjectFormState extends State<SubjectForm> {
 
   static const DEFAULT_COLORS = [Color(0xCCCC99), Color(0xF0D700), Color(0xF37623), Color(0xD13D3D), Color(0x660066), Color(0x45A9A9), Color(0x006633), Color(0x4A78D3)];
+  static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
+  static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
+  static const BORDER_RADIUS = 8.0;
+  static const TEXT_FIELD_HEIGHT = 38.0;
   Color _selectedColor;
   bool _colorNotSet = false;
   Subject _subject;
@@ -28,6 +32,21 @@ class _SubjectFormState extends State<SubjectForm> {
     _subject = widget.subject;
     if(_subject.color != null)
       _selectedColor = _subject.color;
+  }
+
+  InputDecoration _getInputDecoration(String hintText) {
+    return InputDecoration(
+        hintText: hintText,
+        contentPadding: const EdgeInsets.only(left: 4.0, top: 10, bottom: 12.0),
+        border: InputBorder.none,
+    );
+  }
+
+  BoxDecoration _getBoxDecoration() {
+    return BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS))
+    );
   }
 
   void _selectColor(Color color) {
@@ -82,73 +101,104 @@ class _SubjectFormState extends State<SubjectForm> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("Allgemeine Infos", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Container(
+      decoration: BoxDecoration(
+          color: BACKGROUND_COLOR,
+          borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 2,
+              spreadRadius: 0,
+            )
+          ]
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: MediaQuery.of(context).size.width - 132,
-              child: TextFormField(
-                decoration: InputDecoration(
-                    hintText: "Name",
-                    labelText: "Name der Veranstaltung"
-                ),
-                initialValue: _subject.name,
-                validator: _validateName,
-                onSaved: _saveName,
+            Padding(
+              padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+              child: Text("Allgemeine Infos", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    width: MediaQuery.of(context).size.width - 132,
+                    height: TEXT_FIELD_HEIGHT,
+                    decoration: _getBoxDecoration(),
+                    child: TextFormField(
+                      decoration: _getInputDecoration("Name"),
+                      initialValue: _subject.name,
+                      validator: _validateName,
+                      onSaved: _saveName,
+                    ),
+                  ),
+                  Container(
+                    width: 75,
+                    height: TEXT_FIELD_HEIGHT,
+                    decoration: _getBoxDecoration(),
+                    child: TextFormField(
+                      decoration: _getInputDecoration("Kürzel"),
+                      initialValue: _subject.shortName,
+                      validator: _validateShortName,
+                      onSaved: _saveShortName,
+                    ),
+                  )
+                ],
               ),
             ),
-            Container(
-              width: 80,
-              child: TextFormField(
-                decoration: InputDecoration(
-                    hintText: "Kürzel",
-                    labelText: "Kürzel"
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Container(
+                height: TEXT_FIELD_HEIGHT,
+                decoration: _getBoxDecoration(),
+                child: TextFormField(
+                  decoration: _getInputDecoration("Professor"),
+                  initialValue: _subject.professor,
+                  validator: _validateProfessorAndColor,
+                  onSaved: _saveProfessor,
                 ),
-                initialValue: _subject.shortName,
-                validator: _validateShortName,
-                onSaved: _saveShortName,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Container(
+                height: TEXT_FIELD_HEIGHT * 3,
+                decoration: _getBoxDecoration(),
+                child: TextFormField(
+                  decoration: _getInputDecoration("Informationen"),
+                  initialValue: _subject.generalNote,
+                  maxLines: null,
+                  keyboardType: TextInputType.multiline,
+                  onSaved: _saveGeneralNote,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Container(
+                height: TEXT_FIELD_HEIGHT * 1.5,
+                decoration: _getBoxDecoration(),
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 4.0),
+                      child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : TEXT_COLOR),),
+                    ),
+                    _getColors(context),
+                  ],
+                ),
               ),
             )
           ],
         ),
-        TextFormField(
-          decoration: InputDecoration(
-              hintText: "Professor",
-              labelText: "Name des Professors"
-          ),
-          initialValue: _subject.professor,
-          validator: _validateProfessorAndColor,
-          onSaved: _saveProfessor,
-        ),
-        TextFormField(
-          decoration: InputDecoration(
-            hintText: "Notiz",
-            labelText: "Allgemeine Notiz",
-          ),
-          initialValue: _subject.generalNote,
-          maxLines: null,
-          keyboardType: TextInputType.multiline,
-          onSaved: _saveGeneralNote,
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0, bottom: 6.0),
-                child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : Colors.black),),
-              ),
-              _getColors(context),
-            ],
-          ),
-        )
-      ],
+      ),
     );
   }
 
@@ -172,7 +222,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Widget _getColorContainer(Color color, BuildContext context) {
-    double size = (MediaQuery.of(context).size.width - 32) / 8;
+    double size = (MediaQuery.of(context).size.width - 93) / 8;
     return InkWell(
       onTap: () => _selectColor(color),
       child: Container(
@@ -186,8 +236,8 @@ class _SubjectFormState extends State<SubjectForm> {
                 color: color,
                 borderRadius: BorderRadius.all(Radius.circular((size - 10) / 2)),
                 border: color == _selectedColor ? Border.all(
-                    color: Colors.black,
-                    width: 3.0
+                    color: TEXT_COLOR,
+                    width: 2.0
                 ) : const Border()
             ),
           ),
