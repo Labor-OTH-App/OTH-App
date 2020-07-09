@@ -287,7 +287,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/graduate_cap.png",
                               "STUNDENPLAN",
-                              () => {} // Navigator.pushNamed(context, TimetableScreen.routeName),
+                              () => Navigator.pushNamed(context, TimetableScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/office_desk.png",
