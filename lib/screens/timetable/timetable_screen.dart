@@ -24,6 +24,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   static const TIME_SLOT_HEIGHT = 80.0;
   static const BREAK_SLOT_HEIGHT = 4.0;
   static const TITLE_FONT_SIZE = 18.0;
+  static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
+  static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
   double _timeSlotWidth;
   PageController _pageViewController;
   DateTime _today;
@@ -96,6 +98,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
   bool _occurrenceDateIsInWeek(DateTime startTime) {
     return startTime.isBefore(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 18, 45).add(Duration(days: 5))) &&
     startTime.isAfter(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 8, 15));
+  }
+
+  Color _getTimeSlotColor(int index) {
+    return index % 2 == 0 ? DARKER_COLOR : LIGHTER_COLOR;
   }
 
   @override
@@ -306,15 +312,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
                   .timetableOccurrences) {
                 if (_occurrenceDateIsInWeek(timetableOccurrence.startTime) &&
                     timetableOccurrence.startTime.weekday == index + 1 &&
-                    timetableOccurrence.startTime.hour.toString() ==
-                        START_TIMES[numberOfClass]
-                            .split(":")
-                            .first) {
+                    timetableOccurrence.startTime.hour.toString() == START_TIMES[numberOfClass].split(":").first) {
                   return Container(
                     width: _timeSlotWidth,
-                    color: index % 2 == 0
-                        ? Color.fromRGBO(224, 224, 224, 1)
-                        : Color.fromRGBO(242, 242, 242, 1),
+                    color: _getTimeSlotColor(index),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 1.0),
                       child: Container(
@@ -348,14 +349,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
         }
         return Container(
           width: _timeSlotWidth,
-          color: index % 2 == 0 ? Color.fromRGBO(224, 224, 224, 1) : Color.fromRGBO(242, 242, 242, 1),
+          color: _getTimeSlotColor(index),
         );
       }));
     } else {
       slots.addAll(List.generate(6, (index) {
         return Container(
           width: _timeSlotWidth,
-          color: index % 2 == 0 ? Color.fromRGBO(224, 224, 224, 1) : Color.fromRGBO(242, 242, 242, 1),
+          color: _getTimeSlotColor(index),
         );
       }));
     }
@@ -365,7 +366,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Widget _getLectureTime(int index) {
     return Container(
       width: _timeSlotWidth,
-      color: Color.fromRGBO(242, 242, 242, 1),
+      color: LIGHTER_COLOR,
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Column(
