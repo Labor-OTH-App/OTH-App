@@ -12,7 +12,7 @@ description: A new Flutter application.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 
-version: 1.1.0
+version: 1.1.1
 
 environment:
   sdk: ">=2.1.0 <3.0.0"
@@ -73,9 +73,12 @@ flutter:
     - assets/images/othr_logo.png
     - assets/images/studv_logo.png
     - assets/icons/enter.png
-    - assets/icons/calendar.png
-    - assets/icons/mensa.png
-    - assets/icons/news.png
+    - assets/icons/nav_menu/calendar.png
+    - assets/icons/nav_menu/mensa.png
+    - assets/icons/nav_menu/news.png
+    - assets/icons/nav_menu/graduate_cap.png
+    - assets/icons/nav_menu/office_desk.png
+    - assets/icons/nav_menu/work_briefcase.png
     - assets/icons/mensaplan_ingredients/pig.png
     - assets/icons/mensaplan_ingredients/chicken.png
     - assets/icons/mensaplan_ingredients/cow.png
