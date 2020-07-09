@@ -50,6 +50,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if(_formKey.currentState.validate()) {
       _formKey.currentState.save();
 
+      if(_subject.color == null)
+        return;
+
       _createTimetableOccurrences();
 
       await TimetableStore.instance.update(_subject);

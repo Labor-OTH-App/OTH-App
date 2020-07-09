@@ -18,6 +18,7 @@ class _SubjectFormState extends State<SubjectForm> {
 
   static const DEFAULT_COLORS = [Color(0xCCCC99), Color(0xF0D700), Color(0xF37623), Color(0xD13D3D), Color(0x660066), Color(0x45A9A9), Color(0x006633), Color(0x4A78D3)];
   Color _selectedColor;
+  bool _colorNotSet = false;
   Subject _subject;
 
   @override
@@ -57,7 +58,12 @@ class _SubjectFormState extends State<SubjectForm> {
     _subject.shortName = shortName;
   }
 
-  String _validateProfessor(String professor) {
+  String _validateProfessorAndColor(String professor) {
+    if(_selectedColor == null) {
+      setState(() {
+        _colorNotSet = true;
+      });
+    }
     if(professor == null || professor == "") {
       return "Du musst einen Professor angeben.";
     }
@@ -116,7 +122,7 @@ class _SubjectFormState extends State<SubjectForm> {
               labelText: "Name des Professors"
           ),
           initialValue: _subject.professor,
-          validator: _validateProfessor,
+          validator: _validateProfessorAndColor,
           onSaved: _saveProfessor,
         ),
         TextFormField(
@@ -136,7 +142,7 @@ class _SubjectFormState extends State<SubjectForm> {
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 8.0, bottom: 6.0),
-                child: Text("Farbe", style: TextStyle(fontSize: 16),),
+                child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : Colors.black),),
               ),
               _getColors(context),
             ],
