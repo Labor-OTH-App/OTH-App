@@ -4,7 +4,7 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/timetable/delete_subject_dialog.dart';
 
 class SubjectTile extends StatelessWidget {
-  final Subject subject;
+  final Subject _subject;
 
   static const SUBJECT_TILE_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const SUBJECT_TILE_HEIGHT = 80.0;
@@ -15,7 +15,7 @@ class SubjectTile extends StatelessWidget {
   static const DELETE_BUTTON_CONTAINER_WIDTH = 60.0;
   static const DELETE_BUTTON_WIDTH = DELETE_BUTTON_CONTAINER_WIDTH - 20;
 
-  SubjectTile(this.subject);
+  SubjectTile(this._subject);
 
   void _editSubject(Subject subject, BuildContext context) {
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: subject);
@@ -33,7 +33,7 @@ class SubjectTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => _editSubject(subject, context),
+      onTap: () => _editSubject(_subject, context),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10.0),
         child: Container(
@@ -58,7 +58,7 @@ class SubjectTile extends StatelessWidget {
                     width: COLOR_CONTAINER_WIDTH,
                     decoration: BoxDecoration(
                       border: Border.all(
-                          color: subject.color,
+                          color: _subject.color,
                           width: COLOR_CONTAINER_WIDTH / 2,
                           style: BorderStyle.solid
                       ),
@@ -75,8 +75,8 @@ class SubjectTile extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(subject.name, style: TextStyle(fontSize: NAME_FONT_SIZE),),
-                          Text(subject.professor, style: TextStyle(fontSize: PROF_FONT_SIZE),),
+                          Text(_subject.name, style: TextStyle(fontSize: NAME_FONT_SIZE),),
+                          Text(_subject.professor, style: TextStyle(fontSize: PROF_FONT_SIZE),),
                         ],
                       ),
                     ),
@@ -84,7 +84,7 @@ class SubjectTile extends StatelessWidget {
                 ],
               ),
               InkWell(
-                onTap: () => _deleteSubject(subject, context),
+                onTap: () => _deleteSubject(_subject, context),
                 child: Container(
                   width: DELETE_BUTTON_CONTAINER_WIDTH,
                   child: Center(
