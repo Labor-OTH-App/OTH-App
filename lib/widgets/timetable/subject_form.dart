@@ -102,109 +102,107 @@ class _SubjectFormState extends State<SubjectForm> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          decoration: BoxDecoration(
-              color: BACKGROUND_COLOR,
-              borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                  spreadRadius: 0,
-                )
-              ]
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
-                  child: Text("Allgemeine Infos", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        width: MediaQuery.of(context).size.width - 132,
-                        height: TEXT_FIELD_HEIGHT,
-                        decoration: _getBoxDecoration(),
-                        child: TextFormField(
-                          decoration: _getInputDecoration("Name"),
-                          initialValue: _subject.name,
-                          validator: _validateName,
-                          onSaved: _saveName,
-                        ),
+    return Padding(
+      padding: const EdgeInsets.only(right: 16.0),
+      child: Container(
+        decoration: BoxDecoration(
+            color: BACKGROUND_COLOR,
+            borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 2,
+                spreadRadius: 0,
+              )
+            ]
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+                child: Text("Allgemeine Infos", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: MediaQuery.of(context).size.width - 132,
+                      height: TEXT_FIELD_HEIGHT,
+                      decoration: _getBoxDecoration(),
+                      child: TextFormField(
+                        decoration: _getInputDecoration("Name"),
+                        initialValue: _subject.name,
+                        validator: _validateName,
+                        onSaved: _saveName,
                       ),
-                      Container(
-                        width: 75,
-                        height: TEXT_FIELD_HEIGHT,
-                        decoration: _getBoxDecoration(),
-                        child: TextFormField(
-                          decoration: _getInputDecoration("Kürzel"),
-                          initialValue: _subject.shortName,
-                          validator: _validateShortName,
-                          onSaved: _saveShortName,
-                        ),
-                      )
+                    ),
+                    Container(
+                      width: 75,
+                      height: TEXT_FIELD_HEIGHT,
+                      decoration: _getBoxDecoration(),
+                      child: TextFormField(
+                        decoration: _getInputDecoration("Kürzel"),
+                        initialValue: _subject.shortName,
+                        validator: _validateShortName,
+                        onSaved: _saveShortName,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Container(
+                  height: TEXT_FIELD_HEIGHT,
+                  decoration: _getBoxDecoration(),
+                  child: TextFormField(
+                    decoration: _getInputDecoration("Professor"),
+                    initialValue: _subject.professor,
+                    validator: _validateProfessorAndColor,
+                    onSaved: _saveProfessor,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Container(
+                  height: TEXT_FIELD_HEIGHT * 3,
+                  decoration: _getBoxDecoration(),
+                  child: TextFormField(
+                    decoration: _getInputDecoration("Informationen"),
+                    initialValue: _subject.generalNote,
+                    maxLines: null,
+                    keyboardType: TextInputType.multiline,
+                    onSaved: _saveGeneralNote,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Container(
+                  height: TEXT_FIELD_HEIGHT * 1.5,
+                  decoration: _getBoxDecoration(),
+                  child: Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 4.0),
+                        child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : TEXT_COLOR),),
+                      ),
+                      _getColors(context),
                     ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Container(
-                    height: TEXT_FIELD_HEIGHT,
-                    decoration: _getBoxDecoration(),
-                    child: TextFormField(
-                      decoration: _getInputDecoration("Professor"),
-                      initialValue: _subject.professor,
-                      validator: _validateProfessorAndColor,
-                      onSaved: _saveProfessor,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Container(
-                    height: TEXT_FIELD_HEIGHT * 3,
-                    decoration: _getBoxDecoration(),
-                    child: TextFormField(
-                      decoration: _getInputDecoration("Informationen"),
-                      initialValue: _subject.generalNote,
-                      maxLines: null,
-                      keyboardType: TextInputType.multiline,
-                      onSaved: _saveGeneralNote,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Container(
-                    height: TEXT_FIELD_HEIGHT * 1.5,
-                    decoration: _getBoxDecoration(),
-                    child: Row(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 4.0),
-                          child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : TEXT_COLOR),),
-                        ),
-                        _getColors(context),
-                      ],
-                    ),
-                  ),
-                )
-              ],
-            ),
+              )
+            ],
           ),
         ),
-        SizedBox(height: 16.0,)
-      ],
+      ),
     );
   }
 

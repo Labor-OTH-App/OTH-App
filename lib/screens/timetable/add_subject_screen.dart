@@ -20,6 +20,8 @@ class AddSubjectScreen extends StatefulWidget {
 class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   final _formKey = GlobalKey<FormState>();
+  List<GlobalKey<FormState>> _occurrenceKeys = [GlobalKey<FormState>()];
+  List<int> _ignores = [];
   Subject _subject;
 
   @override
@@ -29,6 +31,10 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       _subject = ModalRoute.of(context).settings.arguments;
       if(_subject == null)
         _subject = Subject(id: Uuid().v1(), name: "", shortName: "", professor: "", generalNote: "", occurrences: [Occurrence(id: Uuid().v1())]);
+      else {
+        for(int i = 1; i < _subject.occurrences.length; i++)
+          _occurrenceKeys.add(GlobalKey<FormState>());
+      }
     }
   }
 
@@ -40,14 +46,20 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return true;
   }
 
+  void _onDelete(int index) {
+    _ignores.add(index);
+  }
+
   void _addOccurrence() {
-   setState(() {
-     _subject.occurrences.add(Occurrence(id: Uuid().v1()));
-   });
+    _occurrenceKeys.add(GlobalKey<FormState>());
+    setState(() {
+      _subject.occurrences.add(Occurrence(id: Uuid().v1()));
+    });
   }
 
   void _saveSubject() async {
-    if(_formKey.currentState.validate()) {
+
+    if(_formKey.currentState.validate() && _validateOccurrences()) {
       _formKey.currentState.save();
 
       if(_subject.color == null)
@@ -59,6 +71,20 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
       Navigator.of(context).pop();
     }
+  }
+
+  bool _validateOccurrences() {
+    for(int i = 0; i < _occurrenceKeys.length; i++) {
+      if(_ignores.contains(i))
+        _subject.occurrences.removeAt(i);
+      else if(_occurrenceKeys[i].currentState.validate()) {
+        _occurrenceKeys[i].currentState.save();
+        continue;
+      } else {
+        return false;
+      }
+    }
+    return true;
   }
 
   void _createTimetableOccurrences() {
@@ -124,7 +150,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0.0),
+        padding: const EdgeInsets.fromLTRB(16.0, 16.0, 0.0, 0.0),
         child: _buildForm(),
       ),
       floatingActionButton: _getFAB(),
@@ -153,10 +179,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     List<Widget> widgets = [];
     widgets.add(SubjectForm(subject: _subject));
     for (int i = 0; i < _subject.occurrences.length; i++) {
-      if(i == 0)
-        widgets.add(OccurrenceForm(occurrence: _subject.occurrences[i], withTitle: true,));
-      else
-        widgets.add(OccurrenceForm(occurrence: _subject.occurrences[i], withTitle: false,));
+      widgets.add(OccurrenceForm(
+        occurrence: _subject.occurrences[i], onDelete: _onDelete, formKey: _occurrenceKeys[i], index: i,));
     }
     widgets.add(_getAddOccurrenceButton());
     return widgets;
@@ -166,7 +190,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return InkWell(
       onTap: _addOccurrence,
       child: Padding(
-        padding: const EdgeInsets.only(top: 2.0, bottom: 18.0),
+        padding: const EdgeInsets.symmetric(vertical: 18.0),
         child: Icon(Icons.add, size: 30,),
       ),
     );

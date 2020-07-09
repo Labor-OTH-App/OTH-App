@@ -8,9 +8,11 @@ import 'package:oth_app/widgets/timetable/repetition_selection_dialog.dart';
 class OccurrenceForm extends StatefulWidget {
 
   final Occurrence occurrence;
-  final bool withTitle;
+  final Function(int) onDelete;
+  final GlobalKey<FormState> formKey;
+  final int index;
 
-  OccurrenceForm({this.occurrence, this.withTitle});
+  OccurrenceForm({this.occurrence, this.onDelete, this.formKey, this.index});
 
   @override
   _OccurrenceFormState createState() => _OccurrenceFormState();
@@ -28,16 +30,15 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   static const DROPDOWN_ICON_SIZE = 34.0;
 
   Occurrence _occurrence;
-  bool _withTitle;
   TextEditingController _dayController;
   TextEditingController _repetitionController;
   bool _exerciseValue;
+  bool _occurrenceDeleted = false;
 
   @override
   void initState() {
     super.initState();
     _occurrence = widget.occurrence;
-    _withTitle = widget.withTitle;
     _dayController = TextEditingController(text: _newOccurrence() ? null : DAYS[_occurrence.startTime.weekday - 1]);
     _repetitionController = TextEditingController(text: _newOccurrence() ? null : REPETITION[RepetitionEnumMap[_occurrence.repetition]]);
     _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
@@ -170,131 +171,147 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          decoration: BoxDecoration(
-              color: BACKGROUND_COLOR,
-              borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                  spreadRadius: 0,
-                )
-              ]
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _withTitle ? Padding(
-                  padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
-                  child: Text("Vorkommen", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
-                ) : Container(),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 4.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      InkWell(
-                        onTap: () => _openDaySelectionDialog(DAYS.indexWhere((day) => day == _dayController.text) == -1 ? 0 : DAYS.indexWhere((day) => day == _dayController.text)),
-                        child: IgnorePointer(
-                          child: Container(
-                            width: (MediaQuery.of(context).size.width - 48) / 2,
-                            height: TEXT_FIELD_HEIGHT,
-                            decoration: _getBoxDecoration(),
-                            child: TextFormField(
-                              decoration: _getInputDecoration("Tag", dropdown: true),
-                              controller: _dayController,
-                              validator: _validateDay,
-                              onSaved: _saveDay,
-                            ),
-                          ),
-                        ),
+    return AnimatedCrossFade(
+      crossFadeState: _occurrenceDeleted ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+      duration: Duration(milliseconds: 300),
+      firstChild: Container(),
+      secondChild: Stack(
+          children: [
+            Form(
+              key: widget.formKey,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 16.0),
+                child: Column(
+                  children: [
+                    SizedBox(height: 16.0,),
+                    Container(
+                      decoration: BoxDecoration(
+                          color: BACKGROUND_COLOR,
+                          borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black12,
+                              blurRadius: 2,
+                              spreadRadius: 0,
+                            )
+                          ]
                       ),
-                      Container(
-                        width: (MediaQuery.of(context).size.width - 48) / 2,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("VL", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.normal : FontWeight.bold),),
-                            Switch(
-                              activeTrackColor: Colors.white,
-                              inactiveTrackColor: Colors.white,
-                              activeColor: Theme.of(context).primaryColor,
-                              inactiveThumbColor: Theme.of(context).primaryColor,
-                              value: _exerciseValue,
-                              onChanged: (newValue) {
-                                setState(() {
-                                  _exerciseValue = newValue;
-                                });
-                              },
+                            Padding(
+                              padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+                              child: Text("Vorkommen", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
                             ),
-                            Text("ÜB", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.bold : FontWeight.normal),),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 4.0),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  InkWell(
+                                    onTap: () => _openDaySelectionDialog(DAYS.indexWhere((day) => day == _dayController.text) == -1 ? 0 : DAYS.indexWhere((day) => day == _dayController.text)),
+                                    child: IgnorePointer(
+                                      child: Container(
+                                        width: (MediaQuery.of(context).size.width - 48) / 2,
+                                        height: TEXT_FIELD_HEIGHT,
+                                        decoration: _getBoxDecoration(),
+                                        child: TextFormField(
+                                          decoration: _getInputDecoration("Tag", dropdown: true),
+                                          controller: _dayController,
+                                          validator: _validateDay,
+                                          onSaved: _saveDay,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    width: (MediaQuery.of(context).size.width - 48) / 2,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text("VL", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.normal : FontWeight.bold),),
+                                        Switch(
+                                          activeTrackColor: Colors.white,
+                                          inactiveTrackColor: Colors.white,
+                                          activeColor: Theme.of(context).primaryColor,
+                                          inactiveThumbColor: Theme.of(context).primaryColor,
+                                          value: _exerciseValue,
+                                          onChanged: (newValue) {
+                                            setState(() {
+                                              _exerciseValue = newValue;
+                                            });
+                                          },
+                                        ),
+                                        Text("ÜB", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.bold : FontWeight.normal),),
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5.0, bottom: 8.0),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Container(
+                                      width: (MediaQuery.of(context).size.width - 62) / 3,
+                                      height: TEXT_FIELD_HEIGHT,
+                                      decoration: _getBoxDecoration(),
+                                      child: _getTimeField("Beginn", _newOccurrence() ? null : _occurrence.startTime)
+                                  ),
+                                  Container(
+                                      width: (MediaQuery.of(context).size.width - 62) / 3,
+                                      height: TEXT_FIELD_HEIGHT,
+                                      decoration: _getBoxDecoration(),
+                                      child: _getTimeField("Ende", _newOccurrence() ? null : _occurrence.endTime)
+                                  ),
+                                  Container(
+                                    width: (MediaQuery.of(context).size.width - 62) / 3,
+                                    height: TEXT_FIELD_HEIGHT,
+                                    decoration: _getBoxDecoration(),
+                                    child: TextFormField(
+                                      decoration: _getInputDecoration("Raum"),
+                                      initialValue: _newOccurrence() ? null : _occurrence.room,
+                                      validator: _validateRoom,
+                                      onSaved: _saveRoom,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            InkWell(
+                              onTap: () => _openRepetitionSelectionDialog(REPETITION.indexWhere((repetition) => repetition == _repetitionController.text) == -1 ? 1 : REPETITION.indexWhere((repetition) => repetition == _repetitionController.text)),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                                child: IgnorePointer(
+                                  child: Container(
+                                    height: TEXT_FIELD_HEIGHT,
+                                    decoration: _getBoxDecoration(),
+                                    child: TextFormField(
+                                      decoration: _getInputDecoration("Wiederholung", dropdown: true),
+                                      controller: _repetitionController,
+                                      validator: _validateRepetition,
+                                      onSaved: _saveRepetition,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 5.0, bottom: 8.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                          width: (MediaQuery.of(context).size.width - 62) / 3,
-                          height: TEXT_FIELD_HEIGHT,
-                          decoration: _getBoxDecoration(),
-                          child: _getTimeField("Beginn", _newOccurrence() ? null : _occurrence.startTime)
-                      ),
-                      Container(
-                          width: (MediaQuery.of(context).size.width - 62) / 3,
-                          height: TEXT_FIELD_HEIGHT,
-                          decoration: _getBoxDecoration(),
-                          child: _getTimeField("Ende", _newOccurrence() ? null : _occurrence.endTime)
-                      ),
-                      Container(
-                        width: (MediaQuery.of(context).size.width - 62) / 3,
-                        height: TEXT_FIELD_HEIGHT,
-                        decoration: _getBoxDecoration(),
-                        child: TextFormField(
-                          decoration: _getInputDecoration("Raum"),
-                          initialValue: _newOccurrence() ? null : _occurrence.room,
-                          validator: _validateRoom,
-                          onSaved: _saveRoom,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                InkWell(
-                  onTap: () => _openRepetitionSelectionDialog(REPETITION.indexWhere((repetition) => repetition == _repetitionController.text) == -1 ? 1 : REPETITION.indexWhere((repetition) => repetition == _repetitionController.text)),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: IgnorePointer(
-                      child: Container(
-                        height: TEXT_FIELD_HEIGHT,
-                        decoration: _getBoxDecoration(),
-                        child: TextFormField(
-                          decoration: _getInputDecoration("Wiederholung", dropdown: true),
-                          controller: _repetitionController,
-                          validator: _validateRepetition,
-                          onSaved: _saveRepetition,
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
-        SizedBox(height: 16.0,)
-      ],
+            _getDeleteButton()
+          ]
+      ),
     );
   }
 
@@ -317,6 +334,39 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       initialValue: initialDate,
       validator: hintText == "Beginn" ? _validateStartTime : _validateEndTime,
       onSaved: hintText == "Beginn" ? _saveStartTime : _saveEndTime,
+    );
+  }
+
+  Widget _getDeleteButton() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: InkWell(
+          onTap: () async {
+            setState(() {
+              _occurrenceDeleted = true;
+            });
+            await Future.delayed(Duration(milliseconds: 300), () => widget.onDelete(widget.index));
+          },
+          child: Container(
+            height: 36,
+            width: 36,
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.all(Radius.circular(18)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 2,
+                    spreadRadius: 0,
+                  )
+                ]
+            ),
+            child: Center(child: Icon(Icons.clear, color: Theme.of(context).primaryColor, size: 24,)),
+          ),
+        ),
+      ),
     );
   }
 }
