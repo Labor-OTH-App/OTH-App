@@ -24,33 +24,28 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text("Wähle den Tag"),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: MediaQuery.of(context).size.width * 0.9,
-            child: ListView.builder(
-              shrinkWrap: true,
-              primary: true,
-              itemCount: DAYS.length,
-              itemBuilder: (context, index) {
-                return RadioListTile(
-                  activeColor: Theme
-                      .of(context)
-                      .primaryColor,
-                  groupValue: _selectedDay,
-                  value: index,
-                  title: Text(DAYS[index]),
-                  onChanged: (newVal) {
-                    setState(() {
-                      _selectedDay = newVal;
-                    });
-                  },
-                );
+      content: Container(
+        width: MediaQuery.of(context).size.width * 0.9,
+        child: ListView.builder(
+          shrinkWrap: true,
+          primary: true,
+          itemCount: DAYS.length,
+          itemBuilder: (context, index) {
+            return RadioListTile(
+              activeColor: Theme
+                  .of(context)
+                  .primaryColor,
+              groupValue: _selectedDay,
+              value: index,
+              title: Text(DAYS[index]),
+              onChanged: (newVal) {
+                setState(() {
+                  _selectedDay = newVal;
+                });
               },
-            ),
-          ),
-        ],
+            );
+          },
+        ),
       ),
       actions: <Widget>[
         FlatButton(

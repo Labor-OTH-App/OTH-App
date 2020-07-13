@@ -24,33 +24,28 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text("Wähle den Zeitintervall"),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: MediaQuery.of(context).size.width * 0.9,
-            child: ListView.builder(
-              shrinkWrap: true,
-              primary: true,
-              itemCount: REPETITION.length,
-              itemBuilder: (context, index) {
-                return RadioListTile(
-                  activeColor: Theme
-                      .of(context)
-                      .primaryColor,
-                  groupValue: _selectedRepetition,
-                  value: index,
-                  title: Text(REPETITION[index]),
-                  onChanged: (newVal) {
-                    setState(() {
-                      _selectedRepetition = newVal;
-                    });
-                  },
-                );
+      content: Container(
+        width: MediaQuery.of(context).size.width * 0.9,
+        child: ListView.builder(
+          shrinkWrap: true,
+          primary: true,
+          itemCount: REPETITION.length,
+          itemBuilder: (context, index) {
+            return RadioListTile(
+              activeColor: Theme
+                  .of(context)
+                  .primaryColor,
+              groupValue: _selectedRepetition,
+              value: index,
+              title: Text(REPETITION[index]),
+              onChanged: (newVal) {
+                setState(() {
+                  _selectedRepetition = newVal;
+                });
               },
-            ),
-          ),
-        ],
+            );
+          },
+        ),
       ),
       actions: <Widget>[
         FlatButton(
