@@ -5,19 +5,17 @@ class Room {
   String name;
   String longName;
   String type;
-  List<String> equipments;
-  DateTime start;
-  DateTime end;
+  List<Equipment> equipments;
+  Time times;
 
-  Room(this.name, this.longName, this.type, this.equipments, this.start, this.end);
+  Room(this.name, this.longName, this.type, this.equipments, this.times);
 
   Room.fromJson(Map<String, dynamic> data){
     this.name = data["name"];
     this.longName = data["longName"];
     this.type = data["type"];
     this.equipments = data["equipment"].map<Equipment>((equipment)=>Equipment.fromJson(equipment)).toList();
-    this.start = Time.fromJson(data["start"]) as DateTime;
-    this.end = Time.fromJson(data["end"]) as DateTime;
+    this.times = data["times"];//Time.fromJson() as DateTime;
   }
 
   Map<String, dynamic> toMap() => {
@@ -25,7 +23,6 @@ class Room {
     "longName" : longName,
     "type" : type,
     "equipment" : equipments,
-    "start" : start.toIso8601String(),
-    "end" : end.toIso8601String(),
+    "times" : times,//start.toIso8601String(),
   };
 }
