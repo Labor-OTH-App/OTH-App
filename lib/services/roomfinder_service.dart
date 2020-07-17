@@ -14,8 +14,8 @@ class RoomFinderService {
       assert(data is List);
 
       List<Room> rooms = [];
-      for (var v in res.data) {
-        Room room = Room.fromJson(v);
+      for (var r in res.data) {
+        Room room = Room.fromJson(r);
         rooms.add(room);
       }
 
