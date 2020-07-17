@@ -9,12 +9,12 @@ class RoomFinderService {
     try {
       final res = await _baseService.get(
           APIConfig.ROOMFINDER_PATH, requestCount: requestCount);
-      final data = res.data;
+      final data = res.data["rooms"];
 
       assert(data is List);
 
       List<Room> rooms = [];
-      for (var r in res.data) {
+      for (var r in res.data["rooms"]) {
         Room room = Room.fromJson(r);
         rooms.add(room);
       }
@@ -29,7 +29,7 @@ class RoomFinderService {
     try {
       String path = APIConfig.ROOMFINDER_PATH + "/" + id;
       final res = await _baseService.get(path, requestCount: requestCount);
-      final data = res.data;
+      final data = res.data["rooms"];
 
       return Room.fromJson(data);
     } catch (error) {

@@ -8,15 +8,6 @@ class RoomItemWidget extends StatelessWidget {
 
   RoomItemWidget(this.room);
 
-  Widget method2() {
-    return Row(
-      children: <Widget>[
-        Text('You can put other Widgets here'),
-        room.equipments.map((item) async => Text(item)).toList(),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -31,20 +22,22 @@ class RoomItemWidget extends StatelessWidget {
                   title: Text(
                     "Raumart: " + room.type + "\n" + "Ausstattung: " + room.equipments.join(', '),
                     style: const TextStyle(
-                      color: Colors.black,
+                      color: Colors.black54,
                     ),
                   ),
                   subtitle: Text(
-                    DateFormat.yMMMEd("de_DE").format(feedItem.date).toString(),
+                    //todo
+                    //if no time available - "frei" or "nicht verfügbar"
+                    DateFormat.yMMMEd("de_DE").format(room.times.start).toString() +
+                        DateFormat.yMMMEd("de_DE").format(room.times.end).toString(),
                     textAlign: TextAlign.right,
-                    maxLines: 3,
+                    maxLines: 5,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.black54,
+                        fontSize: 20,
+                        color: Colors.black,
                         fontWeight: FontWeight.normal),
                   ),
-                  onTap: () => _openFeedItem(context),
                 ),
               ],
             ),
