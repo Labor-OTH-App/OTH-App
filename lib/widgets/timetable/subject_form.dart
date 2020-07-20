@@ -23,6 +23,7 @@ class _SubjectFormState extends State<SubjectForm> {
   static const TEXT_FIELD_HEIGHT = 38.0;
   Color _selectedColor;
   bool _colorNotSet = false;
+  bool _error = false;
   Subject _subject;
 
   @override
@@ -36,10 +37,13 @@ class _SubjectFormState extends State<SubjectForm> {
 
   InputDecoration _getInputDecoration(String hintText) {
     return InputDecoration(
-        hintText: hintText,
-        contentPadding: const EdgeInsets.only(left: 4.0, top: 10, bottom: 12.0),
-        border: InputBorder.none,
-        hintStyle: TextStyle(color: TEXT_COLOR)
+      hintText: hintText,
+      errorMaxLines: 1,
+      errorText: "Null",
+      errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
+      contentPadding: const EdgeInsets.only(left: 4.0, top: 12, bottom: 7.0),
+      border: InputBorder.none,
+      hintStyle: TextStyle(color: _error ? Colors.red : TEXT_COLOR),
     );
   }
 
@@ -58,6 +62,9 @@ class _SubjectFormState extends State<SubjectForm> {
 
   String _validateName(String name) {
     if(name == null || name == "") {
+      setState(() {
+        _error = true;
+      });
       return "Du musst den Namen der Veranstaltung angeben.";
     }
     return null;
@@ -69,6 +76,9 @@ class _SubjectFormState extends State<SubjectForm> {
 
   String _validateShortName(String shortName) {
     if(shortName == null || shortName == "") {
+      setState(() {
+        _error = true;
+      });
       return "Du musst ein Kürzel angeben.";
     }
     return null;
@@ -83,8 +93,15 @@ class _SubjectFormState extends State<SubjectForm> {
       setState(() {
         _colorNotSet = true;
       });
+    } else {
+      setState(() {
+        _colorNotSet = false;
+      });
     }
     if(professor == null || professor == "") {
+      setState(() {
+        _error = true;
+      });
       return "Du musst einen Professor angeben.";
     }
     return null;
