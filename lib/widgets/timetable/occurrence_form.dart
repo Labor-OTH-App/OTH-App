@@ -1,9 +1,9 @@
-import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/widgets/timetable/day_selection_dialog.dart';
 import 'package:oth_app/widgets/timetable/repetition_selection_dialog.dart';
+import 'package:oth_app/widgets/timetable/time_selection_dialog.dart';
 
 class OccurrenceForm extends StatefulWidget {
 
@@ -32,8 +32,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   Occurrence _occurrence;
   TextEditingController _dayController;
   TextEditingController _repetitionController;
+  TextEditingController _startTimeController;
+  TextEditingController _endTimeController;
   bool _exerciseValue;
   bool _occurrenceDeleted = false;
+  bool _error = false;
+  DateTime _startTime;
+  DateTime _endTime;
 
   @override
   void initState() {
@@ -41,17 +46,24 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     _occurrence = widget.occurrence;
     _dayController = TextEditingController(text: _newOccurrence() ? null : DAYS[_occurrence.startTime.weekday - 1]);
     _repetitionController = TextEditingController(text: _newOccurrence() ? null : REPETITION[RepetitionEnumMap[_occurrence.repetition]]);
+    _startTime = _occurrence.startTime;
+    _endTime = _occurrence.endTime;
+    _startTimeController = TextEditingController(text: _newOccurrence() ? null : DateFormat("HH:mm").format(_startTime));
+    _endTimeController = TextEditingController(text: _newOccurrence() ? null : DateFormat("HH:mm").format(_endTime));
     _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
   }
 
   InputDecoration _getInputDecoration(String hintText, {bool dropdown = false}) {
     return InputDecoration(
       hintText: hintText,
-      contentPadding: const EdgeInsets.only(left: 4.0, top: 10, bottom: 12.0),
+      errorMaxLines: 1,
+      errorText: "Null",
+      errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
+      contentPadding: const EdgeInsets.only(left: 4.0, top: 12, bottom: 7.0),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: TEXT_COLOR),
+      hintStyle: TextStyle(color: _error ? Colors.red : TEXT_COLOR),
       suffixIcon: dropdown ? Padding(
-        padding: const EdgeInsets.only(top: 4.0),
+        padding: const EdgeInsets.only(top: 6.0),
         child: Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: DROPDOWN_COLOR,),
       ) : null,
     );
@@ -70,6 +82,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   String _validateDay(String day) {
     if(day == null || day == "") {
+      setState(() {
+        _error = true;
+      });
       return "Du musst den Tag der Veranstaltung angeben.";
     }
     return null;
@@ -91,32 +106,41 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     }
   }
 
-  String _validateStartTime(DateTime startTime) {
-    if(startTime == null || startTime.isBefore(DateTime(startTime.year, startTime.month, startTime.day, 8, 15)) || startTime.isAfter(DateTime(startTime.year, startTime.month, startTime.day, 18, 45))) {
+  String _validateStartTime(String _) {
+    if(_startTime == null || _startTime.isBefore(DateTime(_startTime.year, _startTime.month, _startTime.day, 8, 15)) || _startTime.isAfter(DateTime(_startTime.year, _startTime.month, _startTime.day, 18, 45))) {
+      setState(() {
+        _error = true;
+      });
       return "Du musst eine reguläre Startzeit angeben.";
     }
     return null;
   }
 
-  void _saveStartTime(DateTime startTime) {
+  void _saveStartTime(String _) {
     DateTime savedStartTime = _occurrence.startTime;
-    _occurrence.startTime = DateTime(savedStartTime.year, savedStartTime.month, savedStartTime.day, startTime.hour, startTime.minute);
+    _occurrence.startTime = DateTime(savedStartTime.year, savedStartTime.month, savedStartTime.day, _startTime.hour, _startTime.minute);
   }
 
-  String _validateEndTime(DateTime endTime) {
-    if(endTime == null || endTime.isBefore(DateTime(endTime.year, endTime.month, endTime.day, 9, 45)) || endTime.isAfter(DateTime(endTime.year, endTime.month, endTime.day, 20, 15))) {
+  String _validateEndTime(String _) {
+    if(_endTime == null || _endTime.isBefore(DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45)) || _endTime.isAfter(DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 15))) {
+      setState(() {
+        _error = true;
+      });
       return "Du musst einen reguläre Endzeitpunkt angeben.";
     }
     return null;
   }
 
-  void _saveEndTime(DateTime endTime) {
+  void _saveEndTime(String _) {
     DateTime savedEndTime = _occurrence.endTime;
-    _occurrence.endTime = DateTime(savedEndTime.year, savedEndTime.month, savedEndTime.day, endTime.hour, endTime.minute);
+    _occurrence.endTime = DateTime(savedEndTime.year, savedEndTime.month, savedEndTime.day, _endTime.hour, _endTime.minute);
   }
 
   String _validateRoom(String room) {
     if(room == null || room == "") {
+      setState(() {
+        _error = true;
+      });
       return "Du musst den Raum der Veranstaltung angeben.";
     }
     return null;
@@ -128,6 +152,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   String _validateRepetition(String repetition) {
     if(repetition == null || repetition == "") {
+      setState(() {
+        _error = true;
+      });
       return "Du musst den Namen der Veranstaltung angeben.";
     }
     return null;
@@ -151,6 +178,28 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       );
       if(result != null)
         _dayController.text = DAYS[result];
+    });
+  }
+
+  void _openTimeSelectionDialog(String selectedTime, bool startTime) async {
+    FocusScope.of(context).requestFocus(new FocusNode());
+
+    await Future.delayed(Duration(milliseconds: 80), () async {
+      final result = await showDialog(
+          context: context,
+          builder: (BuildContext ctx) {
+            return TimeSelectionDialog(selectedTime: selectedTime, startTime: startTime,);
+          }
+      );
+      if(result != null) {
+        if(startTime) {
+          _startTime = result;
+          _startTimeController.text = DateFormat("HH:mm").format(_startTime);
+        } else {
+          _endTime = result;
+          _endTimeController.text = DateFormat("HH:mm").format(_endTime);
+        }
+      }
     });
   }
 
@@ -211,44 +260,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  InkWell(
-                                    onTap: () => _openDaySelectionDialog(DAYS.indexWhere((day) => day == _dayController.text) == -1 ? 0 : DAYS.indexWhere((day) => day == _dayController.text)),
-                                    child: IgnorePointer(
-                                      child: Container(
-                                        width: (MediaQuery.of(context).size.width - 48) / 2,
-                                        height: TEXT_FIELD_HEIGHT,
-                                        decoration: _getBoxDecoration(),
-                                        child: TextFormField(
-                                          decoration: _getInputDecoration("Tag", dropdown: true),
-                                          controller: _dayController,
-                                          validator: _validateDay,
-                                          onSaved: _saveDay,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    width: (MediaQuery.of(context).size.width - 48) / 2,
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text("VL", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.normal : FontWeight.bold),),
-                                        Switch(
-                                          activeTrackColor: Colors.white,
-                                          inactiveTrackColor: Colors.white,
-                                          activeColor: Theme.of(context).primaryColor,
-                                          inactiveThumbColor: Theme.of(context).primaryColor,
-                                          value: _exerciseValue,
-                                          onChanged: (newValue) {
-                                            setState(() {
-                                              _exerciseValue = newValue;
-                                            });
-                                          },
-                                        ),
-                                        Text("ÜB", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.bold : FontWeight.normal),),
-                                      ],
-                                    ),
-                                  )
+                                  _getDayField(),
+                                  _getTypeSwitch()
                                 ],
                               ),
                             ),
@@ -257,50 +270,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Container(
-                                      width: (MediaQuery.of(context).size.width - 62) / 3,
-                                      height: TEXT_FIELD_HEIGHT,
-                                      decoration: _getBoxDecoration(),
-                                      child: _getTimeField("Beginn", _newOccurrence() ? null : _occurrence.startTime)
-                                  ),
-                                  Container(
-                                      width: (MediaQuery.of(context).size.width - 62) / 3,
-                                      height: TEXT_FIELD_HEIGHT,
-                                      decoration: _getBoxDecoration(),
-                                      child: _getTimeField("Ende", _newOccurrence() ? null : _occurrence.endTime)
-                                  ),
-                                  Container(
-                                    width: (MediaQuery.of(context).size.width - 62) / 3,
-                                    height: TEXT_FIELD_HEIGHT,
-                                    decoration: _getBoxDecoration(),
-                                    child: TextFormField(
-                                      decoration: _getInputDecoration("Raum"),
-                                      initialValue: _newOccurrence() ? null : _occurrence.room,
-                                      validator: _validateRoom,
-                                      onSaved: _saveRoom,
-                                    ),
-                                  ),
+                                  _getStartTimeField(),
+                                  _getEndTimeField(),
+                                  _getRoomField(),
                                 ],
                               ),
                             ),
-                            InkWell(
-                              onTap: () => _openRepetitionSelectionDialog(REPETITION.indexWhere((repetition) => repetition == _repetitionController.text) == -1 ? 1 : REPETITION.indexWhere((repetition) => repetition == _repetitionController.text)),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 8.0),
-                                child: IgnorePointer(
-                                  child: Container(
-                                    height: TEXT_FIELD_HEIGHT,
-                                    decoration: _getBoxDecoration(),
-                                    child: TextFormField(
-                                      decoration: _getInputDecoration("Wiederholung", dropdown: true),
-                                      controller: _repetitionController,
-                                      validator: _validateRepetition,
-                                      onSaved: _saveRepetition,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
+                            _getRepetitionField(),
                           ],
                         ),
                       ),
@@ -315,25 +291,117 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
   }
 
-  Widget _getTimeField(String hintText, DateTime initialDate) {
-    final format = DateFormat("HH:mm");
-    return DateTimeField(
-      format: format,
-      resetIcon: null,
-      onShowPicker: (context, currentValue) async {
-        final time = await showTimePicker(
-          context: context,
-          initialTime: TimeOfDay.fromDateTime(currentValue ?? DateTime.now()),
-        );
-        if(time != null)
-          return DateTimeField.convert(time);
-        else
-          return null;
-      },
-      decoration: _getInputDecoration(hintText),
-      initialValue: initialDate,
-      validator: hintText == "Beginn" ? _validateStartTime : _validateEndTime,
-      onSaved: hintText == "Beginn" ? _saveStartTime : _saveEndTime,
+  Widget _getDayField() {
+    return InkWell(
+      onTap: () => _openDaySelectionDialog(DAYS.indexWhere((day) => day == _dayController.text) == -1 ? 0 : DAYS.indexWhere((day) => day == _dayController.text)),
+      child: IgnorePointer(
+        child: Container(
+          width: (MediaQuery.of(context).size.width - 48) / 2,
+          decoration: _getBoxDecoration(),
+          child: SizedBox(
+            height: TEXT_FIELD_HEIGHT,
+            child: TextFormField(
+              decoration: _getInputDecoration("Tag", dropdown: true),
+              controller: _dayController,
+              validator: _validateDay,
+              onSaved: _saveDay,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _getTypeSwitch() {
+    return Container(
+      width: (MediaQuery.of(context).size.width - 48) / 2,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text("VL", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.normal : FontWeight.bold),),
+          Switch(
+            activeTrackColor: Colors.white,
+            inactiveTrackColor: Colors.white,
+            activeColor: Theme.of(context).primaryColor,
+            inactiveThumbColor: Theme.of(context).primaryColor,
+            value: _exerciseValue,
+            onChanged: (newValue) {
+              setState(() {
+                _exerciseValue = newValue;
+              });
+            },
+          ),
+          Text("ÜB", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.bold : FontWeight.normal),),
+        ],
+      ),
+    );
+  }
+
+  Widget _getStartTimeField() {
+    return Container(
+        width: (MediaQuery.of(context).size.width - 62) / 3,
+        height: TEXT_FIELD_HEIGHT,
+        decoration: _getBoxDecoration(),
+        child: _getTimeField("Beginn")
+    );
+  }
+
+  Widget _getEndTimeField() {
+    return Container(
+        width: (MediaQuery.of(context).size.width - 62) / 3,
+        height: TEXT_FIELD_HEIGHT,
+        decoration: _getBoxDecoration(),
+        child: _getTimeField("Ende")
+    );
+  }
+
+  Widget _getRoomField() {
+    return Container(
+      width: (MediaQuery.of(context).size.width - 62) / 3,
+      height: TEXT_FIELD_HEIGHT,
+      decoration: _getBoxDecoration(),
+      child: TextFormField(
+        decoration: _getInputDecoration("Raum"),
+        initialValue: _newOccurrence() ? null : _occurrence.room,
+        validator: _validateRoom,
+        onSaved: _saveRoom,
+      ),
+    );
+  }
+
+  Widget _getRepetitionField() {
+    return InkWell(
+      onTap: () => _openRepetitionSelectionDialog(REPETITION.indexWhere((repetition) => repetition == _repetitionController.text) == -1 ? 1 : REPETITION.indexWhere((repetition) => repetition == _repetitionController.text)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: IgnorePointer(
+          child: Container(
+            height: TEXT_FIELD_HEIGHT,
+            decoration: _getBoxDecoration(),
+            child: TextFormField(
+              decoration: _getInputDecoration("Wiederholung", dropdown: true),
+              controller: _repetitionController,
+              validator: _validateRepetition,
+              onSaved: _saveRepetition,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _getTimeField(String hintText) {
+    bool startTime = hintText == "Beginn";
+    return InkWell(
+      onTap: () => _openTimeSelectionDialog(startTime ? (_startTimeController.text == "" ? "08:15" : _startTimeController.text) : (_endTimeController.text == "" ? "09:45" : _endTimeController.text), startTime),
+      child: IgnorePointer(
+        child: TextFormField(
+          controller: startTime ? _startTimeController : _endTimeController,
+          decoration: _getInputDecoration(hintText),
+          validator: startTime ? _validateStartTime : _validateEndTime,
+          onSaved: startTime ? _saveStartTime : _saveEndTime,
+        ),
+      ),
     );
   }
 

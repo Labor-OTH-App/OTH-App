@@ -62,7 +62,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if(_formKey.currentState.validate() && _validateOccurrences()) {
       _formKey.currentState.save();
 
-      if(_subject.color == null)
+      if (_subject.color == null)
         return;
 
       _createTimetableOccurrences();
@@ -70,21 +70,43 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       await TimetableStore.instance.update(_subject);
       BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
       Navigator.of(context).pop();
+    } else if (_subject.occurrences.length == 0) {
+      await showDialog(
+          context: context,
+          builder: (BuildContext ctx) {
+            return AlertDialog(
+              title: Text("Vorkommen fehlt"),
+              content: Text("Du musst mindestens eine Vorlesung oder Übung hinzufügen."),
+              actions: [
+                FlatButton(
+                  child: Text("Ok"),
+                  onPressed: () => Navigator.of(context).pop(),
+                )
+              ],
+            );
+          }
+      );
+    } else {
+      _validateOccurrences();
     }
   }
 
   bool _validateOccurrences() {
     for(int i = 0; i < _occurrenceKeys.length; i++) {
-      if(_ignores.contains(i))
+      if (_ignores.contains(i) && _subject.occurrences.length > i)
         _subject.occurrences.removeAt(i);
-      else if(_occurrenceKeys[i].currentState.validate()) {
-        _occurrenceKeys[i].currentState.save();
-        continue;
-      } else {
-        return false;
+    }
+
+    bool validated = true;
+    for(int i = 0; i < _occurrenceKeys.length; i++) {
+      if (!_ignores.contains(i)) {
+        if(_occurrenceKeys[i].currentState != null && _occurrenceKeys[i].currentState.validate())
+          _occurrenceKeys[i].currentState.save();
+        else
+          validated = false;
       }
     }
-    return true;
+    return validated;
   }
 
   void _createTimetableOccurrences() {
