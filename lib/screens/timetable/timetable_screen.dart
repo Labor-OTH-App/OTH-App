@@ -312,7 +312,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
                   .timetableOccurrences) {
                 if (_occurrenceDateIsInWeek(timetableOccurrence.startTime) &&
                     timetableOccurrence.startTime.weekday == index + 1 &&
-                    timetableOccurrence.startTime.hour.toString() == START_TIMES[numberOfClass].split(":").first) {
+                    timetableOccurrence.startTime.hour <= int.parse(START_TIMES[numberOfClass].split(":").first) &&
+                    timetableOccurrence.endTime.hour >= int.parse((END_TIMES[numberOfClass].split(":").first))) {
                   return Container(
                     width: _timeSlotWidth,
                     color: _getTimeSlotColor(index),
