@@ -59,9 +59,9 @@ class RoomItemWidget extends StatelessWidget {
                 padding:
                 const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
                 child: InkWell(
-                  onTap: () => _openFeedItem(context),
+                  //onTap: () => _openFeedItem(context),
                   child: Text(
-                    feedItem.title,
+                    room.name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
