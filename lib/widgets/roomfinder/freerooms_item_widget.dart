@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:oth_app/models/news_feed/feed_item.dart';
-import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:oth_app/models/roomfinder/room.dart';
 
-class FeedItemWidget extends StatelessWidget {
-  final FeedItem feedItem;
+class FreeRoomsItemWidget extends StatelessWidget {
+  final Room room;
 
-  FeedItemWidget(this.feedItem);
+  FreeRoomsItemWidget(this.room);
 
-  void _openFeedItem(BuildContext context) {
-    Navigator.pushNamed(context, FeedItemWebviewScreen.routeName,
-        arguments: feedItem);
+  void _countRooms(){
+    //todo
   }
 
   @override
@@ -25,28 +22,19 @@ class FeedItemWidget extends StatelessWidget {
             child: Column(
               children: <Widget>[
                 ListTile(
-                  title: Html(
-                    data: feedItem.description + feedItem.content,
-                    linkStyle: const TextStyle(
-                      color: Colors.black,
-                    ),
-                    onLinkTap: (link) async {
-                      {
-                        _openFeedItem(context);
-                      }
-                    },
-                  ),
                   subtitle: Text(
-                    DateFormat.yMMMEd("de_DE").format(feedItem.date).toString(),
+                    //todo
+                    //function counting rooms
+                    "10 freie Räume",
                     textAlign: TextAlign.right,
-                    maxLines: 3,
+                    maxLines: 5,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.black54,
+                        fontSize: 20,
+                        color: Colors.black,
                         fontWeight: FontWeight.normal),
                   ),
-                  onTap: () => _openFeedItem(context),
+                  trailing: Icon(Icons.arrow_right),
                 ),
               ],
             ),
@@ -68,9 +56,12 @@ class FeedItemWidget extends StatelessWidget {
                 padding:
                 const EdgeInsets.symmetric(horizontal: 22, vertical: 7),
                 child: InkWell(
-                  onTap: () => _openFeedItem(context),
+                  //onTap: () => _openFeedItem(context),
                   child: Text(
-                    feedItem.title,
+                    //todo
+                    //room.faculty
+                    "Fakultät Informatik & MatheMatik"
+                        "Gebäude K",
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(

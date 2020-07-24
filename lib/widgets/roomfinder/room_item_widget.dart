@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
-import 'package:oth_app/models/roomfinder/equipment.dart';
 
 class RoomItemWidget extends StatelessWidget {
   final Room room;
