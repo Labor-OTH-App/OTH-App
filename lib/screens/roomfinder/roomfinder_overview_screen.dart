@@ -30,7 +30,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Future _refresh() async {
-    BlocProvider.of<DataBloc>(context).add(UpdateData());
+    BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder());
     return _refreshCompleter.future;
   }
 
@@ -47,35 +47,22 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Widget _appBarView() => AppBar(
-    title: Text("News-Feed"),
-    actions: <Widget>[
-      IconButton(
-        icon: const Icon(Icons.filter_list),
-        onPressed: () {
-          showDialog(
-              context: context,
-              builder: (BuildContext ctx) {
-                return FacultyFilterDialog();
-              }
-          );
-        },
-      )
-    ],
+    title: Center(child: Text("ARBEITSRAUM"))
   );
 
   Widget _feedItemsListView() {
     return BlocBuilder(
-      bloc: BlocProvider.of<DataBloc>(context),
-      builder: (BuildContext context, DataState state) {
-        if (state is DataUninitialized) {
+      bloc: BlocProvider.of<RoomFinderBloc>(context),
+      builder: (BuildContext context, RoomFinderState state) {
+        if (state is RoomFinderUninitialized) {
           return _getLoadingContent();
-        } else if (state is DataLoading) {
+        } else if (state is RoomFinderLoading) {
           return _getLoadingContent();
-        } else if (state is DataLoaded) {
+        } else if (state is RoomFinderLoaded) {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
 
-          return _getLoadedContent(state.feedItems);
+          return _getLoadedContent(state.rooms);
         } else if (state is DataFailed) {
           return _getErrorContent();
         }
