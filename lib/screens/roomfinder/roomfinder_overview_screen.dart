@@ -8,6 +8,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:oth_app/widgets/roomfinder/freerooms_item_widget.dart';
 //import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 //import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
 
@@ -63,7 +64,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           _refreshCompleter = Completer();
 
           return _getLoadedContent(state.rooms);
-        } else if (state is DataFailed) {
+        } else if (state is RoomFinderLoadingError) {
           return _getErrorContent();
         }
 
@@ -83,10 +84,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-  Widget _getLoadedContent(List<FeedItem> feedItems) {
+  Widget _getLoadedContent(List<Room> rooms) {
     return ListView.builder(
-      itemCount: feedItems.length,
-      itemBuilder: (BuildContext context, int index) => FeedItemWidget(feedItems[index]),
+      itemCount: rooms.length,
+      itemBuilder: (BuildContext context, int index) => FreeRoomsItemWidget(rooms[index]),
     );
   }
 }
