@@ -120,6 +120,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
       content: SingleChildScrollView(
         child: Container(
           height: MediaQuery.of(context).size.height * 0.6,
+          width: MediaQuery.of(context).size.height * 0.9,
           child: ListView.builder(
             itemCount: canteens.length,
             itemBuilder: (context, index) {
