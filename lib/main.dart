@@ -5,6 +5,7 @@ import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -137,6 +138,7 @@ class OthApp extends StatelessWidget {
               SettingsScreen.routeName: (ctx) => SettingsScreen(),
               RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
               FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
+              RoomFinderOverviewScreen.routeName: (ctx) => RoomFinderOverviewScreen(),
             },
           ),
         ),
@@ -282,7 +284,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/office_desk.png",
                               "RAUMSSUCHE",
-                              () => {} // Navigator.pushNamed(context, RoomfinderScreen.routeName),
+                              () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/work_briefcase.png",

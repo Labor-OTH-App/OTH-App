@@ -48,7 +48,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Widget _appBarView() => AppBar(
-    title: Center(child: Text("ARBEITSRAUM"))
+    title: Center(child: Text("RAUMSUCHE"))
   );
 
   Widget _feedItemsListView() {
