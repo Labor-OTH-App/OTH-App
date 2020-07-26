@@ -25,7 +25,7 @@ class FreeRoomsItemWidget extends StatelessWidget {
                   subtitle: Text(
                     //todo
                     //function counting rooms
-                    "10 freie Räume",
+                    room.name,
                     textAlign: TextAlign.right,
                     maxLines: 5,
                     overflow: TextOverflow.ellipsis,
@@ -60,8 +60,7 @@ class FreeRoomsItemWidget extends StatelessWidget {
                   child: Text(
                     //todo
                     //room.faculty
-                    "Fakultät Informatik & MatheMatik"
-                        "Gebäude K",
+                    room.longName,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(

@@ -6,7 +6,7 @@ class Room {
   String longName;
   String type;
   List<Equipment> equipments;
-  Time times;
+  RoomTime times;
 
   Room(this.name, this.longName, this.type, this.equipments, this.times);
 

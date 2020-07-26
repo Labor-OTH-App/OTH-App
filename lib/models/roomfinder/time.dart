@@ -1,10 +1,10 @@
-class Time {
+class RoomTime {
   DateTime start;
   DateTime end;
 
-  Time(this.start, this.end);
+  RoomTime(this.start, this.end);
 
-  Time.fromJson(Map<String, dynamic> data){
+  RoomTime.fromJson(Map<String, dynamic> data){
     this.start = data["Start"];
     this.end = data["End"];
   }

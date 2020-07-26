@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
@@ -93,6 +94,8 @@ class OthApp extends StatelessWidget {
       create: (context) => DataBloc(),
       child: BlocProvider<CalendarBloc>(
         create: (context) => CalendarBloc(),
+        child: BlocProvider<RoomFinderBloc>(
+        create: (context) => RoomFinderBloc(),
         child: MultiProvider(
           providers: [
             ChangeNotifierProvider(create: (_) => Config(),),
@@ -143,6 +146,7 @@ class OthApp extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }
