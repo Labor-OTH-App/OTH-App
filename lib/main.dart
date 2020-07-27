@@ -8,6 +8,7 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
+import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
@@ -146,6 +147,7 @@ class OthApp extends StatelessWidget {
                 TimetableScreen.routeName: (ctx) => TimetableScreen(),
                 SubjectsOverviewScreen.routeName: (ctx) => SubjectsOverviewScreen(),
                 AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
+                TimetableOccurrenceScreen.routeName: (ctx) => TimetableOccurrenceScreen(),
               },
             ),
           ),

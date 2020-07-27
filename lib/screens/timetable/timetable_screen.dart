@@ -7,6 +7,7 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
+import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -102,6 +103,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Color _getTimeSlotColor(int index) {
     return index % 2 == 0 ? DARKER_COLOR : LIGHTER_COLOR;
+  }
+
+  void _openTimetableOccurrenceScreen(Subject subject, TimetableOccurrence timetableOccurrence) async {
+    Map<String, dynamic> arguments = {
+      "timetableOccurrence" : timetableOccurrence,
+      "subject" : subject
+    };
+    Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName, arguments: arguments);
   }
 
   @override
@@ -314,31 +323,34 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     timetableOccurrence.startTime.weekday == index + 1 &&
                     timetableOccurrence.startTime.hour <= int.parse(START_TIMES[numberOfClass].split(":").first) &&
                     timetableOccurrence.endTime.hour >= int.parse((END_TIMES[numberOfClass].split(":").first))) {
-                  return Container(
-                    width: _timeSlotWidth,
-                    color: _getTimeSlotColor(index),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 1.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                            color: subject.color,
-                            gradient: occurrence.exercise ? LinearGradient(
-                                colors: [subject.color, Colors.white],
-                                begin: Alignment.centerRight,
-                                end: Alignment(0.5, 0.2),
-                                tileMode: TileMode.mirror
-                            ) : null,
-                            borderRadius: const BorderRadius.all(
-                                Radius.circular(12))
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(subject.shortName,
-                              style: TextStyle(fontWeight: FontWeight.bold),),
-                            Text(occurrence.room,
-                              style: TextStyle(fontWeight: FontWeight.w500),),
-                          ],
+                  return InkWell(
+                    onTap: () => _openTimetableOccurrenceScreen(subject, timetableOccurrence),
+                    child: Container(
+                      width: _timeSlotWidth,
+                      color: _getTimeSlotColor(index),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 1.0),
+                        child: Container(
+                          decoration: BoxDecoration(
+                              color: subject.color,
+                              gradient: occurrence.exercise ? LinearGradient(
+                                  colors: [subject.color, Colors.white],
+                                  begin: Alignment.centerRight,
+                                  end: Alignment(0.5, 0.2),
+                                  tileMode: TileMode.mirror
+                              ) : null,
+                              borderRadius: const BorderRadius.all(
+                                  Radius.circular(12))
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(subject.shortName,
+                                style: TextStyle(fontWeight: FontWeight.bold),),
+                              Text(occurrence.room,
+                                style: TextStyle(fontWeight: FontWeight.w500),),
+                            ],
+                          ),
                         ),
                       ),
                     ),

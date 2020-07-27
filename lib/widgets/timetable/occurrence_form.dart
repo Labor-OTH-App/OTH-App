@@ -95,14 +95,14 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     DateTime now = DateTime.now();
     if(now.weekday - weekday < 0) {
       _occurrence.startTime =
-          now.add(Duration(days: (now.weekday - weekday).abs() - 7));
+          now.add(Duration(days: (now.weekday - weekday).abs()));
       _occurrence.endTime =
-          now.add(Duration(days: (now.weekday - weekday)));
+          now.add(Duration(days: (now.weekday - weekday).abs()));
     } else {
       _occurrence.startTime =
-          now.add(Duration(days: (now.weekday - weekday)));
+          now.subtract(Duration(days: now.weekday - weekday));
       _occurrence.endTime =
-          now.add(Duration(days: (now.weekday - weekday)));
+          now.subtract(Duration(days: now.weekday - weekday));
     }
   }
 
