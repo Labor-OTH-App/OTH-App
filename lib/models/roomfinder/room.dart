@@ -22,7 +22,7 @@ class Room {
     "name" : name,
     "longName" : longName,
     "type" : type,
-    "equipment" : equipments,
-    "times" : times,//start.toIso8601String(),
+    "equipment" : equipments.map((equipment) => equipment.toMap()).toList(),
+    "times" : times.toMap(),//start.toIso8601String(),
   };
 }

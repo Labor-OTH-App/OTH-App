@@ -9,11 +9,11 @@ class RoomFinderService {
 
   Future<List<Room>> getAllRooms({int requestCount: 0}) async {
     try {
-      final res = await _baseService.get(
+      /*final res = await _baseService.get(
           APIConfig.ROOMFINDER_PATH, requestCount: requestCount);
       final data = res.data["rooms"];
 
-      assert(data is List);
+      assert(data is List);*/
 
       //rooms
       List<Room> rooms = [];
@@ -23,22 +23,21 @@ class RoomFinderService {
       }*/
 
       //test rooms
-      int testRoomLen = 10;
 
-      foreach(testRoomLen) {
-        Room room;
-        room.name = "TestRoomName" + testRoomLen;
-        room.longName = "TestRoomLongName" + testRoomLen;
-        room.type = "TestRoomType" + testRoomLen;
-
-        Equipment eq;
-        eq.name = "EqName" + testRoomLen;
-        eq.infos = "EqInfos" + testRoomLen;
-        room.equipments.add(eq);
-
-        RoomTime time;
-        time.start = DateTime.now().add(new Duration(hours: testRoomLen));
-        time.end = DateTime.now().add(new Duration(hours: testRoomLen+1));
+      for(int testRoomLen = 0; testRoomLen<10;testRoomLen++) {
+        Room room = Room(
+            "TestRoomName" + testRoomLen.toString(),
+            "TestRoomLongName" + testRoomLen.toString(),
+            "TestRoomType" + testRoomLen.toString(),
+          [Equipment(
+              "EqName" + testRoomLen.toString(),
+              "EqInfos" + testRoomLen.toString()
+          )],
+          RoomTime(
+              DateTime.now().add(new Duration(hours: testRoomLen)),
+              DateTime.now().add(new Duration(hours: testRoomLen+1))
+          )
+        );
 
         rooms.add(room);
       }

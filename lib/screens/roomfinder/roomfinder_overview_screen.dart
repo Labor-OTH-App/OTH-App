@@ -22,6 +22,9 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   Completer<void> _refreshCompleter;
+  List<Room> _rooms;
+  List<Room> _searchedRooms; //ergebnisse der filterung hier
+  bool _searching = false; //true, wenn Eingabe vorhanden
 
   @override
   void initState() {
@@ -41,7 +44,13 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       appBar: _appBarView(),
       body: new RefreshIndicator(
         color: Theme.of(context).primaryColor,
-        child: _feedItemsListView(),
+        child: ListView(
+          primary: true,
+          children: <Widget>[
+            _roomFilter(),
+            _feedItemsListView(),
+          ],
+        ),
         onRefresh: _refresh,
       ),
     );
@@ -50,6 +59,30 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget _appBarView() => AppBar(
     title: Center(child: Text("RAUMSUCHE"))
   );
+
+  //suchfunktion nach suchbutton mit den eigenschaften der filterauswahl roomsliste (speicherung in der searchedRooms)
+  Widget _roomFilter(){
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, left: 15.0, right: 15.0),
+      child: Container( //stylen, abgerundeten Rand & Farbe siehe https://medium.com/jlouage/flutter-boxdecoration-cheat-sheet-72cedaa1ba20
+        decoration: BoxDecoration(
+          color: Colors.grey,
+          borderRadius: BorderRadius.circular(8)
+        ),
+        height: 100,
+        child: Column(
+          children: <Widget>[
+            Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
+              children: <Widget>[
+
+              ],
+            ),
+          ],
+        )
+      ),
+    );
+  }
+
 
   Widget _feedItemsListView() {
     return BlocBuilder(
@@ -63,7 +96,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
 
-          return _getLoadedContent(state.rooms);
+          _rooms = state.rooms; //locale speicherung der rooms
+          return _getLoadedContent();
         } else if (state is RoomFinderLoadingError) {
           return _getErrorContent();
         }
@@ -84,10 +118,12 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-  Widget _getLoadedContent(List<Room> rooms) {
+  Widget _getLoadedContent() {
     return ListView.builder(
-      itemCount: rooms.length,
-      itemBuilder: (BuildContext context, int index) => FreeRoomsItemWidget(rooms[index]),
+      primary: false,
+      shrinkWrap: true,
+      itemCount: _searching? _searchedRooms.length : _rooms.length,
+      itemBuilder: (BuildContext context, int index) => FreeRoomsItemWidget(_searching? _searchedRooms[index] : _rooms[index]),
     );
   }
 }
