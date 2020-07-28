@@ -60,4 +60,16 @@ class TimetableStore {
       return subject;
     }).toList();
   }
+
+  Future<Subject> get(String subjectId) async {
+    final finder = Finder(filter: Filter.matches('id', subjectId));
+    final recordSnapshot = await _timetableStore.find(
+        await _db,
+        finder: finder
+    );
+
+    if(recordSnapshot.length > 0)
+      return Subject.fromJson(recordSnapshot.first.value);
+    return null;
+  }
 }

@@ -65,7 +65,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       if (_subject.color == null)
         return;
 
-      _createTimetableOccurrences();
+      await _createTimetableOccurrences();
 
       await TimetableStore.instance.update(_subject);
       BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
@@ -109,8 +109,25 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return validated;
   }
 
-  void _createTimetableOccurrences() {
+  Future _createTimetableOccurrences() async {
+    Subject originalSubject = await TimetableStore.instance.get(_subject.id);
+
     for(Occurrence o in _subject.occurrences) {
+      if(originalSubject != null) {
+        int index = originalSubject.occurrences.indexWhere((occ) => occ.id == o.id);
+        if(index != -1) {
+          Occurrence original = originalSubject.occurrences[index];
+          if(o.startTime == original.startTime
+              && o.endTime == original.endTime
+              && o.room == original.room
+              && o.repetition == original.repetition
+              && o.exercise == original.exercise) {
+            continue;
+          } else {
+            // TODO: only update timetable occurrences instead of replacing them
+          }
+        }
+      }
       switch (o.repetition) {
         case Repetition.once:
           o.timetableOccurrences = [TimetableOccurrence(
