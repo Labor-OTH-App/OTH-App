@@ -59,7 +59,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       errorMaxLines: 1,
       errorText: "Null",
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: const EdgeInsets.only(left: 4.0, top: 12, bottom: 7.0),
+      contentPadding: dropdown ? const EdgeInsets.only(left: 4.0, top: 12, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10.0),
       border: InputBorder.none,
       hintStyle: TextStyle(color: _error ? Colors.red : TEXT_COLOR),
       suffixIcon: dropdown ? Padding(

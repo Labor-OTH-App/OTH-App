@@ -181,7 +181,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Center(child: Text('Fach hinzufügen')),
+      title: Text('Fach hinzufügen'),
+      centerTitle: true,
     );
   }
 

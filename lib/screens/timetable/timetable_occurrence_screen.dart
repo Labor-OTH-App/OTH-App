@@ -1,8 +1,10 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+import 'package:oth_app/widgets/timetable/edit_occurrence_dialog.dart';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';
@@ -15,12 +17,17 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
+  static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
   static const double COLOR_CONTAINER_WIDTH = 10;
   static const double BASIC_INFO_TILE_HEIGHT = 50;
+  static const TEXT_FIELD_HEIGHT = 38.0;
   static const double BUTTON_DIAMETER = 50;
+  static const double FONT_SIZE = 16;
+  static const BORDER_RADIUS = 8.0;
 
   TimetableOccurrence _timetableOccurrence;
   Subject _subject;
+  bool _editMode = false;
 
   void _getRouteArguments(BuildContext context) {
     Map<String, dynamic> arguments = ModalRoute.of(context).settings.arguments;
@@ -32,27 +39,83 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     return _timetableOccurrence.name + (_timetableOccurrence.exercise ? " Übung" : " Vorlesung");
   }
 
+  InputDecoration _getInputDecoration({bool multiline = false}) {
+    return InputDecoration(
+      errorMaxLines: 1,
+      errorText: "Null",
+      errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
+      contentPadding: multiline ? const EdgeInsets.only(left: 4.0, top: 8.0, bottom: 8.0) : const EdgeInsets.only(left: 4.0, top: -10.0),
+      border: InputBorder.none,
+      hintStyle: TextStyle(color: TEXT_COLOR),
+    );
+  }
+
+  BoxDecoration _getBoxDecoration() {
+    return BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS))
+    );
+  }
+
   void _deleteTimetableOccurrence() {
 
   }
 
-  void _editTimetableOccurrence() {
+  void _editTimetableOccurrence() async {
+    final result = await showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return EditOccurrenceDialog(subject: _subject,);
+        }
+    );
 
+    if(result != null) {
+      setState(() {
+        _editMode = true;
+      });
+    }
+  }
+
+  void _saveTimetableOccurrence() {
+
+  }
+
+  void _cancelEditation() {
+    setState(() {
+      _editMode = false;
+    });
+  }
+
+  Future<bool> _onPopped() async {
+    if(_editMode) {
+      setState(() {
+        _editMode = false;
+      });
+      return false;
+    } else {
+      return true;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    _getRouteArguments(context);
+    if(_timetableOccurrence == null && _subject == null)
+      _getRouteArguments(context);
 
     return Scaffold(
       appBar: _buildAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Stack(
-          children: [
-            _getTimetableOccurrenceInfos(),
-            _getTitleWidget(),
-          ],
+      body: WillPopScope(
+        onWillPop: _onPopped,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Stack(
+              children: [
+                _getTimetableOccurrenceInfos(),
+                _getTitleWidget(),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -157,13 +220,44 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       height: BASIC_INFO_TILE_HEIGHT,
       color: color,
       child: Row(
+        mainAxisSize: MainAxisSize.max,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            padding: EdgeInsets.only(left: 8.0, right: _editMode ? 4.0 : 8.0),
             child: Icon(icon, color: Theme.of(context).primaryColor),
           ),
-          Text(text)
+          _editMode
+              ? _getEditMode(text)
+              : Text(text, style: TextStyle(fontSize: FONT_SIZE),)
         ],
+      ),
+    );
+  }
+
+  Widget _getEditMode(String text, {bool multiline = false}) {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.only(right: 8.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Container(
+              constraints: BoxConstraints(
+                minHeight: TEXT_FIELD_HEIGHT,
+                maxHeight: multiline ? double.infinity : TEXT_FIELD_HEIGHT
+              ),
+              decoration: _getBoxDecoration(),
+              child: TextField(
+                maxLengthEnforced: multiline ? true : false,
+                maxLines: multiline ? null : 1,
+                keyboardType: multiline ? TextInputType.multiline : TextInputType.text,
+                controller: TextEditingController(text: text),
+                decoration: _getInputDecoration(multiline: multiline),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -182,20 +276,25 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           minHeight: BASIC_INFO_TILE_HEIGHT
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12.0),
+        padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              padding: EdgeInsets.only(left: 8.0, right: _editMode ? 4.0 : 8.0, top: _editMode ? 6.0 : 0.0),
               child: Icon(Icons.info, color: Theme.of(context).primaryColor),
             ),
-            Expanded(
+            _editMode
+                ? _getEditMode(text != _timetableOccurrence.eventNote ? "" : text, multiline: true)
+                : Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(text),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6.0),
+                    child: Text(text, style: TextStyle(fontSize: FONT_SIZE)),
+                  ),
                 ],
               ),
             )
@@ -216,20 +315,25 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           minHeight: BASIC_INFO_TILE_HEIGHT
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12.0),
+          padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                padding: EdgeInsets.only(left: 8.0, right: _editMode ? 4.0 : 8.0, top: _editMode ? 6.0 : 0.0),
                 child: Icon(Icons.comment, color: Theme.of(context).primaryColor),
               ),
-              Expanded(
+              _editMode
+                  ? _getEditMode(_subject.generalNote, multiline: true)
+                  : Expanded(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(_subject.generalNote),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6.0),
+                      child: Text(_subject.generalNote, style: TextStyle(fontSize: FONT_SIZE)),
+                    ),
                   ],
                 ),
               )
@@ -264,9 +368,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             color: LIGHTER_COLOR
         ),
         child: IconButton(
-          onPressed: _deleteTimetableOccurrence,
+          onPressed: _editMode ? _saveTimetableOccurrence : _deleteTimetableOccurrence,
           color: LIGHTER_COLOR,
-          icon: Icon(Icons.delete, color: Theme.of(context).primaryColor),
+          icon: Icon(_editMode ? Icons.check : Icons.delete, color: Theme.of(context).primaryColor),
         ),
       ),
     );
@@ -281,9 +385,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           color: LIGHTER_COLOR
       ),
       child: IconButton(
-        onPressed: _editTimetableOccurrence,
+        onPressed: _editMode ? _cancelEditation : _editTimetableOccurrence,
         color: LIGHTER_COLOR,
-        icon: Icon(Icons.edit, color: Theme.of(context).primaryColor),
+        icon: Icon(_editMode ? Icons.clear : Icons.edit, color: Theme.of(context).primaryColor),
       ),
     );
   }

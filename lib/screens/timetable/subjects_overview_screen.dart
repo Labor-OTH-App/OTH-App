@@ -35,7 +35,8 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Center(child: Text('Fächer')),
+      title: Text('Fächer'),
+      centerTitle: true,
     );
   }
 
