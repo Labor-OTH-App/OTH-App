@@ -113,6 +113,42 @@ class _TimetableScreenState extends State<TimetableScreen> {
     Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName, arguments: arguments);
   }
 
+  bool _hasNextHour(int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
+    if(currentLectureIndex < START_TIMES.length - 1) {
+      int nextStartingHour = int.parse((START_TIMES[currentLectureIndex + 1].split(":").first));
+      int nextStartingMinute = int.parse((START_TIMES[currentLectureIndex + 1].split(":").last));
+      return timetableOccurrence.endTime.hour > nextStartingHour
+          || (timetableOccurrence.endTime.hour >= nextStartingHour
+              && timetableOccurrence.endTime.minute > nextStartingMinute);
+    }
+    return false;
+  }
+
+  bool _hasPreviousHour(int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
+    if(currentLectureIndex != 0) {
+      int previousEndHour = int.parse((END_TIMES[currentLectureIndex - 1].split(":").first));
+      int previousEndingMinute = int.parse((END_TIMES[currentLectureIndex - 1].split(":").last));
+      return timetableOccurrence.startTime.hour < previousEndHour
+          || (timetableOccurrence.startTime.hour <= previousEndHour
+              && timetableOccurrence.startTime.minute < previousEndingMinute);
+    }
+    return false;
+  }
+
+  BorderRadiusGeometry _getBorderRadius(int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
+    bool hasNextHour = _hasNextHour(currentLectureIndex, timetableOccurrence);
+    bool hasPreviousHour = _hasPreviousHour(currentLectureIndex, timetableOccurrence);
+    if(hasNextHour && hasPreviousHour) {
+      return null;
+    } else if(hasNextHour) {
+      return const BorderRadius.vertical(top: Radius.circular(12.0));
+    } else if(hasPreviousHour) {
+      return const BorderRadius.vertical(bottom: Radius.circular(12.0));
+    } else {
+      return const BorderRadius.all(Radius.circular(12));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -313,34 +349,34 @@ class _TimetableScreenState extends State<TimetableScreen> {
     List<Widget> slots = [];
     slots.add(_getLectureTime(numberOfClass));
     if(_subjects != null && _subjects.length > 0) {
-      slots.addAll(List.generate(6, (index) {
+      slots.addAll(List.generate(6, (weekday) {
         for(Subject subject in _subjects) {
           for(Occurrence occurrence in subject.occurrences) {
             if(occurrence.timetableOccurrences != null) {
-              for (TimetableOccurrence timetableOccurrence in occurrence
-                  .timetableOccurrences) {
+              for (TimetableOccurrence timetableOccurrence in occurrence.timetableOccurrences) {
                 if (_occurrenceDateIsInWeek(timetableOccurrence.startTime) &&
-                    timetableOccurrence.startTime.weekday == index + 1 &&
+                    timetableOccurrence.startTime.weekday == weekday + 1 &&
                     timetableOccurrence.startTime.hour <= int.parse(START_TIMES[numberOfClass].split(":").first) &&
                     timetableOccurrence.endTime.hour >= int.parse((END_TIMES[numberOfClass].split(":").first))) {
+
+                  BorderRadiusGeometry borderRadius = _getBorderRadius(numberOfClass, timetableOccurrence);
+
                   return InkWell(
                     onTap: () => _openTimetableOccurrenceScreen(subject, timetableOccurrence),
                     child: Container(
                       width: _timeSlotWidth,
-                      color: _getTimeSlotColor(index),
+                      color: _getTimeSlotColor(weekday),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 1.0),
+                        padding: const EdgeInsets.symmetric(vertical: 1.0, horizontal: 1.0),
                         child: Container(
                           decoration: BoxDecoration(
-                              color: subject.color,
-                              gradient: occurrence.exercise ? LinearGradient(
-                                  colors: [subject.color, Colors.white],
-                                  begin: Alignment.centerRight,
-                                  end: Alignment(0.5, 0.2),
-                                  tileMode: TileMode.mirror
+                              color: occurrence.exercise ? Colors.white : subject.color,
+                              border: occurrence.exercise ? Border.all(
+                                  color: subject.color,
+                                  width: 5.0,
+                                  style: BorderStyle.solid
                               ) : null,
-                              borderRadius: const BorderRadius.all(
-                                  Radius.circular(12))
+                              borderRadius: borderRadius
                           ),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -362,7 +398,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         }
         return Container(
           width: _timeSlotWidth,
-          color: _getTimeSlotColor(index),
+          color: _getTimeSlotColor(weekday),
         );
       }));
     } else {
