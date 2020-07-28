@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_event.dart';
+import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
-import 'package:oth_app/widgets/timetable/delete_subject_dialog.dart';
+import 'package:oth_app/widgets/oth_delete_dialog.dart';
 
 class SubjectTile extends StatelessWidget {
   final Subject _subject;
@@ -25,7 +29,15 @@ class SubjectTile extends StatelessWidget {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return DeleteSubjectDialog(subject: subject);
+          return OthDeleteDialog(
+            title: "Fach löschen",
+            contentText: "Willst du das Fach ${subject.name} wirklich löschen? Es werden dadurch auch alle Vorlesungen/Übungen dieses Faches gelöscht.",
+            onDelete: () async {
+              await TimetableStore.instance.delete(subject);
+              BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+              Navigator.of(context).pop();
+            },
+          );
         }
     );
   }

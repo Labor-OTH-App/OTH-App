@@ -6,8 +6,10 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
+import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/edit_occurrence_dialog.dart';
 
@@ -74,8 +76,25 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     );
   }
 
-  void _deleteTimetableOccurrence() {
-
+  void _deleteTimetableOccurrence() async {
+    await showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return OthDeleteDialog(
+            title: "Serienelement löschen",
+            contentText: "Willst du das Serienelement wirklich löschen?",
+            onDelete: () async {
+              for(Occurrence o in _subject.occurrences) {
+                o.timetableOccurrences.removeWhere((element) => element.id == _timetableOccurrence.id);
+              }
+              await TimetableStore.instance.update(_subject);
+              BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+              Navigator.of(context).pop();
+            },
+          );
+        }
+    );
+    Navigator.of(context).pop();
   }
 
   void _editTimetableOccurrence() async {
