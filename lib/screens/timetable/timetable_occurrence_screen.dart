@@ -9,6 +9,7 @@ import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/edit_occurrence_dialog.dart';
@@ -89,12 +90,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               }
               await TimetableStore.instance.update(_subject);
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-              Navigator.of(context).pop();
+              Navigator.of(context).popUntil(ModalRoute.withName(TimetableScreen.routeName));
             },
           );
         }
     );
-    Navigator.of(context).pop();
   }
 
   void _editTimetableOccurrence() async {
