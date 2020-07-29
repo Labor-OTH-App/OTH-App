@@ -25,6 +25,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   static const LECTURE_DURATION = Duration(hours: 1, minutes: 30);
   static const TIME_SLOT_HEIGHT = 80.0;
   static const BREAK_SLOT_HEIGHT = 4.0;
+  static const LECTURE_PADDING = 1.0;
   static const TITLE_FONT_SIZE = 18.0;
   static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
@@ -153,10 +154,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return false;
   }
 
-  BorderRadiusGeometry _getBorderRadius(int currentLectureIndex, TimetableOccurrence occ) {
-    bool hasNextHour = _hasNextHour(currentLectureIndex, occ);
-    bool hasPreviousHour = _hasPreviousHour(currentLectureIndex, occ);
-
+  BorderRadiusGeometry _getBorderRadius(bool hasNextHour, bool hasPreviousHour) {
     if(hasNextHour && hasPreviousHour) {
       return null;
     } else if(hasNextHour) {
@@ -168,7 +166,19 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
   }
 
-  List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
+  EdgeInsetsGeometry _calculatePadding(bool hasNextHour, bool hasPreviousHour) {
+    if(hasNextHour && hasPreviousHour) {
+      return const EdgeInsets.symmetric(horizontal: LECTURE_PADDING);
+    } else if(hasNextHour) {
+      return const EdgeInsets.fromLTRB(LECTURE_PADDING, LECTURE_PADDING, LECTURE_PADDING, 0.0);
+    } else if(hasPreviousHour) {
+      return const EdgeInsets.fromLTRB(LECTURE_PADDING, 0.0, LECTURE_PADDING, LECTURE_PADDING);
+    } else {
+      return const EdgeInsets.all(LECTURE_PADDING);
+    }
+  }
+
+  List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence, bool hasNextHour, bool hasPreviousHour ) {
     DateTime occurrenceStart = timetableOccurrence.startTime;
     DateTime occurrenceEnd = timetableOccurrence.endTime;
 
@@ -177,19 +187,65 @@ class _TimetableScreenState extends State<TimetableScreen> {
     DateTime lectureStartTime = DateTime(occurrenceStart.year, occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
     DateTime lectureEndTime = lectureStartTime.add(LECTURE_DURATION);
 
+    List<double> heights;
     if(occurrenceStart.isAfter(lectureStartTime) && occurrenceEnd.isBefore(lectureEndTime)) {
       double containerHeightBefore = (occurrenceStart.difference(lectureStartTime).inMinutes / 90) * TIME_SLOT_HEIGHT;
       double containerHeightAfter = (lectureEndTime.difference(occurrenceEnd).inMinutes / 90) * TIME_SLOT_HEIGHT;
-      return [containerHeightBefore, TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter - 2, containerHeightAfter];
+      heights = [containerHeightBefore, TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter, containerHeightAfter];
     } else if(occurrenceStart.isAfter(lectureStartTime)) {
-      double lectureHeight = (lectureEndTime.difference(occurrenceStart).inMinutes / 90) * TIME_SLOT_HEIGHT - 2;
-      return [TIME_SLOT_HEIGHT - 2 - lectureHeight, lectureHeight, 0.0];
+      double lectureHeight = (lectureEndTime.difference(occurrenceStart).inMinutes / 90) * TIME_SLOT_HEIGHT;
+      heights = [TIME_SLOT_HEIGHT - lectureHeight, lectureHeight, 0.0];
     } else if(occurrenceEnd.isBefore(lectureEndTime)) {
-      double lectureHeight = (occurrenceEnd.difference(lectureStartTime).inMinutes / 90) * TIME_SLOT_HEIGHT - 2;
-      return [0.0, lectureHeight, TIME_SLOT_HEIGHT - 2 - lectureHeight];
+      double lectureHeight = (occurrenceEnd.difference(lectureStartTime).inMinutes / 90) * TIME_SLOT_HEIGHT;
+      heights = [0.0, lectureHeight, TIME_SLOT_HEIGHT - lectureHeight];
+    } else {
+      heights = [0.0, TIME_SLOT_HEIGHT, 0.0];
     }
-    return [0.0, TIME_SLOT_HEIGHT - 2, 0.0];
 
+    if(hasNextHour && hasPreviousHour) {
+      return heights;
+    } else if(hasNextHour || hasPreviousHour) {
+      heights[1] -= LECTURE_PADDING;
+      return heights;
+    } else {
+      heights[1] -= LECTURE_PADDING * 2;
+      return heights;
+    }
+  }
+
+  BoxBorder _calculateBorder(Color color, bool hasNextHour, bool hasPreviousHour) {
+    // TODO: rounded borders on only specific sides not possible -> find workaround
+    if(hasNextHour && hasPreviousHour) {
+      return Border.symmetric(
+        horizontal: BorderSide(
+          color: color,
+          width: 5.0,
+          style: BorderStyle.solid
+        ),
+      );
+    } else if(hasNextHour) {
+      BorderSide borderSide = BorderSide(
+          color: color,
+          width: 5.0,
+          style: BorderStyle.solid
+      );
+      // TODO: change
+      return Border.fromBorderSide(borderSide);
+    } else if(hasPreviousHour) {
+      BorderSide borderSide = BorderSide(
+          color: color,
+          width: 5.0,
+          style: BorderStyle.solid
+      );
+      // TODO: change
+      return Border.fromBorderSide(borderSide);
+    } else {
+      return Border.all(
+          color: color,
+          width: 5.0,
+          style: BorderStyle.solid
+      );
+    }
   }
 
   @override
@@ -373,34 +429,62 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _buildLectures(BuildContext context, int numberOfClass) {
     return Column(
-      children: [
-        Container(
-          height: BREAK_SLOT_HEIGHT,
-          color: Colors.white,
-        ),
-        SizedBox(
-          height: TIME_SLOT_HEIGHT,
-          child: Row(
-            children: _getTimeSlots(numberOfClass),
-          ),
-        ),
-      ],
+      children: _getbreaksAndLectures(numberOfClass),
     );
   }
 
-  List<Widget> _getTimeSlots(int numberOfClass) {
-    List<Widget> slots = [];
-    slots.add(_getLectureTime(numberOfClass));
+  List<Widget> _getbreaksAndLectures(int numberOfClass) {
+    List<Widget> breaks = [];
+    List<Widget> lectures = [];
+    lectures.add(_getLectureTime(numberOfClass));
+    breaks.add(Container(
+      width: _timeSlotWidth,
+      color: Colors.white,
+    ));
     if(_subjects != null && _subjects.length > 0) {
-      slots.addAll(List.generate(6, (weekday) {
+      lectures.addAll(List.generate(6, (weekday) {
         for(Subject subject in _subjects) {
           for(Occurrence occurrence in subject.occurrences) {
             if(occurrence.timetableOccurrences != null) {
               for (TimetableOccurrence timetableOccurrence in occurrence.timetableOccurrences) {
                 if (_occurrenceIsInTimeSlot(weekday, numberOfClass, timetableOccurrence)) {
 
-                  BorderRadiusGeometry borderRadius = _getBorderRadius(numberOfClass, timetableOccurrence);
-                  List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence);
+                  bool hasNextHour = _hasNextHour(numberOfClass, timetableOccurrence);
+                  bool hasPreviousHour = _hasPreviousHour(numberOfClass, timetableOccurrence);
+
+                  BorderRadiusGeometry borderRadius = _getBorderRadius(hasNextHour, hasPreviousHour);
+                  EdgeInsetsGeometry padding = _calculatePadding(hasNextHour, hasPreviousHour);
+                  List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence, hasNextHour, hasPreviousHour);
+
+                  BoxBorder border;
+                  if(timetableOccurrence.exercise)
+                    border = _calculateBorder(subject.color, hasNextHour, hasPreviousHour);
+
+                  Color _breakColor = Colors.white;
+                  if(hasPreviousHour) {
+                    _breakColor = subject.color;
+                    breaks.add(Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
+                      child: Container(
+                        width: _timeSlotWidth - LECTURE_PADDING * 2,
+                        decoration: BoxDecoration(
+                            color: occurrence.exercise ? Colors.white : _breakColor,
+                            border: occurrence.exercise ? Border.symmetric(
+                              horizontal: BorderSide(
+                                  color: _breakColor,
+                                  width: 5.0,
+                                  style: BorderStyle.solid
+                              ),
+                            ) : null,
+                        ),
+                      ),
+                    ));
+                  } else {
+                    breaks.add(Container(
+                      width: _timeSlotWidth,
+                      color: Colors.white,
+                    ));
+                  }
 
                   return Column(
                     children: [
@@ -415,16 +499,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
                           width: _timeSlotWidth,
                           color: _getTimeSlotColor(weekday),
                           child: Padding(
-                            padding: const EdgeInsets.all(1.0),
+                            padding: padding,
                             child: Container(
                               height: heights[1],
                               decoration: BoxDecoration(
                                   color: occurrence.exercise ? Colors.white : subject.color,
-                                  border: occurrence.exercise ? Border.all(
-                                      color: subject.color,
-                                      width: heights[1] < 10 ? heights[1] / 2 : 5.0,
-                                      style: BorderStyle.solid
-                                  ) : null,
+                                  border: border,
                                   borderRadius: borderRadius
                               ),
                               child: heights[1] >= 36 ? Column(
@@ -459,20 +539,46 @@ class _TimetableScreenState extends State<TimetableScreen> {
             }
           }
         }
+
+        breaks.add(Container(
+          width: _timeSlotWidth,
+          color: Colors.white,
+        ));
+
         return Container(
           width: _timeSlotWidth,
           color: _getTimeSlotColor(weekday),
         );
       }));
     } else {
-      slots.addAll(List.generate(6, (index) {
+      breaks.addAll(List.generate(6, (index) {
+        return Container(
+          width: _timeSlotWidth,
+          color: Colors.white,
+        );
+      }));
+
+      lectures.addAll(List.generate(6, (index) {
         return Container(
           width: _timeSlotWidth,
           color: _getTimeSlotColor(index),
         );
       }));
     }
-    return slots;
+    return [
+      SizedBox(
+        height: BREAK_SLOT_HEIGHT,
+        child: Row(
+          children: breaks,
+        ),
+      ),
+      SizedBox(
+        height: TIME_SLOT_HEIGHT,
+        child: Row(
+          children: lectures,
+        ),
+      ),
+    ];
   }
 
   Widget _getLectureTime(int index) {
