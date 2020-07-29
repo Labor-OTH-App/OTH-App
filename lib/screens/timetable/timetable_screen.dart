@@ -22,6 +22,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   static const MONTHS = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
   static const START_TIMES = ["8:15", "10:00", "11:45", "13:30", "15:15", "17:00", "18:45"];
   static const END_TIMES = ["9:45", "11:30", "13:15", "15:00", "16:45", "18:30", "20:15"];
+  static const LECTURE_DURATION = Duration(hours: 1, minutes: 30);
   static const TIME_SLOT_HEIGHT = 80.0;
   static const BREAK_SLOT_HEIGHT = 4.0;
   static const TITLE_FONT_SIZE = 18.0;
@@ -101,6 +102,23 @@ class _TimetableScreenState extends State<TimetableScreen> {
     startTime.isAfter(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 8, 15));
   }
 
+  bool _occurrenceIsInTimeSlot(int weekday, int timeSlotNr, TimetableOccurrence occ) {
+    if(_occurrenceDateIsInWeek(occ.startTime) && occ.startTime.weekday == weekday + 1 ) {
+
+      int startingHourOfTimeslot = int.parse(START_TIMES[timeSlotNr].split(":").first);
+      int startingMinuteOfTimeslot = int.parse(START_TIMES[timeSlotNr].split(":").last);
+      DateTime lectureStartTime = DateTime(occ.startTime.year, occ.startTime.month, occ.startTime.day, startingHourOfTimeslot, startingMinuteOfTimeslot);
+      DateTime lectureEndTime = lectureStartTime.add(LECTURE_DURATION);
+
+      bool _startIsInTimeslot = occ.startTime.compareTo(lectureStartTime) >= 0 && occ.startTime.compareTo(lectureEndTime) < 0;
+      bool _endIsInTimeslot = occ.endTime.compareTo(lectureStartTime) > 0 && occ.endTime.compareTo(lectureEndTime) <= 0;
+      bool _timeslotIsInBetween = occ.startTime.compareTo(lectureStartTime) < 0 && occ.endTime.compareTo(lectureEndTime) > 0;
+
+      return _startIsInTimeslot || _endIsInTimeslot || _timeslotIsInBetween;
+    }
+    return false;
+  }
+
   Color _getTimeSlotColor(int index) {
     return index % 2 == 0 ? DARKER_COLOR : LIGHTER_COLOR;
   }
@@ -135,9 +153,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return false;
   }
 
-  BorderRadiusGeometry _getBorderRadius(int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
-    bool hasNextHour = _hasNextHour(currentLectureIndex, timetableOccurrence);
-    bool hasPreviousHour = _hasPreviousHour(currentLectureIndex, timetableOccurrence);
+  BorderRadiusGeometry _getBorderRadius(int currentLectureIndex, TimetableOccurrence occ) {
+    bool hasNextHour = _hasNextHour(currentLectureIndex, occ);
+    bool hasPreviousHour = _hasPreviousHour(currentLectureIndex, occ);
+
     if(hasNextHour && hasPreviousHour) {
       return null;
     } else if(hasNextHour) {
@@ -147,6 +166,30 @@ class _TimetableScreenState extends State<TimetableScreen> {
     } else {
       return const BorderRadius.all(Radius.circular(12));
     }
+  }
+
+  List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
+    DateTime occurrenceStart = timetableOccurrence.startTime;
+    DateTime occurrenceEnd = timetableOccurrence.endTime;
+
+    int startHour = int.parse((START_TIMES[currentLectureIndex].split(":").first));
+    int startMinute = int.parse((START_TIMES[currentLectureIndex].split(":").last));
+    DateTime lectureStartTime = DateTime(occurrenceStart.year, occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
+    DateTime lectureEndTime = lectureStartTime.add(LECTURE_DURATION);
+
+    if(occurrenceStart.isAfter(lectureStartTime) && occurrenceEnd.isBefore(lectureEndTime)) {
+      double containerHeightBefore = (occurrenceStart.difference(lectureStartTime).inMinutes / 90) * TIME_SLOT_HEIGHT;
+      double containerHeightAfter = (lectureEndTime.difference(occurrenceEnd).inMinutes / 90) * TIME_SLOT_HEIGHT;
+      return [containerHeightBefore, TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter - 2, containerHeightAfter];
+    } else if(occurrenceStart.isAfter(lectureStartTime)) {
+      double lectureHeight = (lectureEndTime.difference(occurrenceStart).inMinutes / 90) * TIME_SLOT_HEIGHT - 2;
+      return [TIME_SLOT_HEIGHT - 2 - lectureHeight, lectureHeight, 0.0];
+    } else if(occurrenceEnd.isBefore(lectureEndTime)) {
+      double lectureHeight = (occurrenceEnd.difference(lectureStartTime).inMinutes / 90) * TIME_SLOT_HEIGHT - 2;
+      return [0.0, lectureHeight, TIME_SLOT_HEIGHT - 2 - lectureHeight];
+    }
+    return [0.0, TIME_SLOT_HEIGHT - 2, 0.0];
+
   }
 
   @override
@@ -354,42 +397,62 @@ class _TimetableScreenState extends State<TimetableScreen> {
           for(Occurrence occurrence in subject.occurrences) {
             if(occurrence.timetableOccurrences != null) {
               for (TimetableOccurrence timetableOccurrence in occurrence.timetableOccurrences) {
-                if (_occurrenceDateIsInWeek(timetableOccurrence.startTime) &&
-                    timetableOccurrence.startTime.weekday == weekday + 1 &&
-                    timetableOccurrence.startTime.hour <= int.parse(START_TIMES[numberOfClass].split(":").first) &&
-                    timetableOccurrence.endTime.hour >= int.parse((END_TIMES[numberOfClass].split(":").first))) {
+                if (_occurrenceIsInTimeSlot(weekday, numberOfClass, timetableOccurrence)) {
 
                   BorderRadiusGeometry borderRadius = _getBorderRadius(numberOfClass, timetableOccurrence);
+                  List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence);
 
-                  return InkWell(
-                    onTap: () => _openTimetableOccurrenceScreen(subject, timetableOccurrence),
-                    child: Container(
-                      width: _timeSlotWidth,
-                      color: _getTimeSlotColor(weekday),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 1.0, horizontal: 1.0),
+                  return Column(
+                    children: [
+                      Container(
+                        width: _timeSlotWidth,
+                        height: heights[0],
+                        color: _getTimeSlotColor(weekday),
+                      ),
+                      InkWell(
+                        onTap: () => _openTimetableOccurrenceScreen(subject, timetableOccurrence),
                         child: Container(
-                          decoration: BoxDecoration(
-                              color: occurrence.exercise ? Colors.white : subject.color,
-                              border: occurrence.exercise ? Border.all(
-                                  color: subject.color,
-                                  width: 5.0,
-                                  style: BorderStyle.solid
-                              ) : null,
-                              borderRadius: borderRadius
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(subject.shortName,
-                                style: TextStyle(fontWeight: FontWeight.bold),),
-                              Text(occurrence.room,
-                                style: TextStyle(fontWeight: FontWeight.w500),),
-                            ],
+                          width: _timeSlotWidth,
+                          color: _getTimeSlotColor(weekday),
+                          child: Padding(
+                            padding: const EdgeInsets.all(1.0),
+                            child: Container(
+                              height: heights[1],
+                              decoration: BoxDecoration(
+                                  color: occurrence.exercise ? Colors.white : subject.color,
+                                  border: occurrence.exercise ? Border.all(
+                                      color: subject.color,
+                                      width: heights[1] < 10 ? heights[1] / 2 : 5.0,
+                                      style: BorderStyle.solid
+                                  ) : null,
+                                  borderRadius: borderRadius
+                              ),
+                              child: heights[1] >= 36 ? Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Expanded(
+                                    child: Align(
+                                      alignment: Alignment.bottomCenter,
+                                      child: Text(subject.shortName,
+                                        style: TextStyle(fontWeight: FontWeight.bold),),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text(occurrence.room,
+                                      style: TextStyle(fontWeight: FontWeight.w500),),
+                                  ),
+                                ],
+                              ) : Container(),
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                      Container(
+                        width: _timeSlotWidth,
+                        height: heights[2],
+                        color: _getTimeSlotColor(weekday),
+                      ),
+                    ],
                   );
                 }
               }
