@@ -9,6 +9,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_dropdown_filter_widget.dart';
+import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_item_widget.dart';
 //import 'package:oth_app/widgets/roomfinder/freerooms_dropdown_filter_widget.dart';
 //import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
@@ -29,6 +30,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   bool _searching = false; //true, wenn Eingabe vorhanden
   List<String> _roomTypeFilter = ['Keine Auswahl', 'Hörsaal', 'ZIP-Pool', 'Labor'];
   List<String> _equipmentFilter = ['Keine Auswahl', 'Beamer', 'Drucker'];
+  DateTime selectedDate = DateTime.now();
 
   @override
   void initState() {
@@ -51,7 +53,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         child: ListView(
           primary: true,
           children: <Widget>[
-            _roomFilter(),
+            //_roomFilter(),
+            FreeRoomsFilter(),
             _feedItemsListView(),
           ],
         ),
@@ -89,6 +92,12 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
               Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
+                  Text("${selectedDate.toLocal()}".split(' ')[0]),
+                  SizedBox(height: 20.0,),
+                  RaisedButton(
+                    onPressed: () => _selectDate(context),
+                    child: Text('Select date'),
+                  ),
                   //_dropDown("Tag", _roomTypeFilter),
                   //_dropDown("Beginn", _equipmentFilter),
                   //_dropDown("Ende", _equipmentFilter)
@@ -151,6 +160,18 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       itemBuilder: (BuildContext context, int index) => FreeRoomsItemWidget(
           _searching ? _searchedRooms[index] : _rooms[index]),
     );
+  }
+
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime picked = await showDatePicker(
+        context: context,
+        initialDate: selectedDate,
+        firstDate: DateTime(2015, 8),
+        lastDate: DateTime(2101));
+    if (picked != null && picked != selectedDate)
+      setState(() {
+        selectedDate = picked;
+      });
   }
 
 }
