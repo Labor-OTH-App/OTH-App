@@ -42,6 +42,7 @@ class _FreeRoomsFilter extends State<FreeRoomsDropDownFilter> {
             style: TextStyle(color: Colors.black12),
             onChanged: (String newValue) {
               setState(() {
+                //FocusScope.of(context).unfocus();
                 widget.dropdownValue = newValue;
               });
             },
