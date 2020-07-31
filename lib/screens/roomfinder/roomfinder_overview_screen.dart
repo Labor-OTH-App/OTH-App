@@ -27,7 +27,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   List<Room> _rooms;
   List<Room> _searchedRooms; //ergebnisse der filterung hier
   bool _searching = false; //true, wenn Eingabe vorhanden
-  String dropdownValue = null;
   List<String> _roomTypeFilter = ['Keine Auswahl', 'Hörsaal', 'ZIP-Pool', 'Labor'];
   List<String> _equipmentFilter = ['Keine Auswahl', 'Beamer', 'Drucker'];
 

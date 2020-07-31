@@ -9,15 +9,13 @@ class FreeRoomsDropDownFilter extends StatefulWidget {
   FreeRoomsDropDownFilter(this._startvalue, this._filterItems);
 
   @override
-  _FreeRoomsFilter createState() => _FreeRoomsFilter();
+  _FreeRoomsDropDownFilter createState() => _FreeRoomsDropDownFilter();
 }
 
-class _FreeRoomsFilter extends State<FreeRoomsDropDownFilter> {
-
+class _FreeRoomsDropDownFilter extends State<FreeRoomsDropDownFilter> {
 
   @override
   Widget build(BuildContext context) {
-
     return Container(
         width: 170.0,
         height: 35,
@@ -63,9 +61,4 @@ class _FreeRoomsFilter extends State<FreeRoomsDropDownFilter> {
     );
   }
 
-
-
-  void _countRooms() {
-    //todo
-  }
 }
