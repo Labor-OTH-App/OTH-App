@@ -33,8 +33,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             children: <Widget>[
               Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
                 children: <Widget>[
-                  _dropDown("Raumart", widget._roomTypeFilter),
-                  _dropDown("Ausstattung", widget._equipmentFilter),
+                  _dropDown(widget._roomTypeFilter),
+                  _dropDown(widget._equipmentFilter),
                 ],
               ),
             ],
@@ -43,36 +43,41 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
-  Widget _dropDown(String _startValue, List<String> _filterItems){
-    String dropdownValue = _startValue;
-    return DropdownButton<String>(
-      value: dropdownValue,
-      icon: Icon(Icons.arrow_downward),
-      iconSize: 24,
-      elevation: 16,
-      style: TextStyle(color: Colors.black12),
-      underline: Container(
-        height: 2,
-        color: Colors.black12,
-      ),
-      onChanged: (String newValue) {
-        setState(() {
-          dropdownValue = newValue;
-          if(_startValue =='Raumart'){
-            widget._selectedRoomType = dropdownValue;
-          }
-          else if (_startValue == 'Ausstattung'){
-            widget._selectedEquipment = dropdownValue;
-          }
-        });
-      },
-      items: _filterItems
-          .map<DropdownMenuItem<String>>((String value) {
-        return DropdownMenuItem<String>(
-          value: value,
-          child: Text(value),
-        );
-      }).toList(),
+  Widget _dropDown(List<String> _filterItems) {
+    String dropdownValue;
+    return Padding(
+        padding: const EdgeInsets.only(top: 15, left: 15.0, right: 15.0),
+        child: Container(
+            width: 150.0,
+            height: 35,
+            decoration: BoxDecoration(
+                color: Colors.grey[100],
+                borderRadius: BorderRadius.circular(8)),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton(
+                value: dropdownValue,
+                icon: Padding(
+                  padding: const EdgeInsets.only(left: 8.0, right: 2.0),
+                  child: Icon(Icons.keyboard_arrow_down),
+                ),
+                iconSize: 30,
+                elevation: 16,
+                style: TextStyle(color: Colors.black12),
+                onChanged: (String newValue) {
+                  setState(() {
+                    dropdownValue = newValue;
+                  });
+                },
+                items:
+                _filterItems.map<DropdownMenuItem<String>>((String value) {
+                  return DropdownMenuItem<String>(
+                    value: value,
+                    child: Text(value),
+                  );
+                }).toList(),
+              ),
+            )
+        )
     );
   }
 

@@ -27,6 +27,13 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   List<Room> _searchedRooms; //ergebnisse der filterung hier
   bool _searching = false; //true, wenn Eingabe vorhanden
   String dropdownValue;
+  List<String> _roomTypeFilter = [
+    'Keine Auswahl',
+    'Hörsaal',
+    'ZIP-Pool',
+    'Labor'
+  ];
+  List<String> _equipmentFilter = ['Keine Auswahl', 'Beamer', 'Drucker'];
 
   @override
   void initState() {
@@ -62,30 +69,44 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   //suchfunktion nach suchbutton mit den eigenschaften der filterauswahl roomsliste (speicherung in der searchedRooms)
   Widget _roomFilter() {
-    List<String> _roomTypeFilter = [
-      'Keine Auswahl',
-      'Hörsaal',
-      'ZIP-Pool',
-      'Labor'
-    ];
     return Padding(
       padding: const EdgeInsets.only(top: 10, left: 15.0, right: 15.0),
       child: Container(
-          //stylen, abgerundeten Rand & Farbe siehe https://medium.com/jlouage/flutter-boxdecoration-cheat-sheet-72cedaa1ba20
-          decoration: BoxDecoration(
-              color: Colors.black26, borderRadius: BorderRadius.circular(8)),
-          height: 200,
+        //stylen, abgerundeten Rand & Farbe siehe https://medium.com/jlouage/flutter-boxdecoration-cheat-sheet-72cedaa1ba20
+        decoration: BoxDecoration(
+            color: Colors.black26, borderRadius: BorderRadius.circular(8)),
+        height: 150,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
           child: Column(
             children: <Widget>[
-              Row(
-                //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
+              Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  _dropDown(_roomTypeFilter),
-                  //_dropDown("Ausstattung", _equipmentFilter),
+                  _dropDown("Raumart", _roomTypeFilter),
+                  _dropDown("Ausstattung", _equipmentFilter)
+                ],
+              ),
+              Spacer(),
+              Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  _dropDown("Tag", _roomTypeFilter),
+                  //_dropDown("Beginn", _equipmentFilter),
+                  _dropDown("Ende", _equipmentFilter)
+                ],
+              ),
+              Spacer(),
+              Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  _dropDown("Suche", _roomTypeFilter),
                 ],
               ),
             ],
-          )),
+          ),
+        ),
+      ),
     );
   }
 
@@ -100,13 +121,11 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         } else if (state is RoomFinderLoaded) {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
-
           _rooms = state.rooms; //locale speicherung der rooms
           return _getLoadedContent();
         } else if (state is RoomFinderLoadingError) {
           return _getErrorContent();
         }
-
         return _getErrorContent();
       },
     );
@@ -136,40 +155,47 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-  Widget _dropDown(List<String> _filterItems) {
-    return Padding(
-        padding: const EdgeInsets.only(top: 15, left: 15.0, right: 15.0),
-        child: Container(
-            width: 150.0,
-            height: 35,
-            decoration: BoxDecoration(
-                color: Colors.grey[100],
-                borderRadius: BorderRadius.circular(8)),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton(
-                value: dropdownValue,
-                icon: Padding(
-                  padding: const EdgeInsets.only(left: 8.0, right: 2.0),
-                  child: Icon(Icons.keyboard_arrow_down),
-                ),
-                iconSize: 30,
-                elevation: 16,
-                style: TextStyle(color: Colors.black12),
-                onChanged: (String newValue) {
-                  setState(() {
-                    dropdownValue = newValue;
-                  });
-                },
-                items:
-                    _filterItems.map<DropdownMenuItem<String>>((String value) {
-                  return DropdownMenuItem<String>(
-                    value: value,
-                    child: Text(value),
-                  );
-                }).toList(),
+  Widget _dropDown(String _startvalue, List<String> _filterItems) {
+    return Container(
+        width: 170.0,
+        height: 35,
+        decoration: BoxDecoration(
+            color: Colors.grey[100], borderRadius: BorderRadius.circular(8)),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton(
+            hint: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                _startvalue,
+                style: TextStyle(color: Colors.grey),
               ),
-            )
-        )
-    );
+            ),
+            value: dropdownValue,
+            icon: Padding(
+              padding: const EdgeInsets.only(left: 8.0, right: 2.0),
+              child: Icon(Icons.keyboard_arrow_down),
+            ),
+            iconSize: 30,
+            elevation: 16,
+            style: TextStyle(color: Colors.black12),
+            onChanged: (String newValue) {
+              setState(() {
+                dropdownValue = newValue;
+              });
+            },
+            items: _filterItems.map((String value) {
+              return DropdownMenuItem(
+                value: value,
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    value,
+                    style: TextStyle(color: Colors.black),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ));
   }
 }
