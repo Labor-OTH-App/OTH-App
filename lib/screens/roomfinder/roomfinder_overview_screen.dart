@@ -6,14 +6,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
-import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/models/roomfinder/filter.dart';
+import 'package:oth_app/models/roomfinder/freerooms.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:oth_app/widgets/roomfinder/freerooms_dropdown_filter_widget.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_item_widget.dart';
-//import 'package:oth_app/widgets/roomfinder/freerooms_dropdown_filter_widget.dart';
-//import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
-//import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
+
 
 class RoomFinderOverviewScreen extends StatefulWidget {
   static const routeName = "/roomfinder_overview_screen";
@@ -25,17 +23,14 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Completer<void> _refreshCompleter;
-  List<Room> _rooms;
-  List<Room> _searchedRooms; //ergebnisse der filterung hier
+  List<FreeRooms> _freeRoomsItems;
+  List<FreeRooms> _searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
   bool _searching = false; //true, wenn Eingabe vorhanden
-  List<String> _roomTypeFilter = ['Keine Auswahl', 'Hörsaal', 'ZIP-Pool', 'Labor'];
-  List<String> _equipmentFilter = ['Keine Auswahl', 'Beamer', 'Drucker'];
-  DateTime selectedDate = DateTime.now();
+  Filter _selectedFilterInputs; //todo
 
   @override
   void initState() {
     _refreshCompleter = Completer<void>();
-
     super.initState();
   }
 
@@ -53,9 +48,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         child: ListView(
           primary: true,
           children: <Widget>[
-            //_roomFilter(),
-            FreeRoomsFilter(),
-            _feedItemsListView(),
+            FreeRoomsFilter(), //get from here all filter infos, give filter var
+            _freeRoomsItemsListView(),
           ],
         ),
         onRefresh: _refresh,
@@ -68,56 +62,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       centerTitle: true
   );
 
-  //suchfunktion nach suchbutton mit den eigenschaften der filterauswahl roomsliste (speicherung in der searchedRooms)
-  Widget _roomFilter() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 10, left: 15.0, right: 15.0),
-      child: Container(
-        //stylen, abgerundeten Rand & Farbe siehe https://medium.com/jlouage/flutter-boxdecoration-cheat-sheet-72cedaa1ba20
-        decoration: BoxDecoration(
-            color: Colors.black26, borderRadius: BorderRadius.circular(8)),
-        height: 150,
-        child: Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: Column(
-            children: <Widget>[
-              Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  FreeRoomsDropDownFilter("Raumart", _roomTypeFilter),
-                  FreeRoomsDropDownFilter("Ausstattung", _equipmentFilter)
-                ],
-              ),
-              Spacer(),
-              Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Text("${selectedDate.toLocal()}".split(' ')[0]),
-                  SizedBox(height: 20.0,),
-                  RaisedButton(
-                    onPressed: () => _selectDate(context),
-                    child: Text('Select date'),
-                  ),
-                  //_dropDown("Tag", _roomTypeFilter),
-                  //_dropDown("Beginn", _equipmentFilter),
-                  //_dropDown("Ende", _equipmentFilter)
-                ],
-              ),
-              Spacer(),
-              Row( //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  //_dropDown("Suche", _roomTypeFilter),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _feedItemsListView() {
+  Widget _freeRoomsItemsListView() {
     return BlocBuilder(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
       builder: (BuildContext context, RoomFinderState state) {
@@ -128,7 +73,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         } else if (state is RoomFinderLoaded) {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
-          _rooms = state.rooms; //locale speicherung der rooms
+          _freeRoomsItems = state.freeRoomsItems; //locale speicherung der rooms
           return _getLoadedContent();
         } else if (state is RoomFinderLoadingError) {
           return _getErrorContent();
@@ -136,6 +81,11 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         return _getErrorContent();
       },
     );
+  }
+
+  //todo
+  void _getSearchedRooms(){
+    //where rooms like filter -> searchedrooms are ..
   }
 
   Widget _getLoadingContent() {
@@ -156,22 +106,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     return ListView.builder(
       primary: false,
       shrinkWrap: true,
-      itemCount: _searching ? _searchedRooms.length : _rooms.length,
+      itemCount: _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
       itemBuilder: (BuildContext context, int index) => FreeRoomsItemWidget(
-          _searching ? _searchedRooms[index] : _rooms[index]),
+          _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index]),
     );
-  }
-
-  Future<void> _selectDate(BuildContext context) async {
-    final DateTime picked = await showDatePicker(
-        context: context,
-        initialDate: selectedDate,
-        firstDate: DateTime(2015, 8),
-        lastDate: DateTime(2101));
-    if (picked != null && picked != selectedDate)
-      setState(() {
-        selectedDate = picked;
-      });
   }
 
 }

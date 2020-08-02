@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/date_symbol_data_file.dart';
 import 'package:intl/intl.dart';
 
 import 'freerooms_dropdown_filter_widget.dart';
@@ -12,19 +11,14 @@ class FreeRoomsFilter extends StatefulWidget {
 }
 
 class _FreeRoomsFilter extends State<FreeRoomsFilter> {
-  List<String> _roomTypeFilter = [
-    'Keine Auswahl',
-    'Hörsaal',
-    'ZIP-Pool',
-    'Labor'
-  ];
+  List<String> _roomTypeFilter = ['Keine Auswahl', 'Hörsaal', 'ZIP-Pool', 'Labor'];
   List<String> _equipmentFilter = ['Keine Auswahl', 'Beamer', 'Drucker'];
   DateTime selectedDate = DateTime.now();
   bool _isSelectedDate = false;
-  DateFormat _dateFormat;
 
   @override
   Widget build(BuildContext context) {
+    //suchfunktion nach suchbutton mit den eigenschaften der filterauswahl roomsliste (speicherung in der searchedRooms)
     return Padding(
       padding: const EdgeInsets.only(top: 10, left: 15.0, right: 16.0),
       child: Container(
@@ -48,7 +42,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 children: <Widget>[
                   _datePickerButton(),
                   _textFormField()
-                  //_dropDown("Ende", _equipmentFilter)
                 ],
               ),
               Spacer(),
@@ -57,8 +50,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
                   _searchButton()
-                  //_flatButton()
-                  //_dropDown("Suche", _roomTypeFilter),
                 ],
               ),
             ],
@@ -99,7 +90,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                       size: 30, color: Colors.black54),
                 ),
               ],
-            )));
+            )
+        )
+    );
   }
 
   Widget _searchButton() {
@@ -125,7 +118,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   child: Icon(Icons.search, size: 20, color: Colors.white),
                 ),
               ],
-            )));
+            )
+        )
+    );
   }
 
   Widget _textFormField() {

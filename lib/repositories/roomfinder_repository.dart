@@ -1,4 +1,5 @@
 import 'package:oth_app/data/roomfinder_store.dart';
+import 'package:oth_app/models/roomfinder/freerooms.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/services/roomfinder_service.dart';
 
@@ -13,11 +14,11 @@ class RoomFinderRepository {
 
   static final RoomFinderRepository instance = RoomFinderRepository._();
 
-  Future<List<Room>> getAll() async {
-    List<Room> networkRooms = await _roomFinderService.getAllRooms();
+  Future<List<FreeRooms>> getAll() async {
+    List<FreeRooms> networkFreeRooms = await _roomFinderService.getAllFreeRooms();
 
-    await _roomFinderStore.update(networkRooms);
-    return networkRooms;
+    await _roomFinderStore.update(networkFreeRooms);
+    return networkFreeRooms;
   }
 
   Future<Room> getRoom(String id) async {

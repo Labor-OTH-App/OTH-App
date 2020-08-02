@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/models/roomfinder/freerooms.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_free_rooms_screen.dart';
 
 class FreeRoomsItemWidget extends StatelessWidget {
-  final Room room;
+  final FreeRooms freeRooms;
 
-  FreeRoomsItemWidget(this.room);
+  FreeRoomsItemWidget(this.freeRooms);
+
+  void _openFacultyFreeRooms(BuildContext context) {
+    Navigator.pushNamed(context, RoomFinderFreeRoomsScreen.routeName,
+        arguments: freeRooms);
+  }
 
   void _countRooms() {
     //todo
@@ -29,7 +34,7 @@ class FreeRoomsItemWidget extends StatelessWidget {
                   title: Text(
                     //todo
                     //function counting rooms
-                    room.longName,
+                    freeRooms.letter,
                     textAlign: TextAlign.right,
                     maxLines: 5,
                     overflow: TextOverflow.ellipsis,
@@ -61,7 +66,7 @@ class FreeRoomsItemWidget extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
                 child: InkWell(
-                  //onTap: () => _openFeedItem(context),
+                  onTap: () => _openFacultyFreeRooms(context),
                   child: Column(
                     children: <Widget>[
                       Row(
@@ -71,7 +76,7 @@ class FreeRoomsItemWidget extends StatelessWidget {
                           Text(
                             //todo
                             //room.faculty
-                            room.name,
+                            freeRooms.faculties.toString(),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -90,7 +95,7 @@ class FreeRoomsItemWidget extends StatelessWidget {
                             Text(
                               //todo
                               //room.faculty
-                              room.type,
+                              freeRooms.letter,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(

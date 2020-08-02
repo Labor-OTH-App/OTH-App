@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/models/roomfinder/freerooms.dart';
 
 abstract class RoomFinderState extends Equatable {
   const RoomFinderState();
@@ -13,14 +13,14 @@ class RoomFinderUninitialized extends RoomFinderState {}
 class RoomFinderLoading extends RoomFinderState {}
 
 class RoomFinderLoaded extends RoomFinderState {
-  final List<Room> _rooms;
+  final List<FreeRooms> _freeRoomsItems;
 
-  RoomFinderLoaded(this._rooms);
+  RoomFinderLoaded(this._freeRoomsItems);
 
-  List<Room> get rooms => _rooms;
+  List<FreeRooms> get freeRoomsItems => _freeRoomsItems;
 
   @override
-  List<Object> get props => [_rooms];
+  List<Object> get props => [_freeRoomsItems];
 }
 
 class RoomFinderLoadingError extends RoomFinderState {}
