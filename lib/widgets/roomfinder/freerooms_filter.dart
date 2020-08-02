@@ -26,12 +26,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 10, left: 15.0, right: 15.0),
+      padding: const EdgeInsets.only(top: 10, left: 15.0, right: 16.0),
       child: Container(
-        //stylen, abgerundeten Rand & Farbe siehe https://medium.com/jlouage/flutter-boxdecoration-cheat-sheet-72cedaa1ba20
         decoration: BoxDecoration(
             color: Colors.black26, borderRadius: BorderRadius.circular(8)),
-        height: 150,
+        height: 160,
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
@@ -164,7 +163,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   decoration: const InputDecoration(
                       labelText: 'Ende',
                       labelStyle:
-                      TextStyle(fontSize: 15.0, color: Colors.grey)),
+                          TextStyle(fontSize: 15.0, color: Colors.grey)),
                 ),
               ))
         ],

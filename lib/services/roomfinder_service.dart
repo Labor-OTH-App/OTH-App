@@ -24,20 +24,17 @@ class RoomFinderService {
 
       //test rooms
 
-      for(int testRoomLen = 0; testRoomLen<10;testRoomLen++) {
+      for (int testRoomLen = 0; testRoomLen < 10; testRoomLen++) {
         Room room = Room(
-            "TestRoomName" + testRoomLen.toString(),
-            "TestRoomLongName" + testRoomLen.toString(),
-            "TestRoomType" + testRoomLen.toString(),
-          [Equipment(
-              "EqName" + testRoomLen.toString(),
-              "EqInfos" + testRoomLen.toString()
-          )],
-          RoomTime(
-              DateTime.now().add(new Duration(hours: testRoomLen)),
-              DateTime.now().add(new Duration(hours: testRoomLen+1))
-          )
-        );
+            "Fakultät " + testRoomLen.toString(),
+            testRoomLen.toString() + " freie Räume",
+            "Gebäude " + testRoomLen.toString(),
+            [
+              Equipment("EqName" + testRoomLen.toString(),
+                  "EqInfos" + testRoomLen.toString())
+            ],
+            RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
+                DateTime.now().add(new Duration(hours: testRoomLen + 1))));
 
         rooms.add(room);
       }
@@ -48,7 +45,7 @@ class RoomFinderService {
     }
   }
 
-  Future<Room> getRoomsById(String id, {int requestCount : 0}) async {
+  Future<Room> getRoomsById(String id, {int requestCount: 0}) async {
     try {
       String path = APIConfig.ROOMFINDER_PATH + "/" + id;
       final res = await _baseService.get(path, requestCount: requestCount);

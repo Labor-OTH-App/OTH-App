@@ -35,7 +35,7 @@ class _FreeRoomsDropDownFilter extends State<FreeRoomsDropDownFilter> {
               child: Icon(Icons.keyboard_arrow_down),
             ),
             iconSize: 30,
-            elevation: 16,
+            elevation: 5,
             style: TextStyle(color: Colors.black),
             onChanged: (String newValue) {
               setState(() {
