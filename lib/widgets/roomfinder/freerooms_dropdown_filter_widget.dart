@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class FreeRoomsDropDownFilter extends StatefulWidget {
   String _startvalue;
@@ -32,15 +31,14 @@ class _FreeRoomsDropDownFilter extends State<FreeRoomsDropDownFilter> {
             ),
             value: widget.dropdownValue,
             icon: Padding(
-              padding: const EdgeInsets.only(left: 8.0, right: 2.0),
+              padding: const EdgeInsets.only(right: 2.0),
               child: Icon(Icons.keyboard_arrow_down),
             ),
             iconSize: 30,
             elevation: 16,
-            style: TextStyle(color: Colors.black12),
+            style: TextStyle(color: Colors.black),
             onChanged: (String newValue) {
               setState(() {
-                //FocusScope.of(context).unfocus();
                 widget.dropdownValue = newValue;
               });
             },
