@@ -21,6 +21,7 @@ class RoomFinderRepository {
     return networkFreeRooms;
   }
 
+
   Future<Room> getRoom(String id) async {
     Room room = await _roomFinderService.getRoomsById(id);
     return room;

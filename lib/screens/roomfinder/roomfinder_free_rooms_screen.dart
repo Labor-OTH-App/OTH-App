@@ -5,14 +5,11 @@ import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
 class RoomFinderFreeRoomsScreen extends StatelessWidget {
   static const routeName = "/roomfinder_free_rooms_screen";
-  final FreeRooms freeRooms;
-
-  RoomFinderFreeRoomsScreen(this.freeRooms);
-
+  FreeRooms freeRooms;
 
   @override
   Widget build(BuildContext context) {
-
+    freeRooms = ModalRoute.of(context).settings.arguments;
     return Scaffold(
       appBar: _appBarView(),
       body: ListView(
@@ -29,9 +26,10 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
     centerTitle: true
   );
 
+
   Widget _roomItemsListView() {
     //todo
-    List<Room> rooms = freeRooms.rooms as List<Room>;
+    List<Room> rooms = freeRooms.rooms as List<Room> ;
     return ListView.builder(
       primary: false,
       shrinkWrap: true,

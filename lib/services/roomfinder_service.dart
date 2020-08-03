@@ -29,7 +29,18 @@ class RoomFinderService {
         FreeRooms freeRoomsItems = FreeRooms(
           ["Fakultät " + testRoomLen.toString()],
           "Gebäude " + testRoomLen.toString(),
-          getAllRooms(),
+          [
+            Room(
+                "G00" + testRoomLen.toString(),
+                testRoomLen.toString() + " freie Räume",
+                "Gebäude " + testRoomLen.toString(),
+                [
+                  Equipment("Beamer " + testRoomLen.toString(),
+                      "Drucker, Rechner " + testRoomLen.toString())
+                ],
+                RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
+                    DateTime.now().add(new Duration(hours: testRoomLen + 1))))
+          ],
           "Location Link",
           new Filter(
               "FilterRoomName",
@@ -49,6 +60,25 @@ class RoomFinderService {
     } catch (error) {
       return Future.error(error);
     }
+  }
+
+  List<Room> _getTestRooms() {
+    List<Room> rooms = [];
+    for (int testRoomLen = 1; testRoomLen <= 10; testRoomLen++) {
+      Room room = Room(
+          "G00" + testRoomLen.toString(),
+          testRoomLen.toString() + " freie Räume",
+          "Gebäude " + testRoomLen.toString(),
+          [
+            Equipment("Beamer " + testRoomLen.toString(),
+                "Drucker, Rechner " + testRoomLen.toString())
+          ],
+          RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
+              DateTime.now().add(new Duration(hours: testRoomLen + 1))));
+
+      rooms.add(room);
+    }
+    return rooms;
   }
 
   Future<List<Room>> getAllRooms({int requestCount: 0}) async {
@@ -72,7 +102,7 @@ class RoomFinderService {
 
       for (int testRoomLen = 1; testRoomLen <= 10; testRoomLen++) {
         Room room = Room(
-            "G00 " + testRoomLen.toString(),
+            "G00" + testRoomLen.toString(),
             testRoomLen.toString() + " freie Räume",
             "Gebäude " + testRoomLen.toString(),
             [
