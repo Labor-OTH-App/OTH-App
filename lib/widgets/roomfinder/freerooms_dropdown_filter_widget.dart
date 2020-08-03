@@ -19,7 +19,7 @@ class _FreeRoomsDropDownFilter extends State<FreeRoomsDropDownFilter> {
         width: 170.0,
         height: 35,
         decoration: BoxDecoration(
-            color: Colors.grey[100], borderRadius: BorderRadius.circular(8)),
+            color: Colors.white, borderRadius: BorderRadius.circular(8)),
         child: DropdownButtonHideUnderline(
           child: DropdownButton(
             hint: Padding(

@@ -33,10 +33,10 @@ class RoomFinderService {
             Room(
                 "G00" + testRoomLen.toString(),
                 testRoomLen.toString() + " freie Räume",
-                "Gebäude " + testRoomLen.toString(),
+                "CIP-Pool " + testRoomLen.toString(),
                 [
-                  Equipment("Beamer " + testRoomLen.toString(),
-                      "Drucker, Rechner " + testRoomLen.toString())
+                  Equipment("A3 Drucker Schwarz/Weiß " + testRoomLen.toString(),
+                      "4ct for page " + testRoomLen.toString())
                 ],
                 RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
                     DateTime.now().add(new Duration(hours: testRoomLen + 1))))

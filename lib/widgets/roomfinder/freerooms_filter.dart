@@ -23,7 +23,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       padding: const EdgeInsets.only(top: 10, left: 15.0, right: 16.0),
       child: Container(
         decoration: BoxDecoration(
-            color: Colors.black26, borderRadius: BorderRadius.circular(8)),
+            color: Colors.grey, borderRadius: BorderRadius.circular(8)),
         height: 160,
         child: Padding(
           padding: const EdgeInsets.all(15.0),
@@ -66,7 +66,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             width: 170.0,
             height: 35,
             decoration: BoxDecoration(
-                color: Colors.grey[100],
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(8)),
             child: Row(
               mainAxisSize: MainAxisSize.max,
@@ -135,7 +135,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               width: 80.0,
               height: 35,
               decoration: BoxDecoration(
-                  color: Colors.grey[100],
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(8)),
               child: Padding(
                 padding: const EdgeInsets.only(left: 8.0),
@@ -150,7 +150,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               width: 80.0,
               height: 35,
               decoration: BoxDecoration(
-                  color: Colors.grey[100],
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(8)),
               child: Padding(
                 padding: const EdgeInsets.only(left: 8.0),
