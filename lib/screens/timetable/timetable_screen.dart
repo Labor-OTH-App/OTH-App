@@ -468,7 +468,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                       child: Container(
                         width: _timeSlotWidth - LECTURE_PADDING * 2,
                         decoration: BoxDecoration(
-                            color: occurrence.exercise ? Colors.white : _breakColor,
+                            color: occurrence.exercise ? _getTimeSlotColor(weekday) : _breakColor,
                             border: occurrence.exercise ? Border.symmetric(
                               horizontal: BorderSide(
                                   color: _breakColor,
@@ -503,7 +503,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                             child: Container(
                               height: heights[1],
                               decoration: BoxDecoration(
-                                  color: occurrence.exercise ? Colors.white : subject.color,
+                                  color: occurrence.exercise ? Colors.transparent : subject.color,
                                   border: border,
                                   borderRadius: borderRadius
                               ),
