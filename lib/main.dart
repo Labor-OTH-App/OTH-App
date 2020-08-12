@@ -186,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _buildNavButton(ImageIcon icon, String text, Function onPressed) {
+  Widget _buildNavButton(String iconPath, String text, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -211,7 +211,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: IconButton(
               iconSize: 65,
               color: Theme.of(context).primaryColor,
-              icon: icon,
+              icon: ImageIcon(AssetImage(iconPath)),
               onPressed: onPressed,
             ),
           ),
@@ -237,8 +237,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
-      future:
-          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done)
           return !configResultSnapshot.data
@@ -249,29 +248,48 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: Text("OTH App"),
                   ),
                   body: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: <Widget>[
-                        _buildNavButton(
-                          ImageIcon(AssetImage("assets/icons/news.png")),
-                          "NEWS-FEED",
-                          () {
-                            Navigator.pushNamed(context, RssFeedScreen.routeName);
-                          },
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            _buildNavButton(
+                             "assets/icons/nav_menu/news.png",
+                              "NEUIGKEITEN",
+                              () => Navigator.pushNamed(context, RssFeedScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              "assets/icons/nav_menu/calendar.png",
+                              "KALENDER",
+                              () => Navigator.pushNamed(context, CalendarOverviewScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              "assets/icons/nav_menu/mensa.png",
+                              "MENSA-PLAN",
+                              () => Navigator.pushNamed(context, MensaOverviewScreen.routeName),
+                            ),
+                          ],
                         ),
-                        _buildNavButton(
-                          ImageIcon(AssetImage("assets/icons/calendar.png")),
-                          "KALENDER",
-                          () {
-                            Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
-                          },
-                        ),
-                        _buildNavButton(
-                          ImageIcon(AssetImage("assets/icons/mensa.png")),
-                          "MENSA PLAN",
-                          () {
-                            Navigator.pushNamed(context, MensaOverviewScreen.routeName);
-                          },
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            _buildNavButton(
+                              "assets/icons/nav_menu/graduate_cap.png",
+                              "STUNDENPLAN",
+                              () => {} // Navigator.pushNamed(context, TimetableScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              "assets/icons/nav_menu/office_desk.png",
+                              "RAUMSSUCHE",
+                              () => {} // Navigator.pushNamed(context, RoomfinderScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              "assets/icons/nav_menu/work_briefcase.png",
+                              "JOBBÖRSE",
+                              () => {} // Navigator.pushNamed(context, JobsearchScreen.routeName),
+                            ),
+                          ],
                         ),
                       ],
                     ),
