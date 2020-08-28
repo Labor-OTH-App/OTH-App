@@ -13,7 +13,7 @@ class RoomItemWidget extends StatelessWidget {
       children: <Widget>[
         // Card with description/content and date
         Padding(
-          padding: const EdgeInsets.only(top: 35.0, left: 10.0, right: 10.0, bottom: 100.0),
+          padding: const EdgeInsets.only(top: 35.0, left: 10.0, right: 10.0),
           child: Container(
             height: 105.0,
             width: MediaQuery.of(context).size.width,
@@ -42,12 +42,18 @@ class RoomItemWidget extends StatelessWidget {
                         mainAxisSize: MainAxisSize.max,
                         children: <Widget>[
                           Text(
-                            "Ausstattung: " + room.equipments.join(', ').toString(),
+                            "Ausstattung: ",
                             style: const TextStyle(
                               fontSize: 15,
                               color: Colors.black54,
                             ),
                           ),
+                          //todo
+                          /*Column(
+                            children: <Widget>[
+                              _eqItemsListView()
+                            ],
+                          )*/
                         ],
                       ),
                       Padding(
@@ -124,6 +130,19 @@ class RoomItemWidget extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+  Widget _eqItemsListView() {
+    //todo
+    return ListView.builder(
+      primary: false,
+      shrinkWrap: true,
+      itemCount: room.equipments.length,
+      itemBuilder: (BuildContext context, int index) {
+        return ListTile(
+          title: Text('${room.equipments[index].name}'),
+        );
+      },
     );
   }
 }

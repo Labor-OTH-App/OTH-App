@@ -266,7 +266,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         context: context,
         initialDate: selectedDate,
         firstDate: DateTime(2015, 8),
-        lastDate: DateTime(2101));
+        lastDate: DateTime(2101),
+      builder: (context, child) {
+        return Theme(
+          data: ThemeData.dark(), // This will change to light theme.
+          child: child,
+        );
+      },);
     if (date != null && date != selectedDate)
       setState(() {
         selectedDate = date;
@@ -279,9 +285,12 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         context: context,
         initialTime: selectedStartTime,
         builder: (BuildContext context, Widget child) {
-          return MediaQuery(
-            data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-            child: child,
+          return Theme(
+            data: ThemeData.dark(),
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+              child: child,
+            ),
           );
         });
     if (time != null)
@@ -296,9 +305,12 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         context: context,
         initialTime: selectedEndTime,
         builder: (BuildContext context, Widget child) {
-          return MediaQuery(
-            data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-            child: child,
+          return Theme(
+            data: ThemeData.dark(),
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+              child: child,
+            ),
           );
         });
     if (time != null)
@@ -307,5 +319,4 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         _isEndTimeSelected = true;
       });
   }
-
 }

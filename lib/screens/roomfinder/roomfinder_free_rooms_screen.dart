@@ -22,7 +22,7 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
   }
 
   Widget _appBarView() => AppBar(
-      title: Text(freeRooms.faculties.join(',').toString()),
+      title: Text(freeRooms.letter), //freeRooms.faculties.join(',').toString()
     centerTitle: true
   );
 

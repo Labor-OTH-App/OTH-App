@@ -29,7 +29,7 @@ class FreeRoomsItemWidget extends StatelessWidget {
       children: <Widget>[
         // Card with description/content and date
         Padding(
-          padding: const EdgeInsets.only(top: 62.0, left: 10.0, right: 10.0),
+          padding: const EdgeInsets.only(top: 48.0, left: 10.0, right: 10.0),
           child: Container(
             height: 60.0,
             child: Card(
@@ -37,34 +37,37 @@ class FreeRoomsItemWidget extends StatelessWidget {
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
-              child: Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 20.0, right: 15.0),
-                    child: Row(
-                      children: <Widget>[
-                        Spacer(),
-                        Text(
-                          //todo
-                          //function counting rooms
-                          (int.parse(freeRooms.letter.substring(8).toString()) + 1).toString() + " freie Räume",
-                          textAlign: TextAlign.right,
-                          maxLines: 5,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              fontSize: 17,
-                              color: Colors.black,
-                              fontWeight: FontWeight.normal),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 8.0),
-                          child: Icon(Icons.arrow_forward_ios,
-                              color: Colors.black87, size: 20),
-                        ),
-                      ],
+              child: InkWell(
+                onTap: () => _openFacultyFreeRooms(context),
+                child: Column(
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 20.0, right: 15.0),
+                      child: Row(
+                        children: <Widget>[
+                          Spacer(),
+                          Text(
+                            //todo
+                            //function counting rooms
+                            (int.parse(freeRooms.letter.substring(8).toString()) + 1).toString() + " freie Räume",
+                            textAlign: TextAlign.right,
+                            maxLines: 5,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: 17,
+                                color: Colors.black,
+                                fontWeight: FontWeight.normal),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 8.0),
+                            child: Icon(Icons.arrow_forward_ios,
+                                color: Colors.black87, size: 20),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -74,7 +77,7 @@ class FreeRoomsItemWidget extends StatelessWidget {
           padding: const EdgeInsets.only(top: 5.0, left: 10.0, right: 10.0),
           child: Container(
             width: MediaQuery.of(context).size.width,
-            height: 75,
+            height: 60,
             child: Card(
               elevation: 5,
               color: Theme.of(context).primaryColor,
@@ -83,19 +86,17 @@ class FreeRoomsItemWidget extends StatelessWidget {
               ),
               child: Padding(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
-                child: InkWell(
-                  onTap: () => _openFacultyFreeRooms(context),
-                  child: Column(
-                    children: <Widget>[
-                      Row(
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                child: Column(
+                  children: <Widget>[
+                    Row(
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
                           Text(
                             //todo
                             //room.faculty
-                            freeRooms.faculties.join(', '),
+                            freeRooms.letter,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -103,28 +104,13 @@ class FreeRoomsItemWidget extends StatelessWidget {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          Icon(Icons.location_on,
-                              size: 25, color: Colors.white),
-                        ],
-                      ),
-                      Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: <Widget>[
-                            Text(
-                              //todo
-                              //room.faculty
-                              freeRooms.letter,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  fontSize: 20,
-                                  letterSpacing: 1.2,
-                                  color: Colors.white),
-                            ),
-                          ])
-                    ],
-                  ),
+                          GestureDetector(
+                            onTap: () {},
+                            child: Icon(Icons.location_on,
+                                size: 25, color: Colors.white),
+                          ),
+                        ])
+                  ],
                 ),
               ),
             ),

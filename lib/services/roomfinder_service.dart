@@ -29,26 +29,14 @@ class RoomFinderService {
         FreeRooms freeRoomsItems = FreeRooms(
           ["Fakultät " + testRoomLen.toString()],
           "Gebäude " + testRoomLen.toString(),
-          [
-            Room(
-                "G00" + testRoomLen.toString(),
-                testRoomLen.toString() + " freie Räume",
-                "CIP-Pool " + testRoomLen.toString(),
-                [
-                  Equipment("A3 Drucker Schwarz/Weiß " + testRoomLen.toString(),
-                      "4ct for page " + testRoomLen.toString())
-                ],
-                RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
-                    DateTime.now().add(new Duration(hours: testRoomLen + 1))))
-          ],
+          getAllRooms(),
           "Location Link",
           new Filter(
               "FilterRoomName",
               "FilterLongName",
               "FilterType",
               [
-                Equipment("Beamer " + testRoomLen.toString(),
-                    "Drucker, Rechner " + testRoomLen.toString())
+                Equipment("Beamer " + testRoomLen.toString(), "Sony")
               ],
               RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
                   DateTime.now().add(new Duration(hours: testRoomLen + 1))),
@@ -62,26 +50,8 @@ class RoomFinderService {
     }
   }
 
-  List<Room> _getTestRooms() {
-    List<Room> rooms = [];
-    for (int testRoomLen = 1; testRoomLen <= 10; testRoomLen++) {
-      Room room = Room(
-          "G00" + testRoomLen.toString(),
-          testRoomLen.toString() + " freie Räume",
-          "Gebäude " + testRoomLen.toString(),
-          [
-            Equipment("Beamer " + testRoomLen.toString(),
-                "Drucker, Rechner " + testRoomLen.toString())
-          ],
-          RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
-              DateTime.now().add(new Duration(hours: testRoomLen + 1))));
 
-      rooms.add(room);
-    }
-    return rooms;
-  }
-
-  Future<List<Room>> getAllRooms({int requestCount: 0}) async {
+  List<Room> getAllRooms() {
     try {
       /*final res = await _baseService.get(
           APIConfig.ROOMFINDER_PATH, requestCount: requestCount);
@@ -104,19 +74,19 @@ class RoomFinderService {
         Room room = Room(
             "G00" + testRoomLen.toString(),
             testRoomLen.toString() + " freie Räume",
-            "Gebäude " + testRoomLen.toString(),
+            "Hörsaal " + testRoomLen.toString(),
             [
-              Equipment("Beamer " + testRoomLen.toString(),
-                  "Drucker, Rechner " + testRoomLen.toString())
+              Equipment("Beamer " + testRoomLen.toString(), "Sony"),
+              /*Equipment("A3 Drucker Schwarz/Weiß " + testRoomLen.toString(), "4ct pro Druck"),
+              Equipment("Rechner " + testRoomLen.toString(), "Dell XPS")*/
             ],
             RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
                 DateTime.now().add(new Duration(hours: testRoomLen + 1))));
-
         rooms.add(room);
       }
       return rooms;
     } catch (error) {
-      return Future.error(error);
+      return error(error);
     }
   }
 
