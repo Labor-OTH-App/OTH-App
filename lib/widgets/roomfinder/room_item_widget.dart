@@ -1,10 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 
 class RoomItemWidget extends StatelessWidget {
   final Room room;
-
+  List<String> eqItems = List<String>();
   RoomItemWidget(this.room);
 
   @override
@@ -15,7 +17,6 @@ class RoomItemWidget extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: 35.0, left: 10.0, right: 10.0),
           child: Container(
-            height: 105.0,
             width: MediaQuery.of(context).size.width,
             child: Card(
               elevation: 5,
@@ -24,64 +25,87 @@ class RoomItemWidget extends StatelessWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.only(top: 20.0, left: 10.0),
-                child:  Column(
-                    children: <Widget>[
-                      Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: <Widget>[
-                          Text(
-                            "Raumart:       " + room.type,
+                child: Column(
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Container(
+                          width: 90,
+                          child: Text(
+                            "Raumart: ",
                             style: const TextStyle(
                               fontSize: 15,
-                              color: Colors.black54,
+                              color: Colors.black87,
                             ),
                           ),
-                        ],
-                      ),
-                      Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: <Widget>[
-                          Text(
-                            "Ausstattung: ",
-                            style: const TextStyle(
-                              fontSize: 15,
-                              color: Colors.black54,
-                            ),
-                          ),
-                          //todo
-                          /*Column(
-                            children: <Widget>[
-                              _eqItemsListView()
-                            ],
-                          )*/
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10.0, right: 10.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          children: <Widget>[
-                            Spacer(),
-                            Text(
-                              //todo
-                              //if no time available - "frei" or "nicht verfügbar"
-                              "FREI AB " +
-                                  DateFormat.Hm("de_DE").format(room.times.start).toString() +
-                                  " - "+
-                                  DateFormat.Hm("de_DE").format(room.times.end).toString(),
-                              textAlign: TextAlign.right,
-                              maxLines: 5,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.normal),
-                            ),
-                          ],
                         ),
+                        Text(
+                          room.type,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            color: Colors.black87,
+                          ),
+                        )
+                      ],
+                    ),
+                    Row(
+                      children: <Widget>[
+                        Container(
+                          height: 40,
+                          width: 90,
+                          child: Text(
+                            "Ausstattung:",
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ),
+                        Flexible(
+                            flex: 3, //only 3 rows of eq possible
+                            child: Container(
+                                height: 40,
+                                child: Text(
+                                  _eqItems(),
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    color: Colors.black87,
+                                  )
+                                )
+                            )
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          top: 10.0, right: 10.0, bottom: 10.0),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        children: <Widget>[
+                          Spacer(),
+                          Text(
+                            //todo
+                            //if no time available - "frei" or "nicht verfügbar"
+                            "FREI AB " +
+                                DateFormat.Hm("de_DE")
+                                    .format(room.times.start)
+                                    .toString() +
+                                " - " +
+                                DateFormat.Hm("de_DE")
+                                    .format(room.times.end)
+                                    .toString(),
+                            textAlign: TextAlign.right,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                fontSize: 17,
+                                color: Colors.black,
+                                fontWeight: FontWeight.normal),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -132,6 +156,8 @@ class RoomItemWidget extends StatelessWidget {
       ],
     );
   }
+
+
   Widget _eqItemsListView() {
     //todo
     return ListView.builder(
@@ -139,10 +165,31 @@ class RoomItemWidget extends StatelessWidget {
       shrinkWrap: true,
       itemCount: room.equipments.length,
       itemBuilder: (BuildContext context, int index) {
-        return ListTile(
-          title: Text('${room.equipments[index].name}'),
+        eqItems.add(room.equipments[index].name);
+        return Text(
+          room.equipments[index].name,
+          style: const TextStyle(
+            fontSize: 15,
+            color: Colors.black87,
+          ),
         );
       },
     );
+  }
+
+  String _eqItems() {
+    int count = 0;
+    if (eqItems != null) {
+      eqItems.clear();
+    }
+    for (Equipment eq in room.equipments) {
+      if (count <= 6) {
+        eqItems.add(eq.name.toString());
+        count++;
+      } else {
+        break;
+      }
+    }
+    return eqItems.join(", ");
   }
 }

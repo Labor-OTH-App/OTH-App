@@ -77,8 +77,8 @@ class RoomFinderService {
             "Hörsaal " + testRoomLen.toString(),
             [
               Equipment("Beamer " + testRoomLen.toString(), "Sony"),
-              /*Equipment("A3 Drucker Schwarz/Weiß " + testRoomLen.toString(), "4ct pro Druck"),
-              Equipment("Rechner " + testRoomLen.toString(), "Dell XPS")*/
+              Equipment("A3 Drucker Schwarz/Weiß " + testRoomLen.toString(), "4ct pro Druck"),
+              Equipment("Rechner " + testRoomLen.toString(), "Dell XPS")
             ],
             RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
                 DateTime.now().add(new Duration(hours: testRoomLen + 1))));
