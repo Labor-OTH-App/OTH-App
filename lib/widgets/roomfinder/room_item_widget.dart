@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:grouped_list/grouped_list.dart';
-
+import 'package:oth_app/models/roomfinder/time.dart';
 
 class RoomItemWidget extends StatelessWidget {
   final Room room;
@@ -67,15 +67,11 @@ class RoomItemWidget extends StatelessWidget {
                             flex: 3, //only 3 rows of eq possible
                             child: Container(
                                 height: 40,
-                                child: Text(
-                                  _eqItems(),
-                                  style: const TextStyle(
-                                    fontSize: 15,
-                                    color: Colors.black87,
-                                  )
-                                )
-                            )
-                        ),
+                                child: Text(_eqItems(),
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.black87,
+                                    )))),
                       ],
                     ),
                     Padding(
@@ -85,6 +81,7 @@ class RoomItemWidget extends StatelessWidget {
                         mainAxisSize: MainAxisSize.max,
                         children: <Widget>[
                           Spacer(),
+                          Expanded(child: _timeItemsListView())
                         ],
                       ),
                     ),
@@ -141,50 +138,51 @@ class RoomItemWidget extends StatelessWidget {
     );
   }
 
-  Widget _eqItemsListView() {
+  Widget _timeItemsListView() {
     //todo
-    return
-      ListView.builder(
+    return ListView.builder(
       primary: false,
       shrinkWrap: true,
-      itemCount: room.equipments.length,
+      itemCount: room.timesList.length,
       itemBuilder: (BuildContext context, int index) {
-        eqItems.add(room.equipments[index].name);
         return Text(
-          room.equipments[index].name,
-          style: const TextStyle(
-            fontSize: 15,
-            color: Colors.black87,
-          ),
+          //todo
+          //if no time available - "frei" or "nicht verfügbar"
+          "FREI AB " +
+              DateFormat.Hm("de_DE")
+                  .format(room.timesList[index].start)
+                  .toString() +
+              " - " +
+              DateFormat.Hm("de_DE")
+                  .format(room.timesList[index].end)
+                  .toString(),
+          textAlign: TextAlign.right,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+              fontSize: 17, color: Colors.black, fontWeight: FontWeight.normal),
         );
       },
     );
   }
 
-
-
   //todo
-  Widget _timesOfRooms(){
-    return Text(
-      //todo
-      //if no time available - "frei" or "nicht verfügbar"
-      "FREI AB " +
-          DateFormat.Hm("de_DE")
-              .format(room.times.start)
-              .toString() +
-          " - " +
-          DateFormat.Hm("de_DE")
-              .format(room.times.end)
-              .toString(),
-      textAlign: TextAlign.right,
-      overflow: TextOverflow.ellipsis,
-      style: TextStyle(
-          fontSize: 17,
-          color: Colors.black,
-          fontWeight: FontWeight.normal),
-    );
+  Widget _timesOfRooms() {
+    for(RoomTime rt in room.timesList){
+      print(room.timesList.length.toString());
+      return Text(
+        //todo
+        //if no time available - "frei" or "nicht verfügbar"
+        "FREI AB " +
+            DateFormat.Hm("de_DE").format(rt.start).toString() +
+            " - " +
+            DateFormat.Hm("de_DE").format(rt.end).toString(),
+        textAlign: TextAlign.right,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+            fontSize: 17, color: Colors.black, fontWeight: FontWeight.normal),
+      );
+    }
   }
-
 
   String _eqItems() {
     int count = 0;

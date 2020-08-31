@@ -86,6 +86,21 @@ class RoomFinderService {
         );
         rooms.add(room);
       }
+
+      Room groupingTestRoom = Room(
+          "G001",
+          "2 freier Räume",
+          "Hörsaal 1",
+          [
+            Equipment("Beamer 1" , "Sony"),
+            Equipment("A3 Drucker Schwarz/Weiß 1" , "4ct pro Druck"),
+            Equipment("Rechner 1" , "Dell XPS")
+          ],
+          RoomTime(DateTime.now().add(new Duration(hours: 2)),
+              DateTime.now().add(new Duration(hours: 2 + 1))),
+          []
+      );
+      rooms.add(groupingTestRoom);
       return rooms;
     } catch (error) {
       return error(error);

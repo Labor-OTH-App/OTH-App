@@ -6,7 +6,7 @@ import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 class RoomFinderFreeRoomsScreen extends StatelessWidget {
   static const routeName = "/roomfinder_free_rooms_screen";
   FreeRooms freeRooms; //all rooms from one faculty
-  List<Room> groupedRooms = new List<Room>(); //all rooms from one faculty grouped by name
+  List<Room> groupedRooms = new List<Room>(); //all rooms from one faculty grouped by roomName
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +27,9 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
       title: Text(freeRooms.letter), //freeRooms.faculties.join(',').toString()
       centerTitle: true);
 
+  //create for each room from one faculty a distinct RoomItem
   Widget _roomItemsListView() {
-    //todo
-    List<Room> rooms = freeRooms.rooms as List<Room>;
+    List<Room> rooms = groupedRooms;
     return ListView.builder(
       primary: false,
       shrinkWrap: true,
@@ -42,7 +42,7 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
   //map rooms with same room name and put togehter their times, return new roomlist
   void _groupedFreeRoom() {
     Map<String, List<Room>> mappedRooms = {};
-    for (Room room in freeRooms.rooms) {
+    for (Room room in freeRooms.rooms) { //mapping per room name
       if (mappedRooms.containsKey(room.name)) {
         mappedRooms[room.name].add(room);
       } else {
@@ -51,9 +51,7 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
         mappedRooms[room.name] = curRoomList;
       }
     }
-
-    print(mappedRooms.values.length.toString());
-    print("entries: " + mappedRooms.entries.length.toString());
+    //add to groupedRooms distinct rooms but with timesList
     for (var entry in mappedRooms.entries){
         Room curRoom = entry.value[0];
         if(entry.value.length>1){
@@ -63,7 +61,5 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
         }
         groupedRooms.add(curRoom);
       };
-    for(Room vaue in groupedRooms)
-    print("groupedRooms: " + vaue.name.toString());
   }
 }
