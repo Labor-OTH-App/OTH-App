@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/models/roomfinder/filter.dart';
+import 'package:oth_app/models/roomfinder/time.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
   FreeRoomsFilter();
@@ -319,4 +321,15 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         _isEndTimeSelected = true;
       });
   }
+
+  Filter _returnFilter(){
+    return new Filter(
+      dropDownRoomTypeValue,
+      dropDownEquipmentValue,
+      selectedDate,
+      RoomTime(new DateTime(selectedDate.year, selectedDate.month, selectedDate.day, selectedStartTime.hour, selectedStartTime.minute),
+        new DateTime(selectedDate.year, selectedDate.month, selectedDate.day, selectedEndTime.hour, selectedEndTime.minute))
+    );
+}
+
 }

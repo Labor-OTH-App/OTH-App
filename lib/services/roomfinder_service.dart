@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/filter.dart';
@@ -32,15 +33,12 @@ class RoomFinderService {
           getAllRooms(),
           "Location Link",
           new Filter(
-              "FilterRoomName",
-              "FilterLongName",
-              "FilterType",
-              [
-                Equipment("Beamer " + testRoomLen.toString(), "Sony")
-              ],
+              "Raumart",
+              "Ausstattung",
+              DateTime.now(),
               RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
                   DateTime.now().add(new Duration(hours: testRoomLen + 1))),
-              DateTime.now()),
+          )
         );
         freeRooms.add(freeRoomsItems);
       }
@@ -89,15 +87,15 @@ class RoomFinderService {
 
       Room groupingTestRoom = Room(
           "G001",
-          "2 freier Räume",
+          "2 freie Räume",
           "Hörsaal 1",
           [
             Equipment("Beamer 1" , "Sony"),
             Equipment("A3 Drucker Schwarz/Weiß 1" , "4ct pro Druck"),
             Equipment("Rechner 1" , "Dell XPS")
           ],
-          RoomTime(DateTime.now().add(new Duration(hours: 2)),
-              DateTime.now().add(new Duration(hours: 2 + 1))),
+          RoomTime(DateTime.now().add(new Duration(hours: 4)),
+              DateTime.now().add(new Duration(hours: 7))),
           []
       );
       rooms.add(groupingTestRoom);
