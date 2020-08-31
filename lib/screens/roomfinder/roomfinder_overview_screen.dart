@@ -24,7 +24,7 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Completer<void> _refreshCompleter;
-  List<FreeRooms> _freeRoomsItems;
+  List<FreeRooms> _freeRoomsItems = new List<FreeRooms>();
   List<FreeRooms> _searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
   bool _searching = false; //true, wenn Eingabe vorhanden
   Filter _selectedFilterInputs; //todo

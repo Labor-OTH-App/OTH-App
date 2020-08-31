@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
-import 'package:grouped_list/grouped_list.dart';
-import 'package:oth_app/models/roomfinder/time.dart';
 
 class RoomItemWidget extends StatelessWidget {
   final Room room;
   List<String> eqItems = List<String>();
+
   RoomItemWidget(this.room);
 
   @override
@@ -53,7 +52,7 @@ class RoomItemWidget extends StatelessWidget {
                     Row(
                       children: <Widget>[
                         Container(
-                          height: 40,
+                          height: 50,
                           width: 90,
                           child: Text(
                             "Ausstattung:",
@@ -66,7 +65,7 @@ class RoomItemWidget extends StatelessWidget {
                         Flexible(
                             flex: 3, //only 3 rows of eq possible
                             child: Container(
-                                height: 40,
+                                height: 50,
                                 child: Text(_eqItems(),
                                     style: const TextStyle(
                                       fontSize: 15,
@@ -75,13 +74,12 @@ class RoomItemWidget extends StatelessWidget {
                       ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(
-                          top: 10.0, right: 10.0, bottom: 10.0),
+                      padding: const EdgeInsets.only(right: 10.0, bottom: 10.0),
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
                         children: <Widget>[
                           Spacer(),
-                          Expanded(child: _timeItemsListView())
+                          Expanded(child: _timesOfRooms())
                         ],
                       ),
                     ),
@@ -138,48 +136,56 @@ class RoomItemWidget extends StatelessWidget {
     );
   }
 
-  Widget _timeItemsListView() {
-    //todo
-    return ListView.builder(
-      primary: false,
-      shrinkWrap: true,
-      itemCount: room.timesList.length,
-      itemBuilder: (BuildContext context, int index) {
-        return Text(
-          //todo
-          //if no time available - "frei" or "nicht verfügbar"
-          "FREI AB " +
-              DateFormat.Hm("de_DE")
-                  .format(room.timesList[index].start)
-                  .toString() +
-              " - " +
-              DateFormat.Hm("de_DE")
-                  .format(room.timesList[index].end)
-                  .toString(),
-          textAlign: TextAlign.right,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-              fontSize: 17, color: Colors.black, fontWeight: FontWeight.normal),
-        );
-      },
-    );
-  }
-
-  //todo
   Widget _timesOfRooms() {
-    for(RoomTime rt in room.timesList){
-      print(room.timesList.length.toString());
+    //todo
+    if(room.timesList.length<1 && room.times == null){
+      return Text("Frei");
+    }
+    else if(room.timesList.length>=1){
+      return ListView.builder(
+        primary: false,
+        shrinkWrap: true,
+        itemCount: room.timesList.length,
+        itemBuilder: (BuildContext context, int index) {
+          return Text(
+            //todo
+            //if no time available - "frei" or "nicht verfügbar"
+            "FREI AB " +
+                DateFormat.Hm("de_DE")
+                    .format(room.timesList[index].start)
+                    .toString() +
+                " - " +
+                DateFormat.Hm("de_DE")
+                    .format(room.timesList[index].end)
+                    .toString(),
+            textAlign: TextAlign.right,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+                fontSize: 17,
+                color: Colors.black,
+                fontWeight: FontWeight.normal),
+          );
+        },
+      );
+    }
+    else {
       return Text(
         //todo
         //if no time available - "frei" or "nicht verfügbar"
         "FREI AB " +
-            DateFormat.Hm("de_DE").format(rt.start).toString() +
+            DateFormat.Hm("de_DE")
+                .format(room.times.start)
+                .toString() +
             " - " +
-            DateFormat.Hm("de_DE").format(rt.end).toString(),
+            DateFormat.Hm("de_DE")
+                .format(room.times.end)
+                .toString(),
         textAlign: TextAlign.right,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-            fontSize: 17, color: Colors.black, fontWeight: FontWeight.normal),
+            fontSize: 17,
+            color: Colors.black,
+            fontWeight: FontWeight.normal),
       );
     }
   }

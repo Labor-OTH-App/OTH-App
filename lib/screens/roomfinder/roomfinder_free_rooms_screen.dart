@@ -7,11 +7,12 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
   static const routeName = "/roomfinder_free_rooms_screen";
   FreeRooms freeRooms; //all rooms from one faculty
   List<Room> groupedRooms = new List<Room>(); //all rooms from one faculty grouped by roomName
+  Map<String, List<Room>> mappedRooms = {};
+  Room curRoom;
 
   @override
   Widget build(BuildContext context) {
     freeRooms = ModalRoute.of(context).settings.arguments;
-    _groupedFreeRoom();
     return Scaffold(
       appBar: _appBarView(),
       body: ListView(
@@ -29,7 +30,9 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
 
   //create for each room from one faculty a distinct RoomItem
   Widget _roomItemsListView() {
-    List<Room> rooms = groupedRooms;
+    List<Room> rooms = new List<Room>();
+    _groupedFreeRooms();
+    rooms = groupedRooms;
     return ListView.builder(
       primary: false,
       shrinkWrap: true,
@@ -40,9 +43,13 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
   }
 
   //map rooms with same room name and put togehter their times, return new roomlist
-  void _groupedFreeRoom() {
-    Map<String, List<Room>> mappedRooms = {};
-    for (Room room in freeRooms.rooms) { //mapping per room name
+  void _groupedFreeRooms() {
+    groupedRooms.clear();
+    mappedRooms.clear();
+    curRoom = null;
+
+    for (Room room in freeRooms.rooms) {
+      //mapping per room name
       if (mappedRooms.containsKey(room.name)) {
         mappedRooms[room.name].add(room);
       } else {
@@ -52,14 +59,16 @@ class RoomFinderFreeRoomsScreen extends StatelessWidget {
       }
     }
     //add to groupedRooms distinct rooms but with timesList
-    for (var entry in mappedRooms.entries){
-        Room curRoom = entry.value[0];
-        if(entry.value.length>1){
-          for (int v = 1; v < entry.value.length; v++){
-            curRoom.timesList.add(entry.value[v].times);
-          }
+    for (var entry in mappedRooms.entries) {
+      curRoom = entry.value[0]; //first value as room
+      curRoom.timesList.clear();
+      if (entry.value.length >= 1) {
+        //key has more than one room
+        for (int v = 0; v < entry.value.length; v++) {
+          curRoom.timesList.add(entry.value[v].times); //add all times of a room
         }
-        groupedRooms.add(curRoom);
-      };
+      }
+      groupedRooms.add(curRoom);
+    };
   }
 }
