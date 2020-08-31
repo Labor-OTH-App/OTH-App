@@ -7,8 +7,9 @@ class Room {
   String type;
   List<Equipment> equipments;
   RoomTime times;
+  List<RoomTime> timesList;
 
-  Room(this.name, this.longName, this.type, this.equipments, this.times);
+  Room(this.name, this.longName, this.type, this.equipments, this.times, this.timesList);
 
   Room.fromJson(Map<String, dynamic> data){
     this.name = data["name"];

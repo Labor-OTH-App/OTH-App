@@ -81,7 +81,9 @@ class RoomFinderService {
               Equipment("Rechner " + testRoomLen.toString(), "Dell XPS")
             ],
             RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
-                DateTime.now().add(new Duration(hours: testRoomLen + 1))));
+                DateTime.now().add(new Duration(hours: testRoomLen + 1))),
+            []
+        );
         rooms.add(room);
       }
       return rooms;

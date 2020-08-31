@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:grouped_list/grouped_list.dart';
+
 
 class RoomItemWidget extends StatelessWidget {
   final Room room;
@@ -83,24 +85,6 @@ class RoomItemWidget extends StatelessWidget {
                         mainAxisSize: MainAxisSize.max,
                         children: <Widget>[
                           Spacer(),
-                          Text(
-                            //todo
-                            //if no time available - "frei" or "nicht verfügbar"
-                            "FREI AB " +
-                                DateFormat.Hm("de_DE")
-                                    .format(room.times.start)
-                                    .toString() +
-                                " - " +
-                                DateFormat.Hm("de_DE")
-                                    .format(room.times.end)
-                                    .toString(),
-                            textAlign: TextAlign.right,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
-                                fontWeight: FontWeight.normal),
-                          ),
                         ],
                       ),
                     ),
@@ -157,10 +141,10 @@ class RoomItemWidget extends StatelessWidget {
     );
   }
 
-
   Widget _eqItemsListView() {
     //todo
-    return ListView.builder(
+    return
+      ListView.builder(
       primary: false,
       shrinkWrap: true,
       itemCount: room.equipments.length,
@@ -176,6 +160,31 @@ class RoomItemWidget extends StatelessWidget {
       },
     );
   }
+
+
+
+  //todo
+  Widget _timesOfRooms(){
+    return Text(
+      //todo
+      //if no time available - "frei" or "nicht verfügbar"
+      "FREI AB " +
+          DateFormat.Hm("de_DE")
+              .format(room.times.start)
+              .toString() +
+          " - " +
+          DateFormat.Hm("de_DE")
+              .format(room.times.end)
+              .toString(),
+      textAlign: TextAlign.right,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+          fontSize: 17,
+          color: Colors.black,
+          fontWeight: FontWeight.normal),
+    );
+  }
+
 
   String _eqItems() {
     int count = 0;
