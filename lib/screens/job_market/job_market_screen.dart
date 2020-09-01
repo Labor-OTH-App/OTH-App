@@ -7,7 +7,9 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
+import 'package:oth_app/widgets/job_market/job_market_search_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class JobMarketScreen extends StatefulWidget {
@@ -15,10 +17,12 @@ class JobMarketScreen extends StatefulWidget {
 
   @override
   _JobMarketScreenState createState() => _JobMarketScreenState();
+
 }
 
 class _JobMarketScreenState extends State<JobMarketScreen> {
   Completer<void> _refreshCompleter;
+
 
   @override
   void initState() {
@@ -36,11 +40,21 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: new RefreshIndicator(
-        color: Theme.of(context).primaryColor,
-        child: _jobItemsListView(),
-        onRefresh: _refresh,
-      ),
+      body: new Column(
+        children: <Widget>[
+          Container(
+            child: JobMarketSearchWidget(),
+          ),
+          Expanded(
+              child: _jobItemsListView()
+          )
+        ],
+      )
+//          new RefreshIndicator(
+//            color: Theme.of(context).primaryColor,
+//            child: _jobItemsListView(),
+//            onRefresh: _refresh,
+//          ),
     );
   }
 
@@ -50,15 +64,25 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
           IconButton(
             icon: const Icon(Icons.bookmark),
             onPressed: () {
-              showDialog(
-                  context: context,
-                  builder: (BuildContext ctx) {
-                    return;
-                  });
+              _openFavoriteJobs(context);
             },
           )
         ],
       );
+
+  Widget _getLoadingContent() {
+    return Center(
+      child: LoadingIndicator(context).get(),
+    );
+  }
+
+  Widget _getErrorContent() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text(
+          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+    );
+  }
 
   Widget _jobItemsListView() {
     return BlocBuilder(
@@ -82,20 +106,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     );
   }
 
-  Widget _getLoadingContent() {
-    return Center(
-      child: LoadingIndicator(context).get(),
-    );
-  }
-
-  Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
-    );
-  }
-
   Widget _getLoadedContent(List<JobItem> jobItems) {
     jobItems = new List<JobItem>();
     jobItems.add(
@@ -111,9 +121,14 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
 
     return ListView.builder(
+      shrinkWrap: true,
       itemCount: jobItems.length,
       itemBuilder: (BuildContext context, int index) =>
           JobItemWidget(jobItems[index]),
     );
+  }
+
+  void _openFavoriteJobs(BuildContext context) {
+     Navigator.pushNamed(context, JobMarketFavoritesScreen.routeName);
   }
 }

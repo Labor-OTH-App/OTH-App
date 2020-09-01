@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 class JobItem{
   int id;
   String title;
@@ -10,6 +8,7 @@ class JobItem{
   double longitude;
   String country;
   DateTime date;
+  bool isFavorite = false;
 
   JobItem(this.id, this.title, this.logo, this.url, this.company, this.latitude, this.longitude, this.country, this.date);
 

@@ -49,6 +49,31 @@ class BaseService {
     }
   }
 
+    Future<Response> post(String path, {Map query, int requestCount : 0}) async {
+    try {
+      return await _getDio().get(
+        path,
+        queryParameters: query,
+        options: Options(
+          contentType: ContentType.json.toString(),
+        ),
+      );
+    } catch (error, stacktrace) {
+      final parsedError = _parseError(error, stacktrace);
+      if (error is ResponseError) {
+        if (error == ResponseError.Timeout) {
+          if (requestCount > 0) {
+            await Future.delayed(Duration(milliseconds: 50));
+            return get(path, query: query, requestCount: --requestCount);
+          }
+        }
+      }
+      return Future.error(parsedError);
+    }
+  }
+
+
+
   dynamic _parseError(error, stacktrace) {
     if (error is DioError) {
       if (error.type == DioErrorType.RESPONSE) {

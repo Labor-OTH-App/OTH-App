@@ -22,6 +22,11 @@ class APIConfig {
   static const String CALENDAR_EVENT = "/eventcalendar/event";
   static const String CALENDAR_ORGANIZER = "/eventcalendar/organizer";
 
+  ///
+  /// Paths for job market endpoint
+  ///
+  static const String JOB_MARKET_PATH = "/v1/jobmarket";
+
 }
 
 enum ApiMode {
