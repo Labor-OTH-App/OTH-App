@@ -190,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _buildNavButton(ImageIcon icon, String text, Function onPressed) {
+  Widget _buildNavButton(String iconPath, String text, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -215,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: IconButton(
               iconSize: 65,
               color: Theme.of(context).primaryColor,
-              icon: icon,
+              icon: ImageIcon(AssetImage(iconPath)),
               onPressed: onPressed,
             ),
           ),
@@ -259,17 +259,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             _buildNavButton(
-                              ImageIcon(AssetImage("assets/icons/news.png")),
+                             "assets/icons/nav_menu/news.png",
                               "NEUIGKEITEN",
                               () => Navigator.pushNamed(context, RssFeedScreen.routeName),
                             ),
                             _buildNavButton(
-                              ImageIcon(AssetImage("assets/icons/calendar.png")),
+                              "assets/icons/nav_menu/calendar.png",
                               "KALENDER",
                               () => Navigator.pushNamed(context, CalendarOverviewScreen.routeName),
                             ),
                             _buildNavButton(
-                              ImageIcon(AssetImage("assets/icons/mensa.png")),
+                              "assets/icons/nav_menu/mensa.png",
                               "MENSA-PLAN",
                               () => Navigator.pushNamed(context, MensaOverviewScreen.routeName),
                             ),
@@ -279,17 +279,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             _buildNavButton(
-                              ImageIcon(AssetImage("assets/icons/news.png")),
+                              "assets/icons/nav_menu/graduate_cap.png",
                               "STUNDENPLAN",
                               () => {} // Navigator.pushNamed(context, TimetableScreen.routeName),
                             ),
                             _buildNavButton(
-                              ImageIcon(AssetImage("assets/icons/calendar.png")),
+                              "assets/icons/nav_menu/office_desk.png",
                               "RAUMSSUCHE",
                               () => {} // Navigator.pushNamed(context, RoomfinderScreen.routeName),
                             ),
                             _buildNavButton(
-                              ImageIcon(AssetImage("assets/icons/mensa.png")),
+                              "assets/icons/nav_menu/work_briefcase.png",
                               "JOBBÖRSE",
                               () => Navigator.pushNamed(context, JobMarketScreen.routeName),
                             ),
