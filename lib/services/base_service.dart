@@ -49,14 +49,11 @@ class BaseService {
     }
   }
 
-    Future<Response> post(String path, {Map query, int requestCount : 0}) async {
+  Future<Response> post(String path, Map<String, dynamic> data, {int requestCount : 0}) async {
     try {
-      return await _getDio().get(
+      return await _getDio().post(
         path,
-        queryParameters: query,
-        options: Options(
-          contentType: ContentType.json.toString(),
-        ),
+        data: data
       );
     } catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);
@@ -64,14 +61,13 @@ class BaseService {
         if (error == ResponseError.Timeout) {
           if (requestCount > 0) {
             await Future.delayed(Duration(milliseconds: 50));
-            return get(path, query: query, requestCount: --requestCount);
+            return post(path, data, requestCount: --requestCount);
           }
         }
       }
       return Future.error(parsedError);
     }
   }
-
 
 
   dynamic _parseError(error, stacktrace) {

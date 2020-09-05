@@ -14,7 +14,7 @@ import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
-import 'package:oth_app/services/job_market_service.dart';
+import 'package:oth_app/repositories/job_market_repository.dart';
 
 class DataBloc extends Bloc<DataEvent, DataState> {
 
@@ -23,6 +23,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
   CalendarCategoriesStore _eventCategoriesStore;
+  JobMarketRepository _jobMarketRepository;
   JobMarketStore _jobMarketStore;
 
   DataBloc() {
@@ -31,6 +32,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
     _eventCategoriesStore = CalendarCategoriesStore.instance;
+    _jobMarketRepository = JobMarketRepository.instance;
     _jobMarketStore = JobMarketStore.instance;
   }
 
@@ -95,7 +97,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
   Future<List<JobItem>> _loadJobItems() async {
     List<JobItem> jobItems = [];
 
-    jobItems.addAll(await JobMarketService().getJobs());
+    jobItems.addAll(await _jobMarketRepository.getJobs());
 
     jobItems.sort((item1, item2) => item2.date.compareTo(item1.date));
     _jobMarketStore.update(jobItems);

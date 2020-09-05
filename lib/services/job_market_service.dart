@@ -1,83 +1,44 @@
-import 'package:dio/dio.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/base_service.dart';
 
 class JobMarketService {
   BaseService _baseService = BaseService();
+  final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
 
-  Future<List<JobItem>> getJobs({String faculty : '', List<int> type, List<int> industry, String text : '', String country : '', String company : '', Object location, DateTime since, int max = 20  }) async {
+  Future<Map<String, dynamic>> getJobMarketInformation() async {
     try {
+      final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_INFO);
 
-      Map<String,String> queryParameters = new Map<String,String>();
+      return response.data;
 
-      if(faculty != '')
-        queryParameters.addAll({
-          'faculty' : faculty,
-        });
+    } catch (error, stacktrace) {
+      print(error);
+      print(stacktrace);
+      return Future.error(error);
+    }
+  }
 
-      if(type != null && type.length != 0)
-      {
-        String typeString;
+  Future<List<JobItem>> getJobs({String faculty : '', List<int> type, List<int> industry, String text : '', String country : '', String company : '', JobLocation location, DateTime since, int max = 20 }) async {
+    try {
+      Map<String, dynamic> payload = {
+        "faculty": faculty,
+        "type": type,
+        "industry": industry,
+        "text": text,
+        "country": country,
+        "company": company,
+        "location": location == null ? null : location.toMap(),
+        "since": since,
+        "max": max
+      };
 
-        typeString = type[0].toString();
+      final response = await _baseService.post(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS, payload);
 
-        for (var i = 1; i < type.length; i++) {
-          typeString += "," + type[i].toString();
-        }
+      List rawJobs = List.from(response.data);
 
-        queryParameters.addAll({
-          'type' : typeString
-          });
-      }
-        
-      if(industry != null && industry.length != 0)
-      {
-        String industryString;
-
-        industryString = industry[0].toString();
-
-        for (var i = 1; i < industry.length; i++) {
-          industryString += "," + industry[i].toString();
-        }
-
-        queryParameters.addAll({
-          'industry' : industryString
-          });
-      }
-
-      if(text != '')
-        queryParameters.addAll({
-          'text' : text,
-        });
-
-      if(country != '')
-        queryParameters.addAll({
-          'country' : country,
-        });
-
-      if(company != '')
-        queryParameters.addAll({
-          'company' : company,
-        });
-
-      if(location != null)
-        queryParameters.addAll({
-          'location' : location
-        });
-
-      if(since != null)
-        queryParameters.addAll({
-          'since' : since.toString()
-        });
-      
-      queryParameters.addAll({
-        'max' : max.toString()
-      });
-
-     // final res = await _baseService.post(APIConfig.JOB_MARKET_PATH + "/job", query: queryParameters);
-
-      List<JobItem> jobItems = new List<JobItem>();
+      List<JobItem> jobItems = rawJobs.map((job) => JobItem.fromJson(job)).toList();
 
       return jobItems;
 
@@ -87,5 +48,4 @@ class JobMarketService {
       return Future.error(error);
     }
   }
-
 }
