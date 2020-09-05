@@ -31,4 +31,15 @@ class JobMarketRepository {
       max: max
     );
   }
+
+  Future<JobItem> getJobById(int jobId) async {
+    if (jobId > 0)
+      return await _jobMarketService.getJobById(jobId);
+    else
+      return Future.error(Exception("jobId muss > 0 sein"));
+  }
+
+  Future<List<JobItem>> getNewJobs(DateTime since) async {
+    return await _jobMarketService.getNewJobs(since);
+  }
 }

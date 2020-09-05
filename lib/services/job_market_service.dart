@@ -48,4 +48,38 @@ class JobMarketService {
       return Future.error(error);
     }
   }
+
+  Future<JobItem> getJobById(int jobId) async {
+    try {
+      final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS + "/$jobId");
+
+      return JobItem.fromJson(response.data);
+
+    } catch (error, stacktrace) {
+      print(error);
+      print(stacktrace);
+      return Future.error(error);
+    }
+  }
+
+  Future<List<JobItem>> getNewJobs(DateTime since) async {
+    try {
+      var queryParameters = {
+        "since": since.toString()
+      };
+
+      final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_NEW_JOBS, query: queryParameters);
+
+      List rawNewJobs = List.from(response.data);
+
+      List<JobItem> newJobs = rawNewJobs.map((job) => JobItem.fromJson(job)).toList();
+
+      return newJobs;
+    } catch (error, stacktrace) {
+      print(error);
+      print(stacktrace);
+      return Future.error(error);
+    }
+
+  }
 }
