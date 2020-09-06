@@ -65,7 +65,7 @@ class JobMarketService {
     }
   }
 
-  Future<List<JobItem>> getNewJobs(DateTime since) async {
+  Future<int> getNewJobs(DateTime since) async {
     try {
       var queryParameters = {
         "since": dateFormat.format(since)
