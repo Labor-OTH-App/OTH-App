@@ -26,7 +26,7 @@ class APIConfig {
   /// Paths for job market endpoint
   ///
   static const String JOB_MARKET_INFO = "/jobmarket";
-  static const String JOB_MARKET_LIST_JOBS = "/job";
+  static const String JOB_MARKET_LIST_JOBS = "/jobmarket/job";
   static const String JOB_MARKET_NEW_JOBS = "/jobmarket/new";
 
 

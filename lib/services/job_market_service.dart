@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
@@ -6,6 +7,8 @@ import 'package:oth_app/services/base_service.dart';
 class JobMarketService {
   BaseService _baseService = BaseService();
   final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
+
+  final dateFormat = DateFormat("yyyy-MM-dd");
 
   Future<Map<String, dynamic>> getJobMarketInformation() async {
     try {
@@ -30,7 +33,7 @@ class JobMarketService {
         "country": country,
         "company": company,
         "location": location == null ? null : location.toMap(),
-        "since": since,
+        "since": dateFormat.format(since),
         "max": max
       };
 
@@ -65,16 +68,12 @@ class JobMarketService {
   Future<List<JobItem>> getNewJobs(DateTime since) async {
     try {
       var queryParameters = {
-        "since": since.toString()
+        "since": dateFormat.format(since)
       };
 
       final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_NEW_JOBS, query: queryParameters);
 
-      List rawNewJobs = List.from(response.data);
-
-      List<JobItem> newJobs = rawNewJobs.map((job) => JobItem.fromJson(job)).toList();
-
-      return newJobs;
+      return response.data;
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
