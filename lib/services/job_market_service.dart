@@ -6,6 +6,7 @@ import 'package:oth_app/services/base_service.dart';
 
 class JobMarketService {
   BaseService _baseService = BaseService();
+
   final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
 
   final dateFormat = DateFormat("yyyy-MM-dd");
@@ -25,17 +26,17 @@ class JobMarketService {
 
   Future<List<JobItem>> getJobs({String faculty : '', List<int> type, List<int> industry, String text : '', String country : '', String company : '', JobLocation location, DateTime since, int max = 20 }) async {
     try {
-      Map<String, dynamic> payload = {
-        "faculty": faculty,
-        "type": type,
-        "industry": industry,
-        "text": text,
-        "country": country,
-        "company": company,
-        "location": location == null ? null : location.toMap(),
-        "since": dateFormat.format(since),
-        "max": max
-      };
+      Map<String, dynamic> payload = {"max": max};
+
+      if (faculty.isNotEmpty) payload["faculty"] = faculty;
+      if (type != null ) payload["type"] = type;
+      if (industry != null) payload["industry"] = industry;
+      if (text.isNotEmpty) payload["text"] = text;
+      if (country.isNotEmpty) payload["country"] = country;
+      if (company.isNotEmpty) payload["company"] = company;
+      if (location != null) payload["location"] = location.toMap();
+      if (since != null) payload["since"] = dateFormat.format(since);
+
 
       final response = await _baseService.post(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS, payload);
 
@@ -79,6 +80,5 @@ class JobMarketService {
       print(stacktrace);
       return Future.error(error);
     }
-
   }
 }

@@ -18,10 +18,9 @@ class JobItem{
     this.logo = data["logo"];
     this.url = data["url"];
     this.company = data["company"];
-    this.latitude = data["lat"];
-    this.longitude = data["lng"];
+    this.latitude = double.parse(data["lat"]);
+    this.longitude = double.parse(data["lng"]);
     this.country = data["country"];
-    this.date = data["date"];
   }
 
   Map<String, dynamic> toMap() => {
