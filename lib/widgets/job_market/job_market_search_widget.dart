@@ -68,13 +68,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       child: Container(
         decoration: BoxDecoration(
             color: Theme.of(context).primaryColor,
-            borderRadius: const BorderRadius.all(Radius.circular(8))),
+            borderRadius: const BorderRadius.all(Radius.circular(8.0))),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             IconButton(
               icon: Icon(Icons.expand_more),
-              color: Colors.black54, onPressed: () {  },
+              color: Colors.transparent,
+              onPressed: () {},
             ),
             Expanded(
               child: Text(
@@ -87,7 +88,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               ),
             ),
             IconButton(
-              icon: Icon(_isExpanded ? Icons.expand_less : Icons.expand_more),
+              icon: Icon(
+                _isExpanded ? Icons.expand_less : Icons.expand_more,
+                size: 32,
+              ),
               color: Colors.white,
               onPressed: () {
                 setState(() {
@@ -107,55 +111,179 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _buildJobSpecificFilterMask() {
     return Padding(
-      padding: EdgeInsets.only(left: 8.0, right: 10.0, bottom: 6.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Container(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: Icon(
-                Icons.business_center,
-                size: 26,
+      padding: EdgeInsets.only(left: 8.0, right: 10.0),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: Icon(
+                    Icons.business_center,
+                    size: 26,
+                  ),
+                ),
               ),
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(left: 10.0, bottom: 6.0),
-              child: Column(
-                children: <Widget>[
-                  _textFieldWidget("Stichwort/Jobtitel"),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 8.0),
-                    child: Container(
-                      height: 30,
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(8))),
-                      child: Row(
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(left: 10.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Padding(
+                        padding: EdgeInsets.only(bottom: 8.0),
+                        child: _textFieldWidget("Stichwort/Jobtitel"),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(bottom: 8.0),
+                        child:
+                            _dropDownButtonWidget("Anstellungsart", null, true),
+                      ),
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          Text(
-                            "Anstellungsart",
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
+                        children: [
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(right: 4.0),
+                              child: _dropDownButtonWidget(
+                                  "Fakultät", null, false),
                             ),
                           ),
-                          IconButton(
-                            icon: Icon(
-                              Icons.expand_more,
-                              color: Colors.black54,
-                            ), onPressed: () {  },
-                          )
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(left: 4.0),
+                              child:
+                                  _dropDownButtonWidget("Branche", null, false),
+                            ),
+                          ),
                         ],
                       ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: EdgeInsets.only(top: 20.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Container(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: Icon(
+                      Icons.location_on,
+                      size: 26,
                     ),
                   ),
-                ],
-              ),
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(left: 10.0, bottom: 8.0),
+                              child: _textFieldWidget("Land"),
+                            ),
+                          ),
+                          Expanded(
+                            child: Icon(
+                              Icons.book,
+                              size: 1,
+                              color: Colors.transparent,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(left: 10.0),
+                              child: _dropDownButtonWidget("Ort", null, false),
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(left: 8.0),
+                              child: Align(
+                                alignment: Alignment.center,
+                                child: _textFieldWidget("Umkreis"),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(top: 20.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Container(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: Icon(
+                      Icons.calendar_today,
+                      size: 26,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(left: 10.0),
+                        child:
+                            _dropDownButtonWidget("Eintragsdatum", null, false),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(),
+                        child: SizedBox(
+                          height: 30,
+                          child: FlatButton(
+                            color: Colors.black,
+                            child: Row(
+                              children: [
+                                Text(
+                                  "FINDEN",
+                                  style: TextStyle(
+                                      fontSize: 16.0, color: Colors.white),
+                                ),
+                                Icon(
+                                  Icons.hourglass_full,
+                                  color: Colors.white,
+                                  size: 17,
+                                )
+                              ],
+                            ),
+                            shape: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                    style: BorderStyle.none,
+                                    width: 0.0,
+                                    color: Colors.black),
+                                borderRadius: new BorderRadius.circular(8.0)),
+                            onPressed: () {},
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -171,32 +299,60 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     return Text("");
   }
 
+  Widget _dropDownButtonWidget(
+      String hintText, List<DropdownMenuItem<String>> items, bool isExpanded) {
+    return Container(
+      height: 30,
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<String>(
+            underline: null,
+            hint: Text(
+              hintText,
+              style: TextStyle(
+                fontSize: 15.0,
+              ),
+            ),
+            icon: Icon(
+              Icons.expand_more,
+              color: Colors.black,
+            ),
+            iconSize: 28,
+            isExpanded: isExpanded,
+            onChanged: null,
+            items: items,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _textFieldWidget(String hintText) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 8.0),
-      child: Container(
-        height: 30,
-        child: TextField(
-          maxLines: 1,
-          style: TextStyle(
-            fontSize: 15.0,
-            color: Colors.black,
-          ),
-          decoration: InputDecoration(
-            contentPadding:
-                EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
-            filled: true,
-            fillColor: Colors.white,
-            hintText: hintText,
-            border: new OutlineInputBorder(
-                borderRadius: const BorderRadius.all(
-                  const Radius.circular(8.0),
-                ),
-                borderSide: BorderSide(
-                  width: 0,
-                  style: BorderStyle.none,
-                )),
-          ),
+    return Container(
+      height: 30,
+      child: TextField(
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: 15.0,
+          color: Colors.black,
+        ),
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+          filled: true,
+          fillColor: Colors.white,
+          hintText: hintText,
+          border: new OutlineInputBorder(
+              borderRadius: const BorderRadius.all(
+                const Radius.circular(8.0),
+              ),
+              borderSide: BorderSide(
+                width: 0,
+                style: BorderStyle.none,
+              )),
         ),
       ),
     );
