@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/roomfinder/filter.dart';
-import 'package:oth_app/models/roomfinder/time.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
+  Filter selectedFilder;
+
   FreeRoomsFilter();
 
   @override
@@ -65,7 +66,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
-  Widget _dropDownRoomType(){
+  Widget _dropDownRoomType() {
     return Container(
         width: 170.0,
         height: 35,
@@ -106,11 +107,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               );
             }).toList(),
           ),
-        )
-    );
+        ));
   }
 
-  Widget _dropDownEquipment(){
+  Widget _dropDownEquipment() {
     return Container(
         width: 170.0,
         height: 35,
@@ -151,8 +151,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               );
             }).toList(),
           ),
-        )
-    );
+        ));
   }
 
   Widget _datePickerButton() {
@@ -239,7 +238,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   Widget _searchButton() {
     return GestureDetector(
-        onTap: () {},
+        onTap: () => _searchFilter(),
         child: Container(
             width: 130.0,
             height: 30,
@@ -265,16 +264,17 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime date = await showDatePicker(
-        context: context,
-        initialDate: selectedDate,
-        firstDate: DateTime(2015, 8),
-        lastDate: DateTime(2101),
+      context: context,
+      initialDate: selectedDate,
+      firstDate: DateTime(2015, 8),
+      lastDate: DateTime(2101),
       builder: (context, child) {
         return Theme(
           data: ThemeData.dark(), // This will change to light theme.
           child: child,
         );
-      },);
+      },
+    );
     if (date != null && date != selectedDate)
       setState(() {
         selectedDate = date;
@@ -290,7 +290,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           return Theme(
             data: ThemeData.dark(),
             child: MediaQuery(
-              data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+              data:
+                  MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
               child: child,
             ),
           );
@@ -310,7 +311,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           return Theme(
             data: ThemeData.dark(),
             child: MediaQuery(
-              data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+              data:
+                  MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
               child: child,
             ),
           );
@@ -322,14 +324,29 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       });
   }
 
-  Filter _returnFilter(){
-    return new Filter(
-      dropDownRoomTypeValue,
-      dropDownEquipmentValue,
-      selectedDate,
-      RoomTime(new DateTime(selectedDate.year, selectedDate.month, selectedDate.day, selectedStartTime.hour, selectedStartTime.minute),
-        new DateTime(selectedDate.year, selectedDate.month, selectedDate.day, selectedEndTime.hour, selectedEndTime.minute))
-    );
-}
+  //search function -> if search give back searchresultlist
+  //todo
+  void _searchFilter(){
+
+  }
+
+  void returnFilter() {
+    Filter selectedFilterOption = new Filter();
+    selectedFilterOption.roomType = dropDownRoomTypeValue;
+    selectedFilterOption.equipment = dropDownEquipmentValue;
+    selectedFilterOption.date = selectedDate;
+    selectedFilterOption.times.start = new DateTime(
+        selectedDate.year,
+        selectedDate.month,
+        selectedDate.day,
+        selectedStartTime.hour,
+        selectedStartTime.minute);
+    selectedFilterOption.times.end = new DateTime(
+        selectedDate.year,
+        selectedDate.month,
+        selectedDate.day,
+        selectedEndTime.hour,
+        selectedEndTime.minute);
+  }
 
 }

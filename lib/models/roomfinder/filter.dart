@@ -6,5 +6,5 @@ class Filter {
   DateTime date;
   RoomTime times;
 
-  Filter(this.roomType, this.equipment, this.date, this.times);
+  //Filter(this.roomType, this.equipment, this.date, this.times);
 }

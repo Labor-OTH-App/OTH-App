@@ -6,7 +6,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_free_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
@@ -143,7 +143,7 @@ class OthApp extends StatelessWidget {
               RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
               FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
               RoomFinderOverviewScreen.routeName: (ctx) => RoomFinderOverviewScreen(),
-              RoomFinderFreeRoomsScreen.routeName: (ctx) => RoomFinderFreeRoomsScreen(),
+              RoomFinderDetailRoomsScreen.routeName: (ctx) => RoomFinderDetailRoomsScreen(),
             },
           ),
         ),

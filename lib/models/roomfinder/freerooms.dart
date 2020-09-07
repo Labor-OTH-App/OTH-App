@@ -11,7 +11,7 @@ class FreeRooms {
   FreeRooms(this.faculties, this.letter, this.rooms, this.location, this.filter);
 
   FreeRooms.fromJson(Map<String, dynamic> data){
-    this.faculties = data["faculties"];
+    this.faculties = List.from(data["faculties"]);// todo == null || List.from(data['categories']).length == 0) ? ['Sonstiges'] : List.from(data['categories']);
     this.letter = data["letter"];
     //todo
     this.rooms = data["rooms"].map<Room>((room)=>Room.fromJson(room)).toList();

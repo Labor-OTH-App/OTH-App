@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/models/roomfinder/freerooms.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_free_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 
-class FreeRoomsItemWidget extends StatelessWidget {
+class OverviewItemWidget extends StatelessWidget {
   final FreeRooms freeRooms;
 
-  FreeRoomsItemWidget(this.freeRooms);
+  OverviewItemWidget(this.freeRooms);
 
   void _openFacultyFreeRooms(BuildContext context) {
-    Navigator.pushNamed(context, RoomFinderFreeRoomsScreen.routeName,
+    Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
         arguments: freeRooms);
   }
 
@@ -48,8 +48,8 @@ class FreeRoomsItemWidget extends StatelessWidget {
                           Spacer(),
                           Text(
                             //todo
-                            //function counting rooms
-                            (int.parse(freeRooms.letter.substring(8).toString()) + 1).toString() + " freie Räume",
+                            freeRooms.rooms.length.toString() + " freie Räume",
+                            //(int.parse(freeRooms.letter.substring(8).toString()) + 1).toString() + " freie Räume",
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
@@ -119,4 +119,5 @@ class FreeRoomsItemWidget extends StatelessWidget {
       ],
     );
   }
+
 }

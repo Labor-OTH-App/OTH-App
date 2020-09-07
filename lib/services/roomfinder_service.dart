@@ -32,13 +32,7 @@ class RoomFinderService {
           "Gebäude " + testRoomLen.toString(),
           getAllRooms(),
           "Location Link",
-          new Filter(
-              "Raumart",
-              "Ausstattung",
-              DateTime.now(),
-              RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
-                  DateTime.now().add(new Duration(hours: testRoomLen + 1))),
-          )
+          new Filter(),
         );
         freeRooms.add(freeRoomsItems);
       }
