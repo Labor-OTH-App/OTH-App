@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/data/roomfinder_store.dart';
-import 'package:oth_app/models/roomfinder/freerooms.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/repositories/roomfinder_repository.dart';
 
 class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
@@ -23,7 +23,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
     if(event is InitRoomFinder) {
       yield RoomFinderLoading();
       try {
-        List<FreeRooms> freeRoomsItems = await _roomFinderStore.getAll();
+        List<Building> freeRoomsItems = await _roomFinderStore.getAll();
         if (freeRoomsItems.length > 0) {
           yield RoomFinderLoaded(freeRoomsItems);
         }
@@ -32,7 +32,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
         print(stacktrace);
       }
       try {
-        List<FreeRooms> freeRoomItems = await _roomFinderRepository.getAll();
+        List<Building> freeRoomItems = await _roomFinderRepository.getAll();
         yield RoomFinderLoading();
         yield RoomFinderLoaded(freeRoomItems);
 
@@ -44,7 +44,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
 
     if(event is UpdateRoomFinder) {
       try {
-        List<FreeRooms> freeRoomItems = await _roomFinderRepository.getAll();
+        List<Building> freeRoomItems = await _roomFinderRepository.getAll();
         yield RoomFinderLoading();
         yield RoomFinderLoaded(freeRoomItems);
 

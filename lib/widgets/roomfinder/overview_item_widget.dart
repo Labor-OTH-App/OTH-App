@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/models/roomfinder/freerooms.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class OverviewItemWidget extends StatelessWidget {
-  final FreeRooms freeRooms;
+  final Building freeRooms;
 
   OverviewItemWidget(this.freeRooms);
 
@@ -29,9 +30,9 @@ class OverviewItemWidget extends StatelessWidget {
       children: <Widget>[
         // Card with description/content and date
         Padding(
-          padding: const EdgeInsets.only(top: 48.0, left: 10.0, right: 10.0),
+          padding: const EdgeInsets.only(top: 30.0, left: 10.0, right: 10.0),
           child: Container(
-            height: 60.0,
+            height: 70.0,
             child: Card(
               elevation: 5,
               shape: const RoundedRectangleBorder(
@@ -42,7 +43,7 @@ class OverviewItemWidget extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     Padding(
-                      padding: const EdgeInsets.only(top: 20.0, right: 15.0),
+                      padding: const EdgeInsets.only(top: 30.0, right: 15.0),
                       child: Row(
                         children: <Widget>[
                           Spacer(),
@@ -77,7 +78,6 @@ class OverviewItemWidget extends StatelessWidget {
           padding: const EdgeInsets.only(top: 5.0, left: 10.0, right: 10.0),
           child: Container(
             width: MediaQuery.of(context).size.width,
-            height: 60,
             child: Card(
               elevation: 5,
               color: Theme.of(context).primaryColor,
@@ -105,9 +105,8 @@ class OverviewItemWidget extends StatelessWidget {
                                 color: Colors.white),
                           ),
                           GestureDetector(
-                            onTap: () {},
-                            child: Icon(Icons.location_on,
-                                size: 25, color: Colors.white),
+                            onTap: () => _launchURL(freeRooms.plan),
+                            child: Icon(Icons.location_on, size: 25, color: Colors.white)
                           ),
                         ])
                   ],
@@ -119,5 +118,14 @@ class OverviewItemWidget extends StatelessWidget {
       ],
     );
   }
+
+  _launchURL(String plan) async {
+    if (await canLaunch(plan)) {
+      await launch(plan);
+    } else {
+      throw 'Could not launch $plan';
+    }
+  }
+
 
 }

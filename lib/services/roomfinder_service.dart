@@ -2,36 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/filter.dart';
-import 'package:oth_app/models/roomfinder/freerooms.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/services/base_service.dart';
 
 class RoomFinderService {
+  final roomFinderUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH + APIConfig.ROOMFINDER_PATH;
+
   BaseService _baseService = BaseService();
 
-  Future<List<FreeRooms>> getAllFreeRooms({int requestCount: 0}) async {
+  Future<List<Building>> getAllBuildings({int requestCount: 20}) async {
     try {
       /*final res = await _baseService.get(
-          APIConfig.ROOMFINDER_PATH, requestCount: requestCount);
+          roomFinderUrl, requestCount: requestCount);
       final freeRoomOverviewData = res.data;
 
-      assert(freeRoomsOverviewData is List);*/
+      assert(freeRoomsOverviewData is List);
 
       //overview items
-      List<FreeRooms> freeRooms = [];
-      /*for (var r in res.data) {
+      List<Building> freeRooms = [];
+      for (var r in res.data) {
         FreeRoomsOverviewItem overviewItem = Room.fromJson(r);
         freeRoomsOverviewItems.add(overviewItem);
       }*/
 
+      List<Building> freeRooms = [];
       //test free rooms overview items
       for (int testRoomLen = 1; testRoomLen <= 10; testRoomLen++) {
-        FreeRooms freeRoomsItems = FreeRooms(
+        Building freeRoomsItems = Building(
           ["Fakultät " + testRoomLen.toString()],
           "Gebäude " + testRoomLen.toString(),
           getAllRooms(),
-          "Location Link",
+          "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_EG_.pdf",
           new Filter(),
         );
         freeRooms.add(freeRoomsItems);
@@ -51,17 +54,17 @@ class RoomFinderService {
       final roomsData = res.data["rooms"];
 
       assert(freeRoomsOverviewData is List);
-      assert(roomsData is List);*/
+      assert(roomsData is List);
 
       //rooms
       List<Room> rooms = [];
-      /*for (var r in res.data["rooms"]) {
+      for (var r in res.data["rooms"]) {
         Room room = Room.fromJson(r);
         rooms.add(room);
       }*/
 
+      List<Room> rooms = [];
       //test rooms
-
       for (int testRoomLen = 1; testRoomLen <= 10; testRoomLen++) {
         Room room = Room(
             "G00" + testRoomLen.toString(),
@@ -72,27 +75,12 @@ class RoomFinderService {
               Equipment("A3 Drucker Schwarz/Weiß " + testRoomLen.toString(), "4ct pro Druck"),
               Equipment("Rechner " + testRoomLen.toString(), "Dell XPS")
             ],
-            RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)),
-                DateTime.now().add(new Duration(hours: testRoomLen + 1))),
-            []
+            [RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)).toString(),
+                  DateTime.now().add(new Duration(hours: testRoomLen + 1)).toString())],
+            "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_EG_.pdf"
         );
         rooms.add(room);
       }
-
-      Room groupingTestRoom = Room(
-          "G001",
-          "2 freie Räume",
-          "Hörsaal 1",
-          [
-            Equipment("Beamer 1" , "Sony"),
-            Equipment("A3 Drucker Schwarz/Weiß 1" , "4ct pro Druck"),
-            Equipment("Rechner 1" , "Dell XPS")
-          ],
-          RoomTime(DateTime.now().add(new Duration(hours: 4)),
-              DateTime.now().add(new Duration(hours: 7))),
-          []
-      );
-      rooms.add(groupingTestRoom);
       return rooms;
     } catch (error) {
       return error(error);

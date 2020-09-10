@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/filter.dart';
+import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
-  Filter selectedFilder;
-
   FreeRoomsFilter();
 
   @override
@@ -27,6 +27,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   bool _isEndTimeSelected = false;
   String dropDownRoomTypeValue;
   String dropDownEquipmentValue;
+  List<MultiSelectDialogItem<int>> multiItem = List();
+  bool _isMultiSelected = false;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       child: Container(
         decoration: BoxDecoration(
             color: Colors.grey, borderRadius: BorderRadius.circular(8)),
-        height: 160,
+        height: 300,
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
@@ -59,11 +61,95 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[_searchButton()],
               ),
+              Spacer(),
+              Row(
+                //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[_multiSelectRoomType()],
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  Widget _multiSelectRoomType() {
+    return GestureDetector(
+        onTap: () => _showMultiSelect(context),
+        child: Container(
+            width: 170.0,
+            height: 35,
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(8)),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: _isDateSelected
+                      ? Text(multiItem.join(", ")
+                              .toString(),
+                          textAlign: TextAlign.left)
+                      : Text("Raumart",
+                          style: TextStyle(color: Colors.grey),
+                          textAlign: TextAlign.left),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 2.0),
+                  child: Icon(Icons.keyboard_arrow_down,
+                      size: 30, color: Colors.black54),
+                ),
+              ],
+            )));
+  }
+
+  final valuestopopulate = {
+    1: "India",
+    2: "Britain",
+    3: "Russia",
+    4: "Canada",
+  };
+
+  void populateMultiselect() {
+    _isMultiSelected = true;
+    for (int v in valuestopopulate.keys) {
+      multiItem.add(MultiSelectDialogItem(v, valuestopopulate[v]));
+    }
+  }
+
+  Future<void> _showMultiSelect(BuildContext context) async {
+    multiItem = [];
+    populateMultiselect();
+    final items = multiItem;
+    // final items = <MultiSelectDialogItem<int>>[
+    //   MultiSelectDialogItem(1, 'India'),
+    //   MultiSelectDialogItem(2, 'USA'),
+    //   MultiSelectDialogItem(3, 'Canada'),
+    // ];
+
+    final selectedValues = await showDialog<Set<int>>(
+      context: context,
+      builder: (BuildContext context) {
+        return MultiSelectDialog(
+          items: items,
+          //initialSelectedValues: [1,2].toSet(),
+          title: "Equipment",
+        );
+      },
+    );
+
+    print(selectedValues);
+    getvaluefromkey(selectedValues);
+  }
+
+  void getvaluefromkey(Set selection) {
+    if (selection != null) {
+      for (int x in selection.toList()) {
+        print(valuestopopulate[x]);
+      }
+    }
   }
 
   Widget _dropDownRoomType() {
@@ -326,27 +412,14 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   //search function -> if search give back searchresultlist
   //todo
-  void _searchFilter(){
-
-  }
+  void _searchFilter() {}
 
   void returnFilter() {
     Filter selectedFilterOption = new Filter();
-    selectedFilterOption.roomType = dropDownRoomTypeValue;
-    selectedFilterOption.equipment = dropDownEquipmentValue;
+    //selectedFilterOption.roomType = dropDownRoomTypeValue;
+    //selectedFilterOption.equipment = dropDownEquipmentValue;
     selectedFilterOption.date = selectedDate;
-    selectedFilterOption.times.start = new DateTime(
-        selectedDate.year,
-        selectedDate.month,
-        selectedDate.day,
-        selectedStartTime.hour,
-        selectedStartTime.minute);
-    selectedFilterOption.times.end = new DateTime(
-        selectedDate.year,
-        selectedDate.month,
-        selectedDate.day,
-        selectedEndTime.hour,
-        selectedEndTime.minute);
+    selectedFilterOption.times.start = selectedStartTime.toString();
+    selectedFilterOption.times.end = selectedEndTime.toString();
   }
-
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class RoomItemWidget extends StatelessWidget {
   final Room room;
@@ -121,8 +122,10 @@ class RoomItemWidget extends StatelessWidget {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          Icon(Icons.location_on,
-                              size: 25, color: Colors.white),
+                          GestureDetector(
+                              onTap: () => _launchURL(room.plan),
+                              child: Icon(Icons.location_on, size: 25, color: Colors.white)
+                          ),
                         ],
                       ),
                     ],
@@ -138,26 +141,21 @@ class RoomItemWidget extends StatelessWidget {
 
   Widget _timesOfRooms() {
     //todo
-    if(room.timesList.length<1 && room.times == null){
+    if(room.times.length==0 || room.times == null){
       return Text("Frei");
     }
-    else if(room.timesList.length>=1){
+    else if(room.times.length>=1){
       return ListView.builder(
         primary: false,
         shrinkWrap: true,
-        itemCount: room.timesList.length,
+        itemCount: room.times.length,
         itemBuilder: (BuildContext context, int index) {
           return Text(
             //todo
             //if no time available - "frei" or "nicht verfügbar"
-            "FREI AB " +
-                DateFormat.Hm("de_DE")
-                    .format(room.timesList[index].start)
-                    .toString() +
-                " - " +
-                DateFormat.Hm("de_DE")
-                    .format(room.timesList[index].end)
-                    .toString(),
+            "FREI AB " + room.times[index].start
+              + " - " +
+                room.times[index].end,
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -173,13 +171,9 @@ class RoomItemWidget extends StatelessWidget {
         //todo
         //if no time available - "frei" or "nicht verfügbar"
         "FREI AB " +
-            DateFormat.Hm("de_DE")
-                .format(room.times.start)
-                .toString() +
+            room.times[0].start +
             " - " +
-            DateFormat.Hm("de_DE")
-                .format(room.times.end)
-                .toString(),
+            room.times[0].end,
         textAlign: TextAlign.right,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
@@ -205,4 +199,13 @@ class RoomItemWidget extends StatelessWidget {
     }
     return eqItems.join(", ");
   }
+
+  _launchURL(String plan) async {
+    if (await canLaunch(plan)) {
+      await launch(plan);
+    } else {
+      throw 'Could not launch $plan';
+    }
+  }
+
 }

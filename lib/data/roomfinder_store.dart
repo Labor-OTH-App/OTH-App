@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:oth_app/data/app_database.dart';
-import 'package:oth_app/models/roomfinder/freerooms.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:sembast/sembast.dart';
 
 class RoomFinderStore {
@@ -16,24 +16,24 @@ class RoomFinderStore {
   static final _singleton = RoomFinderStore._();
 
 
-  Future insert(List<FreeRooms> freeRoomsItems) async {
-    for (FreeRooms freeRoom in freeRoomsItems) {
+  Future insert(List<Building> freeRoomsItems) async {
+    for (Building freeRoom in freeRoomsItems) {
       await _roomFinderStore.add(await _db, freeRoom.toMap());
     }
   }
 
-  Future update(List<FreeRooms> freeRoomsItems) async {
+  Future update(List<Building> freeRoomsItems) async {
     Database db = await _db;
     await db.transaction((txn) async {
       await _roomFinderStore.delete(txn);
 
-      for (FreeRooms freeRooms in freeRoomsItems){
+      for (Building freeRooms in freeRoomsItems){
         await _roomFinderStore.add(txn, freeRooms.toMap());
       }
     });
   }
 
-  Future delete(FreeRooms freeRooms) async {
+  Future delete(Building freeRooms) async {
     final finder = Finder(filter: Filter.matches('Letter', freeRooms.letter));
     await _roomFinderStore.delete(
         await _db,
@@ -45,10 +45,10 @@ class RoomFinderStore {
     await _roomFinderStore.delete(await _db);
   }
 
-  Future<List<FreeRooms>> getAll() async {
+  Future<List<Building>> getAll() async {
     final recordSnapshots = await _roomFinderStore.find(await _db);
     return recordSnapshots.map((snapshot) {
-      final freeRooms = FreeRooms.fromJson(snapshot.value);
+      final freeRooms = Building.fromJson(snapshot.value);
       return freeRooms;
     }).toList();
   }

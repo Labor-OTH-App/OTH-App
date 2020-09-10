@@ -7,7 +7,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/roomfinder/filter.dart';
-import 'package:oth_app/models/roomfinder/freerooms.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
@@ -23,8 +23,8 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Completer<void> _refreshCompleter;
-  List<FreeRooms> _freeRoomsItems = new List<FreeRooms>();
-  List<FreeRooms>_searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
+  List<Building> _freeRoomsItems = new List<Building>();
+  List<Building>_searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
   bool _searching = false; //true, wenn Eingabe vorhanden
   Filter _selectedFilterInputs = new Filter(); //todo
 
@@ -107,14 +107,14 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       shrinkWrap: true,
       itemCount:
           _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
-      itemBuilder: (BuildContext context, int index) {
-        _freeRoomsItems[index].rooms = _groupedRooms(_freeRoomsItems[index]);
-        return OverviewItemWidget(
-            _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index]);},
+      itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
+            _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index])
     );
+    //_freeRoomsItems[index].rooms = _groupedRooms(_freeRoomsItems[index]);
   }
 
-  List<Room> _groupedRooms(FreeRooms freeRooms) {
+
+  /*List<Room> _groupedRooms(FreeRooms freeRooms) {
     List<Room> groupedFreeRooms = new List<Room>(); //all rooms from one faculty grouped by roomName
     Map<String, List<Room>> mappedRooms = {};
     Room curRoom = null;
@@ -143,4 +143,5 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     };
     return groupedFreeRooms;
   }
+  */
 }
