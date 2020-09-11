@@ -5,12 +5,12 @@ class RoomTime {
   RoomTime(this.start, this.end);
 
   RoomTime.fromJson(Map<String, dynamic> data){
-    this.start = data["Start"];
-    this.end = data["End"];
+    this.start = data["start"];
+    this.end = data["end"];
   }
 
   Map<String, dynamic> toMap() => {
-    "Start" : start,
-    "End" : end
+    "start" : start,
+    "end" : end
   };
 }

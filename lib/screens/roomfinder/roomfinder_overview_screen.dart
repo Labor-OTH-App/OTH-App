@@ -70,7 +70,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         } else if (state is RoomFinderLoaded) {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
-          _freeRoomsItems = state.freeRoomsItems; //locale speicherung der rooms
+          _freeRoomsItems = state.buildings; //locale speicherung der rooms
           return _getLoadedContent();
         } else if (state is RoomFinderLoadingError) {
           return _getErrorContent();

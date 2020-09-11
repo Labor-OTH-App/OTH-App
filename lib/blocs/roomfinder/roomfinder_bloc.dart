@@ -32,7 +32,15 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
         print(stacktrace);
       }
       try {
-        List<Building> freeRoomItems = await _roomFinderRepository.getAll();
+        List<Building> freeRoomItems = await _roomFinderRepository.getBuildings();
+        List<Building> test = await _roomFinderRepository.getBuildings(
+          date: DateTime(2020, 9, 12),
+          start: "08:00",
+          end: "09:00",
+          roomType: ["Labor", "Hoersaal"],
+          equipment: ["A4 Drucker farbig"],
+          buildingLetter: "K"
+        );
         yield RoomFinderLoading();
         yield RoomFinderLoaded(freeRoomItems);
 
@@ -44,7 +52,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
 
     if(event is UpdateRoomFinder) {
       try {
-        List<Building> freeRoomItems = await _roomFinderRepository.getAll();
+        List<Building> freeRoomItems = await _roomFinderRepository.getBuildings();
         yield RoomFinderLoading();
         yield RoomFinderLoaded(freeRoomItems);
 

@@ -5,12 +5,12 @@ class Equipment {
   Equipment(this.name, this.infos);
 
   Equipment.fromJson(Map<String, dynamic> data){
-    this.name = data["Name"];
-    this.infos = data["Infos"];
+    this.name = data["name"];
+    this.infos = data["infos"];
   }
 
   Map<String, dynamic> toMap() => {
-    "Name" : name,
-    "Infos" : infos
+    "name" : name,
+    "infos" : infos
   };
 }
