@@ -33,14 +33,6 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
       }
       try {
         List<Building> freeRoomItems = await _roomFinderRepository.getBuildings();
-        List<Building> test = await _roomFinderRepository.getBuildings(
-          date: DateTime(2020, 9, 12),
-          start: "08:00",
-          end: "09:00",
-          roomType: ["Labor", "Hoersaal"],
-          equipment: ["A4 Drucker farbig"],
-          buildingLetter: "K"
-        );
         yield RoomFinderLoading();
         yield RoomFinderLoaded(freeRoomItems);
 
