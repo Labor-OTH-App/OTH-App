@@ -75,6 +75,7 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
   Widget _buildItem(MultiSelectDialogItem<V> item) {
     final checked = _selectedValues.contains(item.value);
     return CheckboxListTile(
+      activeColor: Colors.grey,
       value: checked,
       title: Text(item.label),
       controlAffinity: ListTileControlAffinity.leading,

@@ -6,7 +6,6 @@ import 'package:oth_app/models/roomfinder/filter.dart';
 import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
-
   //get from api roomtype and equipments as String
 
   FreeRoomsFilter();
@@ -32,9 +31,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   String dropDownRoomTypeValue;
   String dropDownEquipmentValue;
   List<MultiSelectDialogItem<int>> multiItem = List();
-  Set<int> multiSelectedEq = Set();
-  Set<int> multiSelectRoomType = Set();
-  bool _isMultiSelected = false;
+  Set<int> multiSelectedEqKey = Set();
+  List<String> multiSelectedEqValues = new List();
+  Set<int> multiSelectedRoomTypeKey = Set();
+  List<String> multiSelectedRoomTypeValues = new List();
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       child: Container(
         decoration: BoxDecoration(
             color: Colors.grey, borderRadius: BorderRadius.circular(8)),
-        height: 300,
+        height: 160,
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
@@ -52,8 +52,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  _dropDownRoomType(),
-                  _dropDownEquipment(),
+                  //_dropDownRoomType(),
+                  //_dropDownEquipment(),
+                  _multiSelectRoomType(),
+                  _multiSelectEquipment()
                 ],
               ),
               Spacer(),
@@ -67,12 +69,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[_searchButton()],
               ),
-              Spacer(),
-              Row(
-                //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[_multiSelectEquipment()],
-              ),
             ],
           ),
         ),
@@ -82,7 +78,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   Widget _multiSelectEquipment() {
     return GestureDetector(
-        onTap: () => _showMultiSelect(context, _equipmentFilter, "Equipment"),
+        onTap: () {
+          _showMultiSelectEq(context, _equipmentFilter, "Ausstattung");
+        },
         child: Container(
             width: 170.0,
             height: 35,
@@ -94,8 +92,48 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.only(left: 8.0),
-                  child: _isDateSelected
-                      ? Text(multiItem.length.toString(),
+                  child: multiSelectedEqValues != null
+                      ? Text(
+                          multiSelectedEqValues.length > 1
+                              ? multiSelectedEqValues.sublist(0, 2).join(", ") + "..."
+                              : multiSelectedEqValues[0],
+                          textAlign: TextAlign.left)
+                      : Text("Ausstattung",
+                          style: TextStyle(color: Colors.grey),
+                          textAlign: TextAlign.left),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 2.0),
+                  child: Icon(Icons.keyboard_arrow_down,
+                      size: 30, color: Colors.black54),
+                ),
+              ],
+            )));
+  }
+
+  Widget _multiSelectRoomType() {
+    return GestureDetector(
+        onTap: () {
+          _showMultiSelectRoomType(context, _roomTypeFilter, "Raumart");
+        },
+        child: Container(
+            width: 170.0,
+            height: 35,
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(8)),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: multiSelectedRoomTypeValues != null
+                      ? Text(
+                          multiSelectedRoomTypeValues.length > 1
+                              ? multiSelectedRoomTypeValues
+                                  .sublist(0, 2)
+                                  .join(", ") + "..."
+                              : multiSelectedRoomTypeValues[0],
                           textAlign: TextAlign.left)
                       : Text("Raumart",
                           style: TextStyle(color: Colors.grey),
@@ -110,47 +148,85 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             )));
   }
 
-  final valuestopopulate = {
-    1: "India",
-    2: "Britain",
-    3: "Russia",
-    4: "Canada",
-  };
-
-  void populateMultiselect(List<dynamic> multiSelectItems) {
-    _isMultiSelected = true;
-    for (int v = 1; v < multiSelectItems.length; v++) {
-      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
-    }
-  }
-
-  Future<void> _showMultiSelect(BuildContext context, List<dynamic> multiSelectItems, String title) async {
+  Future<void> _showMultiSelectEq(BuildContext context,
+      List<dynamic> multiSelectItems, String title) async {
+    multiSelectedEqValues = null;
     multiItem = [];
     populateMultiselect(multiSelectItems);
-    final items =  multiItem;
+    final items = multiItem;
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
       builder: (BuildContext context) {
         return MultiSelectDialog(
           items: items,
-          initialSelectedValues: title == "Equipment"? multiSelectedEq : multiSelectRoomType,
+          initialSelectedValues: multiSelectedEqKey,
           title: title,
         );
       },
     );
 
-    multiSelectedEq = selectedValues;
-    print(selectedValues);
-    getvaluefromkey(selectedValues);
+    if (selectedValues.isNotEmpty) {
+      multiSelectedEqKey = selectedValues;
+      setState(() {
+        multiSelectedEqValues =
+            getMultiSelectValueFromKey(multiSelectedEqKey, _equipmentFilter);
+      });
+    } else {
+      setState(() {
+        multiSelectedEqKey = {};
+        multiSelectedEqValues = null;
+      });
+    }
   }
 
-  void getvaluefromkey(Set selection) {
+  Future<void> _showMultiSelectRoomType(BuildContext context,
+      List<dynamic> multiSelectItems, String title) async {
+    multiSelectedRoomTypeValues = null;
+    multiItem = [];
+    populateMultiselect(multiSelectItems);
+    final items = multiItem;
+
+    final selectedValues = await showDialog<Set<int>>(
+      context: context,
+      builder: (BuildContext context) {
+        return MultiSelectDialog(
+          items: items,
+          initialSelectedValues: multiSelectedRoomTypeKey,
+          title: title,
+        );
+      },
+    );
+
+    if (selectedValues.isNotEmpty) {
+      multiSelectedRoomTypeKey = selectedValues;
+      setState(() {
+        multiSelectedRoomTypeValues = getMultiSelectValueFromKey(
+            multiSelectedRoomTypeKey, _roomTypeFilter);
+      });
+    } else if (selectedValues.isEmpty) {
+      setState(() {
+        multiSelectedRoomTypeKey = {};
+        multiSelectedRoomTypeValues = null;
+      });
+    }
+  }
+
+  void populateMultiselect(List<dynamic> multiSelectItems) {
+    for (int v = 1; v < multiSelectItems.length; v++) {
+      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
+    }
+  }
+
+  List<String> getMultiSelectValueFromKey(
+      Set selection, List<dynamic> multiItems) {
+    List<String> selectedMultiList = new List();
     if (selection != null) {
       for (int x in selection.toList()) {
-        print(_equipmentFilter[x]);
+        selectedMultiList.add(multiItems[x]);
       }
     }
+    return selectedMultiList;
   }
 
   Widget _dropDownRoomType() {
