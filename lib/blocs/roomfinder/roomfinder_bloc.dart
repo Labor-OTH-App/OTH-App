@@ -23,18 +23,18 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
     if(event is InitRoomFinder) {
       yield RoomFinderLoading();
       try {
-        List<Building> freeRoomsItems = await _roomFinderStore.getAll();
-        if (freeRoomsItems.length > 0) {
-          yield RoomFinderLoaded(freeRoomsItems);
+        List<Building> buildings = await _roomFinderStore.getAll();
+        if (buildings.length > 0) {
+          yield RoomFinderLoaded(buildings);
         }
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
       }
       try {
-        List<Building> freeRoomItems = await _roomFinderRepository.getBuildings();
+        List<Building> buildings = await _roomFinderRepository.getBuildings();
         yield RoomFinderLoading();
-        yield RoomFinderLoaded(freeRoomItems);
+        yield RoomFinderLoaded(buildings);
 
       } catch (error, stacktrace) {
         print(error);
@@ -44,9 +44,9 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
 
     if(event is UpdateRoomFinder) {
       try {
-        List<Building> freeRoomItems = await _roomFinderRepository.getBuildings();
+        List<Building> buildings = await _roomFinderRepository.getBuildings();
         yield RoomFinderLoading();
-        yield RoomFinderLoaded(freeRoomItems);
+        yield RoomFinderLoaded(buildings);
 
       } catch (error, stacktrace) {
         print(error);

@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/filter.dart';
 import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
+
+  //get from api roomtype and equipments as String
+
   FreeRoomsFilter();
 
   @override
@@ -28,6 +32,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   String dropDownRoomTypeValue;
   String dropDownEquipmentValue;
   List<MultiSelectDialogItem<int>> multiItem = List();
+  Set<int> multiSelectedEq = Set();
+  Set<int> multiSelectRoomType = Set();
   bool _isMultiSelected = false;
 
   @override
@@ -65,7 +71,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               Row(
                 //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[_multiSelectRoomType()],
+                children: <Widget>[_multiSelectEquipment()],
               ),
             ],
           ),
@@ -74,9 +80,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
-  Widget _multiSelectRoomType() {
+  Widget _multiSelectEquipment() {
     return GestureDetector(
-        onTap: () => _showMultiSelect(context),
+        onTap: () => _showMultiSelect(context, _equipmentFilter, "Equipment"),
         child: Container(
             width: 170.0,
             height: 35,
@@ -89,8 +95,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 Padding(
                   padding: const EdgeInsets.only(left: 8.0),
                   child: _isDateSelected
-                      ? Text(multiItem.join(", ")
-                              .toString(),
+                      ? Text(multiItem.length.toString(),
                           textAlign: TextAlign.left)
                       : Text("Raumart",
                           style: TextStyle(color: Colors.grey),
@@ -112,34 +117,30 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     4: "Canada",
   };
 
-  void populateMultiselect() {
+  void populateMultiselect(List<dynamic> multiSelectItems) {
     _isMultiSelected = true;
-    for (int v in valuestopopulate.keys) {
-      multiItem.add(MultiSelectDialogItem(v, valuestopopulate[v]));
+    for (int v = 1; v < multiSelectItems.length; v++) {
+      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
     }
   }
 
-  Future<void> _showMultiSelect(BuildContext context) async {
+  Future<void> _showMultiSelect(BuildContext context, List<dynamic> multiSelectItems, String title) async {
     multiItem = [];
-    populateMultiselect();
-    final items = multiItem;
-    // final items = <MultiSelectDialogItem<int>>[
-    //   MultiSelectDialogItem(1, 'India'),
-    //   MultiSelectDialogItem(2, 'USA'),
-    //   MultiSelectDialogItem(3, 'Canada'),
-    // ];
+    populateMultiselect(multiSelectItems);
+    final items =  multiItem;
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
       builder: (BuildContext context) {
         return MultiSelectDialog(
           items: items,
-          //initialSelectedValues: [1,2].toSet(),
-          title: "Equipment",
+          initialSelectedValues: title == "Equipment"? multiSelectedEq : multiSelectRoomType,
+          title: title,
         );
       },
     );
 
+    multiSelectedEq = selectedValues;
     print(selectedValues);
     getvaluefromkey(selectedValues);
   }
@@ -147,7 +148,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   void getvaluefromkey(Set selection) {
     if (selection != null) {
       for (int x in selection.toList()) {
-        print(valuestopopulate[x]);
+        print(_equipmentFilter[x]);
       }
     }
   }
