@@ -63,7 +63,7 @@ android {
         }
     }
 
-    // Temporary fix until alpha10
+    // Temporary fix until alpha
     packagingOptions {
         exclude 'META-INF/proguard/androidx-annotations.pro'
     }
