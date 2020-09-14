@@ -7,10 +7,10 @@ class JobItem{
   double latitude;
   double longitude;
   String country;
-  DateTime date;
+  //DateTime date;
   bool isFavorite = false;
 
-  JobItem(this.id, this.title, this.logo, this.url, this.company, this.latitude, this.longitude, this.country, this.date);
+  JobItem(this.id, this.title, this.logo, this.url, this.company, this.latitude, this.longitude, this.country);
 
   JobItem.fromJson(Map<String, dynamic> data){
     this.id = data["id"];
@@ -32,6 +32,6 @@ class JobItem{
     "lat" : latitude,
     "lng" : longitude,
     "country" : country,
-    "date" : date,
+    //"date" : date,
   };
 }

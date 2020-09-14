@@ -107,19 +107,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _getLoadedContent(List<JobItem> jobItems) {
-    jobItems = new List<JobItem>();
-    jobItems.add(
-        new JobItem(1, "Abschlussarbeit Online Marketing (m/w/d)", "logo", "url", "Eclipseina GmbH", 1.2, 1.3, "Regensburg",new DateTime(2019,12,5)));
-    jobItems.add(
-        new JobItem(2, "WERKSTUDENT (m/w/d) FUHRPARKVERWALTUNG", "logo", "url", "MVI Group AUTOMOTIVE GmbH", 1.2, 1.3, "Regensburg",new DateTime(2020,3,30)));
-    jobItems.add(
-        new JobItem(3, "ABSCHLUSSARBEIT ONLINE MARKETING (m/w/d)", "logo", "url", "Eclipseina GmbH", 1.2, 1.3, "Regensburg",new DateTime(2020,3,19)));
-    jobItems.add(
-        new JobItem(4, "BACHELOR- ODER MASTERARBEIT IM BEREICH IT", "logo", "url", "eeepcnews", 1.2, 1.3, "Regensburg",new DateTime(2020,3,15)));
-    jobItems.add(
-        new JobItem(5, "PRAKTIKUM- INNOVATIONSMANAGEMENT UND MARKETING", "logo", "url", "Continental Automotive GmbH", 1.2, 1.3, "Regensburg",new DateTime(2020,3,10)));
-
-
     return ListView.builder(
       shrinkWrap: true,
       itemCount: jobItems.length,

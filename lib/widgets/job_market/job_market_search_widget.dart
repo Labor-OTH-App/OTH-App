@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -53,7 +54,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               children: <Widget>[
                 _buildJobSpecificFilterMask(),
                 _buildLocationSpecificFilterMask(),
-                _buildDateFilterMask(),
               ],
             ),
           ),
@@ -166,121 +166,79 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               ),
             ],
           ),
-          Padding(
-            padding: EdgeInsets.only(top: 20.0),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Container(
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: Icon(
-                      Icons.location_on,
-                      size: 26,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.only(left: 10.0, bottom: 8.0),
-                              child: _textFieldWidget("Land"),
-                            ),
-                          ),
-                          Expanded(
-                            child: Icon(
-                              Icons.book,
-                              size: 1,
-                              color: Colors.transparent,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.only(left: 10.0),
-                              child: _dropDownButtonWidget("Ort", null, false),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.only(left: 8.0),
-                              child: Align(
-                                alignment: Alignment.center,
-                                child: _textFieldWidget("Umkreis"),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLocationSpecificFilterMask() {
+    return Padding(
+      padding: EdgeInsets.only(top: 20.0, left: 8.0, right: 10.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Container(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Icon(
+                Icons.location_on,
+                size: 26,
+              ),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.only(top: 20.0),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Container(
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: Icon(
-                      Icons.calendar_today,
-                      size: 26,
+          Expanded(
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 10.0, bottom: 8.0),
+                        child: _textFieldWidget("Land"),
+                      ),
                     ),
-                  ),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 10.0, bottom: 8.0),
+                        child: _dropDownButtonWidget("Ort", null, false),
+                      ),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: 10.0),
-                        child:
-                            _dropDownButtonWidget("Eintragsdatum", null, false),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(),
-                        child: SizedBox(
-                          height: 30,
-                          child: FlatButton(
-                            color: Colors.black,
-                            child: Row(
-                              children: [
-                                Text(
-                                  "FINDEN",
-                                  style: TextStyle(
-                                      fontSize: 16.0, color: Colors.white),
-                                ),
-                                Icon(
-                                  Icons.hourglass_full,
-                                  color: Colors.white,
-                                  size: 17,
-                                )
-                              ],
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 12.0, bottom: 10.0, left: 4.0),
+                    child: SizedBox(
+                      height: 30,
+                      width: 110,
+                      child: FlatButton(
+                        color: Colors.black,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              "FINDEN",
+                              style: TextStyle(
+                                  fontSize: 16.0, color: Colors.white),
                             ),
-                            shape: OutlineInputBorder(
-                                borderSide: BorderSide(
-                                    style: BorderStyle.none,
-                                    width: 0.0,
-                                    color: Colors.black),
-                                borderRadius: new BorderRadius.circular(8.0)),
-                            onPressed: () {},
-                          ),
+                            Icon(
+                              Icons.hourglass_full,
+                              color: Colors.white,
+                              size: 17,
+                            )
+                          ],
                         ),
+                        shape: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                style: BorderStyle.none,
+                                width: 0.0,
+                                color: Colors.black),
+                            borderRadius: new BorderRadius.circular(8.0)),
+                        onPressed: () {},
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ],
@@ -291,12 +249,35 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     );
   }
 
-  Widget _buildLocationSpecificFilterMask() {
-    return Text('');
-  }
-
-  Widget _buildDateFilterMask() {
-    return Text("");
+  Widget _buildDateSpecificFilterMask() {
+    return Padding(
+      padding: EdgeInsets.only(top: 20.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Container(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Icon(
+                Icons.calendar_today,
+                size: 26,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(left: 10.0),
+                  child: _dropDownButtonWidget("Eintragsdatum", null, false),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _dropDownButtonWidget(

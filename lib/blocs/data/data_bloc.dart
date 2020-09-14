@@ -99,7 +99,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
 
     jobItems.addAll(await _jobMarketRepository.getJobs());
 
-    jobItems.sort((item1, item2) => item2.date.compareTo(item1.date));
+    //jobItems.sort((item1, item2) => item2.date.compareTo(item1.date));
     _jobMarketStore.update(jobItems);
     return jobItems;
   }
