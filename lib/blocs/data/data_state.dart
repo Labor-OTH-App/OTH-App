@@ -17,13 +17,13 @@ class DataLoaded extends DataState {
   final List<Faculty> faculties;
   final List<FeedItem> feedItems;
   final List<EventCategory> eventCategories;
-  final List<JobItem> jobItems;
+ // final List<JobItem> jobItems;
 
-  DataLoaded(this.faculties, this.feedItems, this.eventCategories, this.jobItems);
+  DataLoaded(this.faculties, this.feedItems, this.eventCategories);
 
   @override
   String toString() =>
-      'DataLoaded { Data: ${faculties.toString()}, ${feedItems.toString()}, ${eventCategories.toString()}, ${jobItems.toString()}} ';
+      'DataLoaded { Data: ${faculties.toString()}, ${feedItems.toString()}, ${eventCategories.toString()}} ';
 }
 
 class DataLoading extends DataState {

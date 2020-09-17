@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/base_service.dart';
 
@@ -11,11 +12,15 @@ class JobMarketService {
 
   final dateFormat = DateFormat("yyyy-MM-dd");
 
-  Future<Map<String, dynamic>> getJobMarketInformation() async {
+  Future<JobFilter> getJobMarketInformation() async {
     try {
       final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_INFO);
 
-      return response.data;
+      JobFilter filter;
+
+      filter = JobFilter.fromJson(response.data);
+
+      return filter;
 
     } catch (error, stacktrace) {
       print(error);

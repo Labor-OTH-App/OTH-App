@@ -198,12 +198,12 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                         child: _textFieldWidget("Land"),
                       ),
                     ),
-                    Expanded(
+/*                    Expanded(
                       child: Padding(
                         padding: EdgeInsets.only(left: 10.0, bottom: 8.0),
                         child: _dropDownButtonWidget("Ort", null, false),
                       ),
-                    ),
+                    ),*/
                   ],
                 ),
                 Align(

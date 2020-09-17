@@ -1,5 +1,6 @@
 import 'package:oth_app/data/job_market_store.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/job_market_service.dart';
 
@@ -14,7 +15,7 @@ class JobMarketRepository {
 
   static final JobMarketRepository instance = JobMarketRepository._();
 
-  Future<Map<String, dynamic>> getJobMarketInformation() async {
+  Future<JobFilter> getJobMarketInformation() async {
     return await _jobMarketService.getJobMarketInformation();
   }
 

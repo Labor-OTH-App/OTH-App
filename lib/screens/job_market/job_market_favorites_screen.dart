@@ -6,6 +6,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/data/job_market_store.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
@@ -55,7 +58,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   );
 
   Future _refresh() async {
-    BlocProvider.of<DataBloc>(context).add(UpdateData());
+    BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket());
     return _refreshCompleter.future;
   }
 
@@ -75,19 +78,19 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
 
   Widget _jobItemsListView() {
     return BlocBuilder(
-      bloc: BlocProvider.of<DataBloc>(context),
-      builder: (BuildContext context, DataState state) {
-        if (state is DataUninitialized) {
+      bloc: BlocProvider.of<JobMarketBloc>(context),
+      builder: (BuildContext context, JobMarketState state) {
+        if (state is JobMarketUninitialized) {
           return _getLoadingContent();
-        } else if (state is DataLoading) {
+        } else if (state is JobMarketLoading) {
           return _getLoadingContent();
-        } else if (state is DataLoaded) {
+        } else if (state is JobMarketLoaded) {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
 
           List<JobItem> favoriteJobs = state.jobItems;
 
-          favoriteJobs.removeWhere((item) => item.isFavorite == false);
+          //favoriteJobs.removeWhere((item) => item.isFavorite == false);
 
           return _getLoadedContent(state.jobItems);
         } else if (state is DataFailed) {
