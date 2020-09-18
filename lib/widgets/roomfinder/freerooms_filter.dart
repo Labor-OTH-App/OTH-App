@@ -92,7 +92,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.only(left: 8.0),
-                  child: multiSelectedEqValues != null
+                  child: multiSelectedEqValues.length > 0
                       ? Text(
                           multiSelectedEqValues.length > 1
                               ? multiSelectedEqValues.sublist(0, 2).join(", ") + "..."
@@ -127,7 +127,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.only(left: 8.0),
-                  child: multiSelectedRoomTypeValues != null
+                  child: multiSelectedRoomTypeValues.length > 0
                       ? Text(
                           multiSelectedRoomTypeValues.length > 1
                               ? multiSelectedRoomTypeValues
@@ -150,7 +150,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   Future<void> _showMultiSelectEq(BuildContext context,
       List<dynamic> multiSelectItems, String title) async {
-    multiSelectedEqValues = null;
+    multiSelectedEqValues = [];
     multiItem = [];
     populateMultiselect(multiSelectItems);
     final items = multiItem;
@@ -175,14 +175,14 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     } else {
       setState(() {
         multiSelectedEqKey = {};
-        multiSelectedEqValues = null;
+        multiSelectedEqValues = [];
       });
     }
   }
 
   Future<void> _showMultiSelectRoomType(BuildContext context,
       List<dynamic> multiSelectItems, String title) async {
-    multiSelectedRoomTypeValues = null;
+    multiSelectedRoomTypeValues = [];
     multiItem = [];
     populateMultiselect(multiSelectItems);
     final items = multiItem;
@@ -207,7 +207,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     } else if (selectedValues.isEmpty) {
       setState(() {
         multiSelectedRoomTypeKey = {};
-        multiSelectedRoomTypeValues = null;
+        multiSelectedRoomTypeValues = [];
       });
     }
   }
@@ -218,12 +218,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     }
   }
 
-  List<String> getMultiSelectValueFromKey(
-      Set selection, List<dynamic> multiItems) {
+  List<String> getMultiSelectValueFromKey(Set selection, List<dynamic> multiItems) {
     List<String> selectedMultiList = new List();
     if (selection != null) {
       for (int x in selection.toList()) {
-        selectedMultiList.add(multiItems[x]);
+        selectedMultiList.add(multiItems[x].toString());
       }
     }
     return selectedMultiList;
@@ -429,8 +428,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     final DateTime date = await showDatePicker(
       context: context,
       initialDate: selectedDate,
-      firstDate: DateTime(2015, 8),
-      lastDate: DateTime(2101),
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(new Duration(days: 6)),
       builder: (context, child) {
         return Theme(
           data: ThemeData.dark(), // This will change to light theme.
