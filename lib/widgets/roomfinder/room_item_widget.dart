@@ -200,6 +200,7 @@ class RoomItemWidget extends StatelessWidget {
     return eqItems.join(", ");
   }
 
+  //todo in helper
   _launchURL(String plan) async {
     if (await canLaunch(plan)) {
       await launch(plan);

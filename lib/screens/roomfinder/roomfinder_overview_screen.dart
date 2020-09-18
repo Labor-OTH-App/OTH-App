@@ -60,9 +60,24 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget _appBarView() => AppBar(title: Text("RAUMSUCHE"), centerTitle: true);
 
   Widget _freeRoomsItemsListView() {
-    return BlocBuilder(
+    return BlocConsumer(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
       builder: (BuildContext context, RoomFinderState state) {
+        if (state is RoomFinderUninitialized) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoading) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoaded) {
+          _refreshCompleter.complete();
+          _refreshCompleter = Completer();
+          _freeRoomsItems = state.buildings; //locale speicherung der rooms
+          return _getLoadedContent();
+        } else if (state is RoomFinderLoadingError) {
+          return _getErrorContent();
+        }
+        return _getErrorContent();
+      },
+      listener: (BuildContext context, RoomFinderState state) {
         if (state is RoomFinderUninitialized) {
           return _getLoadingContent();
         } else if (state is RoomFinderLoading) {
@@ -80,12 +95,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-  //todo
-  void _getSearchedRooms() {
-    FreeRoomsFilter freeRoomsFilter = new FreeRoomsFilter();
-    //where rooms like filter -> searchedrooms are ..
-
-  }
 
   Widget _getLoadingContent() {
     return Center(

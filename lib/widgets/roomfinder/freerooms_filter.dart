@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/filter.dart';
+import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
@@ -15,13 +19,18 @@ class FreeRoomsFilter extends StatefulWidget {
 }
 
 class _FreeRoomsFilter extends State<FreeRoomsFilter> {
+  //todo
   List<String> _roomTypeFilter = [
     'Keine Auswahl',
     'Hörsaal',
     'ZIP-Pool',
     'Labor'
   ];
-  List<String> _equipmentFilter = ['Keine Auswahl', 'Beamer', 'Drucker'];
+  List<Equipment> _equipmentFilter = [
+    Equipment('Keine Auswahl', "Info"),
+    Equipment('Beamer', "Info"),
+    Equipment('Drucker', "Info") ];
+
   DateTime selectedDate = DateTime.now();
   bool _isDateSelected = false;
   TimeOfDay selectedStartTime = TimeOfDay.now();
@@ -32,7 +41,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   String dropDownEquipmentValue;
   List<MultiSelectDialogItem<int>> multiItem = List();
   Set<int> multiSelectedEqKey = Set();
-  List<String> multiSelectedEqValues = new List();
+  List<Equipment> multiSelectedEqValues = new List();
   Set<int> multiSelectedRoomTypeKey = Set();
   List<String> multiSelectedRoomTypeValues = new List();
 
@@ -95,8 +104,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   child: multiSelectedEqValues.length > 0
                       ? Text(
                           multiSelectedEqValues.length > 1
-                              ? multiSelectedEqValues.sublist(0, 2).join(", ") + "..."
-                              : multiSelectedEqValues[0],
+                              ? multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(", ") + "..."
+                              : multiSelectedEqValues[0].name,
                           textAlign: TextAlign.left)
                       : Text("Ausstattung",
                           style: TextStyle(color: Colors.grey),
@@ -149,10 +158,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Future<void> _showMultiSelectEq(BuildContext context,
-      List<dynamic> multiSelectItems, String title) async {
+      List<Equipment> multiSelectItems, String title) async {
     multiSelectedEqValues = [];
     multiItem = [];
-    populateMultiselect(multiSelectItems);
+    populateMultiselectEq(multiSelectItems);
     final items = multiItem;
 
     final selectedValues = await showDialog<Set<int>>(
@@ -170,7 +179,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       multiSelectedEqKey = selectedValues;
       setState(() {
         multiSelectedEqValues =
-            getMultiSelectValueFromKey(multiSelectedEqKey, _equipmentFilter);
+            getMultiSelectEqValueFromKey(multiSelectedEqKey, _equipmentFilter);
       });
     } else {
       setState(() {
@@ -216,6 +225,22 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     for (int v = 1; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
     }
+  }
+
+  void populateMultiselectEq(List<Equipment> multiSelectItems) {
+    for (int v = 1; v < multiSelectItems.length; v++) {
+      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].name));
+    }
+  }
+
+  List<Equipment> getMultiSelectEqValueFromKey(Set selection, List<Equipment> eq){
+    List<Equipment> selectedMultiList = new List();
+    if (selection != null) {
+      for (int x in selection.toList()) {
+        selectedMultiList.add(eq[x]);
+      }
+    }
+    return selectedMultiList;
   }
 
   List<String> getMultiSelectValueFromKey(Set selection, List<dynamic> multiItems) {
@@ -272,7 +297,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         ));
   }
 
-  Widget _dropDownEquipment() {
+ /* Widget _dropDownEquipment() {
     return Container(
         width: 170.0,
         height: 35,
@@ -314,7 +339,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             }).toList(),
           ),
         ));
-  }
+  }*/
 
   Widget _datePickerButton() {
     return GestureDetector(
@@ -368,7 +393,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8.0, top: 10),
                   child: _isStartTimeSelected
-                      ? Text(selectedStartTime.format(context),
+                      ? Text(selectedStartTime.hour.toString() +":"+selectedStartTime.minute.toString()+" Uhr",
                           textAlign: TextAlign.left)
                       : Text("Beginn",
                           style: TextStyle(color: Colors.grey),
@@ -386,7 +411,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8, top: 10),
                   child: _isEndTimeSelected
-                      ? Text(selectedEndTime.format(context),
+                      ? Text(selectedEndTime.hour.toString() +":"+selectedEndTime.minute.toString()+" Uhr",
                           textAlign: TextAlign.left)
                       : Text("Ende",
                           style: TextStyle(color: Colors.grey),
@@ -400,7 +425,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   Widget _searchButton() {
     return GestureDetector(
-        onTap: () => _searchFilter(),
+        onTap: () => _getSearchedRooms(),
         child: Container(
             width: 130.0,
             height: 30,
@@ -489,6 +514,17 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   //search function -> if search give back searchresultlist
   //todo
   void _searchFilter() {}
+
+  //todo
+  void _getSearchedRooms() {
+    BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
+      //todo
+      date: selectedDate,
+      times: RoomTime(selectedStartTime.toString(), selectedEndTime.toString()),
+      equipment: multiSelectedEqValues,
+      roomType: multiSelectedRoomTypeValues
+    ));
+  }
 
   void returnFilter() {
     Filter selectedFilterOption = new Filter();

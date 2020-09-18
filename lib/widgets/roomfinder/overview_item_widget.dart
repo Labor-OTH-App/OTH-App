@@ -119,6 +119,7 @@ class OverviewItemWidget extends StatelessWidget {
     );
   }
 
+  //todo jonathan raumplan array einbauen
   _launchURL(String plan) async {
     if (await canLaunch(plan)) {
       await launch(plan);
