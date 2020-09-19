@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
@@ -8,10 +10,12 @@ import 'package:oth_app/models/roomfinder/filter.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
 
+import '../loading_indicator.dart';
+
 class FreeRoomsFilter extends StatefulWidget {
   //get from api roomtype and equipments as String
 
-  FreeRoomsFilter();
+  const FreeRoomsFilter();
 
   @override
   _FreeRoomsFilter createState() => _FreeRoomsFilter();
@@ -25,10 +29,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     'ZIP-Pool',
     'Labor'
   ];
-  List<Equipment> _equipmentFilter = [
+  List<Equipment> _equipmentFilter = []; /*
     Equipment(1, 'Keine Auswahl', "Info"),
     Equipment(2, 'Beamer', "Info"),
-    Equipment(3, 'Drucker', "Info") ];
+    Equipment(3, 'Drucker', "Info") ];*/
 
   DateTime selectedDate = DateTime.now();
   bool _isDateSelected = false;
@@ -46,6 +50,37 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocBuilder(
+      bloc: BlocProvider.of<MetaDataBloc>(context),
+      builder: (BuildContext context, MetaDataState state) {
+        if (state is MetaDataUninitialized)
+          return _getLoadingContent();
+        else if (state is MetaDataLoading)
+          return _getLoadingContent();
+        else if (state is MetaDataLoaded) {
+          this._equipmentFilter = state.metaData.equipments;
+          // Todo: Comment in, when backend updated so the roomTypes are sent as part of the meta data by it
+          //this._roomTypeFilter = state.metaData.roomTypes;
+          return _getLoadedContent();
+        }
+        else if (state is MetaDataLoadingError)
+          return _getErrorContent();
+        else
+          return _getErrorContent();
+      },
+
+    );
+  }
+
+
+  Widget _getLoadingContent() => Center(child: LoadingIndicator(context).get());
+
+  Widget _getErrorContent() => Padding(
+    padding: const EdgeInsets.all(16),
+    child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Bitte starte die App neu und versuche es später nochmal."),
+  );
+
+  Widget _getLoadedContent() {
     //suchfunktion nach suchbutton mit den eigenschaften der filterauswahl roomsliste (speicherung in der searchedRooms)
     return Padding(
       padding: const EdgeInsets.only(top: 10, left: 15.0, right: 16.0),

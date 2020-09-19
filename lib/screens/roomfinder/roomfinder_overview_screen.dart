@@ -47,7 +47,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         child: ListView(
           primary: true,
           children: <Widget>[
-            FreeRoomsFilter(), //get from here all filter infos, give filter var
+            const FreeRoomsFilter(), //get from here all filter infos, give filter var
             _freeRoomsItemsListView(),
           ],
         ),
