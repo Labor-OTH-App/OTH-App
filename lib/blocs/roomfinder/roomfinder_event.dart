@@ -12,10 +12,11 @@ abstract class RoomFinderEvent extends Equatable {
 class InitRoomFinder extends RoomFinderEvent {}
 
 class UpdateRoomFinder extends RoomFinderEvent {
-  final List<String> roomType;
-  final List<Equipment> equipment;
   final DateTime date;
-  final RoomTime times;
+  final RoomTime roomTime;
+  final String buildingLetter;
+  final List<Equipment> equipment;
+  final List<String> roomTypes;
 
-  UpdateRoomFinder({this.roomType, this.equipment, this.date, this.times});
+  UpdateRoomFinder({this.buildingLetter, this.roomTypes, this.equipment, this.date, this.roomTime});
 }

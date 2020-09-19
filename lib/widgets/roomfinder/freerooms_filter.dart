@@ -420,7 +420,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8.0, top: 10),
                   child: _isStartTimeSelected
-                      ? Text(selectedStartTime.hour.toString() +":"+selectedStartTime.minute.toString()+" Uhr",
+                      ? Text(selectedStartTime.format(context) + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Beginn",
                           style: TextStyle(color: Colors.grey),
@@ -438,7 +438,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8, top: 10),
                   child: _isEndTimeSelected
-                      ? Text(selectedEndTime.hour.toString() +":"+selectedEndTime.minute.toString()+" Uhr",
+                      ? Text(selectedEndTime.format(context) + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Ende",
                           style: TextStyle(color: Colors.grey),
@@ -538,11 +538,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       });
   }
 
-  //todo
   void _getSearchedRooms() {
     BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
       date: selectedDate,
-      roomTime: RoomTime(selectedStartTime.toString(), selectedEndTime.toString()),
+      roomTime: RoomTime(selectedStartTime.format(context), selectedEndTime.format(context)),
       buildingLetter: buildingLetter,
       equipment: multiSelectedEqValues,
       roomTypes: multiSelectedRoomTypeValues

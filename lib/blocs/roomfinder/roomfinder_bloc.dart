@@ -45,10 +45,11 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
     if(event is UpdateRoomFinder) {
       try {
         List<Building> buildings = await _roomFinderRepository.getBuildings(
-          //todo jonathan
           date: event.date,
-          //times: event.times,
-          buildingLetter: "K"
+          roomTime: event.roomTime,
+          buildingLetter: event.buildingLetter,
+          equipment: event.equipment,
+          roomTypes: event.roomTypes,
         );
         yield RoomFinderLoading();
         yield RoomFinderLoaded(buildings);

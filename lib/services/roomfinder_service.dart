@@ -1,7 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/helpers/http_helper.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
+import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/services/base_service.dart';
 
 
@@ -10,16 +13,18 @@ class RoomFinderService {
 
   BaseService _baseService = BaseService();
 
-  Future<List<Building>> getAllBuildings({DateTime date, String start : '', String end: '', String buildingLetter: '', List<String> equipment, List<String> roomType, int requestCount: 20}) async {
+  Future<List<Building>> getAllBuildings({DateTime date, RoomTime roomTime, String buildingLetter, List<Equipment> equipment, List<String> roomTypes, int requestCount: 20}) async {
     try {
       // Setting up query parameters
       Map<String, dynamic> queryParameters = {};
       if (date != null) queryParameters["date"] = dateFormat.format(date);
-      if (start.isNotEmpty) queryParameters["start"] = start;
-      if (end.isNotEmpty) queryParameters["end"] = end;
-      if (buildingLetter.isNotEmpty) queryParameters["building"] = buildingLetter;
-      if (equipment != null) queryParameters["equipment"] = equipment;
-      if (roomType != null) queryParameters["roomType"] = roomType;
+      if (roomTime != null) {
+        if (roomTime.start.isNotEmpty) queryParameters["start"] = roomTime.start;
+        if (roomTime.end.isNotEmpty) queryParameters["end"] = roomTime.end;
+      }
+      if (buildingLetter != null) queryParameters["building"] = buildingLetter;
+      if (equipment != null) queryParameters["equipment"] = equipment.map((equipment) => equipment.id).toList();
+      if (roomTypes != null) queryParameters["roomType"] = roomTypes;
 
       // Building the URL out of the query parameters (dio package did the encoding wrong, thus it had to be done manually)
       var path = APIConfig.ROOMFINDER_PATH + buildPathFromQueryParameters(queryParameters);
