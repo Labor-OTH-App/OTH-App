@@ -23,16 +23,8 @@ class FreeRoomsFilter extends StatefulWidget {
 
 class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   //todo
-  List<String> _roomTypeFilter = [
-    'Keine Auswahl',
-    'Hörsaal',
-    'ZIP-Pool',
-    'Labor'
-  ];
-  List<Equipment> _equipmentFilter = []; /*
-    Equipment(1, 'Keine Auswahl', "Info"),
-    Equipment(2, 'Beamer', "Info"),
-    Equipment(3, 'Drucker', "Info") ];*/
+  List<String> _roomTypeFilter = [];
+  List<Equipment> _equipmentFilter = [];
 
   DateTime selectedDate = DateTime.now();
   bool _isDateSelected = false;
@@ -48,6 +40,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   Set<int> multiSelectedRoomTypeKey = Set();
   List<String> multiSelectedRoomTypeValues = new List();
 
+  String buildingLetter;
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder(
@@ -59,8 +53,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           return _getLoadingContent();
         else if (state is MetaDataLoaded) {
           this._equipmentFilter = state.metaData.equipments;
-          // Todo: Comment in, when backend updated so the roomTypes are sent as part of the meta data by it
-          //this._roomTypeFilter = state.metaData.roomTypes;
+          this._roomTypeFilter = state.metaData.roomTypes;
           return _getLoadedContent();
         }
         else if (state is MetaDataLoadingError)
@@ -256,7 +249,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   void populateMultiselect(List<dynamic> multiSelectItems) {
-    for (int v = 1; v < multiSelectItems.length; v++) {
+    for (int v = 0; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
     }
   }
@@ -548,11 +541,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   //todo
   void _getSearchedRooms() {
     BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
-      //todo
       date: selectedDate,
-      times: RoomTime(selectedStartTime.toString(), selectedEndTime.toString()),
+      roomTime: RoomTime(selectedStartTime.toString(), selectedEndTime.toString()),
+      buildingLetter: buildingLetter,
       equipment: multiSelectedEqValues,
-      roomType: multiSelectedRoomTypeValues
+      roomTypes: multiSelectedRoomTypeValues
     ));
   }
 

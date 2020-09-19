@@ -10,8 +10,9 @@ class MetaData {
   List<SemesterPeriod> semesterPeriods;
   List<String> buildingLetters;
   List<Equipment> equipments;
+  List<String> roomTypes;
 
-  MetaData(this.metaLectures, this.holidays, this.semesterPeriods, this.buildingLetters, this.equipments);
+  MetaData(this.metaLectures, this.holidays, this.semesterPeriods, this.buildingLetters, this.equipments, this.roomTypes);
 
   MetaData.fromJson(Map<String, dynamic> data){
     this.metaLectures = data["lectures"].map<MetaLecture>((lecture) => MetaLecture.fromJson(lecture)).toList();
@@ -21,5 +22,7 @@ class MetaData {
     var roomFinderFilterData = data["roomFinderFilter"];
     this.buildingLetters = roomFinderFilterData["buildings"].cast<String>();
     this.equipments = roomFinderFilterData["equipment"].map<Equipment>((equipment) => Equipment.fromJson(equipment)).toList();
+    this.roomTypes = roomFinderFilterData["roomTypes"].cast<String>();
+    print("");
   }
 }
