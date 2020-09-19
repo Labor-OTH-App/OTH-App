@@ -5,9 +5,11 @@ import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class RoomItemWidget extends StatefulWidget {
+  final List<Equipment> equipments;
   final Room room;
-
-  RoomItemWidget(this.room);
+  final String planUrl;
+  
+  RoomItemWidget(this.room, this.equipments, this.planUrl);
 
   @override
   _RoomItemWidgetState createState() => _RoomItemWidgetState();
@@ -128,7 +130,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                 color: Colors.white),
                           ),
                           GestureDetector(
-                              onTap: () => _launchURL(widget.room.plan),
+                              onTap: () => {}, // Todo Jonathan: Launch AlertDialog with plans for every floor - _launchURL(widget.room.floor),
                               child: Icon(Icons.location_on, size: 25, color: Colors.white)
                           ),
                         ],
@@ -190,12 +192,17 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   }
 
   String _eqItems() {
+    // Todo Jonathan: BackendChanges - room.eq mit tatsächlichem EQ matchen
     int count = 0;
     if (eqItems != null) {
       eqItems.clear();
     }
-    for (Equipment eq in widget.room.equipments) {
+
+    for (int eqId in widget.room.equipmentIds) {
       if (count <= 6) {
+        // Match the current eqId given in room.equipmentIds with the actual equipment
+        Equipment eq = widget.equipments.firstWhere((equipment) => equipment.id == eqId);
+        
         eqItems.add(eq.name.toString());
         count++;
       } else {

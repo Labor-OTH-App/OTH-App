@@ -105,7 +105,7 @@ class OverviewItemWidget extends StatelessWidget {
                                 color: Colors.white),
                           ),
                           GestureDetector(
-                            onTap: () => _launchURL(freeRooms.plan),
+                            onTap: () => {}, // Todo Jonathan: Launch AlertDialog with plans for every floor -  _launchURL(freeRooms.plans),
                             child: Icon(Icons.location_on, size: 25, color: Colors.white)
                           ),
                         ])

@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
-import 'package:oth_app/models/roomfinder/filter.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
@@ -25,7 +24,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   List<Building> _freeRoomsItems = new List<Building>();
   List<Building>_searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
   bool _searching = false; //true, wenn Eingabe vorhanden
-  Filter _selectedFilterInputs = new Filter(); //todo
 
   @override
   void initState() {

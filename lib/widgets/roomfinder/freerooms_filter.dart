@@ -6,7 +6,6 @@ import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
-import 'package:oth_app/models/roomfinder/filter.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
 
@@ -551,14 +550,5 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       equipment: multiSelectedEqValues.length > 0 ? multiSelectedEqValues : null,
       roomTypes: multiSelectedRoomTypeValues.length > 0 ? multiSelectedRoomTypeValues : null
     ));
-  }
-
-  void returnFilter() {
-    Filter selectedFilterOption = new Filter();
-    //selectedFilterOption.roomType = dropDownRoomTypeValue;
-    //selectedFilterOption.equipment = dropDownEquipmentValue;
-    selectedFilterOption.date = selectedDate;
-    selectedFilterOption.times.start = selectedStartTime.toString();
-    selectedFilterOption.times.end = selectedEndTime.toString();
   }
 }

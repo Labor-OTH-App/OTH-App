@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
 
@@ -15,6 +16,7 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
 
   @override
   Widget build(BuildContext context) {
+    // Todo Jonathan: BackendResponseChanges - Get equipment from MetaDataBloc
     freeRooms = ModalRoute.of(context).settings.arguments;
     return Scaffold(
       appBar: _appBarView(),
@@ -36,7 +38,7 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
     primary: false,
     shrinkWrap: true,
     itemCount: freeRooms.rooms.length,
-    itemBuilder: (BuildContext context, int index) =>
-        RoomItemWidget(freeRooms.rooms[index]),
+    // Todo Jonathan: BackendChanges - Search equipments of current room and hand it over to the detail page
+    itemBuilder: (BuildContext context, int index) => RoomItemWidget(freeRooms.rooms[index], [Equipment(0, "Test", "Test")], "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_EG_.pdf"),
   );
 }
