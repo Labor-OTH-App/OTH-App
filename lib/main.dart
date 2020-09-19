@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -91,64 +92,59 @@ void main() async {
 class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<DataBloc>(
-      create: (context) => DataBloc(),
-      child: BlocProvider<CalendarBloc>(
-        create: (context) => CalendarBloc(),
-        child: BlocProvider<RoomFinderBloc>(
-        create: (context) => RoomFinderBloc(),
-        child: MultiProvider(
-          providers: [
-            ChangeNotifierProvider(create: (_) => Config(),),
-          ],
-          child: MaterialApp(
-            title: "OTH App",
-            theme: ThemeData(
-              primaryColor: Colors.black,
-              accentColor: Color(0xffF2F2F2),
-              canvasColor: Color(0xffE0E0E0),
-            ),
-            home: HomeScreen(),
-            onGenerateRoute: (settings) {
-              final arguments = settings.arguments;
-              switch (settings.name) {
-                case EventDetailScreen.routeName:
-                  if (arguments is Event) {
-                    return MaterialPageRoute(
-                      builder: (context) {
-                        return EventDetailScreen(
-                          event: arguments,
-                        );
-                      },
-                    );
-                  }
-                  else {
-                    // TODO: throw error
-                    return null;
-                  }
-                  break;
-                default:
-                  return null;
-              }
-            },
-            routes: {
-              HomeScreen.routeName: (ctx) => HomeScreen(),
-              CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
-              MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
-              FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
-              CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
-              DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
-              AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
-              SettingsScreen.routeName: (ctx) => SettingsScreen(),
-              RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
-              FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
-              RoomFinderOverviewScreen.routeName: (ctx) => RoomFinderOverviewScreen(),
-              RoomFinderDetailRoomsScreen.routeName: (ctx) => RoomFinderDetailRoomsScreen(),
-            },
-          ),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => Config(),),
+        BlocProvider<DataBloc>(create: (context) => DataBloc()),
+        BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
+        BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
+        BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
+      ],
+      child: MaterialApp(
+        title: "OTH App",
+        theme: ThemeData(
+          primaryColor: Colors.black,
+          accentColor: Color(0xffF2F2F2),
+          canvasColor: Color(0xffE0E0E0),
         ),
+        home: HomeScreen(),
+        onGenerateRoute: (settings) {
+          final arguments = settings.arguments;
+          switch (settings.name) {
+            case EventDetailScreen.routeName:
+              if (arguments is Event) {
+                return MaterialPageRoute(
+                  builder: (context) {
+                    return EventDetailScreen(
+                      event: arguments,
+                    );
+                  },
+                );
+              }
+              else {
+                // TODO: throw error
+                return null;
+              }
+              break;
+            default:
+              return null;
+          }
+        },
+        routes: {
+          HomeScreen.routeName: (ctx) => HomeScreen(),
+          CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+          MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
+          FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
+          CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+          DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
+          AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
+          SettingsScreen.routeName: (ctx) => SettingsScreen(),
+          RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
+          FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
+          RoomFinderOverviewScreen.routeName: (ctx) => RoomFinderOverviewScreen(),
+          RoomFinderDetailRoomsScreen.routeName: (ctx) => RoomFinderDetailRoomsScreen(),
+        },
       ),
-    ),
     );
   }
 }
