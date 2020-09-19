@@ -60,7 +60,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         else
           return _getErrorContent();
       },
-
     );
   }
 

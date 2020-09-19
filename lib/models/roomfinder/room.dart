@@ -1,4 +1,3 @@
-import 'package:oth_app/models/roomfinder/plan.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 
 class Room {

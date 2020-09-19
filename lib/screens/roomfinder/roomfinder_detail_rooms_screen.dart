@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
+import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
 
@@ -13,11 +18,59 @@ class RoomFinderDetailRoomsScreen extends StatefulWidget {
 
 class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScreen> {
   Building freeRooms;
+  List<Equipment> _equipments;
 
   @override
   Widget build(BuildContext context) {
-    // Todo Jonathan: BackendResponseChanges - Get equipment from MetaDataBloc
     freeRooms = ModalRoute.of(context).settings.arguments;
+
+    return BlocBuilder(
+      bloc: BlocProvider.of<MetaDataBloc>(context),
+      builder: (BuildContext context, MetaDataState state) {
+        if (state is MetaDataUninitialized)
+          return _getLoadingContent();
+        else if (state is MetaDataLoading)
+          return _getLoadingContent();
+        else if (state is MetaDataLoaded) {
+          this._equipments = state.metaData.equipments;
+          return _getLoadedContent();
+        }
+        else if (state is MetaDataLoadingError)
+          return _getErrorContent();
+        else
+          return _getErrorContent();
+      },
+    );
+  }
+
+  Widget _getLoadingContent() => Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          LoadingIndicator(context).get(),
+          SizedBox(height: 8.0),
+          Text(
+            "Räume werden geladen..",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20),
+          ),
+        ],
+      ));
+
+  Widget _getErrorContent() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Center(
+        child: Text(
+          "Ups! Beim Laden der Räume ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 20),
+        ),
+      ),
+    );
+  }
+
+  Widget _getLoadedContent() {
     return Scaffold(
       appBar: _appBarView(),
       body: ListView(
@@ -38,7 +91,11 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
     primary: false,
     shrinkWrap: true,
     itemCount: freeRooms.rooms.length,
-    // Todo Jonathan: BackendChanges - Search equipments of current room and hand it over to the detail page
-    itemBuilder: (BuildContext context, int index) => RoomItemWidget(freeRooms.rooms[index], [Equipment(0, "Test", "Test")], "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_EG_.pdf"),
+    itemBuilder: (BuildContext context, int index) {
+      Room room = freeRooms.rooms[index];
+      var plan = freeRooms.plans.firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
+      var planUrl = plan == null ? null : plan.url;
+      return RoomItemWidget(room, this._equipments, planUrl);
+    }
   );
 }

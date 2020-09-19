@@ -192,7 +192,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   }
 
   String _eqItems() {
-    // Todo Jonathan: BackendChanges - room.eq mit tatsächlichem EQ matchen
     int count = 0;
     if (eqItems != null) {
       eqItems.clear();
@@ -201,7 +200,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     for (int eqId in widget.room.equipmentIds) {
       if (count <= 6) {
         // Match the current eqId given in room.equipmentIds with the actual equipment
-        Equipment eq = widget.equipments.firstWhere((equipment) => equipment.id == eqId);
+        Equipment eq = widget.equipments.firstWhere((equipment) => equipment.id == eqId, orElse: () => null);
         
         eqItems.add(eq.name.toString());
         count++;
@@ -209,7 +208,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         break;
       }
     }
-    return eqItems.join(", ");
+    return eqItems.length > 0 ? eqItems.join(", ") : "Keine";
   }
 
   _launchURL(String plan) async {
