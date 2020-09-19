@@ -44,11 +44,12 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       appBar: _appBarView(),
       body: new RefreshIndicator(
         color: Theme.of(context).primaryColor,
-        child: ListView(
-          primary: true,
+        child: Column(
           children: <Widget>[
             const FreeRoomsFilter(), //get from here all filter infos, give filter var
-            _freeRoomsItemsListView(),
+            Expanded(
+              child: _freeRoomsItemsListView(),
+            ),
           ],
         ),
         onRefresh: _refresh,
@@ -94,18 +95,30 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-
-  Widget _getLoadingContent() {
-    return Center(
-      child: LoadingIndicator(context).get(),
-    );
-  }
+  Widget _getLoadingContent() => Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          LoadingIndicator(context).get(),
+          SizedBox(height: 8.0),
+          Text(
+            "Gebäude werden geladen..",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20),
+          ),
+        ],
+      ));
 
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+      child: Center(
+        child: Text(
+          "Ups! Beim Laden der Gebäude ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 20),
+        ),
+      ),
     );
   }
 

@@ -65,8 +65,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
-
-  Widget _getLoadingContent() => Center(child: LoadingIndicator(context).get());
+  Widget _getLoadingContent() => Center(
+      child: Column(
+        children: <Widget>[
+          Text("Filter werden geladen.."),
+          LoadingIndicator(context).get(),
+        ],
+      ));
 
   Widget _getErrorContent() => Padding(
     padding: const EdgeInsets.all(16),
@@ -540,11 +545,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   void _getSearchedRooms() {
     BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
-      date: selectedDate,
-      roomTime: RoomTime(selectedStartTime.format(context), selectedEndTime.format(context)),
+      date: _isDateSelected ? selectedDate : null,
+      roomTime: RoomTime(_isStartTimeSelected ? selectedStartTime.format(context) : "", _isEndTimeSelected ? selectedEndTime.format(context) : ""),
       buildingLetter: buildingLetter,
-      equipment: multiSelectedEqValues,
-      roomTypes: multiSelectedRoomTypeValues
+      equipment: multiSelectedEqValues.length > 0 ? multiSelectedEqValues : null,
+      roomTypes: multiSelectedRoomTypeValues.length > 0 ? multiSelectedRoomTypeValues : null
     ));
   }
 

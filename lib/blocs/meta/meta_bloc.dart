@@ -29,7 +29,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
-        // yield MetaDataLoading();
+        yield MetaDataLoading();
         yield MetaDataLoadingError();
       }
     }
