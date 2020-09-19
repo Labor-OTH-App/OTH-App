@@ -13,6 +13,11 @@ class APIConfig {
   ///
   /// Paths for faculty endpoint
   ///
+  static const String UNIVERSITY_PATH = "/university/info";
+
+  ///
+  /// Paths for faculty endpoint
+  ///
   static const String FACULTY_PATH = "/faculty";
 
   ///
