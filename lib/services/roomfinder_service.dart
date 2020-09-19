@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
-import 'package:oth_app/helpers/http_helpers.dart';
+import 'package:oth_app/helpers/http_helper.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
