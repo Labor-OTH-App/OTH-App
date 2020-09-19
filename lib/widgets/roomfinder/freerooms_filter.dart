@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
-import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/filter.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
@@ -183,7 +182,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       });
     } else {
       setState(() {
-        multiSelectedEqKey = {};
+        multiSelectedEqKey = Set<int>();
         multiSelectedEqValues = [];
       });
     }
@@ -215,7 +214,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       });
     } else if (selectedValues.isEmpty) {
       setState(() {
-        multiSelectedRoomTypeKey = {};
+        multiSelectedRoomTypeKey = Set<int>();
         multiSelectedRoomTypeValues = [];
       });
     }
@@ -510,10 +509,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         _isEndTimeSelected = true;
       });
   }
-
-  //search function -> if search give back searchresultlist
-  //todo
-  void _searchFilter() {}
 
   //todo
   void _getSearchedRooms() {

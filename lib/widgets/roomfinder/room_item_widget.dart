@@ -1,15 +1,20 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class RoomItemWidget extends StatelessWidget {
+class RoomItemWidget extends StatefulWidget {
   final Room room;
-  List<String> eqItems = List<String>();
 
   RoomItemWidget(this.room);
+
+  @override
+  _RoomItemWidgetState createState() => _RoomItemWidgetState();
+}
+
+class _RoomItemWidgetState extends State<RoomItemWidget> {
+  List<String> eqItems = List<String>();
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +47,7 @@ class RoomItemWidget extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          room.type,
+                          widget.room.type,
                           style: const TextStyle(
                             fontSize: 15,
                             color: Colors.black87,
@@ -114,7 +119,7 @@ class RoomItemWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
                           Text(
-                            room.name,
+                            widget.room.name,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -123,7 +128,7 @@ class RoomItemWidget extends StatelessWidget {
                                 color: Colors.white),
                           ),
                           GestureDetector(
-                              onTap: () => _launchURL(room.plan),
+                              onTap: () => _launchURL(widget.room.plan),
                               child: Icon(Icons.location_on, size: 25, color: Colors.white)
                           ),
                         ],
@@ -141,21 +146,21 @@ class RoomItemWidget extends StatelessWidget {
 
   Widget _timesOfRooms() {
     //todo
-    if(room.times.length==0 || room.times == null){
+    if(widget.room.times.length==0 || widget.room.times == null){
       return Text("Frei");
     }
-    else if(room.times.length>=1){
+    else if(widget.room.times.length>=1){
       return ListView.builder(
         primary: false,
         shrinkWrap: true,
-        itemCount: room.times.length,
+        itemCount: widget.room.times.length,
         itemBuilder: (BuildContext context, int index) {
           return Text(
             //todo
             //if no time available - "frei" or "nicht verfügbar"
-            "FREI AB " + room.times[index].start
+            "FREI AB " + widget.room.times[index].start
               + " - " +
-                room.times[index].end,
+                widget.room.times[index].end,
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -171,9 +176,9 @@ class RoomItemWidget extends StatelessWidget {
         //todo
         //if no time available - "frei" or "nicht verfügbar"
         "FREI AB " +
-            room.times[0].start +
+            widget.room.times[0].start +
             " - " +
-            room.times[0].end,
+            widget.room.times[0].end,
         textAlign: TextAlign.right,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
@@ -189,7 +194,7 @@ class RoomItemWidget extends StatelessWidget {
     if (eqItems != null) {
       eqItems.clear();
     }
-    for (Equipment eq in room.equipments) {
+    for (Equipment eq in widget.room.equipments) {
       if (count <= 6) {
         eqItems.add(eq.name.toString());
         count++;
@@ -200,7 +205,6 @@ class RoomItemWidget extends StatelessWidget {
     return eqItems.join(", ");
   }
 
-  //todo in helper
   _launchURL(String plan) async {
     if (await canLaunch(plan)) {
       await launch(plan);
@@ -208,5 +212,4 @@ class RoomItemWidget extends StatelessWidget {
       throw 'Could not launch $plan';
     }
   }
-
 }

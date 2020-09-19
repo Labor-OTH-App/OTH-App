@@ -4,7 +4,6 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/data/roomfinder_store.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/repositories/roomfinder_repository.dart';
-import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 
 class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
 

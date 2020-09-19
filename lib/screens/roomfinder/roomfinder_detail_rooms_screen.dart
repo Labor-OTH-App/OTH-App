@@ -2,9 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
-class RoomFinderDetailRoomsScreen extends StatelessWidget {
+
+class RoomFinderDetailRoomsScreen extends StatefulWidget {
   static const routeName = "/roomfinder_free_rooms_screen";
-  Building freeRooms; //all rooms from one faculty
+
+  @override
+  _RoomFinderDetailRoomsScreenState createState() => _RoomFinderDetailRoomsScreenState();
+}
+
+class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScreen> {
+  Building freeRooms;
 
   @override
   Widget build(BuildContext context) {
@@ -21,19 +28,15 @@ class RoomFinderDetailRoomsScreen extends StatelessWidget {
   }
 
   Widget _appBarView() => AppBar(
-      title: Text(freeRooms.letter), //freeRooms.faculties.join(',').toString()
-      centerTitle: true);
+    title: Text(freeRooms.letter), //freeRooms.faculties.join(',').toString()
+    centerTitle: true
+  );
 
-  //create for each room from one faculty a distinct RoomItem
-  Widget _roomItemsListView() {
-    return ListView.builder(
-      primary: false,
-      shrinkWrap: true,
-      itemCount: freeRooms.rooms.length,
-      itemBuilder: (BuildContext context, int index) =>
-          RoomItemWidget(freeRooms.rooms[index]),
-    );
-  }
-
-
+  Widget _roomItemsListView() => ListView.builder(
+    primary: false,
+    shrinkWrap: true,
+    itemCount: freeRooms.rooms.length,
+    itemBuilder: (BuildContext context, int index) =>
+        RoomItemWidget(freeRooms.rooms[index]),
+  );
 }
