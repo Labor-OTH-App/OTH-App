@@ -27,9 +27,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     'Labor'
   ];
   List<Equipment> _equipmentFilter = [
-    Equipment('Keine Auswahl', "Info"),
-    Equipment('Beamer', "Info"),
-    Equipment('Drucker', "Info") ];
+    Equipment(1, 'Keine Auswahl', "Info"),
+    Equipment(2, 'Beamer', "Info"),
+    Equipment(3, 'Drucker', "Info") ];
 
   DateTime selectedDate = DateTime.now();
   bool _isDateSelected = false;

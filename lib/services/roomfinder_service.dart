@@ -1,10 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/helpers/http_helper.dart';
-import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
-import 'package:oth_app/models/roomfinder/room.dart';
-import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/services/base_service.dart';
 
 
@@ -12,7 +9,6 @@ class RoomFinderService {
   final dateFormat = DateFormat('yyyy-MM-dd');
 
   BaseService _baseService = BaseService();
-
 
   Future<List<Building>> getAllBuildings({DateTime date, String start : '', String end: '', String buildingLetter: '', List<String> equipment, List<String> roomType, int requestCount: 20}) async {
     try {
@@ -37,59 +33,6 @@ class RoomFinderService {
       List<Building> buildings = rawBuildings.map((building) => Building.fromJson(building)).toList();
 
       return buildings;
-    } catch (error) {
-      return Future.error(error);
-    }
-  }
-
-
-  List<Room> getAllRooms() {
-    try {
-      /*final res = await _baseService.get(
-          APIConfig.ROOMFINDER_PATH, requestCount: requestCount);
-      final freeRoomOverviewData = res.data;
-      final roomsData = res.data["rooms"];
-
-      assert(freeRoomsOverviewData is List);
-      assert(roomsData is List);
-
-      //rooms
-      List<Room> rooms = [];
-      for (var r in res.data["rooms"]) {
-        Room room = Room.fromJson(r);
-        rooms.add(room);
-      }*/
-
-      List<Room> rooms = [];
-      //test rooms
-      for (int testRoomLen = 1; testRoomLen <= 10; testRoomLen++) {
-        Room room = Room(
-            "G00" + testRoomLen.toString(),
-            testRoomLen.toString() + " freie Räume",
-            "Hörsaal " + testRoomLen.toString(),
-            [
-              Equipment("Beamer " + testRoomLen.toString(), "Sony"),
-              Equipment("A3 Drucker Schwarz/Weiß " + testRoomLen.toString(), "4ct pro Druck"),
-              Equipment("Rechner " + testRoomLen.toString(), "Dell XPS")
-            ],
-            [RoomTime(DateTime.now().add(new Duration(hours: testRoomLen)).toString(),
-                  DateTime.now().add(new Duration(hours: testRoomLen + 1)).toString())],
-            "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_EG_.pdf"
-        );
-        rooms.add(room);
-      }
-      return rooms;
-    } catch (error) {
-      return error(error);
-    }
-  }
-
-  Future<Room> getRoomsById(String id, {int requestCount: 0}) async {
-    try {
-      String path = APIConfig.ROOMFINDER_PATH + "/" + id;
-      final res = await _baseService.get(path, requestCount: requestCount);
-      final roomData = res.data["rooms"];
-      return Room.fromJson(roomData);
     } catch (error) {
       return Future.error(error);
     }
