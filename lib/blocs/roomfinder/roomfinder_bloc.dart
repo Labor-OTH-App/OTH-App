@@ -59,6 +59,8 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
+        yield RoomFinderLoading();
+        yield RoomFinderLoadingError();
       }
     }
   }
