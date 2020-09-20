@@ -94,21 +94,21 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Widget _getLoadingContent() => Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          LoadingIndicator(context).get(),
-          SizedBox(height: 8.0),
-          Text(
-            "Gebäude werden geladen..",
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20),
-          ),
-        ],
-      ));
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        LoadingIndicator(context).get(),
+        SizedBox(height: 8.0),
+        Text(
+          "Gebäude werden geladen..",
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 20),
+        ),
+      ],
+    )
+  );
 
-  Widget _getErrorContent() {
-    return Padding(
+  Widget _getErrorContent() => Padding(
       padding: const EdgeInsets.all(16),
       child: Center(
         child: Text(
@@ -118,7 +118,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         ),
       ),
     );
-  }
 
   Widget _getLoadedContent() {
     return ListView.builder(

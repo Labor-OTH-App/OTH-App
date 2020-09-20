@@ -65,15 +65,28 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   Widget _getLoadingContent() => Center(
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Text("Filter werden geladen.."),
           LoadingIndicator(context).get(),
+          SizedBox(height: 8.0),
+          Text(
+            "Filter werden geladen..",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20),
+          ),
         ],
-      ));
+      )
+  );
 
   Widget _getErrorContent() => Padding(
     padding: const EdgeInsets.all(16),
-    child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Bitte starte die App neu und versuche es später nochmal."),
+    child: Center(
+      child: Text(
+        "Ups! Beim Laden der Filterdaten ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 20),
+      ),
+    ),
   );
 
   Widget _getLoadedContent() {
