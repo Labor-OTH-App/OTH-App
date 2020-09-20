@@ -129,10 +129,12 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          GestureDetector(
+                          widget.planUrl != null
+                            ? GestureDetector(
                               onTap: () => launchURL(widget.planUrl),
                               child: Icon(Icons.location_on, size: 25, color: Colors.white)
-                          ),
+                            )
+                            : SizedBox(),
                         ],
                       ),
                     ],

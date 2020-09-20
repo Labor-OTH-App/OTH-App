@@ -91,7 +91,7 @@ class OverviewItemWidget extends StatelessWidget {
                                 color: Colors.white),
                           ),
                           buildings.plans.length > 0 ? GestureDetector(
-                            onTap: () => showDialog(context: context, builder: (context) => _buildPlanDialog()),
+                            onTap: () => showDialog(context: context, builder: (context) => _buildPlanDialog(context)),
                             child: Icon(Icons.location_on, size: 25, color: Colors.white)
                           ) : SizedBox(),
                         ])
@@ -105,38 +105,45 @@ class OverviewItemWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildPlanDialog() {
+  Widget _buildPlanDialog(BuildContext context) {
+    var size = MediaQuery.of(context).size;
+
     return AlertDialog(
       title: Text("Gebäudepläne", style: TextStyle(fontSize: 20),),
-      content: SingleChildScrollView(
-        child: Container(
-          height: 150,
-          child: ListView.builder(
-            itemCount: buildings.plans.length,
-            itemBuilder: (context, index) {
-              var plan = buildings.plans[index];
+      content: Container(
+        height: size.height * 0.21,
+        width: size.width * 0.75,
+        child: SingleChildScrollView(
+          child: Container(
+            height: size.height * 0.21,
+            width: size.width * 0.75,
+            child: ListView.builder(
+              itemCount: buildings.plans.length,
+              itemBuilder: (context, index) {
+                var plan = buildings.plans[index];
 
-              // Get correct description
-              var description;
-              if (plan.floor < 0)
-                description = "UG ${plan.floor * (-1)}";
-              else if (plan.floor == 0)
-                description = "EG";
-              else
-                description = "OG ${plan.floor}";
+                // Get correct description
+                var description;
+                if (plan.floor < 0)
+                  description = "UG ${plan.floor * (-1)}";
+                else if (plan.floor == 0)
+                  description = "EG";
+                else
+                  description = "OG ${plan.floor}";
 
-              // Build UI widget
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Text(description, style: TextStyle(fontSize: 18),),
-                  IconButton(
-                    icon: Icon(Icons.picture_as_pdf, size: 30, color: Colors.black),
-                    onPressed: () => launchURL(plan.url),
-                  )
-                ],
-              );
-            },
+                // Build UI widget
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Text(description, style: TextStyle(fontSize: 18),),
+                    IconButton(
+                      icon: Icon(Icons.picture_as_pdf, size: 30, color: Colors.black),
+                      onPressed: () => launchURL(plan.url),
+                    )
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
