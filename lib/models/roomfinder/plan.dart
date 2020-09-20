@@ -6,11 +6,11 @@ class Plan {
 
   Plan.fromJson(Map<String, dynamic> data) {
     this.floor = data["floor"];
-    this.url = data["url"];
+    this.url = data["plan"];
   }
 
   toMap() => {
     "floor" : this.floor,
-    "url" : this.url,
+    "plan" : this.url,
   };
 }

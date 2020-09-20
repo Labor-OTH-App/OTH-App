@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -104,10 +105,10 @@ class OverviewItemWidget extends StatelessWidget {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          GestureDetector(
-                            onTap: () => {}, // Todo Jonathan: Launch AlertDialog with plans for every floor -  _launchURL(freeRooms.plans),
+                          freeRooms.plans.length > 0 ? GestureDetector(
+                            onTap: () => showDialog(context: context, builder: (context) => _buildPlanDialog()),
                             child: Icon(Icons.location_on, size: 25, color: Colors.white)
-                          ),
+                          ) : SizedBox(),
                         ])
                   ],
                 ),
@@ -119,14 +120,41 @@ class OverviewItemWidget extends StatelessWidget {
     );
   }
 
-  //todo jonathan raumplan array einbauen
-  _launchURL(String plan) async {
-    if (await canLaunch(plan)) {
-      await launch(plan);
-    } else {
-      throw 'Could not launch $plan';
-    }
+  Widget _buildPlanDialog() {
+    return AlertDialog(
+      title: Text("Gebäudepläne", style: TextStyle(fontSize: 20),),
+      content: SingleChildScrollView(
+        child: Container(
+          height: 150,
+          child: ListView.builder(
+            itemCount: freeRooms.plans.length,
+            itemBuilder: (context, index) {
+              var plan = freeRooms.plans[index];
+
+              // Get correct description
+              var description;
+              if (plan.floor < 0)
+                description = "UG ${plan.floor * (-1)}";
+              else if (plan.floor == 0)
+                description = "EG";
+              else
+                description = "OG ${plan.floor}";
+
+              // Build UI widget
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Text(description, style: TextStyle(fontSize: 18),),
+                  IconButton(
+                    icon: Icon(Icons.picture_as_pdf, size: 30, color: Colors.black),
+                    onPressed: () => launchURL(plan.url),
+                  )
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
   }
-
-
 }

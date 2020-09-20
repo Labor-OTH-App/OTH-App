@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -130,7 +131,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                 color: Colors.white),
                           ),
                           GestureDetector(
-                              onTap: () => {}, // Todo Jonathan: Launch AlertDialog with plans for every floor - _launchURL(widget.room.floor),
+                              onTap: () => launchURL(widget.planUrl),
                               child: Icon(Icons.location_on, size: 25, color: Colors.white)
                           ),
                         ],
@@ -209,13 +210,5 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
       }
     }
     return eqItems.length > 0 ? eqItems.join(", ") : "Keine";
-  }
-
-  _launchURL(String plan) async {
-    if (await canLaunch(plan)) {
-      await launch(plan);
-    } else {
-      throw 'Could not launch $plan';
-    }
   }
 }
