@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
+import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
@@ -299,7 +300,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8.0, top: 10),
                   child: _isStartTimeSelected
-                      ? Text(selectedStartTime.hour.toString() + ":" + selectedStartTime.minute.toString() + " Uhr",
+                      ? Text(formatTimeOfDay(selectedStartTime) + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Beginn",
                           style: TextStyle(color: Colors.grey),
@@ -317,7 +318,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8, top: 10),
                   child: _isEndTimeSelected
-                      ? Text(selectedEndTime.hour.toString() + ":" + selectedEndTime.minute.toString() + " Uhr",
+                      ? Text(formatTimeOfDay(selectedEndTime) + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Ende",
                           style: TextStyle(color: Colors.grey),
@@ -420,10 +421,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   void _getSearchedRooms() {
     BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
       date: _isDateSelected ? selectedDate : null,
-      roomTime: RoomTime(_isStartTimeSelected
-          ? selectedStartTime.hour.toString() + ":" + selectedStartTime.minute.toString() : "",
-          _isEndTimeSelected
-              ? selectedEndTime.hour.toString() + ":" + selectedEndTime.minute.toString() : ""),
+      roomTime: RoomTime(
+        _isStartTimeSelected ? formatTimeOfDay(selectedStartTime) : "",
+        _isEndTimeSelected ? formatTimeOfDay(selectedEndTime) : "",
+      ),
       buildingLetter: buildingLetter,
       equipment: multiSelectedEqValues.length > 0 ? multiSelectedEqValues : null,
       roomTypes: multiSelectedRoomTypeValues.length > 0 ? multiSelectedRoomTypeValues : null
