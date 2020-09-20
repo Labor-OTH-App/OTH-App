@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
@@ -25,6 +28,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   List<Building>_searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
   bool _searching = false; //true, wenn Eingabe vorhanden
 
+  List<Equipment> _equipmentFilter;
+  List<String> _roomTypeFilter;
+
+
   @override
   void initState() {
     _refreshCompleter = Completer<void>();
@@ -39,23 +46,71 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _appBarView(),
-      body: new RefreshIndicator(
-        color: Theme.of(context).primaryColor,
-        child: Column(
-          children: <Widget>[
-            const FreeRoomsFilter(), //get from here all filter infos, give filter var
-            Expanded(
-              child: _freeRoomsItemsListView(),
-            ),
-          ],
-        ),
-        onRefresh: _refresh,
+      appBar: AppBar(title: Text("RAUMSUCHE"), centerTitle: true),
+      body: BlocBuilder(
+        bloc: BlocProvider.of<MetaDataBloc>(context),
+        builder: (BuildContext context, MetaDataState state) {
+          if (state is MetaDataUninitialized)
+            return _getLoadingContent();
+          else if (state is MetaDataLoading)
+            return _getLoadingContent();
+          else if (state is MetaDataLoaded) {
+            this._equipmentFilter = state.metaData.equipments;
+            this._roomTypeFilter = state.metaData.roomTypes;
+            return _getLoadedContent();
+          }
+          else if (state is MetaDataLoadingError)
+            return _getErrorContent();
+          else
+            return _getErrorContent();
+        },
       ),
     );
   }
 
-  Widget _appBarView() => AppBar(title: Text("RAUMSUCHE"), centerTitle: true);
+  Widget _getLoadedContent() {
+    return new RefreshIndicator(
+      color: Theme.of(context).primaryColor,
+      child: Column(
+        children: <Widget>[
+          FreeRoomsFilter(
+            this._equipmentFilter,
+            this._roomTypeFilter
+          ), //get from here all filter infos, give filter var
+          Expanded(
+            child: _freeRoomsItemsListView(),
+          ),
+        ],
+      ),
+      onRefresh: _refresh,
+    );
+  }
+
+  Widget _getLoadingContent() => Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          LoadingIndicator(context).get(),
+          SizedBox(height: 8.0),
+          Text(
+            "Daten werden geladen..",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20),
+          ),
+        ],
+      )
+  );
+
+  Widget _getErrorContent() => Padding(
+    padding: const EdgeInsets.all(16),
+    child: Center(
+      child: Text(
+        "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 20),
+      ),
+    ),
+  );
 
   Widget _freeRoomsItemsListView() {
     return BlocConsumer(
@@ -69,7 +124,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
           _freeRoomsItems = state.buildings; //locale speicherung der rooms
-          return _getLoadedContent();
+          return _getLoadedBuildingsContent();
         } else if (state is RoomFinderLoadingError) {
           return _getErrorContent();
         }
@@ -84,7 +139,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
           _freeRoomsItems = state.buildings; //locale speicherung der rooms
-          return _getLoadedContent();
+          return _getLoadedBuildingsContent();
         } else if (state is RoomFinderLoadingError) {
           return _getErrorContent();
         }
@@ -93,40 +148,15 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-  Widget _getLoadingContent() => Center(
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: <Widget>[
-        LoadingIndicator(context).get(),
-        SizedBox(height: 8.0),
-        Text(
-          "Gebäude werden geladen..",
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 20),
-        ),
-      ],
-    )
-  );
-
-  Widget _getErrorContent() => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Center(
-        child: Text(
-          "Ups! Beim Laden der Gebäude ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 20),
-        ),
-      ),
-    );
-
-  Widget _getLoadedContent() {
+  Widget _getLoadedBuildingsContent() {
     return ListView.builder(
       primary: false,
       shrinkWrap: true,
-      itemCount:
-          _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
+      itemCount: _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
       itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
-            _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index])
+        _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
+
+      ),
     );
     //_freeRoomsItems[index].rooms = _groupedRooms(_freeRoomsItems[index]);
   }

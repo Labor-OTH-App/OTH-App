@@ -1,29 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
 
-import '../loading_indicator.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
-  //get from api roomtype and equipments as String
-
-  const FreeRoomsFilter();
+  final List<String> roomTypeFilter;
+  final List<Equipment> equipmentFilter;
+  
+  FreeRoomsFilter(this.equipmentFilter, this.roomTypeFilter);
 
   @override
   _FreeRoomsFilter createState() => _FreeRoomsFilter();
 }
 
 class _FreeRoomsFilter extends State<FreeRoomsFilter> {
-  //todo
-  List<String> _roomTypeFilter = [];
-  List<Equipment> _equipmentFilter = [];
 
   DateTime selectedDate = DateTime.now();
   bool _isDateSelected = false;
@@ -43,54 +38,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder(
-      bloc: BlocProvider.of<MetaDataBloc>(context),
-      builder: (BuildContext context, MetaDataState state) {
-        if (state is MetaDataUninitialized)
-          return _getLoadingContent();
-        else if (state is MetaDataLoading)
-          return _getLoadingContent();
-        else if (state is MetaDataLoaded) {
-          this._equipmentFilter = state.metaData.equipments;
-          this._roomTypeFilter = state.metaData.roomTypes;
-          return _getLoadedContent();
-        }
-        else if (state is MetaDataLoadingError)
-          return _getErrorContent();
-        else
-          return _getErrorContent();
-      },
-    );
-  }
-
-  Widget _getLoadingContent() => Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          LoadingIndicator(context).get(),
-          SizedBox(height: 8.0),
-          Text(
-            "Filter werden geladen..",
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20),
-          ),
-        ],
-      )
-  );
-
-  Widget _getErrorContent() => Padding(
-    padding: const EdgeInsets.all(16),
-    child: Center(
-      child: Text(
-        "Ups! Beim Laden der Filterdaten ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 20),
-      ),
-    ),
-  );
-
-  Widget _getLoadedContent() {
-    //suchfunktion nach suchbutton mit den eigenschaften der filterauswahl roomsliste (speicherung in der searchedRooms)
     return Padding(
       padding: const EdgeInsets.only(top: 10, left: 15.0, right: 16.0),
       child: Container(
@@ -131,7 +78,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   Widget _multiSelectEquipment() {
     return GestureDetector(
         onTap: () {
-          _showMultiSelectEq(context, _equipmentFilter, "Ausstattung");
+          _showMultiSelectEq(context, widget.equipmentFilter, "Ausstattung");
         },
         child: Container(
             width: 170.0,
@@ -166,7 +113,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   Widget _multiSelectRoomType() {
     return GestureDetector(
         onTap: () {
-          _showMultiSelectRoomType(context, _roomTypeFilter, "Raumart");
+          _showMultiSelectRoomType(context, widget.roomTypeFilter, "Raumart");
         },
         child: Container(
             width: 170.0,
@@ -222,7 +169,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       multiSelectedEqKey = selectedValues;
       setState(() {
         multiSelectedEqValues =
-            getMultiSelectEqValueFromKey(multiSelectedEqKey, _equipmentFilter);
+            getMultiSelectEqValueFromKey(multiSelectedEqKey, widget.equipmentFilter);
       });
     } else {
       setState(() {
@@ -254,7 +201,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       multiSelectedRoomTypeKey = selectedValues;
       setState(() {
         multiSelectedRoomTypeValues = getMultiSelectValueFromKey(
-            multiSelectedRoomTypeKey, _roomTypeFilter);
+            multiSelectedRoomTypeKey, widget.roomTypeFilter);
       });
     } else if (selectedValues.isEmpty) {
       setState(() {
@@ -324,7 +271,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 dropDownRoomTypeValue = newValue;
               });
             },
-            items: _roomTypeFilter.map((String value) {
+            items: widget.roomTypeFilter.map((String value) {
               return DropdownMenuItem(
                 value: value,
                 child: Padding(
@@ -368,7 +315,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 dropDownEquipmentValue = newValue;
               });
             },
-            items: _equipmentFilter.map((String value) {
+            items: widget._equipmentFilter.map((String value) {
               return DropdownMenuItem(
                 value: value,
                 child: Padding(
