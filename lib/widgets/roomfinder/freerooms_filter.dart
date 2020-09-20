@@ -33,11 +33,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   List<Equipment> multiSelectedEqValues = new List();
   Set<int> multiSelectedRoomTypeKey = Set();
   List<String> multiSelectedRoomTypeValues = new List();
+  MediaQueryData queryData;
 
   String buildingLetter;
 
   @override
   Widget build(BuildContext context) {
+    queryData = MediaQuery.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: 10, left: 15.0, right: 16.0),
       child: Container(
@@ -64,7 +66,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               ),
               Spacer(),
               Row(
-                //3 Rows mit Textfield zb, siehe hierzu Phillip widgets/timetable/subjectform
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[_searchButton()],
               ),
@@ -75,13 +76,50 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
+  Widget _multiSelectRoomType() {
+    return GestureDetector(
+        onTap: () {
+          _showMultiSelectRoomType(context, widget.roomTypeFilter, "Raumart");
+        },
+        child: Container(
+            width: queryData.size.width * 0.41,
+            height: 35,
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(8)),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: multiSelectedRoomTypeValues.length > 0
+                      ? Text(
+                      multiSelectedRoomTypeValues.length > 1
+                          ? multiSelectedRoomTypeValues
+                          .sublist(0, 2)
+                          .join(", ") + "..."
+                          : multiSelectedRoomTypeValues[0],
+                      textAlign: TextAlign.left)
+                      : Text("Raumart",
+                      style: TextStyle(color: Colors.grey),
+                      textAlign: TextAlign.left),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 2.0),
+                  child: Icon(Icons.keyboard_arrow_down,
+                      size: 30, color: Colors.black54),
+                ),
+              ],
+            )));
+  }
+
   Widget _multiSelectEquipment() {
     return GestureDetector(
         onTap: () {
           _showMultiSelectEq(context, widget.equipmentFilter, "Ausstattung");
         },
         child: Container(
-            width: 170.0,
+            width: queryData.size.width * 0.415,
             height: 35,
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(8)),
@@ -98,43 +136,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                               : multiSelectedEqValues[0].name,
                           textAlign: TextAlign.left)
                       : Text("Ausstattung",
-                          style: TextStyle(color: Colors.grey),
-                          textAlign: TextAlign.left),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 2.0),
-                  child: Icon(Icons.keyboard_arrow_down,
-                      size: 30, color: Colors.black54),
-                ),
-              ],
-            )));
-  }
-
-  Widget _multiSelectRoomType() {
-    return GestureDetector(
-        onTap: () {
-          _showMultiSelectRoomType(context, widget.roomTypeFilter, "Raumart");
-        },
-        child: Container(
-            width: 170.0,
-            height: 35,
-            decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(8)),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
-                  child: multiSelectedRoomTypeValues.length > 0
-                      ? Text(
-                          multiSelectedRoomTypeValues.length > 1
-                              ? multiSelectedRoomTypeValues
-                                  .sublist(0, 2)
-                                  .join(", ") + "..."
-                              : multiSelectedRoomTypeValues[0],
-                          textAlign: TextAlign.left)
-                      : Text("Raumart",
                           style: TextStyle(color: Colors.grey),
                           textAlign: TextAlign.left),
                 ),
@@ -243,99 +244,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return selectedMultiList;
   }
 
-  Widget _dropDownRoomType() {
-    return Container(
-        width: 170.0,
-        height: 35,
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(8)),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton(
-            hint: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                "Raumart",
-                style: TextStyle(color: Colors.grey),
-              ),
-            ),
-            value: dropDownRoomTypeValue,
-            icon: Padding(
-              padding: const EdgeInsets.only(right: 2.0),
-              child: Icon(Icons.keyboard_arrow_down),
-            ),
-            iconSize: 30,
-            elevation: 5,
-            style: TextStyle(color: Colors.black),
-            onChanged: (String newValue) {
-              setState(() {
-                dropDownRoomTypeValue = newValue;
-              });
-            },
-            items: widget.roomTypeFilter.map((String value) {
-              return DropdownMenuItem(
-                value: value,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text(
-                    value,
-                    style: TextStyle(color: Colors.black),
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-        ));
-  }
-
- /* Widget _dropDownEquipment() {
-    return Container(
-        width: 170.0,
-        height: 35,
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(8)),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton(
-            hint: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                "Ausstattung",
-                style: TextStyle(color: Colors.grey),
-              ),
-            ),
-            value: dropDownEquipmentValue,
-            icon: Padding(
-              padding: const EdgeInsets.only(right: 2.0),
-              child: Icon(Icons.keyboard_arrow_down),
-            ),
-            iconSize: 30,
-            elevation: 5,
-            style: TextStyle(color: Colors.black),
-            onChanged: (String newValue) {
-              setState(() {
-                dropDownEquipmentValue = newValue;
-              });
-            },
-            items: widget._equipmentFilter.map((String value) {
-              return DropdownMenuItem(
-                value: value,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text(
-                    value,
-                    style: TextStyle(color: Colors.black),
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-        ));
-  }*/
-
   Widget _datePickerButton() {
     return GestureDetector(
         onTap: () => _selectDate(context),
         child: Container(
-            width: 170.0,
+            width: queryData.size.width * 0.41,
             height: 35,
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(8)),
@@ -366,7 +279,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   Widget _timePicker() {
     return Container(
-      width: 170.0,
+      width: queryData.size.width * 0.415,
       height: 35,
       child: Row(
         mainAxisSize: MainAxisSize.max,
@@ -375,7 +288,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           GestureDetector(
             onTap: () => _selectStartTime(context),
             child: Container(
-                width: 80.0,
+                width: queryData.size.width * 0.2,
                 height: 35,
                 decoration: BoxDecoration(
                     color: Colors.white,
@@ -383,7 +296,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8.0, top: 10),
                   child: _isStartTimeSelected
-                      ? Text(selectedStartTime.format(context) + " Uhr",
+                      ? Text(selectedStartTime.hour.toString() + ":" + selectedStartTime.minute.toString() + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Beginn",
                           style: TextStyle(color: Colors.grey),
@@ -393,7 +306,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           GestureDetector(
             onTap: () => _selectEndTime(context),
             child: Container(
-                width: 80.0,
+                width: queryData.size.width * 0.2,
                 height: 35,
                 decoration: BoxDecoration(
                     color: Colors.white,
@@ -401,7 +314,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8, top: 10),
                   child: _isEndTimeSelected
-                      ? Text(selectedEndTime.format(context) + " Uhr",
+                      ? Text(selectedEndTime.hour.toString() + ":" + selectedEndTime.minute.toString() + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Ende",
                           style: TextStyle(color: Colors.grey),
@@ -417,7 +330,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return GestureDetector(
         onTap: () => _getSearchedRooms(),
         child: Container(
-            width: 130.0,
+            width: queryData.size.width * 0.32,
             height: 30,
             decoration: BoxDecoration(
                 color: Colors.black, borderRadius: BorderRadius.circular(8)),
