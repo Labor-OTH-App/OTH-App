@@ -17,12 +17,12 @@ class RoomFinderDetailRoomsScreen extends StatefulWidget {
 }
 
 class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScreen> {
-  Building freeRooms;
+  Building buldings;
   List<Equipment> _equipments;
 
   @override
   Widget build(BuildContext context) {
-    freeRooms = ModalRoute.of(context).settings.arguments;
+    buldings = ModalRoute.of(context).settings.arguments;
 
     return BlocBuilder(
       bloc: BlocProvider.of<MetaDataBloc>(context),
@@ -83,17 +83,17 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
   }
 
   Widget _appBarView() => AppBar(
-    title: Text(freeRooms.letter), //freeRooms.faculties.join(',').toString()
+    title: Text("GEBÄUDE " +buldings.letter), //freeRooms.faculties.join(',').toString()
     centerTitle: true
   );
 
   Widget _roomItemsListView() => ListView.builder(
     primary: false,
     shrinkWrap: true,
-    itemCount: freeRooms.rooms.length,
+    itemCount: buldings.rooms.length,
     itemBuilder: (BuildContext context, int index) {
-      Room room = freeRooms.rooms[index];
-      var plan = freeRooms.plans.firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
+      Room room = buldings.rooms[index];
+      var plan = buldings.plans.firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
       var planUrl = plan == null ? null : plan.url;
       return RoomItemWidget(room, this._equipments, planUrl);
     }

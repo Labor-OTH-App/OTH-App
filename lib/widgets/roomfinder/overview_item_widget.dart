@@ -2,34 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class OverviewItemWidget extends StatelessWidget {
-  final Building freeRooms;
+  final Building buildings;
 
-  OverviewItemWidget(this.freeRooms);
+  OverviewItemWidget(this.buildings);
 
   void _openFacultyFreeRooms(BuildContext context) {
     Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
-        arguments: freeRooms);
-  }
-
-  /*void _openFreeRooms(){
-    Navigator.push(context, new MaterialPageRoute(
-        builder: (context) =>
-        new RoomFinderFreeRoomsScreen(freeRooms))
-    );
-  }*/
-
-  void _countRooms() {
-    //todo
+        arguments: buildings);
   }
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: <Widget>[
-        // Card with description/content and date
+        // Card with description/content
         Padding(
           padding: const EdgeInsets.only(top: 30.0, left: 10.0, right: 10.0),
           child: Container(
@@ -50,8 +38,7 @@ class OverviewItemWidget extends StatelessWidget {
                           Spacer(),
                           Text(
                             //todo
-                            freeRooms.rooms.length.toString() + " freie Räume",
-                            //(int.parse(freeRooms.letter.substring(8).toString()) + 1).toString() + " freie Räume",
+                            buildings.rooms.length.toString() + " freie Räume",
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
@@ -94,10 +81,8 @@ class OverviewItemWidget extends StatelessWidget {
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
-                          Text(
-                            //todo
-                            //room.faculty
-                            freeRooms.letter,
+                          Text( "Gebäude " +
+                            buildings.letter,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -105,7 +90,7 @@ class OverviewItemWidget extends StatelessWidget {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          freeRooms.plans.length > 0 ? GestureDetector(
+                          buildings.plans.length > 0 ? GestureDetector(
                             onTap: () => showDialog(context: context, builder: (context) => _buildPlanDialog()),
                             child: Icon(Icons.location_on, size: 25, color: Colors.white)
                           ) : SizedBox(),
@@ -127,9 +112,9 @@ class OverviewItemWidget extends StatelessWidget {
         child: Container(
           height: 150,
           child: ListView.builder(
-            itemCount: freeRooms.plans.length,
+            itemCount: buildings.plans.length,
             itemBuilder: (context, index) {
-              var plan = freeRooms.plans[index];
+              var plan = buildings.plans[index];
 
               // Get correct description
               var description;

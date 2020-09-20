@@ -134,6 +134,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                           multiSelectedEqValues.length > 1
                               ? multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(", ") + "..."
                               : multiSelectedEqValues[0].name,
+                          //overflow: TextOverflow.fade,
+                          //softWrap: false,
                           textAlign: TextAlign.left)
                       : Text("Ausstattung",
                           style: TextStyle(color: Colors.grey),
@@ -184,7 +186,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       List<dynamic> multiSelectItems, String title) async {
     multiSelectedRoomTypeValues = [];
     multiItem = [];
-    populateMultiselect(multiSelectItems);
+    populateMultiselectRT(multiSelectItems);
     final items = multiItem;
 
     final selectedValues = await showDialog<Set<int>>(
@@ -201,7 +203,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     if (selectedValues.isNotEmpty) {
       multiSelectedRoomTypeKey = selectedValues;
       setState(() {
-        multiSelectedRoomTypeValues = getMultiSelectValueFromKey(
+        multiSelectedRoomTypeValues = getMultiSelectRTValueFromKey(
             multiSelectedRoomTypeKey, widget.roomTypeFilter);
       });
     } else if (selectedValues.isEmpty) {
@@ -212,7 +214,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     }
   }
 
-  void populateMultiselect(List<dynamic> multiSelectItems) {
+  void populateMultiselectRT(List<dynamic> multiSelectItems) {
     for (int v = 0; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
     }
@@ -222,6 +224,16 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     for (int v = 1; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].name));
     }
+  }
+
+  List<String> getMultiSelectRTValueFromKey(Set selection, List<dynamic> multiItems) {
+    List<String> selectedMultiList = new List();
+    if (selection != null) {
+      for (int x in selection.toList()) {
+        selectedMultiList.add(multiItems[x].toString());
+      }
+    }
+    return selectedMultiList;
   }
 
   List<Equipment> getMultiSelectEqValueFromKey(Set selection, List<Equipment> eq){
@@ -234,15 +246,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return selectedMultiList;
   }
 
-  List<String> getMultiSelectValueFromKey(Set selection, List<dynamic> multiItems) {
-    List<String> selectedMultiList = new List();
-    if (selection != null) {
-      for (int x in selection.toList()) {
-        selectedMultiList.add(multiItems[x].toString());
-      }
-    }
-    return selectedMultiList;
-  }
 
   Widget _datePickerButton() {
     return GestureDetector(
@@ -417,7 +420,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   void _getSearchedRooms() {
     BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
       date: _isDateSelected ? selectedDate : null,
-      roomTime: RoomTime(_isStartTimeSelected ? selectedStartTime.format(context) : "", _isEndTimeSelected ? selectedEndTime.format(context) : ""),
+      roomTime: RoomTime(_isStartTimeSelected
+          ? selectedStartTime.hour.toString() + ":" + selectedStartTime.minute.toString() : "",
+          _isEndTimeSelected
+              ? selectedEndTime.hour.toString() + ":" + selectedEndTime.minute.toString() : ""),
       buildingLetter: buildingLetter,
       equipment: multiSelectedEqValues.length > 0 ? multiSelectedEqValues : null,
       roomTypes: multiSelectedRoomTypeValues.length > 0 ? multiSelectedRoomTypeValues : null

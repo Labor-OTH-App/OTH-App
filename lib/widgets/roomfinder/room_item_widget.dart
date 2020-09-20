@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
@@ -23,7 +22,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   Widget build(BuildContext context) {
     return Stack(
       children: <Widget>[
-        // Card with description/content and date
+        // Card with description/content
         Padding(
           padding: const EdgeInsets.only(top: 35.0, left: 10.0, right: 10.0),
           child: Container(
@@ -152,18 +151,17 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     if(widget.room.times.length==0 || widget.room.times == null){
       return Text("Frei");
     }
-    else if(widget.room.times.length>=1){
+    else { //if(widget.room.times.length>=1)
       return ListView.builder(
         primary: false,
         shrinkWrap: true,
         itemCount: widget.room.times.length,
         itemBuilder: (BuildContext context, int index) {
           return Text(
-            //todo
-            //if no time available - "frei" or "nicht verfügbar"
-            "FREI AB " + widget.room.times[index].start
-              + " - " +
-                widget.room.times[index].end,
+            "FREI AB " +
+                (widget.room.times[index].start=="start"? "jetzt": widget.room.times[index].start)
+              +
+                (widget.room.times[index].end == "end"? "":  " - " + widget.room.times[index].end),
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -172,22 +170,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                 fontWeight: FontWeight.normal),
           );
         },
-      );
-    }
-    else {
-      return Text(
-        //todo
-        //if no time available - "frei" or "nicht verfügbar"
-        "FREI AB " +
-            widget.room.times[0].start +
-            " - " +
-            widget.room.times[0].end,
-        textAlign: TextAlign.right,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-            fontSize: 17,
-            color: Colors.black,
-            fontWeight: FontWeight.normal),
       );
     }
   }
