@@ -17,9 +17,12 @@ class RoomItemWidget extends StatefulWidget {
 
 class _RoomItemWidgetState extends State<RoomItemWidget> {
   List<String> eqItems = List<String>();
+  MediaQueryData queryData;
 
   @override
   Widget build(BuildContext context) {
+    queryData = MediaQuery.of(context);
+
     return Stack(
       children: <Widget>[
         // Card with description/content
@@ -39,7 +42,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     Row(
                       children: <Widget>[
                         Container(
-                          width: 90,
+                          width: queryData.size.width * 0.22,
                           child: Text(
                             "Raumart: ",
                             style: const TextStyle(
@@ -60,8 +63,8 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     Row(
                       children: <Widget>[
                         Container(
-                          height: 50,
-                          width: 90,
+                          height: 30,
+                          width: queryData.size.width * 0.22,
                           child: Text(
                             "Ausstattung:",
                             style: const TextStyle(
@@ -73,7 +76,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                         Flexible(
                             flex: 3, //only 3 rows of eq possible
                             child: Container(
-                                height: 50,
+                                height: 30,
                                 child: Text(_eqItems(),
                                     style: const TextStyle(
                                       fontSize: 15,
