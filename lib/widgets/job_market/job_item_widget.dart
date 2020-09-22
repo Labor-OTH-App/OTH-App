@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:oth_app/data/job_market_store.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
+import 'package:oth_app/data/job_market/job_market_store.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/screens/job_market/job_market_webview_screen.dart';
 
@@ -16,7 +18,9 @@ class JobItemWidget extends StatefulWidget {
 
 class _JobItemWidgetState extends State<JobItemWidget> {
   final JobItem jobItem;
-  final JobMarketStore jobMarketStore = JobMarketStore.instance;
+  final JobMarketStore _jobMarketStore = JobMarketStore.instance;
+  final JobMarketFavoriteJobsStore _jobMarketFavoriteJobsStore =
+      JobMarketFavoriteJobsStore.instance;
 
   _JobItemWidgetState(this.jobItem);
 
@@ -68,10 +72,60 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       ? Icons.bookmark
                                       : Icons.bookmark_border),
                                   iconSize: 30,
-                                  onPressed: () {
+                                  onPressed: () async {
                                     setState(() {
                                       jobItem.isFavorite = !jobItem.isFavorite;
-                                      jobMarketStore.insert([jobItem]);
+                                    });
+                                    if (jobItem.isFavorite) {
+                                      bool isAlreadyInList = false;
+                                      List<JobItem> favoriteJobs = [];
+                                      favoriteJobs =
+                                          await _jobMarketFavoriteJobsStore
+                                              .getAll();
+
+                                      for (int i = 0;
+                                          i < favoriteJobs.length;
+                                          i++) {
+                                        if (jobItem.id == favoriteJobs[i].id) {
+                                          isAlreadyInList = true;
+                                          break;
+                                        }
+                                      }
+                                      if (!isAlreadyInList) {
+                                        favoriteJobs.clear();
+                                        favoriteJobs.add(jobItem);
+                                        await _jobMarketFavoriteJobsStore
+                                            .insert(favoriteJobs);
+                                      }
+                                    } else {
+                                      await _jobMarketFavoriteJobsStore
+                                          .delete(jobItem);
+
+
+                                      List<JobItem> favoriteJobs = [];
+                                      favoriteJobs =
+                                      await _jobMarketFavoriteJobsStore
+                                          .getAll();
+
+
+                                      // change isFavorite in jobs list for the case in favorite screen job is unmarked
+                                      List<JobItem> jobsList = [];
+                                      jobsList = await _jobMarketStore.getAll();
+
+                                      for (int i = 0;
+                                          i < jobsList.length;
+                                          i++) {
+                                        if (jobItem.id == jobsList[i].id) {
+                                            jobsList[i].isFavorite =
+                                                jobItem.isFavorite;
+                                          break;
+                                        }
+                                      }
+                                      await _jobMarketStore.update(jobsList);
+                                    }
+                                    setState(() {
+                                      BlocProvider.of<JobMarketBloc>(context)
+                                          .add(UpdateJobMarket());
                                     });
                                   },
                                 ),
@@ -144,5 +198,4 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       ),
     );
   }
-
 }

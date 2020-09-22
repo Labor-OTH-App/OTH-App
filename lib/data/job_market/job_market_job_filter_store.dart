@@ -18,7 +18,7 @@ class JobMarketJobFilterStore {
 
 
   Future insert(JobFilter jobFilter) async {
-     await _jobFilterStore.add(await _db, jobFilter.toMap());
+     await _jobFilterStore.add(await _db, jobFilter.toJson());
   }
 
   Future update(JobFilter jobFilter) async {
@@ -26,7 +26,7 @@ class JobMarketJobFilterStore {
     await db.transaction((txn) async {
       await _jobFilterStore.delete(txn);
 
-      await _jobFilterStore.add(txn, jobFilter.toMap());
+      await _jobFilterStore.add(txn, jobFilter.toJson());
     });
   }
 

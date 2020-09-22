@@ -17,7 +17,6 @@ class DataLoaded extends DataState {
   final List<Faculty> faculties;
   final List<FeedItem> feedItems;
   final List<EventCategory> eventCategories;
- // final List<JobItem> jobItems;
 
   DataLoaded(this.faculties, this.feedItems, this.eventCategories);
 

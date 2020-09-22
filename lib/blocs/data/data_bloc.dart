@@ -4,7 +4,7 @@ import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/data/job_market_store.dart';
+import 'package:oth_app/data/job_market/job_market_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
 import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
@@ -32,8 +32,6 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
     _eventCategoriesStore = CalendarCategoriesStore.instance;
-/*    _jobMarketRepository = JobMarketRepository.instance;
-    _jobMarketStore = JobMarketStore.instance;*/
   }
 
   @override
@@ -47,7 +45,6 @@ class DataBloc extends Bloc<DataEvent, DataState> {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _newsFeedStore.getAll();
         List<EventCategory> eventCategories = await _eventCategoriesStore.getAll();
-       // List<JobItem> jobItems = await _jobMarketStore.getAll();
         if(faculties.length > 0 || feedItems.length > 0 || eventCategories.length > 0)
           yield DataLoaded(faculties, feedItems, eventCategories);
       } catch (error, stacktrace) {
@@ -58,7 +55,6 @@ class DataBloc extends Bloc<DataEvent, DataState> {
         List<Faculty> faculties = await _facultyRepository.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
         List<EventCategory> eventCategories = await _calendarRepository.getAllCategories();
-      //  List<JobItem> jobItems = await _loadJobItems();
         yield DataLoading();
         yield DataLoaded(faculties, feedItems, eventCategories);
       } catch (error, stacktrace) {
@@ -70,7 +66,6 @@ class DataBloc extends Bloc<DataEvent, DataState> {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
         List<EventCategory> eventCategories = await _eventCategoriesStore.getAll();
-    //    List<JobItem> jobItems = await _loadJobItems();
         yield DataLoading();
         yield DataLoaded(faculties, feedItems, eventCategories);
       } catch (error, stacktrace) {
@@ -93,15 +88,5 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     _newsFeedStore.update(feedItems);
     return feedItems;
   }
-
- /* Future<List<JobItem>> _loadJobItems() async {
-    List<JobItem> jobItems = [];
-
-    jobItems.addAll(await _jobMarketRepository.getJobs());
-
-    //jobItems.sort((item1, item2) => item2.date.compareTo(item1.date));
-    _jobMarketStore.update(jobItems);
-    return jobItems;
-  }*/
 
 }

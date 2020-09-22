@@ -1,5 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/data/job_market/job_market_store.dart';
+import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_filter.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/repositories/job_market_repository.dart';
+import 'package:oth_app/widgets/faculty_selection.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class JobMarketSearchWidget extends StatefulWidget {
@@ -9,7 +21,19 @@ class JobMarketSearchWidget extends StatefulWidget {
 
 class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   bool _isExpanded = false;
-  String typeOfJob = null;
+  final JobMarketStore _jobMarketStore = JobMarketStore.instance;
+  final _jobTitleController = TextEditingController();
+  final _countryController = TextEditingController();
+
+  final JobMarketRepository _jobMarketRepository = JobMarketRepository.instance;
+
+  @override
+  void dispose() {
+    // Clean up the controller when the widget is disposed.
+    _jobTitleController.dispose();
+    _countryController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,6 +134,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   Widget _buildJobSpecificFilterMask() {
+    var config = Provider.of<Config>(context, listen: false);
+    config.loadFaculties();
+
     return Padding(
       padding: EdgeInsets.only(left: 8.0, right: 10.0),
       child: Column(
@@ -134,7 +161,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     children: <Widget>[
                       Padding(
                         padding: EdgeInsets.only(bottom: 8.0),
-                        child: _textFieldWidget("Stichwort/Jobtitel"),
+                        child: _textFieldWidget(
+                            "Stichwort/Jobtitel", _jobTitleController),
                       ),
                       Padding(
                         padding: EdgeInsets.only(bottom: 8.0),
@@ -147,8 +175,59 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           Expanded(
                             child: Padding(
                               padding: EdgeInsets.only(right: 4.0),
-                              child: _dropDownButtonWidget(
-                                  "Fakultät", null, false),
+                              child: Container(
+                                height: 30,
+                                decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(8))),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 8.0, right: 8.0),
+                                  child: Consumer<Config>(
+                                    builder: (ctx, config, _) => config
+                                            .faculties.isEmpty
+                                        ? Column(
+                                            children: <Widget>[
+                                              LoadingIndicator(context).get(),
+                                              SizedBox(height: 10),
+                                              Text("Lade Fakultäten..",
+                                                  style:
+                                                      TextStyle(fontSize: 18))
+                                            ],
+                                          )
+                                        : DropdownButtonHideUnderline(
+                                            child: DropdownButton<String>(
+                                              underline: null,
+                                              hint: Text(
+                                                "Fakultät",
+                                                style: TextStyle(
+                                                  fontSize: 15.0,
+                                                ),
+                                              ),
+                                              icon: Icon(
+                                                Icons.expand_more,
+                                                color: Colors.black,
+                                              ),
+                                              iconSize: 28,
+                                              isExpanded: true,
+                                              onChanged: null,
+                                              items: config.faculties
+                                                  .map((faculty) {
+                                                return DropdownMenuItem<String>(
+                                                  value: faculty["id"],
+                                                  child: Text(
+                                                    faculty["name"],
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                );
+                                              }).toList(),
+                                            ),
+                                          ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                           Expanded(
@@ -195,7 +274,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     Expanded(
                       child: Padding(
                         padding: EdgeInsets.only(left: 10.0, bottom: 8.0),
-                        child: _textFieldWidget("Land"),
+                        child: _textFieldWidget("Land", _countryController),
                       ),
                     ),
 /*                    Expanded(
@@ -209,7 +288,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: Padding(
-                    padding: EdgeInsets.only(top: 12.0, bottom: 10.0, left: 4.0),
+                    padding:
+                        EdgeInsets.only(top: 12.0, bottom: 10.0, left: 4.0),
                     child: SizedBox(
                       height: 30,
                       width: 110,
@@ -236,7 +316,18 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 width: 0.0,
                                 color: Colors.black),
                             borderRadius: new BorderRadius.circular(8.0)),
-                        onPressed: () {},
+                        onPressed: () async {
+                          var searchResult = await _jobMarketRepository.getJobs(
+                              text: _jobTitleController.text,
+                              country: _countryController.text);
+                          await _jobMarketStore.update(searchResult);
+
+
+                          setState(() {
+                            BlocProvider.of<JobMarketBloc>(context)
+                                .add(UpdateJobMarket());
+                          });
+                        },
                       ),
                     ),
                   ),
@@ -312,10 +403,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     );
   }
 
-  Widget _textFieldWidget(String hintText) {
+  Widget _textFieldWidget(String hintText, TextEditingController controller) {
     return Container(
       height: 30,
       child: TextField(
+        controller: controller,
         maxLines: 1,
         style: TextStyle(
           fontSize: 15.0,
@@ -337,5 +429,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         ),
       ),
     );
+  }
+
+  List<DropdownMenuItem<String>> GetJobTypesAsDropDownMenuItemList(
+      List<JobType> jobTypes) {
+    return null;
   }
 }

@@ -9,7 +9,8 @@ import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
-import 'package:oth_app/data/job_market_store.dart';
+import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
+import 'package:oth_app/data/job_market/job_market_store.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
@@ -18,13 +19,16 @@ class JobMarketFavoritesScreen extends StatefulWidget {
   static const routeName = "/job_market_favorites_screen";
 
   @override
-  _JobMarketFavoritesScreenState createState() => _JobMarketFavoritesScreenState();
+  _JobMarketFavoritesScreenState createState() =>
+      _JobMarketFavoritesScreenState();
 }
 
+enum ConfirmAction { CANCEL, ACCEPT }
+
 class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
-
+  final JobMarketFavoriteJobsStore _jobMarketFavoriteJobsStore =
+      JobMarketFavoriteJobsStore.instance;
   Completer<void> _refreshCompleter;
-
 
   @override
   void initState() {
@@ -36,26 +40,32 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: _jobItemsListView(),
-//      body: new RefreshIndicator(
-//        color: Theme.of(context).primaryColor,
-//        child: _jobItemsListView(),
-//        onRefresh: _refresh,
-//      ),
+      body: new RefreshIndicator(
+        color: Theme.of(context).primaryColor,
+        child: _jobItemsListView(),
+        onRefresh: _refresh,
+      ),
     );
   }
 
   Widget _appBarView() => AppBar(
-    title: Text("MARKIERT"),
-    actions: <Widget>[
-    IconButton(
-      icon: const Icon(Icons.bookmark),
-      onPressed: () {
+        title: Text("MARKIERT"),
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.bookmark_border),
+            onPressed: () async {
+              final ConfirmAction action = await _asyncConfirmDialog(context);
 
-      },
-    )
-  ],
-  );
+              setState(() {
+                if (action == ConfirmAction.ACCEPT) {
+                  _jobMarketFavoriteJobsStore.deleteAll();
+                  BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket());
+                }
+              });
+            },
+          )
+        ],
+      );
 
   Future _refresh() async {
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket());
@@ -88,11 +98,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
 
-          List<JobItem> favoriteJobs = state.jobItems;
-
-          //favoriteJobs.removeWhere((item) => item.isFavorite == false);
-
-          return _getLoadedContent(state.jobItems);
+          return _getLoadedContent(state.favoriteJobItems);
         } else if (state is DataFailed) {
           return _getErrorContent();
         }
@@ -102,12 +108,39 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
     );
   }
 
-  Widget _getLoadedContent( List<JobItem> jobItems) {
+  Widget _getLoadedContent(List<JobItem> favoriteJobItems) {
     return ListView.builder(
-      itemCount: jobItems.length,
+      key: Key(favoriteJobItems.length.toString()),
+      itemCount: favoriteJobItems.length,
       itemBuilder: (BuildContext context, int index) =>
-          JobItemWidget(jobItems[index]),
+          JobItemWidget(favoriteJobItems[index]),
     );
   }
 
+  Future _asyncConfirmDialog(BuildContext context) async {
+    return showDialog(
+      context: context,
+      barrierDismissible: false, // user must tap button for close dialog!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Favoriten löschen?'),
+          content: const Text('Sollen alle Favoriten gelöscht werden?'),
+          actions: [
+            FlatButton(
+              child: const Text('ABBRECHEN'),
+              onPressed: () {
+                Navigator.of(context).pop(ConfirmAction.CANCEL);
+              },
+            ),
+            FlatButton(
+              child: const Text('OK'),
+              onPressed: () {
+                Navigator.of(context).pop(ConfirmAction.ACCEPT);
+              },
+            )
+          ],
+        );
+      },
+    );
+  }
 }

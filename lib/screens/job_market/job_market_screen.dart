@@ -20,12 +20,10 @@ class JobMarketScreen extends StatefulWidget {
 
   @override
   _JobMarketScreenState createState() => _JobMarketScreenState();
-
 }
 
 class _JobMarketScreenState extends State<JobMarketScreen> {
   Completer<void> _refreshCompleter;
-
 
   @override
   void initState() {
@@ -49,15 +47,14 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
             child: JobMarketSearchWidget(),
           ),
           Expanded(
-              child: _jobItemsListView()
-          )
+            child: new RefreshIndicator(
+              color: Theme.of(context).primaryColor,
+              child: _jobItemsListView(),
+              onRefresh: _refresh,
+            ),
+          ),
         ],
-      )
-//          new RefreshIndicator(
-//            color: Theme.of(context).primaryColor,
-//            child: _jobItemsListView(),
-//            onRefresh: _refresh,
-//          ),
+      ),
     );
   }
 
@@ -111,6 +108,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Widget _getLoadedContent(List<JobItem> jobItems) {
     return ListView.builder(
+      key: Key(jobItems.length.toString()),
       shrinkWrap: true,
       itemCount: jobItems.length,
       itemBuilder: (BuildContext context, int index) =>
@@ -119,6 +117,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   void _openFavoriteJobs(BuildContext context) {
-     Navigator.pushNamed(context, JobMarketFavoritesScreen.routeName);
+    Navigator.pushNamed(context, JobMarketFavoritesScreen.routeName);
   }
 }

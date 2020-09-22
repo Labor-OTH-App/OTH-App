@@ -1,47 +1,78 @@
-class JobFilter{
+// To parse this JSON data, do
+//
+//     final welcome = welcomeFromJson(jsonString);
+
+import 'dart:convert';
+
+JobFilter welcomeFromJson(String str) => JobFilter.fromJson(json.decode(str));
+
+String welcomeToJson(JobFilter data) => json.encode(data.toJson());
+
+class JobFilter {
+  JobFilter({
+    this.industries,
+    this.jobtypes,
+    this.countries,
+    this.companies,
+  });
 
   List<JobIndustry> industries;
-  List<JobType> jobTypes;
+  List<JobType> jobtypes;
   List<String> countries;
   List<String> companies;
 
-  JobFilter(this.industries, this.jobTypes, this.countries, this.companies);
+  factory JobFilter.fromJson(Map<String, dynamic> json) => JobFilter(
+    industries: List<JobIndustry>.from(json["industries"].map((x) => JobIndustry.fromJson(x))),
+    jobtypes: List<JobType>.from(json["jobtypes"].map((x) => JobType.fromJson(x))),
+    countries: List<String>.from(json["countries"].map((x) => x)),
+    companies: List<String>.from(json["companies"].map((x) => x)),
+  );
 
-  JobFilter.fromJson(Map<String, dynamic> data){
-    this.industries = data["industries"];
-    this.jobTypes = data["jobtypes"];
-    this.countries = data["countries"];
-    this.companies = data["companies"];
-  }
-
-  Map<String, dynamic> toMap() => {
-    "industries" : industries,
-    "jobtypes" : jobTypes,
-    "countries" : countries,
-    "companies" : companies,
+  Map<String, dynamic> toJson() => {
+    "industries": List<dynamic>.from(industries.map((x) => x.toJson())),
+    "jobtypes": List<dynamic>.from(jobtypes.map((x) => x.toJson())),
+    "countries": List<dynamic>.from(countries.map((x) => x)),
+    "companies": List<dynamic>.from(companies.map((x) => x)),
   };
 }
 
-class JobIndustry{
+class JobType {
+  JobType({
+    this.id,
+    this.identifier,
+  });
+
   int id;
   String identifier;
 
-  JobIndustry(this.id, this.identifier);
+  factory JobType.fromJson(Map<String, dynamic> json) => JobType(
+    id: json["id"],
+    identifier: json["identifier"],
+  );
 
-  JobIndustry.fromJson(Map<String, dynamic> data){
-    this.id = int.parse(data["id"]);
-    this.identifier = data["identifier"];
-  }
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "identifier": identifier,
+  };
 }
 
-class JobType{
+class JobIndustry {
+  JobIndustry({
+    this.id,
+    this.identifier,
+  });
+
   int id;
   String identifier;
 
-  JobType(this.id, this.identifier);
+  factory JobIndustry.fromJson(Map<String, dynamic> json) => JobIndustry(
+    id: json["id"],
+    identifier: json["identifier"],
+  );
 
-  JobType.fromJson(Map<String, dynamic> data){
-    this.id = int.parse(data["id"]);
-    this.identifier = data["identifier"];
-  }
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "identifier": identifier,
+  };
 }
+

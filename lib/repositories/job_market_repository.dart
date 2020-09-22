@@ -1,15 +1,13 @@
-import 'package:oth_app/data/job_market_store.dart';
+import 'package:oth_app/data/job_market/job_market_store.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/job_market_service.dart';
 
 class JobMarketRepository {
-  JobMarketStore _jobMarketStore;
   JobMarketService _jobMarketService;
 
   JobMarketRepository._() {
-    _jobMarketStore = JobMarketStore.instance;
     _jobMarketService = JobMarketService();
   }
 

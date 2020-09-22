@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:oth_app/data/app_database.dart';
+import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:sembast/sembast.dart';
 
@@ -7,6 +8,7 @@ class JobMarketStore {
   static const NAME = "job_market_store";
 
   static final instance = JobMarketStore._();
+
   JobMarketStore._();
 
   final _jobStore = intMapStoreFactory.store(NAME);
