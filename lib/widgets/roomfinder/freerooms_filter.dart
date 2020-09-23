@@ -133,19 +133,21 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
-                  child: multiSelectedEqValues.length > 0
-                      ? Text(
-                          multiSelectedEqValues.length > 1
-                              ? multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(", ") + "..."
-                              : multiSelectedEqValues[0].name,
-                          //overflow: TextOverflow.fade,
-                          //softWrap: false,
-                          textAlign: TextAlign.left)
-                      : Text("Ausstattung",
-                          style: TextStyle(color: Colors.grey),
-                          textAlign: TextAlign.left),
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: multiSelectedEqValues.length > 0
+                        ? Text(
+                            multiSelectedEqValues.length > 1
+                                ? multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(", ") + "..."
+                                : multiSelectedEqValues[0].name,
+                            //overflow: TextOverflow.fade,
+                            //softWrap: false,
+                            textAlign: TextAlign.left)
+                        : Text("Ausstattung",
+                            style: TextStyle(color: Colors.grey),
+                            textAlign: TextAlign.left),
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 2.0),

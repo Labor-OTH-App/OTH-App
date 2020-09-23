@@ -76,7 +76,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                         Flexible(
                             flex: 3, //only 3 rows of eq possible
                             child: Container(
-                                height: 30,
                                 child: Text(_eqItems(),
                                     style: const TextStyle(
                                       fontSize: 15,
@@ -85,7 +84,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                       ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(right: 10.0, bottom: 10.0),
+                      padding: const EdgeInsets.only(top: 5, right: 10.0, bottom: 10.0),
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
                         children: <Widget>[
