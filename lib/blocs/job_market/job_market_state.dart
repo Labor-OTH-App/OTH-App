@@ -3,7 +3,10 @@ import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 
 abstract class JobMarketState extends Equatable {
-  JobMarketState([List props = const []]) : super(props);
+  const JobMarketState();
+
+  @override
+  List<Object> get props => [];
 }
 
 class JobMarketUninitialized extends JobMarketState {

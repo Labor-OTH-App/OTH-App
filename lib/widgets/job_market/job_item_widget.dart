@@ -76,7 +76,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                     setState(() {
                                       jobItem.isFavorite = !jobItem.isFavorite;
                                     });
-                                    if (jobItem.isFavorite) {
+                                   if (jobItem.isFavorite) {
                                       bool isAlreadyInList = false;
                                       List<JobItem> favoriteJobs = [];
                                       favoriteJobs =
@@ -123,10 +123,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       }
                                       await _jobMarketStore.update(jobsList);
                                     }
-                                    setState(() {
-                                      BlocProvider.of<JobMarketBloc>(context)
-                                          .add(UpdateJobMarket());
-                                    });
+
                                   },
                                 ),
                               ],

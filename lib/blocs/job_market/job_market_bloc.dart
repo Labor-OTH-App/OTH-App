@@ -52,26 +52,55 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
         print(error);
         print(stacktrace);
       }
+
+      yield JobMarketLoading();
       try {
         List<JobItem> jobItems = await _loadJobItems();
         List<JobItem> favoriteJobItems = await _loadFavoriteJobItems();
         JobFilter jobFilter = await _getJobFilter();
 
         jobItems = _markFavoriteJobs(jobItems, favoriteJobItems);
-        yield JobMarketLoading();
+
         yield JobMarketLoaded(jobItems, favoriteJobItems, jobFilter);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
       }
     } else if (event is UpdateJobMarket) {
+      yield JobMarketLoading();
       try {
-        List<JobItem> jobItems = await _loadJobItems();
+        List<JobItem> jobItems = await _jobMarketRepository.getJobs(
+          faculty: event.faculty,
+          type: event.type,
+          industry: event.industry,
+          text: event.text,
+          country: event.country,
+          company: event.company,
+          location: event.location,
+          since: event.since,
+          max: event.max,
+        );
+        await _jobMarketStore.update(jobItems);
         List<JobItem> favoriteJobItems = await _loadFavoriteJobItems();
         JobFilter jobFilter = await _getJobFilter();
 
         jobItems = _markFavoriteJobs(jobItems, favoriteJobItems);
-        yield JobMarketLoading();
+
+        yield JobMarketLoaded(jobItems, favoriteJobItems, jobFilter);
+      } catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
+    } else if (event is UpdateFavoriteJobs) {
+      yield JobMarketLoading();
+      try {
+        List<JobItem> jobItems = await _jobMarketStore.getAll();
+        await _jobMarketFavoriteJobsStore.updateFavoriteJob(event.jobItem);
+        List<JobItem> favoriteJobItems = await _loadFavoriteJobItems();
+        JobFilter jobFilter = await _getJobFilter();
+
+        jobItems = _markFavoriteJobs(jobItems, favoriteJobItems);
+
         yield JobMarketLoaded(jobItems, favoriteJobItems, jobFilter);
       } catch (error, stacktrace) {
         print(error);

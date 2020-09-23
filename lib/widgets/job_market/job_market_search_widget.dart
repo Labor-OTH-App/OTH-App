@@ -316,16 +316,12 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 width: 0.0,
                                 color: Colors.black),
                             borderRadius: new BorderRadius.circular(8.0)),
-                        onPressed: () async {
-                          var searchResult = await _jobMarketRepository.getJobs(
-                              text: _jobTitleController.text,
-                              country: _countryController.text);
-                          await _jobMarketStore.update(searchResult);
-
-
+                        onPressed: () {
                           setState(() {
-                            BlocProvider.of<JobMarketBloc>(context)
-                                .add(UpdateJobMarket());
+                            BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(
+                                text: _jobTitleController.text,
+                                country: _countryController.text
+                            ));
                           });
                         },
                       ),

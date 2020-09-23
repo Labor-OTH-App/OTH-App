@@ -84,7 +84,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     );
   }
 
-  Widget _jobItemsListView() {
+/*  Widget _jobItemsListView() {
     return BlocBuilder(
       bloc: BlocProvider.of<JobMarketBloc>(context),
       builder: (BuildContext context, JobMarketState state) {
@@ -104,15 +104,37 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         return _getErrorContent();
       },
     );
-  }
+  }*/
 
   Widget _getLoadedContent(List<JobItem> jobItems) {
     return ListView.builder(
-      key: Key(jobItems.length.toString()),
       shrinkWrap: true,
       itemCount: jobItems.length,
       itemBuilder: (BuildContext context, int index) =>
           JobItemWidget(jobItems[index]),
+    );
+  }
+
+  Widget buildUiOnState(BuildContext context, JobMarketState state) {
+    print('bloc listener in job_market_screen: $state');
+    if (state is JobMarketUninitialized) {
+      return _getLoadingContent();
+    } else if (state is JobMarketLoading) {
+      return _getLoadingContent();
+    } else if (state is JobMarketLoaded) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getLoadedContent(state.jobItems);
+    } else if (state is JobMarketFailed) {
+      return _getErrorContent();
+    }
+    return _getErrorContent();
+  }
+  Widget _jobItemsListView() {
+    return BlocConsumer(
+        bloc: BlocProvider.of<JobMarketBloc>(context),
+        listener: buildUiOnState,
+        builder: buildUiOnState,
     );
   }
 

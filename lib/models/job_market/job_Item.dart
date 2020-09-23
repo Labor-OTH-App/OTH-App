@@ -1,8 +1,4 @@
-import 'package:equatable/equatable.dart';
-import 'package:flutter/widgets.dart';
-
-
-class JobItem extends Equatable {
+class JobItem {
   int id;
   String title;
   String logo;
@@ -16,9 +12,7 @@ class JobItem extends Equatable {
   //DateTime date;
   bool isFavorite = false;
 
-  JobItem(
-      {this.id, this.title, this.logo, this.url, this.company, this.country})
-      : super([id, title, logo, url, company, country]);
+  JobItem(this.id, this.title, this.logo, this.url, this.company, this.country);
 
   JobItem.fromJson(Map<String, dynamic> data) {
     this.id = data["id"];
