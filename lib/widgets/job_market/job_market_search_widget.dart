@@ -3,13 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
-import 'package:oth_app/data/job_market/job_market_store.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/providers/config.dart';
-import 'package:oth_app/repositories/job_market_repository.dart';
-import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,11 +16,8 @@ class JobMarketSearchWidget extends StatefulWidget {
 
 class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   bool _isExpanded = false;
-  final JobMarketStore _jobMarketStore = JobMarketStore.instance;
   final _jobTitleController = TextEditingController();
   final _countryController = TextEditingController();
-
-  final JobMarketRepository _jobMarketRepository = JobMarketRepository.instance;
 
   @override
   void dispose() {

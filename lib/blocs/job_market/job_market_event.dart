@@ -35,8 +35,10 @@ class UpdateJobMarket extends JobMarketEvent {
       this.max = 20});
 }
 
-class UpdateFavoriteJobs extends JobMarketEvent{
+class UpdateFavouriteStatus extends JobMarketEvent{
   final JobItem jobItem;
 
-  UpdateFavoriteJobs(this.jobItem);
+  UpdateFavouriteStatus(this.jobItem);
 }
+
+class DeleteFavourites extends JobMarketEvent{}

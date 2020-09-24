@@ -1,4 +1,3 @@
-import 'package:oth_app/data/job_market/job_market_store.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_location.dart';

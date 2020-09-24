@@ -3,9 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/data/data_event.dart';
-import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
@@ -58,14 +55,36 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     );
   }
 
+  Widget buildUiOnState(BuildContext context, JobMarketState state) {
+    print('bloc listener in job_market_screen: $state');
+    if (state is JobMarketUninitialized) {
+      return _getLoadingContent();
+    } else if (state is JobMarketLoading) {
+      return _getLoadingContent();
+    } else if (state is JobMarketLoaded) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getLoadedContent(state.jobItems);
+    } else if (state is JobMarketFailed) {
+      return _getErrorContent();
+    }
+    return _getErrorContent();
+  }
+
+  Widget _jobItemsListView() {
+    return BlocConsumer(
+      bloc: BlocProvider.of<JobMarketBloc>(context),
+      listener: buildUiOnState,
+      builder: buildUiOnState,
+    );
+  }
+
   Widget _appBarView() => AppBar(
         title: Text("JOBBÖRSE"),
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.bookmark),
-            onPressed: () {
-              _openFavoriteJobs(context);
-            },
+            onPressed: () => Navigator.pushNamed(context, JobMarketFavoritesScreen.routeName),
           )
         ],
       );
@@ -84,61 +103,11 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     );
   }
 
-/*  Widget _jobItemsListView() {
-    return BlocBuilder(
-      bloc: BlocProvider.of<JobMarketBloc>(context),
-      builder: (BuildContext context, JobMarketState state) {
-        if (state is JobMarketUninitialized) {
-          return _getLoadingContent();
-        } else if (state is JobMarketLoading) {
-          return _getLoadingContent();
-        } else if (state is JobMarketLoaded) {
-          _refreshCompleter.complete();
-          _refreshCompleter = Completer();
-
-          return _getLoadedContent(state.jobItems);
-        } else if (state is JobMarketFailed) {
-          return _getErrorContent();
-        }
-
-        return _getErrorContent();
-      },
-    );
-  }*/
-
   Widget _getLoadedContent(List<JobItem> jobItems) {
     return ListView.builder(
       shrinkWrap: true,
       itemCount: jobItems.length,
-      itemBuilder: (BuildContext context, int index) =>
-          JobItemWidget(jobItems[index]),
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(jobItems[index]),
     );
-  }
-
-  Widget buildUiOnState(BuildContext context, JobMarketState state) {
-    print('bloc listener in job_market_screen: $state');
-    if (state is JobMarketUninitialized) {
-      return _getLoadingContent();
-    } else if (state is JobMarketLoading) {
-      return _getLoadingContent();
-    } else if (state is JobMarketLoaded) {
-      _refreshCompleter.complete();
-      _refreshCompleter = Completer();
-      return _getLoadedContent(state.jobItems);
-    } else if (state is JobMarketFailed) {
-      return _getErrorContent();
-    }
-    return _getErrorContent();
-  }
-  Widget _jobItemsListView() {
-    return BlocConsumer(
-        bloc: BlocProvider.of<JobMarketBloc>(context),
-        listener: buildUiOnState,
-        builder: buildUiOnState,
-    );
-  }
-
-  void _openFavoriteJobs(BuildContext context) {
-    Navigator.pushNamed(context, JobMarketFavoritesScreen.routeName);
   }
 }
