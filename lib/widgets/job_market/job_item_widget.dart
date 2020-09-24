@@ -4,7 +4,7 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
-import 'package:oth_app/screens/job_market/job_market_webview_screen.dart';
+import 'package:oth_app/screens/job_market/job_item_detail_pdf_screen.dart';
 
 
 class JobItemWidget extends StatefulWidget {
@@ -21,10 +21,6 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   bool _isFavourite;
 
   _JobItemWidgetState(this.jobItem, this._isFavourite);
-
-  void _openJobItem(BuildContext context) {
-    Navigator.pushNamed(context, JobItemWebviewScreen.routeName, arguments: jobItem);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +44,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
         child: new GestureDetector(
-          onTap: () => _openJobItem(context),
+          onTap: () => Navigator.pushNamed(context, JobItemDetailPdfScreen.routeName, arguments: jobItem.url),
           child: Card(
             elevation: 5,
             margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),

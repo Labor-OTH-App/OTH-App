@@ -7,7 +7,7 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
-import 'package:oth_app/screens/job_market/job_market_webview_screen.dart';
+import 'package:oth_app/screens/job_market/job_item_detail_pdf_screen.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -149,7 +149,7 @@ class OthApp extends StatelessWidget {
                 JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
                 JobMarketFavoritesScreen.routeName: (ctx) =>
                     JobMarketFavoritesScreen(),
-                JobItemWebviewScreen.routeName: (ctx) => JobItemWebviewScreen(),
+                JobItemDetailPdfScreen.routeName: (ctx) => JobItemDetailPdfScreen(),
               },
             ),
           ),
