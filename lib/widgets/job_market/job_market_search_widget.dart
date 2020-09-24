@@ -419,7 +419,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     );
   }
 
-  List<DropdownMenuItem<String>> GetJobTypesAsDropDownMenuItemList(
+  List<DropdownMenuItem<String>> getJobTypesAsDropDownMenuItemList(
       List<JobType> jobTypes) {
     return null;
   }

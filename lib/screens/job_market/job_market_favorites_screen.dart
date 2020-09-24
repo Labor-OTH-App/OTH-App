@@ -7,7 +7,6 @@ import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
-import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
