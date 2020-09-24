@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
-import 'package:oth_app/data/job_market/job_market_job_filter_store.dart';
 
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
@@ -12,7 +11,6 @@ import 'job_market_state.dart';
 
 class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   JobMarketRepository _jobMarketRepository;
-  JobMarketJobFilterStore _jobMarketJobFilterStore;
   JobMarketFavoriteJobsStore _jobMarketFavoriteJobsStore;
 
   // In memory version of the data
@@ -22,7 +20,6 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
 
   JobMarketBloc() {
     _jobMarketRepository = JobMarketRepository.instance;
-    _jobMarketJobFilterStore = JobMarketJobFilterStore.instance;
     _jobMarketFavoriteJobsStore = JobMarketFavoriteJobsStore.instance;
 
     _loadedJobItems = [];
@@ -110,12 +107,10 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     this._jobMarketFavoriteJobsStore.deleteAll();
   }
 
-
   Future<JobFilter> _getJobFilter() async {
     List<JobFilter> jobFilter = [];
     jobFilter.add(await _jobMarketRepository.getJobMarketInformation());
 
-    JobMarketJobFilterStore.instance.getAll();
     return jobFilter[0];
   }
 
