@@ -56,7 +56,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget buildUiOnState(BuildContext context, JobMarketState state) {
-    print('bloc listener in job_market_screen: $state');
     if (state is JobMarketUninitialized) {
       return _getLoadingContent();
     } else if (state is JobMarketLoading) {
