@@ -41,5 +41,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Zugriff auf den Kalendar ist notwendig, damit der Eventkalender der OTH App funktioniert. Bitte erlaube der App den Zugriff.</string>
 </dict>
 </plist>
