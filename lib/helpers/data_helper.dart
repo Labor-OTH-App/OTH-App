@@ -15,8 +15,7 @@ class DataHelper {
   }
 
   static void _initData(BuildContext context) {
-    DataBloc dataBloc = BlocProvider.of<DataBloc>(context);
-    dataBloc.add(InitData());
+    BlocProvider.of<DataBloc>(context).add(InitData());
   }
 
   static void _initCalendar(BuildContext context) {
@@ -24,7 +23,6 @@ class DataHelper {
   }
 
   static void _initJobMarket(BuildContext context) {
-    JobMarketBloc jobMarketBloc = BlocProvider.of<JobMarketBloc>(context);
-    jobMarketBloc.add(InitJobMarket());
+    BlocProvider.of<JobMarketBloc>(context).add(InitJobMarket());
   }
 }

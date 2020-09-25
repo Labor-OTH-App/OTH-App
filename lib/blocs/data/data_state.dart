@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 

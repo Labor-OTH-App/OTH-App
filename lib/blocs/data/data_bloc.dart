@@ -4,17 +4,14 @@ import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/data/job_market/job_market_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
 import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
-import 'package:oth_app/repositories/job_market_repository.dart';
 
 class DataBloc extends Bloc<DataEvent, DataState> {
 

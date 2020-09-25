@@ -332,7 +332,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     );
   }
 
-  Widget _buildDateSpecificFilterMask() {
+  /*Widget _buildDateSpecificFilterMask() {
     return Padding(
       padding: EdgeInsets.only(top: 20.0),
       child: Row(
@@ -361,7 +361,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         ],
       ),
     );
-  }
+  }*/
 
   Widget _dropDownButtonWidget(
       String hintText, List<DropdownMenuItem<String>> items, bool isExpanded) {
