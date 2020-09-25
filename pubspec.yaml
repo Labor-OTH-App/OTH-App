@@ -92,6 +92,14 @@ flutter:
     - assets/icons/mensaplan_ingredients/deer.png
     - assets/icons/mensaplan_ingredients/lamb.png
     - assets/icons/mensaplan_ingredients/vital.png
+    - assets/icons/job_market/aktentasche-arbeiten.png
+    - assets/icons/job_market/hotel-mit-drei-etagen.png
+    - assets/icons/job_market/kalender.png
+    - assets/icons/job_market/left-arrow-key.png
+    - assets/icons/job_market/lesezeichen-gliederung.png
+    - assets/icons/job_market/lesezeichenband.png
+    - assets/icons/job_market/lupe-suchen.png
+    - assets/icons/job_market/platzhalter-zuordnen.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

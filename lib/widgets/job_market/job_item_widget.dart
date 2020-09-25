@@ -89,15 +89,15 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.only(left: 7.0),
+                            padding: EdgeInsets.only(left: 9.0),
                             child: Wrap(
                               children: <Widget>[
-                                const Icon(
-                                  Icons.location_city,
-                                  size: 20,
+                                const ImageIcon(
+                                  AssetImage("assets/icons/job_market/hotel-mit-drei-etagen.png"),
+                                  size: 16,
                                 ),
                                 Padding(
-                                  padding: EdgeInsets.only(left: 7.0, top: 3.0),
+                                  padding: EdgeInsets.only(left: 7.0, top: 1.0),
                                   child: Text(
                                     jobItem.company,
                                   ),

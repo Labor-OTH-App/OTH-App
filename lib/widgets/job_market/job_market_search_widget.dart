@@ -139,9 +139,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               Container(
                 child: Align(
                   alignment: Alignment.topCenter,
-                  child: Icon(
-                    Icons.business_center,
-                    size: 26,
+                  child: ImageIcon(
+                    AssetImage("assets/icons/job_market/aktentasche-arbeiten.png"),
+                    size: 24,
                   ),
                 ),
               ),
@@ -251,9 +251,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           Container(
             child: Align(
               alignment: Alignment.topCenter,
-              child: Icon(
-                Icons.location_on,
-                size: 26,
+              child: ImageIcon(
+                AssetImage("assets/icons/job_market/platzhalter-zuordnen.png"),
+                size: 24,
               ),
             ),
           ),
@@ -284,7 +284,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                         EdgeInsets.only(top: 12.0, bottom: 10.0, left: 4.0),
                     child: SizedBox(
                       height: 30,
-                      width: 110,
+                      width: 115,
                       child: FlatButton(
                         color: Colors.black,
                         child: Row(
@@ -295,11 +295,15 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                               style: TextStyle(
                                   fontSize: 16.0, color: Colors.white),
                             ),
-                            Icon(
-                              Icons.hourglass_full,
-                              color: Colors.white,
-                              size: 17,
-                            )
+
+                            Padding(
+                              padding: const EdgeInsets.only(left: 6.0),
+                              child: ImageIcon(
+                                AssetImage("assets/icons/job_market/lupe-suchen.png"),
+                                color: Colors.white,
+                                size: 17,
+                              ),
+                            ),
                           ],
                         ),
                         shape: OutlineInputBorder(
