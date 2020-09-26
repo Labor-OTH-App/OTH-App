@@ -289,7 +289,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/office_desk.png",
-                              "RAUMSSUCHE",
+                              "LERNRAUMSUCHE",
                               () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
                             ),
                             _buildNavButton(

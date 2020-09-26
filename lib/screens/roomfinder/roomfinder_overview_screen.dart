@@ -8,8 +8,10 @@ import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
+import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
+import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
@@ -23,6 +25,9 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 }
 
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
+  // PDF Url for the campus plan
+  static const String campusPlanUrl = "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
+
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = new List<Building>();
   List<Building>_searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
@@ -46,7 +51,20 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("RAUMSUCHE"), centerTitle: true),
+      appBar: AppBar(
+        title: Text("LERNRAUMSUCHE"),
+        actions: <Widget>[
+          IconButton(
+            icon: Icon(Icons.map),
+            onPressed: () => Navigator.pushNamed(
+              context,
+              ShowPdfFromUrlScreen.routeName,
+              arguments: PdfScreenArguments(title: "Campusplan", pdfUrl: campusPlanUrl, errorMessage: "Ups, der Campusplan konnte nicht geladen werden. Bist du mit dem Internet verbunden?"),
+            ),
+          )
+        ],
+        centerTitle: true,
+      ),
       body: BlocBuilder(
         bloc: BlocProvider.of<MetaDataBloc>(context),
         builder: (BuildContext context, MetaDataState state) {
@@ -155,41 +173,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       itemCount: _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
       itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
         _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
-
       ),
     );
-    //_freeRoomsItems[index].rooms = _groupedRooms(_freeRoomsItems[index]);
   }
-
-
-  /*List<Room> _groupedRooms(FreeRooms freeRooms) {
-    List<Room> groupedFreeRooms = new List<Room>(); //all rooms from one faculty grouped by roomName
-    Map<String, List<Room>> mappedRooms = {};
-    Room curRoom = null;
-
-    for (Room room in freeRooms.rooms) {
-      //mapping per room name
-      if (mappedRooms.containsKey(room.name)) {
-        mappedRooms[room.name].add(room);
-      } else {
-        List<Room> curRoomList = new List<Room>();
-        curRoomList.add(room);
-        mappedRooms[room.name] = curRoomList;
-      }
-    }
-    //add to groupedRooms distinct rooms but with timesList
-    for (var entry in mappedRooms.entries) {
-      curRoom = entry.value[0]; //first value as room
-      curRoom.timesList.clear();
-      if (entry.value.length >= 1) {
-        //key has more than one room
-        for (int v = 0; v < entry.value.length; v++) {
-          curRoom.timesList.add(entry.value[v].times); //add all times of a room
-        }
-      }
-      groupedFreeRooms.add(curRoom);
-    };
-    return groupedFreeRooms;
-  }
-  */
 }

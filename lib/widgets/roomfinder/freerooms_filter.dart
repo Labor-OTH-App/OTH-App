@@ -389,7 +389,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return showTimePicker(
       context: context,
       initialTime: initialTime,
-
       builder: (BuildContext context, Widget child) {
         return Theme(
           data: ThemeData.dark(),
