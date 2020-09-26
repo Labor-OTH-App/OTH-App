@@ -385,20 +385,26 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       });
   }
 
+  Future<TimeOfDay> _pickTime(BuildContext context, TimeOfDay initialTime) async {
+    return showTimePicker(
+      context: context,
+      initialTime: initialTime,
+
+      builder: (BuildContext context, Widget child) {
+        return Theme(
+          data: ThemeData.dark(),
+          child: MediaQuery(
+            data:
+            MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+            child: child,
+          ),
+        );
+      }
+    );
+  }
+
   Future<void> _selectStartTime(BuildContext context) async {
-    final TimeOfDay time = await showTimePicker(
-        context: context,
-        initialTime: selectedStartTime,
-        builder: (BuildContext context, Widget child) {
-          return Theme(
-            data: ThemeData.dark(),
-            child: MediaQuery(
-              data:
-                  MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-              child: child,
-            ),
-          );
-        });
+    final TimeOfDay time = await _pickTime(context, selectedStartTime);
     if (time != null)
       setState(() {
         selectedStartTime = time;
@@ -407,19 +413,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Future<void> _selectEndTime(BuildContext context) async {
-    final TimeOfDay time = await showTimePicker(
-        context: context,
-        initialTime: selectedEndTime,
-        builder: (BuildContext context, Widget child) {
-          return Theme(
-            data: ThemeData.dark(),
-            child: MediaQuery(
-              data:
-                  MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-              child: child,
-            ),
-          );
-        });
+    final TimeOfDay time = await _pickTime(context, selectedEndTime);
     if (time != null)
       setState(() {
         selectedEndTime = time;
