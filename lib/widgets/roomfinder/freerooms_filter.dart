@@ -38,6 +38,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   String buildingLetter;
 
+  static const int openingHour = 8;
+  static const int closingHour = 20;
 
   @override
   Widget build(BuildContext context) {
@@ -390,20 +392,49 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Future<TimeOfDay> _pickTime(BuildContext context, TimeOfDay initialTime) async {
-    return showTimePicker(
-      context: context,
-      initialTime: initialTime,
-      builder: (BuildContext context, Widget child) {
-        return Theme(
-          data: ThemeData.dark(),
-          child: MediaQuery(
-            data:
-            MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-            child: child,
-          ),
+    TimeOfDay value;
+    while (true) {
+      value = await showTimePicker(
+        context: context,
+        initialTime: initialTime,
+        builder: (BuildContext context, Widget child) {
+          return Theme(
+            data: ThemeData.dark(),
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+              child: child,
+            ),
+          );
+        }
+      );
+
+      if (value.hour >= openingHour && value.hour < closingHour) {
+        break;
+      }
+      else {
+        await showDialog(
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title: Text("Fehler"),
+              content: Container(
+                height: MediaQuery.of(context).size.height * 0.21,
+                width:  MediaQuery.of(context).size.width * 0.25,
+                child: Text("Bitte wähle eine Zeit zwischen 8 und 20 Uhr!"),
+              ),
+              actions: [
+              FlatButton(
+                child: Text("OK"),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              ],
+            );
+          }
         );
       }
-    );
+    }
+
+    return value;
   }
 
   Future<void> _selectStartTime(BuildContext context) async {
