@@ -68,11 +68,12 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               ),
               Spacer(),
               Row(
-                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
                   _buildFilterButton(text: "Suchen", icon: Icon(Icons.search, size: 20, color: Colors.white), onTap: _getSearchedRooms,),
-                  SizedBox(width: 5),
-                  _buildFilterButton(text: "Löschen", icon: Icon(Icons.delete, size: 20, color: Colors.white), onTap: _resetFilter,),
+                  Spacer(),
+                  _deleteButton(),
+                  //_buildFilterButton(text: "Löschen", icon: Icon(Icons.delete, size: 20, color: Colors.white), onTap: _resetFilter,),
                 ],
               ),
             ],
@@ -346,7 +347,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
-        width: queryData.size.width * 0.32,
+        width: queryData.size.width * 0.30,
         height: 30,
         decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
         child: Row(
@@ -365,6 +366,19 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _deleteButton(){
+    return GestureDetector(
+      onTap: () => _resetFilter(),
+      child: Container(
+        width: 30,
+        height: 30,
+        decoration: BoxDecoration(color: Colors.black,
+            shape: BoxShape.circle),
+        child: Icon(Icons.delete, size: 20, color: Colors.white),
       ),
     );
   }
@@ -416,15 +430,22 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           context: context,
           builder: (context) {
             return AlertDialog(
-              title: Text("Fehler"),
+              title: Row(
+                  children:[
+                    Icon(Icons.error_outline, color: const Color(0xFFD13D3D)),
+                    Text('  Fehler', style: TextStyle(
+                      color: const Color(0xFFD13D3D)
+                    ))
+                  ]
+              ),
               content: Container(
-                height: MediaQuery.of(context).size.height * 0.21,
-                width:  MediaQuery.of(context).size.width * 0.25,
+                height: MediaQuery.of(context).size.height * 0.05,
+                width:  MediaQuery.of(context).size.width * 0.30,
                 child: Text("Bitte wähle eine Zeit zwischen 8 und 20 Uhr!"),
               ),
               actions: [
               FlatButton(
-                child: Text("OK"),
+                child: Text("OK", style: TextStyle(fontSize: 15 , color: Colors.black87),),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               ],
@@ -484,5 +505,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       multiSelectedEqKey = Set();
       multiSelectedRoomTypeKey = Set();
     });
+    _getSearchedRooms();
   }
 }

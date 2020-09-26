@@ -59,7 +59,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
             onPressed: () => Navigator.pushNamed(
               context,
               ShowPdfFromUrlScreen.routeName,
-              arguments: PdfScreenArguments(title: "Campusplan", pdfUrl: campusPlanUrl, errorMessage: "Ups, der Campusplan konnte nicht geladen werden. Bist du mit dem Internet verbunden?"),
+              arguments: PdfScreenArguments(title: "CAMPUSPLAN", pdfUrl: campusPlanUrl, errorMessage: "Ups, der Campusplan konnte nicht geladen werden. Bist du mit dem Internet verbunden?"),
             ),
           )
         ],

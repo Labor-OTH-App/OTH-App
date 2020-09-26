@@ -43,7 +43,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     Row(
                       children: <Widget>[
                         Container(
-                          width: queryData.size.width * 0.22,
+                          width: 90,
                           child: Text(
                             "Raumart: ",
                             style: const TextStyle(
@@ -62,10 +62,10 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                       ],
                     ),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: <Widget>[
                         Container(
-                          height: 30,
-                          width: queryData.size.width * 0.22,
+                          width: 90,
                           child: Text(
                             "Ausstattung:",
                             style: const TextStyle(
