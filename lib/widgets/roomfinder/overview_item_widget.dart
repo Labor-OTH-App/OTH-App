@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
+import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
+import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
   final Building buildings;
@@ -122,14 +124,7 @@ class OverviewItemWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 var plan = buildings.plans[index];
 
-                // Get correct description
-                var description;
-                if (plan.floor < 0)
-                  description = "UG ${plan.floor * (-1)}";
-                else if (plan.floor == 0)
-                  description = "EG";
-                else
-                  description = "OG ${plan.floor}";
+                var description = getFloorDescription(plan.floor);
 
                 // Build UI widget
                 return Row(
@@ -138,7 +133,11 @@ class OverviewItemWidget extends StatelessWidget {
                     Text(description, style: TextStyle(fontSize: 18),),
                     IconButton(
                       icon: Icon(Icons.picture_as_pdf, size: 30, color: Colors.black),
-                      onPressed: () => launchURL(plan.url),
+                      onPressed: () => Navigator.pushNamed(
+                        context,
+                        ShowPdfFromUrlScreen.routeName,
+                        arguments: PdfScreenArguments(title: description, pdfUrl: plan.url, errorMessage: "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
+                      ),
                     )
                   ],
                 );

@@ -18,3 +18,16 @@ String formatTimeOfDay(TimeOfDay time) {
 
   return timeString;
 }
+
+String getFloorDescription(int floor) {
+  String description;
+
+  if (floor < 0)
+    description = "UG ${floor * (-1)}";
+  else if (floor == 0)
+    description = "EG";
+  else
+    description = "OG $floor";
+
+  return description;
+}

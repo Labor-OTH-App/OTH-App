@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
+import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
@@ -133,7 +135,11 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           ),
                           widget.planUrl != null
                             ? GestureDetector(
-                              onTap: () => launchURL(widget.planUrl),
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                ShowPdfFromUrlScreen.routeName,
+                                arguments: PdfScreenArguments(title: "Raumplan", pdfUrl: widget.planUrl, errorMessage: "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
+                              ),
                               child: Icon(Icons.location_on, size: 25, color: Colors.white)
                             )
                             : SizedBox(),
