@@ -38,6 +38,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   String buildingLetter;
 
+
   @override
   Widget build(BuildContext context) {
     queryData = MediaQuery.of(context);
@@ -54,8 +55,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  //_dropDownRoomType(),
-                  //_dropDownEquipment(),
                   _multiSelectRoomType(),
                   _multiSelectEquipment()
                 ],
@@ -67,8 +66,12 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               ),
               Spacer(),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[_searchButton()],
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: <Widget>[
+                  _buildFilterButton(text: "Suchen", icon: Icon(Icons.search, size: 20, color: Colors.white), onTap: _getSearchedRooms,),
+                  SizedBox(width: 5),
+                  _buildFilterButton(text: "Löschen", icon: Icon(Icons.delete, size: 20, color: Colors.white), onTap: _resetFilter,),
+                ],
               ),
             ],
           ),
@@ -337,30 +340,31 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
-  Widget _searchButton() {
+  Widget _buildFilterButton({@required String text, @required Icon icon, @required Function onTap}) {
     return GestureDetector(
-        onTap: () => _getSearchedRooms(),
-        child: Container(
-            width: queryData.size.width * 0.32,
-            height: 30,
-            decoration: BoxDecoration(
-                color: Colors.black, borderRadius: BorderRadius.circular(8)),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(left: 15.0),
-                  child: Text("SUCHEN",
-                      style: TextStyle(color: Colors.white, fontSize: 18.0),
-                      textAlign: TextAlign.left),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 10.0),
-                  child: Icon(Icons.search, size: 20, color: Colors.white),
-                ),
-              ],
-            )));
+      onTap: () => onTap(),
+      child: Container(
+        width: queryData.size.width * 0.32,
+        height: 30,
+        decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+        child: Row(
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.only(left: 15.0),
+              child: Text(text,
+                  style: TextStyle(color: Colors.white, fontSize: 18.0),
+                  textAlign: TextAlign.left),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 10.0),
+              child: icon,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<void> _selectDate(BuildContext context) async {
@@ -431,5 +435,23 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       equipment: multiSelectedEqValues.length > 0 ? multiSelectedEqValues : null,
       roomTypes: multiSelectedRoomTypeValues.length > 0 ? multiSelectedRoomTypeValues : null
     ));
+  }
+
+  void _resetFilter() {
+    setState(() {
+      selectedDate = DateTime.now();
+      _isDateSelected = false;
+      selectedStartTime = TimeOfDay.now();
+      _isStartTimeSelected = false;
+      selectedEndTime = TimeOfDay.now();
+      _isEndTimeSelected = false;
+      multiSelectedEqValues = new List();
+      multiSelectedRoomTypeValues = new List();
+      dropDownRoomTypeValue = null;
+      dropDownEquipmentValue = null;
+      multiItem = List();
+      multiSelectedEqKey = Set();
+      multiSelectedRoomTypeKey = Set();
+    });
   }
 }
