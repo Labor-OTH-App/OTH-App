@@ -366,9 +366,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   Future<void> _selectDate(BuildContext context) async {
     final DateTime date = await showDatePicker(
       context: context,
-      initialDate: selectedDate,
+      initialDate: selectedDate.weekday == 7 ? selectedDate.add(Duration(days: 1)) : selectedDate, // Disables sundays, since OTH is not open then
       firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(new Duration(days: 6)),
+      lastDate: DateTime.now().add(Duration(days: 6)),
+      selectableDayPredicate: (date) => date.weekday == 7 ? false : true,
+      locale: const Locale('de', 'DE'),
       builder: (context, child) {
         return Theme(
           data: ThemeData.dark(), // This will change to light theme.

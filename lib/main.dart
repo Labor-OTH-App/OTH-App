@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
@@ -84,10 +85,7 @@ void main() async {
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
-  ]).then((_) {
-    // initialize date format for the calendar
-    initializeDateFormatting().then((_) => runApp(OthApp()));
-  });
+  ]).then((_) => runApp(OthApp()));
 }
 
 class OthApp extends StatelessWidget {
@@ -109,6 +107,10 @@ class OthApp extends StatelessWidget {
           canvasColor: Color(0xffE0E0E0),
         ),
         home: HomeScreen(),
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        supportedLocales: [
+          const Locale('de', 'DE'),
+        ],
         onGenerateRoute: (settings) {
           final arguments = settings.arguments;
           switch (settings.name) {
