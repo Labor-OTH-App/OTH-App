@@ -7,6 +7,8 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_filter.dart';
+import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
 import 'package:oth_app/widgets/job_market/job_market_search_widget.dart';
@@ -21,6 +23,20 @@ class JobMarketScreen extends StatefulWidget {
 
 class _JobMarketScreenState extends State<JobMarketScreen> {
   Completer<void> _refreshCompleter;
+
+  JobFilterOptions _filterOptions;
+  JobFilter _selectedFilter;
+
+  _JobMarketScreenState(){
+    if(_filterOptions==null)
+      _filterOptions = new JobFilterOptions(
+          industries: [],
+          jobTypes: [],
+          countries: [],
+          companies: []);
+    if(_selectedFilter==null)
+      _selectedFilter=new JobFilter(industry: null, jobType: null, country: null, company: null);
+  }
 
   @override
   void initState() {
@@ -41,7 +57,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       body: new Column(
         children: <Widget>[
           Container(
-            child: JobMarketSearchWidget(),
+            child: JobMarketSearchWidget(filterOptions: _filterOptions, selectedFilter: _selectedFilter,),
           ),
           Expanded(
             child: new RefreshIndicator(
@@ -63,6 +79,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     } else if (state is JobMarketLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
+
+      _filterOptions = state.jobFilter;
+      _selectedFilter = state.selectedFilter;
+
       return _getLoadedContent(state.jobItems);
     } else if (state is JobMarketFailed) {
       return _getErrorContent();
@@ -109,4 +129,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       itemBuilder: (BuildContext context, int index) => JobItemWidget(jobItems[index]),
     );
   }
+
 }
+
+

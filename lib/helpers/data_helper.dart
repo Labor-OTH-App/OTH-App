@@ -25,4 +25,5 @@ class DataHelper {
   static void _initJobMarket(BuildContext context) {
     BlocProvider.of<JobMarketBloc>(context).add(InitJobMarket());
   }
+
 }
