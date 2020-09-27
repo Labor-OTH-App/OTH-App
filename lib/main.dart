@@ -1,10 +1,16 @@
 import 'dart:convert';
 
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
+import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
@@ -13,7 +19,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/providers/config.dart';
@@ -82,78 +87,72 @@ void main() async {
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
-  ]).then((_) {
-    // initialize date format for the calendar
-    initializeDateFormatting().then((_) => runApp(OthApp()));
-  });
+  ]).then((_) => runApp(OthApp()));
 }
 
 class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<DataBloc>(
-      create: (context) => DataBloc(),
-      child: BlocProvider<CalendarBloc>(
-        create: (context) => CalendarBloc(),
-        child: BlocProvider<JobMarketBloc>(
-          create: (context) => JobMarketBloc(),
-          child: MultiProvider(
-            providers: [
-              ChangeNotifierProvider(
-                create: (_) => Config(),
-              ),
-            ],
-            child: MaterialApp(
-              title: "OTH App",
-              theme: ThemeData(
-                primaryColor: Colors.black,
-                accentColor: Color(0xffF2F2F2),
-                canvasColor: Color(0xffE0E0E0),
-              ),
-              home: HomeScreen(),
-              onGenerateRoute: (settings) {
-                final arguments = settings.arguments;
-                switch (settings.name) {
-                  case EventDetailScreen.routeName:
-                    if (arguments is Event) {
-                      return MaterialPageRoute(
-                        builder: (context) {
-                          return EventDetailScreen(
-                            event: arguments,
-                          );
-                        },
-                      );
-                    } else {
-                      // TODO: throw error
-                      return null;
-                    }
-                    break;
-                  default:
-                    return null;
-                }
-              },
-              routes: {
-                HomeScreen.routeName: (ctx) => HomeScreen(),
-                CalendarOverviewScreen.routeName: (ctx) =>
-                    CalendarOverviewScreen(),
-                MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
-                FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
-                CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
-                DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
-                AcknowledgementsScreen.routeName: (ctx) =>
-                    AcknowledgementsScreen(),
-                SettingsScreen.routeName: (ctx) => SettingsScreen(),
-                RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
-                FeedItemWebviewScreen.routeName: (ctx) =>
-                    FeedItemWebviewScreen(),
-                JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
-                JobMarketFavoritesScreen.routeName: (ctx) =>
-                    JobMarketFavoritesScreen(),
-                ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
-              },
-            ),
-          ),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => Config(),),
+        BlocProvider<DataBloc>(create: (context) => DataBloc()),
+        BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
+        BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
+        BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
+        BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
+      ],
+      child: MaterialApp(
+        title: "OTH App",
+        theme: ThemeData(
+          primaryColor: Colors.black,
+          accentColor: Color(0xffF2F2F2),
+          canvasColor: Color(0xffE0E0E0),
         ),
+        home: HomeScreen(),
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        supportedLocales: [
+          const Locale('de', 'DE'),
+        ],
+        onGenerateRoute: (settings) {
+          final arguments = settings.arguments;
+          switch (settings.name) {
+            case EventDetailScreen.routeName:
+              if (arguments is Event) {
+                return MaterialPageRoute(
+                  builder: (context) {
+                    return EventDetailScreen(
+                      event: arguments,
+                    );
+                  },
+                );
+              }
+              else {
+                // TODO: throw error
+                return null;
+              }
+              break;
+            default:
+              return null;
+          }
+        },
+        routes: {
+          HomeScreen.routeName: (ctx) => HomeScreen(),
+          CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+          MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
+          FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
+          CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+          DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
+          AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
+          SettingsScreen.routeName: (ctx) => SettingsScreen(),
+          RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
+          FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
+          RoomFinderOverviewScreen.routeName: (ctx) => RoomFinderOverviewScreen(),
+          RoomFinderDetailRoomsScreen.routeName: (ctx) => RoomFinderDetailRoomsScreen(),
+          JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
+          JobMarketFavoritesScreen.routeName: (ctx) => JobMarketFavoritesScreen(),
+          ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
+        },
       ),
     );
   }
@@ -233,8 +232,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Card(
             elevation: 4,
             color: Theme.of(context).accentColor,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 10),
               child: Text(
@@ -253,8 +251,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
-      future:
-          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done)
           return !configResultSnapshot.data
@@ -301,11 +298,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                     {} // Navigator.pushNamed(context, TimetableScreen.routeName),
                                 ),
                             _buildNavButton(
-                                "assets/icons/nav_menu/office_desk.png",
-                                "RAUMSSUCHE",
-                                () =>
-                                    {} // Navigator.pushNamed(context, RoomfinderScreen.routeName),
-                                ),
+                              "assets/icons/nav_menu/office_desk.png",
+                              "LERNRAUMSUCHE",
+                              () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
+                            ),
                             _buildNavButton(
                               "assets/icons/nav_menu/work_briefcase.png",
                               "JOBBÖRSE",

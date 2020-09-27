@@ -5,15 +5,25 @@ class APIConfig {
   ///
   static const ApiMode API_MODE = ApiMode.Stg;
 
-  static const String PROD_API_URL = "https://im-vm-031.oth-regensburg.de/";
-  static const String STG_API_URL = "https://im-vm-031-staging.hs-regensburg.de/";
+  static const String PROD_API_URL = "https://im-vm-031.oth-regensburg.de";
+  static const String STG_API_URL = "https://im-vm-031-staging.hs-regensburg.de";
 
   static const String API_VERSION_PATH = "/v1";
 
   ///
   /// Paths for faculty endpoint
   ///
+  static const String UNIVERSITY_PATH = "/university/info";
+
+  ///
+  /// Paths for faculty endpoint
+  ///
   static const String FACULTY_PATH = "/faculty";
+
+  ///
+  /// Paths for roomfinder endpoint
+  ///
+  static const String ROOMFINDER_PATH = "/freerooms";
 
   ///
   /// Paths for event calendar endpoint

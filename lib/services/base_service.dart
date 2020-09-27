@@ -10,7 +10,7 @@ class BaseService {
   factory BaseService() => _singleton;
   static final BaseService _singleton = BaseService._();
 
-  BaseService._() {}
+  BaseService._();
 
   Dio _getDio() {
     Dio dio = Dio();
