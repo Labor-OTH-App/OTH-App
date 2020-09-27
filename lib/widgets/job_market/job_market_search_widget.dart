@@ -229,83 +229,37 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                         child: _textFieldWidget("Land", _countryController),
                       ),
                     ),
-/*                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 10.0, bottom: 8.0),
-                        child: _dropDownButtonWidget("Ort", null, false),
-                      ),
-                    ),*/
                   ],
                 ),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    GestureDetector(
-                      onTap: () => _resetFilter(),
-                      child: Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(
-                            color: Colors.black, shape: BoxShape.circle),
-                        child:
-                            Icon(Icons.delete, size: 20, color: Colors.white),
-                      ),
+                    _buildFilterButton(
+                      text: "LÖSCHEN",
+                      icon: Icon(Icons.delete, size: 20, color: Colors.white),
+                      width: 130,
+                      onPressed: _resetFilter,
                     ),
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                              top: 12.0, bottom: 10.0, left: 4.0, right: 2.0),
-                          child: SizedBox(
-                            height: 30,
-                            width: 115,
-                            child: FlatButton(
-                              color: Colors.black,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    "FINDEN",
-                                    style: TextStyle(
-                                        fontSize: 16.0, color: Colors.white),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 6.0),
-                                    child: ImageIcon(
-                                      AssetImage(
-                                          "assets/icons/job_market/lupe-suchen.png"),
-                                      color: Colors.white,
-                                      size: 17,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              shape: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                      style: BorderStyle.none,
-                                      width: 0.0,
-                                      color: Colors.black),
-                                  borderRadius: new BorderRadius.circular(8.0)),
-                              onPressed: () {
-                                BlocProvider.of<JobMarketBloc>(context)
-                                    .add(UpdateJobMarket(
-                                  text: _jobTitleController.text,
-                                  type: selectedFilter.jobType == null
-                                      ? null
-                                      : [selectedFilter.jobType.id],
-                                  faculty: selectedFilter.faculty == null
-                                      ? ""
-                                      : selectedFilter.faculty.identifier,
-                                  industry: selectedFilter.industry == null
-                                      ? null
-                                      : [selectedFilter.industry.id],
-                                  country: _countryController.text,
-                                ));
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
+                    _buildFilterButton(
+                      text: "FINDEN",
+                      icon:  ImageIcon(AssetImage("assets/icons/job_market/lupe-suchen.png"), color: Colors.white, size: 17),
+                      width: 115,
+                      onPressed: () {
+                        BlocProvider.of<JobMarketBloc>(context)
+                            .add(UpdateJobMarket(
+                          text: _jobTitleController.text,
+                          type: selectedFilter.jobType == null
+                              ? null
+                              : [selectedFilter.jobType.id],
+                          faculty: selectedFilter.faculty == null
+                              ? ""
+                              : selectedFilter.faculty.identifier,
+                          industry: selectedFilter.industry == null
+                              ? null
+                              : [selectedFilter.industry.id],
+                          country: _countryController.text,
+                        ));
+                      },
                     ),
                   ],
                 ),
@@ -317,81 +271,38 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     );
   }
 
-  /*Widget _buildDateSpecificFilterMask() {
-    return Padding(
-      padding: EdgeInsets.only(top: 20.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Container(
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: Icon(
-                Icons.calendar_today,
-                size: 26,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(left: 10.0),
-                  child: _dropDownButtonWidget("Eintragsdatum", null, false),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }*/
-
-  /*Widget _dropDownButtonWidget(
-      String hintText, List<String> items, bool isExpanded) {
-    return Container(
-      height: 30,
-      decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: const BorderRadius.all(Radius.circular(8))),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-            underline: null,
-            value: lastSelected == null ? null : lastSelected,
-            onChanged: (String Value) {
-              setState(() {
-                lastSelected = Value;
-              });
-            },
-            hint: Text(
-              hintText,
-              style: TextStyle(
-                fontSize: 15.0,
-              ),
-            ),
-            icon: Icon(
-              Icons.expand_more,
+  Widget _buildFilterButton({@required String text, @required Widget icon, @required Function onPressed, @required double width}) {
+    return Expanded(
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Padding(
+          padding: EdgeInsets.only(top: 12.0, bottom: 10.0, left: 4.0, right: 2.0),
+          child: SizedBox(
+            height: 30,
+            width: width,
+            child: FlatButton(
               color: Colors.black,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(text, style: TextStyle(fontSize: 16.0, color: Colors.white)),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 6.0),
+                    child: icon,
+                  ),
+                ],
+              ),
+              shape: OutlineInputBorder(
+                borderSide: BorderSide(style: BorderStyle.none, width: 0.0, color: Colors.black),
+                borderRadius: new BorderRadius.circular(8.0),
+              ),
+              onPressed: onPressed
             ),
-            iconSize: 28,
-            isExpanded: isExpanded,
-            items: items.map((String item) {
-              return DropdownMenuItem<String>(
-                value: item,
-                child: Text(
-                  item,
-                  style: TextStyle(color: Colors.black),
-                ),
-              );
-            }).toList(),
           ),
         ),
       ),
     );
-  }*/
+  }
 
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
     return Container(
