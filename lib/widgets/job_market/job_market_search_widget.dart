@@ -237,54 +237,77 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     ),*/
                   ],
                 ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Padding(
-                    padding:
-                        EdgeInsets.only(top: 12.0, bottom: 10.0, left: 4.0),
-                    child: SizedBox(
-                      height: 30,
-                      width: 115,
-                      child: FlatButton(
-                        color: Colors.black,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              "FINDEN",
-                              style: TextStyle(
-                                  fontSize: 16.0, color: Colors.white),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 6.0),
-                              child: ImageIcon(
-                                AssetImage(
-                                    "assets/icons/job_market/lupe-suchen.png"),
-                                color: Colors.white,
-                                size: 17,
-                              ),
-                            ),
-                          ],
-                        ),
-                        shape: OutlineInputBorder(
-                            borderSide: BorderSide(
-                                style: BorderStyle.none,
-                                width: 0.0,
-                                color: Colors.black),
-                            borderRadius: new BorderRadius.circular(8.0)),
-                        onPressed: () {
-                          BlocProvider.of<JobMarketBloc>(context)
-                              .add(UpdateJobMarket(
-                            text: _jobTitleController.text,
-                            type: selectedFilter.jobType == null ? null : [selectedFilter.jobType.id],
-                            faculty: selectedFilter.faculty == null ? "" : selectedFilter.faculty.identifier,
-                            industry: selectedFilter.industry == null ? null : [selectedFilter.industry.id],
-                            country: _countryController.text,
-                          ));
-                        },
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () => _resetFilter(),
+                      child: Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                            color: Colors.black, shape: BoxShape.circle),
+                        child:
+                            Icon(Icons.delete, size: 20, color: Colors.white),
                       ),
                     ),
-                  ),
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                              top: 12.0, bottom: 10.0, left: 4.0, right: 2.0),
+                          child: SizedBox(
+                            height: 30,
+                            width: 115,
+                            child: FlatButton(
+                              color: Colors.black,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    "FINDEN",
+                                    style: TextStyle(
+                                        fontSize: 16.0, color: Colors.white),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 6.0),
+                                    child: ImageIcon(
+                                      AssetImage(
+                                          "assets/icons/job_market/lupe-suchen.png"),
+                                      color: Colors.white,
+                                      size: 17,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              shape: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      style: BorderStyle.none,
+                                      width: 0.0,
+                                      color: Colors.black),
+                                  borderRadius: new BorderRadius.circular(8.0)),
+                              onPressed: () {
+                                BlocProvider.of<JobMarketBloc>(context)
+                                    .add(UpdateJobMarket(
+                                  text: _jobTitleController.text,
+                                  type: selectedFilter.jobType == null
+                                      ? null
+                                      : [selectedFilter.jobType.id],
+                                  faculty: selectedFilter.faculty == null
+                                      ? ""
+                                      : selectedFilter.faculty.identifier,
+                                  industry: selectedFilter.industry == null
+                                      ? null
+                                      : [selectedFilter.industry.id],
+                                  country: _countryController.text,
+                                ));
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -540,5 +563,19 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         ),
       ),
     );
+  }
+
+  _resetFilter() {
+    setState(() {
+      selectedFilter = new JobFilter(
+        industry: null,
+        jobType: null,
+        country: null,
+        company: null,
+        faculty: null,
+      );
+      _countryController.text="";
+      _jobTitleController.text="";
+    });
   }
 }
