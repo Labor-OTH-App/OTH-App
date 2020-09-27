@@ -1,0 +1,205 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:oth_app/models/pdf_screen_arguments.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
+import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+
+class RoomItemWidget extends StatefulWidget {
+  final List<Equipment> equipments;
+  final Room room;
+  final String planUrl;
+  
+  RoomItemWidget(this.room, this.equipments, this.planUrl);
+
+  @override
+  _RoomItemWidgetState createState() => _RoomItemWidgetState();
+}
+
+class _RoomItemWidgetState extends State<RoomItemWidget> {
+  List<String> eqItems = List<String>();
+  MediaQueryData queryData;
+
+  @override
+  Widget build(BuildContext context) {
+    queryData = MediaQuery.of(context);
+
+    return Stack(
+      children: <Widget>[
+        // Card with description/content
+        Padding(
+          padding: const EdgeInsets.only(top: 35.0, left: 10.0, right: 10.0),
+          child: Container(
+            width: MediaQuery.of(context).size.width,
+            child: Card(
+              elevation: 5,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 20.0, left: 10.0),
+                child: Column(
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Container(
+                          width: 90,
+                          child: Text(
+                            "Raumart: ",
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          widget.room.type,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            color: Colors.black87,
+                          ),
+                        )
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: <Widget>[
+                        Container(
+                          width: 90,
+                          child: Text(
+                            "Ausstattung:",
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ),
+                        Flexible(
+                            flex: 3, //only 3 rows of eq possible
+                            child: Container(
+                                child: Text(_eqItems(),
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.black87,
+                                    )))),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 5, right: 10.0, bottom: 10.0),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        children: <Widget>[
+                          Spacer(),
+                          Expanded(child: _timesOfRooms())
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        // show title of feed
+        Padding(
+          padding: const EdgeInsets.only(top: 5.5, left: 10.0, right: 10.0),
+          child: Container(
+            width: MediaQuery.of(context).size.width,
+            height: 50,
+            child: Card(
+              elevation: 5,
+              color: Theme.of(context).primaryColor,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+              ),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                child: InkWell(
+                  //onTap: () => _openFeedItem(context),
+                  child: Column(
+                    children: <Widget>[
+                      Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: <Widget>[
+                          Text(
+                            widget.room.name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontSize: 20,
+                                letterSpacing: 1.2,
+                                color: Colors.white),
+                          ),
+                          widget.planUrl != null
+                            ? GestureDetector(
+                              onTap: () => Navigator.pushNamed(
+                                context,
+                                ShowPdfFromUrlScreen.routeName,
+                                arguments: PdfScreenArguments(title: "Raumplan", pdfUrl: widget.planUrl, errorMessage: "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
+                              ),
+                              child: Icon(Icons.location_on, size: 25, color: Colors.white)
+                            )
+                            : SizedBox(),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _timesOfRooms() {
+    //todo
+    if(widget.room.times.length==0 || widget.room.times == null){
+      return Text("Frei");
+    }
+    else { //if(widget.room.times.length>=1)
+      return ListView.builder(
+        primary: false,
+        shrinkWrap: true,
+        itemCount: widget.room.times.length,
+        itemBuilder: (BuildContext context, int index) {
+          return Text(
+            "FREI AB " +
+                (widget.room.times[index].start=="start"? "jetzt": widget.room.times[index].start)
+              +
+                (widget.room.times[index].end == "end"? "":  " - " + widget.room.times[index].end),
+            textAlign: TextAlign.right,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+                fontSize: 17,
+                color: Colors.black,
+                fontWeight: FontWeight.normal),
+          );
+        },
+      );
+    }
+  }
+
+  String _eqItems() {
+    int count = 0;
+    if (eqItems != null) {
+      eqItems.clear();
+    }
+
+    for (int eqId in widget.room.equipmentIds) {
+      if (count <= 6) {
+        // Match the current eqId given in room.equipmentIds with the actual equipment
+        Equipment eq = widget.equipments.firstWhere((equipment) => equipment.id == eqId, orElse: () => null);
+        
+        eqItems.add(eq.name.toString());
+        count++;
+      } else {
+        break;
+      }
+    }
+    return eqItems.length > 0 ? eqItems.join(", ") : "Keine";
+  }
+}
