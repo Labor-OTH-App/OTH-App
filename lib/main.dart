@@ -31,7 +31,7 @@ import 'package:oth_app/screens/settings/copyright_screen.dart';
 import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:oth_app/screens//first_config_screen.dart';
+import 'package:oth_app/screens/first_config_screen.dart';
 
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =

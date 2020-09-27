@@ -23,6 +23,5 @@ class MetaData {
     this.buildingLetters = roomFinderFilterData["buildings"].cast<String>();
     this.equipments = roomFinderFilterData["equipment"].map<Equipment>((equipment) => Equipment.fromJson(equipment)).toList();
     this.roomTypes = roomFinderFilterData["roomTypes"].cast<String>();
-    print("");
   }
 }

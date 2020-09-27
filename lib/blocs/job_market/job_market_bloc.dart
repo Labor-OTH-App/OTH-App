@@ -1,46 +1,33 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
-import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
-import 'package:oth_app/data/job_market/job_market_selected_filter_store.dart';
-
-import 'package:oth_app/models/job_market/job_Item.dart';
-import 'package:oth_app/models/job_market/job_filter.dart';
-import 'package:oth_app/models/job_market/job_filter_options.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
-import 'package:oth_app/repositories/job_market_repository.dart';
 
 import 'job_market_event.dart';
 import 'job_market_state.dart';
+import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_filter.dart';
+import 'package:oth_app/repositories/job_market_repository.dart';
+import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
+import 'package:oth_app/data/job_market/job_market_selected_filter_store.dart';
+
 
 class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   JobMarketRepository _jobMarketRepository;
   JobMarketFavoriteJobsStore _jobMarketFavoriteJobsStore;
   JobMarketSelectedFilterStore _jobMarketSelectedFilterStore;
-  FacultyStore _facultyStore;
 
   // In memory version of the data
   List<JobItem> _loadedJobItems;
   List<JobItem> _favouriteJobItems;
-  JobFilterOptions _jobFilterOptions;
   JobFilter _selectedJobFilter;
 
   JobMarketBloc() {
     _jobMarketRepository = JobMarketRepository.instance;
     _jobMarketFavoriteJobsStore = JobMarketFavoriteJobsStore.instance;
     _jobMarketSelectedFilterStore = JobMarketSelectedFilterStore.instance;
-    _facultyStore = FacultyStore.instance;
 
 
     _loadedJobItems = [];
     _favouriteJobItems = [];
-    _jobFilterOptions = JobFilterOptions(
-      industries: [],
-      companies: [],
-      countries: [],
-      jobTypes: [],
-      faculties: [],
-    );
     _selectedJobFilter = JobFilter(
       faculty: null,
       company: null,
@@ -61,10 +48,6 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
         // Loading the data stored on the device
         this._favouriteJobItems = await _loadFavoriteJobItems();
         this._selectedJobFilter = await _loadSelectedFilter();
-
-        var filter = await _getJobFilter();
-        if(filter != null)
-          this._jobFilterOptions=filter;
 
         // Loading the data from the backend
         var backendJobItems = await _jobMarketRepository.getJobs();
@@ -98,7 +81,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
         _updateSelectedJobFilter(event.jobFilter);
       }
 
-      yield JobMarketLoaded(this._loadedJobItems, this._favouriteJobItems, this._jobFilterOptions, this._selectedJobFilter);
+      yield JobMarketLoaded(this._loadedJobItems, this._favouriteJobItems, this._selectedJobFilter);
     }
     catch (error, stacktrace) {
       print(error);
@@ -135,19 +118,6 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     
     this._favouriteJobItems = [];
     this._jobMarketFavoriteJobsStore.deleteAll();
-  }
-
-  Future<JobFilterOptions> _getJobFilter() async {
-    List<JobFilterOptions> filterOptions = [];
-    filterOptions.add(await _jobMarketRepository.getJobMarketInformation());
-
-    List<Faculty> faculties = await _facultyStore.getAll();
-
-    if(filterOptions.length>0){
-      filterOptions.first.faculties = faculties;
-      return filterOptions.first;
-    } else
-      return null;
   }
 
   List<JobItem> _markFavoriteJobs(

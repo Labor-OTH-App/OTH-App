@@ -18,14 +18,13 @@ class JobMarketUninitialized extends JobMarketState {
 class JobMarketLoaded extends JobMarketState {
   final List<JobItem> jobItems;
   final List<JobItem> favoriteJobItems;
-  final JobFilterOptions filterOptions;
   final JobFilter selectedFilter;
 
-  JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.filterOptions, this.selectedFilter);
+  JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.selectedFilter);
 
   @override
   String toString() =>
-      'JobMarketLoaded { Data: ${jobItems.toString()} ${filterOptions.toString()} ${favoriteJobItems.toString()} ${selectedFilter.toString()}} ';
+      'JobMarketLoaded { Data: ${jobItems.toString()} ${favoriteJobItems.toString()} ${selectedFilter.toString()}} ';
 }
 
 class JobMarketLoading extends JobMarketState {

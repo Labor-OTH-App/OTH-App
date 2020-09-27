@@ -6,6 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
@@ -24,16 +26,9 @@ class JobMarketScreen extends StatefulWidget {
 class _JobMarketScreenState extends State<JobMarketScreen> {
   Completer<void> _refreshCompleter;
 
-  JobFilterOptions _filterOptions;
   JobFilter _selectedFilter;
 
   _JobMarketScreenState(){
-    if(_filterOptions==null)
-      _filterOptions = new JobFilterOptions(
-          industries: [],
-          jobTypes: [],
-          countries: [],
-          companies: []);
     if(_selectedFilter==null)
       _selectedFilter=new JobFilter(industry: null, jobType: null, country: null, company: null, faculty: null);
   }
@@ -86,8 +81,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     } else if (state is JobMarketLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
-
-      _filterOptions = state.filterOptions;
       _selectedFilter = state.selectedFilter;
 
       return _getLoadedContent(state.jobItems);
@@ -140,22 +133,22 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Widget _jobMarketSearchWidget(){
   return BlocBuilder(
-  bloc: BlocProvider.of<JobMarketBloc>(context),
-  builder: buildFilterOnState,
+    bloc: BlocProvider.of<MetaDataBloc>(context),
+    builder: buildFilterOnState,
   );
 }
 
-  Widget buildFilterOnState(BuildContext context, JobMarketState state) {
-    if (state is JobMarketUninitialized) {
+  Widget buildFilterOnState(BuildContext context, MetaDataState state) {
+    if (state is MetaDataUninitialized) {
       return _getLoadingContent();
-    } else if (state is JobMarketLoading) {
+    }
+    else if (state is MetaDataLoading) {
       return _getLoadingContent();
-    } else if (state is JobMarketLoaded) {
-      _refreshCompleter.complete();
-      _refreshCompleter = Completer();
-
-      return _buildSearchWidget(state.filterOptions, state.selectedFilter);
-    } else if (state is JobMarketFailed) {
+    }
+    else if (state is MetaDataLoaded) {
+      return _buildSearchWidget(state.jobFilterOptions, JobFilter());
+    }
+    else if (state is MetaDataLoadingError) {
       return _getErrorContent();
     }
     return _getErrorContent();
