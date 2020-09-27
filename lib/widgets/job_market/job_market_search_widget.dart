@@ -34,20 +34,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   JobFilterOptions jobFilterOptions;
   JobFilter selectedFilter;
 
-  _JobMarketSearchWidgetState(this.jobFilterOptions, this.selectedFilter) {
-/*    var selected = new JobType(id: 1, identifier: "JobType");
-    jobFilterOptions = new JobFilterOptions(
-        companies: ["Hallo"],
-        industries: [new JobIndustry(id: 0, identifier: "industrie")],
-        countries: ["Country"],
-        jobTypes: [new JobType(id: 0, identifier: "JobTyp"), selected]);
-    selectedFilter = new JobFilter(
-      industry: new JobIndustry(id: 0, identifier: "industrie"),
-      jobType: null,
-      country: "Country",
-      company: "Company",
-    );*/
-  }
+  _JobMarketSearchWidgetState(this.jobFilterOptions, this.selectedFilter);
 
   @override
   void dispose() {
@@ -201,7 +188,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                         child: _facultyDropDownButton(), // Fakultät
                       ),
                       Padding(
-                        padding: EdgeInsets.only(bottom: 8.0),
+                        padding: EdgeInsets.only(),
                         child: _industryDropDownButton(), // Branche
                       ),
                     ],
