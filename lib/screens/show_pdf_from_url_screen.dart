@@ -1,15 +1,14 @@
-import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
+import 'dart:io' show Platform;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'dart:io' show Platform;
+import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
+import 'package:oth_app/models/pdf_screen_arguments.dart';
 
 
-class JobItemDetailPdfScreen extends StatelessWidget {
-  static const routeName = "/job_item_detail_pdf_screen";
+class ShowPdfFromUrlScreen extends StatelessWidget {
+  static const routeName = "/show_pdf_from_url_screen";
 
-  Widget _buildPdfContent(BuildContext context) {
-    String pdfUrl = ModalRoute.of(context).settings.arguments;
-
+  Widget _buildPdfContent(BuildContext context, String pdfUrl, String errorMessage) {
     return FutureBuilder(
       future: PDFDocument.fromURL(pdfUrl),
       builder: (context, snapshot) {
@@ -21,7 +20,7 @@ class JobItemDetailPdfScreen extends StatelessWidget {
             return Center(
               child: Container(
                 width: MediaQuery.of(context).size.width * 0.75,
-                child: Text("Ups, das PDF konnte nicht geladen werden. Unter Umständen hat der Ersteller des Jobs kein PDF hinterlegt.", textAlign: TextAlign.center, style: TextStyle(fontSize: 20),),
+                child: Text(errorMessage, textAlign: TextAlign.center, style: TextStyle(fontSize: 20),),
               ),
             );
           }
@@ -38,11 +37,13 @@ class JobItemDetailPdfScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    PdfScreenArguments arguments = ModalRoute.of(context).settings.arguments;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text("Details"),
+        title: Text(arguments.title),
       ),
-      body: _buildPdfContent(context),
+      body: _buildPdfContent(context, arguments.pdfUrl, arguments.errorMessage),
     );
   }
 }
