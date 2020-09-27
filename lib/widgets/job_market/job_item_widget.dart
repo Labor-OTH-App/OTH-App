@@ -7,14 +7,14 @@ import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 
-
 class JobItemWidget extends StatefulWidget {
   final JobItem jobItem;
 
   JobItemWidget(this.jobItem);
 
   @override
-  _JobItemWidgetState createState() => _JobItemWidgetState(jobItem, jobItem.isFavorite);
+  _JobItemWidgetState createState() =>
+      _JobItemWidgetState(jobItem, jobItem.isFavorite);
 }
 
 class _JobItemWidgetState extends State<JobItemWidget> {
@@ -26,17 +26,18 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer(
-      bloc: BlocProvider.of<JobMarketBloc>(context),
-      listener: (BuildContext context, JobMarketState state) {
-        if (state is JobMarketLoaded) {
-          setState(() {
-            jobItem.isFavorite = state.jobItems.firstWhere((cJobItem) => cJobItem.id == jobItem.id).isFavorite;
-            _isFavourite = jobItem.isFavorite;
-          });
-        }
-      },
-      builder: (BuildContext context, JobMarketState state) =>  _getContent()
-    );
+        bloc: BlocProvider.of<JobMarketBloc>(context),
+        listener: (BuildContext context, JobMarketState state) {
+          if (state is JobMarketLoaded) {
+            setState(() {
+              jobItem.isFavorite = state.jobItems
+                  .firstWhere((cJobItem) => cJobItem.id == jobItem.id)
+                  .isFavorite;
+              _isFavourite = jobItem.isFavorite;
+            });
+          }
+        },
+        builder: (BuildContext context, JobMarketState state) => _getContent());
   }
 
   Widget _getContent() {
@@ -49,10 +50,10 @@ class _JobItemWidgetState extends State<JobItemWidget> {
             context,
             ShowPdfFromUrlScreen.routeName,
             arguments: PdfScreenArguments(
-              pdfUrl: jobItem.url,
-              title: "Details",
-              errorMessage: "Ups, das PDF konnte nicht geladen werden. Unter Umständen hat der Ersteller des Jobs kein PDF hinterlegt."
-            ),
+                pdfUrl: jobItem.url,
+                title: "Details",
+                errorMessage:
+                    "Ups, das PDF konnte nicht geladen werden. Unter Umständen hat der Ersteller des Jobs kein PDF hinterlegt."),
           ),
           child: Card(
             elevation: 5,
@@ -78,7 +79,6 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                 Expanded(
                                   child: Text(
                                     jobItem.title,
-                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                         fontSize: 16,
                                         color: Colors.black,
@@ -91,8 +91,10 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       : Icons.bookmark_border),
                                   iconSize: 30,
                                   onPressed: () async {
-                                    setState(() => this._isFavourite = !_isFavourite);
-                                    BlocProvider.of<JobMarketBloc>(context).add(UpdateFavouriteStatus(jobItem));
+                                    setState(() =>
+                                        this._isFavourite = !_isFavourite);
+                                    BlocProvider.of<JobMarketBloc>(context)
+                                        .add(UpdateFavouriteStatus(jobItem));
                                   },
                                 ),
                               ],
@@ -103,11 +105,12 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                             child: Wrap(
                               children: <Widget>[
                                 const ImageIcon(
-                                  AssetImage("assets/icons/job_market/hotel-mit-drei-etagen.png"),
+                                  AssetImage(
+                                      "assets/icons/job_market/hotel-mit-drei-etagen.png"),
                                   size: 16,
                                 ),
                                 Padding(
-                                  padding: EdgeInsets.only(left: 7.0, top: 1.0),
+                                  padding: EdgeInsets.only(left: 9.0, top: 1.0),
                                   child: Text(
                                     jobItem.company,
                                   ),
