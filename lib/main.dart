@@ -271,26 +271,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ],
                         ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            _buildNavButton(
-                              "assets/icons/nav_menu/graduate_cap.png",
-                              "STUNDENPLAN",
-                              () => {} // Navigator.pushNamed(context, TimetableScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/office_desk.png",
-                              "RAUMSSUCHE",
-                              () => {} // Navigator.pushNamed(context, RoomfinderScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/work_briefcase.png",
-                              "JOBBÖRSE",
-                              () => {} // Navigator.pushNamed(context, JobsearchScreen.routeName),
-                            ),
-                          ],
-                        ),
                       ],
                     ),
                   ),
