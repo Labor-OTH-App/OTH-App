@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:oth_app/models/news_feed/faculty.dart';
+
 JobFilterOptions welcomeFromJson(String str) => JobFilterOptions.fromJson(json.decode(str));
 
 String welcomeToJson(JobFilterOptions data) => json.encode(data.toJson());
@@ -14,12 +16,14 @@ class JobFilterOptions {
     this.jobTypes,
     this.countries,
     this.companies,
+    this.faculties,
   });
 
   List<JobIndustry> industries;
   List<JobType> jobTypes;
   List<String> countries;
   List<String> companies;
+  List<Faculty> faculties;
 
   factory JobFilterOptions.fromJson(Map<String, dynamic> json) => JobFilterOptions(
     industries: List<JobIndustry>.from(json["industries"].map((x) => JobIndustry.fromJson(x))),

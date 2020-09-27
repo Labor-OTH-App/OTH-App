@@ -35,7 +35,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
           countries: [],
           companies: []);
     if(_selectedFilter==null)
-      _selectedFilter=new JobFilter(industry: null, jobType: null, country: null, company: null);
+      _selectedFilter=new JobFilter(industry: null, jobType: null, country: null, company: null, faculty: null);
   }
 
   @override
@@ -57,7 +57,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       body: new Column(
         children: <Widget>[
           Container(
-            child: JobMarketSearchWidget(filterOptions: _filterOptions, selectedFilter: _selectedFilter,),
+            child: _jobMarketSearchWidget(),
+            //JobMarketSearchWidget(filterOptions: _filterOptions, selectedFilter: _selectedFilter,),
           ),
           Expanded(
             child: new RefreshIndicator(
@@ -80,7 +81,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
 
-      _filterOptions = state.jobFilter;
+      _filterOptions = state.filterOptions;
       _selectedFilter = state.selectedFilter;
 
       return _getLoadedContent(state.jobItems);
@@ -130,6 +131,33 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     );
   }
 
+
+  Widget _jobMarketSearchWidget(){
+  return BlocBuilder(
+  bloc: BlocProvider.of<JobMarketBloc>(context),
+  builder: buildFilterOnState,
+  );
+}
+
+  Widget buildFilterOnState(BuildContext context, JobMarketState state) {
+    if (state is JobMarketUninitialized) {
+      return _getLoadingContent();
+    } else if (state is JobMarketLoading) {
+      return _getLoadingContent();
+    } else if (state is JobMarketLoaded) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+
+      return _buildSearchWidget(state.filterOptions, state.selectedFilter);
+    } else if (state is JobMarketFailed) {
+      return _getErrorContent();
+    }
+    return _getErrorContent();
+  }
+
+  Widget _buildSearchWidget(JobFilterOptions filterOptions, JobFilter selectedFilter) {
+    return JobMarketSearchWidget(filterOptions: filterOptions, selectedFilter: selectedFilter);
+  }
 }
 
 

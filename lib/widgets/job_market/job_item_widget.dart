@@ -69,6 +69,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                 Expanded(
                                   child: Text(
                                     jobItem.title,
+                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                         fontSize: 16,
                                         color: Colors.black,

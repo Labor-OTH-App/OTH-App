@@ -3,30 +3,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
-import 'package:oth_app/blocs/job_market/job_market_state.dart';
-import 'package:oth_app/data/job_market/job_market_selected_filter_store.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
-import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class JobMarketSearchWidget extends StatefulWidget {
-
   final JobFilterOptions filterOptions;
   final JobFilter selectedFilter;
 
-  JobMarketSearchWidget({
-    JobFilterOptions filterOptions,
-    JobFilter selectedFilter
-}) : this.filterOptions = filterOptions, this.selectedFilter = selectedFilter;
-
-
+  JobMarketSearchWidget(
+      {JobFilterOptions filterOptions, JobFilter selectedFilter})
+      : this.filterOptions = filterOptions,
+        this.selectedFilter = selectedFilter;
 
   @override
-  _JobMarketSearchWidgetState createState() => _JobMarketSearchWidgetState(filterOptions, selectedFilter);
+  _JobMarketSearchWidgetState createState() =>
+      _JobMarketSearchWidgetState(filterOptions, selectedFilter);
 }
 
 class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
@@ -197,123 +193,16 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             "Stichwort/Jobtitel", _jobTitleController),
                       ),
                       Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: _jobTypeDropDownButton() // Anstellungsart
+                          ),
+                      Padding(
                         padding: EdgeInsets.only(bottom: 8.0),
-                        child:
-                            // _dropDownButtonWidget("Anstellungsart", list, true),
-                            Container(
-                          height: 30,
-                          decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(8))),
-                          child: Padding(
-                            padding:
-                                const EdgeInsets.only(left: 8.0, right: 8.0),
-                            child: DropdownButtonHideUnderline(
-                              child: DropdownButton<JobType>(
-                                underline: null,
-                                value: selectedFilter.jobType,
-                                onChanged: (JobType value) {
-                                  setState(() {
-                                    selectedFilter.jobType= value;
-                                  });
-                                  print(selectedFilter.jobType.identifier);
-                                },
-                                hint: Text(
-                                  "Anstellungsart",
-                                  style: TextStyle(
-                                    fontSize: 15.0,
-                                  ),
-                                ),
-                                icon: Icon(
-                                  Icons.expand_more,
-                                  color: Colors.black,
-                                ),
-                                iconSize: 28,
-                                isExpanded: true,
-                                items: jobFilterOptions.jobTypes
-                                    .map((JobType item) {
-                                  return DropdownMenuItem<JobType>(
-                                    value: item,
-                                    child: Text(
-                                      item.identifier,
-                                      style: TextStyle(color: Colors.black),
-                                    ),
-                                  );
-                                }).toList(),
-                              ),
-                            ),
-                          ),
-                        ),
+                        child: _facultyDropDownButton(), // Fakultät
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.only(right: 4.0),
-                              child: Container(
-                                height: 30,
-                                decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(8))),
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 8.0, right: 8.0),
-                                  child: Consumer<Config>(
-                                    builder: (ctx, config, _) => config
-                                            .faculties.isEmpty
-                                        ? Column(
-                                            children: <Widget>[
-                                              LoadingIndicator(context).get(),
-                                              SizedBox(height: 10),
-                                              Text("Lade Fakultäten..",
-                                                  style:
-                                                      TextStyle(fontSize: 18))
-                                            ],
-                                          )
-                                        : DropdownButtonHideUnderline(
-                                            child: DropdownButton<String>(
-                                              underline: null,
-                                              hint: Text(
-                                                "Fakultät",
-                                                style: TextStyle(
-                                                  fontSize: 15.0,
-                                                ),
-                                              ),
-                                              icon: Icon(
-                                                Icons.expand_more,
-                                                color: Colors.black,
-                                              ),
-                                              iconSize: 28,
-                                              isExpanded: true,
-                                              onChanged: null,
-                                              items: config.faculties
-                                                  .map((faculty) {
-                                                return DropdownMenuItem<String>(
-                                                  value: faculty["id"],
-                                                  child: Text(
-                                                    faculty["name"],
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                );
-                                              }).toList(),
-                                            ),
-                                          ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                                padding: EdgeInsets.only(left: 4.0), child: null
-                                //_dropDownButtonWidget("Branche", null, false),
-                                ),
-                          ),
-                        ],
+                      Padding(
+                        padding: EdgeInsets.only(bottom: 8.0),
+                        child: _industryDropDownButton(), // Branche
                       ),
                     ],
                   ),
@@ -397,12 +286,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 color: Colors.black),
                             borderRadius: new BorderRadius.circular(8.0)),
                         onPressed: () {
-                          setState(() {
-                            BlocProvider.of<JobMarketBloc>(context).add(
-                                UpdateJobMarket(
-                                    text: _jobTitleController.text,
-                                    country: _countryController.text));
-                          });
+                          BlocProvider.of<JobMarketBloc>(context)
+                              .add(UpdateJobMarket(
+                            text: _jobTitleController.text,
+                            type: selectedFilter.jobType == null ? null : [selectedFilter.jobType.id],
+                            faculty: selectedFilter.faculty == null ? "" : selectedFilter.faculty.identifier,
+                            industry: selectedFilter.industry == null ? null : [selectedFilter.industry.id],
+                            country: _countryController.text,
+                          ));
                         },
                       ),
                     ),
@@ -515,6 +406,150 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 width: 0,
                 style: BorderStyle.none,
               )),
+        ),
+      ),
+    );
+  }
+
+  Widget _jobTypeDropDownButton() {
+    return Container(
+      height: 30,
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<JobType>(
+            underline: null,
+            value: selectedFilter.jobType,
+            onChanged: (JobType value) {
+              setState(() {
+                selectedFilter.jobType = value;
+              });
+              BlocProvider.of<JobMarketBloc>(context)
+                  .add((UpdateSelectedJobFilter(selectedFilter)));
+            },
+            hint: Text(
+              "Anstellungsart",
+              style: TextStyle(
+                fontSize: 15.0,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+            icon: Icon(
+              Icons.expand_more,
+              color: Colors.black,
+            ),
+            iconSize: 28,
+            isExpanded: true,
+            items: jobFilterOptions.jobTypes.map((JobType item) {
+              return DropdownMenuItem<JobType>(
+                value: item,
+                child: Text(
+                  item.identifier,
+                  style: TextStyle(color: Colors.black),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _facultyDropDownButton() {
+    return Container(
+      height: 30,
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<Faculty>(
+            underline: null,
+            value: selectedFilter.faculty,
+            onChanged: (Faculty value) {
+              setState(() {
+                selectedFilter.faculty = value;
+              });
+              BlocProvider.of<JobMarketBloc>(context)
+                  .add((UpdateSelectedJobFilter(selectedFilter)));
+            },
+            hint: Text(
+              "Fakultät",
+              style: TextStyle(
+                fontSize: 15.0,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+            icon: Icon(
+              Icons.expand_more,
+              color: Colors.black,
+            ),
+            iconSize: 28,
+            isExpanded: true,
+            items: jobFilterOptions.faculties.map((Faculty item) {
+              return DropdownMenuItem<Faculty>(
+                value: item,
+                child: Text(
+                  item.name,
+                  style: TextStyle(color: Colors.black),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _industryDropDownButton() {
+    return Container(
+      height: 30,
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<JobIndustry>(
+            underline: null,
+            value: selectedFilter.industry,
+            onChanged: (JobIndustry value) {
+              setState(() {
+                selectedFilter.industry = value;
+              });
+              BlocProvider.of<JobMarketBloc>(context)
+                  .add((UpdateSelectedJobFilter(selectedFilter)));
+            },
+            hint: Text(
+              "Branche",
+              style: TextStyle(
+                fontSize: 15.0,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+            icon: Icon(
+              Icons.expand_more,
+              color: Colors.black,
+            ),
+            iconSize: 28,
+            isExpanded: true,
+            items: jobFilterOptions.industries.map((JobIndustry item) {
+              return DropdownMenuItem<JobIndustry>(
+                value: item,
+                child: Text(
+                  item.identifier,
+                  style: TextStyle(color: Colors.black),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              );
+            }).toList(),
+          ),
         ),
       ),
     );
