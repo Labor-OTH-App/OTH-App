@@ -227,19 +227,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    GestureDetector(
-                      onTap: () => _resetFilter(),
-                      child: Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(color: Colors.black,
-                        shape: BoxShape.circle),
-                        child: Icon(Icons.delete, size: 20, color: Colors.white),
-                      ),
-                    ),
                     Expanded(
                       child: Align(
-                        alignment: Alignment.centerRight,
+                        alignment: Alignment.centerLeft,
                         child: Padding(
                           padding: EdgeInsets.only(top: 12.0, bottom: 10.0, left: 4.0, right: 2.0),
                           child: SizedBox(
@@ -280,6 +270,16 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             ),
                           ),
                         ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () => _resetFilter(),
+                      child: Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(color: Colors.black,
+                            shape: BoxShape.circle),
+                        child: Icon(Icons.delete, size: 20, color: Colors.white),
                       ),
                     ),
                   ],
@@ -476,5 +476,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       _countryController.text="";
       _jobTitleController.text="";
     });
+    BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket());
   }
 }
