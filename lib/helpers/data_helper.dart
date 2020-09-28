@@ -4,6 +4,8 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
@@ -16,6 +18,7 @@ class DataHelper {
     _initData(context);
     _initMetaData(context);
     _initCalendar(context);
+    _initTimetable(context);
     _initRoomFinder(context);
     _initJobMarket(context);
   }
@@ -31,6 +34,10 @@ class DataHelper {
 
   static void _initCalendar(BuildContext context) {
     BlocProvider.of<CalendarBloc>(context).add(InitCalendar());
+  }
+
+  static void _initTimetable(BuildContext context) {
+    BlocProvider.of<TimetableBloc>(context).add(InitTimetable());
   }
 
   static void _initJobMarket(BuildContext context) {

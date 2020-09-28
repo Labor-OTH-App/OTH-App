@@ -1,5 +1,15 @@
 import 'dart:convert';
 
+import 'package:oth_app/blocs/data/data_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/helpers/data_helper.dart';
+import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/timetable/add_subject_screen.dart';
+import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
+import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
+import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +24,7 @@ import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -97,10 +108,11 @@ class OthApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => Config(),),
         BlocProvider<DataBloc>(create: (context) => DataBloc()),
+        BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
-        BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
+        BlocProvider<TimetableBloc>(create: (context) => TimetableBloc())
       ],
       child: MaterialApp(
         title: "OTH App",
@@ -152,6 +164,10 @@ class OthApp extends StatelessWidget {
           JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
           JobMarketFavoritesScreen.routeName: (ctx) => JobMarketFavoritesScreen(),
           ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
+          TimetableScreen.routeName: (ctx) => TimetableScreen(),
+          SubjectsOverviewScreen.routeName: (ctx) => SubjectsOverviewScreen(),
+          AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
+          TimetableOccurrenceScreen.routeName: (ctx) => TimetableOccurrenceScreen(),
         },
       ),
     );
@@ -292,11 +308,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             _buildNavButton(
-                                "assets/icons/nav_menu/graduate_cap.png",
-                                "STUNDENPLAN",
-                                () =>
-                                    {} // Navigator.pushNamed(context, TimetableScreen.routeName),
-                                ),
+                              "assets/icons/nav_menu/graduate_cap.png",
+                              "STUNDENPLAN",
+                              () => Navigator.pushNamed(context, TimetableScreen.routeName),
+                            ),
                             _buildNavButton(
                               "assets/icons/nav_menu/office_desk.png",
                               "LERNRAUMSUCHE",
