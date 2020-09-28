@@ -21,7 +21,7 @@ class DataLoaded extends DataState {
 
   @override
   String toString() =>
-      'DataLoaded { Data: ${faculties.toString()}, ${feedItems.toString()}, ${eventCategories.toString()} } ';
+      'DataLoaded { Data: ${faculties.toString()}, ${feedItems.toString()}, ${eventCategories.toString()}} ';
 }
 
 class DataLoading extends DataState {

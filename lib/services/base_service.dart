@@ -49,6 +49,27 @@ class BaseService {
     }
   }
 
+  Future<Response> post(String path, Map<String, dynamic> data, {int requestCount : 0}) async {
+    try {
+      return await _getDio().post(
+        path,
+        data: data
+      );
+    } catch (error, stacktrace) {
+      final parsedError = _parseError(error, stacktrace);
+      if (error is ResponseError) {
+        if (error == ResponseError.Timeout) {
+          if (requestCount > 0) {
+            await Future.delayed(Duration(milliseconds: 50));
+            return post(path, data, requestCount: --requestCount);
+          }
+        }
+      }
+      return Future.error(parsedError);
+    }
+  }
+
+
   dynamic _parseError(error, stacktrace) {
     if (error is DioError) {
       if (error.type == DioErrorType.RESPONSE) {

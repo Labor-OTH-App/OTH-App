@@ -1,25 +1,28 @@
 import 'dart:convert';
 
+import 'package:rxdart/rxdart.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
-import 'package:rxdart/rxdart.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:intl/date_symbol_data_local.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
+import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/mensaplan_screen.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
@@ -28,18 +31,18 @@ import 'package:oth_app/screens/settings/copyright_screen.dart';
 import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:oth_app/screens//first_config_screen.dart';
+import 'package:oth_app/screens/first_config_screen.dart';
 
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-FlutterLocalNotificationsPlugin();
+    FlutterLocalNotificationsPlugin();
 
 // Streams are created so that app can respond to notification-related events since the plugin is initialised in the `main` function
 final BehaviorSubject<ReceivedNotification> didReceiveLocalNotificationSubject =
-BehaviorSubject<ReceivedNotification>();
+    BehaviorSubject<ReceivedNotification>();
 
 final BehaviorSubject<String> selectNotificationSubject =
-BehaviorSubject<String>();
+    BehaviorSubject<String>();
 
 class ReceivedNotification {
   final int id;
@@ -49,14 +52,13 @@ class ReceivedNotification {
 
   ReceivedNotification(
       {@required this.id,
-        @required this.title,
-        @required this.body,
-        @required this.payload});
+      @required this.title,
+      @required this.body,
+      @required this.payload});
 }
 
 // Version 1.0
 void main() async {
-
   WidgetsFlutterBinding.ensureInitialized();
 
   // Android initialization settings of local notifications
@@ -64,22 +66,22 @@ void main() async {
 
   // iOS initialization settings of local notifications
   var initializationSettingsIOS = IOSInitializationSettings(
-      onDidReceiveLocalNotification: (int id, String title, String body, String payload) async {
-        didReceiveLocalNotificationSubject.add(
-            ReceivedNotification(id: id, title: title, body: body, payload: payload)
-        );
-      });
+      onDidReceiveLocalNotification:
+          (int id, String title, String body, String payload) async {
+    didReceiveLocalNotificationSubject.add(ReceivedNotification(
+        id: id, title: title, body: body, payload: payload));
+  });
 
   // initialize the settings
   var initializationSettings = InitializationSettings(
       initializationSettingsAndroid, initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
-        if (payload != null) {
-          debugPrint('notification payload: ' + payload);
-        }
-        selectNotificationSubject.add(payload);
-      });
+    if (payload != null) {
+      debugPrint('notification payload: ' + payload);
+    }
+    selectNotificationSubject.add(payload);
+  });
 
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
@@ -98,6 +100,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
         BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
+        BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
       ],
       child: MaterialApp(
         title: "OTH App",
@@ -146,6 +149,8 @@ class OthApp extends StatelessWidget {
           FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
           RoomFinderOverviewScreen.routeName: (ctx) => RoomFinderOverviewScreen(),
           RoomFinderDetailRoomsScreen.routeName: (ctx) => RoomFinderDetailRoomsScreen(),
+          JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
+          JobMarketFavoritesScreen.routeName: (ctx) => JobMarketFavoritesScreen(),
           ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
         },
       ),
@@ -182,7 +187,9 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Text('Ok'),
               onPressed: () async {
                 Navigator.of(context, rootNavigator: true).pop();
-                await Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: Event.fromJson(json.decode(receivedNotification.payload)));
+                await Navigator.pushNamed(context, EventDetailScreen.routeName,
+                    arguments: Event.fromJson(
+                        json.decode(receivedNotification.payload)));
               },
             )
           ],
@@ -190,7 +197,8 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     });
     selectNotificationSubject.stream.listen((String payload) async {
-      await Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: Event.fromJson(json.decode(payload)));
+      await Navigator.pushNamed(context, EventDetailScreen.routeName,
+          arguments: Event.fromJson(json.decode(payload)));
     });
   }
 
@@ -203,9 +211,7 @@ class _HomeScreenState extends State<HomeScreen> {
             margin: EdgeInsets.only(bottom: 5),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Theme
-                  .of(context)
-                  .accentColor,
+              color: Theme.of(context).accentColor,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black26,
@@ -263,19 +269,22 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             _buildNavButton(
-                             "assets/icons/nav_menu/news.png",
+                              "assets/icons/nav_menu/news.png",
                               "NEUIGKEITEN",
-                              () => Navigator.pushNamed(context, RssFeedScreen.routeName),
+                              () => Navigator.pushNamed(
+                                  context, RssFeedScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/calendar.png",
                               "KALENDER",
-                              () => Navigator.pushNamed(context, CalendarOverviewScreen.routeName),
+                              () => Navigator.pushNamed(
+                                  context, CalendarOverviewScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/mensa.png",
                               "MENSA-PLAN",
-                              () => Navigator.pushNamed(context, MensaOverviewScreen.routeName),
+                              () => Navigator.pushNamed(
+                                  context, MensaOverviewScreen.routeName),
                             ),
                           ],
                         ),
@@ -283,10 +292,11 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             _buildNavButton(
-                              "assets/icons/nav_menu/graduate_cap.png",
-                              "STUNDENPLAN",
-                              () => {} // Navigator.pushNamed(context, TimetableScreen.routeName),
-                            ),
+                                "assets/icons/nav_menu/graduate_cap.png",
+                                "STUNDENPLAN",
+                                () =>
+                                    {} // Navigator.pushNamed(context, TimetableScreen.routeName),
+                                ),
                             _buildNavButton(
                               "assets/icons/nav_menu/office_desk.png",
                               "LERNRAUMSUCHE",
@@ -295,7 +305,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/work_briefcase.png",
                               "JOBBÖRSE",
-                              () => {} // Navigator.pushNamed(context, JobsearchScreen.routeName),
+                              () => Navigator.pushNamed(
+                                  context, JobMarketScreen.routeName),
                             ),
                           ],
                         ),
@@ -303,7 +314,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   floatingActionButton: FloatingActionButton(
-                    child: Icon(Icons.settings, size: 35,),
+                    child: Icon(
+                      Icons.settings,
+                      size: 35,
+                    ),
                     onPressed: () {
                       Navigator.of(context).pushNamed(SettingsScreen.routeName);
                     },

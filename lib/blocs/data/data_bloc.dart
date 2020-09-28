@@ -20,6 +20,8 @@ class DataBloc extends Bloc<DataEvent, DataState> {
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
   CalendarCategoriesStore _eventCategoriesStore;
+//  JobMarketRepository _jobMarketRepository;
+//  JobMarketStore _jobMarketStore;
 
   DataBloc() {
     _facultyRepository = FacultyRepository.instance;
@@ -83,4 +85,5 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     _newsFeedStore.update(feedItems);
     return feedItems;
   }
+
 }

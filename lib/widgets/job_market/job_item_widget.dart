@@ -1,0 +1,152 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
+import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/pdf_screen_arguments.dart';
+import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+
+class JobItemWidget extends StatefulWidget {
+  final JobItem jobItem;
+
+  JobItemWidget(this.jobItem);
+
+  @override
+  _JobItemWidgetState createState() =>
+      _JobItemWidgetState(jobItem, jobItem.isFavorite);
+}
+
+class _JobItemWidgetState extends State<JobItemWidget> {
+  JobItem jobItem;
+  bool _isFavourite;
+
+  _JobItemWidgetState(this.jobItem, this._isFavourite);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer(
+        bloc: BlocProvider.of<JobMarketBloc>(context),
+        listener: (BuildContext context, JobMarketState state) {
+          if (state is JobMarketLoaded) {
+            setState(() {
+              jobItem.isFavorite = state.jobItems
+                  .firstWhere((cJobItem) => cJobItem.id == jobItem.id)
+                  .isFavorite;
+              _isFavourite = jobItem.isFavorite;
+            });
+          }
+        },
+        builder: (BuildContext context, JobMarketState state) => _getContent());
+  }
+
+  Widget _getContent() {
+    return Padding(
+      padding: const EdgeInsets.all(0.0),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
+        child: new GestureDetector(
+          onTap: () => Navigator.pushNamed(
+            context,
+            ShowPdfFromUrlScreen.routeName,
+            arguments: PdfScreenArguments(
+                pdfUrl: jobItem.url,
+                title: "Details",
+                errorMessage:
+                    "Ups, das PDF konnte nicht geladen werden. Unter Umständen hat der Ersteller des Jobs kein PDF hinterlegt."),
+          ),
+          child: Card(
+            elevation: 5,
+            margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
+            shadowColor: Colors.black,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+            child: Column(
+              children: <Widget>[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Padding(
+                            padding: EdgeInsets.only(
+                                left: 10.0, top: 7.0, bottom: 3.0),
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: Text(
+                                    jobItem.title,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.normal),
+                                  ),
+                                ),
+                                IconButton(
+                                  icon: Icon(_isFavourite
+                                      ? Icons.bookmark
+                                      : Icons.bookmark_border),
+                                  iconSize: 30,
+                                  onPressed: () async {
+                                    setState(() =>
+                                        this._isFavourite = !_isFavourite);
+                                    BlocProvider.of<JobMarketBloc>(context)
+                                        .add(UpdateFavouriteStatus(jobItem));
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(left: 9.0),
+                            child: Wrap(
+                              children: <Widget>[
+                                const ImageIcon(
+                                  AssetImage(
+                                      "assets/icons/job_market/hotel-mit-drei-etagen.png"),
+                                  size: 16,
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.only(left: 9.0, top: 1.0),
+                                  child: Text(
+                                    jobItem.company,
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(
+                                left: 7.0, top: 3.0, bottom: 0.0),
+                            child: Wrap(
+                              children: <Widget>[
+                                const Icon(
+                                  Icons.place,
+                                  size: 20,
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                      left: 7.0, top: 2.0, bottom: 8.0),
+                                  child: Text(
+                                    jobItem.country,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
