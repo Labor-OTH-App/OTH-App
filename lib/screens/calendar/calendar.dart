@@ -14,7 +14,7 @@ class Calendar extends StatefulWidget {
 
 class _CalendarState extends State<Calendar> {
 
-  final _months = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
+  final _months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
   final _calendarDayColor = Color.fromRGBO(196, 196, 196, 1);
   final _calendarTodaySelectedDayColor = Color.fromRGBO(80, 80, 80, 1);
 
@@ -82,6 +82,7 @@ class _CalendarState extends State<Calendar> {
   Widget _buildCalendarTitleArrow(IconData arrow) {
     return IconButton(
       icon: Icon(arrow, color: Colors.white,),
+      iconSize: 18.0,
       color: Theme.of(context).primaryColor,
       onPressed: () {
         // get new date depending on the direction
@@ -101,7 +102,7 @@ class _CalendarState extends State<Calendar> {
   Widget _buildCalendarTitleText() {
     return Expanded(
       child: FlatButton(
-        child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: const TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 18, fontWeight: FontWeight.normal),),
+        child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: const TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 16, fontWeight: FontWeight.normal),),
         onPressed: () {
           setState(() {
             _calendarVisible = !_calendarVisible;
@@ -116,6 +117,7 @@ class _CalendarState extends State<Calendar> {
     return Padding(
       padding: EdgeInsets.only(left: 4.0, right: 4.0),
       child: Container(
+        height: 40,
         decoration: BoxDecoration(
             color: Theme.of(context).primaryColor,
             borderRadius: const BorderRadius.all(Radius.circular(8))
@@ -189,7 +191,7 @@ class _CalendarState extends State<Calendar> {
         elevation: 4,
         child: Padding(
           // large padding so it looks like it is placed underneath the title without cutting anything
-          padding: const EdgeInsets.only(top: 52.0),
+          padding: const EdgeInsets.only(top: 45.0),
           child: TableCalendar(
             locale: 'de_DE',
             calendarStyle: CalendarStyle(

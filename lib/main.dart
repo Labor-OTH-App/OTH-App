@@ -19,16 +19,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
-import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/providers/config.dart';
-import 'package:oth_app/helpers/data_helper.dart';
-import 'package:oth_app/models/calendar/event.dart';
-import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
@@ -120,6 +114,7 @@ class OthApp extends StatelessWidget {
           primaryColor: Colors.black,
           accentColor: Color(0xffF2F2F2),
           canvasColor: Color(0xffE0E0E0),
+          fontFamily: 'ABeeZee',
         ),
         home: HomeScreen(),
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -275,7 +270,7 @@ class _HomeScreenState extends State<HomeScreen> {
               : Scaffold(
                   appBar: AppBar(
                     centerTitle: true,
-                    title: Text("OTH App"),
+                    title: Text("OTH APP"),
                   ),
                   body: Center(
                     child: Row(

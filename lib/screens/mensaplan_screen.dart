@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -151,6 +150,7 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
           color: primaryColorOfTheme,
           borderRadius: BorderRadius.all(Radius.circular(8)),
         ),
+        height: 40,
         child: InkWell(
           child: Padding(
             padding: const EdgeInsets.all(2.5),
@@ -162,16 +162,6 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: _getTextStyle(Colors.white, 18),
-                  ),
-                ),
-                Transform.rotate(
-                  angle: 90 * pi / 180,
-                  child: IconButton(
-                    icon: Icon(
-                      Icons.arrow_forward_ios,
-                      color: Colors.white,
-                    ),
-                    onPressed: null,
                   ),
                 ),
               ],
@@ -208,16 +198,13 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
   ///*********************************
 
   Widget createDateNavigationBox() {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 8.0),
-      child: Container(
-        decoration: BoxDecoration(
-            color: primaryColorOfTheme,
-            borderRadius: BorderRadius.all(Radius.circular(8))),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: createWidgetsOfDateNavigationBox(),
-        ),
+    return Container(
+      decoration: BoxDecoration(
+          color: primaryColorOfTheme,
+          borderRadius: BorderRadius.all(Radius.circular(8))),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: createWidgetsOfDateNavigationBox(),
       ),
     );
   }
@@ -286,8 +273,8 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
   String formatDate(String dateString) {
     DateTime dateTime = DateTime.parse(dateString);
     initializeDateFormatting("de", null);
-    // var dateformat = new DateFormat.MEd("de");
-    var dateformat = new DateFormat.MMMMEEEEd("de");
+     var dateformat = new DateFormat.EEEE("de").add_MMMd();
+    //var dateformat = new DateFormat.MMMMEEEEd("de");
     return dateformat.format(dateTime);
   }
 
