@@ -114,6 +114,7 @@ class OthApp extends StatelessWidget {
           primaryColor: Colors.black,
           accentColor: Color(0xffF2F2F2),
           canvasColor: Color(0xffE0E0E0),
+          fontFamily: 'ABeeZee',
         ),
         home: HomeScreen(),
         localizationsDelegates: GlobalMaterialLocalizations.delegates,

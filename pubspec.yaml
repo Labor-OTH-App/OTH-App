@@ -104,6 +104,13 @@ flutter:
     - assets/icons/job_market/lesezeichenband.png
     - assets/icons/job_market/lupe-suchen.png
     - assets/icons/job_market/platzhalter-zuordnen.png
+    - assets/fonts/
+
+  fonts:
+    - family: ABeeZee
+      fonts:
+        - asset: assets/fonts/ABeeZee-Italic.ttf
+        - asset: assets/fonts/ABeeZee-Regular.ttf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
