@@ -111,25 +111,42 @@ class FoodlistHelper {
 
   List<Widget> getFoodGroup(String group, Map<dynamic, List<Food>> foodlist) {
     var widgetList = <Widget>[];
-    widgetList.add(Card(
-        child: Container(
-          child: Text(group,
-            style: TextStyle(
-              color: primaryColorOfTheme,
-              fontSize: 16,
-              fontWeight: FontWeight.normal
-            )
+    widgetList.add(Stack(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
+          child: Container(height: 34, color: Colors.white,),
+        ),
+        Card(
+          elevation: 4,
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Expanded(
+                child: Container(
+                  child: Text(group,
+                    style: TextStyle(
+                      color: primaryColorOfTheme,
+                      fontSize: 16,
+                      fontWeight: FontWeight.normal
+                    )
+                  ),
+                  decoration: BoxDecoration(
+                      color: Color(0xffe3e3e3),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+                ),
+              ),
+            ],
           ),
-          decoration: BoxDecoration(
-              color: Colors.grey,
-              boxShadow: [BoxShadow(blurRadius: 2.0)]
-          ),
-          padding: EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
-        )
+        ),
+      ],
     ));
 
     widgetList.addAll(
       foodlist[group].map((food) => Card(
+        margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
+        elevation: 2.0,
         child: Container(
           decoration: new BoxDecoration(color: Colors.white),
           child: ListTile(
@@ -143,8 +160,7 @@ class FoodlistHelper {
             ),
             subtitle: formatAllergens(food.ingredients.toSet()),
             trailing: getTrailingOfFood(food),
-            contentPadding:
-            EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
           ),
         ),
       ))
