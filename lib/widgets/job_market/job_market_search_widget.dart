@@ -266,6 +266,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                         : [selectedFilter.industry.id],
                                     country: _countryController.text,
                                   ));
+
+                                  // Close the keyboard and the filter mask
+                                  FocusScope.of(context).unfocus();
+                                  setState(() => _isExpanded = false);
                                 },
                             ),
                           ),
