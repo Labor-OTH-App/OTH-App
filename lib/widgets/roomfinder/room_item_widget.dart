@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
@@ -43,7 +44,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     Row(
                       children: <Widget>[
                         Container(
-                          width: 90,
+                          width: 100,
                           child: Text(
                             "Raumart: ",
                             style: const TextStyle(
@@ -65,7 +66,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: <Widget>[
                         Container(
-                          width: 90,
+                          width: 100,
                           child: Text(
                             "Ausstattung:",
                             style: const TextStyle(
@@ -75,24 +76,21 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           ),
                         ),
                         Flexible(
-                            flex: 3, //only 3 rows of eq possible
-                            child: Container(
-                                child: Text(_eqItems(),
-                                    style: const TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.black87,
-                                    )))),
+                          flex: 3, //only 3 rows of eq possible
+                          child: Container(
+                            child: Text(_eqItems(),
+                              style: const TextStyle(
+                                fontSize: 15,
+                                color: Colors.black87,
+                              ),
+                            ),
+                          ),
+                      ),
                       ],
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 5, right: 10.0, bottom: 10.0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: <Widget>[
-                          Spacer(),
-                          Expanded(child: _timesOfRooms())
-                        ],
-                      ),
+                      child: _timesOfRooms(),
                     ),
                   ],
                 ),
@@ -156,9 +154,15 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   }
 
   Widget _timesOfRooms() {
-    //todo
-    if(widget.room.times.length==0 || widget.room.times == null){
-      return Text("Frei");
+    widget.room.times.forEach((element) => print(widget.room.longName + ": " + element.start + " " +  element.end));
+
+    if (widget.room.times[0].start == "start" && widget.room.times[0].end == "end") {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text("FREI", style: TextStyle(fontSize: 17, color: Colors.black)),
+        ],
+      );
     }
     else { //if(widget.room.times.length>=1)
       return ListView.builder(
