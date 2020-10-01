@@ -361,7 +361,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     uuid = Uuid().hashCode;
     var androidPlatformChannelSpecifics = AndroidNotificationDetails(
         'oth_app_channel_id', 'oth_app', 'OTH-App lokale Benachrichtigungen bei Events',
-        importance: Importance.Max, priority: Priority.High, ticker: 'ticker');
+        importance: Importance.Max, priority: Priority.High, ticker: 'ticker', icon: 'notification_icon');
     var iOSPlatformChannelSpecifics = IOSNotificationDetails();
     var platformChannelSpecifics = NotificationDetails(
         androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
