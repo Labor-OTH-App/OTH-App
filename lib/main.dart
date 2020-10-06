@@ -266,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/mensa.png",
-                              "MENSA-PLAN",
+                              "MENSAPLAN",
                               () => Navigator.pushNamed(context, MensaOverviewScreen.routeName),
                             ),
                           ],
