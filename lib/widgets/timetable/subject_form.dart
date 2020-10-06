@@ -43,7 +43,7 @@ class _SubjectFormState extends State<SubjectForm> {
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: hintText == "Informationen" ? const EdgeInsets.only(left: 4.0, top: 8, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: _error ? Colors.red : TEXT_COLOR),
+      hintStyle: TextStyle(color: hintText == "Informationen" ? TEXT_COLOR : _error ? Colors.red : TEXT_COLOR),
     );
   }
 
@@ -206,13 +206,9 @@ class _SubjectFormState extends State<SubjectForm> {
                   height: TEXT_FIELD_HEIGHT * 1.5,
                   decoration: _getBoxDecoration(),
                   child: Row(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 4.0),
-                        child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : TEXT_COLOR),),
-                      ),
-                      _getColors(context),
-                    ],
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: _getColors(context),
                   ),
                 ),
               )
@@ -223,8 +219,13 @@ class _SubjectFormState extends State<SubjectForm> {
     );
   }
 
-  Widget _getColors(BuildContext context) {
-    List<Widget> colorWidgets = [];
+  List<Widget> _getColors(BuildContext context) {
+    List<Widget> colorWidgets = [
+      Padding(
+        padding: const EdgeInsets.only(left: 4.0),
+        child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : TEXT_COLOR),),
+      )
+    ];
     DataBloc dataBloc = BlocProvider.of<DataBloc>(context);
     DataState currentState = dataBloc.state;
     if(currentState is DataLoaded) {
@@ -237,30 +238,28 @@ class _SubjectFormState extends State<SubjectForm> {
         colorWidgets.add(_getColorContainer(c, context));
       }
     }
-    return Row(
-      children: colorWidgets,
-    );
+    return colorWidgets;
   }
 
   Widget _getColorContainer(Color color, BuildContext context) {
-    double size = (MediaQuery.of(context).size.width - 93) / 8;
+    double size;
+    if(color == _selectedColor)
+      size = TEXT_FIELD_HEIGHT - 6;
+    else
+      size = TEXT_FIELD_HEIGHT - 10;
     return InkWell(
       onTap: () => _selectColor(color),
-      child: Container(
-        width: size,
-        height: size,
-        child: Center(
-          child: Container(
-            width: size - 10,
-            height: size - 10,
-            decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.all(Radius.circular((size - 10) / 2)),
-                border: color == _selectedColor ? Border.all(
-                    color: TEXT_COLOR,
-                    width: 2.0
-                ) : const Border()
-            ),
+      child: Center(
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.all(Radius.circular(size / 2)),
+              border: color == _selectedColor ? Border.all(
+                  color: TEXT_COLOR,
+                  width: 2.0
+              ) : const Border()
           ),
         ),
       ),
