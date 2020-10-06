@@ -25,7 +25,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text("News Feed Auswahl"),
+      title: const Text("Kalender Auswahl"),
       content: BlocBuilder(
         bloc: BlocProvider.of<DataBloc>(context),
         builder: (BuildContext context, DataState state) {

@@ -45,7 +45,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         'Wer?\n${widget.event.organizer.name}\n\n\n'
     //'Mehr Infos unter _app deep link_\n'
         'Geteilt über die OTH-App\n'
-        'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
+        'https://play.google.com/store/apps/details?id=oth.oth_app\n'
+        'https://apps.apple.com/de/app/oth-app/id1524480890?l=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
   }
 
   void _setOrganizerDescription() {
