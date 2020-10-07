@@ -38,10 +38,6 @@ class ClearStores {
 
   static Future resetStoresAfterNewVersion() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    print(packageInfo.version);
-    print(packageInfo.buildNumber);
-    print(packageInfo.appName);
-    print(packageInfo.packageName);
     int buildNr = int.parse(packageInfo.buildNumber);
 
     if (await needToClearStores()) {
