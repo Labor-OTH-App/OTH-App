@@ -12,16 +12,16 @@ import 'package:oth_app/models/mensaplan/opening_date.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class MensaOverviewScreen extends StatefulWidget {
-  static const routeName = "/mensaplan";
+class CanteenOverviewScreen extends StatefulWidget {
+  static const routeName = "/canteen";
 
   @override
   State<StatefulWidget> createState() {
-    return _MensaOverviewScreenState();
+    return _CanteenOverviewScreenState();
   }
 }
 
-class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
+class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   final MensaplanHelper _mensaplanHelper = new MensaplanHelper();
   FoodlistHelper _foodlistHelper;
 
@@ -331,6 +331,10 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
                           child: new Text(
                         "Mensaplan (noch) nicht verfügbar",
                       ));
+                    } else if(snapshot.hasError
+                        && snapshot.connectionState == ConnectionState.done
+                        && !snapshot.error.toString().contains("The position and selected date do not match")) {
+                      return _getErrorContent();
                     } else {
                       return getMensaplanLoadingIndicator('Lade Essen...');
                     }
@@ -366,6 +370,13 @@ class _MensaOverviewScreenState extends State<MensaOverviewScreen> {
           Text(text, style: TextStyle(fontSize: 18)),
         ],
       ),
+    );
+  }
+
+  Widget _getErrorContent() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center,),
     );
   }
 }

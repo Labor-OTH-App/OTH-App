@@ -92,7 +92,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center),
     );
   }
 
