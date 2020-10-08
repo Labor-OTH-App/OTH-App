@@ -29,7 +29,7 @@ class FeedItemWidget extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     Html(
-                      padding: const EdgeInsets.all(12.0),
+                      padding: const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 8.0),
                       data: feedItem.description + feedItem.content,
                       linkStyle: const TextStyle(
                         color: Colors.black,

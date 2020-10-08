@@ -18,6 +18,9 @@ class CalendarStore {
       if(event.eventType == 'seriesMaster'){
         // delete all events of master
         await delete(event.eventId);
+      } else if(event.eventType == 'update') {
+        await delete(event.eventId);
+        await _calendarStore.add(await _db, event.toMap());
       } else {
         await _calendarStore.add(await _db, event.toMap());
       }

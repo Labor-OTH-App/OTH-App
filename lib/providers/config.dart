@@ -17,7 +17,8 @@ class Config with ChangeNotifier {
     {'id': 'MB', 'name': 'Maschinenbau'},
     {'id': 'ASG', 'name': 'Angewandte Sozial- und Gesundheitswissenschaften'},
     {'id': 'IM', 'name': 'Informatik und Mathematik'},
-    {'id': 'AL', 'name': 'Alumni'}
+    {'id': 'AL', 'name': 'Alumni'},
+    {'id': 'EXT', 'name': 'Extern'}
   ];
 
   var _selectedFaculty = "";
@@ -46,7 +47,7 @@ class Config with ChangeNotifier {
     List<Faculty> faculties = await FacultyStore.instance.getAll();
     if(faculties.length > 0) {
       for(Faculty f in faculties) {
-        if(f.identifier == _selectedFaculty)
+        if(f.identifier == _selectedFaculty || _selectedFaculty == "EXT")
           f.selectedInFeed = true;
       }
       await FacultyStore.instance.update(faculties, saveFeedSelection: false);
@@ -94,6 +95,10 @@ class Config with ChangeNotifier {
         });
 
         _faculties = parsedData;
+        _faculties.add({
+          "id": "EXT",
+          "name": "Extern"
+        });
       }
       else {
         // An error occurred, setting _faculties do hardcoded default
