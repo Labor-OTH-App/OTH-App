@@ -6,6 +6,8 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/canteen/canteen_screen.dart';
+import 'package:oth_app/screens/first_config/first_config_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
@@ -18,7 +20,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
@@ -35,7 +36,6 @@ import 'package:oth_app/screens/settings/copyright_screen.dart';
 import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:oth_app/screens/first_config_screen.dart';
 
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -145,7 +145,7 @@ class OthApp extends StatelessWidget {
         routes: {
           HomeScreen.routeName: (ctx) => HomeScreen(),
           CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
-          CanteenOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
+          CanteenOverviewScreen.routeName: (ctx) => CanteenOverviewScreen(),
           FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
           CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
           DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
