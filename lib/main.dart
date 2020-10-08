@@ -97,7 +97,7 @@ class OthApp extends StatelessWidget {
             ChangeNotifierProvider(create: (_) => Config(),),
           ],
           child: MaterialApp(
-            title: "OTH App",
+            title: "OTH APP",
             theme: ThemeData(
               primaryColor: Colors.black,
               accentColor: Color(0xffF2F2F2),
