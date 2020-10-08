@@ -420,7 +420,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
         ? Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Text('Die Veranstaltung liegt in der Vergangenheit.\n\nSie können Erinnerungen nur für zukünftige Events setzen.',),
+              Text('Die Veranstaltung liegt in der Vergangenheit.\n\Du kannst Erinnerungen nur für zukünftige Events setzen.',),
             ],
           )
       : SingleChildScrollView(

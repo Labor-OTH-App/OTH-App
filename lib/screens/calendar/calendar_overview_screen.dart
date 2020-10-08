@@ -194,7 +194,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Center(child: Text('KALENDER')),
+      title: Text('KALENDER'),
+      centerTitle: true,
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.search),
