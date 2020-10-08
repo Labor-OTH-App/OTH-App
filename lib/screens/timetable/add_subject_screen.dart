@@ -87,7 +87,23 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
           }
       );
     } else {
-      _validateOccurrences();
+      if(!_validateOccurrences()) {
+        await showDialog(
+            context: context,
+            builder: (BuildContext ctx) {
+              return AlertDialog(
+                title: Text("Fehlende Informationen"),
+                content: Text("Du musst alle markierten Felder ausfüllen."),
+                actions: [
+                  FlatButton(
+                    child: Text("Ok"),
+                    onPressed: () => Navigator.of(context).pop(),
+                  )
+                ],
+              );
+            }
+        );
+      }
     }
   }
 
@@ -237,9 +253,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Widget _getFAB() {
-    return FloatingActionButton.extended(
-      label: Text("Speichern", style: TextStyle(color: Colors.white),),
-      icon: Icon(Icons.save, color: Colors.white,),
+    return FloatingActionButton(
+      child: Icon(Icons.save, color: Colors.white,),
       onPressed: _saveSubject,
       backgroundColor: Theme.of(context).primaryColor,
     );
