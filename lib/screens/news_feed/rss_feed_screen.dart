@@ -47,7 +47,8 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("Neuigkeiten"),
+        title: Text("NEUIGKEITEN"),
+        centerTitle: true,
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.filter_list),
