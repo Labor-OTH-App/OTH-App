@@ -53,7 +53,6 @@ class ClearStores {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     int buildNumber = int.parse(packageInfo.buildNumber);
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.remove("lastBuildNr");
     int lastBuildNr = prefs.getInt("lastBuildNr") ?? 0;
     return ALWAYS_CLEAR_STORES || (buildNumber >= BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES && buildNumber != lastBuildNr);
   }
