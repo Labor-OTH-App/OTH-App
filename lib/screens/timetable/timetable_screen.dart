@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -507,21 +508,32 @@ class _TimetableScreenState extends State<TimetableScreen> {
                                   border: border,
                                   borderRadius: borderRadius
                               ),
-                              child: heights[1] >= 36 ? Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                    child: Align(
-                                      alignment: Alignment.bottomCenter,
-                                      child: Text(subject.shortName,
-                                        style: TextStyle(fontWeight: FontWeight.bold),),
+                              child: heights[1] >= 36 ? Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: Align(
+                                        alignment: Alignment.bottomCenter,
+                                        child: AutoSizeText(subject.shortName,
+                                          style: TextStyle(fontWeight: FontWeight.bold),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          minFontSize: 10,
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: Text(occurrence.room,
-                                      style: TextStyle(fontWeight: FontWeight.w500),),
-                                  ),
-                                ],
+                                    Expanded(
+                                      child: AutoSizeText(occurrence.room,
+                                        style: TextStyle(fontWeight: FontWeight.w500),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        minFontSize: 10,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ) : Container(),
                             ),
                           ),
