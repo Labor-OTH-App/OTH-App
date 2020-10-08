@@ -21,4 +21,8 @@ class DateHelper {
   static String getFormattedHourString(Event event) {
     return event.isAllDay ? 'ganztägig' : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr';
   }
+
+  static String getFormattedDateSpan(DateTime startTime, DateTime endTime) {
+      return DateFormat.yMMMEd("de_DE").format(startTime).toString() + ', ' + '${DateFormat.jm("de_DE").format(startTime).toString()} - ${DateFormat.jm("de_DE").format(endTime).toString()} Uhr';
+  }
 }

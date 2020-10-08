@@ -50,19 +50,19 @@ class FoodlistHelper {
 
     return ingredients
         .map((ingredient) => PopupMenuItem(
-      child: Row(children: <Widget>[
-        Container(
-            margin: EdgeInsets.only(right: 8),
-            child: IconTheme(
-              data: IconThemeData(color: primaryColorOfTheme),
-              child: ingredient.icon,
-            )),
-        Expanded(
-            child: Text(ingredient.name,
-                style: TextStyle(color: primaryColorOfTheme)))
-      ]),
-      enabled: false,
-    ))
+              child: Row(children: <Widget>[
+                Container(
+                    margin: EdgeInsets.only(right: 8),
+                    child: IconTheme(
+                      data: IconThemeData(color: primaryColorOfTheme),
+                      child: ingredient.icon,
+                    )),
+                Expanded(
+                    child: Text(ingredient.name,
+                        style: TextStyle(color: primaryColorOfTheme)))
+              ]),
+              enabled: false,
+            ))
         .toList();
   }
 

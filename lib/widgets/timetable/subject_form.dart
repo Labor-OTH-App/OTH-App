@@ -1,0 +1,269 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/data/data_bloc.dart';
+import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/timetable/subject.dart';
+
+class SubjectForm extends StatefulWidget {
+  final Subject subject;
+
+  SubjectForm({this.subject});
+
+  @override
+  _SubjectFormState createState() => _SubjectFormState();
+}
+
+class _SubjectFormState extends State<SubjectForm> {
+
+  static const DEFAULT_COLORS = [Color(0xCCCC99), Color(0xF0D700), Color(0xF37623), Color(0xD13D3D), Color(0x660066), Color(0x45A9A9), Color(0x006633), Color(0x4A78D3)];
+  static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
+  static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
+  static const BORDER_RADIUS = 8.0;
+  static const TEXT_FIELD_HEIGHT = 38.0;
+  Color _selectedColor;
+  bool _colorNotSet = false;
+  bool _error = false;
+  Subject _subject;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _subject = widget.subject;
+    if(_subject.color != null)
+      _selectedColor = _subject.color;
+  }
+
+  InputDecoration _getInputDecoration(String hintText) {
+    return InputDecoration(
+      hintText: hintText,
+      errorMaxLines: 1,
+      errorText: "Null",
+      errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
+      contentPadding: hintText == "Informationen" ? const EdgeInsets.only(left: 4.0, top: 8, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10),
+      border: InputBorder.none,
+      hintStyle: TextStyle(color: _error ? Colors.red : TEXT_COLOR),
+    );
+  }
+
+  BoxDecoration _getBoxDecoration() {
+    return BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS))
+    );
+  }
+
+  void _selectColor(Color color) {
+    setState(() {
+      _selectedColor = color;
+    });
+  }
+
+  String _validateName(String name) {
+    if(name == null || name == "") {
+      setState(() {
+        _error = true;
+      });
+      return "Du musst den Namen der Veranstaltung angeben.";
+    }
+    return null;
+  }
+
+  void _saveName(String name) {
+    _subject.name = name;
+  }
+
+  String _validateShortName(String shortName) {
+    if(shortName == null || shortName == "") {
+      setState(() {
+        _error = true;
+      });
+      return "Du musst ein Kürzel angeben.";
+    }
+    return null;
+  }
+
+  void _saveShortName(String shortName) {
+    _subject.shortName = shortName;
+  }
+
+  String _validateProfessorAndColor(String professor) {
+    if(_selectedColor == null) {
+      setState(() {
+        _colorNotSet = true;
+      });
+    } else {
+      setState(() {
+        _colorNotSet = false;
+      });
+    }
+    if(professor == null || professor == "") {
+      setState(() {
+        _error = true;
+      });
+      return "Du musst einen Professor angeben.";
+    }
+    return null;
+  }
+
+  void _saveProfessor(String professor) {
+    _subject.professor = professor;
+  }
+
+  void _saveGeneralNote(String note) {
+    _subject.generalNote = note;
+
+    _subject.color = _selectedColor;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 16.0),
+      child: Container(
+        decoration: BoxDecoration(
+            color: BACKGROUND_COLOR,
+            borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 2,
+                spreadRadius: 0,
+              )
+            ]
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+                child: Text("Allgemeine Infos", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: MediaQuery.of(context).size.width - 132,
+                      height: TEXT_FIELD_HEIGHT,
+                      decoration: _getBoxDecoration(),
+                      child: TextFormField(
+                        decoration: _getInputDecoration("Name"),
+                        initialValue: _subject.name,
+                        validator: _validateName,
+                        onSaved: _saveName,
+                      ),
+                    ),
+                    Container(
+                      width: 75,
+                      height: TEXT_FIELD_HEIGHT,
+                      decoration: _getBoxDecoration(),
+                      child: TextFormField(
+                        decoration: _getInputDecoration("Kürzel"),
+                        initialValue: _subject.shortName,
+                        validator: _validateShortName,
+                        onSaved: _saveShortName,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Container(
+                  height: TEXT_FIELD_HEIGHT,
+                  decoration: _getBoxDecoration(),
+                  child: TextFormField(
+                    decoration: _getInputDecoration("Professor"),
+                    initialValue: _subject.professor,
+                    validator: _validateProfessorAndColor,
+                    onSaved: _saveProfessor,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Container(
+                  height: TEXT_FIELD_HEIGHT * 3,
+                  decoration: _getBoxDecoration(),
+                  child: TextFormField(
+                    decoration: _getInputDecoration("Informationen"),
+                    initialValue: _subject.generalNote,
+                    maxLines: null,
+                    keyboardType: TextInputType.multiline,
+                    onSaved: _saveGeneralNote,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Container(
+                  height: TEXT_FIELD_HEIGHT * 1.5,
+                  decoration: _getBoxDecoration(),
+                  child: Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 4.0),
+                        child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : TEXT_COLOR),),
+                      ),
+                      _getColors(context),
+                    ],
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _getColors(BuildContext context) {
+    List<Widget> colorWidgets = [];
+    DataBloc dataBloc = BlocProvider.of<DataBloc>(context);
+    DataState currentState = dataBloc.state;
+    if(currentState is DataLoaded) {
+      for(Faculty f in currentState.faculties) {
+        if(f.color != null)
+          colorWidgets.add(_getColorContainer(f.color, context));
+      }
+    } else {
+      for(Color c in DEFAULT_COLORS) {
+        colorWidgets.add(_getColorContainer(c, context));
+      }
+    }
+    return Row(
+      children: colorWidgets,
+    );
+  }
+
+  Widget _getColorContainer(Color color, BuildContext context) {
+    double size = (MediaQuery.of(context).size.width - 93) / 8;
+    return InkWell(
+      onTap: () => _selectColor(color),
+      child: Container(
+        width: size,
+        height: size,
+        child: Center(
+          child: Container(
+            width: size - 10,
+            height: size - 10,
+            decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.all(Radius.circular((size - 10) / 2)),
+                border: color == _selectedColor ? Border.all(
+                    color: TEXT_COLOR,
+                    width: 2.0
+                ) : const Border()
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

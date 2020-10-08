@@ -4,6 +4,14 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_event.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_event.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/helpers/clear_stores.dart';
 
 class DataHelper {
@@ -11,15 +19,35 @@ class DataHelper {
     await ClearStores.resetStoresAfterNewVersion();
 
     _initData(context);
+    _initMetaData(context);
     _initCalendar(context);
+    _initTimetable(context);
+    _initRoomFinder(context);
+    _initJobMarket(context);
   }
 
   static void _initData(BuildContext context) {
-    DataBloc dataBloc = BlocProvider.of<DataBloc>(context);
-    dataBloc.add(InitData());
+    BlocProvider.of<DataBloc>(context).add(InitData());
+    BlocProvider.of<DataBloc>(context).add(InitData());
+  }
+
+  static void _initMetaData(BuildContext context) {
+    BlocProvider.of<MetaDataBloc>(context).add(InitMetaData());
   }
 
   static void _initCalendar(BuildContext context) {
     BlocProvider.of<CalendarBloc>(context).add(InitCalendar());
+  }
+
+  static void _initTimetable(BuildContext context) {
+    BlocProvider.of<TimetableBloc>(context).add(InitTimetable());
+  }
+
+  static void _initJobMarket(BuildContext context) {
+    BlocProvider.of<JobMarketBloc>(context).add(InitJobMarket());
+  }
+
+  static void _initRoomFinder(BuildContext context) {
+    BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
   }
 }

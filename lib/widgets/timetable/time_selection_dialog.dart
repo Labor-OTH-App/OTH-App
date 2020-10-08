@@ -1,0 +1,108 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
+
+class TimeSelectionDialog extends StatefulWidget {
+  final String selectedTime;
+  final bool startTime;
+
+  TimeSelectionDialog({this.selectedTime, this.startTime});
+
+  @override
+  _TimeSelectionDialogState createState() => _TimeSelectionDialogState();
+}
+
+class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
+
+  static const START_TIMES = ["08:15", "10:00", "11:45", "13:30", "15:15", "17:00", "18:45"];
+  static const END_TIMES = ["09:45", "11:30", "13:15", "15:00", "16:45", "18:30", "20:15"];
+  int _selectedValue;
+  bool _startTime;
+  DateTime _selectedTime;
+
+  @override
+  void initState() {
+    super.initState();
+    _startTime = widget.startTime;
+    _selectedValue = _startTime ? START_TIMES.indexOf(widget.selectedTime) : END_TIMES.indexOf(widget.selectedTime);
+    if(_selectedValue == -1)
+      _selectedValue = 7;
+  }
+
+  DateTime _getDateTimeFromString(String time) {
+    DateTime now = DateTime.now();
+    return DateTime(now.year, now.month, now.day, int.parse(time.split(":").first), int.parse(time.split(":").last));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(_startTime ? "Wähle die Startzeit" : "Wähle die Endzeit"),
+      content: Container(
+        width: MediaQuery.of(context).size.width * 0.9,
+        child: ListView.builder(
+          shrinkWrap: true,
+          primary: true,
+          itemCount: START_TIMES.length + 1,
+          itemBuilder: (context, index) {
+            if(index != START_TIMES.length) {
+              return RadioListTile(
+                activeColor: Theme
+                    .of(context)
+                    .primaryColor,
+                groupValue: _selectedValue,
+                value: index,
+                title: Text(_startTime ? START_TIMES[index] : END_TIMES[index]),
+                onChanged: (newVal) {
+                  setState(() {
+                    _selectedValue = newVal;
+                  });
+                },
+              );
+            } else {
+              return RadioListTile(
+                activeColor: Theme
+                    .of(context)
+                    .primaryColor,
+                groupValue: _selectedValue,
+                value: index,
+                title: Text("manuelle Eingabe"),
+                toggleable: true,
+                onChanged: (newVal) async {
+                  DatePicker.showTimePicker(
+                      context,
+                      currentTime: DateTime.now(),
+                      onConfirm: (date) {
+                        _selectedTime = date;
+                        setState(() {
+                          _selectedValue = newVal;
+                        });
+                        Navigator.of(context).pop(_selectedTime);
+                      },
+                      showSecondsColumn: false,
+                      showTitleActions: true,
+                      locale: LocaleType.de);
+                },
+              );
+            }
+          },
+        ),
+      ),
+      actions: <Widget>[
+        FlatButton(
+          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+        FlatButton(
+          child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+          onPressed: () {
+            if(_selectedValue != 7)
+              _selectedTime = _startTime ? _getDateTimeFromString(START_TIMES[_selectedValue]) : _getDateTimeFromString(END_TIMES[_selectedValue]);
+            Navigator.of(context).pop(_selectedTime);
+          },
+        )
+      ],
+    );
+  }
+}

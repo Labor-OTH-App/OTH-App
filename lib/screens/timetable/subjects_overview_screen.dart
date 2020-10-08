@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/timetable/timetable_state.dart';
+import 'package:oth_app/models/timetable/subject.dart';
+import 'package:oth_app/screens/timetable/add_subject_screen.dart';
+import 'package:oth_app/widgets/timetable/subject_tile.dart';
+
+class SubjectsOverviewScreen extends StatefulWidget {
+  static const routeName = '/subjects-overview-screen';
+
+  @override
+  _SubjectsOverviewScreenState createState() => _SubjectsOverviewScreenState();
+}
+
+class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
+
+  List<Subject> _subjects;
+
+  void _addSubject() {
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: _buildAppBar(),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 0.0),
+        child: _buildSubjects(),
+      ),
+      floatingActionButton: _getFAB(),
+    );
+  }
+
+  Widget _buildAppBar() {
+    return AppBar(
+      title: Text('Fächer'),
+      centerTitle: true,
+    );
+  }
+
+  Widget _buildSubjects() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 0.0),
+      child: BlocBuilder<TimetableBloc, TimetableState>(
+          bloc: BlocProvider.of<TimetableBloc>(context),
+          builder: (BuildContext context, TimetableState state) {
+            if(state is TimetableLoading) {
+              return _buildTimetableLoadingState();
+            } else if(state is TimetableLoaded) {
+              _subjects = state.subjects;
+              return _buildTimetableLoadedState();
+            }
+            return _buildDefaultErrorState();
+          }
+      ),
+    );
+  }
+
+  Widget _buildTimetableLoadingState() {
+    return Container();
+  }
+
+  Widget _buildTimetableLoadedState() {
+    return ListView.builder(
+      itemCount: _subjects.length,
+      itemBuilder: (context, index) {
+        return SubjectTile(_subjects[index]);
+      }
+    );
+  }
+
+  Widget _buildDefaultErrorState() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+    );
+  }
+
+  Widget _getFAB() {
+    return FloatingActionButton(
+      onPressed: _addSubject,
+      child: Icon(
+        Icons.add,
+        color: Colors.white,
+      ),
+      backgroundColor: Theme.of(context).primaryColor,
+    );
+  }
+}
