@@ -12,7 +12,7 @@ class FacultySelection extends StatelessWidget {
     config.loadFaculties();
 
     return Container(
-      width: MediaQuery.of(context).size.width * 0.7,
+      width: MediaQuery.of(context).size.width * 0.7 > 250 ? 250 : MediaQuery.of(context).size.width * 0.7,
       height: 75,
       child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceAround,

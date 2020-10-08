@@ -47,7 +47,8 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("News-Feed"),
+        title: Text("NEUIGKEITEN"),
+        centerTitle: true,
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.filter_list),
@@ -92,7 +93,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center),
     );
   }
 

@@ -5,6 +5,8 @@ import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/canteen/canteen_screen.dart';
+import 'package:oth_app/screens/first_config/first_config_screen.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,14 +17,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
-import 'package:oth_app/screens/mensaplan_screen.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/settings/copyright_screen.dart';
 import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:oth_app/screens//first_config_screen.dart';
 
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -97,11 +97,12 @@ class OthApp extends StatelessWidget {
             ChangeNotifierProvider(create: (_) => Config(),),
           ],
           child: MaterialApp(
-            title: "OTH App",
+            title: "OTH APP",
             theme: ThemeData(
               primaryColor: Colors.black,
               accentColor: Color(0xffF2F2F2),
               canvasColor: Color(0xffE0E0E0),
+              fontFamily: 'ABeeZee',
             ),
             home: HomeScreen(),
             onGenerateRoute: (settings) {
@@ -129,7 +130,7 @@ class OthApp extends StatelessWidget {
             routes: {
               HomeScreen.routeName: (ctx) => HomeScreen(),
               CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
-              MensaOverviewScreen.routeName: (ctx) => MensaOverviewScreen(),
+              CanteenOverviewScreen.routeName: (ctx) => CanteenOverviewScreen(),
               FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
               CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
               DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
@@ -266,8 +267,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/mensa.png",
-                              "MENSA-PLAN",
-                              () => Navigator.pushNamed(context, MensaOverviewScreen.routeName),
+                              "MENSAPLAN",
+                              () => Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
                             ),
                           ],
                         ),

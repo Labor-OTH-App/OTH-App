@@ -19,7 +19,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text("News Feed Auswahl"),
+      title: const Text("Auswahl der Neuigkeiten"),
       content: BlocBuilder(
         bloc: BlocProvider.of<DataBloc>(context),
         builder: (BuildContext context, DataState state) {
@@ -67,7 +67,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center),
     );
   }
 }
