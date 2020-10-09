@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
-import 'package:flutter_html/flutter_html.dart';
 
 class FeedItemWidget extends StatelessWidget {
   final FeedItem feedItem;
@@ -28,17 +28,17 @@ class FeedItemWidget extends StatelessWidget {
               child: Card(
                 child: Column(
                   children: <Widget>[
-                    Html(
-                      padding: const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 8.0),
-                      data: feedItem.description + feedItem.content,
-                      linkStyle: const TextStyle(
-                        color: Colors.black,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12.0, 16.0, 12.0, 8.0),
+                      child: HtmlWidget(
+                        feedItem.description + feedItem.content,
+                        hyperlinkColor: Colors.black,
+                        onTapUrl: (link) async {
+                          {
+                            _openFeedItem(context);
+                          }
+                        },
                       ),
-                      onLinkTap: (link) async {
-                        {
-                          _openFeedItem(context);
-                        }
-                      },
                     ),
                     Align(
                       alignment: Alignment.centerRight,

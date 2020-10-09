@@ -272,7 +272,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       title: Padding(
                         padding: const EdgeInsets.only(top: 8.0),
                         child: CustomHtmlWidget(
-                            "${"<html>" + widget.event.description.split("</head>").last}",
+                          "${widget.event.description}",
                           onTapUrl: _launchURL,
                         ),
                       ),
