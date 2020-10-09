@@ -48,7 +48,6 @@ class ReceivedNotification {
         @required this.payload});
 }
 
-// Version 1.0
 void main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
