@@ -5,6 +5,7 @@ import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
+import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
@@ -46,15 +47,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
         child: new GestureDetector(
-          onTap: () => Navigator.pushNamed(
-            context,
-            ShowPdfFromUrlScreen.routeName,
-            arguments: PdfScreenArguments(
-                pdfUrl: jobItem.url,
-                title: "Details",
-                errorMessage:
-                    "Ups, das PDF konnte nicht geladen werden. Unter Umständen hat der Ersteller des Jobs kein PDF hinterlegt."),
-          ),
+          onTap: () => Navigator.of(context).pushNamed(JobItemDetailScreen.routeName, arguments: jobItem.id),
           child: Card(
             elevation: 5,
             margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),

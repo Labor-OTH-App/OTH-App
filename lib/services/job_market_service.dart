@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
+import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/base_service.dart';
 
@@ -58,12 +59,12 @@ class JobMarketService {
     }
   }
 
-  Future<JobItem> getJobById(int jobId) async
+  Future<JobItemDetails> getJobById(int jobId) async
   {
     try {
       final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS + "/$jobId");
 
-      return JobItem.fromJson(response.data);
+      return JobItemDetails.fromJson(response.data);
 
     } catch (error, stacktrace) {
       print(error);
