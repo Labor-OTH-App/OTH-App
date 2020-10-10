@@ -3,24 +3,21 @@ import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
-class JobItemDetailScreen extends StatefulWidget {
+class JobItemDetailScreen extends StatelessWidget {
   static const routeName = "/job_item_detail_screen";
 
-  @override
-  _JobItemDetailScreenState createState() => _JobItemDetailScreenState();
-}
-
-class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
   final jobMarketRepo = JobMarketRepository.instance;
 
-  JobItemDetails _jobItemDetails;
-
-  Widget _buildContent() {
+  Widget _buildContent(JobItemDetails jobItemDetails) {
     // Todo: Implement showing the actual details using a proper design
     return Column(
       children: [
-        Text(_jobItemDetails.id.toString()),
-        Text(_jobItemDetails.title),
+        Text("Title: " + jobItemDetails.title,),
+        SizedBox(height: 15),
+        Text("URL: " + jobItemDetails.url),
+        SizedBox(height: 15),
+        Text("Text: " + jobItemDetails.text),
+        SizedBox(height: 15),
       ],
     );
   }
@@ -34,24 +31,26 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
         title: Text("DETAILS"),
       ),
       body: Center(
-        child: FutureBuilder(
-          future: jobMarketRepo.getJobById(jobId),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.done) {
-              if (!snapshot.hasError && snapshot.hasData) {
-                _jobItemDetails = snapshot.data;
-
-                return _buildContent();
+          child: FutureBuilder(
+            future: jobMarketRepo.getJobById(jobId),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.done) {
+                if (!snapshot.hasError && snapshot.hasData)
+                  return _buildContent(snapshot.data);
+                else
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text("Ups, es ist ein Fehler beim Laden der Jobdetails aufgetreten. Bitte versuche es später erneut.", textAlign: TextAlign.center, style: TextStyle(fontSize: 18,),),
+                      ],
+                    ),
+                  );
               }
               else
-                return Center(
-                  child: Text("Ups, es ist ein Fehler beim Laden der Jobdetails aufgetreten. Bitte versuche es später erneut."),
-                );
-            }
-            else
-              return LoadingIndicator(context).get();
-          },
-        )
+                return LoadingIndicator(context).get();
+            },
+          )
       ),
     );
   }

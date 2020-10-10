@@ -4,9 +4,7 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
-import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
   final JobItem jobItem;
