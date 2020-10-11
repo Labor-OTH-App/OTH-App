@@ -17,6 +17,8 @@ class JobItemWidget extends StatefulWidget {
       _JobItemWidgetState(jobItem, jobItem.isFavorite);
 }
 
+enum ConfirmAction { CANCEL, ACCEPT }
+
 class _JobItemWidgetState extends State<JobItemWidget> {
   JobItem jobItem;
   bool _isFavourite;
@@ -91,10 +93,29 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       : Icons.bookmark_border),
                                   iconSize: 30,
                                   onPressed: () async {
-                                    setState(() =>
-                                        this._isFavourite = !_isFavourite);
-                                    BlocProvider.of<JobMarketBloc>(context)
-                                        .add(UpdateFavouriteStatus(jobItem));
+                                    if (this._isFavourite) {
+                                      final ConfirmAction action =
+                                          await _asyncConfirmDialog(context);
+
+                                      setState(() {
+                                        if (action == ConfirmAction.ACCEPT) {
+                                          setState(
+                                              () => this._isFavourite = false);
+                                          BlocProvider.of<JobMarketBloc>(
+                                                  context)
+                                              .add(UpdateFavouriteStatus(
+                                                  jobItem));
+                                        }
+                                      });
+                                    } else {
+                                      setState(() {
+                                        this._isFavourite = true;
+                                        BlocProvider.of<JobMarketBloc>(
+                                            context)
+                                            .add(UpdateFavouriteStatus(
+                                            jobItem));
+                                      });
+                                    }
                                   },
                                 ),
                               ],
@@ -147,6 +168,33 @@ class _JobItemWidgetState extends State<JobItemWidget> {
           ),
         ),
       ),
+    );
+  }
+
+  Future _asyncConfirmDialog(BuildContext context) async {
+    return showDialog(
+      context: context,
+      barrierDismissible: false, // user must tap button for close dialog!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Favorit löschen?'),
+          content: const Text('Soll der Favorit gelöscht werden?'),
+          actions: [
+            FlatButton(
+              child: const Text('ABBRECHEN'),
+              onPressed: () {
+                Navigator.of(context).pop(ConfirmAction.CANCEL);
+              },
+            ),
+            FlatButton(
+              child: const Text('OK'),
+              onPressed: () {
+                Navigator.of(context).pop(ConfirmAction.ACCEPT);
+              },
+            )
+          ],
+        );
+      },
     );
   }
 }
