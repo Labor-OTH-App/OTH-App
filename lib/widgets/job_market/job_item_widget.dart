@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
@@ -165,6 +166,15 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                               ],
                             ),
                           ),
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 15.0, bottom: 3.0),
+                              child: Text(
+                                  DateFormat('dd.MM.yyyy').format(jobItem.refreshDate)
+                              ),
+                            ),
+                          )
                         ],
                       ),
                     ),
