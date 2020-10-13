@@ -100,6 +100,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Widget _appBarView() => AppBar(
         title: Text("JOBBÖRSE"),
+        centerTitle: true,
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.bookmark),

@@ -38,6 +38,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
 
   Widget _appBarView() => AppBar(
     title: Text("MARKIERT"),
+    centerTitle: true,
     actions: <Widget>[
       IconButton(
         icon: const Icon(Icons.delete),
