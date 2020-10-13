@@ -47,7 +47,8 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
         child: new GestureDetector(
-          onTap: () => Navigator.of(context).pushNamed(JobItemDetailScreen.routeName, arguments: jobItem.id),
+          onTap: () => Navigator.of(context)
+              .pushNamed(JobItemDetailScreen.routeName, arguments: jobItem.id),
           child: Card(
             elevation: 5,
             margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
@@ -101,10 +102,9 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                     } else {
                                       setState(() {
                                         this._isFavourite = true;
-                                        BlocProvider.of<JobMarketBloc>(
-                                            context)
-                                            .add(UpdateFavouriteStatus(
-                                            jobItem));
+                                        BlocProvider.of<JobMarketBloc>(context)
+                                            .add(
+                                                UpdateFavouriteStatus(jobItem));
                                       });
                                     }
                                   },
@@ -114,19 +114,26 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                           ),
                           Padding(
                             padding: EdgeInsets.only(left: 9.0),
-                            child: Wrap(
+                            child: Row(
                               children: <Widget>[
                                 const ImageIcon(
                                   AssetImage(
                                       "assets/icons/job_market/hotel-mit-drei-etagen.png"),
                                   size: 16,
                                 ),
-                                Padding(
-                                  padding: EdgeInsets.only(left: 9.0, top: 1.0),
-                                  child: Text(
-                                    jobItem.company,
+                                Flexible(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 9.0, top: 1.0),
+                                        child: Text(
+                                          jobItem.company,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                )
+                                ),
                               ],
                             ),
                           ),
