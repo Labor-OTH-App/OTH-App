@@ -8,12 +8,13 @@ import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
   final JobItem jobItem;
+  final bool showDeleteDialog;
 
-  JobItemWidget(this.jobItem);
+  JobItemWidget(this.jobItem, this.showDeleteDialog);
 
   @override
   _JobItemWidgetState createState() =>
-      _JobItemWidgetState(jobItem, jobItem.isFavorite);
+      _JobItemWidgetState(jobItem, jobItem.isFavorite, showDeleteDialog);
 }
 
 enum ConfirmAction { CANCEL, ACCEPT }
@@ -21,8 +22,9 @@ enum ConfirmAction { CANCEL, ACCEPT }
 class _JobItemWidgetState extends State<JobItemWidget> {
   JobItem jobItem;
   bool _isFavourite;
+  bool showDeleteDialog;
 
-  _JobItemWidgetState(this.jobItem, this._isFavourite);
+  _JobItemWidgetState(this.jobItem, this._isFavourite, this.showDeleteDialog);
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +87,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       : Icons.bookmark_border),
                                   iconSize: 30,
                                   onPressed: () async {
-                                    if (this._isFavourite) {
+                                    if (this._isFavourite && showDeleteDialog) {
                                       final ConfirmAction action =
                                           await _asyncConfirmDialog(context);
 
@@ -101,7 +103,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       });
                                     } else {
                                       setState(() {
-                                        this._isFavourite = true;
+                                        this._isFavourite = !_isFavourite;
                                         BlocProvider.of<JobMarketBloc>(context)
                                             .add(
                                                 UpdateFavouriteStatus(jobItem));
@@ -129,7 +131,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                             left: 9.0, top: 1.0),
                                         child: Text(
                                           jobItem.company,
-                                         ),
+                                        ),
                                       ),
                                     ],
                                   ),

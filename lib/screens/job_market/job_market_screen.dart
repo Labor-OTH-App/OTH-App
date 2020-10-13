@@ -127,7 +127,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return ListView.builder(
       shrinkWrap: true,
       itemCount: jobItems.length,
-      itemBuilder: (BuildContext context, int index) => JobItemWidget(jobItems[index]),
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(jobItems[index], false),
     );
   }
 

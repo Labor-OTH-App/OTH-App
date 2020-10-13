@@ -81,7 +81,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
     return ListView.builder(
       key: Key(favoriteJobItems.length.toString()),
       itemCount: favoriteJobItems.length,
-      itemBuilder: (BuildContext context, int index) => JobItemWidget(favoriteJobItems[index]),
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(favoriteJobItems[index], true),
     );
   }
 
