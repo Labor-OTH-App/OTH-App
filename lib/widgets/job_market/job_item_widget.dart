@@ -129,7 +129,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                             left: 9.0, top: 1.0),
                                         child: Text(
                                           jobItem.company,
-                                        ),
+                                         ),
                                       ),
                                     ],
                                   ),
@@ -139,18 +139,25 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                           ),
                           Padding(
                             padding: EdgeInsets.only(
-                                left: 7.0, top: 3.0, bottom: 0.0),
-                            child: Wrap(
+                                left: 9.0, top: 0.0, bottom: 0.0),
+                            child: Row(
                               children: <Widget>[
-                                const Icon(
-                                  Icons.place,
-                                  size: 20,
+                                const ImageIcon(
+                                  AssetImage(
+                                      "assets/icons/job_market/platzhalter-zuordnen.png"),
+                                  size: 16,
                                 ),
-                                Padding(
-                                  padding: EdgeInsets.only(
-                                      left: 7.0, top: 2.0, bottom: 8.0),
-                                  child: Text(
-                                    jobItem.country,
+                                Flexible(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 9.0, top: 6.0, bottom: 8.0),
+                                        child: Text(
+                                          jobItem.country,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
