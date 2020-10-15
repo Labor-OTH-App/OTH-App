@@ -20,109 +20,164 @@ class AddSubjectScreen extends StatefulWidget {
 class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   final _formKey = GlobalKey<FormState>();
-  List<GlobalKey<FormState>> _occurrenceKeys = [GlobalKey<FormState>()];
-  List<int> _ignores = [];
   Subject _subject;
+  int _newOccurrences;
+  int _hiddenOccurrences = 0;
+  bool _changed = false;
+  int _existingOccurrences;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if(_subject == null) {
       _subject = ModalRoute.of(context).settings.arguments;
-      if(_subject == null)
-        _subject = Subject(id: Uuid().v1(), name: "", shortName: "", professor: "", generalNote: "", occurrences: [Occurrence(id: Uuid().v1())]);
-      else {
-        for(int i = 1; i < _subject.occurrences.length; i++)
-          _occurrenceKeys.add(GlobalKey<FormState>());
+      if(_subject == null) {
+        _subject = Subject(
+            id: Uuid().v1(),
+            name: "",
+            shortName: "",
+            professor: "",
+            generalNote: "",
+            occurrences: []
+        );
+        _newOccurrences = 1;
+      } else {
+        _existingOccurrences = _subject.occurrences.length;
+        _newOccurrences = 0;
       }
     }
   }
 
   Future<bool> _onWillPop() async {
-    for(int i = 0; i < _subject.occurrences.length; i++) {
-      if(_subject.occurrences[i].room == null)
-        _subject.occurrences.removeAt(i);
-    }
-    return true;
+    if(_changed || _existingOccurrences != _subject.occurrences.length)
+      return await _showNotSavedDialog();
+    else
+      return true;
   }
 
-  void _onDelete(int index) {
-    _ignores.add(index);
+  Future<bool> _showNotSavedDialog() async {
+    return await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext ctx) {
+          return AlertDialog(
+            title: Text("Nicht gespeichert"),
+            content: Text("Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?"),
+            actions: [
+              FlatButton(
+                child: Text("Abbrechen", style: TextStyle(color: Theme.of(context).primaryColor),),
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+              FlatButton(
+                child: Text("Verlassen", style: TextStyle(color: Theme.of(context).primaryColor)),
+                onPressed: () => Navigator.of(context).pop(true),
+              )
+            ],
+          );
+        }
+    );
   }
 
   void _addOccurrence() {
-    _occurrenceKeys.add(GlobalKey<FormState>());
     setState(() {
-      _subject.occurrences.add(Occurrence(id: Uuid().v1()));
+      _newOccurrences++;
     });
   }
 
-  void _saveSubject() async {
+  void _saveOccurrences(Occurrence occ, bool deleted) {
+    int index = _subject.occurrences.indexWhere((element) =>
+    element.id == occ.id);
+    if (index != -1) {
+      if (deleted)
+        _subject.occurrences.removeAt(index);
+      else
+        _subject.occurrences[index] = occ;
+    } else if(!deleted) {
+      _subject.occurrences.add(occ);
+    }
+  }
 
-    if(_formKey.currentState.validate() && _validateOccurrences()) {
+  void _onChanged(String _) {
+    _changed = true;
+  }
+
+  void _onDeleted(Occurrence occurrence, bool last) {
+    int index = _subject.occurrences.indexWhere((element) => element.id == occurrence.id);
+    if(index != -1) {
+      if(last)
+        setState(() {
+          _existingOccurrences--;
+        });
+      else
+        _existingOccurrences--;
+    } else if(index == -1) {
+      if(last)
+        setState(() {
+          _hiddenOccurrences++;
+        });
+      else
+        _hiddenOccurrences++;
+    }
+  }
+
+  void _saveSubject() async {
+    if(_formKey.currentState.validate()) {
       _formKey.currentState.save();
 
-      if (_subject.color == null)
+      if(_subject.color == null) {
+        _showMissingInformationDialog();
         return;
+      }
+
+      if(_subject.occurrences.length == 0) {
+        _showMissingOccurrenceDialog();
+        return;
+      }
 
       await _createTimetableOccurrences();
 
       await TimetableStore.instance.update(_subject);
       BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
       Navigator.of(context).pop();
-    } else if (_subject.occurrences.length == 0) {
-      await showDialog(
-          context: context,
-          builder: (BuildContext ctx) {
-            return AlertDialog(
-              title: Text("Vorkommen fehlt"),
-              content: Text("Du musst mindestens eine Vorlesung oder Übung hinzufügen."),
-              actions: [
-                FlatButton(
-                  child: Text("Ok"),
-                  onPressed: () => Navigator.of(context).pop(),
-                )
-              ],
-            );
-          }
-      );
     } else {
-      if(!_validateOccurrences()) {
-        await showDialog(
-            context: context,
-            builder: (BuildContext ctx) {
-              return AlertDialog(
-                title: Text("Fehlende Informationen"),
-                content: Text("Du musst alle markierten Felder ausfüllen."),
-                actions: [
-                  FlatButton(
-                    child: Text("Ok"),
-                    onPressed: () => Navigator.of(context).pop(),
-                  )
-                ],
-              );
-            }
-        );
-      }
+      _showMissingInformationDialog();
     }
   }
 
-  bool _validateOccurrences() {
-    for(int i = 0; i < _occurrenceKeys.length; i++) {
-      if (_ignores.contains(i) && _subject.occurrences.length > i)
-        _subject.occurrences.removeAt(i);
-    }
-
-    bool validated = true;
-    for(int i = 0; i < _occurrenceKeys.length; i++) {
-      if (!_ignores.contains(i)) {
-        if(_occurrenceKeys[i].currentState != null && _occurrenceKeys[i].currentState.validate())
-          _occurrenceKeys[i].currentState.save();
-        else
-          validated = false;
+  void _showMissingOccurrenceDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext ctx) {
+        return AlertDialog(
+          title: Text("Vorkommen fehlt"),
+          content: Text("Du musst mindestens eine Vorlesung oder Übung hinzufügen."),
+          actions: [
+            FlatButton(
+              child: Text("Ok", style: TextStyle(color: Theme.of(context).primaryColor),),
+              onPressed: () => Navigator.of(context).pop(),
+            )
+          ],
+        );
       }
-    }
-    return validated;
+    );
+  }
+
+  void _showMissingInformationDialog() {
+    showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return AlertDialog(
+            title: Text("Fehlende Informationen"),
+            content: Text("Du musst alle markierten Felder ausfüllen."),
+            actions: [
+              FlatButton(
+                child: Text("Ok", style: TextStyle(color: Theme.of(context).primaryColor)),
+                onPressed: () => Navigator.of(context).pop(),
+              )
+            ],
+          );
+        }
+    );
   }
 
   Future _createTimetableOccurrences() async {
@@ -232,22 +287,60 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   List<Widget> _getListView() {
-    List<Widget> widgets = [];
-    widgets.add(SubjectForm(subject: _subject));
+    List<Widget> basic = [];
+    basic.add(SubjectForm(subject: _subject, onChanged: _onChanged,));
+    bool last = false;
     for (int i = 0; i < _subject.occurrences.length; i++) {
-      widgets.add(OccurrenceForm(
-        occurrence: _subject.occurrences[i], onDelete: _onDelete, formKey: _occurrenceKeys[i], index: i,));
+      if(_newOccurrences == _hiddenOccurrences && (i + 1) == _existingOccurrences)
+        last = true;
+      basic.add(OccurrenceForm(
+        occurrence: _subject.occurrences[i],
+        onSaved: _saveOccurrences,
+        onChanged: _onChanged,
+        onDeleted: _onDeleted,
+        onAdded: _addOccurrence,
+        last: last,
+      ));
     }
-    widgets.add(_getAddOccurrenceButton());
-    return widgets;
+    for(int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
+      if(i + 1 == (_newOccurrences - _hiddenOccurrences))
+        last = true;
+      basic.add(OccurrenceForm(
+        onSaved: _saveOccurrences,
+        onChanged: _onChanged,
+        onDeleted: _onDeleted,
+        onAdded: _addOccurrence,
+        last: last,));
+    }
+    if(_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0)
+      basic.add(_getAddButton());
+    return basic;
   }
 
-  Widget _getAddOccurrenceButton() {
-    return InkWell(
-      onTap: _addOccurrence,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 18.0),
-        child: Icon(Icons.add, size: 30,),
+  Widget _getAddButton() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 16.0, right: 16.0),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: Container(
+          height: 56,
+          width: 56,
+          decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.all(Radius.circular(28)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 2,
+                  spreadRadius: 0,
+                )
+              ]
+          ),
+          child: IconButton(
+              icon: Icon(Icons.add, color: Theme.of(context).primaryColor,),
+              onPressed: _addOccurrence
+          ),
+        ),
       ),
     );
   }

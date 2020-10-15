@@ -7,8 +7,9 @@ import 'package:oth_app/models/timetable/subject.dart';
 
 class SubjectForm extends StatefulWidget {
   final Subject subject;
+  final Function(String) onChanged;
 
-  SubjectForm({this.subject});
+  SubjectForm({this.subject, this.onChanged});
 
   @override
   _SubjectFormState createState() => _SubjectFormState();
@@ -55,6 +56,8 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   void _selectColor(Color color) {
+    if(_selectedColor != color)
+      widget.onChanged("_");
     setState(() {
       _selectedColor = color;
     });
@@ -156,6 +159,7 @@ class _SubjectFormState extends State<SubjectForm> {
                         decoration: _getInputDecoration("Name"),
                         initialValue: _subject.name,
                         validator: _validateName,
+                        onChanged: widget.onChanged,
                         onSaved: _saveName,
                       ),
                     ),
@@ -167,6 +171,7 @@ class _SubjectFormState extends State<SubjectForm> {
                         decoration: _getInputDecoration("Kürzel"),
                         initialValue: _subject.shortName,
                         validator: _validateShortName,
+                        onChanged: widget.onChanged,
                         onSaved: _saveShortName,
                       ),
                     )
@@ -182,6 +187,7 @@ class _SubjectFormState extends State<SubjectForm> {
                     decoration: _getInputDecoration("Professor"),
                     initialValue: _subject.professor,
                     validator: _validateProfessorAndColor,
+                    onChanged: widget.onChanged,
                     onSaved: _saveProfessor,
                   ),
                 ),
@@ -196,6 +202,7 @@ class _SubjectFormState extends State<SubjectForm> {
                     initialValue: _subject.generalNote,
                     maxLines: null,
                     keyboardType: TextInputType.multiline,
+                    onChanged: widget.onChanged,
                     onSaved: _saveGeneralNote,
                   ),
                 ),
