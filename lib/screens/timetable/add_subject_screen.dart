@@ -49,7 +49,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<bool> _onWillPop() async {
-    if(_changed || _existingOccurrences != _subject.occurrences.length)
+    if(_changed || (_existingOccurrences != _subject.occurrences.length && _subject.occurrences.length != 0))
       return await _showNotSavedDialog();
     else
       return true;
