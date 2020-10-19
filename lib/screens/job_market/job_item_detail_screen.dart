@@ -6,6 +6,7 @@ import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
 import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
+import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 
@@ -41,8 +42,8 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
           if (!snapshot.hasError && snapshot.hasData)
             return ListTile(
                 leading: Icon(Icons.picture_as_pdf, color: Colors.black),
-                title: Text("Details", style: TextStyle(color: Colors.blue)),
-                onTap: () => print("PDF successfully loaded") // Todo: Implement showing PDF,
+                title: Text("Detail PDF anzeigen", style: TextStyle(color: Colors.blue)),
+                onTap: () => Navigator.of(context).pushNamed(ShowPdfFromDataScreen.routeName, arguments: snapshot.data),
             );
           else
             return errorContent;
@@ -61,7 +62,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
         children: [
           Container(
             width: MediaQuery.of(context).size.width * 0.6,
-            child: Text(_jobItemDetails.title.toUpperCase()),
+            child: Text(_jobItemDetails.title.toUpperCase(), style: TextStyle(fontSize: 17),),
           ),
           Align(
             alignment: Alignment.topRight,
@@ -118,7 +119,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                 ),
                 ListTile(
                   leading: Icon(Icons.blur_circular, color: Colors.black),
-                  title: Text(_jobItemDetails.websiteUrl, style: TextStyle(color: Colors.blue)),
+                  title: Text("Website Jobbörse", style: TextStyle(color: Colors.blue)),
                   onTap: () => launchURL(_jobItemDetails.websiteUrl),
                 ),
                 _buildPdfButton(

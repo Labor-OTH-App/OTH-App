@@ -7,6 +7,7 @@ import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
+import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
@@ -161,6 +162,7 @@ class OthApp extends StatelessWidget {
           JobMarketFavoritesScreen.routeName: (ctx) => JobMarketFavoritesScreen(),
           JobItemDetailScreen.routeName: (ctx) => JobItemDetailScreen(),
           ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
+          ShowPdfFromDataScreen.routeName: (ctx) => ShowPdfFromDataScreen(),
           TimetableScreen.routeName: (ctx) => TimetableScreen(),
           SubjectsOverviewScreen.routeName: (ctx) => SubjectsOverviewScreen(),
           AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
