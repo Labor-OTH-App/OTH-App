@@ -19,19 +19,126 @@ class JobItemDetailScreen extends StatefulWidget {
 class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
   final jobMarketRepo = JobMarketRepository.instance;
 
-  Future<PDFDocument> pdfFuture;
-  Future<JobItemDetails> jobItemDetailFuture;
+  JobItemDetails _jobItemDetails;
+
+  Future<PDFDocument> _pdfFuture;
+  Future<JobItemDetails> _jobItemDetailFuture;
 
   void didChangeDependencies() {
     super.didChangeDependencies();
 
     // Start loading the data and the pdf as early as possible
     JobDetailScreenArguments arguments = ModalRoute.of(context).settings.arguments;
-    this.jobItemDetailFuture = jobMarketRepo.getJobById(arguments.jobId);
-    this.pdfFuture = PDFDocument.fromURL(arguments.pdfUrl);
+    this._jobItemDetailFuture = jobMarketRepo.getJobById(arguments.jobId);
+    this._pdfFuture = PDFDocument.fromURL(arguments.pdfUrl);
   }
 
-  Widget _buildContent(JobItemDetails jobItemDetails) {
+  Widget _buildPdfButton({@required Widget errorContent}) {
+    return FutureBuilder(
+      future: _pdfFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.done) {
+          if (!snapshot.hasError && snapshot.hasData)
+            return ListTile(
+                leading: Icon(Icons.picture_as_pdf, color: Colors.black),
+                title: Text("Details", style: TextStyle(color: Colors.blue)),
+                onTap: () => print("PDF successfully loaded") // Todo: Implement showing PDF,
+            );
+          else
+            return errorContent;
+        }
+        else
+          return SizedBox();
+      },
+    );
+  }
+
+  Widget _buildHeader() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12, left: 15, right: 15),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Container(
+            width: MediaQuery.of(context).size.width * 0.6,
+            child: Text(_jobItemDetails.title.toUpperCase()),
+          ),
+          Align(
+            alignment: Alignment.topRight,
+            child: Container(
+                height: 75,
+                width: 75,
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                      image: NetworkImage(_jobItemDetails.logo),
+                    )
+                )
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBody() {
+    return Expanded(
+      child: CustomScrollView(
+        slivers: <Widget>[
+          SliverList(
+            delegate: SliverChildListDelegate(
+              [
+                ListTile(
+                  leading: Icon(Icons.school, color: Colors.black),
+                  title: Text(
+                    _jobItemDetails.faculties.join(", "),
+                    style: TextStyle(color: Colors.black),
+                  ),
+                ),
+                ListTile(
+                  leading: Icon(Icons.business, color: Colors.black),
+                  title: Text(
+                    _jobItemDetails.company,
+                    style: TextStyle(color: Colors.black),
+                  ),
+                ),
+                ListTile(
+                  leading: Icon(Icons.location_on, color: Colors.black),
+                  title: Text(
+                    _jobItemDetails.country,
+                    style: TextStyle(color: Colors.black),
+                  ),
+                ),
+                ListTile(
+                  leading: Icon(Icons.account_circle, color: Colors.black),
+                  title: Text(
+                    "${_jobItemDetails.contactForename} ${_jobItemDetails.contactSurname}\n${_jobItemDetails.contactEmail}",
+                    style: TextStyle(color: Colors.black),
+                  ),
+                ),
+                ListTile(
+                  leading: Icon(Icons.blur_circular, color: Colors.black),
+                  title: Text(_jobItemDetails.websiteUrl, style: TextStyle(color: Colors.blue)),
+                  onTap: () => launchURL(_jobItemDetails.websiteUrl),
+                ),
+                _buildPdfButton(
+                  errorContent: ListTile(
+                    leading: Icon(Icons.info, color: Colors.black),
+                    title:  Text(
+                      _jobItemDetails.text,
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContent() {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Card(
@@ -39,84 +146,13 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(8)),
         ),
-        child: CustomScrollView(
-          slivers: <Widget>[
-            // Text(jobItemDetails.title.toUpperCase()),
-            // SizedBox(height: 15),
-            SliverList(
-              delegate: SliverChildListDelegate(
-                [
-                  ListTile(
-                    leading: Icon(Icons.school, color: Colors.black),
-                    title: Text(
-                      jobItemDetails.faculties.join(", "),
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                  ListTile(
-                    leading: Icon(Icons.business, color: Colors.black),
-                    title: Text(
-                      jobItemDetails.company,
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                  ListTile(
-                    leading: Icon(Icons.location_on, color: Colors.black),
-                    title: Text(
-                      jobItemDetails.country,
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                  ListTile(
-                    leading: Icon(Icons.account_circle, color: Colors.black),
-                    title: Text(
-                      "${jobItemDetails.contactForename} ${jobItemDetails.contactSurname}\n${jobItemDetails.contactEmail}",
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                  ListTile(
-                    leading: Icon(Icons.blur_circular, color: Colors.black),
-                    title: InkWell(
-                      child: Text(jobItemDetails.websiteUrl, style: TextStyle(color: Colors.blue)),
-                      onTap: () => launchURL(jobItemDetails.websiteUrl),
-                    ),
-                  ),
-                  _buildPdfButton(),
-                  ListTile(
-                    leading: Icon(Icons.info, color: Colors.black),
-                    title:  Text(
-                      jobItemDetails.text,
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+        child: Column(
+          children: [
+            _buildHeader(),
+            _buildBody()
+          ]
         ),
       ),
-    );
-  }
-
-  Widget _buildPdfButton() {
-    return FutureBuilder(
-      future: pdfFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-          if (!snapshot.hasError && snapshot.hasData)
-            return ListTile(
-              leading: Icon(Icons.picture_as_pdf, color: Colors.black),
-              title: InkWell(
-                child: Text("Detail PDF", style: TextStyle(color: Colors.blue)),
-                onTap: () => print("PDF successfully loaded") // Todo: Implement showing PDF,
-              ),
-            );
-          else
-            return SizedBox();
-        }
-        else
-          return SizedBox();
-      },
     );
   }
 
@@ -128,12 +164,13 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
       ),
       body: Center(
           child: FutureBuilder(
-            future: this.jobItemDetailFuture,
+            future: this._jobItemDetailFuture,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.done) {
-                if (!snapshot.hasError && snapshot.hasData)
-                  //return Text("Loaded");
-                  return _buildContent(snapshot.data);
+                if (!snapshot.hasError && snapshot.hasData) {
+                  _jobItemDetails = snapshot.data;
+                  return _buildContent();
+                }
                 else
                   return Center(
                     child: Column(
