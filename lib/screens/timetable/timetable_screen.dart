@@ -40,7 +40,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   @override
   void initState() {
     super.initState();
-    _pageViewController = PageController();
+    _pageViewController = PageController(initialPage: 999);
     _today = DateTime.now();
     _setStartDateOfWeek();
     _currentMonth = MONTHS[_startDateOfWeek.month - 1];
@@ -525,7 +525,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                                       ),
                                     ),
                                     Expanded(
-                                      child: AutoSizeText(occurrence.room,
+                                      child: AutoSizeText(timetableOccurrence.room,
                                         style: TextStyle(fontWeight: FontWeight.w500),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
