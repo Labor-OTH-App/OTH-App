@@ -62,7 +62,7 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
       padding: const EdgeInsets.all(16),
       child: Center(
         child: Text(
-          "Ups! Beim Laden der Räume ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+          "Ups! Beim Laden der Räume ist leider ein Fehler aufgetreten.\n Probier's bitte später nochmal.",
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 20),
         ),
@@ -83,7 +83,7 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
   }
 
   Widget _appBarView() => AppBar(
-    title: Text("GEBÄUDE " +buldings.letter), //freeRooms.faculties.join(',').toString()
+    title: Text(buldings.letter+ " GEBÄUDE"), //freeRooms.faculties.join(',').toString()
     centerTitle: true
   );
 

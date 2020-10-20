@@ -79,7 +79,7 @@ class FirstConfigScreen extends StatelessWidget {
                       onPressed: () {
                         if (config.getSelectedFaculty() == null) {
                           var title = "Fehler";
-                          var description = "Bitte wählen sie eine Fakultät!";
+                          var description = "Bitte wähle eine Fakultät!";
                           _showAlertDialog(context, title, description);
                         }
                         else {

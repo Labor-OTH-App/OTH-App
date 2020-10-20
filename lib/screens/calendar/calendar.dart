@@ -102,7 +102,15 @@ class _CalendarState extends State<Calendar> {
   Widget _buildCalendarTitleText() {
     return Expanded(
       child: FlatButton(
-        child: Text(_selectedMonth + ' ' + _selectedDate.year.toString(), style: const TextStyle(color: Colors.white, letterSpacing: 1.5, fontSize: 16, fontWeight: FontWeight.normal),),
+        child: Text(
+          _selectedMonth + ' ' + _selectedDate.year.toString(),
+          style: const TextStyle(
+              color: Colors.white,
+              letterSpacing: 1.5,
+              fontSize: 16,
+              fontWeight: FontWeight.normal
+          ),
+        ),
         onPressed: () {
           setState(() {
             _calendarVisible = !_calendarVisible;

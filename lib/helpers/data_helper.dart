@@ -12,9 +12,12 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/helpers/clear_stores.dart';
 
 class DataHelper {
   static void initBlocs(BuildContext context) async {
+    await ClearStores.resetStoresAfterNewVersion();
+
     _initData(context);
     _initMetaData(context);
     _initCalendar(context);
