@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,7 +40,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   @override
   void initState() {
     super.initState();
-    _pageViewController = PageController();
+    _pageViewController = PageController(initialPage: 999);
     _today = DateTime.now();
     _setStartDateOfWeek();
     _currentMonth = MONTHS[_startDateOfWeek.month - 1];
@@ -214,31 +215,26 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   BoxBorder _calculateBorder(Color color, bool hasNextHour, bool hasPreviousHour) {
-    // TODO: rounded borders on only specific sides not possible -> find workaround
     if(hasNextHour && hasPreviousHour) {
       return Border.symmetric(
-        horizontal: BorderSide(
+        vertical: BorderSide(
           color: color,
           width: 5.0,
           style: BorderStyle.solid
         ),
       );
     } else if(hasNextHour) {
-      BorderSide borderSide = BorderSide(
+      return Border.all(
           color: color,
           width: 5.0,
           style: BorderStyle.solid
       );
-      // TODO: change
-      return Border.fromBorderSide(borderSide);
     } else if(hasPreviousHour) {
-      BorderSide borderSide = BorderSide(
+      return Border.all(
           color: color,
           width: 5.0,
           style: BorderStyle.solid
       );
-      // TODO: change
-      return Border.fromBorderSide(borderSide);
     } else {
       return Border.all(
           color: color,
@@ -347,42 +343,50 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return List.generate(6, (index) {
       DateTime date = _startDateOfWeek.add(Duration(days: index));
       if(date.day == _today.day && date.month == _today.month && date.year == _today.year) {
-        return Container(
-          width: _timeSlotWidth,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(DAYS[index], style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
-              Container(
-                height: 24,
-                width: 24,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12)
-                ),
-                child: Center(child: Text(date.day.toString(), style: TextStyle(color: Theme.of(context).primaryColor, fontSize: TITLE_FONT_SIZE - 4)))
-              )
-            ],
-          ),
-        );
+        return _getDayWidget(index, date);
       } else {
-        return Container(
-          width: _timeSlotWidth,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(DAYS[index], style: TextStyle(
-                  color: Colors.white, fontSize: TITLE_FONT_SIZE)),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4.0),
-                child: Text(date.day.toString(), style: TextStyle(
-                    color: Colors.white, fontSize: TITLE_FONT_SIZE - 4)),
-              )
-            ],
-          ),
-        );
+        return _getTodayWidget(index, date);
       }
     });
+  }
+
+  Widget _getDayWidget(int index, DateTime date) {
+    return Container(
+      width: _timeSlotWidth,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(DAYS[index], style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+          Container(
+              height: 24,
+              width: 24,
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12)
+              ),
+              child: Center(child: Text(date.day.toString(), style: TextStyle(color: Theme.of(context).primaryColor, fontSize: TITLE_FONT_SIZE - 4)))
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _getTodayWidget(int index, DateTime date) {
+    return Container(
+      width: _timeSlotWidth,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(DAYS[index], style: TextStyle(
+              color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4.0),
+            child: Text(date.day.toString(), style: TextStyle(
+                color: Colors.white, fontSize: TITLE_FONT_SIZE - 4)),
+          )
+        ],
+      ),
+    );
   }
 
   Widget _getTimetableForDays() {
@@ -437,10 +441,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     List<Widget> breaks = [];
     List<Widget> lectures = [];
     lectures.add(_getLectureTime(numberOfClass));
-    breaks.add(Container(
-      width: _timeSlotWidth,
-      color: Colors.white,
-    ));
+    breaks.add(_getRegularBreakWidget());
     if(_subjects != null && _subjects.length > 0) {
       lectures.addAll(List.generate(6, (weekday) {
         for(Subject subject in _subjects) {
@@ -449,90 +450,21 @@ class _TimetableScreenState extends State<TimetableScreen> {
               for (TimetableOccurrence timetableOccurrence in occurrence.timetableOccurrences) {
                 if (_occurrenceIsInTimeSlot(weekday, numberOfClass, timetableOccurrence)) {
 
-                  bool hasNextHour = _hasNextHour(numberOfClass, timetableOccurrence);
                   bool hasPreviousHour = _hasPreviousHour(numberOfClass, timetableOccurrence);
 
-                  BorderRadiusGeometry borderRadius = _getBorderRadius(hasNextHour, hasPreviousHour);
-                  EdgeInsetsGeometry padding = _calculatePadding(hasNextHour, hasPreviousHour);
-                  List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence, hasNextHour, hasPreviousHour);
-
-                  BoxBorder border;
-                  if(timetableOccurrence.exercise)
-                    border = _calculateBorder(subject.color, hasNextHour, hasPreviousHour);
-
-                  Color _breakColor = Colors.white;
                   if(hasPreviousHour) {
-                    _breakColor = subject.color;
-                    breaks.add(Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
-                      child: Container(
-                        width: _timeSlotWidth - LECTURE_PADDING * 2,
-                        decoration: BoxDecoration(
-                            color: occurrence.exercise ? _getTimeSlotColor(weekday) : _breakColor,
-                            border: occurrence.exercise ? Border.symmetric(
-                              horizontal: BorderSide(
-                                  color: _breakColor,
-                                  width: 5.0,
-                                  style: BorderStyle.solid
-                              ),
-                            ) : null,
-                        ),
-                      ),
-                    ));
+                    breaks.add(_getBreakInBetweenOccurrences(occurrence, weekday, subject.color));
                   } else {
-                    breaks.add(Container(
-                      width: _timeSlotWidth,
-                      color: Colors.white,
-                    ));
+                    breaks.add(_getRegularBreakWidget());
                   }
 
-                  return Column(
-                    children: [
-                      Container(
-                        width: _timeSlotWidth,
-                        height: heights[0],
-                        color: _getTimeSlotColor(weekday),
-                      ),
-                      InkWell(
-                        onTap: () => _openTimetableOccurrenceScreen(subject, timetableOccurrence),
-                        child: Container(
-                          width: _timeSlotWidth,
-                          color: _getTimeSlotColor(weekday),
-                          child: Padding(
-                            padding: padding,
-                            child: Container(
-                              height: heights[1],
-                              decoration: BoxDecoration(
-                                  color: occurrence.exercise ? Colors.transparent : subject.color,
-                                  border: border,
-                                  borderRadius: borderRadius
-                              ),
-                              child: heights[1] >= 36 ? Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                    child: Align(
-                                      alignment: Alignment.bottomCenter,
-                                      child: Text(subject.shortName,
-                                        style: TextStyle(fontWeight: FontWeight.bold),),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(occurrence.room,
-                                      style: TextStyle(fontWeight: FontWeight.w500),),
-                                  ),
-                                ],
-                              ) : Container(),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: _timeSlotWidth,
-                        height: heights[2],
-                        color: _getTimeSlotColor(weekday),
-                      ),
-                    ],
+                  return _getTimetableOccurrenceWidget(
+                    hasPreviousHour: hasPreviousHour,
+                    numberOfClass: numberOfClass,
+                    occurrence: occurrence,
+                    timetableOccurrence: timetableOccurrence,
+                    subject: subject,
+                    weekday: weekday,
                   );
                 }
               }
@@ -540,30 +472,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
           }
         }
 
-        breaks.add(Container(
-          width: _timeSlotWidth,
-          color: Colors.white,
-        ));
+        breaks.add(_getRegularBreakWidget());
 
-        return Container(
-          width: _timeSlotWidth,
-          color: _getTimeSlotColor(weekday),
-        );
+        return _getEmptyTimeslot(weekday);
       }));
     } else {
-      breaks.addAll(List.generate(6, (index) {
-        return Container(
-          width: _timeSlotWidth,
-          color: Colors.white,
-        );
-      }));
+      breaks.addAll(List.generate(6, (index) => _getRegularBreakWidget()));
 
-      lectures.addAll(List.generate(6, (index) {
-        return Container(
-          width: _timeSlotWidth,
-          color: _getTimeSlotColor(index),
-        );
-      }));
+      lectures.addAll(List.generate(6, (index) => _getEmptyTimeslot(index)));
     }
     return [
       SizedBox(
@@ -594,6 +510,152 @@ class _TimetableScreenState extends State<TimetableScreen> {
             Text(END_TIMES[index]),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _getRegularBreakWidget() {
+    return Container(
+      width: _timeSlotWidth,
+      color: Colors.white,
+    );
+  }
+
+  Widget _getBreakInBetweenOccurrences(Occurrence occurrence, int weekday, Color breakColor) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
+      child: Stack(
+        children: [
+          Container(
+            width: _timeSlotWidth - LECTURE_PADDING * 2,
+            decoration: BoxDecoration(
+              color: occurrence.exercise ? _getTimeSlotColor(weekday) : breakColor,
+              border: occurrence.exercise ? Border.symmetric(
+                horizontal: BorderSide(
+                    color: breakColor,
+                    width: 3.0,
+                    style: BorderStyle.solid
+                ),
+              ) : null,
+            ),
+          ),
+          occurrence.exercise ? Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 5.0),
+            child: Container(
+              width: _timeSlotWidth - 12,
+              color: _getTimeSlotColor(weekday),
+            ),
+          ) : Container(),
+        ],
+      ),
+    );
+  }
+
+  Widget _getTimetableOccurrenceWidget({int weekday, Subject subject, TimetableOccurrence timetableOccurrence,
+      Occurrence occurrence, bool hasPreviousHour, int numberOfClass}) {
+
+    bool hasNextHour = _hasNextHour(numberOfClass, timetableOccurrence);
+
+    BorderRadiusGeometry borderRadius = _getBorderRadius(hasNextHour, hasPreviousHour);
+    EdgeInsetsGeometry padding = _calculatePadding(hasNextHour, hasPreviousHour);
+    // 0: heightBefore, 1: heightOfOccurrence, 2: heightAfter
+    List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence, hasNextHour, hasPreviousHour);
+
+    BoxBorder border;
+    if(timetableOccurrence.exercise)
+      border = _calculateBorder(subject.color, hasNextHour, hasPreviousHour);
+
+    return Column(
+      children: [
+        InkWell(
+          onTap: _openAddingSubjectScreen,
+          child: Container(
+            width: _timeSlotWidth,
+            height: 80 - heights[0] > 13 ? heights[0] : 67,
+            color: _getTimeSlotColor(weekday),
+          ),
+        ),
+        InkWell(
+          onTap: () => _openTimetableOccurrenceScreen(subject, timetableOccurrence),
+          child: Container(
+            width: _timeSlotWidth,
+            color: _getTimeSlotColor(weekday),
+            child: Padding(
+              padding: padding,
+              child: Stack(
+                children: [
+                  Container(
+                    height: heights[1] > 12 ? heights[1] : 12,
+                    decoration: BoxDecoration(
+                        color: occurrence.exercise ? Colors.transparent : subject.color,
+                        border: border,
+                        borderRadius: borderRadius
+                    ),
+                    child: heights[1] >= 36 ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.bottomCenter,
+                              child: AutoSizeText(subject.shortName,
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                minFontSize: 10,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: AutoSizeText(timetableOccurrence.room,
+                              style: TextStyle(fontWeight: FontWeight.w500),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              minFontSize: 10,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ) : Container(),
+                  ),
+                  occurrence.exercise && hasNextHour ? Padding(
+                    padding: EdgeInsets.fromLTRB(5.0, heights[1] - 8.0 < 0 ? 6 : heights[1] - 8, 5.0, 0.0),
+                    child: Container(
+                      height: heights[1] < 8.0 ? 6 : 8,
+                      color: _getTimeSlotColor(weekday),
+                    ),
+                  ) : Container(),
+                  occurrence.exercise && hasPreviousHour ? Padding(
+                    padding: EdgeInsets.fromLTRB(5.0, 0.0, 5.0, 0.0),
+                    child: Container(
+                      height: heights[1] < 0 ? 6 : 8,
+                      color: _getTimeSlotColor(weekday),
+                    ),
+                  ) : Container(),
+                ],
+              ),
+            ),
+          ),
+        ),
+        InkWell(
+          onTap: _openAddingSubjectScreen,
+          child: Container(
+            width: _timeSlotWidth,
+            height: 80 - heights[2] > 13 ? heights[2] : 67,
+            color: _getTimeSlotColor(weekday),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _getEmptyTimeslot(int weekday) {
+    return InkWell(
+      onTap: _openAddingSubjectScreen,
+      child: Container(
+        width: _timeSlotWidth,
+        color: _getTimeSlotColor(weekday),
       ),
     );
   }
