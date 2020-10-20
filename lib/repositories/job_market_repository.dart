@@ -32,7 +32,6 @@ Future<JobFilterOptions> getJobMarketInformation() async {
   }
 
   Future<JobItemDetails> getJobById(int jobId) async {
-    print("Loading data from backend for id $jobId");
     if (jobId > 0)
       return await _jobMarketService.getJobById(jobId);
     else

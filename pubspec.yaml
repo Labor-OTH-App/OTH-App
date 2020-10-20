@@ -104,6 +104,8 @@ flutter:
     - assets/icons/job_market/lesezeichenband.png
     - assets/icons/job_market/lupe-suchen.png
     - assets/icons/job_market/platzhalter-zuordnen.png
+    - assets/icons/job_market/hotel-with-three-floors.png
+    - assets/icons/job_market/internet.png
     - assets/fonts/
 
   fonts:
