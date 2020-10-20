@@ -9,7 +9,7 @@ class JobItem {
   //double longitude;
   String country;
 
-  //DateTime date;
+  DateTime refreshDate;
   bool isFavorite = false;
 
   JobItem(this.id, this.title, this.logo, this.url, this.company, this.country);
@@ -24,6 +24,7 @@ class JobItem {
     //this.longitude = data["lng"]== null ? null : data["lng"].toDouble();
     this.country = data["country"];
     this.isFavorite = data["isFavorite"] == null ? false : data["isFavorite"];
+    this.refreshDate = data["refreshDate"] == null ? "" : DateTime.parse(data["refreshDate"]);
   }
 
   Map<String, dynamic> toMap() => {
@@ -35,7 +36,7 @@ class JobItem {
         //"lat": latitude == null ? null : latitude,
         //"lng": longitude == null ? null : longitude,
         "country": country,
-        //"date" : date,
+        "refreshDate" : refreshDate == "" ? "" : refreshDate.toString(),
         "isFavorite": isFavorite == null ? false : isFavorite,
       };
 }

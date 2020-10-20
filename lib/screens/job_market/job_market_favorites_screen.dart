@@ -38,6 +38,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
 
   Widget _appBarView() => AppBar(
     title: Text("MARKIERT"),
+    centerTitle: true,
     actions: <Widget>[
       IconButton(
         icon: const Icon(Icons.delete),
@@ -80,7 +81,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
     return ListView.builder(
       key: Key(favoriteJobItems.length.toString()),
       itemCount: favoriteJobItems.length,
-      itemBuilder: (BuildContext context, int index) => JobItemWidget(favoriteJobItems[index]),
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(favoriteJobItems[index], true),
     );
   }
 
