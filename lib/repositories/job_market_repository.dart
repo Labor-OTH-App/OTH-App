@@ -1,5 +1,6 @@
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
+import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/job_market_service.dart';
 
@@ -30,7 +31,11 @@ Future<JobFilterOptions> getJobMarketInformation() async {
     );
   }
 
-  Future<JobItem> getJobById(int jobId) async {
+  Future<List<int>> getDetailPdf(String pdfUrl) async {
+    return await _jobMarketService.getDetailPdf(pdfUrl);
+  }
+
+  Future<JobItemDetails> getJobById(int jobId) async {
     if (jobId > 0)
       return await _jobMarketService.getJobById(jobId);
     else

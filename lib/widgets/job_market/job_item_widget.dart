@@ -1,27 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
-import 'package:oth_app/models/pdf_screen_arguments.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
+import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
   final JobItem jobItem;
+  final bool showDeleteDialog;
 
-  JobItemWidget(this.jobItem);
+  JobItemWidget(this.jobItem, this.showDeleteDialog);
 
   @override
   _JobItemWidgetState createState() =>
-      _JobItemWidgetState(jobItem, jobItem.isFavorite);
+      _JobItemWidgetState(jobItem, jobItem.isFavorite, showDeleteDialog);
 }
+
+enum ConfirmAction { CANCEL, ACCEPT }
 
 class _JobItemWidgetState extends State<JobItemWidget> {
   JobItem jobItem;
   bool _isFavourite;
+  bool showDeleteDialog;
 
-  _JobItemWidgetState(this.jobItem, this._isFavourite);
+  _JobItemWidgetState(this.jobItem, this._isFavourite, this.showDeleteDialog);
 
   @override
   Widget build(BuildContext context) {
@@ -46,15 +51,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
         child: new GestureDetector(
-          onTap: () => Navigator.pushNamed(
-            context,
-            ShowPdfFromUrlScreen.routeName,
-            arguments: PdfScreenArguments(
-                pdfUrl: jobItem.url,
-                title: "Details",
-                errorMessage:
-                    "Ups, das PDF konnte nicht geladen werden. Unter Umständen hat der Ersteller des Jobs kein PDF hinterlegt."),
-          ),
+          onTap: () => Navigator.of(context).pushNamed(JobItemDetailScreen.routeName, arguments: JobDetailScreenArguments(jobId: jobItem.id, pdfUrl: jobItem.url)),
           child: Card(
             elevation: 5,
             margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
@@ -91,10 +88,28 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       : Icons.bookmark_border),
                                   iconSize: 30,
                                   onPressed: () async {
-                                    setState(() =>
-                                        this._isFavourite = !_isFavourite);
-                                    BlocProvider.of<JobMarketBloc>(context)
-                                        .add(UpdateFavouriteStatus(jobItem));
+                                    if (this._isFavourite && showDeleteDialog) {
+                                      final ConfirmAction action =
+                                          await _asyncConfirmDialog(context);
+
+                                      setState(() {
+                                        if (action == ConfirmAction.ACCEPT) {
+                                          setState(
+                                              () => this._isFavourite = false);
+                                          BlocProvider.of<JobMarketBloc>(
+                                                  context)
+                                              .add(UpdateFavouriteStatus(
+                                                  jobItem));
+                                        }
+                                      });
+                                    } else {
+                                      setState(() {
+                                        this._isFavourite = !_isFavourite;
+                                        BlocProvider.of<JobMarketBloc>(context)
+                                            .add(
+                                                UpdateFavouriteStatus(jobItem));
+                                      });
+                                    }
                                   },
                                 ),
                               ],
@@ -102,41 +117,64 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                           ),
                           Padding(
                             padding: EdgeInsets.only(left: 9.0),
-                            child: Wrap(
+                            child: Row(
                               children: <Widget>[
                                 const ImageIcon(
                                   AssetImage(
                                       "assets/icons/job_market/hotel-mit-drei-etagen.png"),
                                   size: 16,
                                 ),
-                                Padding(
-                                  padding: EdgeInsets.only(left: 9.0, top: 1.0),
-                                  child: Text(
-                                    jobItem.company,
+                                Flexible(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 9.0, top: 1.0),
+                                        child: Text(
+                                          jobItem.company,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                )
+                                ),
                               ],
                             ),
                           ),
                           Padding(
                             padding: EdgeInsets.only(
-                                left: 7.0, top: 3.0, bottom: 0.0),
-                            child: Wrap(
+                                left: 9.0, top: 0.0, bottom: 0.0),
+                            child: Row(
                               children: <Widget>[
-                                const Icon(
-                                  Icons.place,
-                                  size: 20,
+                                const ImageIcon(
+                                  AssetImage(
+                                      "assets/icons/job_market/platzhalter-zuordnen.png"),
+                                  size: 16,
                                 ),
-                                Padding(
-                                  padding: EdgeInsets.only(
-                                      left: 7.0, top: 2.0, bottom: 8.0),
-                                  child: Text(
-                                    jobItem.country,
+                                Flexible(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 9.0, top: 6.0, bottom: 8.0),
+                                        child: Text(
+                                          jobItem.country,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
                             ),
                           ),
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 15.0, bottom: 3.0),
+                              child: Text(
+                                  DateFormat('dd.MM.yyyy').format(jobItem.refreshDate)
+                              ),
+                            ),
+                          )
                         ],
                       ),
                     ),
@@ -147,6 +185,33 @@ class _JobItemWidgetState extends State<JobItemWidget> {
           ),
         ),
       ),
+    );
+  }
+
+  Future _asyncConfirmDialog(BuildContext context) async {
+    return showDialog(
+      context: context,
+      barrierDismissible: false, // user must tap button for close dialog!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Favorit löschen?'),
+          content: const Text('Soll der Favorit gelöscht werden?'),
+          actions: [
+            FlatButton(
+              child: const Text('ABBRECHEN'),
+              onPressed: () {
+                Navigator.of(context).pop(ConfirmAction.CANCEL);
+              },
+            ),
+            FlatButton(
+              child: const Text('OK'),
+              onPressed: () {
+                Navigator.of(context).pop(ConfirmAction.ACCEPT);
+              },
+            )
+          ],
+        );
+      },
     );
   }
 }

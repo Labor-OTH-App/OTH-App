@@ -100,6 +100,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Widget _appBarView() => AppBar(
         title: Text("JOBBÖRSE"),
+        centerTitle: true,
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.bookmark),
@@ -126,7 +127,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return ListView.builder(
       shrinkWrap: true,
       itemCount: jobItems.length,
-      itemBuilder: (BuildContext context, int index) => JobItemWidget(jobItems[index]),
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(jobItems[index], false),
     );
   }
 
