@@ -19,10 +19,6 @@ class ShowPdfFromDataScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text("Detail PDF"),
         actions: [
-          IconButton(
-            icon: Icon(Icons.share),
-            onPressed: () {},
-          ),
         ],
       ),
       body: PDFViewer(document: ModalRoute.of(context).settings.arguments)

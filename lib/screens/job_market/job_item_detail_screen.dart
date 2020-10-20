@@ -35,14 +35,6 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
     this._pdfFuture = PDFDocument.fromURL(arguments.pdfUrl);
   }
 
-  /*
-    Todo
-    * Erstellungsdatum einfügen
-    * Neue Icons einbauen
-    * "PDF anzeigen"
-    * "Website"
-   */
-
   Widget _buildPdfButton({@required Widget errorContent}) {
     return FutureBuilder(
       future: _pdfFuture,

@@ -205,7 +205,7 @@ class _CalendarState extends State<Calendar> {
             onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
             calendarController: _calendarController,
             initialSelectedDay: _selectedDate,
-            onDaySelected: (DateTime date, List<dynamic> list) => _onDaySelected(date),
+            onDaySelected: (DateTime date, List<dynamic> list, List<dynamic> list2) => _onDaySelected(date),
             builders: CalendarBuilders(
               dayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarDayColor, false),
               selectedDayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarTodaySelectedDayColor, true),
