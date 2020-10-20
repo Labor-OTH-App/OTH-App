@@ -107,6 +107,9 @@ flutter:
     - assets/icons/job_market/platzhalter-zuordnen.png
     - assets/icons/job_market/hotel-with-three-floors.png
     - assets/icons/job_market/internet.png
+    - assets/icons/job_market/round-account-button-with-user-inside.png
+    - assets/icons/job_market/rounded-info-button.png
+    - assets/icons/job_market/map-placeholder.png
     - assets/fonts/
 
   fonts:
