@@ -235,7 +235,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   void populateMultiselectEq(List<Equipment> multiSelectItems) {
-    for (int v = 1; v < multiSelectItems.length; v++) {
+    for (int v = 0; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].name));
     }
   }

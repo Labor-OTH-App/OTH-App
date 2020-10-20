@@ -96,45 +96,63 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   Widget _buildFilterTitle() {
     return Padding(
       padding: EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0),
-      child: Container(
-        decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
-            borderRadius: const BorderRadius.all(Radius.circular(8.0))),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            IconButton(
-              icon: Icon(Icons.expand_more),
-              color: Colors.transparent,
-              onPressed: () {},
-            ),
-            Expanded(
-              child: Text(
-                "SUCHE",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontSize: 20,
-                    color: Colors.white,
-                    fontWeight: FontWeight.normal),
+      child: GestureDetector(
+        onTap: () {
+          setState(() {
+            if (_isExpanded == true) {
+              _isExpanded = false;
+            } else {
+              _isExpanded = true;
+            }
+          });
+        },
+        child: Container(
+          decoration: BoxDecoration(
+              color: Theme.of(context).primaryColor,
+              borderRadius: const BorderRadius.all(Radius.circular(8.0))),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              IconButton(
+                icon: Icon(Icons.expand_more),
+                color: Colors.transparent,
+                onPressed: () {
+                  setState(() {
+                    if (_isExpanded == true) {
+                      _isExpanded = false;
+                    } else {
+                      _isExpanded = true;
+                    }
+                  });
+                },
               ),
-            ),
-            IconButton(
-              icon: Icon(
-                _isExpanded ? Icons.expand_less : Icons.expand_more,
-                size: 32,
+              Expanded(
+                child: Text(
+                  "SUCHE",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                      fontWeight: FontWeight.normal),
+                ),
               ),
-              color: Colors.white,
-              onPressed: () {
-                setState(() {
-                  if (_isExpanded == true) {
-                    _isExpanded = false;
-                  } else {
-                    _isExpanded = true;
-                  }
-                });
-              },
-            ),
-          ],
+              IconButton(
+                  icon: Icon(
+                    _isExpanded ? Icons.expand_less : Icons.expand_more,
+                    size: 32,
+                  ),
+                  color: Colors.white,
+                  onPressed: () {
+                    setState(() {
+                      if (_isExpanded == true) {
+                        _isExpanded = false;
+                      } else {
+                        _isExpanded = true;
+                      }
+                    });
+                  }),
+            ],
+          ),
         ),
       ),
     );
@@ -231,46 +249,56 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: Padding(
-                          padding: EdgeInsets.only(top: 12.0, bottom: 10.0, left: 4.0, right: 2.0),
+                          padding: EdgeInsets.only(
+                              top: 12.0, bottom: 10.0, left: 4.0, right: 2.0),
                           child: SizedBox(
                             height: 30,
                             width: 115,
                             child: FlatButton(
-                                color: Colors.black,
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    Text("FINDEN", style: TextStyle(fontSize: 16.0, color: Colors.white)),
-                                    Padding(
-                                      padding: const EdgeInsets.only(left: 6.0),
-                                      child: ImageIcon(AssetImage("assets/icons/job_market/lupe-suchen.png"), color: Colors.white, size: 17),
-                                    ),
-                                  ],
-                                ),
-                                shape: OutlineInputBorder(
-                                  borderSide: BorderSide(style: BorderStyle.none, width: 0.0, color: Colors.black),
-                                  borderRadius: new BorderRadius.circular(8.0),
-                                ),
-                                onPressed: () {
-                                  BlocProvider.of<JobMarketBloc>(context)
-                                      .add(UpdateJobMarket(
-                                    text: _jobTitleController.text,
-                                    type: selectedFilter.jobType == null
-                                        ? null
-                                        : [selectedFilter.jobType.id],
-                                    faculty: selectedFilter.faculty == null
-                                        ? ""
-                                        : selectedFilter.faculty.identifier,
-                                    industry: selectedFilter.industry == null
-                                        ? null
-                                        : [selectedFilter.industry.id],
-                                    country: _countryController.text,
-                                  ));
+                              color: Colors.black,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text("FINDEN",
+                                      style: TextStyle(
+                                          fontSize: 16.0, color: Colors.white)),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 6.0),
+                                    child: ImageIcon(
+                                        AssetImage(
+                                            "assets/icons/job_market/lupe-suchen.png"),
+                                        color: Colors.white,
+                                        size: 17),
+                                  ),
+                                ],
+                              ),
+                              shape: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                    style: BorderStyle.none,
+                                    width: 0.0,
+                                    color: Colors.black),
+                                borderRadius: new BorderRadius.circular(8.0),
+                              ),
+                              onPressed: () {
+                                BlocProvider.of<JobMarketBloc>(context)
+                                    .add(UpdateJobMarket(
+                                  text: _jobTitleController.text,
+                                  type: selectedFilter.jobType == null
+                                      ? null
+                                      : [selectedFilter.jobType.id],
+                                  faculty: selectedFilter.faculty == null
+                                      ? ""
+                                      : selectedFilter.faculty.identifier,
+                                  industry: selectedFilter.industry == null
+                                      ? null
+                                      : [selectedFilter.industry.id],
+                                  country: _countryController.text,
+                                ));
 
-                                  // Close the keyboard and the filter mask
-                                  FocusScope.of(context).unfocus();
-                                  setState(() => _isExpanded = false);
-                                },
+                                // Close the keyboard and the filter mask
+                                FocusScope.of(context).unfocus();
+                                setState(() => _isExpanded = false);
+                              },
                             ),
                           ),
                         ),
@@ -281,9 +309,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       child: Container(
                         width: 30,
                         height: 30,
-                        decoration: BoxDecoration(color: Colors.black,
-                            shape: BoxShape.circle),
-                        child: Icon(Icons.delete, size: 20, color: Colors.white),
+                        decoration: BoxDecoration(
+                            color: Colors.black, shape: BoxShape.circle),
+                        child:
+                            Icon(Icons.delete, size: 20, color: Colors.white),
                       ),
                     ),
                   ],
@@ -477,8 +506,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         company: null,
         faculty: null,
       );
-      _countryController.text="";
-      _jobTitleController.text="";
+      _countryController.text = "";
+      _jobTitleController.text = "";
     });
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket());
   }
