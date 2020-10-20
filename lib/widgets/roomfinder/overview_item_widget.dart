@@ -83,8 +83,7 @@ class OverviewItemWidget extends StatelessWidget {
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
-                          Text( "Gebäude " +
-                            buildings.letter,
+                          Text( buildings.letter+ " Gebäude",
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(

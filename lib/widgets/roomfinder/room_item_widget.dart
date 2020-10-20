@@ -160,7 +160,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
       return Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Text("FREI", style: TextStyle(fontSize: 17, color: Colors.black)),
+          Text("FREI BIS 20:00", style: TextStyle(fontSize: 17, color: Colors.black)),
         ],
       );
     }
@@ -172,9 +172,9 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         itemBuilder: (BuildContext context, int index) {
           return Text(
             "FREI AB " +
-                (widget.room.times[index].start=="start"? "jetzt": widget.room.times[index].start)
+                (widget.room.times[index].start=="start"? "JETZT": widget.room.times[index].start)
               +
-                (widget.room.times[index].end == "end"? "":  " - " + widget.room.times[index].end),
+                (widget.room.times[index].end == "end"? " - 20:00":  " - " + widget.room.times[index].end),
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -192,7 +192,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     if (eqItems != null) {
       eqItems.clear();
     }
-
     for (int eqId in widget.room.equipmentIds) {
       if (count <= 6) {
         // Match the current eqId given in room.equipmentIds with the actual equipment
