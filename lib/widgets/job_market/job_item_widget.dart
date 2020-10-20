@@ -5,6 +5,7 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
@@ -50,8 +51,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
         child: new GestureDetector(
-          onTap: () => Navigator.of(context)
-              .pushNamed(JobItemDetailScreen.routeName, arguments: jobItem.id),
+          onTap: () => Navigator.of(context).pushNamed(JobItemDetailScreen.routeName, arguments: JobDetailScreenArguments(jobId: jobItem.id, pdfUrl: jobItem.url)),
           child: Card(
             elevation: 5,
             margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
