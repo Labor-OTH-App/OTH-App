@@ -567,10 +567,13 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
     return Column(
       children: [
-        Container(
-          width: _timeSlotWidth,
-          height: 80 - heights[0] > 13 ? heights[0] : 67,
-          color: _getTimeSlotColor(weekday),
+        InkWell(
+          onTap: _openAddingSubjectScreen,
+          child: Container(
+            width: _timeSlotWidth,
+            height: 80 - heights[0] > 13 ? heights[0] : 67,
+            color: _getTimeSlotColor(weekday),
+          ),
         ),
         InkWell(
           onTap: () => _openTimetableOccurrenceScreen(subject, timetableOccurrence),
@@ -635,19 +638,25 @@ class _TimetableScreenState extends State<TimetableScreen> {
             ),
           ),
         ),
-        Container(
-          width: _timeSlotWidth,
-          height: 80 - heights[2] > 13 ? heights[2] : 67,
-          color: _getTimeSlotColor(weekday),
+        InkWell(
+          onTap: _openAddingSubjectScreen,
+          child: Container(
+            width: _timeSlotWidth,
+            height: 80 - heights[2] > 13 ? heights[2] : 67,
+            color: _getTimeSlotColor(weekday),
+          ),
         ),
       ],
     );
   }
 
   Widget _getEmptyTimeslot(int weekday) {
-    return Container(
-      width: _timeSlotWidth,
-      color: _getTimeSlotColor(weekday),
+    return InkWell(
+      onTap: _openAddingSubjectScreen,
+      child: Container(
+        width: _timeSlotWidth,
+        color: _getTimeSlotColor(weekday),
+      ),
     );
   }
 }
