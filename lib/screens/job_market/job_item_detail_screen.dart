@@ -99,7 +99,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
         if (snapshot.connectionState == ConnectionState.done) {
           if (!snapshot.hasError && snapshot.hasData)
             return ListTile(
-                leading: Icon(Icons.picture_as_pdf, color: Colors.black),
+                leading: ImageIcon(AssetImage("assets/icons/job_market/pdf.png"), size: 22, color: Colors.black),
                 title: Text("Weitere Details anzeigen", style: TextStyle(color: Colors.blue)),
                 onTap: () => Navigator.of(context).pushNamed(ShowPdfFromDataScreen.routeName, arguments: snapshot.data),
             );

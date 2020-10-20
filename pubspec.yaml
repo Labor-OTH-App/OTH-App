@@ -110,6 +110,7 @@ flutter:
     - assets/icons/job_market/round-account-button-with-user-inside.png
     - assets/icons/job_market/rounded-info-button.png
     - assets/icons/job_market/map-placeholder.png
+    - assets/icons/job_market/pdf.png
     - assets/fonts/
 
   fonts:
