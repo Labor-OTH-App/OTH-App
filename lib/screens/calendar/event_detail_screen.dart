@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -45,7 +45,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         'Wer?\n${widget.event.organizer.name}\n\n\n'
     //'Mehr Infos unter _app deep link_\n'
         'Geteilt über die OTH-App\n'
-        'https://play.google.com/store?hl=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
+        'https://play.google.com/store/apps/details?id=oth.oth_app\n'
+        'https://apps.apple.com/de/app/oth-app/id1524480890?l=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
   }
 
   void _setOrganizerDescription() {
@@ -270,11 +271,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       leading: Icon(Icons.info, color: Colors.black),
                       title: Padding(
                         padding: const EdgeInsets.only(top: 8.0),
-                        child: Html(data:
-                            """
-                            ${widget.event.description}
-                            """,
-                          onLinkTap: _launchURL,
+                        child: CustomHtmlWidget(
+                          "${widget.event.description}",
+                          onTapUrl: _launchURL,
                         ),
                       ),
                     ),
@@ -419,7 +418,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
         ? Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Text('Die Veranstaltung war leider bereits...\n\nSie können Erinnerungen nur für zukünftige Events setzen.',),
+              Text('Die Veranstaltung liegt in der Vergangenheit.\n\Du kannst Erinnerungen nur für zukünftige Events setzen.',),
             ],
           )
       : SingleChildScrollView(
@@ -491,4 +490,47 @@ class _NotificationDialogState extends State<NotificationDialog> {
       ],
     );
   }
+}
+
+class CustomWidgetFactory extends WidgetFactory {
+  @override
+  void parseStyle(BuildMetadata meta, String key, String value) {
+    if (key == 'font-family') {
+      // prevent built-in font support from running
+      return;
+    }
+
+    super.parseStyle(meta, key, value);
+  }
+}
+
+class CustomHtmlWidget extends HtmlWidget {
+  CustomHtmlWidget(String html, {
+    bool buildAsync,
+    AsyncWidgetBuilder<Widget> buildAsyncBuilder,
+    bool enableCaching,
+    WidgetFactory Function() factoryBuilder,
+    Key key,
+    Uri baseUrl,
+    CustomStylesBuilder customStylesBuilder,
+    CustomWidgetBuilder customWidgetBuilder,
+    Color hyperlinkColor,
+    void Function(String) onTapUrl,
+    RebuildTriggers rebuildTriggers,
+    TextStyle textStyle,
+  }) : super(
+    html,
+    baseUrl: baseUrl,
+    buildAsync: buildAsync,
+    buildAsyncBuilder: buildAsyncBuilder,
+    customStylesBuilder: customStylesBuilder,
+    customWidgetBuilder: customWidgetBuilder,
+    enableCaching: enableCaching,
+    factoryBuilder: factoryBuilder ?? () => CustomWidgetFactory(),
+    hyperlinkColor: hyperlinkColor = Color(0xff0000FF),
+    onTapUrl: onTapUrl,
+    rebuildTriggers: rebuildTriggers,
+    textStyle: textStyle,
+    key: key,
+  );
 }

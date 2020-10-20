@@ -13,13 +13,12 @@ class FacultyFilterDialog extends StatefulWidget {
 }
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
-
   List<Faculty> _faculties = [];
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text("News Feed Auswahl"),
+      title: const Text("Auswahl der Neuigkeiten"),
       content: BlocBuilder(
         bloc: BlocProvider.of<DataBloc>(context),
         builder: (BuildContext context, DataState state) {
@@ -28,7 +27,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
           } else if (state is DataLoading) {
             return _getLoadingContent();
           } else if (state is DataLoaded) {
-            for(Faculty f in state.faculties) {
+            for (Faculty f in state.faculties) {
               _faculties.add(Faculty.fromJson(f.toMap()));
             }
             return FacultyList(faculties: _faculties);
@@ -41,16 +40,23 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       ),
       actions: <Widget>[
         FlatButton(
-          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         FlatButton(
-          child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Ok',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () async {
-            if(_faculties.length > 0) {
-              await FacultyStore.instance.update(_faculties, saveFeedSelection: false);
+            if (_faculties.length > 0) {
+              await FacultyStore.instance
+                  .update(_faculties, saveFeedSelection: false);
               BlocProvider.of<DataBloc>(context).add(UpdateData());
             }
             Navigator.of(context).pop();
@@ -61,13 +67,15 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   }
 
   Widget _getLoadingContent() {
-    return Center(child: LoadingIndicator(context).get(),);
+    return Center(
+      child: LoadingIndicator(context).get(),
+    );
   }
 
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center),
     );
   }
 }
@@ -82,7 +90,6 @@ class FacultyList extends StatefulWidget {
 }
 
 class _FacultyListState extends State<FacultyList> {
-
   List<Faculty> _faculties;
 
   @override
@@ -92,14 +99,14 @@ class _FacultyListState extends State<FacultyList> {
   }
 
   void _handleAllSelected(bool allSelected) {
-    if(allSelected) {
-      for(int i = 0; i < _faculties.length; i++) {
+    if (allSelected) {
+      for (int i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = true;
         });
       }
     } else {
-      for(int i = 0; i < _faculties.length; i++) {
+      for (int i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = false;
         });
@@ -117,7 +124,7 @@ class _FacultyListState extends State<FacultyList> {
         primary: true,
         itemCount: _faculties.length + 1,
         itemBuilder: (context, index) {
-          if(index == 0) {
+          if (index == 0) {
             return CheckboxListTile(
               activeColor: Theme.of(context).primaryColor,
               value: _faculties.every((faculty) {
@@ -126,11 +133,9 @@ class _FacultyListState extends State<FacultyList> {
               onChanged: (allSelected) => _handleAllSelected(allSelected),
               title: const Text('Alle auswählen'),
             );
-          } else if(![""].contains(_faculties[index - 1].identifier)) {
+          } else if (![""].contains(_faculties[index - 1].identifier)) {
             return CheckboxListTile(
-              activeColor: Theme
-                  .of(context)
-                  .primaryColor,
+              activeColor: Theme.of(context).primaryColor,
               value: _faculties[index - 1].selectedInFeed,
               onChanged: (changedValue) async {
                 setState(() {
@@ -141,9 +146,8 @@ class _FacultyListState extends State<FacultyList> {
             );
           } else {
             return CheckboxListTile(
-              activeColor: Theme
-                  .of(context)
-                  .primaryColor,
+              onChanged: null,
+              activeColor: Theme.of(context).primaryColor,
               value: _faculties[index - 1].selectedInFeed,
               title: Text(_faculties[index - 1].name),
             );
@@ -153,4 +157,3 @@ class _FacultyListState extends State<FacultyList> {
     );
   }
 }
-

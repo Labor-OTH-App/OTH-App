@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -72,6 +73,12 @@ class CalendarService {
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
+      if(error is DioError) {
+        if(error.response.statusCode == 400) {
+          await CalendarStore.instance.deleteAll();
+          return await getEvents();
+        }
+      }
       return Future.error(error);
     }
   }
