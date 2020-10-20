@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/widgets/timetable/day_selection_dialog.dart';
@@ -47,10 +48,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   void initState() {
     super.initState();
     _occurrence = widget.occurrence ?? Occurrence(id: Uuid().v1());
-    _dayController = TextEditingController(text: _newOccurrence() ? null : DAYS[_occurrence.startTime.weekday - 1]);
-    _dayController.addListener(() => widget.onChanged(""));
     _repetitionController = TextEditingController(text: _newOccurrence() ? null : REPETITION[RepetitionEnumMap[_occurrence.repetition]]);
     _repetitionController.addListener(() => widget.onChanged(""));
+    if(_repetitionController.value.text == REPETITION[1])
+      _dayController = TextEditingController(text: _newOccurrence() ? null : DAYS[_occurrence.startTime.weekday - 1]);
+    else
+      _dayController = TextEditingController(text: _newOccurrence() ? null : DateFormat.MMMEd("de_DE").format(_occurrence.startTime));
+    _dayController.addListener(() => widget.onChanged(""));
     _startTime = _occurrence.startTime;
     _endTime = _occurrence.endTime;
     _startTimeController = TextEditingController(text: _newOccurrence() ? null : DateFormat("HH:mm").format(_startTime));
@@ -193,6 +197,21 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     });
   }
 
+  void _openDateSelection() {
+    DatePicker.showDatePicker(
+        context,
+        currentTime: DateTime.now(),
+        minTime: DateTime.now(),
+        onConfirm: (date) {
+          _occurrence.startTime = date;
+          _occurrence.endTime = date;
+          _dayController.text = DateFormat.MMMEd("de_DE").format(_occurrence.startTime);
+        },
+        showTitleActions: true,
+        locale: LocaleType.de
+    );
+  }
+
   void _openTimeSelectionDialog(String selectedTime, bool startTime) async {
     FocusScope.of(context).requestFocus(new FocusNode());
 
@@ -235,6 +254,12 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       );
       if(result != null)
         _repetitionController.text = REPETITION[result];
+      String repetition = _repetitionController.value.text;
+      if(repetition != REPETITION[1] && DAYS.contains(_dayController.value.text)) {
+        _dayController.clear();
+      } else if(repetition == REPETITION[1] && !(DAYS.contains(_dayController.value.text))){
+        _dayController.clear();
+      }
     });
   }
 
@@ -280,9 +305,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _getOccurrenceTitle(),
+              _getRepetitionField(),
               _getDayAndType(),
               _getTimesAndRoom(),
-              _getRepetitionField(),
               widget.last ? SizedBox(height: 22,) : Container(),
             ],
           ),
@@ -327,7 +352,12 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   Widget _getDayField() {
     return InkWell(
-      onTap: () => _openDaySelectionDialog(DAYS.indexWhere((day) => day == _dayController.text) == -1 ? 0 : DAYS.indexWhere((day) => day == _dayController.text)),
+      onTap: () {
+        if(_repetitionController.value.text == REPETITION[1])
+          _openDaySelectionDialog(DAYS.indexWhere((day) => day == _dayController.text) == -1 ? 0 : DAYS.indexWhere((day) => day == _dayController.text));
+        else
+          _openDateSelection();
+      },
       child: IgnorePointer(
         child: Container(
           width: (MediaQuery.of(context).size.width - 48) / 2,
@@ -335,10 +365,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           child: SizedBox(
             height: TEXT_FIELD_HEIGHT,
             child: TextFormField(
-              decoration: _getInputDecoration("Tag", dropdown: true),
+              decoration: _getInputDecoration(_repetitionController.value.text == REPETITION[1] ? "Tag" : "Datum", dropdown: true),
               controller: _dayController,
               validator: _occurrenceDeleted ? _validateNull : _validateDay,
-              onSaved: _occurrenceDeleted ? null : _saveDay,
+              onSaved: (_occurrenceDeleted || _repetitionController.value.text != REPETITION[1]) ? null : _saveDay,
             ),
           ),
         ),
