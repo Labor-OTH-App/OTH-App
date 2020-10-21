@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
 import 'package:oth_app/models/job_market/job_item_details.dart';
+import 'package:oth_app/models/pdf_data_screen_arguments.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
@@ -101,7 +102,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
             return ListTile(
                 leading: ImageIcon(AssetImage("assets/icons/job_market/pdf.png"), size: 22, color: Colors.black),
                 title: Text("Weitere Details anzeigen", style: TextStyle(color: Colors.blue)),
-                onTap: () => Navigator.of(context).pushNamed(ShowPdfFromDataScreen.routeName, arguments: snapshot.data),
+                onTap: () => Navigator.of(context).pushNamed(ShowPdfFromDataScreen.routeName, arguments: PdfDataScreenArguments(pdf: snapshot.data, pdfUrl: _jobItemDetails.url)),
             );
           else
             return errorContent;
