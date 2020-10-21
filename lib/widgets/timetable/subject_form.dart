@@ -16,8 +16,8 @@ class SubjectForm extends StatefulWidget {
 
 class _SubjectFormState extends State<SubjectForm> {
 
-  static const DEFAULT_COLORS = [Color(0xCCCC99), Color(0xF0D700), Color(0xF37623),
-    Color(0xD13D3D), Color(0x660066), Color(0x45A9A9), Color(0x006633), Color(0x4A78D3)];
+  static const DEFAULT_COLORS = [Color(0xffCCCC99), Color(0xffF0D700), Color(0xffF37623),
+    Color(0xffD13D3D), Color(0xff660066), Color(0xff45A9A9), Color(0xff006633), Color(0xff4A78D3)];
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
   static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
   static const BORDER_RADIUS = 8.0;
@@ -34,15 +34,19 @@ class _SubjectFormState extends State<SubjectForm> {
 
   @override
   void initState() {
-    _setFacultyColors();
-
-    _setUsedAndShownColors();
-
     super.initState();
+
+    _loadColors();
 
     _subject = widget.subject;
     if(_subject.color != null)
       _selectedColor = _subject.color;
+  }
+
+  Future _loadColors() async {
+    await _setFacultyColors();
+
+    await _setUsedAndShownColors();
   }
 
   Future _setFacultyColors() async {
@@ -51,7 +55,6 @@ class _SubjectFormState extends State<SubjectForm> {
       if(f.color != null)
         _colors.add(f.color);
     }
-    setState(() {});
   }
 
   Future _setUsedAndShownColors() async {
