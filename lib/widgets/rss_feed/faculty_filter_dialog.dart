@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/data/data_event.dart';
-import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/news_feed/faculty.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
@@ -20,18 +20,18 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     return AlertDialog(
       title: const Text("Auswahl der Neuigkeiten"),
       content: BlocBuilder(
-        bloc: BlocProvider.of<DataBloc>(context),
-        builder: (BuildContext context, DataState state) {
-          if (state is DataUninitialized) {
+        bloc: BlocProvider.of<NewsFeedBloc>(context),
+        builder: (BuildContext context, NewsFeedState state) {
+          if (state is NewsFeedUninitialized) {
             return _getLoadingContent();
-          } else if (state is DataLoading) {
+          } else if (state is NewsFeedLoading) {
             return _getLoadingContent();
-          } else if (state is DataLoaded) {
+          } else if (state is NewsFeedLoaded) {
             for (Faculty f in state.faculties) {
               _faculties.add(Faculty.fromJson(f.toMap()));
             }
             return FacultyList(faculties: _faculties);
-          } else if (state is DataFailed) {
+          } else if (state is NewsFeedFailed) {
             return _getErrorContent();
           }
 
@@ -57,7 +57,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             if (_faculties.length > 0) {
               await FacultyStore.instance
                   .update(_faculties, saveFeedSelection: false);
-              BlocProvider.of<DataBloc>(context).add(UpdateData());
+              BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
             }
             Navigator.of(context).pop();
           },
