@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';

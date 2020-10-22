@@ -286,9 +286,9 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     }
   }
 
-  /*********************************
-   *          FOODLIST
-   *********************************/
+  /// *******************************
+  ///           FOODLIST
+  /// *******************************
 
   Widget getFoodList() {
     if (selectedDate != null && selectedCanteen != null) {
@@ -340,9 +340,9 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     });
   }
 
-  /*********************************
-   *          GENERAL
-   *********************************/
+  /// *******************************
+  ///             GENERAL
+  /// *******************************
 
   Center getMensaplanLoadingIndicator(String text) {
     return Center(

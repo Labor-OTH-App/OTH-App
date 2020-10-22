@@ -22,9 +22,9 @@ class FoodlistHelper {
 
   FoodlistHelper(this.primaryColorOfTheme);
 
-  /**
-   * An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
-   */
+  ///
+  /// An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
+  ///
   bool isAllergen(String allergen) {
     return !nonAllergens.contains(allergen);
   }
@@ -104,6 +104,9 @@ class FoodlistHelper {
         return ImageIcon(
             AssetImage("assets/icons/mensaplan_ingredients/leaf.png"));
       case "vegan":
+        return ImageIcon(
+            AssetImage("assets/icons/mensaplan_ingredients/leaf-1.png"));
+      default:
         return ImageIcon(
             AssetImage("assets/icons/mensaplan_ingredients/leaf-1.png"));
     }
