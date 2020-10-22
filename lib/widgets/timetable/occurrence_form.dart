@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
-import 'package:oth_app/widgets/timetable/day_selection_dialog.dart';
-import 'package:oth_app/widgets/timetable/repetition_selection_dialog.dart';
-import 'package:oth_app/widgets/timetable/time_selection_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/day_selection_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/repetition_selection_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 import 'package:uuid/uuid.dart';
 
 class OccurrenceForm extends StatefulWidget {
