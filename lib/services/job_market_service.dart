@@ -14,12 +14,6 @@ class JobMarketService {
 
   final dateFormat = DateFormat("yyyy-MM-dd");
 
-  Future<List<int>> getDetailPdf(String pdfUrl) async {
-    final response = await _baseService.get(pdfUrl);
-
-    return utf8.encode(response.data);
-  }
-
   Future<JobFilterOptions> getJobMarketInformation() async {
     try {
       final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_INFO);

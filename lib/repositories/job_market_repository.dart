@@ -31,10 +31,6 @@ Future<JobFilterOptions> getJobMarketInformation() async {
     );
   }
 
-  Future<List<int>> getDetailPdf(String pdfUrl) async {
-    return await _jobMarketService.getDetailPdf(pdfUrl);
-  }
-
   Future<JobItemDetails> getJobById(int jobId) async {
     if (jobId > 0)
       return await _jobMarketService.getJobById(jobId);
