@@ -5,7 +5,7 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class EventTile extends StatelessWidget {

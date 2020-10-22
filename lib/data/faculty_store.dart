@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:oth_app/data/app_database.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:sembast/sembast.dart';
 
 class FacultyStore {

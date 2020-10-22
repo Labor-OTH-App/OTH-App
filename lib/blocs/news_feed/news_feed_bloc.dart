@@ -5,7 +5,7 @@ import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
 import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';

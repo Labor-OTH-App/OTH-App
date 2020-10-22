@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/timetable_store.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class SubjectForm extends StatefulWidget {
