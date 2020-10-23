@@ -12,7 +12,7 @@ class Faculty {
   List<Semester> semesters;
   List<Professor> professors;
 
-  Faculty({this.name, this.identifier, this.feeds, this.selectedInFeed, this.color});
+  Faculty({this.name, this.identifier, this.feeds, this.selectedInFeed, this.color, this.semesters, this.professors});
   Faculty.fromJson(Map<String, dynamic> data) {
     this.name = data["name"];
     this.identifier = data["identifier"];

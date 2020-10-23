@@ -14,10 +14,10 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/helpers/clear_stores.dart';
-import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
-import 'package:provider/provider.dart';
 
 class DataHelper {
   static void initBlocs(BuildContext context) async {
@@ -62,8 +62,10 @@ class DataHelper {
   }
 
   static void _loadSelectedFacultyDetails(BuildContext context) async {
-    String id = Provider.of<Config>(context, listen: false).getSelectedFaculty();
-    if(id != null)
-      FacultyRepository.instance.getFacultyById(id);
+    List<Faculty> faculties = await FacultyStore.instance.getAll();
+    for(Faculty faculty in faculties) {
+      if(faculty.selectedInFeed)
+        await FacultyRepository.instance.getFacultyById(faculty.identifier);
+    }
   }
 }

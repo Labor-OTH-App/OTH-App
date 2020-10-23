@@ -28,7 +28,7 @@ class FacultyRepository {
     if(index != -1)
       storedFaculties[index] = faculty;
 
-    await _facultyStore.update(storedFaculties, saveFeedSelection: true);
+    await _facultyStore.update(storedFaculties, saveFeedSelection: false);
     return faculty;
   }
 }
