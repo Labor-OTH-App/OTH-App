@@ -201,16 +201,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _updateTimetableOccurrences(Occurrence stored, Occurrence newOcc) {
-    if (newOcc.startTime != stored.startTime
-        || newOcc.endTime != stored.endTime
-        || newOcc.room != stored.room
-        || newOcc.repetition != stored.repetition
-        || newOcc.exercise != stored.exercise) {
-
-      // occurrence changed
+    if(_changed) {
       newOcc.timetableOccurrences = [];
       for (TimetableOccurrence timetableOcc in stored.timetableOccurrences) {
-
         // set new date
         DateTime startTime = timetableOcc.startTime;
         DateTime endTime = timetableOcc.endTime;
@@ -262,85 +255,115 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       return period.start.isBefore(DateTime.now()) && period.end.isAfter(DateTime.now());
     });
 
-    if(newOcc.repetition != Repetition.once) {
-      DateTime semesterStart = currentPeriod.start;
-      if(newOcc.startTime.weekday > semesterStart.weekday) {
-        newOcc.startTime = DateTime(
-            semesterStart.year, semesterStart.month, semesterStart.day,
-            newOcc.startTime.hour, newOcc.startTime.minute)
-            .add(Duration(days: newOcc.startTime.weekday - semesterStart.weekday));
-        newOcc.endTime = DateTime(
-            semesterStart.year, semesterStart.month, semesterStart.day,
-            newOcc.endTime.hour, newOcc.endTime.minute)
-            .add(Duration(days: newOcc.endTime.weekday - semesterStart.weekday));
-      } else {
-        newOcc.startTime = DateTime(
-            semesterStart.year, semesterStart.month, semesterStart.day,
-            newOcc.startTime.hour, newOcc.startTime.minute)
-            .add(Duration(days: 7 - (semesterStart.weekday - newOcc.startTime.weekday)));
-        newOcc.endTime = DateTime(
-            semesterStart.year, semesterStart.month, semesterStart.day,
-            newOcc.endTime.hour, newOcc.endTime.minute)
-            .add(Duration(days: 7 - (semesterStart.weekday - newOcc.endTime.weekday)));
-      }
+    DateTime semesterStart = currentPeriod.start;
 
-      int semesterWeeks = (currentPeriod.end.difference(currentPeriod.start).inDays / 7).round();
-
-      switch (newOcc.repetition) {
-        case Repetition.once:
-          break;
-        case Repetition.weekly:
-          newOcc.timetableOccurrences = List.generate(semesterWeeks, (index) {
-            return TimetableOccurrence(
-                id: Uuid().v1(),
-                room: newOcc.room,
-                name: _subject.name,
-                shortName: _subject.shortName,
-                exercise: newOcc.exercise,
-                professor: _subject.professor,
-                startTime: newOcc.startTime.add(Duration(days: index * 7)),
-                endTime: newOcc.endTime.add(Duration(days: index * 7)));
-          });
-          break;
-        case Repetition.twoWeekly:
-          newOcc.timetableOccurrences = List.generate((semesterWeeks / 2).round(), (index) {
-            return TimetableOccurrence(
-                id: Uuid().v1(),
-                room: newOcc.room,
-                name: _subject.name,
-                shortName: _subject.shortName,
-                exercise: newOcc.exercise,
-                professor: _subject.professor,
-                startTime: newOcc.startTime.add(Duration(days: index * 14)),
-                endTime: newOcc.endTime.add(Duration(days: index * 14)));
-          });
-          break;
-        case Repetition.monthly:
-          newOcc.timetableOccurrences = List.generate((semesterWeeks / 2).round(), (index) {
-            return TimetableOccurrence(
-                id: Uuid().v1(),
-                room: newOcc.room,
-                name: _subject.name,
-                shortName: _subject.shortName,
-                exercise: newOcc.exercise,
-                professor: _subject.professor,
-                startTime: newOcc.startTime.add(Duration(days: index * 28)),
-                endTime: newOcc.endTime.add(Duration(days: index * 28)));
-          });
-          break;
-      }
-    } else {
-      newOcc.timetableOccurrences = [TimetableOccurrence(
-          id: Uuid().v1(),
-          room: newOcc.room,
-          name: _subject.name,
-          shortName: _subject.shortName,
-          exercise: newOcc.exercise,
-          professor: _subject.professor,
-          startTime: newOcc.startTime,
-          endTime: newOcc.endTime)
-      ];
+    switch (newOcc.repetition) {
+      case Repetition.once:
+        newOcc.timetableOccurrences = [TimetableOccurrence(
+            id: Uuid().v1(),
+            room: newOcc.room,
+            name: _subject.name,
+            shortName: _subject.shortName,
+            exercise: newOcc.exercise,
+            professor: _subject.professor,
+            startTime: newOcc.startTime,
+            endTime: newOcc.endTime)
+        ];
+        break;
+      case Repetition.weekly:
+        if(newOcc.startTime.weekday > semesterStart.weekday) {
+          newOcc.startTime = DateTime(
+              semesterStart.year, semesterStart.month, semesterStart.day,
+              newOcc.startTime.hour, newOcc.startTime.minute)
+              .add(Duration(days: newOcc.startTime.weekday - semesterStart.weekday));
+          newOcc.endTime = DateTime(
+              semesterStart.year, semesterStart.month, semesterStart.day,
+              newOcc.endTime.hour, newOcc.endTime.minute)
+              .add(Duration(days: newOcc.endTime.weekday - semesterStart.weekday));
+        } else {
+          newOcc.startTime = DateTime(
+              semesterStart.year, semesterStart.month, semesterStart.day,
+              newOcc.startTime.hour, newOcc.startTime.minute)
+              .add(Duration(days: 7 - (semesterStart.weekday - newOcc.startTime.weekday)));
+          newOcc.endTime = DateTime(
+              semesterStart.year, semesterStart.month, semesterStart.day,
+              newOcc.endTime.hour, newOcc.endTime.minute)
+              .add(Duration(days: 7 - (semesterStart.weekday - newOcc.endTime.weekday)));
+        }
+        List<TimetableOccurrence> timetableOccurrences = [];
+        int i = 0;
+        while(_getNewEndTime(newOcc.endTime, i * 7).isBefore(currentPeriod.end)) {
+          DateTime newStartTime = _getNewStartTime(newOcc.startTime, i * 7);
+          DateTime newEndTime = _getNewEndTime(newOcc.endTime, i * 7);
+          timetableOccurrences.add(TimetableOccurrence(
+              id: Uuid().v1(),
+              room: newOcc.room,
+              name: _subject.name,
+              shortName: _subject.shortName,
+              exercise: newOcc.exercise,
+              professor: _subject.professor,
+              startTime: newStartTime,
+              endTime: newEndTime
+          ));
+          i++;
+        }
+        newOcc.timetableOccurrences = timetableOccurrences;
+        break;
+      case Repetition.twoWeekly:
+        List<TimetableOccurrence> timetableOccurrences = [];
+        int i = 0;
+        while(_getNewEndTime(newOcc.endTime, i * 14).isBefore(currentPeriod.end)) {
+          DateTime newStartTime = _getNewStartTime(newOcc.startTime, i * 14);
+          DateTime newEndTime = _getNewEndTime(newOcc.endTime, i * 14);
+          timetableOccurrences.add(TimetableOccurrence(
+              id: Uuid().v1(),
+              room: newOcc.room,
+              name: _subject.name,
+              shortName: _subject.shortName,
+              exercise: newOcc.exercise,
+              professor: _subject.professor,
+              startTime: newStartTime,
+              endTime: newEndTime
+          ));
+          i++;
+        }
+        newOcc.timetableOccurrences = timetableOccurrences;
+        break;
+      case Repetition.monthly:
+        List<TimetableOccurrence> timetableOccurrences = [];
+        int i = 0;
+        while(_getNewEndTime(newOcc.endTime, i * 28).isBefore(currentPeriod.end)) {
+          DateTime newStartTime = _getNewStartTime(newOcc.startTime, i * 28);
+          DateTime newEndTime = _getNewEndTime(newOcc.endTime, i * 28);
+          timetableOccurrences.add(TimetableOccurrence(
+              id: Uuid().v1(),
+              room: newOcc.room,
+              name: _subject.name,
+              shortName: _subject.shortName,
+              exercise: newOcc.exercise,
+              professor: _subject.professor,
+              startTime: newStartTime,
+              endTime: newEndTime
+          ));
+          i++;
+        }
+        newOcc.timetableOccurrences = timetableOccurrences;
+        break;
     }
+  }
+
+  DateTime _getNewStartTime(DateTime occStart, int addedDays) {
+    DateTime newStartTime = occStart.add(Duration(days: addedDays));
+    if(newStartTime.hour != occStart.hour)
+      newStartTime = DateTime(newStartTime.year, newStartTime.month, newStartTime.day, occStart.hour, newStartTime.minute);
+    return newStartTime;
+  }
+
+  DateTime _getNewEndTime(DateTime occEnd, int addedDays) {
+    DateTime newEndTime = occEnd.add(Duration(days: addedDays));
+    if(newEndTime.hour != occEnd.hour)
+      newEndTime = DateTime(newEndTime.year, newEndTime.month, newEndTime.day, occEnd.hour, newEndTime.minute);
+    return newEndTime;
   }
 
   @override

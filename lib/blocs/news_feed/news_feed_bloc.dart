@@ -1,0 +1,77 @@
+import 'dart:async';
+import 'package:bloc/bloc.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
+import 'package:oth_app/data/faculty_store.dart';
+import 'package:oth_app/data/news_feed_store.dart';
+import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
+import 'package:oth_app/models/meta/faculty.dart';
+import 'package:oth_app/models/news_feed/feed.dart';
+import 'package:oth_app/models/news_feed/feed_item.dart';
+import 'package:oth_app/repositories/faculty_repository.dart';
+
+class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
+
+  FacultyRepository _facultyRepository;
+  FacultyStore _facultyStore;
+  NewsFeedStore _newsFeedStore;
+
+  NewsFeedBloc() {
+    _facultyRepository = FacultyRepository.instance;
+    _facultyStore = FacultyStore.instance;
+    _newsFeedStore = NewsFeedStore.instance;
+  }
+
+  @override
+  NewsFeedState get initialState => NewsFeedUninitialized();
+
+  @override
+  Stream<NewsFeedState> mapEventToState(NewsFeedEvent event) async* {
+    if (event is InitNewsFeed) {
+      yield NewsFeedLoading();
+      try {
+        List<Faculty> faculties = await _facultyStore.getAll();
+        List<FeedItem> feedItems = await _newsFeedStore.getAll();
+        if(faculties.length > 0 || feedItems.length > 0)
+          yield NewsFeedLoaded(faculties, feedItems);
+      } catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
+      try {
+        List<Faculty> faculties = await _facultyRepository.getAll();
+        List<FeedItem> feedItems = await _loadFeedItems(faculties);
+        yield NewsFeedLoading();
+        yield NewsFeedLoaded(faculties, feedItems);
+      } catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
+    } else if (event is UpdateNewsFeed) {
+      try {
+        List<Faculty> faculties = await _facultyStore.getAll();
+        List<FeedItem> feedItems = await _loadFeedItems(faculties);
+        yield NewsFeedLoading();
+        yield NewsFeedLoaded(faculties, feedItems);
+      } catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
+    }
+  }
+
+  Future<List<FeedItem>> _loadFeedItems(List<Faculty> faculties) async {
+    List<FeedItem> feedItems = [];
+    for(Faculty f in faculties) {
+      if(f.selectedInFeed) {
+        for (Feed feed in f.feeds) {
+          feedItems.addAll(await RssFeedHelpers().getFeed(feed.rssUrl));
+        }
+      }
+    }
+    feedItems.sort((item1, item2) => item2.date.compareTo(item1.date));
+    _newsFeedStore.update(feedItems);
+    return feedItems;
+  }
+
+}

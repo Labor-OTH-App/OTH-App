@@ -100,8 +100,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   bool _occurrenceDateIsInWeek(DateTime startTime) {
-    return startTime.isBefore(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 18, 45).add(Duration(days: 5))) &&
-    startTime.isAfter(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 8, 15));
+    return startTime.isBefore(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 18, 46).add(Duration(days: 5))) &&
+    startTime.isAfter(DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 8, 14));
   }
 
   bool _occurrenceIsInTimeSlot(int weekday, int timeSlotNr, TimetableOccurrence occ) {

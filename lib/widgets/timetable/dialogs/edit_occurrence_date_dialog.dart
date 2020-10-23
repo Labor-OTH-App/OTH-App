@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
-import 'package:oth_app/widgets/timetable/time_selection_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 
 class EditOccurrenceDateDialog extends StatefulWidget {
   final DateTime oldStartDate;

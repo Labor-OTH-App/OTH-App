@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:oth_app/data/app_database.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:sembast/sembast.dart';
 
 class FacultyStore {
@@ -26,11 +26,14 @@ class FacultyStore {
     if(saveFeedSelection) {
       List<Faculty> savedFaculties = await getAll();
       for (Faculty faculty in savedFaculties) {
-        if (faculty.selectedInFeed) {
-          int index = faculties.indexWhere((f) =>
-          f.identifier == faculty.identifier);
+        int index = faculties.indexWhere((f) =>
+        f.identifier == faculty.identifier);
+        if (faculty.selectedInFeed)
           faculties[index].selectedInFeed = true;
-        }
+        if(faculties[index].professors == null && faculty.professors != null)
+          faculties[index].professors = faculty.professors;
+        if(faculties[index].semesters == null && faculty.semesters != null)
+          faculties[index].semesters = faculty.semesters;
       }
     }
     Database db = await _db;

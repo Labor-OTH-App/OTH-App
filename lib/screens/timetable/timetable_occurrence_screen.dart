@@ -11,8 +11,8 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
-import 'package:oth_app/widgets/timetable/edit_occurrence_date_dialog.dart';
-import 'package:oth_app/widgets/timetable/edit_occurrence_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';

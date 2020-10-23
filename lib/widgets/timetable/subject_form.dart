@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/timetable_store.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
+import 'package:oth_app/models/meta/professor.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class SubjectForm extends StatefulWidget {
@@ -16,8 +18,8 @@ class SubjectForm extends StatefulWidget {
 
 class _SubjectFormState extends State<SubjectForm> {
 
-  static const DEFAULT_COLORS = [Color(0xCCCC99), Color(0xF0D700), Color(0xF37623),
-    Color(0xD13D3D), Color(0x660066), Color(0x45A9A9), Color(0x006633), Color(0x4A78D3)];
+  static const DEFAULT_COLORS = [Color(0xffCCCC99), Color(0xffF0D700), Color(0xffF37623),
+    Color(0xffD13D3D), Color(0xff660066), Color(0xff45A9A9), Color(0xff006633), Color(0xff4A78D3)];
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
   static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
   static const BORDER_RADIUS = 8.0;
@@ -31,18 +33,27 @@ class _SubjectFormState extends State<SubjectForm> {
   bool _colorNotSet = false;
   bool _error = false;
   Subject _subject;
+  List<Professor> _professors = [];
+  TextEditingController _professorController;
 
   @override
   void initState() {
-    _setFacultyColors();
-
-    _setUsedAndShownColors();
-
     super.initState();
+
+    _loadColors();
+    _loadProfessors();
 
     _subject = widget.subject;
     if(_subject.color != null)
       _selectedColor = _subject.color;
+
+    _professorController = TextEditingController(text: _subject.professor);
+  }
+
+  Future _loadColors() async {
+    await _setFacultyColors();
+
+    await _setUsedAndShownColors();
   }
 
   Future _setFacultyColors() async {
@@ -51,7 +62,6 @@ class _SubjectFormState extends State<SubjectForm> {
       if(f.color != null)
         _colors.add(f.color);
     }
-    setState(() {});
   }
 
   Future _setUsedAndShownColors() async {
@@ -82,6 +92,25 @@ class _SubjectFormState extends State<SubjectForm> {
       }
 
     }
+  }
+
+  Future _loadProfessors() async {
+    List<Faculty> faculties = await FacultyStore.instance.getAll();
+    for(Faculty faculty in faculties) {
+      if(faculty.professors != null && faculty.professors.length != 0)
+        _professors.addAll(faculty.professors);
+    }
+  }
+  
+  List<String> _getSuggestions(String query) {
+    List<String> matches = List();
+    for (Professor prof in _professors) {
+      if((prof.foreName + prof.longName).length > 5)
+        matches.add("${prof.foreName} ${prof.longName}");
+    }
+
+    matches.retainWhere((s) => s.toLowerCase().contains(query.toLowerCase()));
+    return matches;
   }
 
   InputDecoration _getInputDecoration(String hintText) {
@@ -231,11 +260,24 @@ class _SubjectFormState extends State<SubjectForm> {
                 child: Container(
                   height: TEXT_FIELD_HEIGHT,
                   decoration: _getBoxDecoration(),
-                  child: TextFormField(
-                    decoration: _getInputDecoration("Professor"),
-                    initialValue: _subject.professor,
+                  child: TypeAheadFormField(
+                    itemBuilder: (context, suggestion) {
+                      return ListTile(
+                        title: Text(suggestion),
+                      );
+                    },
+                    suggestionsCallback: _getSuggestions,
+                    onSuggestionSelected: (suggestion) {
+                      _professorController.text = suggestion;
+                    },
+                    textFieldConfiguration: TextFieldConfiguration(
+                      decoration: _getInputDecoration("Professor"),
+                      onChanged: (text) {
+                        widget.onChanged(text);
+                      },
+                      controller: _professorController
+                    ),
                     validator: _validateProfessorAndColor,
-                    onChanged: widget.onChanged,
                     onSaved: _saveProfessor,
                   ),
                 ),

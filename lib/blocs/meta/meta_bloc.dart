@@ -5,16 +5,14 @@ import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/meta/meta_data.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
-import 'package:oth_app/repositories/meta_repository.dart';
+import 'package:oth_app/services/meta_service.dart';
 
 
 class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
 
-  MetaDataRepository _metaDataRepository;
   JobMarketRepository _jobMarketRepository;
 
   MetaDataBloc() {
-    _metaDataRepository = MetaDataRepository.instance;
     _jobMarketRepository = JobMarketRepository.instance;
   }
 
@@ -26,7 +24,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     if(event is InitMetaData) {
       yield MetaDataLoading();
       try {
-        MetaData metaData = await _metaDataRepository.getMetaData();
+        MetaData metaData = await MetaDataService().getMetaData();
         JobFilterOptions jobFilterOptions = await _jobMarketRepository.getJobMarketInformation();
         jobFilterOptions.faculties = await FacultyStore.instance.getAll();
 
