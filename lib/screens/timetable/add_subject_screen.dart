@@ -201,16 +201,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _updateTimetableOccurrences(Occurrence stored, Occurrence newOcc) {
-    if (newOcc.startTime != stored.startTime
-        || newOcc.endTime != stored.endTime
-        || newOcc.room != stored.room
-        || newOcc.repetition != stored.repetition
-        || newOcc.exercise != stored.exercise) {
-
-      // occurrence changed
+    if(_changed) {
       newOcc.timetableOccurrences = [];
       for (TimetableOccurrence timetableOcc in stored.timetableOccurrences) {
-
         // set new date
         DateTime startTime = timetableOcc.startTime;
         DateTime endTime = timetableOcc.endTime;
