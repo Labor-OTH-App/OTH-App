@@ -100,12 +100,13 @@ class _SubjectFormState extends State<SubjectForm> {
       if(faculty.professors != null && faculty.professors.length != 0)
         _professors.addAll(faculty.professors);
     }
+    _professors.sort((prof1, prof2) => prof1.longName.compareTo(prof2.longName));
   }
   
   List<String> _getSuggestions(String query) {
     List<String> matches = List();
     for (Professor prof in _professors) {
-      if((prof.foreName + prof.longName).length > 5)
+      if((prof.foreName + prof.longName).length > 8)
         matches.add("${prof.foreName} ${prof.longName}");
     }
 

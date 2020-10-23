@@ -63,9 +63,18 @@ class DataHelper {
 
   static void _loadSelectedFacultyDetails(BuildContext context) async {
     List<Faculty> faculties = await FacultyStore.instance.getAll();
-    for(Faculty faculty in faculties) {
-      if(faculty.selectedInFeed)
-        await FacultyRepository.instance.getFacultyById(faculty.identifier);
+    List<Faculty> detailedFaculties = [];
+    for(Faculty f in faculties) {
+      if(f.selectedInFeed) {
+        Faculty faculty = await FacultyRepository.instance.getFacultyById(f.identifier);
+        faculty.selectedInFeed = true;
+        detailedFaculties.add(faculty);
+      } else {
+        f.professors = null;
+        f.semesters = null;
+        detailedFaculties.add(f);
+      }
     }
+    await FacultyStore.instance.update(detailedFaculties, saveFeedSelection: false);
   }
 }
