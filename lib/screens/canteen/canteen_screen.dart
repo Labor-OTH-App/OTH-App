@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import "package:collection/collection.dart";
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/mensaplan/foodlist_helper.dart';
-import 'package:oth_app/helpers/mensaplan/mensaplan_helper.dart';
+import 'package:oth_app/helpers/mensaplan/canteen_helper.dart';
 import 'package:oth_app/models/mensaplan/canteen.dart';
 import 'package:oth_app/models/mensaplan/food.dart';
 import 'package:oth_app/models/mensaplan/opening_date.dart';
+import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -21,7 +22,8 @@ class CanteenOverviewScreen extends StatefulWidget {
 }
 
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
-  final MensaplanHelper _mensaplanHelper = new MensaplanHelper();
+  final CanteenRepository _canteenRepository = CanteenRepository.instance;
+
   FoodlistHelper _foodlistHelper;
 
   var primaryColorOfTheme;
@@ -37,7 +39,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   @override
   void initState() {
     super.initState();
-    futureCanteens = _mensaplanHelper.fetchCanteens();
+    futureCanteens = _canteenRepository.fetchCanteens();
     futureCanteens.then((canteens) async {
       _prefs = await SharedPreferences.getInstance();
       if (_prefs.containsKey(recentSelectedCanteen)) {
@@ -91,9 +93,9 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     );
   }
 
-  ///*********************************
+  /// ********************************
   ///             APP BAR
-  ///*********************************
+  /// ********************************
 
   AppBar _getAppBar() {
     return AppBar(
@@ -109,9 +111,9 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     );
   }
 
-  ///*********************************
+  /// ********************************
   ///        CANTEEN SELECTION
-  ///*********************************
+  /// ********************************
 
   Widget createCanteenSelectionDialog(List<Canteen> canteens) {
     return AlertDialog(
@@ -193,9 +195,9 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         fontWeight: FontWeight.normal);
   }
 
-  ///*********************************
+  /// ********************************
   ///      DATE NAVIGATION BOX
-  ///*********************************
+  /// ********************************
 
   Widget createDateNavigationBox() {
     return Container(
@@ -215,7 +217,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     var isDisabled;
     if (selectedCanteen != null &&
         selectedDate != null &&
-        _mensaplanHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) >
+        CanteenHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) >
             0) {
       color = Colors.white;
       isDisabled = false;
@@ -247,7 +249,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
     if (selectedCanteen == null ||
         selectedDate == null ||
-        _mensaplanHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) <
+        CanteenHelper.getIndexOfOpeningDate(selectedCanteen, selectedDate) <
             (selectedCanteen.dates.length - 1)) {
       color = Colors.white;
       isDisabled = false;
@@ -286,9 +288,9 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     }
   }
 
-  /*********************************
-   *          FOODLIST
-   *********************************/
+  /// ********************************
+  ///             FOODLIST
+  /// ********************************
 
   Widget getFoodList() {
     if (selectedDate != null && selectedCanteen != null) {
@@ -299,7 +301,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           itemBuilder: (context, position) {
             return Container(
               child: FutureBuilder<List<Food>>(
-                future: _mensaplanHelper.fetchFood(
+                future: _canteenRepository.fetchFood(
                     selectedCanteen, selectedDate, position),
                 builder: (context, snapshot) {
                   if (snapshot.hasData && snapshot.data.isNotEmpty) {
@@ -340,9 +342,9 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     });
   }
 
-  /*********************************
-   *          GENERAL
-   *********************************/
+  /// ********************************
+  ///             GENERAL
+  /// ********************************
 
   Center getMensaplanLoadingIndicator(String text) {
     return Center(
@@ -360,9 +362,11 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   }
 
   Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center,),
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?", textAlign: TextAlign.center,),
+      ),
     );
   }
 }
