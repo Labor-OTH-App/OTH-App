@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/models/mensaplan/food.dart';
-import 'package:oth_app/models/mensaplan/ingredient.dart';
 
-class FoodlistHelper {
+class FoodListHelper {
   static const nonAllergens = [
     "Geflügel",
     "Schweinefleisch",
@@ -20,92 +19,42 @@ class FoodlistHelper {
   ];
   final primaryColorOfTheme;
 
-  FoodlistHelper(this.primaryColorOfTheme);
+  FoodListHelper(this.primaryColorOfTheme);
 
-  /**
-   * An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
-   */
-  bool isAllergen(String allergen) {
-    return !nonAllergens.contains(allergen);
-  }
-
-  List<PopupMenuItem> getFoodIngredients() {
-    var ingredients = [
-      Ingredient("Schwein", getIconFor("Schweinefleisch")),
-      Ingredient("Rind", getIconFor("Rindfleisch")),
-      Ingredient("Geflügel", getIconFor("Geflügel")),
-      Ingredient("Lamm", getIconFor("Lamm")),
-      Ingredient("Wild", getIconFor("Wild")),
-      Ingredient("Meerestier", getIconFor("Fisch")),
-      Ingredient("Alkohol", getIconFor("Alkohol")),
-      Ingredient("Mensa Vital", getIconFor("Mensa Vital")),
-      Ingredient("Aktionsgericht", getIconFor("Aktionsgericht")),
-      Ingredient(
-          "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
-          getIconFor(
-              "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen")),
-      Ingredient("Vegetarisch", getIconFor("vegetarisch")),
-      Ingredient("Vegan", getIconFor("vegan")),
-    ];
-
-    return ingredients
-        .map((ingredient) => PopupMenuItem(
-              child: Row(children: <Widget>[
-                Container(
-                    margin: EdgeInsets.only(right: 8),
-                    child: IconTheme(
-                      data: IconThemeData(color: primaryColorOfTheme),
-                      child: ingredient.icon,
-                    )),
-                Expanded(
-                    child: Text(ingredient.name,
-                        style: TextStyle(color: primaryColorOfTheme)))
-              ]),
-              enabled: false,
-            ))
-        .toList();
-  }
+  // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
+  bool isAllergen(String allergen) => !nonAllergens.contains(allergen);
 
   ImageIcon getIconFor(String name) {
     switch (name) {
       case "Rindfleisch":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/cow.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/cow.png"));
       case "Schweinefleisch":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/pig.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/pig.png"));
       case "Geflügel":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
-      case "Alkohol":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/alcohol.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/chicken.png"));
       case "Lamm":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/lamb.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/lamb.png"));
       case "Wild":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/deer.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/deer.png"));
       case "Fisch":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/fish.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/fish.png"));
 
+      case "Alkohol":
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/alcohol.png"));
       case "Mensa Vital":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/vital.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/vital.png"));
       case "Aktionsgericht":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/action.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/action.png"));
       case "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/bio.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/bio.png"));
 
       case "vegetarisch":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/leaf.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/leaf.png"));
       case "vegan":
-        return ImageIcon(
-            AssetImage("assets/icons/mensaplan_ingredients/leaf-1.png"));
+        return ImageIcon(AssetImage("assets/icons/mensaplan_ingredients/leaf-1.png"));
+
+      default:
+        return null;
     }
   }
 

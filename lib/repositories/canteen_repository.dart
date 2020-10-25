@@ -32,7 +32,6 @@ class CanteenRepository {
     ];
   }
 
-
   Future<List<Food>> fetchFood(Canteen canteen, OpeningDate date, int position) async {
     return _canteenService.fetchFood(canteen, date, position);
   }
@@ -54,4 +53,5 @@ class CanteenRepository {
       return canteens.first;
     }
   }
+
 }

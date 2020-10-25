@@ -23,7 +23,7 @@ class CanteenOverviewScreen extends StatefulWidget {
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   final CanteenRepository _canteenRepository = CanteenRepository.instance;
 
-  FoodlistHelper _foodlistHelper;
+  FoodListHelper _foodlistHelper;
 
   var primaryColorOfTheme;
 
@@ -47,17 +47,30 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     primaryColorOfTheme = Theme.of(context).primaryColor;
-    _foodlistHelper = FoodlistHelper(primaryColorOfTheme);
+    _foodlistHelper = FoodListHelper(primaryColorOfTheme);
 
     return Scaffold(
       appBar: AppBar(
-        title: Center(child: Text("MENSAPLAN")),
+        centerTitle: true,
+        title: Text("MENSAPLAN"),
         actions: <Widget>[
           PopupMenuButton(
             icon: const Icon(Icons.info_outline),
             tooltip: 'Inhaltsstoffe',
-            itemBuilder: (BuildContext context) =>
-                _foodlistHelper.getFoodIngredients(),
+            itemBuilder: (BuildContext context) => <PopupMenuItem>[
+              _buildIngredientPopupMenuButton("Schwein", "Schweinefleisch"),
+              _buildIngredientPopupMenuButton("Rind", "Rindfleisch"),
+              _buildIngredientPopupMenuButton("Geflügel", "Geflügel"),
+              _buildIngredientPopupMenuButton("Lamm", "Lamm"),
+              _buildIngredientPopupMenuButton("Wild", "Wild"),
+              _buildIngredientPopupMenuButton("Meerestier", "Fisch"),
+              _buildIngredientPopupMenuButton("Alkohol", "Alkohol"),
+              _buildIngredientPopupMenuButton("Mensa Vital", "Mensa Vital"),
+              _buildIngredientPopupMenuButton("Aktionsgericht", "Aktionsgericht"),
+              _buildIngredientPopupMenuButton("DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen", "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen"),
+              _buildIngredientPopupMenuButton("Vegetarisch", "vegetarisch"),
+              _buildIngredientPopupMenuButton("Vegan", "vegan"),
+            ]
           )
         ],
       ),
@@ -80,11 +93,29 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   }
 
   /// ********************************
+  ///             APP BAR
+  /// ********************************
+  Widget _buildIngredientPopupMenuButton(String ingredientName, String ingredientIconName) {
+    return PopupMenuItem(
+      child: Row(children: <Widget>[
+        Container(
+            margin: EdgeInsets.only(right: 8),
+            child: IconTheme(
+              data: IconThemeData(color: primaryColorOfTheme),
+              child:  _foodlistHelper.getIconFor(ingredientIconName),
+            )),
+        Expanded(
+            child: Text(ingredientName,
+                style: TextStyle(color: primaryColorOfTheme)))
+      ]),
+      enabled: false,
+    );
+  }
+
+  /// ********************************
   ///        CANTEEN SELECTION
   /// ********************************
-
   Widget createCanteenSelectionDialog(List<Canteen> canteens) {
-    print("Selected canteen: $selectedCanteen");
     return AlertDialog(
       title: Text("Wähle deine Mensa"),
       content: SingleChildScrollView(
@@ -165,7 +196,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   /// ********************************
   ///      DATE NAVIGATION BOX
   /// ********************************
-
   Widget createDateNavigationBox() {
     return Container(
       decoration: BoxDecoration(
@@ -258,7 +288,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   /// ********************************
   ///             FOODLIST
   /// ********************************
-
   Widget getFoodList() {
     if (selectedDate != null && selectedCanteen != null) {
       return PageView.builder(
@@ -312,7 +341,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   /// ********************************
   ///             GENERAL
   /// ********************************
-
   Center getMensaplanLoadingIndicator(String text) {
     return Center(
       child: Column(
