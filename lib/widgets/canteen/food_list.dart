@@ -7,6 +7,7 @@ import 'package:oth_app/models/canteen/opening_date.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
+
 class FoodList extends StatefulWidget {
   final Canteen selectedCanteen;
   final OpeningDate selectedDate;
@@ -23,7 +24,6 @@ class _FoodListState extends State<FoodList> {
   final CanteenRepository _canteenRepository = CanteenRepository.instance;
 
   var primaryColorOfTheme;
-
 
   @override
   Widget build(BuildContext context) {
@@ -182,8 +182,6 @@ class _FoodListState extends State<FoodList> {
             )
     ).toList();
   }
-
-
 
   Widget _getErrorContent() {
     return Center(
