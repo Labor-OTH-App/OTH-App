@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:oth_app/config/api_config.dart';
 import 'base_service.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
@@ -18,7 +19,7 @@ class CanteenService {
 
       var dateString = date.date;
 
-      final response = await _baseService.get("https://openmensa.org/api/v2/canteens/$canteenId/days/$dateString/meals");
+      final response = await _baseService.get(APIConfig.OPEN_MENSA_API + "/$canteenId/days/$dateString/meals");
       final rawFood = List.from(response.data);
 
       List<Food> foodItems = rawFood.map((food) => Food.fromJson(food)).toList();
