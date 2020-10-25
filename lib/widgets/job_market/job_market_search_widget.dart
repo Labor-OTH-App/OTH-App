@@ -1,8 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_event.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/news_feed/faculty.dart';
@@ -30,9 +33,31 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   final _countryController = TextEditingController();
 
   JobFilterOptions jobFilterOptions;
-  JobFilter selectedFilter;
+  JobFilter selectedFilter = new JobFilter(
+      jobType: null, jobTitle: "", industry: null, country: "", faculty: null);
+  JobFilter savedFilter;
 
-  _JobMarketSearchWidgetState(this.jobFilterOptions, this.selectedFilter);
+  _JobMarketSearchWidgetState(this.jobFilterOptions, this.savedFilter);
+
+  @override
+  void initState() {
+    setSelectedFilterToSavedFilter(savedFilter, jobFilterOptions);
+    BlocProvider.of<JobMarketBloc>(context)
+        .add(UpdateJobMarket(
+      jobTitle: selectedFilter.jobTitle,
+      type: selectedFilter.jobType == null
+          ? null
+          : [selectedFilter.jobType.id],
+      faculty: selectedFilter.faculty == null
+          ? ""
+          : selectedFilter.faculty.identifier,
+      industry: selectedFilter.industry == null
+          ? null
+          : [selectedFilter.industry.id],
+      country: selectedFilter.country,
+    ));
+    super.initState();
+  }
 
   @override
   void dispose() {
@@ -280,9 +305,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 borderRadius: new BorderRadius.circular(8.0),
                               ),
                               onPressed: () {
+                                selectedFilter.jobTitle =
+                                    _jobTitleController.text;
+                                selectedFilter.country =
+                                    _countryController.text;
+
                                 BlocProvider.of<JobMarketBloc>(context)
                                     .add(UpdateJobMarket(
-                                  text: _jobTitleController.text,
+                                  jobTitle: selectedFilter.jobTitle,
                                   type: selectedFilter.jobType == null
                                       ? null
                                       : [selectedFilter.jobType.id],
@@ -292,12 +322,15 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                   industry: selectedFilter.industry == null
                                       ? null
                                       : [selectedFilter.industry.id],
-                                  country: _countryController.text,
+                                  country: selectedFilter.country,
                                 ));
 
                                 // Close the keyboard and the filter mask
                                 FocusScope.of(context).unfocus();
                                 setState(() => _isExpanded = false);
+
+                                BlocProvider.of<MetaDataBloc>(context).add(
+                                    UpdateSelectedJobFilter(selectedFilter));
                               },
                             ),
                           ),
@@ -369,8 +402,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               setState(() {
                 selectedFilter.jobType = value;
               });
-              BlocProvider.of<JobMarketBloc>(context)
-                  .add((UpdateSelectedJobFilter(selectedFilter)));
             },
             hint: Text(
               "Anstellungsart",
@@ -417,8 +448,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               setState(() {
                 selectedFilter.faculty = value;
               });
-              BlocProvider.of<JobMarketBloc>(context)
-                  .add((UpdateSelectedJobFilter(selectedFilter)));
             },
             hint: Text(
               "Fakultät",
@@ -465,8 +494,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               setState(() {
                 selectedFilter.industry = value;
               });
-              BlocProvider.of<JobMarketBloc>(context)
-                  .add((UpdateSelectedJobFilter(selectedFilter)));
             },
             hint: Text(
               "Branche",
@@ -500,15 +527,60 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   _resetFilter() {
     setState(() {
       selectedFilter = new JobFilter(
+        jobTitle: "",
         industry: null,
         jobType: null,
-        country: null,
-        company: null,
+        country: "",
         faculty: null,
       );
       _countryController.text = "";
+      selectedFilter.country = _countryController.text;
       _jobTitleController.text = "";
+      selectedFilter.jobTitle = _jobTitleController.text;
     });
+    BlocProvider.of<MetaDataBloc>(context).add(UpdateSelectedJobFilter(selectedFilter));
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket());
+  }
+
+  setSelectedFilterToSavedFilter(
+      JobFilter savedFilter, JobFilterOptions filterOptions) {
+    // set JobTitle
+    _jobTitleController.text = savedFilter.jobTitle;
+
+    // set Country
+    _countryController.text = savedFilter.country;
+
+    // set JobType
+    if (savedFilter != null) {
+      if (savedFilter.jobType != null) {
+        for (int i = 0; i < filterOptions.jobTypes.length; i++) {
+          if (savedFilter.jobType.id == filterOptions.jobTypes[i].id) {
+            selectedFilter.jobType = filterOptions.jobTypes[i];
+            break;
+          }
+        }
+      }
+
+      // set Faculty
+      if (savedFilter.faculty != null) {
+        for (int i = 0; i < filterOptions.faculties.length; i++) {
+          if (savedFilter.faculty.identifier.toLowerCase() ==
+              filterOptions.faculties[i].identifier.toLowerCase()) {
+            selectedFilter.faculty = filterOptions.faculties[i];
+            break;
+          }
+        }
+      }
+
+      // set Industry
+      if (savedFilter.industry != null) {
+        for (int i = 0; i < filterOptions.industries.length; i++) {
+          if (savedFilter.industry.id == filterOptions.industries[i].id) {
+            selectedFilter.industry = filterOptions.industries[i];
+            break;
+          }
+        }
+      }
+    }
   }
 }
