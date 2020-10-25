@@ -10,7 +10,6 @@ import 'package:oth_app/models/mensaplan/food.dart';
 import 'package:oth_app/models/mensaplan/opening_date.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class CanteenOverviewScreen extends StatefulWidget {
   static const routeName = "/canteen";
@@ -28,10 +27,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
   var primaryColorOfTheme;
 
-  SharedPreferences _prefs;
-  static const recentSelectedCanteen = "SELECTED_CANTEEN";
-
-  Future<List<Canteen>> futureCanteens;
   Canteen selectedCanteen;
   OpeningDate selectedDate;
   PageController foodListController = PageController();
@@ -39,46 +34,37 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   @override
   void initState() {
     super.initState();
-    futureCanteens = _canteenRepository.fetchCanteens();
-    futureCanteens.then((canteens) async {
-      _prefs = await SharedPreferences.getInstance();
-      if (_prefs.containsKey(recentSelectedCanteen)) {
-        var key = _prefs.getInt(recentSelectedCanteen);
-        selectedCanteen = canteens.firstWhere((x) => x.id == key,
-            orElse: () => canteens.first);
-      } else {
-        selectedCanteen = canteens.first;
+    _canteenRepository.getStoredCanteen().then(
+      (canteen) {
+        setState(() {
+          selectedCanteen = canteen;
+          selectedDate = _getFirstDateOrNull();
+        });
       }
-    }).then((_) {
-      selectedDate = _getFirstDateOrNull();
-    });
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     primaryColorOfTheme = Theme.of(context).primaryColor;
-    _foodlistHelper = new FoodlistHelper(primaryColorOfTheme);
-    return FutureBuilder<List<Canteen>>(
-        future: futureCanteens,
-        builder: (context, snapshot) {
-          return Scaffold(
-              appBar: _getAppBar(),
-              body: snapshot.hasData
-                  ? createOnlineWidget(snapshot.data)
-                  : createOfflineWidget());
-        });
-  }
+    _foodlistHelper = FoodlistHelper(primaryColorOfTheme);
 
-  Widget createOfflineWidget() {
-    return getMensaplanLoadingIndicator('Lade Mensaplan...');
-  }
-
-  Scaffold createOnlineWidget(List<Canteen> canteens) {
     return Scaffold(
+      appBar: AppBar(
+        title: Center(child: Text("MENSAPLAN")),
+        actions: <Widget>[
+          PopupMenuButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'Inhaltsstoffe',
+            itemBuilder: (BuildContext context) =>
+                _foodlistHelper.getFoodIngredients(),
+          )
+        ],
+      ),
       body: Column(
         children: <Widget>[
           Container(
-            child: createCanteenSelectionButton(canteens),
+            child: createCanteenSelectionButton(_canteenRepository.getCanteens()),
             margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
           ),
           Container(
@@ -90,24 +76,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           )
         ],
       ),
-    );
-  }
-
-  /// ********************************
-  ///             APP BAR
-  /// ********************************
-
-  AppBar _getAppBar() {
-    return AppBar(
-      title: Center(child: Text("MENSAPLAN")),
-      actions: <Widget>[
-        PopupMenuButton(
-          icon: const Icon(Icons.info_outline),
-          tooltip: 'Inhaltsstoffe',
-          itemBuilder: (BuildContext context) =>
-              _foodlistHelper.getFoodIngredients(),
-        )
-      ],
     );
   }
 
@@ -160,7 +128,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  selectedCanteen.name,
+                  selectedCanteen == null ? "" : selectedCanteen.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: _getTextStyle(Colors.white, 18),
@@ -180,10 +148,8 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   void _select(Canteen canteen) {
     setState(() {
       selectedCanteen = canteen;
-      if (_prefs != null) {
-        _prefs.setInt(recentSelectedCanteen, selectedCanteen.id);
-      }
     });
+    _canteenRepository.storeSelectedCanteen(canteen);
     Navigator.of(context).pop();
   }
 
@@ -237,7 +203,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
     widgetList.add(Expanded(
       child: Text(
-        formatDate(selectedDate.date),
+        selectedDate == null ? "" : formatDate(selectedDate.date),
         textAlign: TextAlign.center,
         style: TextStyle(
             color: Colors.white,
