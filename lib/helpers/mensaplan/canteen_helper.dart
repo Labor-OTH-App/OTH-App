@@ -1,4 +1,3 @@
-import 'package:intl/date_symbol_data_file.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/mensaplan/canteen.dart';
 import 'package:oth_app/models/mensaplan/opening_date.dart';
@@ -10,6 +9,8 @@ class CanteenHelper {
     "Alkohol", "Mensa Vital", "Aktionsgericht", "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
     "vegetarisch", "vegan",
   ];
+
+  static final dateFormat = DateFormat.EEEE("de").add_MMMd();
 
   // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
   static bool isAllergen(String allergen) => !nonAllergens.contains(allergen);
@@ -72,9 +73,7 @@ class CanteenHelper {
 
   static String formatDate(String dateString) {
     DateTime dateTime = DateTime.parse(dateString);
-    initializeDateFormatting("de", null);
-    var dateformat = new DateFormat.EEEE("de").add_MMMd();
-    return dateformat.format(dateTime);
+    return dateFormat.format(dateTime);
   }
 
   static OpeningDate getFirstDateOrNull(Canteen selectedCanteen) {

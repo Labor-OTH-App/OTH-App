@@ -394,7 +394,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     return widgetList;
   }
 
-
   Widget _buildTrailingIcon(Food food) {
     return Column(
       children: <Widget>[
