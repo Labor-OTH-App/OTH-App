@@ -23,8 +23,6 @@ class CanteenOverviewScreen extends StatefulWidget {
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   final CanteenRepository _canteenRepository = CanteenRepository.instance;
 
-  FoodListHelper _foodlistHelper;
-
   var primaryColorOfTheme;
 
   Canteen selectedCanteen;
@@ -47,7 +45,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     primaryColorOfTheme = Theme.of(context).primaryColor;
-    _foodlistHelper = FoodListHelper(primaryColorOfTheme);
 
     return Scaffold(
       appBar: AppBar(
@@ -85,7 +82,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
             margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
           ),
           Expanded(
-            child: getFoodList(),
+            child: _buildFoodList(),
           )
         ],
       ),
@@ -102,7 +99,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
             margin: EdgeInsets.only(right: 8),
             child: IconTheme(
               data: IconThemeData(color: primaryColorOfTheme),
-              child:  _foodlistHelper.getIconFor(ingredientIconName),
+              child:  ImageIcon(AssetImage(FoodListHelper.getIconPathFor(ingredientIconName))),
             )),
         Expanded(
             child: Text(ingredientName,
@@ -288,7 +285,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   /// ********************************
   ///             FOODLIST
   /// ********************************
-  Widget getFoodList() {
+  Widget _buildFoodList() {
     if (selectedDate != null && selectedCanteen != null) {
       return PageView.builder(
           onPageChanged: _pageChanged,
@@ -304,7 +301,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
                     return Container(
                         margin: EdgeInsets.only(left: 10, right: 10),
                         child: ListView(
-                          children: _foodlistHelper.getFoodListWidgets(
+                          children: _buildFoodListWidgets(
                               groupBy(snapshot.data, (val) => val.category)),
                         ));
                   } else {
@@ -320,7 +317,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
                         && !snapshot.error.toString().contains("The position and selected date do not match")) {
                       return _getErrorContent();
                     } else {
-                      return getMensaplanLoadingIndicator('Lade Essen...');
+                      return Center(child: LoadingIndicator(context).get());
                     }
                   }
                 },
@@ -332,6 +329,118 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     }
   }
 
+  List<Widget> _buildFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
+    var widgetList = <Widget>[];
+    if (groupedFood.containsKey("Suppe")) {
+      widgetList.addAll(_buildFoodGroup("Suppe", groupedFood));
+    }
+    if (groupedFood.containsKey("Hauptgerichte")) {
+      widgetList.addAll(_buildFoodGroup("Hauptgerichte", groupedFood));
+    }
+    if (groupedFood.containsKey("Beilagen")) {
+      widgetList.addAll(_buildFoodGroup("Beilagen", groupedFood));
+    }
+    if (groupedFood.containsKey("Nachspeisen")) {
+      widgetList.addAll(_buildFoodGroup("Nachspeisen", groupedFood));
+    }
+    return widgetList;
+  }
+
+  List<Widget> _buildFoodGroup(String group, Map<dynamic, List<Food>> foodList) {
+    var widgetList = <Widget>[];
+    widgetList.add(
+      Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
+            child: Container(height: 34, color: Colors.white,),
+          ),
+          Card(
+            elevation: 4,
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                Expanded(
+                  child: Container(
+                    child: Text(group,
+                        style: TextStyle(
+                            color: primaryColorOfTheme,
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal
+                        )
+                    ),
+                    decoration: BoxDecoration(
+                      color: Color(0xffe3e3e3),
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      )
+    );
+
+    widgetList.addAll(
+        foodList[group].map((food) => Card(
+          margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
+          elevation: 2.0,
+          child: Container(
+            decoration: new BoxDecoration(color: Colors.white),
+            child: ListTile(
+              dense: true,
+              title: Text(
+                  food.name,
+                  style: TextStyle(
+                      color: primaryColorOfTheme,
+                      fontSize: 16,
+                      fontWeight: FontWeight.normal)
+              ),
+              subtitle: Text(FoodListHelper.formatAllergens(food.ingredients.toSet()), style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal)),
+              trailing: _buildTrailingIcon(food),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+            ),
+          ),
+        ))
+    );
+
+    return widgetList;
+  }
+
+
+  Widget _buildTrailingIcon(Food food) {
+    return Column(
+      children: <Widget>[
+        Text(FoodListHelper.formatFoodPrice(food.foodPrice.student)),
+        Row(
+          children: _buildIngredientIconFor(food),
+          mainAxisSize: MainAxisSize.min,
+        )
+      ],
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    );
+  }
+
+  List<IconTheme> _buildIngredientIconFor(Food food) {
+    var ingredients = food.ingredients.toSet();
+    if (ingredients.contains('vegetarisch') && ingredients.contains('vegan')) {
+      ingredients.remove('vegetarisch');
+    }
+
+    // Filter allergens, since those are going to be displayed differently
+    var filteredIngredients = ingredients.where((ingredient) => !FoodListHelper.isAllergen(ingredient));
+
+    return filteredIngredients.map(
+      (ingredient) =>
+        IconTheme(
+          data: IconThemeData(color: primaryColorOfTheme),
+          child: ImageIcon(AssetImage(FoodListHelper.getIconPathFor(ingredient))),
+        )
+    ).toList();
+  }
+
   void _pageChanged(int newPage) {
     setState(() {
       selectedDate = selectedCanteen.dates[newPage];
@@ -341,21 +450,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   /// ********************************
   ///             GENERAL
   /// ********************************
-  Center getMensaplanLoadingIndicator(String text) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          LoadingIndicator(context).get(),
-          SizedBox(
-            height: 10.0,
-          ),
-          Text(text, style: TextStyle(fontSize: 18)),
-        ],
-      ),
-    );
-  }
-
   Widget _getErrorContent() {
     return Center(
       child: Padding(
