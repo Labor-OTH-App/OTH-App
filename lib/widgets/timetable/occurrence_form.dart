@@ -226,14 +226,14 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         if(startTime) {
           _startTime = result;
           _startTimeController.text = DateFormat("HH:mm").format(_startTime);
-          if(_endTime != null && _startTime.isAfter(_endTime)) {
+          if(_endTime != null && _startTime.isAfter(_endTime) || _endTimeController.text == "") {
             _endTime = _startTime.add(Duration(hours: 1, minutes: 30));
             _endTimeController.text = DateFormat("HH:mm").format(_endTime);
           }
         } else {
           _endTime = result;
           _endTimeController.text = DateFormat("HH:mm").format(_endTime);
-          if(_startTime != null && _endTime.isBefore(_startTime)) {
+          if(_startTime != null && _endTime.isBefore(_startTime) || _startTimeController.text == "") {
             _startTime = _endTime.subtract(Duration(hours: 1, minutes: 30));
             _startTimeController.text = DateFormat("HH:mm").format(_startTime);
           }
