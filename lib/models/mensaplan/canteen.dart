@@ -1,4 +1,4 @@
-import 'package:oth_app/models/mensaplan/canteen_dto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:oth_app/models/mensaplan/opening_date.dart';
 
 class Canteen {
@@ -6,8 +6,5 @@ class Canteen {
   final String name;
   final List<OpeningDate> dates;
 
-  Canteen(CanteenDTO canteenDTO, List<OpeningDate> dates)
-      : id = canteenDTO.id,
-        name = canteenDTO.name,
-        this.dates = dates;
+  Canteen({@required this.id, @required this.name, @required this.dates});
 }

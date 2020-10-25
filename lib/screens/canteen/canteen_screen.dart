@@ -84,6 +84,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   /// ********************************
 
   Widget createCanteenSelectionDialog(List<Canteen> canteens) {
+    print("Selected canteen: $selectedCanteen");
     return AlertDialog(
       title: Text("Wähle deine Mensa"),
       content: SingleChildScrollView(
@@ -97,7 +98,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
                 title: Text(canteens[index].name),
                 activeColor: Colors.black,
                 value: canteens[index],
-                groupValue: selectedCanteen,
+                groupValue: canteens.firstWhere((canteen) => canteen.id == selectedCanteen.id),
                 onChanged: (canteen) => _select(canteen),
                 controlAffinity: ListTileControlAffinity.trailing,
               );

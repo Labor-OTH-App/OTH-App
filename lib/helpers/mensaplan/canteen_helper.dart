@@ -32,10 +32,6 @@ class CanteenHelper {
         .toList();
   }
 
-  static bool arePositionsEqual(Canteen canteen, OpeningDate date, int position) {
-    return getIndexOfOpeningDate(canteen, date) == position;
-  }
-
   static int getIndexOfOpeningDate(Canteen canteen, OpeningDate date) {
     var dateStrings = canteen.dates.map((openingDate) => openingDate.date).toList();
     return dateStrings.indexOf(date.date);

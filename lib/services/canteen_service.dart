@@ -3,7 +3,6 @@ import 'base_service.dart';
 import 'package:oth_app/models/mensaplan/food.dart';
 import 'package:oth_app/models/mensaplan/canteen.dart';
 import 'package:oth_app/models/mensaplan/opening_date.dart';
-import 'package:oth_app/helpers/mensaplan/canteen_helper.dart';
 
 
 class CanteenService {
@@ -12,8 +11,6 @@ class CanteenService {
   Future<List<Food>> fetchFood(Canteen canteen, OpeningDate date, int position) async {
     try {
       var canteenId = canteen.id;
-      if (!CanteenHelper.arePositionsEqual(canteen, date, position))
-        Future.error("The position and selected date do not match");
 
       List<Food> foodList = List();
       if (date.closed)
