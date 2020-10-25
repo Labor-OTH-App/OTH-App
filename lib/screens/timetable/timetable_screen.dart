@@ -36,6 +36,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   DateTime _startDateOfWeek;
   String _currentMonth;
   List<Subject> _subjects;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -318,7 +319,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return Column(
       children: [
         _getDays(),
-        _getTimetableForDays(),
+        _getTimetableForDays(week),
       ],
     );
   }
@@ -389,37 +390,61 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _getTimetableForDays() {
+  Widget _getTimetableForDays(int week) {
     return BlocBuilder<TimetableBloc, TimetableState>(
         bloc: BlocProvider.of<TimetableBloc>(context),
         builder: (BuildContext context, TimetableState state) {
           if(state is TimetableLoading) {
-            return _buildTimetableLoadingState();
+            return _buildTimetableLoadingState(week);
           } else if(state is TimetableLoaded) {
             _subjects = state.subjects;
-            return _buildTimetableLoadedState();
+            return _buildTimetableLoadedState(week);
           }
           return _buildDefaultErrorState();
         }
     );
   }
 
-  Widget _buildTimetableLoadingState() {
+  Widget _buildTimetableLoadingState(int week) {
     return Expanded(
-      child: ListView.builder(
-        shrinkWrap: true,
-        itemCount: START_TIMES.length,
-        itemBuilder: _buildLectures,
+      child: CustomPaint(
+        foregroundPainter: CurrentTimeIndicatorPainter(
+          controller: _scrollController,
+          timeslotWidth: _timeSlotWidth,
+          timeSlotHeight: TIME_SLOT_HEIGHT,
+          breakHeight: BREAK_SLOT_HEIGHT,
+          week: week,
+        ),
+        child: ListView.builder(
+          shrinkWrap: true,
+          controller: _scrollController,
+          itemCount: START_TIMES.length,
+          itemBuilder: (context, index) {
+            return _buildLectures(context, index, week);
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildTimetableLoadedState() {
+  Widget _buildTimetableLoadedState(int week) {
     return Expanded(
-      child: ListView.builder(
-        shrinkWrap: true,
-        itemCount: START_TIMES.length,
-        itemBuilder: _buildLectures,
+      child: CustomPaint(
+        foregroundPainter: CurrentTimeIndicatorPainter(
+          controller: _scrollController,
+          timeslotWidth: _timeSlotWidth,
+          timeSlotHeight: TIME_SLOT_HEIGHT,
+          breakHeight: BREAK_SLOT_HEIGHT,
+          week: week,
+        ),
+        child: ListView.builder(
+          shrinkWrap: true,
+          controller: _scrollController,
+          itemCount: START_TIMES.length,
+          itemBuilder: (context, index) {
+            return _buildLectures(context, index, week);
+          },
+        ),
       ),
     );
   }
@@ -431,7 +456,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _buildLectures(BuildContext context, int numberOfClass) {
+  Widget _buildLectures(BuildContext context, int numberOfClass, int week) {
     return Column(
       children: _getbreaksAndLectures(numberOfClass),
     );
@@ -658,5 +683,92 @@ class _TimetableScreenState extends State<TimetableScreen> {
         color: _getTimeSlotColor(weekday),
       ),
     );
+  }
+}
+
+class CurrentTimeIndicatorPainter extends CustomPainter {
+  CurrentTimeIndicatorPainter({
+    @required this.controller,
+    this.timeslotWidth,
+    this.timeSlotHeight,
+    this.breakHeight,
+    this.week,
+    Listenable repaint,
+  })  : assert(controller != null),
+        _paint = Paint()..color = Colors.black;
+
+  final ScrollController controller;
+  final Paint _paint;
+  final double timeslotWidth;
+  final double timeSlotHeight;
+  final double breakHeight;
+  final int week;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+  DateTime now = DateTime.now();
+  double height = -1;
+
+  int breakSlot = _isInBreakSlot(now);
+  if(breakSlot != -1)
+    height = breakSlot * timeSlotHeight + breakSlot * breakHeight + breakHeight / 2 - controller.offset;
+
+  double timeSlotOffset = _getTimeSlotOffset(now);
+  if(timeSlotOffset != -1)
+    height = timeSlotOffset - controller.offset;
+
+  if(week != 999 || now.weekday == DateTime.sunday || now.isBefore(DateTime(now.year, now.month, now.day, 8, 14))
+  || now.isAfter(DateTime(now.year, now.month, now.day, 20, 15)) || height < 0) {
+    return;
+  }
+
+
+    canvas
+      ..drawCircle(Offset(timeslotWidth * now.weekday, height), 4, _paint)
+      ..drawLine(
+          Offset(timeslotWidth * now.weekday + 4, height),
+          Offset(timeslotWidth * now.weekday + timeslotWidth, height),
+          _paint,
+      );
+  }
+
+  @override
+  bool shouldRepaint(CurrentTimeIndicatorPainter oldDelegate) =>
+      _paint.color != oldDelegate._paint.color;
+
+  int _isInBreakSlot(DateTime time) {
+    if(time.isAfter(DateTime(time.year, time.month, time.day, 9, 45)) && time.isBefore(DateTime(time.year, time.month, time.day, 10, 00)))
+      return 1;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 11, 30)) && time.isBefore(DateTime(time.year, time.month, time.day, 11, 45)))
+      return 2;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 13, 15)) && time.isBefore(DateTime(time.year, time.month, time.day, 13, 30)))
+      return 3;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 15, 00)) && time.isBefore(DateTime(time.year, time.month, time.day, 15, 15)))
+      return 4;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 16, 45)) && time.isBefore(DateTime(time.year, time.month, time.day, 17, 00)))
+      return 5;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 18, 30)) && time.isBefore(DateTime(time.year, time.month, time.day, 18, 45)))
+      return 6;
+    else
+      return -1;
+  }
+
+  double _getTimeSlotOffset(DateTime time) {
+    if(time.isAfter(DateTime(time.year, time.month, time.day, 8, 14)) && time.isBefore(DateTime(time.year, time.month, time.day, 9, 46)))
+      return time.difference(DateTime(time.year, time.month, time.day, 8, 15)).inMinutes* (timeSlotHeight / 90) + breakHeight;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 9, 59)) && time.isBefore(DateTime(time.year, time.month, time.day, 11, 31)))
+      return time.difference(DateTime(time.year, time.month, time.day, 10, 00)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight + breakHeight * 2;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 11, 44)) && time.isBefore(DateTime(time.year, time.month, time.day, 13, 16)))
+      return time.difference(DateTime(time.year, time.month, time.day, 11, 45)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 2 + breakHeight * 3;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 13, 29)) && time.isBefore(DateTime(time.year, time.month, time.day, 15, 01)))
+      return time.difference(DateTime(time.year, time.month, time.day, 13, 30)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 3 + breakHeight * 4;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 15, 14)) && time.isBefore(DateTime(time.year, time.month, time.day, 16, 46)))
+      return time.difference(DateTime(time.year, time.month, time.day, 15, 15)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 4 + breakHeight * 5;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 16, 59)) && time.isBefore(DateTime(time.year, time.month, time.day, 18, 31)))
+      return time.difference(DateTime(time.year, time.month, time.day, 17, 00)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 5 + breakHeight * 6;
+    else if(time.isAfter(DateTime(time.year, time.month, time.day, 18, 44)) && time.isBefore(DateTime(time.year, time.month, time.day, 20, 16)))
+      return time.difference(DateTime(time.year, time.month, time.day, 18, 45)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 6 + breakHeight * 7;
+    else
+      return -1;
   }
 }
