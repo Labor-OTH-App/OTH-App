@@ -263,7 +263,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Center(child: Text('Stundenplan')),
+      title: Text('STUNDENPLAN'),
+      centerTitle: true,
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.add),
