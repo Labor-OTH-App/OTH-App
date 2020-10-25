@@ -1,15 +1,13 @@
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import "package:collection/collection.dart";
-import 'package:intl/intl.dart';
-import 'package:oth_app/helpers/mensaplan/foodlist_helper.dart';
 import 'package:oth_app/helpers/mensaplan/canteen_helper.dart';
 import 'package:oth_app/models/mensaplan/canteen.dart';
 import 'package:oth_app/models/mensaplan/food.dart';
 import 'package:oth_app/models/mensaplan/opening_date.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+
 
 class CanteenOverviewScreen extends StatefulWidget {
   static const routeName = "/canteen";
@@ -36,7 +34,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
       (canteen) {
         setState(() {
           selectedCanteen = canteen;
-          selectedDate = _getFirstDateOrNull();
+          selectedDate = CanteenHelper.getFirstDateOrNull(selectedCanteen);
         });
       }
     );
@@ -51,24 +49,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         centerTitle: true,
         title: Text("MENSAPLAN"),
         actions: <Widget>[
-          PopupMenuButton(
-            icon: const Icon(Icons.info_outline),
-            tooltip: 'Inhaltsstoffe',
-            itemBuilder: (BuildContext context) => <PopupMenuItem>[
-              _buildIngredientPopupMenuButton("Schwein", "Schweinefleisch"),
-              _buildIngredientPopupMenuButton("Rind", "Rindfleisch"),
-              _buildIngredientPopupMenuButton("Geflügel", "Geflügel"),
-              _buildIngredientPopupMenuButton("Lamm", "Lamm"),
-              _buildIngredientPopupMenuButton("Wild", "Wild"),
-              _buildIngredientPopupMenuButton("Meerestier", "Fisch"),
-              _buildIngredientPopupMenuButton("Alkohol", "Alkohol"),
-              _buildIngredientPopupMenuButton("Mensa Vital", "Mensa Vital"),
-              _buildIngredientPopupMenuButton("Aktionsgericht", "Aktionsgericht"),
-              _buildIngredientPopupMenuButton("DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen", "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen"),
-              _buildIngredientPopupMenuButton("Vegetarisch", "vegetarisch"),
-              _buildIngredientPopupMenuButton("Vegan", "vegan"),
-            ]
-          )
+          _buildIngredientPopupMenu()
         ],
       ),
       body: Column(
@@ -92,6 +73,27 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   /// ********************************
   ///             APP BAR
   /// ********************************
+  Widget _buildIngredientPopupMenu() {
+    return PopupMenuButton(
+        icon: const Icon(Icons.info_outline),
+        tooltip: 'Inhaltsstoffe',
+        itemBuilder: (BuildContext context) => <PopupMenuItem>[
+          _buildIngredientPopupMenuButton("Schwein", "Schweinefleisch"),
+          _buildIngredientPopupMenuButton("Rind", "Rindfleisch"),
+          _buildIngredientPopupMenuButton("Geflügel", "Geflügel"),
+          _buildIngredientPopupMenuButton("Lamm", "Lamm"),
+          _buildIngredientPopupMenuButton("Wild", "Wild"),
+          _buildIngredientPopupMenuButton("Meerestier", "Fisch"),
+          _buildIngredientPopupMenuButton("Alkohol", "Alkohol"),
+          _buildIngredientPopupMenuButton("Mensa Vital", "Mensa Vital"),
+          _buildIngredientPopupMenuButton("Aktionsgericht", "Aktionsgericht"),
+          _buildIngredientPopupMenuButton("DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen", "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen"),
+          _buildIngredientPopupMenuButton("Vegetarisch", "vegetarisch"),
+          _buildIngredientPopupMenuButton("Vegan", "vegan"),
+        ]
+    );
+  }
+
   Widget _buildIngredientPopupMenuButton(String ingredientName, String ingredientIconName) {
     return PopupMenuItem(
       child: Row(children: <Widget>[
@@ -99,7 +101,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
             margin: EdgeInsets.only(right: 8),
             child: IconTheme(
               data: IconThemeData(color: primaryColorOfTheme),
-              child:  ImageIcon(AssetImage(FoodListHelper.getIconPathFor(ingredientIconName))),
+              child:  ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredientIconName))),
             )),
         Expanded(
             child: Text(ingredientName,
@@ -231,7 +233,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
     widgetList.add(Expanded(
       child: Text(
-        selectedDate == null ? "" : formatDate(selectedDate.date),
+        selectedDate == null ? "" : CanteenHelper.formatDate(selectedDate.date),
         textAlign: TextAlign.center,
         style: TextStyle(
             color: Colors.white,
@@ -264,22 +266,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     ));
 
     return widgetList;
-  }
-
-  String formatDate(String dateString) {
-    DateTime dateTime = DateTime.parse(dateString);
-    initializeDateFormatting("de", null);
-    var dateformat = new DateFormat.EEEE("de").add_MMMd();
-    return dateformat.format(dateTime);
-  }
-
-  OpeningDate _getFirstDateOrNull() {
-    List<OpeningDate> dates = selectedCanteen.dates;
-    if (dates.isNotEmpty) {
-      return dates.first;
-    } else {
-      return null;
-    }
   }
 
   /// ********************************
@@ -397,7 +383,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
                       fontSize: 16,
                       fontWeight: FontWeight.normal)
               ),
-              subtitle: Text(FoodListHelper.formatAllergens(food.ingredients.toSet()), style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal)),
+              subtitle: Text(CanteenHelper.formatAllergens(food.ingredients.toSet()), style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal)),
               trailing: _buildTrailingIcon(food),
               contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
             ),
@@ -412,7 +398,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   Widget _buildTrailingIcon(Food food) {
     return Column(
       children: <Widget>[
-        Text(FoodListHelper.formatFoodPrice(food.foodPrice.student)),
+        Text(CanteenHelper.formatFoodPrice(food.foodPrice.student)),
         Row(
           children: _buildIngredientIconFor(food),
           mainAxisSize: MainAxisSize.min,
@@ -430,13 +416,13 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     }
 
     // Filter allergens, since those are going to be displayed differently
-    var filteredIngredients = ingredients.where((ingredient) => !FoodListHelper.isAllergen(ingredient));
+    var filteredIngredients = ingredients.where((ingredient) => !CanteenHelper.isAllergen(ingredient));
 
     return filteredIngredients.map(
       (ingredient) =>
         IconTheme(
           data: IconThemeData(color: primaryColorOfTheme),
-          child: ImageIcon(AssetImage(FoodListHelper.getIconPathFor(ingredient))),
+          child: ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredient))),
         )
     ).toList();
   }
