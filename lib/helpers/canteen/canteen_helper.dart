@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
-import 'package:oth_app/models/mensaplan/canteen.dart';
-import 'package:oth_app/models/mensaplan/opening_date.dart';
+import 'package:oth_app/models/canteen/canteen.dart';
+import 'package:oth_app/models/canteen/opening_date.dart';
 
 
 class CanteenHelper {

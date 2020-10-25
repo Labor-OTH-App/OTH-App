@@ -1,8 +1,8 @@
-import 'package:oth_app/models/mensaplan/food.dart';
-import 'package:oth_app/models/mensaplan/opening_date.dart';
+import 'package:oth_app/models/canteen/food.dart';
+import 'package:oth_app/models/canteen/opening_date.dart';
 import 'package:oth_app/services/canteen_service.dart';
-import 'package:oth_app/models/mensaplan/canteen.dart';
-import 'package:oth_app/helpers/mensaplan/canteen_helper.dart';
+import 'package:oth_app/models/canteen/canteen.dart';
+import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 

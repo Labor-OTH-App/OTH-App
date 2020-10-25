@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import "package:collection/collection.dart";
-import 'package:oth_app/helpers/mensaplan/canteen_helper.dart';
-import 'package:oth_app/models/mensaplan/canteen.dart';
-import 'package:oth_app/models/mensaplan/food.dart';
-import 'package:oth_app/models/mensaplan/opening_date.dart';
+import 'package:oth_app/helpers/canteen/canteen_helper.dart';
+import 'package:oth_app/models/canteen/canteen.dart';
+import 'package:oth_app/models/canteen/food.dart';
+import 'package:oth_app/models/canteen/opening_date.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 

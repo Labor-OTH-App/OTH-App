@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:oth_app/models/mensaplan/opening_date.dart';
+import 'opening_date.dart';
 
 class Canteen {
   final int id;

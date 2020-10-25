@@ -1,4 +1,4 @@
-import 'package:oth_app/models/mensaplan/food_price.dart';
+import 'food_price.dart';
 
 class Food {
   final String name;
