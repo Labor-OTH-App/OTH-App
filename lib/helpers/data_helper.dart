@@ -4,6 +4,8 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
+import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -30,6 +32,7 @@ class DataHelper {
     _initTimetable(context);
     _initRoomFinder(context);
     _initJobMarket(context);
+    _initLectureBloc(context);
     _loadSelectedFacultyDetails(context);
   }
 
@@ -59,6 +62,10 @@ class DataHelper {
 
   static void _initRoomFinder(BuildContext context) {
     BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
+  }
+
+  static void _initLectureBloc(BuildContext context) {
+    BlocProvider.of<LectureBloc>(context).add(InitLecture());
   }
 
   static void _loadSelectedFacultyDetails(BuildContext context) async {
