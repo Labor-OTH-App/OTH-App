@@ -41,6 +41,10 @@ class _SubjectFormState extends State<SubjectForm> {
   List<Lecture> _lectures = [];
   TextEditingController _professorController;
   TextEditingController _nameController;
+  final FocusNode _nameFocus = FocusNode();
+  final FocusNode _shortNameFocus = FocusNode();
+  final FocusNode _professorFocus = FocusNode();
+  final FocusNode _informationFocus = FocusNode();
 
   @override
   void initState() {
@@ -55,6 +59,11 @@ class _SubjectFormState extends State<SubjectForm> {
 
     _professorController = TextEditingController(text: _subject.professor);
     _nameController = TextEditingController(text: _subject.name);
+  }
+
+  void _changeFieldFocus(BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
+    currentFocus.unfocus();
+    FocusScope.of(context).requestFocus(nextFocus);
   }
 
   Future _loadColors() async {
@@ -137,7 +146,7 @@ class _SubjectFormState extends State<SubjectForm> {
       errorMaxLines: 1,
       errorText: "Null",
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: hintText == "Informationen" ? const EdgeInsets.only(left: 4.0, top: 8, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10),
+      contentPadding: hintText == "Informationen" ? const EdgeInsets.only(left: 4.0, top: 8, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10, right: 4.0),
       border: InputBorder.none,
       hintStyle: TextStyle(color: hintText == "Informationen" ? TEXT_COLOR : _error ? Colors.red : TEXT_COLOR),
     );
@@ -289,6 +298,11 @@ class _SubjectFormState extends State<SubjectForm> {
     return TextFormField(
       decoration: _getInputDecoration("Name"),
       initialValue: _subject.name,
+      focusNode: _nameFocus,
+      textInputAction: TextInputAction.next,
+      onFieldSubmitted: (_) {
+        _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+      },
       validator: _validateName,
       onChanged: widget.onChanged,
       onSaved: _saveName,
@@ -306,13 +320,19 @@ class _SubjectFormState extends State<SubjectForm> {
       noItemsFoundBuilder: _getNoItemsFoundWidget,
       onSuggestionSelected: (suggestion) {
         _nameController.text = suggestion;
+        _changeFieldFocus(context, _nameFocus, _shortNameFocus);
       },
       textFieldConfiguration: TextFieldConfiguration(
           decoration: _getInputDecoration("Name"),
           onChanged: (text) {
             widget.onChanged(text);
           },
-          controller: _nameController
+          controller: _nameController,
+          focusNode: _nameFocus,
+          textInputAction: TextInputAction.next,
+          onSubmitted: (_) {
+            _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+          },
       ),
       validator: _validateName,
       onSaved: _saveName,
@@ -338,6 +358,11 @@ class _SubjectFormState extends State<SubjectForm> {
       child: TextFormField(
         decoration: _getInputDecoration("Kürzel"),
         initialValue: _subject.shortName,
+        focusNode: _shortNameFocus,
+        textInputAction: TextInputAction.next,
+        onFieldSubmitted: (_) {
+          _changeFieldFocus(context, _shortNameFocus, _professorFocus);
+        },
         validator: _validateShortName,
         onChanged: widget.onChanged,
         onSaved: _saveShortName,
@@ -361,13 +386,19 @@ class _SubjectFormState extends State<SubjectForm> {
           noItemsFoundBuilder: _getNoItemsFoundWidget,
           onSuggestionSelected: (suggestion) {
             _professorController.text = suggestion;
+            _changeFieldFocus(context, _professorFocus, _informationFocus);
           },
           textFieldConfiguration: TextFieldConfiguration(
               decoration: _getInputDecoration("Professor"),
               onChanged: (text) {
                 widget.onChanged(text);
               },
-              controller: _professorController
+              controller: _professorController,
+              focusNode: _professorFocus,
+              textInputAction: TextInputAction.next,
+              onSubmitted: (_) {
+                _changeFieldFocus(context, _professorFocus, _informationFocus);
+              },
           ),
           validator: _validateProfessorAndColor,
           onSaved: _saveProfessor,
@@ -385,6 +416,11 @@ class _SubjectFormState extends State<SubjectForm> {
         child: TextFormField(
           decoration: _getInputDecoration("Informationen"),
           initialValue: _subject.generalNote,
+          focusNode: _informationFocus,
+          textInputAction: TextInputAction.done,
+          onFieldSubmitted: (_) {
+            _changeFieldFocus(context, _informationFocus, FocusNode());
+          },
           maxLines: null,
           keyboardType: TextInputType.multiline,
           onChanged: widget.onChanged,
