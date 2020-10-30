@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/models/canteen/food.dart';
 
 

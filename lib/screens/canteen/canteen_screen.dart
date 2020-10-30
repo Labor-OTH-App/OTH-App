@@ -1,5 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/widgets/canteen/canteen_selection.dart';
 import 'package:oth_app/widgets/canteen/date_selection.dart';
@@ -16,8 +19,25 @@ class CanteenOverviewScreen extends StatefulWidget {
 }
 
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
+  PageController _pageController = PageController();
+  List<DateTime> selectableDates = CanteenHelper.getDatesForCurrentAndNextWeek();
+  DateTime selectedDate = CanteenHelper.getSelectedDate();
+
+  // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
+  final Widget canteenSelection =  Container(
+    child: CanteenSelection(),
+    margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+  );
+
+  void _updateDateFrom(int index) {
+    var date = selectableDates[index];
+    setState(() => selectedDate = date);
+    BlocProvider.of<CanteenPlanBloc>(context).add(UpdateSelectedDate(date: date));
+  }
+
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -27,17 +47,14 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         ],
       ),
       body: Column(
-        children: <Widget>[
+        children: <Widget> [
+          canteenSelection,
           Container(
-            child: CanteenSelection(),
-            margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
-          ),
-          Container(
-            child: DateSelection(),
+            child: DateSelection(selectableDates, selectedDate, _pageController),
             margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
           ),
           Expanded(
-            child: FoodList(),
+            child: FoodList(selectableDates, _updateDateFrom, _pageController),
           )
         ],
       ),

@@ -9,23 +9,31 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 
 
 class FoodList extends StatefulWidget {
-  FoodList();
+  final List<DateTime> _selectableDates;
+  final Function(int) _onPageChanged;
+  final PageController _pageController;
+
+  FoodList(this._selectableDates, this._onPageChanged, this._pageController);
 
   @override
   _FoodListState createState() => _FoodListState();
 }
 
 class _FoodListState extends State<FoodList> {
-  var primaryColorOfTheme;
 
   @override
   Widget build(BuildContext context) {
-    primaryColorOfTheme = Theme.of(context).primaryColor;
-
-    return BlocConsumer (
-      bloc: BlocProvider.of<CanteenPlanBloc>(context),
-      listener: _buildUiOnState,
-      builder: _buildUiOnState,
+    return PageView.builder(
+      controller: widget._pageController,
+      onPageChanged: widget._onPageChanged,
+      itemBuilder: (context, _) {
+        return BlocConsumer (
+          bloc: BlocProvider.of<CanteenPlanBloc>(context),
+          listener: _buildUiOnState,
+          builder: _buildUiOnState,
+        );
+      },
+      itemCount: widget._selectableDates.length,
     );
   }
 
@@ -53,10 +61,10 @@ class _FoodListState extends State<FoodList> {
   Widget _buildLoadedContent(List<Food> food) {
     if (food.isNotEmpty)
       return Container(
-        margin: EdgeInsets.only(left: 10, right: 10),
-        child: ListView(
-          children: _buildFoodListWidgets(groupBy(food, (val) => val.category)),
-        )
+          margin: EdgeInsets.only(left: 10, right: 10),
+          child: ListView(
+            children: _buildFoodListWidgets(groupBy(food, (val) => val.category)),
+          )
       );
     else
       return Center(child: Text("Mensaplan (noch) nicht verfügbar"));
@@ -106,7 +114,7 @@ class _FoodListState extends State<FoodList> {
                     child: Container(
                       child: Text(group,
                           style: TextStyle(
-                              color: primaryColorOfTheme,
+                              color: Theme.of(context).primaryColor,
                               fontSize: 16,
                               fontWeight: FontWeight.normal
                           )
@@ -135,7 +143,7 @@ class _FoodListState extends State<FoodList> {
               title: Text(
                   food.name,
                   style: TextStyle(
-                      color: primaryColorOfTheme,
+                      color: Theme.of(context).primaryColor,
                       fontSize: 16,
                       fontWeight: FontWeight.normal)
               ),
@@ -175,7 +183,7 @@ class _FoodListState extends State<FoodList> {
 
     return filteredIngredients.map(
       (ingredient) => IconTheme(
-        data: IconThemeData(color: primaryColorOfTheme),
+        data: IconThemeData(color: Theme.of(context).primaryColor),
         child: ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredient))),
       )
     ).toList();
