@@ -1,8 +1,6 @@
 import 'package:oth_app/models/canteen/food.dart';
-import 'package:oth_app/models/canteen/opening_date.dart';
 import 'package:oth_app/services/canteen_service.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
-import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 
@@ -17,41 +15,39 @@ class CanteenRepository {
 
   static const recentSelectedCanteen = "SELECTED_CANTEEN";
 
+  SharedPreferences _prefs;
 
-  List<Canteen> getCanteens() {
-    var dates = CanteenHelper.getDatesForCurrentAndNextWeek();
+  List<Canteen> getCanteens() => [
+    Canteen(id: 195, name: "Mensa OTH Regensburg"),
+    Canteen(id: 300, name: "Abendsmensa OTH Regensburg"),
+    Canteen(id: 194, name: "Mensa UNI Regensburg"),
+    Canteen(id: 314, name: "Cafeteria Prüfening Regensburg"),
+    Canteen(id: 316, name: "Cafeteria Chemie Regensburg"),
+    Canteen(id: 315, name: "Cafeteria Philosophie-Theologie Regensburg"),
+    Canteen(id: 319, name: "Cafeteria Sport Regensburg")
+  ];
 
-    return [
-      Canteen(id: 195, name: "Mensa OTH Regensburg", dates: dates),
-      Canteen(id: 300, name: "Abendsmensa OTH Regensburg", dates: dates),
-      Canteen(id: 314, name: "Cafeteria Prüfening Regensburg", dates: dates),
-      Canteen(id: 194, name: "Mensa UNI Regensburg", dates: dates),
-      Canteen(id: 316, name: "Cafeteria Chemie Regensburg", dates: dates),
-      Canteen(id: 315, name: "Cafeteria Philosophie-Theologie Regensburg", dates: dates),
-      Canteen(id: 319, name: "Cafeteria Sport Regensburg", dates: dates)
-    ];
-  }
-
-  Future<List<Food>> fetchFood(Canteen canteen, OpeningDate date, int position) async {
-    return _canteenService.fetchFood(canteen, date, position);
+  Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {
+    return _canteenService.fetchFood(canteen, date);
   }
 
   Future<void> storeSelectedCanteen(Canteen canteen) async {
-    var _prefs = await SharedPreferences.getInstance();
+    if (_prefs == null) _prefs = await SharedPreferences.getInstance();
+
     _prefs.setInt(recentSelectedCanteen, canteen.id);
   }
 
   Future<Canteen> getStoredCanteen() async {
+    if (_prefs == null) _prefs = await SharedPreferences.getInstance();
+
     var canteens = getCanteens();
 
-    var _prefs = await SharedPreferences.getInstance();
     if (_prefs.containsKey(recentSelectedCanteen)) {
       var storedCanteenId = _prefs.getInt(recentSelectedCanteen);
 
       return canteens.firstWhere((canteen) => canteen.id == storedCanteenId, orElse: () => canteens.first);
-    } else {
-      return canteens.first;
     }
+    else
+      return canteens.first;
   }
-
 }

@@ -1,6 +1,4 @@
 import 'package:intl/intl.dart';
-import 'package:oth_app/models/canteen/canteen.dart';
-import 'package:oth_app/models/canteen/opening_date.dart';
 
 
 class CanteenHelper {
@@ -71,23 +69,14 @@ class CanteenHelper {
     }
   }
 
-  static String formatDate(String dateString) {
-    DateTime dateTime = DateTime.parse(dateString);
-    return dateFormat.format(dateTime);
-  }
+  static String formatDate(DateTime date) => dateFormat.format(date);
 
-  static OpeningDate getFirstDateOrNull(Canteen selectedCanteen) {
-    List<OpeningDate> dates = selectedCanteen.dates;
-    if (dates.isNotEmpty) {
-      return dates.first;
-    } else {
-      return null;
-    }
-  }
-
-  static List<OpeningDate> getDatesForCurrentAndNextWeek() {
+  static List<DateTime> getDatesForCurrentAndNextWeek() {
     List<DateTime> dateList = [];
-    DateTime currentDate = DateTime.now();
+
+    var now = DateTime.now();
+    var currentDate = DateTime(now.year, now.month, now.day);
+
     if (currentDate.weekday != DateTime.sunday) {
       dateList.add(currentDate);
     }
@@ -107,14 +96,16 @@ class CanteenHelper {
       currentDate = currentDate.add(Duration(days: 1));
     }
 
-    return dateList
-        .map((dateTime) => new DateFormat("yyyy-MM-dd", null).format(dateTime))
-        .map((formattedDate) => new OpeningDate(formattedDate, false))
-        .toList();
+    return dateList;
   }
 
-  static int getIndexOfOpeningDate(Canteen canteen, OpeningDate date) {
-    var dateStrings = canteen.dates.map((openingDate) => openingDate.date).toList();
-    return dateStrings.indexOf(date.date);
+  static DateTime getSelectedDate() {
+    var now = DateTime.now();
+    var today = DateTime(now.year, now.month, now.day);
+
+    if (today.weekday == DateTime.sunday)
+      return now.add(Duration(days: 1));
+    else
+      return today;
   }
 }

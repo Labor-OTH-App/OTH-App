@@ -1,22 +1,43 @@
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
+import 'package:oth_app/repositories/canteen_repository.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
+
 
 class CanteenSelection extends StatefulWidget {
-  final List<Canteen> canteens;
-  final Canteen selectedCanteen;
-  final Function onSelect;
-
-  CanteenSelection(this.canteens, this.selectedCanteen, this.onSelect);
-
   @override
   _CanteenSelectionState createState() => _CanteenSelectionState();
 }
 
 class _CanteenSelectionState extends State<CanteenSelection> {
+  final CanteenRepository _canteenRepository = CanteenRepository.instance;
+
+  Canteen _selectedCanteen;
+
 
   @override
   Widget build(BuildContext context) {
+    return FutureBuilder<Canteen>(
+      future: _canteenRepository.getStoredCanteen(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.done) {
+          if (!snapshot.hasError) {
+            _selectedCanteen = snapshot.data;
+            return buildLoadedContent(_canteenRepository.getCanteens());
+          }
+          else
+            return Text("Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
+        }
+        else
+          return LoadingIndicator(context).get();
+      },
+    );
+  }
+
+  Widget buildLoadedContent(List<Canteen> canteens) {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor,
@@ -30,14 +51,14 @@ class _CanteenSelectionState extends State<CanteenSelection> {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  widget.selectedCanteen == null ? "" : widget.selectedCanteen.name,
+                  _selectedCanteen == null ? "" : _selectedCanteen.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.white,
-                    letterSpacing: 1.5,
-                    fontSize: 18,
-                    fontWeight: FontWeight.normal
+                      color: Colors.white,
+                      letterSpacing: 1.5,
+                      fontSize: 18,
+                      fontWeight: FontWeight.normal
                   ),
                 ),
               ),
@@ -46,7 +67,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         ),
         onTap: () => showDialog(
           context: context,
-          builder: (ctx) => createCanteenSelectionDialog(widget.canteens),
+          builder: (ctx) => createCanteenSelectionDialog(canteens),
         ),
       ),
     );
@@ -60,14 +81,14 @@ class _CanteenSelectionState extends State<CanteenSelection> {
           height: MediaQuery.of(context).size.height * 0.6,
           width: MediaQuery.of(context).size.height * 0.9,
           child: ListView.builder(
-            itemCount: widget.canteens.length,
+            itemCount: canteens.length,
             itemBuilder: (context, index) {
               return RadioListTile(
-                title: Text(widget.canteens[index].name),
+                title: Text(canteens[index].name),
                 activeColor: Colors.black,
-                value: widget.canteens[index],
-                groupValue: widget.canteens.firstWhere((canteen) => canteen.id == widget.selectedCanteen.id),
-                onChanged: (canteen) => widget.onSelect(canteen),
+                value: canteens[index],
+                groupValue: canteens.firstWhere((canteen) => canteen.id == _selectedCanteen.id),
+                onChanged: _selectCanteen,
                 controlAffinity: ListTileControlAffinity.trailing,
               );
             },
@@ -81,5 +102,11 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         ),
       ],
     );
+  }
+
+  void _selectCanteen(Canteen canteen) {
+    setState(() => _selectedCanteen = canteen);
+    BlocProvider.of<CanteenPlanBloc>(context).add(UpdateSelectedCanteen(canteen: _selectedCanteen));
+    Navigator.of(context).pop();
   }
 }

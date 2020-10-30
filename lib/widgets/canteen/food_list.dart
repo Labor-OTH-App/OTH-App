@@ -1,75 +1,74 @@
 import "package:collection/collection.dart";
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_state.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
-import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/models/canteen/food.dart';
-import 'package:oth_app/models/canteen/opening_date.dart';
-import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 
 class FoodList extends StatefulWidget {
-  final Canteen selectedCanteen;
-  final OpeningDate selectedDate;
-  final PageController foodListController;
-  final Function onPageChanged;
-
-  FoodList(this.selectedCanteen, this.selectedDate, this.foodListController, this.onPageChanged);
+  FoodList();
 
   @override
   _FoodListState createState() => _FoodListState();
 }
 
 class _FoodListState extends State<FoodList> {
-  final CanteenRepository _canteenRepository = CanteenRepository.instance;
-
   var primaryColorOfTheme;
 
   @override
   Widget build(BuildContext context) {
     primaryColorOfTheme = Theme.of(context).primaryColor;
 
-    if (widget.selectedDate != null && widget.selectedCanteen != null) {
-      return PageView.builder(
-          onPageChanged: widget.onPageChanged,
-          controller: widget.foodListController,
-          itemCount: widget.selectedCanteen.dates.length,
-          itemBuilder: (context, position) {
-            return Container(
-              child: FutureBuilder<List<Food>>(
-                future: _canteenRepository.fetchFood(
-                    widget.selectedCanteen, widget.selectedDate, position),
-                builder: (context, snapshot) {
-                  if (snapshot.hasData && snapshot.data.isNotEmpty) {
-                    return Container(
-                        margin: EdgeInsets.only(left: 10, right: 10),
-                        child: ListView(
-                          children: _buildFoodListWidgets(
-                              groupBy(snapshot.data, (val) => val.category)),
-                        ));
-                  } else {
-                    if (!snapshot.hasError &&
-                        snapshot.hasData &&
-                        snapshot.data.isEmpty) {
-                      return Center(
-                          child: new Text(
-                            "Mensaplan (noch) nicht verfügbar",
-                          ));
-                    } else if(snapshot.hasError
-                        && snapshot.connectionState == ConnectionState.done
-                        && !snapshot.error.toString().contains("The position and selected date do not match")) {
-                      return _getErrorContent();
-                    } else {
-                      return Center(child: LoadingIndicator(context).get());
-                    }
-                  }
-                },
-              ),
-            );
-          });
-    } else {
-      return Text("Keine Daten verfügbar");
-    }
+    return BlocConsumer (
+      bloc: BlocProvider.of<CanteenPlanBloc>(context),
+      listener: _buildUiOnState,
+      builder: _buildUiOnState,
+    );
+  }
+
+  Widget _buildUiOnState(BuildContext context, CanteenPlanState state) {
+    if (state is CanteenPlanUninitialized)
+      return _getLoadingContent();
+
+    else if (state is CanteenPlanLoading)
+      return  _getLoadingContent();
+
+    else if (state is CanteenPlanLoaded)
+      return _buildLoadedContent(state.food);
+
+    else if (state is CanteenPlanLoadingError)
+      return _getErrorContent();
+
+    else
+      return _getLoadingContent();
+  }
+
+  Widget _getLoadingContent() {
+    return Center(child: LoadingIndicator(context).get());
+  }
+
+  Widget _buildLoadedContent(List<Food> food) {
+    if (food.isNotEmpty)
+      return Container(
+        margin: EdgeInsets.only(left: 10, right: 10),
+        child: ListView(
+          children: _buildFoodListWidgets(groupBy(food, (val) => val.category)),
+        )
+      );
+    else
+      return Center(child: Text("Mensaplan (noch) nicht verfügbar"));
+  }
+
+  Widget _getErrorContent() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?", textAlign: TextAlign.center,),
+      ),
+    );
   }
 
   List<Widget> _buildFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
@@ -175,20 +174,10 @@ class _FoodListState extends State<FoodList> {
     var filteredIngredients = ingredients.where((ingredient) => !CanteenHelper.isAllergen(ingredient));
 
     return filteredIngredients.map(
-            (ingredient) =>
-            IconTheme(
-              data: IconThemeData(color: primaryColorOfTheme),
-              child: ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredient))),
-            )
+      (ingredient) => IconTheme(
+        data: IconThemeData(color: primaryColorOfTheme),
+        child: ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredient))),
+      )
     ).toList();
-  }
-
-  Widget _getErrorContent() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?", textAlign: TextAlign.center,),
-      ),
-    );
   }
 }

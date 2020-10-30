@@ -1,35 +1,32 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
-import 'package:oth_app/models/canteen/canteen.dart';
-import 'package:oth_app/models/canteen/opening_date.dart';
 
 
 class DateSelection extends StatefulWidget {
-  final Canteen selectedCanteen;
-  final OpeningDate selectedDate;
-  final PageController foodListController;
-  final Function onPageChanged;
-
-  DateSelection(this.selectedCanteen, this.selectedDate, this.foodListController, this.onPageChanged);
+  DateSelection();
 
   @override
   _DateSelectionState createState() => _DateSelectionState();
 }
 
 class _DateSelectionState extends State<DateSelection> {
-  var primaryColorOfTheme;
+  List<DateTime> selectableDates = CanteenHelper.getDatesForCurrentAndNextWeek();
+  DateTime selectedDate = CanteenHelper.getSelectedDate();
 
   @override
   Widget build(BuildContext context) {
-    primaryColorOfTheme = Theme.of(context).primaryColor;
-
     return Container(
       decoration: BoxDecoration(
-          color: primaryColorOfTheme,
-          borderRadius: BorderRadius.all(Radius.circular(8))),
+        color: Theme.of(context).primaryColor,
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: createWidgetsOfDateNavigationBox(),
+        children: _buildDateNavigationBox(),
       ),
     );
   }
@@ -42,48 +39,51 @@ class _DateSelectionState extends State<DateSelection> {
     );
   }
 
-  List<Widget> createWidgetsOfDateNavigationBox() {
-    var widgets = <Widget>[];
-    var color;
-    var isDisabled;
-
+  List<Widget> _buildDateNavigationBox() {
     // Check, if the go-one-day-back button should be enabled
-    if (CanteenHelper.getIndexOfOpeningDate(widget.selectedCanteen, widget.selectedDate) > 0) {
-      color = Colors.white;
-      isDisabled = false;
-    }
-    else {
-      color = Colors.black;
-      isDisabled = true;
-    }
+    var yesterday = selectedDate.add(Duration(days: -1));
 
-    widgets.add(_buildChangeDateButton(Icon(Icons.arrow_back_ios), color, () { if (!isDisabled) widget.foodListController.previousPage(duration: Duration(milliseconds: 250), curve: Curves.ease);}));
+    if (yesterday.weekday == DateTime.sunday)
+      yesterday = yesterday.add(Duration(days: -1));
 
-    widgets.add(
-      Expanded(
-        child: Text(
-          widget.selectedDate == null ? "" : CanteenHelper.formatDate(widget.selectedDate.date),
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: Colors.white,
-              letterSpacing: 1.5,
-              fontSize: 18,
-              fontWeight: FontWeight.normal),
-        ),
-      )
+    var backwardButton;
+    if (selectableDates.contains(yesterday))
+      backwardButton = _buildChangeDateButton(Icon(Icons.arrow_back_ios), Colors.white, () => _updateDate(yesterday));
+    else
+      backwardButton = _buildChangeDateButton(Icon(Icons.arrow_back_ios), Colors.black, null);
+
+    var formattedDate = Expanded(
+      child: Text(
+        selectedDate == null ? "" : CanteenHelper.formatDate(selectedDate),
+        textAlign: TextAlign.center,
+        style: TextStyle(
+            color: Colors.white,
+            letterSpacing: 1.5,
+            fontSize: 18,
+            fontWeight: FontWeight.normal),
+      ),
     );
 
     // Check, if the go-one-day-forward button should be enabled
-    if (CanteenHelper.getIndexOfOpeningDate(widget.selectedCanteen, widget.selectedDate) < (widget.selectedCanteen.dates.length - 1)) {
-      color = Colors.white;
-      isDisabled = false;
-    } else {
-      color = Colors.black;
-      isDisabled = true;
-    }
+    var tomorrow = selectedDate.add(Duration(days: 1));
 
-    widgets.add(_buildChangeDateButton(Icon(Icons.arrow_forward_ios), color, () { if (!isDisabled) widget.foodListController.nextPage(duration: Duration(milliseconds: 250), curve: Curves.ease);}));
+    // Skip sundays, since the mensa is always closed on that day
+    if (tomorrow.weekday == DateTime.sunday)
+      tomorrow = tomorrow.add(Duration(days: 1));
 
-    return widgets;
+    var forwardButton;
+    if (selectableDates.contains(tomorrow))
+      forwardButton = _buildChangeDateButton(Icon(Icons.arrow_forward_ios), Colors.white, () => _updateDate(tomorrow));
+    else
+      forwardButton = _buildChangeDateButton(Icon(Icons.arrow_forward_ios), Colors.black, null);
+
+
+    return [backwardButton, formattedDate, forwardButton];
+  }
+
+  void _updateDate(DateTime date) {
+    var dateIndex = selectableDates.indexOf(date);
+    setState(() => selectedDate = selectableDates[dateIndex]);
+    BlocProvider.of<CanteenPlanBloc>(context).add(UpdateSelectedDate(date: date));
   }
 }

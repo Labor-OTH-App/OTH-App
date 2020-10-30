@@ -1,9 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
-import 'package:oth_app/models/canteen/canteen.dart';
-import 'package:oth_app/models/canteen/opening_date.dart';
-import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/canteen/canteen_selection.dart';
 import 'package:oth_app/widgets/canteen/date_selection.dart';
 import 'package:oth_app/widgets/canteen/food_list.dart';
@@ -19,31 +16,8 @@ class CanteenOverviewScreen extends StatefulWidget {
 }
 
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
-  final CanteenRepository _canteenRepository = CanteenRepository.instance;
-
-  var primaryColorOfTheme;
-
-  Canteen selectedCanteen;
-  OpeningDate selectedDate;
-  PageController foodListController = PageController();
-
-  @override
-  void initState() {
-    super.initState();
-    _canteenRepository.getStoredCanteen().then(
-      (canteen) {
-        setState(() {
-          selectedCanteen = canteen;
-          selectedDate = CanteenHelper.getFirstDateOrNull(selectedCanteen);
-        });
-      }
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    primaryColorOfTheme = Theme.of(context).primaryColor;
-
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -55,15 +29,15 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
       body: Column(
         children: <Widget>[
           Container(
-            child: CanteenSelection(_canteenRepository.getCanteens(), selectedCanteen, _select),
+            child: CanteenSelection(),
             margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
           ),
           Container(
-            child: DateSelection(selectedCanteen, selectedDate, foodListController, _pageChanged),
+            child: DateSelection(),
             margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
           ),
           Expanded(
-            child: FoodList(selectedCanteen, selectedDate, foodListController, _pageChanged),
+            child: FoodList(),
           )
         ],
       ),
@@ -92,6 +66,8 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   }
 
   Widget _buildIngredientPopupMenuButton(String ingredientName, String ingredientIconName) {
+    var primaryColorOfTheme = Theme.of(context).primaryColor;
+
     return PopupMenuItem(
       child: Row(children: <Widget>[
         Container(
@@ -106,19 +82,5 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
       ]),
       enabled: false,
     );
-  }
-
-  void _select(Canteen canteen) {
-    setState(() {
-      selectedCanteen = canteen;
-    });
-    _canteenRepository.storeSelectedCanteen(canteen);
-    Navigator.of(context).pop();
-  }
-
-  void _pageChanged(int newPage) {
-    setState(() {
-      selectedDate = selectedCanteen.dates[newPage];
-    });
   }
 }

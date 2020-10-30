@@ -1,23 +1,20 @@
 import 'package:dio/dio.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'base_service.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
-import 'package:oth_app/models/canteen/opening_date.dart';
 
 
 class CanteenService {
   BaseService _baseService = BaseService();
+  DateFormat _dateFormat = DateFormat("yyyy-MM-dd");
 
-  Future<List<Food>> fetchFood(Canteen canteen, OpeningDate date, int position) async {
+  Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {
     try {
       var canteenId = canteen.id;
 
-      List<Food> foodList = List();
-      if (date.closed)
-        return foodList;
-
-      var dateString = date.date;
+      var dateString = _dateFormat.format(date);
 
       final response = await _baseService.get(APIConfig.OPEN_MENSA_API + "/$canteenId/days/$dateString/meals");
       final rawFood = List.from(response.data);
