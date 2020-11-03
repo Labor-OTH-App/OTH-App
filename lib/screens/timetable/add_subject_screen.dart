@@ -56,8 +56,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Future<bool> _onWillPop() async {
     if(_changed || (_existingOccurrences != _subject.occurrences.length && _subject.occurrences.length != 0))
       return await _showNotSavedDialog();
-    else
+    else {
+      for(Occurrence occ in _subject.occurrences)
+        occ.isDeleted = false;
       return true;
+    }
   }
 
   Future<bool> _showNotSavedDialog() async {
@@ -75,7 +78,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
               ),
               FlatButton(
                 child: Text("Verlassen", style: TextStyle(color: Theme.of(context).primaryColor)),
-                onPressed: () => Navigator.of(context).pop(true),
+                onPressed: () {
+                  for(Occurrence occ in _subject.occurrences)
+                    occ.isDeleted = false;
+                  Navigator.of(context).pop(true);
+                },
               )
             ],
           );
@@ -115,6 +122,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         });
       else
         _existingOccurrences--;
+      _subject.occurrences[index].isDeleted = true;
     } else if(index == -1) {
       if(last)
         setState(() {
@@ -188,16 +196,24 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Future _saveTimetableOccurrences() async {
     Subject originalSubject = await TimetableStore.instance.get(_subject.id);
 
-    for(Occurrence newOcc in _subject.occurrences) {
+    List<int> removeIndex = [];
+
+    for(int i = 0; i < _subject.occurrences.length; i++) {
       if(originalSubject != null) {
-        int storedOccIndex = originalSubject.occurrences.indexWhere((oldOcc) => oldOcc.id == newOcc.id);
+        int storedOccIndex = originalSubject.occurrences.indexWhere((oldOcc) => oldOcc.id == _subject.occurrences[i].id);
         if (storedOccIndex != -1) {
-          _updateTimetableOccurrences(originalSubject.occurrences[storedOccIndex], newOcc);
+          if(_subject.occurrences[i].isDeleted != null && _subject.occurrences[i].isDeleted)
+            removeIndex.add(i);
+          else
+            _updateTimetableOccurrences(originalSubject.occurrences[storedOccIndex], _subject.occurrences[i]);
           continue;
         }
       }
-      await _createTimetableOccurrences(newOcc);
+      await _createTimetableOccurrences(_subject.occurrences[i]);
     }
+
+    for(int index in removeIndex)
+      _subject.occurrences.removeAt(index);
   }
 
   void _updateTimetableOccurrences(Occurrence stored, Occurrence newOcc) {

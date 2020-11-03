@@ -8,8 +8,9 @@ class Occurrence {
   DateTime endTime;
   Repetition repetition;
   List<TimetableOccurrence> timetableOccurrences;
+  bool isDeleted;
 
-  Occurrence({this. id, this.exercise, this.room, this.startTime, this.endTime, this.repetition, this.timetableOccurrences});
+  Occurrence({this. id, this.exercise, this.room, this.startTime, this.endTime, this.repetition, this.timetableOccurrences, this.isDeleted});
   Occurrence.fromJson(Map<String, dynamic> data) {
     this.id = data["id"];
     this.exercise = data["exercise"];
@@ -18,6 +19,7 @@ class Occurrence {
     this.endTime = DateTime.parse(data["endTime"]);
     this.repetition = enumDecode(RepetitionEnumMap, data["repetition"]);
     this.timetableOccurrences = data["timetableOccurrences"].map<TimetableOccurrence>((event) => TimetableOccurrence.fromJson(event)).toList();
+    this.isDeleted = data["isDeleted"];
   }
 
   Map<String, dynamic> toMap() => {
@@ -28,6 +30,7 @@ class Occurrence {
     "endTime" : endTime.toIso8601String(),
     "repetition" : RepetitionEnumMap[repetition],
     "timetableOccurrences" : timetableOccurrences.map((e) => e.toMap()).toList(),
+    "isDeleted" : isDeleted,
   };
 
   static T enumDecode<T>(
