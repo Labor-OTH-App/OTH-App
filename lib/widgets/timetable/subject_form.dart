@@ -123,7 +123,7 @@ class _SubjectFormState extends State<SubjectForm> {
     List<String> matches = List();
     for (Professor prof in _professors) {
       if((prof.foreName + prof.longName).length > 8)
-        matches.add("${prof.foreName} ${prof.longName}");
+        matches.add("${prof.longName} ${prof.foreName}");
     }
 
     matches.retainWhere((s) => s.toLowerCase().contains(query.toLowerCase()));
