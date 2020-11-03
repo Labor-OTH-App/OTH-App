@@ -279,7 +279,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return Column(
       children: [
         _getDays(),
-        _getTimetableForDays(week),
+        _getTimetableForDays(week - 999),
       ],
     );
   }
@@ -469,7 +469,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
               timeSlot++;
               return _getLectureTime(timeSlot);
             }
-            return _lectureWidets(timeSlot, index % 7 - 1);
+            return _lectureWidets(timeSlot, index % 7 - 1, week);
           },
         ),
       ),
@@ -486,7 +486,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _lectureWidets(int timeSlot, int weekday) {
+  Widget _lectureWidets(int timeSlot, int weekday, int week) {
     Map<Subject, TimetableOccurrence> _timeSlotOccurrences = {};
     List<Widget> lecturesOfTimeSlot = [];
 
@@ -495,8 +495,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
       for(Occurrence occurrence in subject.occurrences)
         for(TimetableOccurrence timetableOccurrence in occurrence.timetableOccurrences) {
 
-          DateTime timeSlotStart = _lectureStartDates[timeSlot].add(Duration(days: weekday));
-          DateTime timeSlotEnd = _lectureEndDates[timeSlot].add(Duration(days: weekday));
+          DateTime timeSlotStart = _lectureStartDates[timeSlot].add(Duration(days: weekday + week * 7));
+          if(timeSlotStart.hour != _lectureStartDates[timeSlot].hour)
+            timeSlotStart = DateTime(timeSlotStart.year, timeSlotStart.month, timeSlotStart.day, _lectureStartDates[timeSlot].hour, timeSlotStart.minute);
+          DateTime timeSlotEnd = _lectureEndDates[timeSlot].add(Duration(days: weekday + week * 7));
+          if(timeSlotEnd.hour != _lectureEndDates[timeSlot].hour)
+            timeSlotEnd = DateTime(timeSlotEnd.year, timeSlotEnd.month, timeSlotEnd.day, _lectureEndDates[timeSlot].hour, timeSlotEnd.minute);
 
           bool _startIsInTimeslot = timetableOccurrence.startTime.compareTo(timeSlotStart) >= 0 && timetableOccurrence.startTime.compareTo(timeSlotEnd) < 0;
           bool _endIsInTimeslot = timetableOccurrence.endTime.compareTo(timeSlotStart) > 0 && timetableOccurrence.endTime.compareTo(timeSlotEnd) <= 0;
