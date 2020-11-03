@@ -390,6 +390,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             inactiveThumbColor: Theme.of(context).primaryColor,
             value: _exerciseValue,
             onChanged: (newValue) {
+              widget.onChanged("");
               setState(() {
                 _exerciseValue = newValue;
               });

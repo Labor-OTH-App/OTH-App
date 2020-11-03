@@ -576,7 +576,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
               child: Container(
                 height: heights[1] > 12 ? heights[1] : 12,
                 decoration: BoxDecoration(
-                    color: timetableOccurrence.exercise ? Colors.transparent : subject.color,
+                    color: timetableOccurrence.exercise ? Colors.white : subject.color,
                     border: timetableOccurrence.exercise ? Border.all(
                         color: subject.color,
                         width: 4.0,
