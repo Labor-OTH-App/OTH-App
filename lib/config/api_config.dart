@@ -11,7 +11,7 @@ class APIConfig {
   static const String API_VERSION_PATH = "/v1";
 
   ///
-  /// Paths for faculty endpoint
+  /// Paths for university endpoint
   ///
   static const String UNIVERSITY_PATH = "/university/info";
 
@@ -40,6 +40,10 @@ class APIConfig {
   static const String JOB_MARKET_LIST_JOBS = "/jobmarket/job";
   static const String JOB_MARKET_NEW_JOBS = "/jobmarket/new";
 
+  ///
+  /// URL for canteen plan
+  ///
+  static const String OPEN_MENSA_API = "https://openmensa.org/api/v2/canteens";
 
 }
 

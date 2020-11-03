@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
@@ -32,6 +34,7 @@ class DataHelper {
     _initTimetable(context);
     _initRoomFinder(context);
     _initJobMarket(context);
+    _initCanteenPlan(context);
     _initLectureBloc(context);
     _loadSelectedFacultyDetails(context);
   }
@@ -62,6 +65,10 @@ class DataHelper {
 
   static void _initRoomFinder(BuildContext context) {
     BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
+  }
+
+  static void _initCanteenPlan(BuildContext context) {
+    BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
   }
 
   static void _initLectureBloc(BuildContext context) {

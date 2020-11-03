@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
@@ -110,6 +111,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
+        BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
       ],
       child: MaterialApp(
