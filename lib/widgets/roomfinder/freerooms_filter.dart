@@ -147,8 +147,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                             multiSelectedEqValues.length > 1
                                 ? multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(", ") + "..."
                                 : multiSelectedEqValues[0].name,
-                            //overflow: TextOverflow.fade,
-                            //softWrap: false,
                             textAlign: TextAlign.left)
                         : Text("Ausstattung",
                             style: TextStyle(color: Colors.grey),
