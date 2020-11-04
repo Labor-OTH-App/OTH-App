@@ -72,7 +72,7 @@ class Config with ChangeNotifier {
   }
 
   List<Map<String, String>> get faculties {
-    return [..._faculties]; // Return deep copy to avoid direct changes via reference
+    return _faculties;
   }
 
   Future<void> loadFaculties() async {

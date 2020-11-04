@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:oth_app/models/job_market/job_filter.dart';
 
 
 abstract class MetaDataEvent extends Equatable {
@@ -9,3 +10,9 @@ abstract class MetaDataEvent extends Equatable {
 }
 
 class InitMetaData extends MetaDataEvent {}
+
+class UpdateSelectedJobFilter extends MetaDataEvent{
+  final JobFilter jobFilter;
+
+  UpdateSelectedJobFilter(this.jobFilter);
+}

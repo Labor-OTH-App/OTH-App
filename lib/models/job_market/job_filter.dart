@@ -14,32 +14,32 @@ String jobFilterToMap(JobFilter data) => json.encode(data.toMap());
 
 class JobFilter {
   JobFilter({
-    this.industry,
+    this.jobTitle,
     this.jobType,
-    this.country,
-    this.company,
     this.faculty,
+    this.industry,
+    this.country
   });
 
-  JobIndustry industry;
+  String jobTitle;
   JobType jobType;
-  String country;
-  String company;
   Faculty faculty;
+  JobIndustry industry;
+  String country;
 
   factory JobFilter.fromMap(Map<String, dynamic> json) => JobFilter(
-    industry: JobIndustry.fromJson(json["industry"]),
-    jobType: JobType.fromJson(json["jobtype"]),
+    jobTitle: json["jobtitle"],
+    industry: json["industry"] == null ? null : JobIndustry.fromJson(json["industry"]),
+    jobType: json["jobtype"] == null ? null : JobType.fromJson(json["jobtype"]),
     country: json["country"],
-    company: json["company"],
-    faculty: Faculty.fromJson(json["faculty"]),
+    faculty: json["faculty"] == null ? null : Faculty.fromJson(json["faculty"]),
   );
 
   Map<String, dynamic> toMap() => {
-    "industry": industry.toJson(),
-    "jobtype": jobType.toJson(),
+    "jobtitle" : jobTitle,
+    "industry": industry==null ? null :  industry.toJson(),
+    "jobtype": jobType==null ? null : jobType.toJson(),
     "country": country,
-    "company": company,
-    "faculty": faculty.toMap(),
+    "faculty": faculty==null ? null : faculty.toMap(),
   };
 }

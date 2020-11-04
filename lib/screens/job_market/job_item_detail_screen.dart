@@ -1,16 +1,14 @@
 import 'dart:async';
-import 'dart:io';
-
-import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter/material.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
+import 'package:oth_app/models/pdf_data_screen_arguments.dart';
+import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
+import 'package:oth_app/repositories/job_market_repository.dart';
+import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
-import 'package:oth_app/models/job_market/job_item_details.dart';
-import 'package:oth_app/repositories/job_market_repository.dart';
-import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
-import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:path_provider/path_provider.dart';
 
 
 class JobItemDetailScreen extends StatefulWidget {
@@ -25,8 +23,6 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
 
   JobItemDetails _jobItemDetails;
 
-  // Future<String> _loadAndSavePdfFuture;
-
   Future<PDFDocument> _pdfFuture;
   Future<JobItemDetails> _jobItemDetailFuture;
 
@@ -37,60 +33,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
     JobDetailScreenArguments arguments = ModalRoute.of(context).settings.arguments;
     this._jobItemDetailFuture = jobMarketRepo.getJobById(arguments.jobId);
     this._pdfFuture = PDFDocument.fromURL(arguments.pdfUrl);
-
-    // Todo: Load bytes of PDF and save it to file
-    // _loadAndSavePdfFuture = createPdfFromUrl(arguments.pdfUrl);
   }
-
-  /*
-    Todo
-    * Neue Icons einbauen
-   */
-
-  // Future<String> createPdfFromUrl(String pdfUrl) async {
-  //   var bytes = await jobMarketRepo.getDetailPdf(pdfUrl);
-  //
-  //   var dir = await getApplicationDocumentsDirectory();
-  //   var path = "${dir.path}/details.pdf";
-  //
-  //   File file = File(path);
-  //   await file.writeAsBytes(bytes, flush: true);
-  //
-  //   return path;
-  // }
-
-  // Widget _buildPdfButtonNew({@required Widget errorContent}) {
-  //   return FutureBuilder(
-  //     future: _loadAndSavePdfFuture,
-  //     builder: (context, snapshot) {
-  //       if (snapshot.connectionState == ConnectionState.done) {
-  //         if (!snapshot.hasError && snapshot.hasData)
-  //           return FutureBuilder(
-  //             future:  PDFDocument.fromAsset(snapshot.data),
-  //             builder: (context, snapshot) {
-  //               if (snapshot.connectionState == ConnectionState.done) {
-  //                 if (!snapshot.hasError && snapshot.hasData)
-  //                   return ListTile(
-  //                     leading: Icon(Icons.picture_as_pdf, color: Colors.black),
-  //                     title: Text("Weitere Details anzeigen", style: TextStyle(color: Colors.blue)),
-  //                     onTap: () => Navigator.of(context).pushNamed(ShowPdfFromDataScreen.routeName, arguments: snapshot.data),
-  //                   );
-  //                 else
-  //                   return errorContent;
-  //               }
-  //               else
-  //                 return SizedBox();
-  //             },
-  //           );
-  //         else
-  //           return errorContent;
-  //       }
-  //       else
-  //         return SizedBox();
-  //     },
-  //   );
-  // }
-
 
   Widget _buildPdfButton({@required Widget errorContent}) {
     return FutureBuilder(
@@ -101,7 +44,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
             return ListTile(
                 leading: ImageIcon(AssetImage("assets/icons/job_market/pdf.png"), size: 22, color: Colors.black),
                 title: Text("Weitere Details anzeigen", style: TextStyle(color: Colors.blue)),
-                onTap: () => Navigator.of(context).pushNamed(ShowPdfFromDataScreen.routeName, arguments: snapshot.data),
+                onTap: () => Navigator.of(context).pushNamed(ShowPdfFromDataScreen.routeName, arguments: PdfDataScreenArguments(pdf: snapshot.data, pdfUrl: _jobItemDetails.url)),
             );
           else
             return errorContent;

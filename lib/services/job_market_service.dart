@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
@@ -13,12 +12,6 @@ class JobMarketService {
   final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
 
   final dateFormat = DateFormat("yyyy-MM-dd");
-
-  Future<List<int>> getDetailPdf(String pdfUrl) async {
-    final response = await _baseService.get(pdfUrl);
-
-    return utf8.encode(response.data);
-  }
 
   Future<JobFilterOptions> getJobMarketInformation() async {
     try {

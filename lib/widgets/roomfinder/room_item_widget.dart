@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
-import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {

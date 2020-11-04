@@ -24,15 +24,4 @@ void main() {
 
     expect(config.faculties, faculties);
   });
-
-  // Test deep copy
-  test("Validate, that deep copy is working correctly", () {
-    final testItem = {"id": "Test"};
-
-    // Add test item to the faculties
-    config.faculties.add(testItem);
-
-    expect(config.faculties.contains(testItem), false);
-  });
-
 }

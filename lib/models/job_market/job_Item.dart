@@ -5,8 +5,6 @@ class JobItem {
   String url;
   String company;
 
-  //double latitude;
-  //double longitude;
   String country;
 
   DateTime refreshDate;
@@ -20,11 +18,9 @@ class JobItem {
     this.logo = data["logo"];
     this.url = data["url"];
     this.company = data["company"];
-    //this.latitude = data["lat"] == null ? null : data["lat"].toDouble();
-    //this.longitude = data["lng"]== null ? null : data["lng"].toDouble();
     this.country = data["country"];
     this.isFavorite = data["isFavorite"] == null ? false : data["isFavorite"];
-    this.refreshDate = data["refreshDate"] == null ? "" : DateTime.parse(data["refreshDate"]);
+    this.refreshDate = data["refreshDate"] == null ? null : DateTime.parse(data["refreshDate"]);
   }
 
   Map<String, dynamic> toMap() => {
@@ -33,10 +29,8 @@ class JobItem {
         "logo": logo,
         "url": url,
         "company": company,
-        //"lat": latitude == null ? null : latitude,
-        //"lng": longitude == null ? null : longitude,
         "country": country,
-        "refreshDate" : refreshDate == "" ? "" : refreshDate.toString(),
+        "refreshDate" : refreshDate == null ? null : refreshDate.toString(),
         "isFavorite": isFavorite == null ? false : isFavorite,
       };
 }

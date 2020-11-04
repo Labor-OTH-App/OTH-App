@@ -30,7 +30,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   _JobMarketScreenState(){
     if(_selectedFilter==null)
-      _selectedFilter=new JobFilter(industry: null, jobType: null, country: null, company: null, faculty: null);
+      _selectedFilter=new JobFilter(jobTitle: "",industry: null, jobType: null, country: "", faculty: null);
   }
 
   @override
@@ -41,7 +41,22 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Future _refresh() async {
-    BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket());
+
+    BlocProvider.of<JobMarketBloc>(context)
+        .add(UpdateJobMarket(
+      jobTitle: _selectedFilter.jobTitle,
+      type: _selectedFilter.jobType == null
+          ? null
+          : [_selectedFilter.jobType.id],
+      faculty: _selectedFilter.faculty == null
+          ? ""
+          : _selectedFilter.faculty.identifier,
+      industry: _selectedFilter.industry == null
+          ? null
+          : [_selectedFilter.industry.id],
+      country: _selectedFilter.country,
+    ));
+
     return _refreshCompleter.future;
   }
 
@@ -81,7 +96,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     } else if (state is JobMarketLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
-      _selectedFilter = state.selectedFilter;
 
       return _getLoadedContent(state.jobItems);
     } else if (state is JobMarketFailed) {
@@ -147,7 +161,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       return _getLoadingContent();
     }
     else if (state is MetaDataLoaded) {
-      return _buildSearchWidget(state.jobFilterOptions, JobFilter());
+      _selectedFilter = state.selectedFilter;
+      return _buildSearchWidget(state.jobFilterOptions, state.selectedFilter);
     }
     else if (state is MetaDataLoadingError) {
       return _getErrorContent();
