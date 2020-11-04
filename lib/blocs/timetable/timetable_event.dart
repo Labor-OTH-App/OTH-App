@@ -10,5 +10,3 @@ abstract class TimetableEvent extends Equatable {
 class InitTimetable extends TimetableEvent {}
 
 class UpdateTimetable extends TimetableEvent {}
-
-class MockTimetableData extends TimetableEvent {}

@@ -6,6 +6,8 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
+import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -33,6 +35,7 @@ class DataHelper {
     _initRoomFinder(context);
     _initJobMarket(context);
     _initCanteenPlan(context);
+    _initLectureBloc(context);
     _loadSelectedFacultyDetails(context);
   }
 
@@ -68,11 +71,24 @@ class DataHelper {
     BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
   }
 
+  static void _initLectureBloc(BuildContext context) {
+    BlocProvider.of<LectureBloc>(context).add(InitLecture());
+  }
+
   static void _loadSelectedFacultyDetails(BuildContext context) async {
     List<Faculty> faculties = await FacultyStore.instance.getAll();
-    for(Faculty faculty in faculties) {
-      if(faculty.selectedInFeed)
-        await FacultyRepository.instance.getFacultyById(faculty.identifier);
+    List<Faculty> detailedFaculties = [];
+    for(Faculty f in faculties) {
+      if(f.selectedInFeed) {
+        Faculty faculty = await FacultyRepository.instance.getFacultyById(f.identifier);
+        faculty.selectedInFeed = true;
+        detailedFaculties.add(faculty);
+      } else {
+        f.professors = null;
+        f.semesters = null;
+        detailedFaculties.add(f);
+      }
     }
+    await FacultyStore.instance.update(detailedFaculties, saveFeedSelection: false);
   }
 }

@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
+import 'package:oth_app/blocs/lecture/lecture_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/meta/professor.dart';
+import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class SubjectForm extends StatefulWidget {
@@ -34,7 +38,13 @@ class _SubjectFormState extends State<SubjectForm> {
   bool _error = false;
   Subject _subject;
   List<Professor> _professors = [];
+  List<Lecture> _lectures = [];
   TextEditingController _professorController;
+  TextEditingController _nameController;
+  final FocusNode _nameFocus = FocusNode();
+  final FocusNode _shortNameFocus = FocusNode();
+  final FocusNode _professorFocus = FocusNode();
+  final FocusNode _informationFocus = FocusNode();
 
   @override
   void initState() {
@@ -48,6 +58,12 @@ class _SubjectFormState extends State<SubjectForm> {
       _selectedColor = _subject.color;
 
     _professorController = TextEditingController(text: _subject.professor);
+    _nameController = TextEditingController(text: _subject.name);
+  }
+
+  void _changeFieldFocus(BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
+    currentFocus.unfocus();
+    FocusScope.of(context).requestFocus(nextFocus);
   }
 
   Future _loadColors() async {
@@ -100,17 +116,28 @@ class _SubjectFormState extends State<SubjectForm> {
       if(faculty.professors != null && faculty.professors.length != 0)
         _professors.addAll(faculty.professors);
     }
+    _professors.sort((prof1, prof2) => prof1.longName.compareTo(prof2.longName));
   }
   
-  List<String> _getSuggestions(String query) {
+  List<String> _getProfSuggestions(String query) {
     List<String> matches = List();
     for (Professor prof in _professors) {
-      if((prof.foreName + prof.longName).length > 5)
-        matches.add("${prof.foreName} ${prof.longName}");
+      if((prof.foreName + prof.longName).length > 8)
+        matches.add("${prof.longName} ${prof.foreName}");
     }
 
     matches.retainWhere((s) => s.toLowerCase().contains(query.toLowerCase()));
     return matches;
+  }
+
+  List<String> _getNameSuggestions(String query) {
+    List<String> lectureNames = [];
+    for(Lecture l in _lectures) {
+      if(l.name.toLowerCase().contains(query.toLowerCase()))
+        lectureNames.add(l.name);
+    }
+    lectureNames.sort((lecture1, lecture2) => lecture1.compareTo(lecture2));
+    return lectureNames;
   }
 
   InputDecoration _getInputDecoration(String hintText) {
@@ -119,7 +146,7 @@ class _SubjectFormState extends State<SubjectForm> {
       errorMaxLines: 1,
       errorText: "Null",
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: hintText == "Informationen" ? const EdgeInsets.only(left: 4.0, top: 8, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10),
+      contentPadding: hintText == "Informationen" ? const EdgeInsets.only(left: 4.0, top: 8, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10, right: 4.0),
       border: InputBorder.none,
       hintStyle: TextStyle(color: hintText == "Informationen" ? TEXT_COLOR : _error ? Colors.red : TEXT_COLOR),
     );
@@ -213,104 +240,206 @@ class _SubjectFormState extends State<SubjectForm> {
               )
             ]
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
-                child: Text("Allgemeine Infos", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      width: MediaQuery.of(context).size.width - 132,
-                      height: TEXT_FIELD_HEIGHT,
-                      decoration: _getBoxDecoration(),
-                      child: TextFormField(
-                        decoration: _getInputDecoration("Name"),
-                        initialValue: _subject.name,
-                        validator: _validateName,
-                        onChanged: widget.onChanged,
-                        onSaved: _saveName,
-                      ),
-                    ),
-                    Container(
-                      width: 75,
-                      height: TEXT_FIELD_HEIGHT,
-                      decoration: _getBoxDecoration(),
-                      child: TextFormField(
-                        decoration: _getInputDecoration("Kürzel"),
-                        initialValue: _subject.shortName,
-                        validator: _validateShortName,
-                        onChanged: widget.onChanged,
-                        onSaved: _saveShortName,
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0),
-                child: Container(
-                  height: TEXT_FIELD_HEIGHT,
-                  decoration: _getBoxDecoration(),
-                  child: TypeAheadFormField(
-                    itemBuilder: (context, suggestion) {
-                      return ListTile(
-                        title: Text(suggestion),
-                      );
-                    },
-                    suggestionsCallback: _getSuggestions,
-                    onSuggestionSelected: (suggestion) {
-                      _professorController.text = suggestion;
-                    },
-                    textFieldConfiguration: TextFieldConfiguration(
-                      decoration: _getInputDecoration("Professor"),
-                      onChanged: (text) {
-                        widget.onChanged(text);
-                      },
-                      controller: _professorController
-                    ),
-                    validator: _validateProfessorAndColor,
-                    onSaved: _saveProfessor,
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0),
-                child: Container(
-                  height: TEXT_FIELD_HEIGHT * 3,
-                  decoration: _getBoxDecoration(),
-                  child: TextFormField(
-                    decoration: _getInputDecoration("Informationen"),
-                    initialValue: _subject.generalNote,
-                    maxLines: null,
-                    keyboardType: TextInputType.multiline,
-                    onChanged: widget.onChanged,
-                    onSaved: _saveGeneralNote,
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0),
-                child: Container(
-                  height: TEXT_FIELD_HEIGHT * 1.5,
-                  decoration: _getBoxDecoration(),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: _getColors(context),
-                  ),
-                ),
-              )
-            ],
+        child: _getSubjectFormFields(),
+      ),
+    );
+  }
+
+  Widget _getSubjectFormFields() {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+            child: Text("Allgemeine Infos", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
           ),
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _getNameField(),
+                _getShortNameField(),
+              ],
+            ),
+          ),
+          _getProfessorField(),
+          _getInfoField(),
+          _getColorField()
+        ],
+      ),
+    );
+  }
+
+  Widget _getNameField() {
+    return Container(
+      width: MediaQuery.of(context).size.width - 132,
+      height: TEXT_FIELD_HEIGHT,
+      decoration: _getBoxDecoration(),
+      child: BlocBuilder<LectureBloc, LectureState>(
+          bloc: BlocProvider.of<LectureBloc>(context),
+          builder: (BuildContext context, LectureState state) {
+            if(state is LectureLoading) {
+              return _buildDefaultTextFormField();
+            } else if(state is LectureLoaded) {
+              _lectures = state.lectures;
+              return _buildTypeAheadFormField();
+            }
+            return _buildDefaultTextFormField();
+          }
+      ),
+    );
+  }
+
+  Widget _buildDefaultTextFormField() {
+    return TextFormField(
+      decoration: _getInputDecoration("Name"),
+      initialValue: _subject.name,
+      focusNode: _nameFocus,
+      textInputAction: TextInputAction.next,
+      onFieldSubmitted: (_) {
+        _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+      },
+      validator: _validateName,
+      onChanged: widget.onChanged,
+      onSaved: _saveName,
+    );
+  }
+
+  Widget _buildTypeAheadFormField() {
+    return TypeAheadFormField(
+      itemBuilder: (context, suggestion) {
+        return ListTile(
+          title: Text(suggestion),
+        );
+      },
+      suggestionsCallback: _getNameSuggestions,
+      noItemsFoundBuilder: _getNoItemsFoundWidget,
+      onSuggestionSelected: (suggestion) {
+        _nameController.text = suggestion;
+        _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+      },
+      textFieldConfiguration: TextFieldConfiguration(
+          decoration: _getInputDecoration("Name"),
+          onChanged: (text) {
+            widget.onChanged(text);
+          },
+          controller: _nameController,
+          focusNode: _nameFocus,
+          textInputAction: TextInputAction.next,
+          onSubmitted: (_) {
+            _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+          },
+      ),
+      validator: _validateName,
+      onSaved: _saveName,
+    );
+  }
+
+  Widget _getNoItemsFoundWidget(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Text(
+        "Keine Vorschläge gefunden...",
+        style: TextStyle(
+            color: Theme.of(context).disabledColor, fontSize: 16.0),
+      ),
+    );
+  }
+
+  Widget _getShortNameField() {
+    return Container(
+      width: 75,
+      height: TEXT_FIELD_HEIGHT,
+      decoration: _getBoxDecoration(),
+      child: TextFormField(
+        decoration: _getInputDecoration("Kürzel"),
+        initialValue: _subject.shortName,
+        focusNode: _shortNameFocus,
+        textInputAction: TextInputAction.next,
+        onFieldSubmitted: (_) {
+          _changeFieldFocus(context, _shortNameFocus, _professorFocus);
+        },
+        validator: _validateShortName,
+        onChanged: widget.onChanged,
+        onSaved: _saveShortName,
+      ),
+    );
+  }
+
+  Widget _getProfessorField() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Container(
+        height: TEXT_FIELD_HEIGHT,
+        decoration: _getBoxDecoration(),
+        child: TypeAheadFormField(
+          itemBuilder: (context, suggestion) {
+            return ListTile(
+              title: Text(suggestion),
+            );
+          },
+          suggestionsCallback: _getProfSuggestions,
+          noItemsFoundBuilder: _getNoItemsFoundWidget,
+          onSuggestionSelected: (suggestion) {
+            _professorController.text = suggestion;
+            _changeFieldFocus(context, _professorFocus, _informationFocus);
+          },
+          textFieldConfiguration: TextFieldConfiguration(
+              decoration: _getInputDecoration("Professor"),
+              onChanged: (text) {
+                widget.onChanged(text);
+              },
+              controller: _professorController,
+              focusNode: _professorFocus,
+              textInputAction: TextInputAction.next,
+              onSubmitted: (_) {
+                _changeFieldFocus(context, _professorFocus, _informationFocus);
+              },
+          ),
+          validator: _validateProfessorAndColor,
+          onSaved: _saveProfessor,
+        ),
+      ),
+    );
+  }
+
+  Widget _getInfoField() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Container(
+        height: TEXT_FIELD_HEIGHT * 3,
+        decoration: _getBoxDecoration(),
+        child: TextFormField(
+          decoration: _getInputDecoration("Informationen"),
+          initialValue: _subject.generalNote,
+          focusNode: _informationFocus,
+          textInputAction: TextInputAction.done,
+          onFieldSubmitted: (_) {
+            _changeFieldFocus(context, _informationFocus, FocusNode());
+          },
+          maxLines: null,
+          keyboardType: TextInputType.multiline,
+          onChanged: widget.onChanged,
+          onSaved: _saveGeneralNote,
+        ),
+      ),
+    );
+  }
+
+  Widget _getColorField() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Container(
+        height: TEXT_FIELD_HEIGHT * 1.5,
+        decoration: _getBoxDecoration(),
+        child: Row(
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: _getColors(context),
         ),
       ),
     );

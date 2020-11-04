@@ -19,6 +19,7 @@ class APIConfig {
   /// Paths for faculty endpoint
   ///
   static const String FACULTY_PATH = "/faculty";
+  static const String LECTURES_PATH = "/lectures";
 
   ///
   /// Paths for roomfinder endpoint

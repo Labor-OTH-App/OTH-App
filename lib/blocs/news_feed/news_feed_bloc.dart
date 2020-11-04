@@ -53,6 +53,21 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(faculties, feedItems);
+        List<Faculty> detailedFaculties = [];
+        for(Faculty f in faculties) {
+          if(f.selectedInFeed) {
+            Faculty faculty = await _facultyRepository.getFacultyById(f.identifier);
+            faculty.selectedInFeed = true;
+            detailedFaculties.add(faculty);
+          } else {
+            f.professors = null;
+            f.semesters = null;
+            detailedFaculties.add(f);
+          }
+        }
+        await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
+        yield NewsFeedLoading();
+        yield NewsFeedLoaded(detailedFaculties, feedItems);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
