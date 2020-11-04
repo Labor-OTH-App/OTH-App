@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
+import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
@@ -12,7 +16,10 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/helpers/clear_stores.dart';
+import 'package:oth_app/models/meta/faculty.dart';
+import 'package:oth_app/repositories/faculty_repository.dart';
 
 class DataHelper {
   static void initBlocs(BuildContext context) async {
@@ -20,19 +27,25 @@ class DataHelper {
 
     _initData(context);
     _initMetaData(context);
+    _initNewsFeed(context);
     _initCalendar(context);
     _initTimetable(context);
     _initRoomFinder(context);
     _initJobMarket(context);
+    _initCanteenPlan(context);
+    _loadSelectedFacultyDetails(context);
   }
 
   static void _initData(BuildContext context) {
-    BlocProvider.of<DataBloc>(context).add(InitData());
     BlocProvider.of<DataBloc>(context).add(InitData());
   }
 
   static void _initMetaData(BuildContext context) {
     BlocProvider.of<MetaDataBloc>(context).add(InitMetaData());
+  }
+
+  static void _initNewsFeed(BuildContext context) {
+    BlocProvider.of<NewsFeedBloc>(context).add(InitNewsFeed());
   }
 
   static void _initCalendar(BuildContext context) {
@@ -49,5 +62,17 @@ class DataHelper {
 
   static void _initRoomFinder(BuildContext context) {
     BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
+  }
+
+  static void _initCanteenPlan(BuildContext context) {
+    BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
+  }
+
+  static void _loadSelectedFacultyDetails(BuildContext context) async {
+    List<Faculty> faculties = await FacultyStore.instance.getAll();
+    for(Faculty faculty in faculties) {
+      if(faculty.selectedInFeed)
+        await FacultyRepository.instance.getFacultyById(faculty.identifier);
+    }
   }
 }

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 
 JobFilterOptions welcomeFromJson(String str) => JobFilterOptions.fromJson(json.decode(str));
 
