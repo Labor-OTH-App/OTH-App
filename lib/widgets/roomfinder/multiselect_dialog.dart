@@ -61,7 +61,7 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
       ),
       actions: <Widget>[
         FlatButton(
-          child: Text('CANCEL'),
+          child: Text('ABBRECHEN'),
           onPressed: _onCancelTap,
         ),
         FlatButton(
