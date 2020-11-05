@@ -1,5 +1,5 @@
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/services/faculty_service.dart';
 
 class FacultyRepository {
@@ -20,8 +20,7 @@ class FacultyRepository {
     return networkFaculties;
   }
 
-  Future<Faculty> getFaculty(String id) async {
-    Faculty faculty = await _facultyService.getFacultyById(id);
-    return faculty;
+  Future<Faculty> getFacultyById(String id) async {
+    return await _facultyService.getFacultyById(id);
   }
 }

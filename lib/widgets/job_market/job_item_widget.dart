@@ -1,0 +1,217 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
+import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
+import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
+
+class JobItemWidget extends StatefulWidget {
+  final JobItem jobItem;
+  final bool showDeleteDialog;
+
+  JobItemWidget(this.jobItem, this.showDeleteDialog);
+
+  @override
+  _JobItemWidgetState createState() =>
+      _JobItemWidgetState(jobItem, jobItem.isFavorite, showDeleteDialog);
+}
+
+enum ConfirmAction { CANCEL, ACCEPT }
+
+class _JobItemWidgetState extends State<JobItemWidget> {
+  JobItem jobItem;
+  bool _isFavourite;
+  bool showDeleteDialog;
+
+  _JobItemWidgetState(this.jobItem, this._isFavourite, this.showDeleteDialog);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer(
+        bloc: BlocProvider.of<JobMarketBloc>(context),
+        listener: (BuildContext context, JobMarketState state) {
+          if (state is JobMarketLoaded) {
+            setState(() {
+              jobItem.isFavorite = state.jobItems
+                  .firstWhere((cJobItem) => cJobItem.id == jobItem.id)
+                  .isFavorite;
+              _isFavourite = jobItem.isFavorite;
+            });
+          }
+        },
+        builder: (BuildContext context, JobMarketState state) => _getContent());
+  }
+
+  Widget _getContent() {
+    return Padding(
+      padding: const EdgeInsets.all(0.0),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
+        child: new GestureDetector(
+          onTap: () => Navigator.of(context).pushNamed(JobItemDetailScreen.routeName, arguments: JobDetailScreenArguments(jobId: jobItem.id, pdfUrl: jobItem.url)),
+          child: Card(
+            elevation: 5,
+            margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
+            shadowColor: Colors.black,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+            child: Column(
+              children: <Widget>[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Padding(
+                            padding: EdgeInsets.only(
+                                left: 10.0, top: 7.0, bottom: 3.0),
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: Text(
+                                    jobItem.title,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.normal),
+                                  ),
+                                ),
+                                IconButton(
+                                  icon: Icon(_isFavourite
+                                      ? Icons.bookmark
+                                      : Icons.bookmark_border),
+                                  iconSize: 30,
+                                  onPressed: () async {
+                                    if (this._isFavourite && showDeleteDialog) {
+                                      final ConfirmAction action =
+                                          await _asyncConfirmDialog(context);
+
+                                      setState(() {
+                                        if (action == ConfirmAction.ACCEPT) {
+                                          setState(
+                                              () => this._isFavourite = false);
+                                          BlocProvider.of<JobMarketBloc>(
+                                                  context)
+                                              .add(UpdateFavouriteStatus(
+                                                  jobItem));
+                                        }
+                                      });
+                                    } else {
+                                      setState(() {
+                                        this._isFavourite = !_isFavourite;
+                                        BlocProvider.of<JobMarketBloc>(context)
+                                            .add(
+                                                UpdateFavouriteStatus(jobItem));
+                                      });
+                                    }
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(left: 9.0),
+                            child: Row(
+                              children: <Widget>[
+                                const ImageIcon(
+                                  AssetImage(
+                                      "assets/icons/job_market/hotel-mit-drei-etagen.png"),
+                                  size: 16,
+                                ),
+                                Flexible(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 9.0, top: 1.0),
+                                        child: Text(
+                                          jobItem.company,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(
+                                left: 9.0, top: 0.0, bottom: 0.0),
+                            child: Row(
+                              children: <Widget>[
+                                const ImageIcon(
+                                  AssetImage(
+                                      "assets/icons/job_market/platzhalter-zuordnen.png"),
+                                  size: 16,
+                                ),
+                                Flexible(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 9.0, top: 6.0, bottom: 8.0),
+                                        child: Text(
+                                          jobItem.country,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 15.0, bottom: 3.0),
+                              child: Text(
+                                  DateFormat('dd.MM.yyyy').format(jobItem.refreshDate)
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future _asyncConfirmDialog(BuildContext context) async {
+    return showDialog(
+      context: context,
+      barrierDismissible: false, // user must tap button for close dialog!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Favorit löschen?'),
+          content: const Text('Soll der Favorit gelöscht werden?'),
+          actions: [
+            FlatButton(
+              child: const Text('ABBRECHEN'),
+              onPressed: () {
+                Navigator.of(context).pop(ConfirmAction.CANCEL);
+              },
+            ),
+            FlatButton(
+              child: const Text('OK'),
+              onPressed: () {
+                Navigator.of(context).pop(ConfirmAction.ACCEPT);
+              },
+            )
+          ],
+        );
+      },
+    );
+  }
+}

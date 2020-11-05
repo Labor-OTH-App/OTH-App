@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/data/data_event.dart';
-import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
+import 'package:oth_app/blocs/lecture/lecture_event.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
@@ -13,7 +15,6 @@ class FacultyFilterDialog extends StatefulWidget {
 }
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
-
   List<Faculty> _faculties = [];
 
   @override
@@ -21,18 +22,18 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     return AlertDialog(
       title: const Text("Auswahl der Neuigkeiten"),
       content: BlocBuilder(
-        bloc: BlocProvider.of<DataBloc>(context),
-        builder: (BuildContext context, DataState state) {
-          if (state is DataUninitialized) {
+        bloc: BlocProvider.of<NewsFeedBloc>(context),
+        builder: (BuildContext context, NewsFeedState state) {
+          if (state is NewsFeedUninitialized) {
             return _getLoadingContent();
-          } else if (state is DataLoading) {
+          } else if (state is NewsFeedLoading) {
             return _getLoadingContent();
-          } else if (state is DataLoaded) {
-            for(Faculty f in state.faculties) {
+          } else if (state is NewsFeedLoaded) {
+            for (Faculty f in state.faculties) {
               _faculties.add(Faculty.fromJson(f.toMap()));
             }
             return FacultyList(faculties: _faculties);
-          } else if (state is DataFailed) {
+          } else if (state is NewsFeedFailed) {
             return _getErrorContent();
           }
 
@@ -41,17 +42,25 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       ),
       actions: <Widget>[
         FlatButton(
-          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         FlatButton(
-          child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Ok',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () async {
-            if(_faculties.length > 0) {
-              await FacultyStore.instance.update(_faculties, saveFeedSelection: false);
-              BlocProvider.of<DataBloc>(context).add(UpdateData());
+            if (_faculties.length > 0) {
+              await FacultyStore.instance
+                  .update(_faculties, saveFeedSelection: false);
+              BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
+              BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
             }
             Navigator.of(context).pop();
           },
@@ -61,7 +70,9 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   }
 
   Widget _getLoadingContent() {
-    return Center(child: LoadingIndicator(context).get(),);
+    return Center(
+      child: LoadingIndicator(context).get(),
+    );
   }
 
   Widget _getErrorContent() {
@@ -82,7 +93,6 @@ class FacultyList extends StatefulWidget {
 }
 
 class _FacultyListState extends State<FacultyList> {
-
   List<Faculty> _faculties;
 
   @override
@@ -92,14 +102,14 @@ class _FacultyListState extends State<FacultyList> {
   }
 
   void _handleAllSelected(bool allSelected) {
-    if(allSelected) {
-      for(int i = 0; i < _faculties.length; i++) {
+    if (allSelected) {
+      for (int i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = true;
         });
       }
     } else {
-      for(int i = 0; i < _faculties.length; i++) {
+      for (int i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = false;
         });
@@ -117,7 +127,7 @@ class _FacultyListState extends State<FacultyList> {
         primary: true,
         itemCount: _faculties.length + 1,
         itemBuilder: (context, index) {
-          if(index == 0) {
+          if (index == 0) {
             return CheckboxListTile(
               activeColor: Theme.of(context).primaryColor,
               value: _faculties.every((faculty) {
@@ -126,11 +136,9 @@ class _FacultyListState extends State<FacultyList> {
               onChanged: (allSelected) => _handleAllSelected(allSelected),
               title: const Text('Alle auswählen'),
             );
-          } else if(![""].contains(_faculties[index - 1].identifier)) {
+          } else if (![""].contains(_faculties[index - 1].identifier)) {
             return CheckboxListTile(
-              activeColor: Theme
-                  .of(context)
-                  .primaryColor,
+              activeColor: Theme.of(context).primaryColor,
               value: _faculties[index - 1].selectedInFeed,
               onChanged: (changedValue) async {
                 setState(() {
@@ -141,9 +149,8 @@ class _FacultyListState extends State<FacultyList> {
             );
           } else {
             return CheckboxListTile(
-              activeColor: Theme
-                  .of(context)
-                  .primaryColor,
+              onChanged: null,
+              activeColor: Theme.of(context).primaryColor,
               value: _faculties[index - 1].selectedInFeed,
               title: Text(_faculties[index - 1].name),
             );
@@ -153,4 +160,3 @@ class _FacultyListState extends State<FacultyList> {
     );
   }
 }
-

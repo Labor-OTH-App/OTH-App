@@ -1,0 +1,179 @@
+import 'dart:async';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_state.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
+import 'package:oth_app/models/pdf_screen_arguments.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
+import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
+import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
+
+class RoomFinderOverviewScreen extends StatefulWidget {
+  static const routeName = "/roomfinder_overview_screen";
+
+  @override
+  _RoomFinderOverviewScreenState createState() =>
+      _RoomFinderOverviewScreenState();
+}
+
+class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
+  // PDF Url for the campus plan
+  static const String campusPlanUrl = "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
+
+  Completer<void> _refreshCompleter;
+  List<Building> _freeRoomsItems = new List<Building>();
+  List<Building>_searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
+  bool _searching = false; //true, wenn Eingabe vorhanden
+
+  List<Equipment> _equipmentFilter;
+  List<String> _roomTypeFilter;
+
+
+  @override
+  void initState() {
+    _refreshCompleter = Completer<void>();
+    super.initState();
+  }
+
+  Future _refresh() async {
+    BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder());
+    return _refreshCompleter.future;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("LERNRAUMSUCHE"),
+        actions: <Widget>[
+          IconButton(
+            icon: Icon(Icons.map),
+            onPressed: () => Navigator.pushNamed(
+              context,
+              ShowPdfFromUrlScreen.routeName,
+              arguments: PdfScreenArguments(title: "CAMPUSPLAN", pdfUrl: campusPlanUrl, errorMessage: "Ups, der Campusplan konnte nicht geladen werden. Bist du mit dem Internet verbunden?"),
+            ),
+          )
+        ],
+        centerTitle: true,
+      ),
+      body: BlocBuilder(
+        bloc: BlocProvider.of<MetaDataBloc>(context),
+        builder: (BuildContext context, MetaDataState state) {
+          if (state is MetaDataUninitialized)
+            return _getLoadingContent();
+          else if (state is MetaDataLoading)
+            return _getLoadingContent();
+          else if (state is MetaDataLoaded) {
+            this._equipmentFilter = state.metaData.equipments;
+            this._roomTypeFilter = state.metaData.roomTypes;
+            return _getLoadedContent();
+          }
+          else if (state is MetaDataLoadingError)
+            return _getErrorContent();
+          else
+            return _getErrorContent();
+        },
+      ),
+    );
+  }
+
+  Widget _getLoadedContent() {
+    return new RefreshIndicator(
+      color: Theme.of(context).primaryColor,
+      child: Column(
+        children: <Widget>[
+          FreeRoomsFilter(
+            this._equipmentFilter,
+            this._roomTypeFilter
+          ), //get from here all filter infos, give filter var
+          Expanded(
+            child: _freeRoomsItemsListView(),
+          ),
+        ],
+      ),
+      onRefresh: _refresh,
+    );
+  }
+
+  Widget _getLoadingContent() => Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          LoadingIndicator(context).get(),
+          SizedBox(height: 8.0),
+          Text(
+            "Daten werden geladen..",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20),
+          ),
+        ],
+      )
+  );
+
+  Widget _getErrorContent() => Padding(
+    padding: const EdgeInsets.all(16),
+    child: Center(
+      child: Text(
+        "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\n Probier's bitte später nochmal.",
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 20),
+      ),
+    ),
+  );
+
+  Widget _freeRoomsItemsListView() {
+    return BlocConsumer(
+      bloc: BlocProvider.of<RoomFinderBloc>(context),
+      builder: (BuildContext context, RoomFinderState state) {
+        if (state is RoomFinderUninitialized) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoading) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoaded) {
+          _refreshCompleter.complete();
+          _refreshCompleter = Completer();
+          _freeRoomsItems = state.buildings; //locale speicherung der rooms
+          return _getLoadedBuildingsContent();
+        } else if (state is RoomFinderLoadingError) {
+          return _getErrorContent();
+        }
+        return _getErrorContent();
+      },
+      listener: (BuildContext context, RoomFinderState state) {
+        if (state is RoomFinderUninitialized) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoading) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoaded) {
+          _refreshCompleter.complete();
+          _refreshCompleter = Completer();
+          _freeRoomsItems = state.buildings; //locale speicherung der rooms
+          return _getLoadedBuildingsContent();
+        } else if (state is RoomFinderLoadingError) {
+          return _getErrorContent();
+        }
+        return _getErrorContent();
+      },
+    );
+  }
+
+  Widget _getLoadedBuildingsContent() {
+    return ListView.builder(
+      primary: false,
+      shrinkWrap: true,
+      itemCount: _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
+      itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
+        _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
+      ),
+    );
+  }
+}

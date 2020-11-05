@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/models/news_feed/faculty.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
@@ -72,7 +72,7 @@ class Config with ChangeNotifier {
   }
 
   List<Map<String, String>> get faculties {
-    return [..._faculties]; // Return deep copy to avoid direct changes via reference
+    return _faculties;
   }
 
   Future<void> loadFaculties() async {

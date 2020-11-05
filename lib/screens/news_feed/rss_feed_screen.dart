@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/data/data_event.dart';
-import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
@@ -30,7 +30,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Future _refresh() async {
-    BlocProvider.of<DataBloc>(context).add(UpdateData());
+    BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
     return _refreshCompleter.future;
   }
 
@@ -66,18 +66,18 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   Widget _feedItemsListView() {
     return BlocBuilder(
-      bloc: BlocProvider.of<DataBloc>(context),
-      builder: (BuildContext context, DataState state) {
-        if (state is DataUninitialized) {
+      bloc: BlocProvider.of<NewsFeedBloc>(context),
+      builder: (BuildContext context, NewsFeedState state) {
+        if (state is NewsFeedUninitialized) {
           return _getLoadingContent();
-        } else if (state is DataLoading) {
+        } else if (state is NewsFeedLoading) {
           return _getLoadingContent();
-        } else if (state is DataLoaded) {
+        } else if (state is NewsFeedLoaded) {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
 
           return _getLoadedContent(state.feedItems);
-        } else if (state is DataFailed) {
+        } else if (state is NewsFeedFailed) {
           return _getErrorContent();
         }
 

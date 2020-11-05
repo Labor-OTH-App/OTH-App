@@ -1,0 +1,508 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
+import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
+import 'package:oth_app/models/roomfinder/time.dart';
+import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
+
+
+class FreeRoomsFilter extends StatefulWidget {
+  final List<String> roomTypeFilter;
+  final List<Equipment> equipmentFilter;
+  
+  FreeRoomsFilter(this.equipmentFilter, this.roomTypeFilter);
+
+  @override
+  _FreeRoomsFilter createState() => _FreeRoomsFilter();
+}
+
+class _FreeRoomsFilter extends State<FreeRoomsFilter> {
+
+  DateTime selectedDate = DateTime.now();
+  bool _isDateSelected = false;
+  TimeOfDay selectedStartTime = TimeOfDay.now();
+  bool _isStartTimeSelected = false;
+  TimeOfDay selectedEndTime = TimeOfDay.now();
+  bool _isEndTimeSelected = false;
+  String dropDownRoomTypeValue;
+  String dropDownEquipmentValue;
+  List<MultiSelectDialogItem<int>> multiItem = List();
+  Set<int> multiSelectedEqKey = Set();
+  List<Equipment> multiSelectedEqValues = new List();
+  Set<int> multiSelectedRoomTypeKey = Set();
+  List<String> multiSelectedRoomTypeValues = new List();
+  MediaQueryData queryData;
+
+  String buildingLetter;
+
+  static const int openingHour = 8;
+  static const int closingHour = 20;
+
+  @override
+  Widget build(BuildContext context) {
+    queryData = MediaQuery.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, left: 15.0, right: 16.0),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Colors.grey, borderRadius: BorderRadius.circular(8)),
+        height: 160,
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  _multiSelectRoomType(),
+                  _multiSelectEquipment()
+                ],
+              ),
+              Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[_datePickerButton(), _timePicker()],
+              ),
+              Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  _buildFilterButton(text: "Suchen", icon: Icon(Icons.search, size: 20, color: Colors.white), onTap: _getSearchedRooms,),
+                  Spacer(),
+                  _deleteButton(),
+                  //_buildFilterButton(text: "Löschen", icon: Icon(Icons.delete, size: 20, color: Colors.white), onTap: _resetFilter,),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _multiSelectRoomType() {
+    return GestureDetector(
+        onTap: () {
+          _showMultiSelectRoomType(context, widget.roomTypeFilter, "Raumart");
+        },
+        child: Container(
+            width: queryData.size.width * 0.41,
+            height: 35,
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(8)),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: multiSelectedRoomTypeValues.length > 0
+                        ? Text(
+                      multiSelectedRoomTypeValues.length > 1
+                          ? multiSelectedRoomTypeValues
+                          .sublist(0, 2)
+                          .join(", ") + "..."
+                          : multiSelectedRoomTypeValues[0],
+                      textAlign: TextAlign.left,
+                      softWrap: false,
+                      overflow: TextOverflow.fade,
+                    )
+                        : Text("Raumart",
+                        style: TextStyle(color: Colors.grey),
+                        textAlign: TextAlign.left),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 2.0),
+                  child: Icon(Icons.keyboard_arrow_down,
+                      size: 30, color: Colors.black54),
+                ),
+              ],
+            )));
+  }
+
+  Widget _multiSelectEquipment() {
+    return GestureDetector(
+        onTap: () {
+          _showMultiSelectEq(context, widget.equipmentFilter, "Ausstattung");
+        },
+        child: Container(
+            width: queryData.size.width * 0.415,
+            height: 35,
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(8)),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: multiSelectedEqValues.length > 0
+                        ? Text(
+                            multiSelectedEqValues.length > 1
+                                ? multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(", ") + "..."
+                                : multiSelectedEqValues[0].name,
+                            textAlign: TextAlign.left)
+                        : Text("Ausstattung",
+                            style: TextStyle(color: Colors.grey),
+                            textAlign: TextAlign.left),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 2.0),
+                  child: Icon(Icons.keyboard_arrow_down,
+                      size: 30, color: Colors.black54),
+                ),
+              ],
+            )));
+  }
+
+  Future<void> _showMultiSelectEq(BuildContext context,
+      List<Equipment> multiSelectItems, String title) async {
+    multiSelectedEqValues = [];
+    multiItem = [];
+    populateMultiselectEq(multiSelectItems);
+    final items = multiItem;
+
+    final selectedValues = await showDialog<Set<int>>(
+      context: context,
+      builder: (BuildContext context) {
+        return MultiSelectDialog(
+          items: items,
+          initialSelectedValues: multiSelectedEqKey,
+          title: title,
+        );
+      },
+    );
+
+    if (selectedValues.isNotEmpty) {
+      multiSelectedEqKey = selectedValues;
+      setState(() {
+        multiSelectedEqValues =
+            getMultiSelectEqValueFromKey(multiSelectedEqKey, widget.equipmentFilter);
+      });
+    } else {
+      setState(() {
+        multiSelectedEqKey = Set<int>();
+        multiSelectedEqValues = [];
+      });
+    }
+  }
+
+  Future<void> _showMultiSelectRoomType(BuildContext context,
+      List<dynamic> multiSelectItems, String title) async {
+    multiSelectedRoomTypeValues = [];
+    multiItem = [];
+    populateMultiselectRT(multiSelectItems);
+    final items = multiItem;
+
+    final selectedValues = await showDialog<Set<int>>(
+      context: context,
+      builder: (BuildContext context) {
+        return MultiSelectDialog(
+          items: items,
+          initialSelectedValues: multiSelectedRoomTypeKey,
+          title: title,
+        );
+      },
+    );
+
+    if (selectedValues.isNotEmpty) {
+      multiSelectedRoomTypeKey = selectedValues;
+      setState(() {
+        multiSelectedRoomTypeValues = getMultiSelectRTValueFromKey(
+            multiSelectedRoomTypeKey, widget.roomTypeFilter);
+      });
+    } else if (selectedValues.isEmpty) {
+      setState(() {
+        multiSelectedRoomTypeKey = Set<int>();
+        multiSelectedRoomTypeValues = [];
+      });
+    }
+  }
+
+  void populateMultiselectRT(List<dynamic> multiSelectItems) {
+    for (int v = 0; v < multiSelectItems.length; v++) {
+      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
+    }
+  }
+
+  void populateMultiselectEq(List<Equipment> multiSelectItems) {
+    for (int v = 0; v < multiSelectItems.length; v++) {
+      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].name));
+    }
+  }
+
+  List<String> getMultiSelectRTValueFromKey(Set selection, List<dynamic> multiItems) {
+    List<String> selectedMultiList = new List();
+    if (selection != null) {
+      for (int x in selection.toList()) {
+        selectedMultiList.add(multiItems[x].toString());
+      }
+    }
+    return selectedMultiList;
+  }
+
+  List<Equipment> getMultiSelectEqValueFromKey(Set selection, List<Equipment> eq){
+    List<Equipment> selectedMultiList = new List();
+    if (selection != null) {
+      for (int x in selection.toList()) {
+        selectedMultiList.add(eq[x]);
+      }
+    }
+    return selectedMultiList;
+  }
+
+
+  Widget _datePickerButton() {
+    return GestureDetector(
+        onTap: () => _selectDate(context),
+        child: Container(
+            width: queryData.size.width * 0.41,
+            height: 35,
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(8)),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: _isDateSelected
+                      ? Text(
+                          DateFormat("dd.MM.yyyy")
+                              .format(selectedDate)
+                              .toString(),
+                          textAlign: TextAlign.left)
+                      : Text("Tag",
+                          style: TextStyle(color: Colors.grey),
+                          textAlign: TextAlign.left),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 2.0),
+                  child: Icon(Icons.keyboard_arrow_down,
+                      size: 30, color: Colors.black54),
+                ),
+              ],
+            )));
+  }
+
+  Widget _timePicker() {
+    return Container(
+      width: queryData.size.width * 0.415,
+      height: 35,
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          GestureDetector(
+            onTap: () => _selectStartTime(context),
+            child: Container(
+                width: queryData.size.width * 0.2,
+                height: 35,
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8.0, top: 10),
+                  child: _isStartTimeSelected
+                      ? Text(formatTimeOfDay(selectedStartTime) + " Uhr",
+                          textAlign: TextAlign.left)
+                      : Text("Beginn",
+                          style: TextStyle(color: Colors.grey),
+                          textAlign: TextAlign.left),
+                )),
+          ),
+          GestureDetector(
+            onTap: () => _selectEndTime(context),
+            child: Container(
+                width: queryData.size.width * 0.2,
+                height: 35,
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8, top: 10),
+                  child: _isEndTimeSelected
+                      ? Text(formatTimeOfDay(selectedEndTime) + " Uhr",
+                          textAlign: TextAlign.left)
+                      : Text("Ende",
+                          style: TextStyle(color: Colors.grey),
+                          textAlign: TextAlign.left),
+                )),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFilterButton({@required String text, @required Icon icon, @required Function onTap}) {
+    return GestureDetector(
+      onTap: () => onTap(),
+      child: Container(
+        width: queryData.size.width * 0.30,
+        height: 30,
+        decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+        child: Row(
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.only(left: 15.0),
+              child: Text(text,
+                  style: TextStyle(color: Colors.white, fontSize: 18.0),
+                  textAlign: TextAlign.left),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 10.0),
+              child: icon,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _deleteButton(){
+    return GestureDetector(
+      onTap: () => _resetFilter(),
+      child: Container(
+        width: 30,
+        height: 30,
+        decoration: BoxDecoration(color: Colors.black,
+            shape: BoxShape.circle),
+        child: Icon(Icons.delete, size: 20, color: Colors.white),
+      ),
+    );
+  }
+
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime date = await showDatePicker(
+      context: context,
+      initialDate: selectedDate.weekday == 7 ? selectedDate.add(Duration(days: 1)) : selectedDate, // Disables sundays, since OTH is not open then
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(Duration(days: 6)),
+      selectableDayPredicate: (date) => date.weekday == 7 ? false : true,
+      locale: const Locale('de', 'DE'),
+      builder: (context, child) {
+        return Theme(
+          data: ThemeData.dark(), // This will change to light theme.
+          child: child,
+        );
+      },
+    );
+    if (date != null && date != selectedDate)
+      setState(() {
+        selectedDate = date;
+        _isDateSelected = true;
+      });
+  }
+
+  Future<TimeOfDay> _pickTime(BuildContext context, TimeOfDay initialTime) async {
+    TimeOfDay value;
+    while (true) {
+      value = await showTimePicker(
+        context: context,
+        initialTime: initialTime,
+        builder: (BuildContext context, Widget child) {
+          return Theme(
+            data: ThemeData.dark(),
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+              child: child,
+            ),
+          );
+        }
+      );
+
+      if (value.hour >= openingHour && value.hour < closingHour) {
+        break;
+      }
+      else {
+        await showDialog(
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title: Row(
+                  children:[
+                    Icon(Icons.error_outline, color: const Color(0xFFD13D3D)),
+                    Text('  Fehler', style: TextStyle(
+                      color: const Color(0xFFD13D3D)
+                    ))
+                  ]
+              ),
+              content: Container(
+                height: MediaQuery.of(context).size.height * 0.05,
+                width:  MediaQuery.of(context).size.width * 0.30,
+                child: Text("Bitte wähle eine Zeit zwischen 8 und 20 Uhr!"),
+              ),
+              actions: [
+              FlatButton(
+                child: Text("OK", style: TextStyle(fontSize: 15 , color: Colors.black87),),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              ],
+            );
+          }
+        );
+      }
+    }
+
+    return value;
+  }
+
+  Future<void> _selectStartTime(BuildContext context) async {
+    final TimeOfDay time = await _pickTime(context, selectedStartTime);
+    if (time != null)
+      setState(() {
+        selectedStartTime = time;
+        _isStartTimeSelected = true;
+      });
+  }
+
+  Future<void> _selectEndTime(BuildContext context) async {
+    final TimeOfDay time = await _pickTime(context, selectedEndTime);
+    if (time != null)
+      setState(() {
+        selectedEndTime = time;
+        _isEndTimeSelected = true;
+      });
+  }
+
+  void _getSearchedRooms() {
+    BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
+      date: _isDateSelected ? selectedDate : null,
+      roomTime: RoomTime(
+        _isStartTimeSelected ? formatTimeOfDay(selectedStartTime) : "",
+        _isEndTimeSelected ? formatTimeOfDay(selectedEndTime) : "",
+      ),
+      buildingLetter: buildingLetter,
+      equipment: multiSelectedEqValues.length > 0 ? multiSelectedEqValues : null,
+      roomTypes: multiSelectedRoomTypeValues.length > 0 ? multiSelectedRoomTypeValues : null
+    ));
+  }
+
+  void _resetFilter() {
+    setState(() {
+      selectedDate = DateTime.now();
+      _isDateSelected = false;
+      selectedStartTime = TimeOfDay.now();
+      _isStartTimeSelected = false;
+      selectedEndTime = TimeOfDay.now();
+      _isEndTimeSelected = false;
+      multiSelectedEqValues = new List();
+      multiSelectedRoomTypeValues = new List();
+      dropDownRoomTypeValue = null;
+      dropDownEquipmentValue = null;
+      multiItem = List();
+      multiSelectedEqKey = Set();
+      multiSelectedRoomTypeKey = Set();
+    });
+    _getSearchedRooms();
+  }
+}
