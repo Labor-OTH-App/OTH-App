@@ -405,7 +405,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           timeslotWidth: _timeSlotWidth,
           timeSlotHeight: TIME_SLOT_HEIGHT,
           breakHeight: BREAK_SLOT_HEIGHT,
-          week: week,
+          week: week + 999,
         ),
         child: GridView.builder(
           shrinkWrap: true,
@@ -452,7 +452,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           timeslotWidth: _timeSlotWidth,
           timeSlotHeight: TIME_SLOT_HEIGHT,
           breakHeight: BREAK_SLOT_HEIGHT,
-          week: week,
+          week: week + 999,
         ),
         child: GridView.builder(
           shrinkWrap: true,

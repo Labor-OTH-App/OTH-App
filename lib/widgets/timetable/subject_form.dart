@@ -41,6 +41,7 @@ class _SubjectFormState extends State<SubjectForm> {
   List<Lecture> _lectures = [];
   TextEditingController _professorController;
   TextEditingController _nameController;
+  TextEditingController _shortNameController;
   final FocusNode _nameFocus = FocusNode();
   final FocusNode _shortNameFocus = FocusNode();
   final FocusNode _professorFocus = FocusNode();
@@ -59,6 +60,7 @@ class _SubjectFormState extends State<SubjectForm> {
 
     _professorController = TextEditingController(text: _subject.professor);
     _nameController = TextEditingController(text: _subject.name);
+    _shortNameController = TextEditingController(text: _subject.shortName);
   }
 
   void _changeFieldFocus(BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
@@ -130,13 +132,13 @@ class _SubjectFormState extends State<SubjectForm> {
     return matches;
   }
 
-  List<String> _getNameSuggestions(String query) {
-    List<String> lectureNames = [];
+  List<Lecture> _getNameSuggestions(String query) {
+    List<Lecture> lectureNames = [];
     for(Lecture l in _lectures) {
-      if(l.name.toLowerCase().contains(query.toLowerCase()))
-        lectureNames.add(l.name);
+      if(l.name.toLowerCase().contains(query.toLowerCase()) || l.shortName.toLowerCase().contains(query.toLowerCase()))
+        lectureNames.add(l);
     }
-    lectureNames.sort((lecture1, lecture2) => lecture1.compareTo(lecture2));
+    lectureNames.sort((lecture1, lecture2) => lecture1.name.compareTo(lecture2.name));
     return lectureNames;
   }
 
@@ -310,17 +312,18 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Widget _buildTypeAheadFormField() {
-    return TypeAheadFormField(
+    return TypeAheadFormField<Lecture>(
       itemBuilder: (context, suggestion) {
         return ListTile(
-          title: Text(suggestion),
+          title: Text(suggestion.name),
         );
       },
       suggestionsCallback: _getNameSuggestions,
       noItemsFoundBuilder: _getNoItemsFoundWidget,
       onSuggestionSelected: (suggestion) {
-        _nameController.text = suggestion;
-        _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+        _nameController.text = suggestion.name;
+        _shortNameController.text = suggestion.shortName;
+        _changeFieldFocus(context, _nameFocus, _professorFocus);
       },
       textFieldConfiguration: TextFieldConfiguration(
           decoration: _getInputDecoration("Name"),
@@ -357,7 +360,7 @@ class _SubjectFormState extends State<SubjectForm> {
       decoration: _getBoxDecoration(),
       child: TextFormField(
         decoration: _getInputDecoration("Kürzel"),
-        initialValue: _subject.shortName,
+        controller: _shortNameController,
         focusNode: _shortNameFocus,
         textInputAction: TextInputAction.next,
         onFieldSubmitted: (_) {
