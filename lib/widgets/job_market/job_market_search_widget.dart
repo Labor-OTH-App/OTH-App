@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
@@ -42,18 +43,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   @override
   void initState() {
     setSelectedFilterToSavedFilter(savedFilter, jobFilterOptions);
-    BlocProvider.of<JobMarketBloc>(context)
-        .add(UpdateJobMarket(
+    BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(
       jobTitle: selectedFilter.jobTitle,
-      type: selectedFilter.jobType == null
-          ? null
-          : [selectedFilter.jobType.id],
+      type: selectedFilter.jobType == null ? null : [selectedFilter.jobType.id],
       faculty: selectedFilter.faculty == null
           ? ""
           : selectedFilter.faculty.identifier,
-      industry: selectedFilter.industry == null
-          ? null
-          : [selectedFilter.industry.id],
+      industry:
+          selectedFilter.industry == null ? null : [selectedFilter.industry.id],
       country: selectedFilter.country,
     ));
     super.initState();
@@ -240,16 +237,19 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _buildLocationSpecificFilterMask() {
     return Padding(
-      padding: EdgeInsets.only(top: 20.0, left: 8.0, right: 10.0),
+      padding: EdgeInsets.only(top: 16.0, left: 8.0, right: 10.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Container(
             child: Align(
               alignment: Alignment.topCenter,
-              child: ImageIcon(
-                AssetImage("assets/icons/job_market/platzhalter-zuordnen.png"),
-                size: 24,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 3.0),
+                child: ImageIcon(
+                  AssetImage("assets/icons/job_market/platzhalter-zuordnen.png"),
+                  size: 24,
+                ),
               ),
             ),
           ),
@@ -261,8 +261,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   children: [
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsets.only(left: 10.0, bottom: 8.0),
-                        child: _textFieldWidget("Land", _countryController),
+                        padding: EdgeInsets.only(left: 10.0, bottom: 2.0),
+                        child:
+                            _typeAheadFormFieldCountry(), //_textFieldWidget("Land", _countryController),
                       ),
                     ),
                   ],
@@ -275,7 +276,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                         alignment: Alignment.centerLeft,
                         child: Padding(
                           padding: EdgeInsets.only(
-                              top: 12.0, bottom: 10.0, left: 4.0, right: 2.0),
+                              top: 12.0, bottom: 10.0, left: 10.0, right: 2.0),
                           child: SizedBox(
                             height: 30,
                             width: 115,
@@ -382,6 +383,55 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 style: BorderStyle.none,
               )),
         ),
+      ),
+    );
+  }
+
+  Widget _typeAheadFormFieldCountry() {
+    return Container(
+      height: 32.0,
+      decoration: _getBoxDecoration(),
+      child: TypeAheadFormField(
+        itemBuilder: (context, suggestion) {
+          return ListTile(
+            title: Text(suggestion),
+          );
+        },
+        suggestionsCallback: _getCountrySuggestions,
+        noItemsFoundBuilder: _getNoItemsFoundWidget,
+        onSuggestionSelected: (suggestion) {
+          _countryController.text = suggestion;
+        },
+        textFieldConfiguration: TextFieldConfiguration(
+          decoration: InputDecoration(
+            contentPadding:
+                EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+            filled: true,
+            fillColor: Colors.white,
+            hintText: "Land",
+            border: new OutlineInputBorder(
+                borderRadius: const BorderRadius.all(
+                  const Radius.circular(8.0),
+                ),
+                borderSide: BorderSide(
+                  width: 0,
+                  style: BorderStyle.none,
+                )),
+          ),
+          /*decoration: _getInputDecoration("Professor"),
+        onChanged: (text) {
+          widget.onChanged(text);
+        },
+        */
+          controller: _countryController,
+          //focusNode: _professorFocus,
+          textInputAction: TextInputAction.next,
+          /*onSubmitted: (_) {
+          _changeFieldFocus(context, _professorFocus, _informationFocus);
+        },
+        */
+        ),
+        //validator: _validateProfessorAndColor,
       ),
     );
   }
@@ -538,7 +588,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       _jobTitleController.text = "";
       selectedFilter.jobTitle = _jobTitleController.text;
     });
-    BlocProvider.of<MetaDataBloc>(context).add(UpdateSelectedJobFilter(selectedFilter));
+    BlocProvider.of<MetaDataBloc>(context)
+        .add(UpdateSelectedJobFilter(selectedFilter));
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket());
   }
 
@@ -582,5 +633,33 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         }
       }
     }
+  }
+
+  List<String> _getCountrySuggestions(String query) {
+    List<String> matches = List();
+
+    for (String country in jobFilterOptions.countries) {
+      matches.add(country);
+    }
+
+    matches.retainWhere((s) => s.toLowerCase().contains(query.toLowerCase()));
+    return matches;
+  }
+
+  Widget _getNoItemsFoundWidget(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Text(
+        "Keine Vorschläge gefunden...",
+        style:
+            TextStyle(color: Theme.of(context).disabledColor, fontSize: 16.0),
+      ),
+    );
+  }
+
+  BoxDecoration _getBoxDecoration() {
+    return BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.all(Radius.circular(8.0)));
   }
 }
