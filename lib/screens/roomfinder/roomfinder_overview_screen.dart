@@ -8,13 +8,14 @@ import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
-import 'package:oth_app/models/pdf_screen_arguments.dart';
+//import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+//import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class RoomFinderOverviewScreen extends StatefulWidget {
   static const routeName = "/roomfinder_overview_screen";
@@ -56,11 +57,11 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         actions: <Widget>[
           IconButton(
             icon: Icon(Icons.map),
-            onPressed: () => Navigator.pushNamed(
+            onPressed: () => launch(campusPlanUrl)/*Navigator.pushNamed(
               context,
               ShowPdfFromUrlScreen.routeName,
               arguments: PdfScreenArguments(title: "CAMPUSPLAN", pdfUrl: campusPlanUrl, errorMessage: "Ups, der Campusplan konnte nicht geladen werden. Bist du mit dem Internet verbunden?"),
-            ),
+            ),*/
           )
         ],
         centerTitle: true,
