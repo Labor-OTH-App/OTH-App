@@ -44,7 +44,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
     BlocProvider.of<JobMarketBloc>(context)
         .add(UpdateJobMarket(
-      jobTitle: _selectedFilter.jobTitle,
+      jobTitle: _selectedFilter.jobTitle == null ?
+      "" : _selectedFilter.jobTitle,
       type: _selectedFilter.jobType == null
           ? null
           : [_selectedFilter.jobType.id],
@@ -54,7 +55,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       industry: _selectedFilter.industry == null
           ? null
           : [_selectedFilter.industry.id],
-      country: _selectedFilter.country,
+      country: _selectedFilter.country == null ?
+      "" : _selectedFilter.country,
     ));
 
     return _refreshCompleter.future;
