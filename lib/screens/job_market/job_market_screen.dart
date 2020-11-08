@@ -45,7 +45,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     BlocProvider.of<JobMarketBloc>(context)
         .add(UpdateJobMarket(
       jobTitle: _selectedFilter.jobTitle == null ?
-          "" : _selectedFilter.jobTitle,
+      "" : _selectedFilter.jobTitle,
       type: _selectedFilter.jobType == null
           ? null
           : [_selectedFilter.jobType.id],
