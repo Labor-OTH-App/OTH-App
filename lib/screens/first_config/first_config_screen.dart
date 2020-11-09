@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
+import 'package:oth_app/blocs/lecture/lecture_event.dart';
+import 'package:oth_app/helpers/data_helper.dart';
 import 'package:provider/provider.dart';
 
 import 'package:oth_app/providers/config.dart';
@@ -76,14 +80,16 @@ class FirstConfigScreen extends StatelessWidget {
                     child: IconButton(
                       icon: Image.asset("assets/icons/enter.png"),
                       iconSize: 35,
-                      onPressed: () {
+                      onPressed: () async {
                         if (config.getSelectedFaculty() == null) {
                           var title = "Fehler";
                           var description = "Bitte wähle eine Fakultät!";
                           _showAlertDialog(context, title, description);
                         }
                         else {
-                          config.storeConfigData();
+                          await config.storeConfigData();
+                          BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
+                          DataHelper.loadSelectedFacultyDetails(context);
                           Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
                         }
                       },
