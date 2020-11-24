@@ -24,38 +24,42 @@ class EventDetailScreen extends StatefulWidget {
 }
 
 class _EventDetailScreenState extends State<EventDetailScreen> {
-
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
   void _showNotificationDialog() {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return NotificationDialog(event: widget.event, scaffoldState: _scaffoldKey,);
-        }
-    );
+          return NotificationDialog(
+            event: widget.event,
+            scaffoldState: _scaffoldKey,
+          );
+        });
   }
 
   Future<void> _share() {
-    return Share.share(''
+    return Share.share(
+        ''
         '*Komm vorbei!*\n\n'
         'Was?\n${widget.event.name}\n\n'
         'Wann?\n${DateHelper.getFormattedDateString(widget.event)}\n\n'
         'Wo?\n${widget.event.location}\n\n'
         'Wer?\n${widget.event.organizer.name}\n\n\n'
-    //'Mehr Infos unter _app deep link_\n'
+        //'Mehr Infos unter _app deep link_\n'
         'Geteilt über die OTH-App\n'
         'https://play.google.com/store/apps/details?id=oth.oth_app\n'
-        'https://apps.apple.com/de/app/oth-app/id1524480890?l=de', subject: 'OTH-Veranstaltung: ${widget.event.name}');
+        'https://apps.apple.com/de/app/oth-app/id1524480890?l=de',
+        subject: 'OTH-Veranstaltung: ${widget.event.name}');
   }
 
   void _setOrganizerDescription() {
     String description = 'keine Beschreibung';
     String name = widget.event.organizer.name;
     name = name.toLowerCase().trim();
-    switch(name) {
+    switch (name) {
       case 'campus regensburg e.v.':
-        description = 'Förderung von Kunst und Kultur sowie des studentischen Engagements '
+        description =
+            'Förderung von Kunst und Kultur sowie des studentischen Engagements '
             'am Campus der Regensburger Hochschulen.\n\nOrganisator des Campusfests mit Bands wie '
             'KYTES, COSBY, TONY CASANOVA, THE HIRSCHEFFEKT, uvm. Wir freuen uns immer über neue '
             'Mitglieder aller Studienrichtungen, die das kulturelle Leben am Campus bereichern wollen. '
@@ -63,7 +67,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             'gibt es vielfältige Möglichkeiten sich einzubringen.';
         break;
       case 'uso':
-        description = 'Wir, die USO (Unabhängige Studentenorganisation der Hochschule Regensburg),'
+        description =
+            'Wir, die USO (Unabhängige Studentenorganisation der Hochschule Regensburg),'
             ' sind ein gemeinnütziger Verein, dessen Vereinszweck die Studentenhilfe ist. '
             'Unsere Mitglieder sind Studierende aus allen Fachbereichen der Hochschule Regensburg,'
             ' welche euch während eurer Studienzeit unterstützen und vertreten.\n\n'
@@ -77,7 +82,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ' - Kneipenrallye\n - uvm.';
         break;
       case 'aiesec':
-        description = 'AIESEC ist eine globale, studentische Non-Profit Organisation mit dem Ziel,'
+        description =
+            'AIESEC ist eine globale, studentische Non-Profit Organisation mit dem Ziel,'
             ' interkulturellen Austausch zwischen jungen Menschen auf der ganzen Welt zu fördern.\n'
             ' - 70 Jahre Erfahrung im interkulturellen Austausch\n - 70.000 aktive Mitglieder in 108 Ländern weltweit\n'
             ' - 37x in Deutschland\n\n\nWas bieten wir an?\n\nVermittlung von sozialen Projekten im'
@@ -91,7 +97,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ' Semesters möglich.';
         break;
       case 'feb e.v.':
-        description = 'Das Ziel des FEB e.V. ist es, den Studiengang EB Regensburg als '
+        description =
+            'Das Ziel des FEB e.V. ist es, den Studiengang EB Regensburg als '
             'Qualitätssiegel für leistungsbereite und engagierte Persönlichkeiten zu etablieren'
             ' sowie daran zu arbeiten den Studiengang stetig zu verbessern. Zudem soll durch'
             ' gemeinsame Events, offene Alumni-Vorträge und ein eigenes Mentoring-Programm der'
@@ -99,7 +106,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ' Studienabschnitt optimal auf ihre Auslandsaufenthalte vorbereitet werden.';
         break;
       case 'intouchconsult e.v.':
-        description = 'intouchCONSULT e.V. ist eine studentische Unternehmensberatung der OTH'
+        description =
+            'intouchCONSULT e.V. ist eine studentische Unternehmensberatung der OTH'
             ' und Universität Regensburg.\n In unserem Verein haben sich mehr als 60 Studierende '
             'zusammengeschlossen, um wertvolle Praxiserfahrung außerhalb des Studiums zu sammeln.\n'
             'Dies geschieht vor allem durch Beratungsprojekte, die wir für Unternehmen'
@@ -116,7 +124,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ' gerne bei uns oder komm doch einfach mal vorbei!';
         break;
       case 'irm network e.v.':
-        description = 'Der IRM Network e. V. vernetzt seit seiner Gründung im Jahr 2013'
+        description =
+            'Der IRM Network e. V. vernetzt seit seiner Gründung im Jahr 2013'
             ' Studierende, Alumni und Freunde des Studienganges International Relations and'
             ' Management (IRM) nachhaltig. Durch regelmäßig stattfindende Gastvorträge, Symposien,'
             ' Alumni-Events und weitere Veranstaltungen festigt das IRM network langjährige'
@@ -124,21 +133,24 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ' tätigen Unternehmen und Organisationen.';
         break;
       case 'katholische hochschulgemeinde':
-        description = 'In der Katholischen Hochschulgemeinde Regensburg (KHG) sind alle'
+        description =
+            'In der Katholischen Hochschulgemeinde Regensburg (KHG) sind alle'
             ' willkommen, die an den Regensburger Hochschulen studieren, lehren und arbeiten.\n\n'
             'Wir sind sind als Hochschulgemeinde gemeinsam unterwegs im Leben und im Glauben,'
             ' erfinden uns dabei immer wieder neu, so manches bleibt aber auch gleich:'
             ' Bei uns ist jeder willkommen!';
         break;
       case 'katholischehochschulgemeinde':
-        description = 'In der Katholischen Hochschulgemeinde Regensburg (KHG) sind alle'
+        description =
+            'In der Katholischen Hochschulgemeinde Regensburg (KHG) sind alle'
             ' willkommen, die an den Regensburger Hochschulen studieren, lehren und arbeiten.\n\n'
             'Wir sind sind als Hochschulgemeinde gemeinsam unterwegs im Leben und im Glauben,'
             ' erfinden uns dabei immer wieder neu, so manches bleibt aber auch gleich:'
             ' Bei uns ist jeder willkommen!';
         break;
       case 'verein der freunde der oth regensburg e.v.':
-        description = 'Ein starkes Netzwerk zwischen Hochschule, Wirtschaft, Studierenden und Alumni\n\n'
+        description =
+            'Ein starkes Netzwerk zwischen Hochschule, Wirtschaft, Studierenden und Alumni\n\n'
             'Der Verein der Freunde der OTH Regensburg e.V. ist eigentlich gar kein „richtiger"'
             ' studentischer Verein. Vielmehr versammeln sich hier unter dem Motto „Fördern.'
             ' Vernetzen. Mitwirken“ (ehemalige) Studierende, Freunde und Förderer unserer Hochschule.'
@@ -170,19 +182,35 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(widget.event.organizer.description),
-                  SizedBox(height: 18.0,),
-                  Text('Kontakt:', style: TextStyle(fontWeight: FontWeight.bold),),
-                  widget.event.organizer.email != "keine Email-Adresse angegeben" ? GestureDetector(
-                    child: Text(widget.event.organizer.email, style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline),),
-                    onTap: () => _launchURL("mailto:<${widget.event.organizer.email}>?body=\n\n\n\n\nVersendet über die OTH-App"),
-                  )
-                  : Text(widget.event.organizer.email),
+                  SizedBox(
+                    height: 18.0,
+                  ),
+                  Text(
+                    'Kontakt:',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  widget.event.organizer.email !=
+                          "keine Email-Adresse angegeben"
+                      ? GestureDetector(
+                          child: Text(
+                            widget.event.organizer.email,
+                            style: TextStyle(
+                                color: Colors.blue,
+                                decoration: TextDecoration.underline),
+                          ),
+                          onTap: () => _launchURL(
+                              "mailto:<${widget.event.organizer.email}>?body=\n\n\n\n\nVersendet über die OTH-App"),
+                        )
+                      : Text(widget.event.organizer.email),
                 ],
               ),
             ),
             actions: <Widget>[
               FlatButton(
-                child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+                child: Text(
+                  'Ok',
+                  style: TextStyle(color: Theme.of(context).primaryColor),
+                ),
                 onPressed: () => Navigator.of(context).pop(),
               )
             ],
@@ -208,7 +236,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         actions: <Widget>[
           IconButton(
             onPressed: _share,
-            icon: Icon(Icons.share, color: Colors.white,),
+            icon: Icon(
+              Icons.share,
+              color: Colors.white,
+            ),
           ),
           IconButton(
             onPressed: () {
@@ -218,10 +249,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   location: widget.event.location,
                   startDate: widget.event.startTime,
                   endDate: widget.event.endTime,
-                  allDay: widget.event.isAllDay
-              ));
+                  allDay: widget.event.isAllDay));
             },
-            icon: Icon(Icons.add, color: Colors.white,),
+            icon: Icon(
+              Icons.add,
+              color: Colors.white,
+            ),
           ),
         ],
       ),
@@ -245,7 +278,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ),
                     ),
                     ListTile(
-                      trailing: Icon(Icons.more_horiz, color: Colors.black,),
+                      trailing: Icon(
+                        Icons.more_horiz,
+                        color: Colors.black,
+                      ),
                       leading: Icon(Icons.person, color: Colors.black),
                       title: Text(
                         widget.event.organizer.name,
@@ -277,6 +313,30 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         ),
                       ),
                     ),
+                    ListTile(
+                        visualDensity: VisualDensity(horizontal: -4),
+                        leading: Text(
+                          "Kategorie: ",
+                          style: Theme.of(context)
+                              .textTheme
+                              .subtitle1
+                              .merge(TextStyle(color: Colors.grey)),
+                        ),
+                        title: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: widget.event.categories.length,
+
+                          itemBuilder: (context, index) {
+                            return ListTile(
+                              visualDensity: VisualDensity(vertical: -4),
+                              contentPadding: EdgeInsets.only(),
+                              title: Text(
+                                "${widget.event.categories[index]} ",
+                                style: TextStyle(color: Colors.grey),
+                              ),
+                            );
+                          },
+                        )),
                   ],
                 ),
               ),
@@ -288,23 +348,27 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         padding: const EdgeInsets.only(bottom: 8.0, right: 8.0),
         child: FloatingActionButton(
           onPressed: () {
-            Platform.isIOS ? showDialog(context: context, builder: (context) {
-              return AlertDialog(
-                title: Text('iOS Unterstützung'),
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text('Dieses Feature wird für iOS noch nicht unterstützt, aber folgt in der nächsten Version.')
-                  ],
-                ),
-                actions: <Widget>[
-                  FlatButton(
-                    child: Text('Ok'),
-                    onPressed: () => Navigator.of(context).pop(),
-                  )
-                ],
-              );
-            })
+            Platform.isIOS
+                ? showDialog(
+                    context: context,
+                    builder: (context) {
+                      return AlertDialog(
+                        title: Text('iOS Unterstützung'),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Text(
+                                'Dieses Feature wird für iOS noch nicht unterstützt, aber folgt in der nächsten Version.')
+                          ],
+                        ),
+                        actions: <Widget>[
+                          FlatButton(
+                            child: Text('Ok'),
+                            onPressed: () => Navigator.of(context).pop(),
+                          )
+                        ],
+                      );
+                    })
                 : _showNotificationDialog();
           },
           child: Icon(
@@ -329,7 +393,6 @@ class NotificationDialog extends StatefulWidget {
 }
 
 class _NotificationDialogState extends State<NotificationDialog> {
-
   TextEditingController _controller;
   int _radioValue = 1;
   String _earlier = '1';
@@ -354,24 +417,26 @@ class _NotificationDialogState extends State<NotificationDialog> {
     });
   }
 
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
   Future<void> _scheduleNotification() async {
     uuid = Uuid().hashCode;
     var androidPlatformChannelSpecifics = AndroidNotificationDetails(
-        'oth_app_channel_id', 'oth_app', 'OTH-App lokale Benachrichtigungen bei Events',
-        importance: Importance.Max, priority: Priority.High, ticker: 'ticker', icon: 'notification_icon');
+        'oth_app_channel_id',
+        'oth_app',
+        'OTH-App lokale Benachrichtigungen bei Events',
+        importance: Importance.Max,
+        priority: Priority.High,
+        ticker: 'ticker',
+        icon: 'notification_icon');
     var iOSPlatformChannelSpecifics = IOSNotificationDetails();
     var platformChannelSpecifics = NotificationDetails(
         androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
     await _flutterLocalNotificationsPlugin.schedule(
         uuid,
         _event.name,
-        'Beginnt am ${DateFormat.yMMMEd("de_DE")
-            .format(_event.startTime)
-            .toString()} ${_event.isAllDay
-            ? '(ganztägig)'
-            : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
+        'Beginnt am ${DateFormat.yMMMEd("de_DE").format(_event.startTime).toString()} ${_event.isAllDay ? '(ganztägig)' : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
         _date,
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
@@ -381,7 +446,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
   void _setNotification() {
     int earlier = int.parse(_earlier);
     Duration duration;
-    switch(_radioValue) {
+    switch (_radioValue) {
       case 0:
         duration = Duration(seconds: earlier);
         break;
@@ -398,16 +463,14 @@ class _NotificationDialogState extends State<NotificationDialog> {
     _date = _event.startTime.subtract(duration);
     _scheduleNotification();
     Navigator.of(context).pop();
-    widget.scaffoldState.currentState.showSnackBar(
-      SnackBar(
-        content: Text('Benachrichtigung gesetzt'),
-        duration: Duration(seconds: 3),
-        action: SnackBarAction(
-          onPressed: () => _flutterLocalNotificationsPlugin.cancel(uuid),
-          label: 'Rückgängig',
-        ),
-      )
-    );
+    widget.scaffoldState.currentState.showSnackBar(SnackBar(
+      content: Text('Benachrichtigung gesetzt'),
+      duration: Duration(seconds: 3),
+      action: SnackBarAction(
+        onPressed: () => _flutterLocalNotificationsPlugin.cancel(uuid),
+        label: 'Rückgängig',
+      ),
+    ));
   }
 
   @override
@@ -415,77 +478,96 @@ class _NotificationDialogState extends State<NotificationDialog> {
     return AlertDialog(
       title: const Text('Benachrichtigung setzen'),
       content: _eventIsInPast
-        ? Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text('Die Veranstaltung liegt in der Vergangenheit.\n\Du kannst Erinnerungen nur für zukünftige Events setzen.',),
-            ],
-          )
-      : SingleChildScrollView(
-        child: Column(
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: TextField(
-                controller: _controller,
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.done,
-                cursorColor: Theme.of(context).primaryColor,
-                decoration: InputDecoration(icon: Icon(Icons.access_alarm)),
-                maxLines: 1,
-                onChanged: (text) {
-                  _earlier = text;
-                  setState(() {
-                    _isButtonDisabled = !RegExp(r'^[0-9]*$').hasMatch(_earlier) || _earlier.length == 0;
-                  });
-                },
-                onSubmitted: (text) {
-                  _earlier = text;
-                  if(!_isButtonDisabled)
-                    _setNotification();
-                },
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  'Die Veranstaltung liegt in der Vergangenheit.\n\Du kannst Erinnerungen nur für zukünftige Events setzen.',
+                ),
+              ],
+            )
+          : SingleChildScrollView(
+              child: Column(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    child: TextField(
+                      controller: _controller,
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.done,
+                      cursorColor: Theme.of(context).primaryColor,
+                      decoration:
+                          InputDecoration(icon: Icon(Icons.access_alarm)),
+                      maxLines: 1,
+                      onChanged: (text) {
+                        _earlier = text;
+                        setState(() {
+                          _isButtonDisabled =
+                              !RegExp(r'^[0-9]*$').hasMatch(_earlier) ||
+                                  _earlier.length == 0;
+                        });
+                      },
+                      onSubmitted: (text) {
+                        _earlier = text;
+                        if (!_isButtonDisabled) _setNotification();
+                      },
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10.0,
+                  ),
+                  RadioListTile(
+                    activeColor: Theme.of(context).primaryColor,
+                    groupValue: _radioValue,
+                    value: 0,
+                    onChanged: _handleRadioValueChange,
+                    title: const Text('Minuten vorher'),
+                  ),
+                  RadioListTile(
+                    activeColor: Theme.of(context).primaryColor,
+                    groupValue: _radioValue,
+                    value: 1,
+                    onChanged: _handleRadioValueChange,
+                    title: const Text('Stunden'),
+                  ),
+                  RadioListTile(
+                    activeColor: Theme.of(context).primaryColor,
+                    groupValue: _radioValue,
+                    value: 2,
+                    onChanged: _handleRadioValueChange,
+                    title: const Text('Tage'),
+                  ),
+                  RadioListTile(
+                    activeColor: Theme.of(context).primaryColor,
+                    groupValue: _radioValue,
+                    value: 3,
+                    onChanged: _handleRadioValueChange,
+                    title: const Text('Wochen'),
+                  ),
+                ],
               ),
             ),
-            SizedBox(height: 10.0,),
-            RadioListTile(
-              activeColor: Theme.of(context).primaryColor,
-              groupValue: _radioValue,
-              value: 0,
-              onChanged: _handleRadioValueChange,
-              title: const Text('Minuten vorher'),
-            ),
-            RadioListTile(
-              activeColor: Theme.of(context).primaryColor,
-              groupValue: _radioValue,
-              value: 1,
-              onChanged: _handleRadioValueChange,
-              title: const Text('Stunden'),
-            ),
-            RadioListTile(
-              activeColor: Theme.of(context).primaryColor,
-              groupValue: _radioValue,
-              value: 2,
-              onChanged: _handleRadioValueChange,
-              title: const Text('Tage'),
-            ),
-            RadioListTile(
-              activeColor: Theme.of(context).primaryColor,
-              groupValue: _radioValue,
-              value: 3,
-              onChanged: _handleRadioValueChange,
-              title: const Text('Wochen'),
-            ),
-          ],
-        ),
-      ),
       actions: <Widget>[
         FlatButton(
-          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         FlatButton(
-          child: Text('Ok', style: TextStyle(color: _isButtonDisabled ? Colors.grey : Theme.of(context).primaryColor),),
-          onPressed: _isButtonDisabled ? null : _eventIsInPast ? Navigator.of(context).pop : _setNotification,
+          child: Text(
+            'Ok',
+            style: TextStyle(
+                color: _isButtonDisabled
+                    ? Colors.grey
+                    : Theme.of(context).primaryColor),
+          ),
+          onPressed: _isButtonDisabled
+              ? null
+              : _eventIsInPast
+                  ? Navigator.of(context).pop
+                  : _setNotification,
         )
       ],
     );
@@ -505,7 +587,8 @@ class CustomWidgetFactory extends WidgetFactory {
 }
 
 class CustomHtmlWidget extends HtmlWidget {
-  CustomHtmlWidget(String html, {
+  CustomHtmlWidget(
+    String html, {
     bool buildAsync,
     AsyncWidgetBuilder<Widget> buildAsyncBuilder,
     bool enableCaching,
@@ -519,18 +602,18 @@ class CustomHtmlWidget extends HtmlWidget {
     RebuildTriggers rebuildTriggers,
     TextStyle textStyle,
   }) : super(
-    html,
-    baseUrl: baseUrl,
-    buildAsync: buildAsync,
-    buildAsyncBuilder: buildAsyncBuilder,
-    customStylesBuilder: customStylesBuilder,
-    customWidgetBuilder: customWidgetBuilder,
-    enableCaching: enableCaching,
-    factoryBuilder: factoryBuilder ?? () => CustomWidgetFactory(),
-    hyperlinkColor: hyperlinkColor = Color(0xff0000FF),
-    onTapUrl: onTapUrl,
-    rebuildTriggers: rebuildTriggers,
-    textStyle: textStyle,
-    key: key,
-  );
+          html,
+          baseUrl: baseUrl,
+          buildAsync: buildAsync,
+          buildAsyncBuilder: buildAsyncBuilder,
+          customStylesBuilder: customStylesBuilder,
+          customWidgetBuilder: customWidgetBuilder,
+          enableCaching: enableCaching,
+          factoryBuilder: factoryBuilder ?? () => CustomWidgetFactory(),
+          hyperlinkColor: hyperlinkColor = Color(0xff0000FF),
+          onTapUrl: onTapUrl,
+          rebuildTriggers: rebuildTriggers,
+          textStyle: textStyle,
+          key: key,
+        );
 }
