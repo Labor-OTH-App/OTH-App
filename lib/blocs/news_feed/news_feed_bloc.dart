@@ -80,7 +80,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     for(Faculty f in faculties) {
       if(f.selectedInFeed) {
         for (Feed feed in f.feeds) {
-          feedItems.addAll(await RssFeedHelpers().getFeed(feed.rssUrl));
+          feedItems.addAll(await RssFeedHelpers().getFeed(feed.rssUrl, f.color));
         }
       }
     }
