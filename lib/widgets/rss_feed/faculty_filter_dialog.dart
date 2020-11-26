@@ -138,7 +138,7 @@ class _FacultyListState extends State<FacultyList> {
             );
           } else if (![""].contains(_faculties[index - 1].identifier)) {
             return CheckboxListTile(
-              activeColor: Theme.of(context).primaryColor,
+              activeColor: _faculties[index - 1].color != null ? _faculties[index - 1].color : Theme.of(context).primaryColor,
               value: _faculties[index - 1].selectedInFeed,
               onChanged: (changedValue) async {
                 setState(() {
