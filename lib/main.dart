@@ -223,12 +223,13 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _buildNavButton(String iconPath, String text, Function onPressed) {
+  Widget _buildNavButton(String iconPath, String text, int notificationCount, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
         children: <Widget>[
-          Container(
+          Stack(children:<Widget>[
+            Container(
             margin: EdgeInsets.only(bottom: 5),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
@@ -249,6 +250,34 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: ImageIcon(AssetImage(iconPath)),
               onPressed: onPressed,
             ),
+          ),
+            if(notificationCount > 0)
+            Positioned(
+              right: 0,
+              child: Container(
+                padding: EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  // borderRadius: BorderRadius.circular(200),
+                  color: Colors.deepOrange
+                ),
+                constraints: BoxConstraints(
+                  minWidth: 20,
+                  minHeight: 20,
+                ),
+                child: Align(
+                    alignment: Alignment.center,
+                    child: Text(
+                      '$notificationCount',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 13,
+                  ),
+                  // textAlign: TextAlign.center,
+                )),
+              ),
+            )
+          ]
           ),
           Card(
             elevation: 4,
@@ -292,18 +321,21 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/news.png",
                               "NEUIGKEITEN",
+                              3,
                               () => Navigator.pushNamed(
                                   context, RssFeedScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/calendar.png",
                               "KALENDER",
+                              0,
                               () => Navigator.pushNamed(
                                   context, CalendarOverviewScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/mensa.png",
                               "MENSAPLAN",
+                              0,
                               () => Navigator.pushNamed(
                                   context, CanteenOverviewScreen.routeName),
                             ),
@@ -315,16 +347,19 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/graduate_cap.png",
                               "STUNDENPLAN",
+                              0,
                               () => Navigator.pushNamed(context, TimetableScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/office_desk.png",
                               "LERNRAUMSUCHE",
+                              0,
                               () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/work_briefcase.png",
                               "JOBBÖRSE",
+                              10,
                               () => Navigator.pushNamed(
                                   context, JobMarketScreen.routeName),
                             ),
