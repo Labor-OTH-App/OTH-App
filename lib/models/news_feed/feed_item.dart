@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:developer';
 
 class FeedItem {
   String title;
@@ -16,7 +17,7 @@ class FeedItem {
     this.link = data["link"];
     this.date = DateTime.parse(data["date"]);
     this.content = data["content"];
-    this.color = data["color"];
+    this.color = data["color"] != null ? Color(int.parse("0xff" + data["color"].toString())) : null;
   }
 
   Map<String, dynamic> toMap() => {
@@ -25,6 +26,6 @@ class FeedItem {
     "link" : link,
     "date" : date.toIso8601String(),
     "content" : content,
-    "color" : color
+    "color" : color != null ? color.toString().substring(10, color.toString().length - 1) : null,
   };
 }
