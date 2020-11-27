@@ -14,6 +14,10 @@ import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
+  static int getItemCount(){
+    return _RssFeedScreenState._itemCount;
+  }
+
   @override
   _RssFeedScreenState createState() => _RssFeedScreenState();
 }
@@ -21,6 +25,9 @@ class RssFeedScreen extends StatefulWidget {
 class _RssFeedScreenState extends State<RssFeedScreen> {
 
   Completer<void> _refreshCompleter;
+
+  static var _itemCount = 0;
+  DateTime lastVisited = new DateTime.now();
 
   @override
   void initState() {
@@ -76,6 +83,8 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
 
+          //TODO: use inherited widget to update automatically?
+          _setItemCount(state.feedItems);
           return _getLoadedContent(state.feedItems);
         } else if (state is NewsFeedFailed) {
           return _getErrorContent();
@@ -103,4 +112,12 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       itemBuilder: (BuildContext context, int index) => FeedItemWidget(feedItems[index]),
     );
   }
+
+  int _setItemCount(List<FeedItem> feedItems) {
+    // TODO: count the items which have not been visited yet
+    // TODO: or simply count items which have newer date than lastVisited date
+    _itemCount = feedItems.length;
+    print('set newsfeed item count to $_itemCount');
+  }
+
 }

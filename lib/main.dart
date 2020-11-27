@@ -321,7 +321,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/news.png",
                               "NEUIGKEITEN",
-                              3,
+                              RssFeedScreen.getItemCount(),
                               () => Navigator.pushNamed(
                                   context, RssFeedScreen.routeName),
                             ),
