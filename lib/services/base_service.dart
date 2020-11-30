@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:dio_http2_adapter/dio_http2_adapter.dart';
 import 'package:oth_app/helpers/api_config_helper.dart';
 
 enum ResponseError { Other, Timeout }
@@ -21,6 +22,12 @@ class BaseService {
       responseType: ResponseType.json,
       connectTimeout: 220000,
       receiveTimeout: 220000,
+    );
+
+    dio.httpClientAdapter = Http2Adapter(
+      ConnectionManager(
+        // currently uses default settings, 'The main responsibility of ConnectionManager is to implement a connection reuse strategy for http2.'
+       ),
     );
 
     return dio;
