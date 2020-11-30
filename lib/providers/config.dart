@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:http2/transport.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 
 // TODO: restructure config to use faculty bloc and service
 class Config with ChangeNotifier {
@@ -76,34 +77,68 @@ class Config with ChangeNotifier {
   }
 
   Future<void> loadFaculties() async {
-    final facultyUrl = backendUrl + "v1/faculty";
-
     try {
-      final response = await http.get(facultyUrl).timeout(Duration(seconds: 2));
+      var uri = Uri.parse(backendUrl + "v1/faculty");
 
-      if (response.statusCode == 200) {
-        final responseData = List<Map<dynamic, dynamic>>.from(
-            json.decode(response.body));
+      var transport = new ClientTransportConnection.viaSocket(
+        await SecureSocket.connect(
+          uri.host,
+          uri.port,
+          supportedProtocols: ['h2'],
+        ),
+      );
 
-        // Manually parsing the response JSON because otherwise the data types were wrong
-        List<Map<String, String>> parsedData = [];
-        responseData.forEach((element) {
-          parsedData.add({
-            "id": element["identifier"] as String,
-            "name": element["name"] as String
-          });
-        });
+      var stream = transport.makeRequest(
+        [
+          new Header.ascii(':method', 'GET'),
+          new Header.ascii(':path', uri.path),
+          new Header.ascii(':scheme', uri.scheme),
+          new Header.ascii(':authority', uri.host),
+        ],
+        endStream: true,
+      );
 
-        _faculties = parsedData;
-        _faculties.add({
-          "id": "EXT",
-          "name": "Extern"
-        });
+      await for (var message in stream.incomingMessages) {
+        var statusCode;
+        if (message is HeadersStreamMessage) {
+          for (var header in message.headers) {
+            var name = utf8.decode(header.name);
+            if (name == ':status:') {
+              statusCode = utf8.decode(header.value);
+            }
+          }
+        } else if (message is DataStreamMessage) {
+          // Use [message.bytes] (but respect 'content-encoding' header)
+          String content = utf8.decode(message.bytes);
+
+          if (statusCode == 200) {
+            final responseData = List<Map<dynamic, dynamic>>.from(
+                json.decode(content));
+
+            // Manually parsing the response JSON because otherwise the data types were wrong
+            List<Map<String, String>> parsedData = [];
+            responseData.forEach((element) {
+              parsedData.add({
+                "id": element["identifier"] as String,
+                "name": element["name"] as String
+              });
+            });
+
+            print(parsedData);
+
+            _faculties = parsedData;
+            _faculties.add({
+              "id": "EXT",
+              "name": "Extern"
+            });
+          }
+          else {
+            // An error occurred, setting _faculties do hardcoded default
+            _faculties = _defaultFaculties;
+          }
+        }
       }
-      else {
-        // An error occurred, setting _faculties do hardcoded default
-        _faculties = _defaultFaculties;
-      }
+      await transport.finish();
     }
     catch (error) {
       // An error occurred, setting _faculties do hardcoded default
