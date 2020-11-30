@@ -36,7 +36,7 @@ class DataHelper {
     _initJobMarket(context);
     _initCanteenPlan(context);
     _initLectureBloc(context);
-    _loadSelectedFacultyDetails(context);
+    loadSelectedFacultyDetails(context);
   }
 
   static void _initData(BuildContext context) {
@@ -75,7 +75,7 @@ class DataHelper {
     BlocProvider.of<LectureBloc>(context).add(InitLecture());
   }
 
-  static void _loadSelectedFacultyDetails(BuildContext context) async {
+  static void loadSelectedFacultyDetails(BuildContext context) async {
     List<Faculty> faculties = await FacultyStore.instance.getAll();
     List<Faculty> detailedFaculties = [];
     for(Faculty f in faculties) {
