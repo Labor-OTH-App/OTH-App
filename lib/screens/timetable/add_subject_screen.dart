@@ -29,7 +29,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   int _newOccurrences;
   int _hiddenOccurrences = 0;
   bool _changed = false;
-  int _existingOccurrences;
+  int _existingOccurrences = 0;
 
   @override
   void didChangeDependencies() {

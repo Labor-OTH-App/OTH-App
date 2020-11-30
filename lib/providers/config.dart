@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 
 // TODO: restructure config to use faculty bloc and service
 class Config with ChangeNotifier {
-  var _faculties = [];
+  List<Map<String, String>> _faculties = [];
   final _defaultFaculties = [
     {'id': 'ANK', 'name': 'Angewandte Natur- und Kulturwissenschaften'},
     {'id': 'ARC', 'name': 'Architektur'},

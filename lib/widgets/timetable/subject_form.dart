@@ -417,7 +417,7 @@ class _SubjectFormState extends State<SubjectForm> {
         height: TEXT_FIELD_HEIGHT * 3,
         decoration: _getBoxDecoration(),
         child: TextFormField(
-          decoration: _getInputDecoration("Informationen"),
+          decoration: _getInputDecoration("Informationen (optional)"),
           initialValue: _subject.generalNote,
           focusNode: _informationFocus,
           textInputAction: TextInputAction.done,

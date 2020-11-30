@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -87,8 +88,8 @@ class SubjectTile extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_subject.name, style: TextStyle(fontSize: NAME_FONT_SIZE),),
-                          Text(_subject.professor, style: TextStyle(fontSize: PROF_FONT_SIZE),),
+                          AutoSizeText(_subject.name, style: TextStyle(fontSize: NAME_FONT_SIZE), maxLines: 2, minFontSize: 16, overflow: TextOverflow.ellipsis,),
+                          AutoSizeText(_subject.professor, style: TextStyle(fontSize: PROF_FONT_SIZE), maxLines: 1, overflow: TextOverflow.ellipsis),
                         ],
                       ),
                     ),
