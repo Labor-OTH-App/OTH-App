@@ -36,7 +36,7 @@ class JobMarketService {
 
       if (faculty.isNotEmpty) payload["faculty"] = faculty;
       if (type != null ) payload["type"] = type;
-      if (industry != null) payload["industry"] = industry;
+      if (industry != null && industry.length > 0) payload["industry"] = industry;
       if (text.isNotEmpty) payload["text"] = text;
       if (country.isNotEmpty) payload["country"] = country;
       if (company.isNotEmpty) payload["company"] = company;

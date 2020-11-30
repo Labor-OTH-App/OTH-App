@@ -29,7 +29,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
         jobType: null,
         faculty: null,
         country: "",
-        industry: null);
+        industries: new List<JobIndustry>());
   }
 
   @override
