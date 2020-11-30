@@ -8,6 +8,7 @@ import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
+import 'package:oth_app/helpers/job_market/job_market_helper.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
@@ -30,7 +31,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   _JobMarketScreenState(){
     if(_selectedFilter==null)
-      _selectedFilter=new JobFilter(jobTitle: "",industry: null, jobType: null, country: "", faculty: null);
+      _selectedFilter=new JobFilter(jobTitle: "",industries: new List(), jobType: null, country: "", faculty: null);
   }
 
   @override
@@ -52,9 +53,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       faculty: _selectedFilter.faculty == null
           ? ""
           : _selectedFilter.faculty.identifier,
-      industry: _selectedFilter.industry == null
+      industries: _selectedFilter.industries == null
           ? null
-          : [_selectedFilter.industry.id],
+          : JobMarketHelper.jobIndustryListToIdList(_selectedFilter.industries),   //_selectedFilter.industries.toList(),
       country: _selectedFilter.country == null ?
       "" : _selectedFilter.country,
     ));
@@ -64,6 +65,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   @override
   Widget build(BuildContext context) {
+    //_refresh();
     return Scaffold(
       appBar: _appBarView(),
       body: SingleChildScrollView(

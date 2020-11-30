@@ -45,7 +45,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
         List<JobItem> jobItems = await _jobMarketRepository.getJobs(
           faculty: event.faculty,
           type: event.type,
-          industry: event.industry,
+          industry: event.industries,
           text: event.jobTitle,
           country: event.country,
           company: event.company,
