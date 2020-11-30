@@ -69,7 +69,7 @@ class FeedItemWidget extends StatelessWidget {
               height: 62,
               child: Card(
                 elevation: 5,
-                color: Theme.of(context).primaryColor,
+                color: feedItem.color != null ? feedItem.color : Theme.of(context).primaryColor,
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8)),
                 ),
