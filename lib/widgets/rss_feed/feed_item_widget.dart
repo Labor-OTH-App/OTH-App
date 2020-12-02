@@ -6,6 +6,7 @@ import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 
 class FeedItemWidget extends StatelessWidget {
   final FeedItem feedItem;
+  final double _feedTitleHeight = 62.0;
 
   FeedItemWidget(this.feedItem);
 
@@ -22,7 +23,7 @@ class FeedItemWidget extends StatelessWidget {
         children: <Widget>[
           // Card with description/content and date
           Padding(
-            padding: const EdgeInsets.only(top: 50.0),
+            padding: const EdgeInsets.only(top: 60.0),
             child: InkWell(
               onTap: () => _openFeedItem(context),
               child: Card(
@@ -62,17 +63,14 @@ class FeedItemWidget extends StatelessWidget {
             ),
           ),
           // show title of feed
-          Padding(
-            padding: const EdgeInsets.only(top: 5.5),
-            child: Container(
-              width: MediaQuery.of(context).size.width,
-              height: 62,
-              child: Card(
-                elevation: 5,
-                color: feedItem.color != null ? feedItem.color : Theme.of(context).primaryColor,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                ),
+          Card(
+            elevation: 5,
+            color: Theme.of(context).primaryColor,
+            child: ClipPath(
+              child: Container(
+                padding: const EdgeInsets.only(top: 5.5, left: 4.0, right: 4.0, bottom: 4.0),
+                width: MediaQuery.of(context).size.width,
+                height: _feedTitleHeight,
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: InkWell(
@@ -86,7 +84,11 @@ class FeedItemWidget extends StatelessWidget {
                     ),
                   ),
                 ),
+                decoration: BoxDecoration(
+                    border: Border(left: BorderSide(color: (feedItem.color != null ? feedItem.color : Theme.of(context).primaryColor), width: 5))),
               ),
+              clipper: ShapeBorderClipper(shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(2))),
             ),
           ),
         ],
