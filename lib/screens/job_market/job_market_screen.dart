@@ -31,7 +31,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   _JobMarketScreenState(){
     if(_selectedFilter==null)
-      _selectedFilter=new JobFilter(jobTitle: "",industries: new List(), jobType: null, country: "", faculty: null);
+      _selectedFilter=new JobFilter(jobTitle: "",industries: new List(), jobTypes: new List(), country: "", faculty: null);
   }
 
   @override
@@ -47,9 +47,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         .add(UpdateJobMarket(
       jobTitle: _selectedFilter.jobTitle == null ?
       "" : _selectedFilter.jobTitle,
-      type: _selectedFilter.jobType == null
+      type: _selectedFilter.jobTypes == null
           ? null
-          : [_selectedFilter.jobType.id],
+          : JobMarketHelper.jobTypeListToIdList(_selectedFilter.jobTypes),
       faculty: _selectedFilter.faculty == null
           ? ""
           : _selectedFilter.faculty.identifier,

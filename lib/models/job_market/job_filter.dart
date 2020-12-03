@@ -15,14 +15,14 @@ String jobFilterToMap(JobFilter data) => json.encode(data.toMap());
 class JobFilter {
   JobFilter({
     this.jobTitle,
-    this.jobType,
+    this.jobTypes,
     this.faculty,
     this.industries,
     this.country
   });
 
   String jobTitle;
-  JobType jobType;
+  List<JobType> jobTypes;
   Faculty faculty;
   List<JobIndustry> industries;
   String country;
@@ -30,7 +30,7 @@ class JobFilter {
   factory JobFilter.fromMap(Map<String, dynamic> json) => JobFilter(
     jobTitle: json["jobtitle"],
     industries: json["industries"] == null ? new List() : List<JobIndustry>.from(json["industries"].map((x) => JobIndustry.fromJson(x))),
-    jobType: json["jobtype"] == null ? null : JobType.fromJson(json["jobtype"]),
+    jobTypes: json["jobtypes"] == null ? new List() : List<JobType>.from(json["jobtypes"].map((x) => JobType.fromJson(x))), //json["jobtype"] == null ? null : JobType.fromJson(json["jobtype"]),
     country: json["country"],
     faculty: json["faculty"] == null ? null : Faculty.fromJson(json["faculty"]),
   );
@@ -38,7 +38,7 @@ class JobFilter {
   Map<String, dynamic> toMap() => {
     "jobtitle" : jobTitle,
     "industries": List<dynamic>.from(industries.map((x) => x.toJson())),
-    "jobtype": jobType==null ? null : jobType.toJson(),
+    "jobtypes": List<dynamic>.from(jobTypes.map((x) => x.toJson())), //jobType==null ? null : jobType.toJson(),
     "country": country,
     "faculty": faculty==null ? null : faculty.toMap(),
   };

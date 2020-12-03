@@ -35,4 +35,17 @@ class JobMarketHelper{
     return idList;
   }
 
+  static List<int> jobTypeListToKeyList(List<JobType> list, List<JobType> allJobTypes){
+    var keyList = new List<int>();
+
+    for(int i = 0; i < list.length; i++){
+      for(int k = 0; k < allJobTypes.length; k++){
+        if(list[i].id == allJobTypes[k].id){
+          keyList.add(k);
+        }
+      }
+    }
+    //print("industries Keys: "+ keyList.toString());
+    return keyList;
+  }
 }

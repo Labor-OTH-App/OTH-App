@@ -26,7 +26,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
 
     _selectedJobFilter = new JobFilter(
         jobTitle: "",
-        jobType: null,
+        jobTypes: new List<JobType>(),
         faculty: null,
         country: "",
         industries: new List<JobIndustry>());
