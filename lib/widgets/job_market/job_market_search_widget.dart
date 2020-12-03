@@ -597,15 +597,15 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 Flexible(
                   child: Padding(
                     padding: const EdgeInsets.only(left: 8.0),
-                    child: multiSelectedJobIndustriesValues.length > 0
+                    child: selectedFilter.industries.length > 0
                         ? Text(
-                            multiSelectedJobIndustriesValues.length > 1
-                                ? multiSelectedJobIndustriesValues
+                      selectedFilter.industries.length > 1
+                                ? selectedFilter.industries
                                         .sublist(0, 2)
                                         .map((industry) => industry.identifier)
                                         .join(", ") +
                                     "..."
-                                : multiSelectedJobIndustriesValues[0]
+                                : selectedFilter.industries[0]
                                     .identifier,
                             textAlign: TextAlign.left,
                             style: TextStyle(
@@ -729,7 +729,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   void _showMultiSelect(BuildContext context,
       List<JobIndustry> multiSelectItems, String title) async {
     multiItem = [];
-    populateMultiselect(multiSelectItems);
+    populateMultiSelect(multiSelectItems);
     final items = multiItem;
 
     final selectedValues = await showDialog<Set<int>>(
@@ -737,35 +737,38 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       builder: (BuildContext context) {
         return MultiSelectDialog(
           items: items,
-          initialSelectedValues: JobMarketHelper.jobIndustryListToIdList(selectedFilter.industries).toSet(), // das funktioniert ned weil key immer auf was anderes dann zeigt
+          initialSelectedValues: JobMarketHelper.jobIndustryListToKeyList(
+              selectedFilter.industries, jobFilterOptions.industries).toSet(), // das funktioniert ned weil key immer auf was anderes dann zeigt
           title: title,
         );
       },
     );
 
-    print(selectedValues);
-
-    if (selectedValues != null && selectedValues.isNotEmpty) {
-      multiSelectedJobIndustryKey = selectedValues;
+    if(selectedValues == null)
+    {
+        // cancel button in multiSelectDialog was clicked
+        return;
+    }
+    if (selectedValues.isNotEmpty) {
       setState(() {
-        multiSelectedJobIndustriesValues =
-            getvaluefromkey(multiSelectedJobIndustryKey, jobFilterOptions.industries);
+            getValueFromKey(selectedValues, jobFilterOptions.industries);
       });
     } else {
-      setState(() {
-        multiSelectedJobIndustryKey = Set<int>();
-        multiSelectedJobIndustriesValues = [];
-      });
+      if(selectedValues.length == 0 && selectedFilter.industries.length > 0){
+        setState(() {
+          selectedFilter.industries = new List();
+        });
+      }
     }
   }
 
-  void populateMultiselect(List<JobIndustry> multiSelectItems) {
+  void populateMultiSelect(List<JobIndustry> multiSelectItems) {
     for (int v = 0; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].identifier));
     }
   }
 
-  List<JobIndustry> getvaluefromkey(Set selection, List<JobIndustry> industries){
+  List<JobIndustry> getValueFromKey(Set selection, List<JobIndustry> industries){
     List<JobIndustry> selectedMultiList = new List();
     selectedFilter.industries = new List();
 
@@ -773,7 +776,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       for (int x in selection.toList()) {
         selectedMultiList.add(industries[x]);
         selectedFilter.industries.add(industries[x]);
-        print(industries[x].identifier);
       }
     }
     return selectedMultiList;

@@ -6,9 +6,24 @@ class JobMarketHelper{
     var idList = new List<int>();
 
     for(int i = 0; i < list.length; i++){
-      idList.add(list[i].id);
+          idList.add(list[i].id);
     }
+    //print("industries IDs: "+ idList.toString());
     return idList;
+  }
+
+  static List<int> jobIndustryListToKeyList(List<JobIndustry> list, List<JobIndustry> allIndustries){
+    var keyList = new List<int>();
+
+    for(int i = 0; i < list.length; i++){
+      for(int k = 0; k < allIndustries.length; k++){
+        if(list[i].id == allIndustries[k].id){
+          keyList.add(k);
+        }
+      }
+    }
+    //print("industries Keys: "+ keyList.toString());
+    return keyList;
   }
 
   static List<int> jobTypeListToIdList(List<JobType> list){
@@ -19,4 +34,5 @@ class JobMarketHelper{
     }
     return idList;
   }
+
 }
