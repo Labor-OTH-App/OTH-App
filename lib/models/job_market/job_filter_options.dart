@@ -74,14 +74,5 @@ class JobIndustry {
     "id": id,
     "identifier": identifier,
   };
-
-  static List<int> toIdList(List<JobIndustry> list){
-    var idList = new List<int>();
-
-    for(int i = 0; i < list.length; i++){
-      idList.add(list[i].id);
-    }
-    return idList;
-  }
 }
 
