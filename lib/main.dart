@@ -249,14 +249,16 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: onPressed,
             ),
           ),
-            if(notificationCount > 0)
+            Visibility(
+              visible: notificationCount > 0,
+              child:
             Positioned(
               right: 0,
               child: Container(
                 padding: EdgeInsets.all(3),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  // borderRadius: BorderRadius.circular(200),
+                  //borderRadius: BorderRadius.circular(10),
                   color: Colors.deepOrange
                 ),
                 constraints: BoxConstraints(
@@ -274,6 +276,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   // textAlign: TextAlign.center,
                 )),
               ),
+            )
             )
           ]
           ),
