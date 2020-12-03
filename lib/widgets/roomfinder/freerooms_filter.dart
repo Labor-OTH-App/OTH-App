@@ -180,7 +180,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       },
     );
 
-    if (selectedValues.isNotEmpty) {
+    if(selectedValues == null){
+      return;
+    } else if (selectedValues.isNotEmpty) {
       multiSelectedEqKey = selectedValues;
       setState(() {
         multiSelectedEqValues =
@@ -212,7 +214,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       },
     );
 
-    if (selectedValues.isNotEmpty) {
+    if(selectedValues == null){
+      return;
+    } else if (selectedValues.isNotEmpty) {
       multiSelectedRoomTypeKey = selectedValues;
       setState(() {
         multiSelectedRoomTypeValues = getMultiSelectRTValueFromKey(
