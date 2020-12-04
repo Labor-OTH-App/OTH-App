@@ -80,7 +80,7 @@ class FeedItemWidget extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontSize: 16, letterSpacing: 1.2, color: Colors.white),
+                          fontSize: 15, letterSpacing: 1.2, color: Colors.white),
                     ),
                   ),
                 ),
