@@ -251,10 +251,11 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: onPressed,
             ),
           ),
+          Consumer<NewsFeedBloc>(
+              builder: (context, data, child) =>
             Visibility(
-              visible: notificationCount > 0,
-              child:
-            Positioned(
+              visible: true, //TODO: visible depend on count
+              child: Positioned(
               right: 0,
               child: Container(
                 padding: EdgeInsets.all(3),
@@ -270,14 +271,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Align(
                     alignment: Alignment.center,
                     child: Text(
-                      '$notificationCount',
+                      //'${data.itemCount}',
+                      '$notificationCount}',
                       style: TextStyle(
                         color: Colors.black,
                         fontSize: 13,
-                  ),
-                  // textAlign: TextAlign.center,
-                )),
+                      ),
+                      // textAlign: TextAlign.center,
+                    )),
               ),
+            )
             )
             )
           ]
@@ -324,7 +327,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/news.png",
                               "NEUIGKEITEN",
-                              RssFeedScreen.getItemCount(),
+                              0,
+                              //RssFeedScreen.getItemCount(),
                               () => Navigator.pushNamed(
                                   context, RssFeedScreen.routeName),
                             ),

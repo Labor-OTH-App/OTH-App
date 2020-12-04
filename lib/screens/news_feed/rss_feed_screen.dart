@@ -10,6 +10,8 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
@@ -19,7 +21,24 @@ class RssFeedScreen extends StatefulWidget {
   }
 
   @override
-  _RssFeedScreenState createState() => _RssFeedScreenState();
+  _RssFeedScreenState createState(){
+    _save_last_visited_date();
+    return _RssFeedScreenState();
+  }
+
+  Future<void> _save_last_visited_date() async{
+    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt('last_visited', timestamp);
+  }
+
+  Future<DateTime> _get_last_visited_date() async{
+    final prefs = await SharedPreferences.getInstance();
+    int timestamp = prefs.getInt('last_visited');
+    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+    return dateTime;
+  }
+
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
@@ -31,9 +50,8 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   @override
   void initState() {
-    _refreshCompleter = Completer<void>();
-
     super.initState();
+    _refreshCompleter = Completer<void>();
   }
 
   Future _refresh() async {
@@ -83,7 +101,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
 
-          //TODO: use inherited widget to update automatically?
+          //TODO: use inherited widget/Provider-Consumer to update automatically?
           _setItemCount(state.feedItems);
           return _getLoadedContent(state.feedItems);
         } else if (state is NewsFeedFailed) {
@@ -116,8 +134,19 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   int _setItemCount(List<FeedItem> feedItems) {
     // TODO: count the items which have not been visited yet
     // TODO: or simply count items which have newer date than lastVisited date
-    _itemCount = feedItems.length;
-    print('set newsfeed item count to $_itemCount');
+    var itemCount = 0;
+    for(var item in feedItems){
+      if(item.date.isAfter(lastVisited)){
+        itemCount++;
+      }
+    }
+    _itemCount = itemCount;
+
+    print('set newsfeed item count to $itemCount');
+    //itemCountNotifier.updateItemCount(itemCount);
+    //notifyListeners();
+
+    return itemCount;
   }
 
 }
