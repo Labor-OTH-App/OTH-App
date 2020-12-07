@@ -313,30 +313,42 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         ),
                       ),
                     ),
-                    ListTile(
-                        visualDensity: VisualDensity(horizontal: -4),
-                        leading: Text(
-                          "Kategorie: ",
-                          style: Theme.of(context)
-                              .textTheme
-                              .subtitle1
-                              .merge(TextStyle(color: Colors.grey)),
-                        ),
-                        title: ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: widget.event.categories.length,
-
-                          itemBuilder: (context, index) {
-                            return ListTile(
-                              visualDensity: VisualDensity(vertical: -4),
-                              contentPadding: EdgeInsets.only(),
-                              title: Text(
-                                "${widget.event.categories[index]} ",
-                                style: TextStyle(color: Colors.grey),
-                              ),
-                            );
+                    Container(
+                        margin: EdgeInsets.only(top: 10, bottom:20),
+                        child: Table(
+                          columnWidths: {
+                            0: FlexColumnWidth(1),
+                            1: FlexColumnWidth(3),
                           },
-                        )),
+                          children: [
+                            TableRow(children: [
+                              Padding(
+                                padding: EdgeInsets.only(left:15),
+                                child: Text(
+
+                                  'Kategorie',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .subtitle1
+                                      .merge(TextStyle(color: Colors.grey)),
+                                ),
+                              ),
+                              ListView.builder(
+                                shrinkWrap: true,
+                                itemCount: widget.event.categories.length,
+                                itemBuilder: (context, index) {
+                                  return Text(
+                                    "${widget.event.categories[index]}",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .subtitle1
+                                        .merge(TextStyle(color: Colors.grey)),
+                                  );
+                                },
+                              ),
+                            ])
+                          ],
+                        ))
                   ],
                 ),
               ),
