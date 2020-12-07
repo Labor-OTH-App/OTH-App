@@ -26,19 +26,23 @@ class RssFeedScreen extends StatefulWidget {
     return _RssFeedScreenState();
   }
 
-  Future<void> _save_last_visited_date() async{
+  static Future<void> _save_last_visited_date() async{
     int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
     prefs.setInt('last_visited', timestamp);
   }
 
-  Future<DateTime> _get_last_visited_date() async{
+  static Future<DateTime> get_last_visited_date() async{
     final prefs = await SharedPreferences.getInstance();
-    int timestamp = prefs.getInt('last_visited');
-    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
-    return dateTime;
+    if(prefs.containsKey('last_visited')){
+      int timestamp = prefs.getInt('last_visited');
+      DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+      return dateTime;
+    }
+    else{
+      return DateTime.utc(2000, 1, 1);
+    }
   }
-
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
@@ -101,8 +105,6 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
 
-          //TODO: use inherited widget/Provider-Consumer to update automatically?
-          _setItemCount(state.feedItems);
           return _getLoadedContent(state.feedItems);
         } else if (state is NewsFeedFailed) {
           return _getErrorContent();
@@ -130,23 +132,4 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       itemBuilder: (BuildContext context, int index) => FeedItemWidget(feedItems[index]),
     );
   }
-
-  int _setItemCount(List<FeedItem> feedItems) {
-    // TODO: count the items which have not been visited yet
-    // TODO: or simply count items which have newer date than lastVisited date
-    var itemCount = 0;
-    for(var item in feedItems){
-      if(item.date.isAfter(lastVisited)){
-        itemCount++;
-      }
-    }
-    _itemCount = itemCount;
-
-    print('set newsfeed item count to $itemCount');
-    //itemCountNotifier.updateItemCount(itemCount);
-    //notifyListeners();
-
-    return itemCount;
-  }
-
 }
