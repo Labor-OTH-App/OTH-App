@@ -5,6 +5,7 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
@@ -29,6 +30,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
@@ -223,7 +225,73 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _buildNavButton(String iconPath, String text, int notificationCount, Function onPressed) {
+  Widget _buildNotificationBadge(String name)
+  {
+    bool visible = (name == 'NEUIGKEITEN') || (name == 'JOBBÖRSE');
+
+    if(name == 'JOBBÖRSE'){
+      return BlocBuilder<JobMarketBloc, JobMarketState>(
+          bloc: BlocProvider.of<JobMarketBloc>(context),
+          builder: (BuildContext context, JobMarketState state) {
+            var notificationCount = 10;
+            if(state is NewsFeedLoaded) {
+              notificationCount = 10; //TODO: notificationCount for jobbörse
+            }
+            return _buildNotificationIcon(notificationCount, visible);
+          });
+    }
+    else if(name == 'NEUIGKEITEN') {
+      return BlocBuilder<NewsFeedBloc, NewsFeedState>(
+          bloc: BlocProvider.of<NewsFeedBloc>(context),
+          builder: (BuildContext context, NewsFeedState state) {
+            var notificationCount = 0;
+            if(state is NewsFeedLoaded) {
+              notificationCount = state.newItemCount;
+            }
+            return _buildNotificationIcon(notificationCount, visible);
+          });
+    }
+    else{
+      return BlocBuilder<NewsFeedBloc, NewsFeedState>(
+          bloc: BlocProvider.of<NewsFeedBloc>(context),
+          builder: (BuildContext context, NewsFeedState state) {
+            return _buildNotificationIcon(0, false);
+          });
+    }
+  }
+
+  Widget _buildNotificationIcon(int notificationCount, bool visible) {
+    return Visibility(
+        visible: notificationCount > 0 && visible,
+        child: Positioned(
+          right: 0,
+          child: Container(
+            padding: EdgeInsets.all(3),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                //borderRadius: BorderRadius.circular(10),
+                color: Colors.deepOrange
+            ),
+            constraints: BoxConstraints(
+              minWidth: 20,
+              minHeight: 20,
+            ),
+            child: Align(
+                alignment: Alignment.center,
+                child: Text(
+                  '$notificationCount',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 13,
+                  ),
+                  // textAlign: TextAlign.center,
+                )),
+          ),
+        )
+    );
+  }
+
+  Widget _buildNavButton(String iconPath, String text, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -251,38 +319,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: onPressed,
             ),
           ),
-          Consumer<NewsFeedBloc>(
-              builder: (context, data, child) =>
-            Visibility(
-              visible: true, //TODO: visible depend on count
-              child: Positioned(
-              right: 0,
-              child: Container(
-                padding: EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  //borderRadius: BorderRadius.circular(10),
-                  color: Colors.deepOrange
-                ),
-                constraints: BoxConstraints(
-                  minWidth: 20,
-                  minHeight: 20,
-                ),
-                child: Align(
-                    alignment: Alignment.center,
-                    child: Text(
-                      //'${data.itemCount}',
-                      '$notificationCount}',
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 13,
-                      ),
-                      // textAlign: TextAlign.center,
-                    )),
-              ),
-            )
-            )
-            )
+          _buildNotificationBadge(text)
           ]
           ),
           Card(
@@ -327,22 +364,18 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/news.png",
                               "NEUIGKEITEN",
-                              0,
-                              //RssFeedScreen.getItemCount(),
                               () => Navigator.pushNamed(
                                   context, RssFeedScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/calendar.png",
                               "KALENDER",
-                              0,
                               () => Navigator.pushNamed(
                                   context, CalendarOverviewScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/mensa.png",
                               "MENSAPLAN",
-                              0,
                               () => Navigator.pushNamed(
                                   context, CanteenOverviewScreen.routeName),
                             ),
@@ -354,19 +387,16 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildNavButton(
                               "assets/icons/nav_menu/graduate_cap.png",
                               "STUNDENPLAN",
-                              0,
                               () => Navigator.pushNamed(context, TimetableScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/office_desk.png",
                               "LERNRAUMSUCHE",
-                              0,
                               () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/work_briefcase.png",
                               "JOBBÖRSE",
-                              10,
                               () => Navigator.pushNamed(
                                   context, JobMarketScreen.routeName),
                             ),
