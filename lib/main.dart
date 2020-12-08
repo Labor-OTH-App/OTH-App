@@ -252,11 +252,7 @@ class _HomeScreenState extends State<HomeScreen> {
           });
     }
     else{
-      return BlocBuilder<NewsFeedBloc, NewsFeedState>(
-          bloc: BlocProvider.of<NewsFeedBloc>(context),
-          builder: (BuildContext context, NewsFeedState state) {
-            return _buildNotificationIcon(0, false);
-          });
+      return Visibility(visible:false, child: Container());
     }
   }
 
