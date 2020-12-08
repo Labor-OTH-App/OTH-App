@@ -22,7 +22,8 @@ class NewsFeedLoaded extends NewsFeedState {
     // set new item count
     newItemCount = 0;
     for(var item in feedItems){
-      if(item.date.isAfter(lastDate)){
+      //TODO: clarify if items should have a date in the future and not the upload date!?
+      if(item.date.isAfter(lastDate) && item.date.isBefore(DateTime.now())){
         newItemCount++;
       }
     }
