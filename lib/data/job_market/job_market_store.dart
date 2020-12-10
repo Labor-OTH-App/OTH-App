@@ -11,11 +11,11 @@ class JobMarketStore {
   JobMarketStore._();
 
   final _jobStore = intMapStoreFactory.store(NAME);
+
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   factory JobMarketStore() => _singleton;
   static final _singleton = JobMarketStore._();
-
 
   Future insert(List<JobItem> jobItems) async {
     for (JobItem jobItem in jobItems) {
@@ -28,7 +28,7 @@ class JobMarketStore {
     await db.transaction((txn) async {
       await _jobStore.delete(txn);
 
-      for (JobItem jobItem in jobItems){
+      for (JobItem jobItem in jobItems) {
         await _jobStore.add(txn, jobItem.toMap());
       }
     });
@@ -36,10 +36,7 @@ class JobMarketStore {
 
   Future delete(JobItem jobItem) async {
     final finder = Finder(filter: Filter.matches('url', jobItem.url));
-    await _jobStore.delete(
-        await _db,
-        finder: finder
-    );
+    await _jobStore.delete(await _db, finder: finder);
   }
 
   Future deleteAll() async {

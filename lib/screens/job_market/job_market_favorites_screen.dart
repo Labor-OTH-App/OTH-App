@@ -22,7 +22,6 @@ class JobMarketFavoritesScreen extends StatefulWidget {
 enum ConfirmAction { CANCEL, ACCEPT }
 
 class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -37,23 +36,24 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   }
 
   Widget _appBarView() => AppBar(
-    title: Text("MARKIERT"),
-    centerTitle: true,
-    actions: <Widget>[
-      IconButton(
-        icon: const Icon(Icons.delete),
-        onPressed: () async {
-          final ConfirmAction action = await _asyncConfirmDialog(context);
+        title: Text("MARKIERT"),
+        centerTitle: true,
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.delete),
+            onPressed: () async {
+              final ConfirmAction action = await _asyncConfirmDialog(context);
 
-          setState(() {
-            if (action == ConfirmAction.ACCEPT) {
-              BlocProvider.of<JobMarketBloc>(context).add(DeleteFavourites());
-            }
-          });
-        },
-      )
-    ],
-  );
+              setState(() {
+                if (action == ConfirmAction.ACCEPT) {
+                  BlocProvider.of<JobMarketBloc>(context)
+                      .add(DeleteFavourites());
+                }
+              });
+            },
+          )
+        ],
+      );
 
   Widget _jobItemsListView() {
     return BlocBuilder(
@@ -61,14 +61,11 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
       builder: (BuildContext context, JobMarketState state) {
         if (state is JobMarketUninitialized) {
           return _getLoadingContent();
-        }
-        else if (state is JobMarketLoading) {
+        } else if (state is JobMarketLoading) {
           return _getLoadingContent();
-        }
-        else if (state is JobMarketLoaded) {
+        } else if (state is JobMarketLoaded) {
           return _getLoadedContent(state.favoriteJobItems);
-        }
-        else if (state is DataFailed) {
+        } else if (state is DataFailed) {
           return _getErrorContent();
         }
 
@@ -81,7 +78,8 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
     return ListView.builder(
       key: Key(favoriteJobItems.length.toString()),
       itemCount: favoriteJobItems.length,
-      itemBuilder: (BuildContext context, int index) => JobItemWidget(favoriteJobItems[index], true),
+      itemBuilder: (BuildContext context, int index) =>
+          JobItemWidget(favoriteJobItems[index], true),
     );
   }
 
@@ -95,7 +93,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
-        "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
     );
   }
 
