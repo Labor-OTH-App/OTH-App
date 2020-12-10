@@ -17,17 +17,9 @@ class JobMarketLoaded extends JobMarketState {
   final List<JobItem> jobItems;
   final List<JobItem> favoriteJobItems;
 
-  var newItemCount = 0;
+  final newItemCount;
 
-  JobMarketLoaded(this.jobItems, this.favoriteJobItems, lastDate) {
-    // set new item count
-    newItemCount = 0;
-    for(var item in jobItems){
-      if(item.refreshDate.isAfter(lastDate)){
-        newItemCount++;
-      }
-    }
-  }
+  JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.newItemCount);
 
   @override
   String toString() =>
