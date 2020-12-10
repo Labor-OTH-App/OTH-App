@@ -51,7 +51,10 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
         child: new GestureDetector(
-          onTap: () => Navigator.of(context).pushNamed(JobItemDetailScreen.routeName, arguments: JobDetailScreenArguments(jobId: jobItem.id, pdfUrl: jobItem.url)),
+          onTap: () => Navigator.of(context).pushNamed(
+              JobItemDetailScreen.routeName,
+              arguments: JobDetailScreenArguments(
+                  jobId: jobItem.id, pdfUrl: jobItem.url)),
           child: Card(
             elevation: 5,
             margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
@@ -169,10 +172,10 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                           Align(
                             alignment: Alignment.topRight,
                             child: Padding(
-                              padding: const EdgeInsets.only(right: 15.0, bottom: 3.0),
-                              child: Text(
-                                  DateFormat('dd.MM.yyyy').format(jobItem.refreshDate)
-                              ),
+                              padding: const EdgeInsets.only(
+                                  right: 15.0, bottom: 3.0),
+                              child: Text(DateFormat('dd.MM.yyyy')
+                                  .format(jobItem.refreshDate)),
                             ),
                           )
                         ],

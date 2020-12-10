@@ -29,25 +29,24 @@ class JobItemDetails {
   String contactEmail;
 
   JobItemDetails(
-    this.id,
-    this.title,
-    this.text,
-    this.logo,
-    this.company,
-    this.industries,
-    this.url,
-    this.websiteUrl,
-    this.creationDate,
-    this.expiryDate,
-    this.faculties,
-    this.lat,
-    this.lng,
-    this.country,
-    this.contactTitle,
-    this.contactForename,
-    this.contactSurname,
-    this.contactEmail
-  );
+      this.id,
+      this.title,
+      this.text,
+      this.logo,
+      this.company,
+      this.industries,
+      this.url,
+      this.websiteUrl,
+      this.creationDate,
+      this.expiryDate,
+      this.faculties,
+      this.lat,
+      this.lng,
+      this.country,
+      this.contactTitle,
+      this.contactForename,
+      this.contactSurname,
+      this.contactEmail);
 
   JobItemDetails.fromJson(Map<String, dynamic> data) {
     this.id = data["id"];
@@ -71,23 +70,23 @@ class JobItemDetails {
   }
 
   Map<String, dynamic> toMap() => {
-    "id": id,
-    "title": title,
-    "text": text,
-    "logo": logo,
-    "company": company,
-    "industries": industries,
-    "url": url,
-    "websiteUrl": websiteUrl,
-    "creationDate": creationDate.toString(),
-    "expiryDate": expiryDate.toString(),
-    "faculties": faculties,
-    "lat": lat,
-    "lng": lng,
-    "country": country,
-    "contactTitle": contactTitle,
-    "contactForename": contactForename,
-    "contactSurname": contactSurname,
-    "contactEmail": contactEmail,
-  };
+        "id": id,
+        "title": title,
+        "text": text,
+        "logo": logo,
+        "company": company,
+        "industries": industries,
+        "url": url,
+        "websiteUrl": websiteUrl,
+        "creationDate": creationDate.toString(),
+        "expiryDate": expiryDate.toString(),
+        "faculties": faculties,
+        "lat": lat,
+        "lng": lng,
+        "country": country,
+        "contactTitle": contactTitle,
+        "contactForename": contactForename,
+        "contactSurname": contactSurname,
+        "contactEmail": contactEmail,
+      };
 }

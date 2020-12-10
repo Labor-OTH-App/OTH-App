@@ -9,7 +9,6 @@ import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/data/job_market/job_market_selected_filter_store.dart';
 
-
 class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
   MetaDataService _metaDataService;
   JobMarketRepository _jobMarketRepository;
