@@ -3,7 +3,6 @@ import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/meta/meta_data.dart';
 
-
 abstract class MetaDataState extends Equatable {
   const MetaDataState();
 

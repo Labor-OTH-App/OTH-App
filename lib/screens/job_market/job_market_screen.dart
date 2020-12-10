@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -29,9 +28,14 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   JobFilter _selectedFilter;
 
-  _JobMarketScreenState(){
-    if(_selectedFilter==null)
-      _selectedFilter=new JobFilter(jobTitle: "",industries: new List(), jobTypes: new List(), country: "", faculty: null);
+  _JobMarketScreenState() {
+    if (_selectedFilter == null)
+      _selectedFilter = new JobFilter(
+          jobTitle: "",
+          industries: new List(),
+          jobTypes: new List(),
+          country: "",
+          faculty: null);
   }
 
   @override
@@ -42,11 +46,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Future _refresh() async {
-
-    BlocProvider.of<JobMarketBloc>(context)
-        .add(UpdateJobMarket(
-      jobTitle: _selectedFilter.jobTitle == null ?
-      "" : _selectedFilter.jobTitle,
+    BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(
+      jobTitle:
+          _selectedFilter.jobTitle == null ? "" : _selectedFilter.jobTitle,
       type: _selectedFilter.jobTypes == null
           ? null
           : JobMarketHelper.jobTypeListToIdList(_selectedFilter.jobTypes),
@@ -55,9 +57,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
           : _selectedFilter.faculty.identifier,
       industries: _selectedFilter.industries == null
           ? null
-          : JobMarketHelper.jobIndustryListToIdList(_selectedFilter.industries),   //_selectedFilter.industries.toList(),
-      country: _selectedFilter.country == null ?
-      "" : _selectedFilter.country,
+          : JobMarketHelper.jobIndustryListToIdList(_selectedFilter.industries),
+      //_selectedFilter.industries.toList(),
+      country: _selectedFilter.country == null ? "" : _selectedFilter.country,
     ));
 
     return _refreshCompleter.future;
@@ -71,8 +73,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       body: SingleChildScrollView(
         child: Container(
           // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
-          height: MediaQuery.of(context).size.height - AppBar().preferredSize.height - MediaQuery.of(context).padding.top,
-          width:  MediaQuery.of(context).size.width,
+          height: MediaQuery.of(context).size.height -
+              AppBar().preferredSize.height -
+              MediaQuery.of(context).padding.top,
+          width: MediaQuery.of(context).size.width,
           child: Column(
             children: <Widget>[
               Container(
@@ -122,7 +126,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.bookmark),
-            onPressed: () => Navigator.pushNamed(context, JobMarketFavoritesScreen.routeName),
+            onPressed: () => Navigator.pushNamed(
+                context, JobMarketFavoritesScreen.routeName),
           )
         ],
       );
@@ -145,38 +150,35 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return ListView.builder(
       shrinkWrap: true,
       itemCount: jobItems.length,
-      itemBuilder: (BuildContext context, int index) => JobItemWidget(jobItems[index], false),
+      itemBuilder: (BuildContext context, int index) =>
+          JobItemWidget(jobItems[index], false),
     );
   }
 
-
-  Widget _jobMarketSearchWidget(){
-  return BlocBuilder(
-    bloc: BlocProvider.of<MetaDataBloc>(context),
-    builder: buildFilterOnState,
-  );
-}
+  Widget _jobMarketSearchWidget() {
+    return BlocBuilder(
+      bloc: BlocProvider.of<MetaDataBloc>(context),
+      builder: buildFilterOnState,
+    );
+  }
 
   Widget buildFilterOnState(BuildContext context, MetaDataState state) {
     if (state is MetaDataUninitialized) {
       return _getLoadingContent();
-    }
-    else if (state is MetaDataLoading) {
+    } else if (state is MetaDataLoading) {
       return _getLoadingContent();
-    }
-    else if (state is MetaDataLoaded) {
+    } else if (state is MetaDataLoaded) {
       _selectedFilter = state.selectedFilter;
       return _buildSearchWidget(state.jobFilterOptions, state.selectedFilter);
-    }
-    else if (state is MetaDataLoadingError) {
+    } else if (state is MetaDataLoadingError) {
       return _getErrorContent();
     }
     return _getErrorContent();
   }
 
-  Widget _buildSearchWidget(JobFilterOptions filterOptions, JobFilter selectedFilter) {
-    return JobMarketSearchWidget(filterOptions: filterOptions, selectedFilter: selectedFilter);
+  Widget _buildSearchWidget(
+      JobFilterOptions filterOptions, JobFilter selectedFilter) {
+    return JobMarketSearchWidget(
+        filterOptions: filterOptions, selectedFilter: selectedFilter);
   }
 }
-
-

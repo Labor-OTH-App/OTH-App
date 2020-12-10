@@ -226,9 +226,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             "Stichwort/Jobtitel", _jobTitleController),
                       ),
                       Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
-                          child: _jobTypeDropDownButtonMulti(), // Anstellungsart
-                          ),
+                        padding: EdgeInsets.only(bottom: 8.0),
+                        child: _jobTypeDropDownButtonMulti(), // Anstellungsart
+                      ),
                       Padding(
                         padding: EdgeInsets.only(bottom: 8.0),
                         child: _facultyDropDownButton(), // Fakultät
@@ -435,69 +435,12 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   style: BorderStyle.none,
                 )),
           ),
-          /*decoration: _getInputDecoration("Professor"),
-        onChanged: (text) {
-          widget.onChanged(text);
-        },
-        */
           controller: _countryController,
-          //focusNode: _professorFocus,
           textInputAction: TextInputAction.next,
-          /*onSubmitted: (_) {
-          _changeFieldFocus(context, _professorFocus, _informationFocus);
-        },
-        */
         ),
-        //validator: _validateProfessorAndColor,
       ),
     );
   }
-
-  // Widget _jobTypeDropDownButton() {
-  //   return Container(
-  //     height: 30,
-  //     decoration: BoxDecoration(
-  //         color: Colors.white,
-  //         borderRadius: const BorderRadius.all(Radius.circular(8))),
-  //     child: Padding(
-  //       padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-  //       child: DropdownButtonHideUnderline(
-  //         child: DropdownButton<JobType>(
-  //           underline: null,
-  //           value: selectedFilter.jobType,
-  //           onChanged: (JobType value) {
-  //             setState(() {
-  //               selectedFilter.jobType = value;
-  //             });
-  //           },
-  //           hint: Text(
-  //             "Anstellungsart",
-  //             style: TextStyle(
-  //               fontSize: 15.0,
-  //             ),
-  //             overflow: TextOverflow.ellipsis,
-  //           ),
-  //           icon: Icon(
-  //             Icons.expand_more,
-  //             color: Colors.black,
-  //           ),
-  //           iconSize: 28,
-  //           isExpanded: true,
-  //           items: jobFilterOptions.jobTypes.map((JobType item) {
-  //             return DropdownMenuItem<JobType>(
-  //               value: item,
-  //               child: Text(
-  //                 item.identifier,
-  //                 style: TextStyle(color: Colors.black),
-  //                 overflow: TextOverflow.ellipsis,
-  //               ),
-  //             );
-  //           }).toList(),
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget _facultyDropDownButton() {
     return Container(
@@ -544,52 +487,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       ),
     );
   }
-
-  // Widget _industryDropDownButton() {
-  //   return Container(
-  //     height: 30,
-  //     decoration: BoxDecoration(
-  //         color: Colors.white,
-  //         borderRadius: const BorderRadius.all(Radius.circular(8))),
-  //     child: Padding(
-  //       padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-  //       child: DropdownButtonHideUnderline(
-  //         child: DropdownButton<JobIndustry>(
-  //           underline: null,
-  //           //value: selectedFilter.industries,
-  //           onChanged: (JobIndustry value) {
-  //             setState(() {
-  //             //  selectedFilter.industries = value;
-  //             });
-  //           },
-  //           hint: Text(
-  //             "Branche",
-  //             style: TextStyle(
-  //               fontSize: 15.0,
-  //             ),
-  //             overflow: TextOverflow.ellipsis,
-  //           ),
-  //           icon: Icon(
-  //             Icons.expand_more,
-  //             color: Colors.black,
-  //           ),
-  //           iconSize: 28,
-  //           isExpanded: true,
-  //           items: jobFilterOptions.industries.map((JobIndustry item) {
-  //             return DropdownMenuItem<JobIndustry>(
-  //               value: item,
-  //               child: Text(
-  //                 item.identifier,
-  //                 style: TextStyle(color: Colors.black),
-  //                 overflow: TextOverflow.ellipsis,
-  //               ),
-  //             );
-  //           }).toList(),
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget _industryDropDownButtonMulti() {
     return GestureDetector(
@@ -646,7 +543,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   Widget _jobTypeDropDownButtonMulti() {
     return GestureDetector(
         onTap: () {
-          _showMultiSelectJobTypes(context, jobFilterOptions.jobTypes, "Anstellungsart");
+          _showMultiSelectJobTypes(
+              context, jobFilterOptions.jobTypes, "Anstellungsart");
         },
         child: Container(
             height: 30,
@@ -802,7 +700,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           initialSelectedValues: JobMarketHelper.jobIndustryListToKeyList(
                   selectedFilter.industries, jobFilterOptions.industries)
               .toSet(),
-          // das funktioniert ned weil key immer auf was anderes dann zeigt
           title: title,
         );
       },
@@ -857,9 +754,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         return MultiSelectDialog(
           items: items,
           initialSelectedValues: JobMarketHelper.jobTypeListToKeyList(
-              selectedFilter.jobTypes, jobFilterOptions.jobTypes)
+                  selectedFilter.jobTypes, jobFilterOptions.jobTypes)
               .toSet(),
-          // das funktioniert ned weil key immer auf was anderes dann zeigt
           title: title,
         );
       },
@@ -888,8 +784,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     }
   }
 
-  List<JobType> getValueFromKeyJobTypes(
-      Set selection, List<JobType> jobTypes) {
+  List<JobType> getValueFromKeyJobTypes(Set selection, List<JobType> jobTypes) {
     List<JobType> selectedMultiList = new List();
     selectedFilter.jobTypes = new List();
 
