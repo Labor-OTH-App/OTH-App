@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
-import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 
 abstract class NewsFeedState extends Equatable {
   NewsFeedState([List props = const []]) : super(props);
@@ -23,7 +22,7 @@ class NewsFeedLoaded extends NewsFeedState {
     newItemCount = 0;
     for(var item in feedItems){
       //TODO: clarify if items should have a date in the future and not the upload date!?
-      if(item.date.isAfter(lastDate) && item.date.isBefore(DateTime.now())){
+      if(item.date.isAfter(lastDate) && !item.date.isAfter(DateTime.now())){
         newItemCount++;
       }
     }

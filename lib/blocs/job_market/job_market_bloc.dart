@@ -5,6 +5,7 @@ import 'job_market_state.dart';
 import 'package:oth_app/models/job_market/job_Item.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
+import 'package:oth_app/screens/job_market/job_market_screen.dart';
 
 class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   JobMarketRepository _jobMarketRepository;
@@ -61,8 +62,8 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       } else if (event is DeleteFavourites) {
         _deleteFavouritesList();
       }
-
-      yield JobMarketLoaded(this._loadedJobItems, this._favouriteJobItems);
+      DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
+      yield JobMarketLoaded(this._loadedJobItems, this._favouriteJobItems, lastDate);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
