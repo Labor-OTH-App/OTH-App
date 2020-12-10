@@ -15,7 +15,10 @@ class NewsFeedLoaded extends NewsFeedState {
   final List<Faculty> faculties;
   final List<FeedItem> feedItems;
 
-  NewsFeedLoaded(this.faculties, this.feedItems);
+  final newItemCount;
+
+  NewsFeedLoaded(this.faculties, this.feedItems, this.newItemCount);
+
 
   @override
   String toString() =>

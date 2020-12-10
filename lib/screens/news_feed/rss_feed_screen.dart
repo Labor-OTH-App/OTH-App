@@ -10,12 +10,36 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
+
   @override
-  _RssFeedScreenState createState() => _RssFeedScreenState();
+  _RssFeedScreenState createState(){
+    _saveLastVisitedDate();
+    return _RssFeedScreenState();
+  }
+
+  static Future<void> _saveLastVisitedDate() async{
+    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt('last_visited_news_feed', timestamp);
+  }
+
+  static Future<DateTime> getLastVisitedDate() async{
+    final prefs = await SharedPreferences.getInstance();
+    if(prefs.containsKey('last_visited_news_feed')){
+      int timestamp = prefs.getInt('last_visited_news_feed');
+      DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+      return dateTime;
+    }
+    else{
+      return DateTime.utc(2000, 1, 1);
+    }
+  }
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
@@ -24,9 +48,8 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   @override
   void initState() {
-    _refreshCompleter = Completer<void>();
-
     super.initState();
+    _refreshCompleter = Completer<void>();
   }
 
   Future _refresh() async {

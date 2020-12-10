@@ -17,7 +17,9 @@ class JobMarketLoaded extends JobMarketState {
   final List<JobItem> jobItems;
   final List<JobItem> favoriteJobItems;
 
-  JobMarketLoaded(this.jobItems, this.favoriteJobItems);
+  final newItemCount;
+
+  JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.newItemCount);
 
   @override
   String toString() =>

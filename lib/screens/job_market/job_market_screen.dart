@@ -15,12 +15,34 @@ import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
 import 'package:oth_app/widgets/job_market/job_market_search_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class JobMarketScreen extends StatefulWidget {
   static const routeName = "/job_market_screen";
 
   @override
-  _JobMarketScreenState createState() => _JobMarketScreenState();
+  _JobMarketScreenState createState() {
+    _saveLastVisitedDate();
+    return _JobMarketScreenState();
+  }
+
+  static Future<void> _saveLastVisitedDate() async{
+    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt('last_visited_job_market', timestamp);
+  }
+
+  static Future<DateTime> getLastVisitedDate() async{
+    final prefs = await SharedPreferences.getInstance();
+    if(prefs.containsKey('last_visited_job_market')){
+      int timestamp = prefs.getInt('last_visited_job_market');
+      DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+      return dateTime;
+    }
+    else{
+      return DateTime.utc(2000, 1, 1);
+    }
+  }
 }
 
 class _JobMarketScreenState extends State<JobMarketScreen> {
