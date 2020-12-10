@@ -63,7 +63,8 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
         _deleteFavouritesList();
       }
       DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
-      yield JobMarketLoaded(this._loadedJobItems, this._favouriteJobItems, lastDate);
+      int newItemCount = _calcNewItemCount(this._loadedJobItems, lastDate);
+      yield JobMarketLoaded(this._loadedJobItems, this._favouriteJobItems, newItemCount);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -120,5 +121,16 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       }
     }
     return jobs;
+  }
+
+  int _calcNewItemCount(List<JobItem> jobItems, DateTime lastDate) {
+    // set new item count
+    var newItemCount = 0;
+    for(var item in jobItems){
+      if(item.refreshDate.isAfter(lastDate)){
+        newItemCount++;
+      }
+    }
+    return newItemCount;
   }
 }

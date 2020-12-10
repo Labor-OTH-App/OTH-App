@@ -15,18 +15,10 @@ class NewsFeedLoaded extends NewsFeedState {
   final List<Faculty> faculties;
   final List<FeedItem> feedItems;
 
-  var newItemCount = 0;
+  final newItemCount;
 
-  NewsFeedLoaded(this.faculties, this.feedItems, lastDate){
-    // set new item count
-    newItemCount = 0;
-    for(var item in feedItems){
-      //TODO: clarify if items should have a date in the future and not the upload date!?
-      if(item.date.isAfter(lastDate) && !item.date.isAfter(DateTime.now())){
-        newItemCount++;
-      }
-    }
-  }
+  NewsFeedLoaded(this.faculties, this.feedItems, this.newItemCount);
+
 
   @override
   String toString() =>

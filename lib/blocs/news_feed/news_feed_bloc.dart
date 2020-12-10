@@ -34,8 +34,9 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _newsFeedStore.getAll();
+        int newItemCount = _calcNewItemCount(feedItems, lastDate);
         if(faculties.length > 0 || feedItems.length > 0) {
-          yield NewsFeedLoaded(faculties, feedItems, lastDate);
+          yield NewsFeedLoaded(faculties, feedItems, newItemCount);
         }
       } catch (error, stacktrace) {
         print(error);
@@ -44,8 +45,9 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       try {
         List<Faculty> faculties = await _facultyRepository.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
+        int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
-        yield NewsFeedLoaded(faculties, feedItems, lastDate);
+        yield NewsFeedLoaded(faculties, feedItems, newItemCount);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
@@ -54,8 +56,9 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
+        int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
-        yield NewsFeedLoaded(faculties, feedItems, lastDate);
+        yield NewsFeedLoaded(faculties, feedItems, newItemCount);
         List<Faculty> detailedFaculties = [];
         for(Faculty f in faculties) {
           if(f.selectedInFeed) {
@@ -70,7 +73,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         }
         await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
         yield NewsFeedLoading();
-        yield NewsFeedLoaded(detailedFaculties, feedItems, lastDate);
+        yield NewsFeedLoaded(detailedFaculties, feedItems, newItemCount);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
@@ -92,4 +95,15 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     return feedItems;
   }
 
+  int _calcNewItemCount(List<FeedItem> feedItems, DateTime lastDate) {
+    // set new item count
+    var newItemCount = 0;
+    for(var item in feedItems){
+      //TODO: clarify if items should have a date in the future and not the upload date!?
+      if(item.date.isAfter(lastDate) && !item.date.isAfter(DateTime.now())){
+        newItemCount++;
+      }
+    }
+    return newItemCount;
+  }
 }
