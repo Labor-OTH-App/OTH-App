@@ -233,9 +233,9 @@ class _HomeScreenState extends State<HomeScreen> {
       return BlocBuilder<JobMarketBloc, JobMarketState>(
           bloc: BlocProvider.of<JobMarketBloc>(context),
           builder: (BuildContext context, JobMarketState state) {
-            var notificationCount = 10;
-            if(state is NewsFeedLoaded) {
-              notificationCount = 10; //TODO: notificationCount for jobbörse
+            var notificationCount = 0;
+            if(state is JobMarketLoaded) {
+              notificationCount = state.newItemCount;
             }
             return _buildNotificationIcon(notificationCount, visible);
           });

@@ -16,26 +16,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
-  static int getItemCount(){
-    return _RssFeedScreenState._itemCount;
-  }
 
   @override
   _RssFeedScreenState createState(){
-    _save_last_visited_date();
+    _saveLastVisitedDate();
     return _RssFeedScreenState();
   }
 
-  static Future<void> _save_last_visited_date() async{
+  static Future<void> _saveLastVisitedDate() async{
     int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited', timestamp);
+    prefs.setInt('last_visited_news_feed', timestamp);
   }
 
-  static Future<DateTime> get_last_visited_date() async{
+  static Future<DateTime> getLastVisitedDate() async{
     final prefs = await SharedPreferences.getInstance();
-    if(prefs.containsKey('last_visited')){
-      int timestamp = prefs.getInt('last_visited');
+    if(prefs.containsKey('last_visited_news_feed')){
+      int timestamp = prefs.getInt('last_visited_news_feed');
       DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
       return dateTime;
     }
@@ -48,9 +45,6 @@ class RssFeedScreen extends StatefulWidget {
 class _RssFeedScreenState extends State<RssFeedScreen> {
 
   Completer<void> _refreshCompleter;
-
-  static var _itemCount = 0;
-  DateTime lastVisited = new DateTime.now();
 
   @override
   void initState() {

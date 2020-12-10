@@ -28,13 +28,13 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
   @override
   Stream<NewsFeedState> mapEventToState(NewsFeedEvent event) async* {
+    DateTime lastDate = await RssFeedScreen.getLastVisitedDate();
     if (event is InitNewsFeed) {
       yield NewsFeedLoading();
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _newsFeedStore.getAll();
         if(faculties.length > 0 || feedItems.length > 0) {
-          DateTime lastDate = await RssFeedScreen.get_last_visited_date();
           yield NewsFeedLoaded(faculties, feedItems, lastDate);
         }
       } catch (error, stacktrace) {
@@ -44,7 +44,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       try {
         List<Faculty> faculties = await _facultyRepository.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
-        DateTime lastDate = await RssFeedScreen.get_last_visited_date();
         yield NewsFeedLoading();
         yield NewsFeedLoaded(faculties, feedItems, lastDate);
       } catch (error, stacktrace) {
@@ -55,7 +54,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _loadFeedItems(faculties);
-        DateTime lastDate = await RssFeedScreen.get_last_visited_date();
         yield NewsFeedLoading();
         yield NewsFeedLoaded(faculties, feedItems, lastDate);
         List<Faculty> detailedFaculties = [];
