@@ -332,6 +332,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   floatingActionButton: FloatingActionButton(
+                    heroTag: 'tag1',
                     child: Icon(
                       Icons.settings,
                       size: 35,
