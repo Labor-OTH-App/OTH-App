@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
-//import 'package:oth_app/models/pdf_screen_arguments.dart';
+import 'package:oth_app/main.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
-//import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
@@ -42,6 +42,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   void initState() {
     _refreshCompleter = Completer<void>();
     super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
   }
 
   Future _refresh() async {
@@ -176,5 +177,43 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
       ),
     );
+  }
+
+  void _showDeactivateMessageDialog(BuildContext context) {
+    String message =
+        "Auf Grund der aktuellen Corona Situation stehen die Lernräume derzeit nicht zur Verfügung. "
+        "Ihr könnt die Lernraumsuche trotzdem schonmal ausprobieren, um euch einen Überblick zu verschaffen.";
+
+    showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text("Lernraumsuche zurzeit deaktiviert"),
+          content: Text(message),
+          actions: <Widget>[
+
+            FlatButton(
+              child: Text(
+                'Zurück',
+                style: TextStyle(color: Theme.of(context).primaryColor),
+              ),
+              onPressed: () {
+               Navigator.of(context).pushNamed(HomeScreen.routeName);
+              },
+            ),
+            FlatButton(
+                child: Text(
+                  'Lernraumsuche testen',
+                  style: TextStyle(color: Theme.of(context).primaryColor),
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                }
+            )
+          ],
+        );
+      }
+    );
+
   }
 }
