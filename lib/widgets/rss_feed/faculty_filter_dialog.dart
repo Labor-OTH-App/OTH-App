@@ -101,7 +101,6 @@ class _FacultyListState extends State<FacultyList> {
   void initState() {
     super.initState();
     _faculties = widget.faculties;
-    print("Menge Fakultäten: " + widget.faculties.length.toString());
   }
 
   void _handleAllSelected(bool allSelected) {
