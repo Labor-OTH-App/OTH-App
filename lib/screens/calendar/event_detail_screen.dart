@@ -317,8 +317,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         margin: EdgeInsets.only(top: 10, bottom:20),
                         child: Table(
                           columnWidths: {
-                            0: FlexColumnWidth(1),
-                            1: FlexColumnWidth(3),
+                            0: FixedColumnWidth(100.0),
+                            1: FlexColumnWidth(),
                           },
                           children: [
                             TableRow(children: [
