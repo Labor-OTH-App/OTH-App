@@ -326,7 +326,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 padding: EdgeInsets.only(left:15),
                                 child: Text(
 
-                                  'Kategorie',
+                                  'Kategorie:',
                                   style: Theme.of(context)
                                       .textTheme
                                       .subtitle1
