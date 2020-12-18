@@ -62,6 +62,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                               "Gib hier deine Nachricht ein...",
                               _messageController),
                         ),
+                        _buildSendButton(text: "Senden", onTap: _sendFeedback),
                       ]),
                     )))));
   }
@@ -184,4 +185,17 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     );
   }
 
+  void _sendFeedback() {
+    if (_selectedCat == null) {
+      print('empty cat');
+      _catMissing = true;
+    }
+    if (_messageController.text == '') {
+      print('message empty');
+      _msgEmpty = true;
+    }
+
+    setState(() {});
+    print('send msg');
+  }
 }
