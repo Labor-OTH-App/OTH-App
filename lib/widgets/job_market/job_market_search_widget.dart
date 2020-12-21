@@ -406,7 +406,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _typeAheadFormFieldCountry() {
     return Container(
-      height: 32.0,
+      height: 30.0,
       decoration: _getBoxDecoration(),
       child: TypeAheadFormField(
         itemBuilder: (context, suggestion) {
@@ -420,6 +420,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           _countryController.text = suggestion;
         },
         textFieldConfiguration: TextFieldConfiguration(
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 15.0,
+          ),
           decoration: InputDecoration(
             contentPadding:
                 EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
@@ -477,7 +481,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 value: item,
                 child: Text(
                   item.name,
-                  style: TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.black, fontSize: 15.0),
                   overflow: TextOverflow.ellipsis,
                 ),
               );
@@ -515,9 +519,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                     "..."
                                 : selectedFilter.industries[0].identifier,
                             textAlign: TextAlign.left,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                            ),
+                            style:
+                                TextStyle(fontSize: 15.0, color: Colors.black),
                             overflow: TextOverflow.ellipsis,
                           )
                         : Text(
@@ -570,6 +573,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             textAlign: TextAlign.left,
                             style: TextStyle(
                               fontSize: 15.0,
+                              color: Colors.black,
                             ),
                             overflow: TextOverflow.ellipsis,
                           )
