@@ -54,6 +54,7 @@ dependencies:
   package_info: ^0.4.3
   flutter_widget_from_html_core: ^0.5.1
   flutter_typeahead: ^1.8.8
+  image_picker: ^0.6.7+17
 
 dev_dependencies:
   flutter_test:

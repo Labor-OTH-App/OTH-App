@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -62,15 +64,18 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                               "Gib hier deine Nachricht ein...",
                               _messageController),
                         ),
-                        _buildSendButton(text: "Senden", onTap: _sendFeedback),
+                        Padding(
+                            padding: EdgeInsets.only(top: 6.0),
+                            child: Row(children: <Widget>[
+                              _buildImageUploadButton(icon: null, onTap: _uploadImage),
+                              Spacer(),
+                              _buildSendButton(
+                                  text: "Senden", onTap: _sendFeedback),
+                            ]))
                       ]),
                     )))));
   }
 
-  Widget _buildFeedbackWidget() {}
-
-  Future<void> _showMultiSelectCategory(BuildContext context,
-      List<dynamic> multiSelectItems, String title) async {}
 
   Widget _categoryDropDownButton() {
     return Container(
@@ -88,7 +93,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             "Bereich",
             style: TextStyle(
               fontSize: 15.0,
-              color: _catMissing ? Colors.red : Colors.black,
+              color: _catMissing ? Colors.red : Colors.grey,
             ),
             overflow: TextOverflow.ellipsis,
           ),
@@ -123,6 +128,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           filled: true,
           fillColor: Colors.white,
           hintText: hintText,
+          hintStyle: TextStyle(color: Colors.grey),
           border: OutlineInputBorder(
               borderRadius: const BorderRadius.all(
                 const Radius.circular(8.0),
@@ -153,7 +159,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           filled: true,
           fillColor: Colors.white,
           hintText: hintText,
-          hintStyle: TextStyle(color: _msgEmpty ? Colors.red : Colors.black),
+          hintStyle: TextStyle(color: _msgEmpty ? Colors.red : Colors.grey),
           border: OutlineInputBorder(
               borderRadius: const BorderRadius.all(
                 const Radius.circular(8.0),
@@ -163,6 +169,19 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 style: BorderStyle.none,
               )),
         ),
+      ),
+    );
+  }
+
+  Widget _buildImageUploadButton(
+      {@required Icon icon, @required Function onTap}) {
+    return GestureDetector(
+      onTap: () => onTap(),
+      child: Container(
+        width: 30,
+        height: 30,
+        decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+        child: Icon(Icons.upload_file, size: 20, color: Colors.white),
       ),
     );
   }
@@ -183,6 +202,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         ),
       ),
     );
+  }
+
+
+  Future<void> _uploadImage() async {
+    print('call upload image');
+    PickedFile selected = await ImagePicker().getImage(source: ImageSource.gallery);
+    //TODO: upload multiple images possible?
   }
 
   void _sendFeedback() {
