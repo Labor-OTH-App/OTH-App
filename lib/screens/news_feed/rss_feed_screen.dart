@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
+
   @override
   _RssFeedScreenState createState() {
     _saveLastVisitedDate();

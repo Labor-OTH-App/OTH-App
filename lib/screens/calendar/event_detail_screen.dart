@@ -170,7 +170,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   void _openOrganizerPopUp() {
-    _setOrganizerDescription();
     showDialog(
         context: context,
         builder: (context) {
