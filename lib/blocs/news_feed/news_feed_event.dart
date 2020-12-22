@@ -10,3 +10,5 @@ abstract class NewsFeedEvent extends Equatable {
 class InitNewsFeed extends NewsFeedEvent {}
 
 class UpdateNewsFeed extends NewsFeedEvent {}
+
+class UpdateDateNewsFeed extends NewsFeedEvent {}
