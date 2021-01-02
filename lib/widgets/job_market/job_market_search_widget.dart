@@ -665,11 +665,13 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   List<String> _getCountrySuggestions(String query) {
     List<String> matches = List();
 
+    jobFilterOptions.countries.sort();
+
     for (String country in jobFilterOptions.countries) {
-      matches.add(country);
+      country == "Deutschland" ? matches.insert(0,country) : matches.add(country);
     }
 
-    matches.retainWhere((s) => s.toLowerCase().contains(query.toLowerCase()));
+    matches.retainWhere((s) => s.toLowerCase().startsWith(query.toLowerCase()));
     return matches;
   }
 
