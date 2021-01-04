@@ -12,6 +12,7 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -24,10 +25,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   static const DAYS = ["M", "D", "M", "D", "F", "S"];
   static const MONTHS = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
-  static const START_TIMES = ["8:15", "10:00", "11:45", "13:30", "15:15", "17:00", "18:45"];
-  static const END_TIMES = ["9:45", "11:30", "13:15", "15:00", "16:45", "18:30", "20:15"];
+  static const START_TIMES = ["8:15", "10:00", "11:45", "13:45", "15:30", "17:15", "19:00"];
+  static const END_TIMES = ["9:45", "11:30","13:30", "15:15", "17:00", "18:45", "20:30"];
   static const LECTURE_DURATION = Duration(hours: 1, minutes: 30);
   static const TIME_SLOT_HEIGHT = 80.0;
+  static const LONG_TIME_SLOT_HEIGHT = 103.0;
   static const BREAK_SLOT_HEIGHT = 4.0;
   static const LECTURE_PADDING = 1.5;
   static const TITLE_FONT_SIZE = 18.0;
@@ -203,6 +205,26 @@ class _TimetableScreenState extends State<TimetableScreen> {
       )
     );
   }
+
+  double _calculatePaddingTop(TimetableOccurrence timetableOccurrence) {
+    double paddingTop = 0.0;
+
+    if(timetableOccurrence.startTime.toString().contains("12:00")) {
+      paddingTop = 20.0;
+    }
+    return paddingTop;
+  }
+
+  double _calculatePaddingBottom(TimetableOccurrence timetableOccurrence) {
+    double paddingBottom = 0.0;
+
+    if(timetableOccurrence.endTime.toString().contains("13:15")) {
+      paddingBottom = 20.0;
+    }
+    return paddingBottom;
+  }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -407,24 +429,27 @@ class _TimetableScreenState extends State<TimetableScreen> {
           breakHeight: BREAK_SLOT_HEIGHT,
           week: week + 999,
         ),
-        child: GridView.builder(
-          shrinkWrap: true,
-          itemCount: 49,
-          padding: const EdgeInsets.only(top: BREAK_SLOT_HEIGHT),
-          controller: _scrollController,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 7,
-              childAspectRatio: _timeSlotWidth / TIME_SLOT_HEIGHT,
-              mainAxisSpacing: BREAK_SLOT_HEIGHT
-          ),
-          itemBuilder: (context, index) {
-            if(index % 7 == 0) {
-              timeSlot++;
-              return _getLectureTime(timeSlot);
-            }
-            return _getEmptyTimeslot(index % 7 - 1);
-          },
-        ),
+        child: StaggeredGridView.countBuilder(
+            crossAxisCount: 7,
+            shrinkWrap: true,
+            itemCount: 49,
+            mainAxisSpacing: BREAK_SLOT_HEIGHT,
+            itemBuilder: (context, index) {
+              if(index % 7 == 0) {
+                timeSlot++;
+                return _getLectureTime(timeSlot);
+              }
+              return _getEmptyTimeslot(index % 7 - 1);
+            },
+            staggeredTileBuilder: (int index) {
+              if(index > 13 && index < 21) {
+                return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
+
+              }
+              return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
+            },
+          crossAxisSpacing: 4.0,)
+
       ),
     ));
 
@@ -454,16 +479,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
           breakHeight: BREAK_SLOT_HEIGHT,
           week: week + 999,
         ),
-        child: GridView.builder(
+        child: StaggeredGridView.countBuilder(
+          controller: _scrollController,
+          crossAxisCount: 7,
           shrinkWrap: true,
           itemCount: 49,
-          padding: const EdgeInsets.only(top: BREAK_SLOT_HEIGHT),
-          controller: _scrollController,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 7,
-              childAspectRatio: _timeSlotWidth / TIME_SLOT_HEIGHT,
-              mainAxisSpacing: BREAK_SLOT_HEIGHT
-          ),
+          mainAxisSpacing: BREAK_SLOT_HEIGHT,
           itemBuilder: (context, index) {
             if(index % 7 == 0) {
               timeSlot++;
@@ -471,7 +492,15 @@ class _TimetableScreenState extends State<TimetableScreen> {
             }
             return _lectureWidets(timeSlot, index % 7 - 1, week);
           },
-        ),
+          staggeredTileBuilder: (int index) {
+            if(index > 13 && index < 21) {
+              return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
+
+            }
+            return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
+          },
+          crossAxisSpacing: 4.0,)
+
       ),
     ));
 
@@ -556,9 +585,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _getTimetableOccurrenceWidget({int length = 1, int weekday, Subject subject, TimetableOccurrence timetableOccurrence, int numberOfClass}) {
 
-    double width = _timeSlotWidth / length;
+    double width = _timeSlotWidth / length - 3.5; // -3,5 to prevent from overflow
 
     List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence);
+
+    double paddingTop = _calculatePaddingTop(timetableOccurrence);
+    double paddingBottom = _calculatePaddingBottom(timetableOccurrence);
 
     return Column(
       children: [
@@ -576,7 +608,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
             width: width,
             color: _getTimeSlotColor(weekday),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
+             padding: EdgeInsets.only(left: LECTURE_PADDING, right: LECTURE_PADDING, top: paddingTop, bottom: paddingBottom ) ,
+
               child: Container(
                 height: heights[1] > 12 ? heights[1] : 12,
                 decoration: BoxDecoration(
