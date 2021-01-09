@@ -41,6 +41,11 @@ class APIConfig {
   static const String JOB_MARKET_NEW_JOBS = "/jobmarket/new";
 
   ///
+  /// Paths for feedback endpoint
+  ///
+  static const String FEEDBACK_PATH = "/feedback";
+
+  ///
   /// URL for canteen plan
   ///
   static const String OPEN_MENSA_API = "https://openmensa.org/api/v2/canteens";

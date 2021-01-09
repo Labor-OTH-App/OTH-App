@@ -1,7 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'dart:io';
 import 'package:image_picker/image_picker.dart';
+import 'dart:convert';
+import 'package:oth_app/services/base_service.dart';
+import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/helpers/http_helper.dart';
+
+
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -15,14 +20,18 @@ class FeedbackScreen extends StatefulWidget {
 class _FeedbackScreenState extends State<FeedbackScreen> {
   MediaQueryData queryData;
 
+  BaseService _baseService = BaseService();
+
   final _contactAddressController = TextEditingController();
   final _messageController = TextEditingController();
 
   static bool _catMissing = false; //initially text shall be normal
   static bool _msgEmpty = false;
 
-  static String _selectedCat = null;
+  static String _selectedCat;
   final categoryTypes = ['Bug', 'Feedback', 'Idee'];
+
+  List<PickedFile> selectedImages = [];
 
   @override
   void dispose() {
@@ -67,7 +76,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                         Padding(
                             padding: EdgeInsets.only(top: 6.0),
                             child: Row(children: <Widget>[
-                              _buildImageUploadButton(icon: null, onTap: _uploadImage),
+                              _buildImageUploadButton(onTap: _uploadImage),
+                              Padding(
+                                  padding: EdgeInsets.only(left: 6.0),
+                                  child: Text('${selectedImages.length}/3',
+                                      style: TextStyle(color: Colors.black54))),
                               Spacer(),
                               _buildSendButton(
                                   text: "Senden", onTap: _sendFeedback),
@@ -75,7 +88,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                       ]),
                     )))));
   }
-
 
   Widget _categoryDropDownButton() {
     return Container(
@@ -173,8 +185,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     );
   }
 
-  Widget _buildImageUploadButton(
-      {@required Icon icon, @required Function onTap}) {
+  Widget _buildImageUploadButton({@required Function onTap}) {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
@@ -204,22 +215,74 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     );
   }
 
-
   Future<void> _uploadImage() async {
     print('call upload image');
-    PickedFile selected = await ImagePicker().getImage(source: ImageSource.gallery);
-    //TODO: upload multiple images possible?
+    if (selectedImages.length < 3) {
+      PickedFile img =
+          await ImagePicker().getImage(source: ImageSource.gallery);
+      if(img != null){
+        selectedImages.add(img);
+        setState(() {});
+      }
+    } else {
+      _showImageMaximumDialog(context);
+    }
   }
 
-  void _sendFeedback() {
+  void _showImageMaximumDialog(BuildContext context) {
+    showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text("Maximale Anzahl an Bilder (3) bereits erreicht!"),
+            //content: Text(message),
+            actions: <Widget>[
+              FlatButton(
+                child: Text(
+                  'Ok',
+                  style: TextStyle(color: Theme.of(context).primaryColor),
+                ),
+                onPressed: () {
+                  Navigator.of(context, rootNavigator: true).pop();
+                },
+              ),
+            ],
+          );
+        });
+  }
+
+  void _sendFeedback() async {
     if (_selectedCat == null) {
-      print('empty cat');
       _catMissing = true;
     }
-    if (_messageController.text == '') {
-      print('message empty');
+    if (_messageController.text.isEmpty) {
       _msgEmpty = true;
     }
+    if(_msgEmpty || _catMissing) {
+      setState(() {});
+      return;
+    }
+
+    Map<String, dynamic> payload = {};
+
+    payload["category"] = _selectedCat;
+    payload["message"] = _messageController.text;
+    if (_contactAddressController.text.isNotEmpty) payload["contactAddress"] = _contactAddressController.text;
+
+    if(selectedImages.length > 0) {
+      List<String> imageStrings = [];
+      for(var img in selectedImages) {
+        var bytes = await img.readAsBytes();
+        String img64 = base64Encode(bytes);
+        imageStrings.add(img64);
+      }
+      payload['attachments'] = imageStrings;
+    }
+
+    final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
+
+    final response = await _baseService.post(
+        apiUrl + APIConfig.FEEDBACK_PATH, payload);
 
     setState(() {});
     print('send msg');
