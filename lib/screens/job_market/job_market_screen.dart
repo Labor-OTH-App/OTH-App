@@ -26,20 +26,19 @@ class JobMarketScreen extends StatefulWidget {
     return _JobMarketScreenState();
   }
 
-  static Future<void> _saveLastVisitedDate() async{
+  static Future<void> _saveLastVisitedDate() async {
     int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
     prefs.setInt('last_visited_job_market', timestamp);
   }
 
-  static Future<DateTime> getLastVisitedDate() async{
+  static Future<DateTime> getLastVisitedDate() async {
     final prefs = await SharedPreferences.getInstance();
-    if(prefs.containsKey('last_visited_job_market')){
+    if (prefs.containsKey('last_visited_job_market')) {
       int timestamp = prefs.getInt('last_visited_job_market');
       DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
       return dateTime;
-    }
-    else{
+    } else {
       return DateTime.utc(2000, 1, 1);
     }
   }
@@ -127,6 +126,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
 
+      if (state.jobItems.length == 0) {
+        return _getNoContent();
+      }
+
       return _getLoadedContent(state.jobItems);
     } else if (state is JobMarketFailed) {
       return _getErrorContent();
@@ -164,7 +167,16 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+      textAlign: TextAlign.center
+      ),
+    );
+  }
+
+  Widget _getNoContent() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text("Es wurden keine Jobs für den ausgewählten Filter gefunden."),
     );
   }
 
