@@ -3,12 +3,13 @@ import 'dart:convert';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart' as xml;
+import 'package:flutter/material.dart';
 
 class RssFeedHelpers {
 
   List<String> months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dez"];
 
-  Future<List<FeedItem>> getFeed(String rssFeedUrl) async {
+  Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
     var httpClient = new HttpClient();
     List<FeedItem> result = [];
     String error;
@@ -18,7 +19,7 @@ class RssFeedHelpers {
       if (response.statusCode == HttpStatus.ok) {
         String rawOut = await response.transform(utf8.decoder).join();
         Iterable xmlOut = xml.parse(rawOut).findAllElements('item');
-        xmlOut.map((node) => parseFeedItem(node)).forEach((a) => result.add(a));
+        xmlOut.map((node) => parseFeedItem(node, color)).forEach((a) => result.add(a));
       } else {
         error = 'Error getting URL:\nHttp status ${response.statusCode}';
       }
@@ -31,7 +32,7 @@ class RssFeedHelpers {
     return result;
   }
 
-  FeedItem parseFeedItem(xml.XmlElement xml) {
+  FeedItem parseFeedItem(xml.XmlElement xml, Color color) {
     String title = xml.findElements('title').single.text;
     String descriptiontext = xml.findElements('description').single.text;
 
@@ -56,6 +57,6 @@ class RssFeedHelpers {
     DateTime date = dateFormat.parse("$year-$month-$day $hour:$minute:$second");
     String description = "<p>" + descriptiontext + "</p>";
 
-    return new FeedItem(title, description, link, date, content);
+    return new FeedItem(title, description, link, date, content, color);
   }
 }

@@ -30,7 +30,9 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             return _getLoadingContent();
           } else if (state is NewsFeedLoaded) {
             for (Faculty f in state.faculties) {
-              _faculties.add(Faculty.fromJson(f.toMap()));
+               if (_faculties.singleWhere((element) => element.identifier == f.identifier, orElse: () => null) == null)  {
+                 _faculties.add(Faculty.fromJson(f.toMap()));
+                }
             }
             return FacultyList(faculties: _faculties);
           } else if (state is NewsFeedFailed) {
@@ -138,7 +140,7 @@ class _FacultyListState extends State<FacultyList> {
             );
           } else if (![""].contains(_faculties[index - 1].identifier)) {
             return CheckboxListTile(
-              activeColor: Theme.of(context).primaryColor,
+              activeColor: _faculties[index - 1].color != null ? _faculties[index - 1].color : Theme.of(context).primaryColor,
               value: _faculties[index - 1].selectedInFeed,
               onChanged: (changedValue) async {
                 setState(() {

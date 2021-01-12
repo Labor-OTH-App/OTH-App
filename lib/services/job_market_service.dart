@@ -15,14 +15,14 @@ class JobMarketService {
 
   Future<JobFilterOptions> getJobMarketInformation() async {
     try {
-      final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_INFO);
+      final response =
+          await _baseService.get(apiUrl + APIConfig.JOB_MARKET_INFO);
 
       JobFilterOptions filter;
 
       filter = JobFilterOptions.fromJson(response.data);
 
       return filter;
-
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -30,28 +30,38 @@ class JobMarketService {
     }
   }
 
-  Future<List<JobItem>> getJobs({String faculty : '', List<int> type, List<int> industry, String text : '', String country : '', String company : '', JobLocation location, DateTime since, int max = 20 }) async {
+  Future<List<JobItem>> getJobs(
+      {String faculty: '',
+      List<int> type,
+      List<int> industry,
+      String text: '',
+      String country: '',
+      String company: '',
+      JobLocation location,
+      DateTime since,
+      int max = 20}) async {
     try {
       Map<String, dynamic> payload = {"max": max};
 
       if (faculty.isNotEmpty) payload["faculty"] = faculty;
-      if (type != null ) payload["type"] = type;
-      if (industry != null) payload["industry"] = industry;
+      if (type != null && type.length > 0) payload["type"] = type;
+      if (industry != null && industry.length > 0)
+        payload["industry"] = industry;
       if (text.isNotEmpty) payload["text"] = text;
       if (country.isNotEmpty) payload["country"] = country;
       if (company.isNotEmpty) payload["company"] = company;
       if (location != null) payload["location"] = location.toMap();
       if (since != null) payload["since"] = dateFormat.format(since);
 
-
-      final response = await _baseService.post(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS, payload);
+      final response = await _baseService.post(
+          apiUrl + APIConfig.JOB_MARKET_LIST_JOBS, payload);
 
       List rawJobs = List.from(response.data);
 
-      List<JobItem> jobItems = rawJobs.map((job) => JobItem.fromJson(job)).toList();
+      List<JobItem> jobItems =
+          rawJobs.map((job) => JobItem.fromJson(job)).toList();
 
       return jobItems;
-
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -59,13 +69,12 @@ class JobMarketService {
     }
   }
 
-  Future<JobItemDetails> getJobById(int jobId) async
-  {
+  Future<JobItemDetails> getJobById(int jobId) async {
     try {
-      final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS + "/$jobId");
+      final response = await _baseService
+          .get(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS + "/$jobId");
 
       return JobItemDetails.fromJson(response.data);
-
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -75,11 +84,10 @@ class JobMarketService {
 
   Future<int> getNewJobs(DateTime since) async {
     try {
-      var queryParameters = {
-        "since": dateFormat.format(since)
-      };
+      var queryParameters = {"since": dateFormat.format(since)};
 
-      final response = await _baseService.get(apiUrl + APIConfig.JOB_MARKET_NEW_JOBS, query: queryParameters);
+      final response = await _baseService
+          .get(apiUrl + APIConfig.JOB_MARKET_NEW_JOBS, query: queryParameters);
 
       return response.data;
     } catch (error, stacktrace) {

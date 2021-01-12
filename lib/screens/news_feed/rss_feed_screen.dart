@@ -10,23 +10,43 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
+
   @override
-  _RssFeedScreenState createState() => _RssFeedScreenState();
+  _RssFeedScreenState createState() {
+    _saveLastVisitedDate();
+    return _RssFeedScreenState();
+  }
+
+  static Future<void> _saveLastVisitedDate() async {
+    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt('last_visited_news_feed', timestamp);
+  }
+
+  static Future<DateTime> getLastVisitedDate() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.containsKey('last_visited_news_feed')) {
+      int timestamp = prefs.getInt('last_visited_news_feed');
+      DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+      return dateTime;
+    } else {
+      return DateTime.utc(2000, 1, 1);
+    }
+  }
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
-
   Completer<void> _refreshCompleter;
 
   @override
   void initState() {
-    _refreshCompleter = Completer<void>();
-
     super.initState();
+    _refreshCompleter = Completer<void>();
   }
 
   Future _refresh() async {
@@ -36,6 +56,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    BlocProvider.of<NewsFeedBloc>(context).add(UpdateDateNewsFeed());
     return Scaffold(
       appBar: _appBarView(),
       body: new RefreshIndicator(
@@ -57,8 +78,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
                   context: context,
                   builder: (BuildContext ctx) {
                     return FacultyFilterDialog();
-                  }
-              );
+                  });
             },
           )
         ],
@@ -87,20 +107,25 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _getLoadingContent() {
-    return Center(child: LoadingIndicator(context).get(),);
+    return Center(
+      child: LoadingIndicator(context).get(),
+    );
   }
 
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center),
+      child: Text(
+          "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+          textAlign: TextAlign.center),
     );
   }
 
   Widget _getLoadedContent(List<FeedItem> feedItems) {
     return ListView.builder(
       itemCount: feedItems.length,
-      itemBuilder: (BuildContext context, int index) => FeedItemWidget(feedItems[index]),
+      itemBuilder: (BuildContext context, int index) =>
+          FeedItemWidget(feedItems[index]),
     );
   }
 }
