@@ -28,6 +28,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   static const START_TIMES = ["8:15", "10:00", "11:45", "13:45", "15:30", "17:15", "19:00"];
   static const END_TIMES = ["9:45", "11:30","13:30", "15:15", "17:00", "18:45", "20:30"];
   static const LECTURE_DURATION = Duration(hours: 1, minutes: 30);
+  static const LONG_LECTURE_DURATION = Duration(hours: 1, minutes: 45);
   static const TIME_SLOT_HEIGHT = 80.0;
   static const LONG_TIME_SLOT_HEIGHT = 103.0;
   static const BREAK_SLOT_HEIGHT = 4.0;
@@ -163,6 +164,18 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
     int startHour = int.parse((START_TIMES[currentLectureIndex].split(":").first));
     int startMinute = int.parse((START_TIMES[currentLectureIndex].split(":").last));
+    print(startMinute);
+    print(startHour);
+
+    if (startHour == 11 && startMinute == 45) {
+      return _calculateHeightsForLongSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
+    }
+    return _calculateHeightsForNormalSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
+  }
+
+  List<double> _calculateHeightsForNormalSlot(int currentLectureIndex, TimetableOccurrence timetableOccurrence, int startHour, int startMinute ) {
+    DateTime occurrenceStart = timetableOccurrence.startTime;
+    DateTime occurrenceEnd = timetableOccurrence.endTime;
     DateTime lectureStartTime = DateTime(occurrenceStart.year, occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
     DateTime lectureEndTime = lectureStartTime.add(LECTURE_DURATION);
 
@@ -179,6 +192,31 @@ class _TimetableScreenState extends State<TimetableScreen> {
       heights = [0.0, lectureHeight, TIME_SLOT_HEIGHT - lectureHeight];
     } else {
       heights = [0.0, TIME_SLOT_HEIGHT, 0.0];
+    }
+
+    // 0: heightBefore, 1: heightOfOccurrence, 2: heightAfter
+    return heights;
+  }
+
+  List<double> _calculateHeightsForLongSlot(int currentLectureIndex, TimetableOccurrence timetableOccurrence, int startHour, int startMinute ) {
+    DateTime occurrenceStart = timetableOccurrence.startTime;
+    DateTime occurrenceEnd = timetableOccurrence.endTime;
+    DateTime lectureStartTime = DateTime(occurrenceStart.year, occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
+    DateTime lectureEndTime = lectureStartTime.add(LONG_LECTURE_DURATION);
+
+    List<double> heights;
+    if(occurrenceStart.isAfter(lectureStartTime) && occurrenceEnd.isBefore(lectureEndTime)) {
+      double containerHeightBefore = (occurrenceStart.difference(lectureStartTime).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+      double containerHeightAfter = (lectureEndTime.difference(occurrenceEnd).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+      heights = [containerHeightBefore, LONG_TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter, containerHeightAfter];
+    } else if(occurrenceStart.isAfter(lectureStartTime)) {
+      double lectureHeight = (lectureEndTime.difference(occurrenceStart).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+      heights = [LONG_TIME_SLOT_HEIGHT - lectureHeight, lectureHeight, 0.0];
+    } else if(occurrenceEnd.isBefore(lectureEndTime)) {
+      double lectureHeight = (occurrenceEnd.difference(lectureStartTime).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+      heights = [0.0, lectureHeight, LONG_TIME_SLOT_HEIGHT - lectureHeight];
+    } else {
+      heights = [0.0, LONG_TIME_SLOT_HEIGHT, 0.0];
     }
 
     // 0: heightBefore, 1: heightOfOccurrence, 2: heightAfter
@@ -205,25 +243,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
       )
     );
   }
-
-  double _calculatePaddingTop(TimetableOccurrence timetableOccurrence) {
-    double paddingTop = 0.0;
-
-    if(timetableOccurrence.startTime.toString().contains("12:00")) {
-      paddingTop = 20.0;
-    }
-    return paddingTop;
-  }
-
-  double _calculatePaddingBottom(TimetableOccurrence timetableOccurrence) {
-    double paddingBottom = 0.0;
-
-    if(timetableOccurrence.endTime.toString().contains("13:15")) {
-      paddingBottom = 20.0;
-    }
-    return paddingBottom;
-  }
-
 
 
   @override
@@ -598,7 +617,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           onTap: _openAddingSubjectScreen,
           child: Container(
             width: width,
-            height: TIME_SLOT_HEIGHT - heights[0] > 13 ? heights[0] : 67,
+            height: LONG_TIME_SLOT_HEIGHT - heights[0] > 13 ? heights[0] : 67,
             color: _getTimeSlotColor(weekday),
           ),
         ),
@@ -608,7 +627,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
             width: width,
             color: _getTimeSlotColor(weekday),
             child: Padding(
-             padding: EdgeInsets.only(left: LECTURE_PADDING, right: LECTURE_PADDING, top: paddingTop, bottom: paddingBottom ) ,
+             padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
 
               child: Container(
                 height: heights[1] > 12 ? heights[1] : 12,
