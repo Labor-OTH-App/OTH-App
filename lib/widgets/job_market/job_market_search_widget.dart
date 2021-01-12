@@ -7,10 +7,12 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_event.dart';
+import 'package:oth_app/helpers/job_market/job_market_helper.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/widgets/multiselect_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -32,10 +34,17 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   bool _isExpanded = false;
   final _jobTitleController = TextEditingController();
   final _countryController = TextEditingController();
+  List<MultiSelectDialogItem<int>> multiItem = List();
+  Set<int> multiSelectedJobIndustryKey = Set();
+  List<JobIndustry> multiSelectedJobIndustriesValues = new List();
 
   JobFilterOptions jobFilterOptions;
   JobFilter selectedFilter = new JobFilter(
-      jobType: null, jobTitle: "", industry: null, country: "", faculty: null);
+      jobTypes: new List(),
+      jobTitle: "",
+      industries: new List(),
+      country: "",
+      faculty: null);
   JobFilter savedFilter;
 
   _JobMarketSearchWidgetState(this.jobFilterOptions, this.savedFilter);
@@ -44,14 +53,18 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   void initState() {
     setSelectedFilterToSavedFilter(savedFilter, jobFilterOptions);
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(
-      jobTitle: selectedFilter.jobTitle,
-      type: selectedFilter.jobType == null ? null : [selectedFilter.jobType.id],
+      jobTitle: selectedFilter.jobTitle == null ? "" : selectedFilter.jobTitle,
+      type: selectedFilter.jobTypes == null
+          ? null
+          : JobMarketHelper.jobTypeListToIdList(selectedFilter.jobTypes),
       faculty: selectedFilter.faculty == null
           ? ""
           : selectedFilter.faculty.identifier,
-      industry:
-          selectedFilter.industry == null ? null : [selectedFilter.industry.id],
-      country: selectedFilter.country,
+      industries: selectedFilter.industries == null
+          ? null
+          : JobMarketHelper.jobIndustryListToIdList(selectedFilter.industries),
+      //[selectedFilter.industries.id],
+      country: selectedFilter.country == null ? "" : selectedFilter.country,
     ));
     super.initState();
   }
@@ -213,16 +226,16 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             "Stichwort/Jobtitel", _jobTitleController),
                       ),
                       Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
-                          child: _jobTypeDropDownButton() // Anstellungsart
-                          ),
+                        padding: EdgeInsets.only(bottom: 8.0),
+                        child: _jobTypeDropDownButtonMulti(), // Anstellungsart
+                      ),
                       Padding(
                         padding: EdgeInsets.only(bottom: 8.0),
                         child: _facultyDropDownButton(), // Fakultät
                       ),
                       Padding(
                         padding: EdgeInsets.only(),
-                        child: _industryDropDownButton(), // Branche
+                        child: _industryDropDownButtonMulti(), // Branche
                       ),
                     ],
                   ),
@@ -247,7 +260,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               child: Padding(
                 padding: const EdgeInsets.only(top: 3.0),
                 child: ImageIcon(
-                  AssetImage("assets/icons/job_market/platzhalter-zuordnen.png"),
+                  AssetImage(
+                      "assets/icons/job_market/platzhalter-zuordnen.png"),
                   size: 24,
                 ),
               ),
@@ -314,15 +328,18 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 BlocProvider.of<JobMarketBloc>(context)
                                     .add(UpdateJobMarket(
                                   jobTitle: selectedFilter.jobTitle,
-                                  type: selectedFilter.jobType == null
+                                  type: selectedFilter.jobTypes == null
                                       ? null
-                                      : [selectedFilter.jobType.id],
+                                      : JobMarketHelper.jobTypeListToIdList(
+                                          selectedFilter.jobTypes),
                                   faculty: selectedFilter.faculty == null
                                       ? ""
                                       : selectedFilter.faculty.identifier,
-                                  industry: selectedFilter.industry == null
+                                  industries: selectedFilter.industries == null
                                       ? null
-                                      : [selectedFilter.industry.id],
+                                      : JobMarketHelper.jobIndustryListToIdList(
+                                          selectedFilter.industries),
+                                  //[selectedFilter.industries.id],
                                   country: selectedFilter.country,
                                 ));
 
@@ -389,7 +406,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _typeAheadFormFieldCountry() {
     return Container(
-      height: 32.0,
+      height: 30.0,
       decoration: _getBoxDecoration(),
       child: TypeAheadFormField(
         itemBuilder: (context, suggestion) {
@@ -403,6 +420,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           _countryController.text = suggestion;
         },
         textFieldConfiguration: TextFieldConfiguration(
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 15.0,
+          ),
           decoration: InputDecoration(
             contentPadding:
                 EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
@@ -418,65 +439,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   style: BorderStyle.none,
                 )),
           ),
-          /*decoration: _getInputDecoration("Professor"),
-        onChanged: (text) {
-          widget.onChanged(text);
-        },
-        */
           controller: _countryController,
-          //focusNode: _professorFocus,
           textInputAction: TextInputAction.next,
-          /*onSubmitted: (_) {
-          _changeFieldFocus(context, _professorFocus, _informationFocus);
-        },
-        */
-        ),
-        //validator: _validateProfessorAndColor,
-      ),
-    );
-  }
-
-  Widget _jobTypeDropDownButton() {
-    return Container(
-      height: 30,
-      decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: const BorderRadius.all(Radius.circular(8))),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<JobType>(
-            underline: null,
-            value: selectedFilter.jobType,
-            onChanged: (JobType value) {
-              setState(() {
-                selectedFilter.jobType = value;
-              });
-            },
-            hint: Text(
-              "Anstellungsart",
-              style: TextStyle(
-                fontSize: 15.0,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-            icon: Icon(
-              Icons.expand_more,
-              color: Colors.black,
-            ),
-            iconSize: 28,
-            isExpanded: true,
-            items: jobFilterOptions.jobTypes.map((JobType item) {
-              return DropdownMenuItem<JobType>(
-                value: item,
-                child: Text(
-                  item.identifier,
-                  style: TextStyle(color: Colors.black),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              );
-            }).toList(),
-          ),
         ),
       ),
     );
@@ -517,7 +481,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 value: item,
                 child: Text(
                   item.name,
-                  style: TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.black, fontSize: 15.0),
                   overflow: TextOverflow.ellipsis,
                 ),
               );
@@ -528,58 +492,117 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     );
   }
 
-  Widget _industryDropDownButton() {
-    return Container(
-      height: 30,
-      decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: const BorderRadius.all(Radius.circular(8))),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<JobIndustry>(
-            underline: null,
-            value: selectedFilter.industry,
-            onChanged: (JobIndustry value) {
-              setState(() {
-                selectedFilter.industry = value;
-              });
-            },
-            hint: Text(
-              "Branche",
-              style: TextStyle(
-                fontSize: 15.0,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-            icon: Icon(
-              Icons.expand_more,
-              color: Colors.black,
-            ),
-            iconSize: 28,
-            isExpanded: true,
-            items: jobFilterOptions.industries.map((JobIndustry item) {
-              return DropdownMenuItem<JobIndustry>(
-                value: item,
-                child: Text(
-                  item.identifier,
-                  style: TextStyle(color: Colors.black),
-                  overflow: TextOverflow.ellipsis,
+  Widget _industryDropDownButtonMulti() {
+    return GestureDetector(
+        onTap: () {
+          _showMultiSelect(context, jobFilterOptions.industries, "Branche");
+        },
+        child: Container(
+            height: 30,
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: const BorderRadius.all(Radius.circular(8))),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: selectedFilter.industries.length > 0
+                        ? Text(
+                            selectedFilter.industries.length > 1
+                                ? selectedFilter.industries
+                                        .sublist(0, 2)
+                                        .map((industry) => industry.identifier)
+                                        .join(", ") +
+                                    "..."
+                                : selectedFilter.industries[0].identifier,
+                            textAlign: TextAlign.left,
+                            style:
+                                TextStyle(fontSize: 15.0, color: Colors.black),
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        : Text(
+                            "Branche",
+                            style: TextStyle(
+                              color: Colors.black54,
+                              fontSize: 15.0,
+                            ),
+                            textAlign: TextAlign.left,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                  ),
                 ),
-              );
-            }).toList(),
-          ),
-        ),
-      ),
-    );
+                Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: Icon(Icons.keyboard_arrow_down,
+                      size: 28, color: Colors.black),
+                ),
+              ],
+            )));
+  }
+
+  Widget _jobTypeDropDownButtonMulti() {
+    return GestureDetector(
+        onTap: () {
+          _showMultiSelectJobTypes(
+              context, jobFilterOptions.jobTypes, "Anstellungsart");
+        },
+        child: Container(
+            height: 30,
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: const BorderRadius.all(Radius.circular(8))),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: selectedFilter.jobTypes.length > 0
+                        ? Text(
+                            selectedFilter.jobTypes.length > 1
+                                ? selectedFilter.jobTypes
+                                        .sublist(0, 2)
+                                        .map((jobType) => jobType.identifier)
+                                        .join(", ") +
+                                    "..."
+                                : selectedFilter.jobTypes[0].identifier,
+                            textAlign: TextAlign.left,
+                            style: TextStyle(
+                              fontSize: 15.0,
+                              color: Colors.black,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        : Text(
+                            "Anstellungsart",
+                            style: TextStyle(
+                              color: Colors.black54,
+                              fontSize: 15.0,
+                            ),
+                            textAlign: TextAlign.left,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: Icon(Icons.keyboard_arrow_down,
+                      size: 28, color: Colors.black),
+                ),
+              ],
+            )));
   }
 
   _resetFilter() {
     setState(() {
       selectedFilter = new JobFilter(
         jobTitle: "",
-        industry: null,
-        jobType: null,
+        industries: new List(),
+        jobTypes: new List(),
         country: "",
         faculty: null,
       );
@@ -597,37 +620,41 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       JobFilter savedFilter, JobFilterOptions filterOptions) {
     // set JobTitle
     _jobTitleController.text = savedFilter.jobTitle;
+    selectedFilter.jobTitle = savedFilter.jobTitle;
 
     // set Country
     _countryController.text = savedFilter.country;
+    selectedFilter.country = savedFilter.country;
 
     // set JobType
-    if (savedFilter != null) {
-      if (savedFilter.jobType != null) {
-        for (int i = 0; i < filterOptions.jobTypes.length; i++) {
-          if (savedFilter.jobType.id == filterOptions.jobTypes[i].id) {
-            selectedFilter.jobType = filterOptions.jobTypes[i];
+    if (savedFilter.jobTypes != null) {
+      for (int i = 0; i < filterOptions.jobTypes.length; i++) {
+        for (int k = 0; k < savedFilter.jobTypes.length; k++) {
+          if (savedFilter.jobTypes[k].id == filterOptions.jobTypes[i].id) {
+            selectedFilter.jobTypes.add(filterOptions.jobTypes[i]);
             break;
           }
         }
       }
+    }
 
-      // set Faculty
-      if (savedFilter.faculty != null) {
-        for (int i = 0; i < filterOptions.faculties.length; i++) {
-          if (savedFilter.faculty.identifier.toLowerCase() ==
-              filterOptions.faculties[i].identifier.toLowerCase()) {
-            selectedFilter.faculty = filterOptions.faculties[i];
-            break;
-          }
+    // set Faculty
+    if (savedFilter.faculty != null) {
+      for (int i = 0; i < filterOptions.faculties.length; i++) {
+        if (savedFilter.faculty.identifier.toLowerCase() ==
+            filterOptions.faculties[i].identifier.toLowerCase()) {
+          selectedFilter.faculty = filterOptions.faculties[i];
+          break;
         }
       }
+    }
 
-      // set Industry
-      if (savedFilter.industry != null) {
-        for (int i = 0; i < filterOptions.industries.length; i++) {
-          if (savedFilter.industry.id == filterOptions.industries[i].id) {
-            selectedFilter.industry = filterOptions.industries[i];
+    // set Industry
+    if (savedFilter.industries != null) {
+      for (int i = 0; i < filterOptions.industries.length; i++) {
+        for (int k = 0; k < savedFilter.industries.length; k++) {
+          if (savedFilter.industries[k].id == filterOptions.industries[i].id) {
+            selectedFilter.industries.add(filterOptions.industries[i]);
             break;
           }
         }
@@ -661,5 +688,116 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     return BoxDecoration(
         color: Colors.white,
         borderRadius: const BorderRadius.all(Radius.circular(8.0)));
+  }
+
+  void _showMultiSelect(BuildContext context,
+      List<JobIndustry> multiSelectItems, String title) async {
+    multiItem = [];
+    populateMultiSelect(multiSelectItems);
+    final items = multiItem;
+
+    final selectedValues = await showDialog<Set<int>>(
+      context: context,
+      builder: (BuildContext context) {
+        return MultiSelectDialog(
+          items: items,
+          initialSelectedValues: JobMarketHelper.jobIndustryListToKeyList(
+                  selectedFilter.industries, jobFilterOptions.industries)
+              .toSet(),
+          title: title,
+        );
+      },
+    );
+
+    if (selectedValues == null) {
+      // cancel button in multiSelectDialog was clicked
+      return;
+    }
+    if (selectedValues.isNotEmpty) {
+      setState(() {
+        getValueFromKey(selectedValues, jobFilterOptions.industries);
+      });
+    } else {
+      if (selectedValues.length == 0 && selectedFilter.industries.length > 0) {
+        setState(() {
+          selectedFilter.industries = new List();
+        });
+      }
+    }
+  }
+
+  void populateMultiSelect(List<JobIndustry> multiSelectItems) {
+    for (int v = 0; v < multiSelectItems.length; v++) {
+      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].identifier));
+    }
+  }
+
+  List<JobIndustry> getValueFromKey(
+      Set selection, List<JobIndustry> industries) {
+    List<JobIndustry> selectedMultiList = new List();
+    selectedFilter.industries = new List();
+
+    if (selection != null) {
+      for (int x in selection.toList()) {
+        selectedMultiList.add(industries[x]);
+        selectedFilter.industries.add(industries[x]);
+      }
+    }
+    return selectedMultiList;
+  }
+
+  void _showMultiSelectJobTypes(BuildContext context,
+      List<JobType> multiSelectItems, String title) async {
+    multiItem = [];
+    populateMultiSelectJobTypes(multiSelectItems);
+    final items = multiItem;
+
+    final selectedValues = await showDialog<Set<int>>(
+      context: context,
+      builder: (BuildContext context) {
+        return MultiSelectDialog(
+          items: items,
+          initialSelectedValues: JobMarketHelper.jobTypeListToKeyList(
+                  selectedFilter.jobTypes, jobFilterOptions.jobTypes)
+              .toSet(),
+          title: title,
+        );
+      },
+    );
+
+    if (selectedValues == null) {
+      // cancel button in multiSelectDialog was clicked
+      return;
+    }
+    if (selectedValues.isNotEmpty) {
+      setState(() {
+        getValueFromKeyJobTypes(selectedValues, jobFilterOptions.jobTypes);
+      });
+    } else {
+      if (selectedValues.length == 0 && selectedFilter.jobTypes.length > 0) {
+        setState(() {
+          selectedFilter.jobTypes = new List();
+        });
+      }
+    }
+  }
+
+  void populateMultiSelectJobTypes(List<JobType> multiSelectItems) {
+    for (int v = 0; v < multiSelectItems.length; v++) {
+      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].identifier));
+    }
+  }
+
+  List<JobType> getValueFromKeyJobTypes(Set selection, List<JobType> jobTypes) {
+    List<JobType> selectedMultiList = new List();
+    selectedFilter.jobTypes = new List();
+
+    if (selection != null) {
+      for (int x in selection.toList()) {
+        selectedMultiList.add(jobTypes[x]);
+        selectedFilter.jobTypes.add(jobTypes[x]);
+      }
+    }
+    return selectedMultiList;
   }
 }

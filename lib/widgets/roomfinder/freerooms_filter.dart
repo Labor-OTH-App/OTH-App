@@ -6,7 +6,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
-import 'package:oth_app/widgets/roomfinder/multiselect_dialog.dart';
+import 'package:oth_app/widgets/multiselect_dialog.dart';
 
 
 class FreeRoomsFilter extends StatefulWidget {
@@ -180,7 +180,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       },
     );
 
-    if (selectedValues.isNotEmpty) {
+    if(selectedValues == null){
+      return;
+    } else if (selectedValues.isNotEmpty) {
       multiSelectedEqKey = selectedValues;
       setState(() {
         multiSelectedEqValues =
@@ -212,7 +214,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       },
     );
 
-    if (selectedValues.isNotEmpty) {
+    if(selectedValues == null){
+      return;
+    } else if (selectedValues.isNotEmpty) {
       multiSelectedRoomTypeKey = selectedValues;
       setState(() {
         multiSelectedRoomTypeValues = getMultiSelectRTValueFromKey(

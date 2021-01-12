@@ -5,7 +5,9 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
@@ -28,6 +30,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
@@ -113,6 +116,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
+        BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
       ],
       child: MaterialApp(
         title: "OTH APP",
@@ -221,12 +225,75 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  Widget _buildNotificationBadge(String name)
+  {
+    bool visible = (name == 'NEUIGKEITEN') || (name == 'JOBBÖRSE');
+
+    if(name == 'JOBBÖRSE'){
+      return BlocBuilder<JobMarketBloc, JobMarketState>(
+          bloc: BlocProvider.of<JobMarketBloc>(context),
+          builder: (BuildContext context, JobMarketState state) {
+            var notificationCount = 0;
+            if(state is JobMarketLoaded) {
+              notificationCount = state.newItemCount;
+            }
+            return _buildNotificationIcon(notificationCount, visible);
+          });
+    }
+    else if(name == 'NEUIGKEITEN') {
+      return BlocBuilder<NewsFeedBloc, NewsFeedState>(
+          bloc: BlocProvider.of<NewsFeedBloc>(context),
+          builder: (BuildContext context, NewsFeedState state) {
+            var notificationCount = 0;
+            if(state is NewsFeedLoaded) {
+              notificationCount = state.newItemCount;
+            }
+            return _buildNotificationIcon(notificationCount, visible);
+          });
+    }
+    else{
+      return Visibility(visible:false, child: Container());
+    }
+  }
+
+  Widget _buildNotificationIcon(int notificationCount, bool visible) {
+    return Visibility(
+        visible: notificationCount > 0 && visible,
+        child: Positioned(
+          right: 0,
+          child: Container(
+            padding: EdgeInsets.all(3),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                //borderRadius: BorderRadius.circular(10),
+                color: Colors.deepOrange
+            ),
+            constraints: BoxConstraints(
+              minWidth: 20,
+              minHeight: 20,
+            ),
+            child: Align(
+                alignment: Alignment.center,
+                child: Text(
+                  '$notificationCount',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 13,
+                  ),
+                  // textAlign: TextAlign.center,
+                )),
+          ),
+        )
+    );
+  }
+
   Widget _buildNavButton(String iconPath, String text, Function onPressed) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
         children: <Widget>[
-          Container(
+          Stack(children:<Widget>[
+            Container(
             margin: EdgeInsets.only(bottom: 5),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
@@ -247,6 +314,9 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: ImageIcon(AssetImage(iconPath)),
               onPressed: onPressed,
             ),
+          ),
+          _buildNotificationBadge(text)
+          ]
           ),
           Card(
             elevation: 4,
@@ -332,6 +402,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   floatingActionButton: FloatingActionButton(
+                    heroTag: 'tag1',
                     child: Icon(
                       Icons.settings,
                       size: 35,

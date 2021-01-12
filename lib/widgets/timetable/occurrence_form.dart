@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/university_room/room_bloc.dart';
+import 'package:oth_app/blocs/university_room/room_state.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
+import 'package:oth_app/models/university_room/university_room.dart';
 import 'package:oth_app/widgets/timetable/dialogs/day_selection_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/repetition_selection_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
@@ -43,6 +48,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   bool _error = false;
   DateTime _startTime;
   DateTime _endTime;
+  List<UniversityRoom> _rooms = [];
+  TextEditingController _roomController;
 
   @override
   void initState() {
@@ -62,6 +69,17 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     _endTimeController = TextEditingController(text: _newOccurrence() ? null : DateFormat("HH:mm").format(_endTime));
     _endTimeController.addListener(() => widget.onChanged(""));
     _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
+    _roomController = TextEditingController(text: _newOccurrence() ? null : _occurrence.room);
+  }
+
+  List<UniversityRoom> _getRoomSuggestions(String query) {
+    List<UniversityRoom> rooms = [];
+    for(UniversityRoom r in _rooms) {
+      if(r.name.toLowerCase().contains(query.toLowerCase()) || r.longName.toLowerCase().contains(query.toLowerCase()))
+        rooms.add(r);
+    }
+    rooms.sort((lecture1, lecture2) => lecture1.name.compareTo(lecture2.name));
+    return rooms;
   }
 
   InputDecoration _getInputDecoration(String hintText, {bool dropdown = false}) {
@@ -425,13 +443,61 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       width: (MediaQuery.of(context).size.width - 62) / 3,
       height: TEXT_FIELD_HEIGHT,
       decoration: _getBoxDecoration(),
-      child: TextFormField(
-        decoration: _getInputDecoration("Raum"),
-        initialValue: _newOccurrence() ? null : _occurrence.room,
-        validator: _occurrenceDeleted ? _validateNull : _validateRoom,
-        onChanged: widget.onChanged,
-        onSaved: _occurrenceDeleted ? null : _saveRoom,
+      child: BlocBuilder<RoomBloc, RoomState>(
+          bloc: BlocProvider.of<RoomBloc>(context),
+          builder: (BuildContext context, RoomState state) {
+            if(state is RoomLoaded) {
+              _rooms = state.rooms;
+              return _buildTypeAheadFormField();
+            }
+            return _buildDefaultTextFormField();
+          }
       ),
+    );
+  }
+
+  Widget _buildTypeAheadFormField() {
+    return TypeAheadFormField<UniversityRoom>(
+      itemBuilder: (context, suggestion) {
+        return ListTile(
+          title: Text(suggestion.name),
+        );
+      },
+      suggestionsCallback: _getRoomSuggestions,
+      noItemsFoundBuilder: _getNoItemsFoundWidget,
+      onSuggestionSelected: (suggestion) {
+        _roomController.text = suggestion.name;
+      },
+      textFieldConfiguration: TextFieldConfiguration(
+        decoration: _getInputDecoration("Raum"),
+        onChanged: (text) {
+          widget.onChanged(text);
+        },
+        controller: _roomController,
+      ),
+      validator: _occurrenceDeleted ? _validateNull : _validateRoom,
+      onSaved: _occurrenceDeleted ? null : _saveRoom,
+    );
+  }
+
+  Widget _getNoItemsFoundWidget(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Text(
+        "Keine Vorschläge gefunden...",
+        style: TextStyle(
+            color: Theme.of(context).disabledColor, fontSize: 16.0),
+      ),
+    );
+  }
+
+  Widget _buildDefaultTextFormField() {
+    return TextFormField(
+      decoration: _getInputDecoration("Raum"),
+      initialValue: _newOccurrence() ? null : _occurrence.room,
+      validator: _occurrenceDeleted ? _validateNull : _validateRoom,
+      onChanged: widget.onChanged,
+      onSaved: _occurrenceDeleted ? null : _saveRoom,
     );
   }
 

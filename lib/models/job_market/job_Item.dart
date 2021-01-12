@@ -20,7 +20,9 @@ class JobItem {
     this.company = data["company"];
     this.country = data["country"];
     this.isFavorite = data["isFavorite"] == null ? false : data["isFavorite"];
-    this.refreshDate = data["refreshDate"] == null ? null : DateTime.parse(data["refreshDate"]);
+    this.refreshDate = data["refreshDate"] == null
+        ? null
+        : DateTime.parse(data["refreshDate"]);
   }
 
   Map<String, dynamic> toMap() => {
@@ -30,7 +32,7 @@ class JobItem {
         "url": url,
         "company": company,
         "country": country,
-        "refreshDate" : refreshDate == null ? null : refreshDate.toString(),
+        "refreshDate": refreshDate == null ? null : refreshDate.toString(),
         "isFavorite": isFavorite == null ? false : isFavorite,
       };
 }

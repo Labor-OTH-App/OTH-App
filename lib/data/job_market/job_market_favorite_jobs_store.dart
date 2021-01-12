@@ -7,14 +7,15 @@ class JobMarketFavoriteJobsStore {
   static const NAME = "job_market_favorite_job_store";
 
   static final instance = JobMarketFavoriteJobsStore._();
+
   JobMarketFavoriteJobsStore._();
 
   final _favoriteJobStore = intMapStoreFactory.store(NAME);
+
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   factory JobMarketFavoriteJobsStore() => _singleton;
   static final _singleton = JobMarketFavoriteJobsStore._();
-
 
   Future insert(List<JobItem> favoriteJobItems) async {
     for (JobItem jobItem in favoriteJobItems) {
@@ -27,7 +28,7 @@ class JobMarketFavoriteJobsStore {
     await db.transaction((txn) async {
       await _favoriteJobStore.delete(txn);
 
-      for (JobItem jobItem in favoriteJobItems){
+      for (JobItem jobItem in favoriteJobItems) {
         await _favoriteJobStore.add(txn, jobItem.toMap());
       }
     });
@@ -35,10 +36,7 @@ class JobMarketFavoriteJobsStore {
 
   Future delete(JobItem favoriteJobItem) async {
     final finder = Finder(filter: Filter.matches('url', favoriteJobItem.url));
-    await _favoriteJobStore.delete(
-        await _db,
-        finder: finder
-    );
+    await _favoriteJobStore.delete(await _db, finder: finder);
   }
 
   Future deleteAll() async {
@@ -55,11 +53,9 @@ class JobMarketFavoriteJobsStore {
   }
 
   Future updateFavoriteJob(JobItem favoriteJobItem) async {
-    final finder = Finder(filter: Filter.matches('id', favoriteJobItem.id.toString()));
-    await _favoriteJobStore.update(
-        await _db,
-        favoriteJobItem.toMap(),
-        finder: finder
-    );
+    final finder =
+        Finder(filter: Filter.matches('id', favoriteJobItem.id.toString()));
+    await _favoriteJobStore.update(await _db, favoriteJobItem.toMap(),
+        finder: finder);
   }
 }

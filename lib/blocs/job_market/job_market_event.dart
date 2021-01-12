@@ -14,7 +14,7 @@ class InitJobMarket extends JobMarketEvent {}
 class UpdateJobMarket extends JobMarketEvent {
   final String faculty;
   final List<int> type;
-  final List<int> industry;
+  final List<int> industries;
   final String jobTitle;
   final String country;
   final String company;
@@ -26,7 +26,7 @@ class UpdateJobMarket extends JobMarketEvent {
   UpdateJobMarket(
       {this.faculty: '',
       this.type,
-      this.industry,
+      this.industries,
       this.jobTitle: '',
       this.country: '',
       this.company: '',
