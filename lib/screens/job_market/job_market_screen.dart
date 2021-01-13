@@ -168,15 +168,17 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       padding: const EdgeInsets.all(16),
       child: Text(
           "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
-      textAlign: TextAlign.center
-      ),
+          textAlign: TextAlign.center),
     );
   }
 
   Widget _getNoContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Es wurden keine Jobs für den ausgewählten Filter gefunden."),
+      child: Text(
+        "Es wurden keine Jobs für den ausgewählten Filter gefunden.",
+        textAlign: TextAlign.center,
+      ),
     );
   }
 
