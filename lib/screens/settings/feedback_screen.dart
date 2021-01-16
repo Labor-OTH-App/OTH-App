@@ -6,8 +6,6 @@ import 'package:oth_app/services/base_service.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/helpers/http_helper.dart';
 
-
-
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
 
@@ -42,7 +40,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print('build - cat missing $_catMissing');
     return Scaffold(
         appBar: AppBar(
           title: Text("Feedback"),
@@ -216,11 +213,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   Future<void> _uploadImage() async {
-    print('call upload image');
     if (selectedImages.length < 3) {
       PickedFile img =
           await ImagePicker().getImage(source: ImageSource.gallery);
-      if(img != null){
+      if (img != null) {
         selectedImages.add(img);
         setState(() {});
       }
@@ -234,7 +230,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text("Maximale Anzahl an Bilder (3) bereits erreicht!"),
+            title: Text("Maximale Anzahl an Bilder bereits erreicht!"),
             //content: Text(message),
             actions: <Widget>[
               FlatButton(
@@ -258,7 +254,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     if (_messageController.text.isEmpty) {
       _msgEmpty = true;
     }
-    if(_msgEmpty || _catMissing) {
+    if (_msgEmpty || _catMissing) {
       setState(() {});
       return;
     }
@@ -267,11 +263,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
     payload["category"] = _selectedCat;
     payload["message"] = _messageController.text;
-    if (_contactAddressController.text.isNotEmpty) payload["contactAddress"] = _contactAddressController.text;
+    if (_contactAddressController.text.isNotEmpty)
+      payload["contactAddress"] = _contactAddressController.text;
 
-    if(selectedImages.length > 0) {
+    if (selectedImages.length > 0) {
       List<String> imageStrings = [];
-      for(var img in selectedImages) {
+      for (var img in selectedImages) {
         var bytes = await img.readAsBytes();
         String img64 = base64Encode(bytes);
         imageStrings.add(img64);
@@ -281,10 +278,16 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
     final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
 
-    final response = await _baseService.post(
-        apiUrl + APIConfig.FEEDBACK_PATH, payload);
+    final response =
+        await _baseService.post(apiUrl + APIConfig.FEEDBACK_PATH, payload);
 
+    //reset screen
+    selectedImages.clear();
+    _catMissing = false;
+    _msgEmpty = false;
+    _selectedCat = null;
+    _contactAddressController.clear();
+    _messageController.clear();
     setState(() {});
-    print('send msg');
   }
 }
