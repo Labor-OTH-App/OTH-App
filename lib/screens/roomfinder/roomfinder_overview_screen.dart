@@ -218,7 +218,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
                 style: TextStyle(color: Theme.of(context).primaryColor),
               ),
               onPressed: () {
-               Navigator.of(context).pushNamed(HomeScreen.routeName);
+                Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
               },
             ),
             FlatButton(
