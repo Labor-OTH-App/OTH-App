@@ -170,7 +170,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   void _openOrganizerPopUp() {
-    _setOrganizerDescription();
     showDialog(
         context: context,
         builder: (context) {
@@ -326,7 +325,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 padding: EdgeInsets.only(left:15),
                                 child: Text(
 
-                                  'Kategorie',
+                                  'Kategorie:',
                                   style: Theme.of(context)
                                       .textTheme
                                       .subtitle1

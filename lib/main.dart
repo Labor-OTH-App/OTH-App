@@ -7,6 +7,7 @@ import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
+import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
@@ -116,6 +117,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
+        BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
       ],
       child: MaterialApp(
         title: "OTH APP",

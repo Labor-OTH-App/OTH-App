@@ -79,6 +79,18 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         print(stacktrace);
       }
     }
+    else if(event is UpdateDateNewsFeed) {
+      try {
+        List<Faculty> tmpFaculties = state.myFaculties;
+        List<FeedItem> tmpItems = state.myItems;
+        int newItemCount = _calcNewItemCount(tmpItems, lastDate);
+        yield NewsFeedLoading();
+        yield NewsFeedLoaded(tmpFaculties, tmpItems, newItemCount);
+      } catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
+    }
   }
 
   Future<List<FeedItem>> _loadFeedItems(List<Faculty> faculties) async {
