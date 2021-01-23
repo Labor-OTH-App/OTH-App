@@ -33,8 +33,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   final categoryTypes = ['Bug', 'Feedback', 'Idee'];
 
   List<Uint8List> selectedImages = [];
-  AssetImage emptyImg = AssetImage("assets/icons/job_market/aktentasche-arbeiten.png");
-
+  AssetImage emptyImg =
+      AssetImage("assets/icons/job_market/aktentasche-arbeiten.png");
 
   @override
   void dispose() {
@@ -44,7 +44,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
           title: Text("Feedback"),
@@ -83,20 +83,17 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                   img: selectedImages.length >= 1
                                       ? MemoryImage(selectedImages.elementAt(0))
                                       : emptyImg,
-                                  onTap: null,
-                                  onLongPress: null),
+                                  iImg: 0),
                               _buildSelectedImageButton(
                                   img: selectedImages.length >= 2
                                       ? MemoryImage(selectedImages.elementAt(1))
                                       : emptyImg,
-                                  onTap: null,
-                                  onLongPress: null),
+                                  iImg: 1),
                               _buildSelectedImageButton(
                                   img: selectedImages.length == 3
                                       ? MemoryImage(selectedImages.elementAt(2))
                                       : emptyImg,
-                                  onTap: null,
-                                  onLongPress: null),
+                                  iImg: 2),
                               Padding(
                                   padding: EdgeInsets.only(left: 6.0),
                                   child: Text('${selectedImages.length}/3',
@@ -218,17 +215,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   Widget _buildSelectedImageButton(
-      {@required ImageProvider img,
-      @required Function onTap,
-      @required Function onLongPress}) {
+      {@required ImageProvider img, @required int iImg}) {
     return GestureDetector(
-      onTap: () => onTap(),
-      onLongPress: _showPopupMenu,
+      onTap: null,
+      onLongPress: () => [_showImageDeleteDialog(context, iImg)],
       child: Container(
-        width: 50,
-        height: 50,
-        child: CircleAvatar(radius: 50, backgroundImage: img)
-      ),
+          width: 50,
+          height: 50,
+          child: CircleAvatar(radius: 50, backgroundImage: img)),
     );
   }
 
@@ -285,21 +279,53 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         });
   }
 
-  void _showPopupMenu() async {
-    final RenderBox renderBoxRed = context.findRenderObject();
-    final sizeRed = renderBoxRed.size;
-    print('size red ' + sizeRed.toString());
-    await showMenu(
-      context: context,
-      position: RelativeRect.fromLTRB(10,10,10,10),//TODO: get tap position
-      items: [
-        PopupMenuItem<String>(
-            child: const Text('Delete'), value: 'Delete'),
-        PopupMenuItem<String>(
-            child: const Text('Cancel'), value: 'Cancel'),
-      ],
-      elevation: 8.0,
-    );
+  void _showImageDeleteDialog(BuildContext context, int iImg) {
+    showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          if (selectedImages.length <= iImg) {
+            return AlertDialog(title: Text("Hier noch kein Bild hochgeladen!"),
+                //content: Text(message),
+                actions: <Widget>[
+                  FlatButton(
+                    child: Text(
+                      'Ok',
+                      style: TextStyle(color: Theme.of(context).primaryColor),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                    },
+                  )
+                ]);
+          } else {
+            return AlertDialog(
+              title: Text("Dieses Bild wirklich löschen?"),
+              //content: Text(message),
+              actions: <Widget>[
+                FlatButton(
+                  child: Text(
+                    'Ok',
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  ),
+                  onPressed: () {
+                    selectedImages.removeAt(iImg);
+                    setState(() {});
+                    Navigator.of(context, rootNavigator: true).pop();
+                  },
+                ),
+                FlatButton(
+                  child: Text(
+                    'Cancel',
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context, rootNavigator: true).pop();
+                  },
+                ),
+              ],
+            );
+          }
+        });
   }
 
   void _sendFeedback() async {
