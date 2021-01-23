@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
 import 'package:oth_app/services/base_service.dart';
@@ -29,7 +32,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   static String _selectedCat;
   final categoryTypes = ['Bug', 'Feedback', 'Idee'];
 
-  List<PickedFile> selectedImages = [];
+  List<Uint8List> selectedImages = [];
+  AssetImage emptyImg = AssetImage("assets/icons/job_market/aktentasche-arbeiten.png");
+
 
   @override
   void dispose() {
@@ -39,7 +44,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context){
     return Scaffold(
         appBar: AppBar(
           title: Text("Feedback"),
@@ -74,6 +79,24 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                             padding: EdgeInsets.only(top: 6.0),
                             child: Row(children: <Widget>[
                               _buildImageUploadButton(onTap: _uploadImage),
+                              _buildSelectedImageButton(
+                                  img: selectedImages.length >= 1
+                                      ? MemoryImage(selectedImages.elementAt(0))
+                                      : emptyImg,
+                                  onTap: null,
+                                  onLongPress: null),
+                              _buildSelectedImageButton(
+                                  img: selectedImages.length >= 2
+                                      ? MemoryImage(selectedImages.elementAt(1))
+                                      : emptyImg,
+                                  onTap: null,
+                                  onLongPress: null),
+                              _buildSelectedImageButton(
+                                  img: selectedImages.length == 3
+                                      ? MemoryImage(selectedImages.elementAt(2))
+                                      : emptyImg,
+                                  onTap: null,
+                                  onLongPress: null),
                               Padding(
                                   padding: EdgeInsets.only(left: 6.0),
                                   child: Text('${selectedImages.length}/3',
@@ -186,10 +209,25 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
-        width: 30,
-        height: 30,
+        width: 50,
+        height: 50,
         decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
-        child: Icon(Icons.upload_file, size: 20, color: Colors.white),
+        child: Icon(Icons.upload_file, size: 40, color: Colors.white),
+      ),
+    );
+  }
+
+  Widget _buildSelectedImageButton(
+      {@required ImageProvider img,
+      @required Function onTap,
+      @required Function onLongPress}) {
+    return GestureDetector(
+      onTap: () => onTap(),
+      onLongPress: _showPopupMenu,
+      child: Container(
+        width: 50,
+        height: 50,
+        child: CircleAvatar(radius: 50, backgroundImage: img)
       ),
     );
   }
@@ -217,7 +255,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       PickedFile img =
           await ImagePicker().getImage(source: ImageSource.gallery);
       if (img != null) {
-        selectedImages.add(img);
+        selectedImages.add(await img.readAsBytes());
         setState(() {});
       }
     } else {
@@ -247,6 +285,23 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         });
   }
 
+  void _showPopupMenu() async {
+    final RenderBox renderBoxRed = context.findRenderObject();
+    final sizeRed = renderBoxRed.size;
+    print('size red ' + sizeRed.toString());
+    await showMenu(
+      context: context,
+      position: RelativeRect.fromLTRB(10,10,10,10),//TODO: get tap position
+      items: [
+        PopupMenuItem<String>(
+            child: const Text('Delete'), value: 'Delete'),
+        PopupMenuItem<String>(
+            child: const Text('Cancel'), value: 'Cancel'),
+      ],
+      elevation: 8.0,
+    );
+  }
+
   void _sendFeedback() async {
     if (_selectedCat == null) {
       _catMissing = true;
@@ -269,8 +324,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     if (selectedImages.length > 0) {
       List<String> imageStrings = [];
       for (var img in selectedImages) {
-        var bytes = await img.readAsBytes();
-        String img64 = base64Encode(bytes);
+        String img64 = base64Encode(img);
         imageStrings.add(img64);
       }
       payload['attachments'] = imageStrings;
