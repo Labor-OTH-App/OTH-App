@@ -159,13 +159,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence ) {
-    DateTime occurrenceStart = timetableOccurrence.startTime;
-    DateTime occurrenceEnd = timetableOccurrence.endTime;
-
     int startHour = int.parse((START_TIMES[currentLectureIndex].split(":").first));
     int startMinute = int.parse((START_TIMES[currentLectureIndex].split(":").last));
-    print(startMinute);
-    print(startHour);
 
     if (startHour == 11 && startMinute == 45) {
       return _calculateHeightsForLongSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
@@ -467,7 +462,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
               }
               return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
             },
-          crossAxisSpacing: 4.0,)
+          )
 
       ),
     ));
@@ -517,8 +512,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
             }
             return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
-          },
-          crossAxisSpacing: 4.0,)
+          },)
 
       ),
     ));
@@ -604,20 +598,15 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _getTimetableOccurrenceWidget({int length = 1, int weekday, Subject subject, TimetableOccurrence timetableOccurrence, int numberOfClass}) {
 
-    double width = _timeSlotWidth / length - 3.5; // -3,5 to prevent from overflow
-
+    double width = _timeSlotWidth / length;
     List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence);
-
-    double paddingTop = _calculatePaddingTop(timetableOccurrence);
-    double paddingBottom = _calculatePaddingBottom(timetableOccurrence);
-
     return Column(
       children: [
         InkWell(
           onTap: _openAddingSubjectScreen,
           child: Container(
             width: width,
-            height: LONG_TIME_SLOT_HEIGHT - heights[0] > 13 ? heights[0] : 67,
+            height: TIME_SLOT_HEIGHT - heights[0] > 13 ? heights[0] : 67 ,
             color: _getTimeSlotColor(weekday),
           ),
         ),
