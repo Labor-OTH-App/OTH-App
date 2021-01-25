@@ -379,28 +379,50 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
     return Container(
       height: 30,
-      child: TextField(
-        controller: controller,
-        maxLines: 1,
-        style: TextStyle(
-          fontSize: 15.0,
-          color: Colors.black,
+      decoration: _getBoxDecoration(),
+      child: Row(children: [
+        Expanded(
+          child: TextField(
+            controller: controller,
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 15.0,
+              color: Colors.black,
+            ),
+            decoration: InputDecoration(
+              contentPadding:
+                  EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+              //filled: true,
+              //fillColor: Colors.white,
+              hintText: hintText,
+              border: new OutlineInputBorder(
+                  borderRadius: const BorderRadius.all(
+                    const Radius.circular(8.0),
+                  ),
+                  borderSide: BorderSide(
+                    width: 0,
+                    style: BorderStyle.none,
+                  )),
+            ),
+          ),
         ),
-        decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
-          filled: true,
-          fillColor: Colors.white,
-          hintText: hintText,
-          border: new OutlineInputBorder(
-              borderRadius: const BorderRadius.all(
-                const Radius.circular(8.0),
-              ),
-              borderSide: BorderSide(
-                width: 0,
-                style: BorderStyle.none,
-              )),
-        ),
-      ),
+        IconButton(
+            icon: Icon(
+              Icons.clear,
+              color: _jobTitleController.value == TextEditingValue.empty
+                  ? Colors.black54
+                  : Colors.black,
+              size: 24,
+            ),
+            alignment: Alignment.center,
+            padding: EdgeInsets.only(left: 4.0),
+            onPressed: () {
+              setState(() {
+                _jobTitleController.clear();
+              });
+              selectedFilter.jobTitle = "";
+            }),
+      ]),
     );
   }
 
@@ -408,40 +430,62 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     return Container(
       height: 30.0,
       decoration: _getBoxDecoration(),
-      child: TypeAheadFormField(
-        itemBuilder: (context, suggestion) {
-          return ListTile(
-            title: Text(suggestion),
-          );
-        },
-        suggestionsCallback: _getCountrySuggestions,
-        noItemsFoundBuilder: _getNoItemsFoundWidget,
-        onSuggestionSelected: (suggestion) {
-          _countryController.text = suggestion;
-        },
-        textFieldConfiguration: TextFieldConfiguration(
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: 15.0,
-          ),
-          decoration: InputDecoration(
-            contentPadding:
-                EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
-            filled: true,
-            fillColor: Colors.white,
-            hintText: "Land",
-            border: new OutlineInputBorder(
-                borderRadius: const BorderRadius.all(
-                  const Radius.circular(8.0),
+      child: Row(
+        children: [
+          Expanded(
+            child: TypeAheadFormField(
+              itemBuilder: (context, suggestion) {
+                return ListTile(
+                  title: Text(suggestion),
+                );
+              },
+              suggestionsCallback: _getCountrySuggestions,
+              noItemsFoundBuilder: _getNoItemsFoundWidget,
+              onSuggestionSelected: (suggestion) {
+                _countryController.text = suggestion;
+              },
+              textFieldConfiguration: TextFieldConfiguration(
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 15.0,
                 ),
-                borderSide: BorderSide(
-                  width: 0,
-                  style: BorderStyle.none,
-                )),
+                decoration: InputDecoration(
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+                  filled: true,
+                  fillColor: Colors.white,
+                  hintText: "Land",
+                  border: new OutlineInputBorder(
+                      borderRadius: const BorderRadius.all(
+                        const Radius.circular(8.0),
+                      ),
+                      borderSide: BorderSide(
+                        width: 0,
+                        style: BorderStyle.none,
+                      )),
+                ),
+                controller: _countryController,
+                textInputAction: TextInputAction.next,
+              ),
+            ),
           ),
-          controller: _countryController,
-          textInputAction: TextInputAction.next,
-        ),
+          IconButton(
+              icon: Icon(
+                Icons.clear,
+                color: _countryController.value == TextEditingValue.empty
+                    ? Colors.black54
+                    : Colors.black,
+                size: 24,
+              ),
+              alignment: Alignment.center,
+              padding: EdgeInsets.only(left: 4.0),
+              onPressed: () {
+                setState(() {
+                  _countryController.clear();
+                });
+                selectedFilter.country = "";
+              }),
+        ],
       ),
     );
   }
@@ -668,7 +712,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     jobFilterOptions.countries.sort();
 
     for (String country in jobFilterOptions.countries) {
-      country == "Deutschland" ? matches.insert(0,country) : matches.add(country);
+      country == "Deutschland"
+          ? matches.insert(0, country)
+          : matches.add(country);
     }
 
     matches.retainWhere((s) => s.toLowerCase().startsWith(query.toLowerCase()));
