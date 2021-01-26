@@ -12,6 +12,7 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
+import 'dart:developer';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -38,6 +39,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   DateTime _today;
   DateTime _startDateOfWeek;
   String _currentMonth;
+  bool _usedPrevNextButton = false;
   List<DateTime> _lectureStartDates;
   List<DateTime> _lectureEndDates;
   List<Subject> _subjects;
@@ -117,6 +119,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
   
   void _openPreviousPage() async {
+    // When using arrow buttons to change page, set variable state because
+    // _pageViewController.previousPage triggers the _onPageChanged function
+    // so the page jumps 2 weeks
+    setState(() {
+      _usedPrevNextButton = true;
+    });
     await _pageViewController.previousPage(
       duration: Duration(milliseconds: 300),
       curve: Curves.ease,
@@ -126,6 +134,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _openNextPage() async {
+    setState(() {
+      _usedPrevNextButton = true;
+    });
     await _pageViewController.nextPage(
       duration: Duration(milliseconds: 300),
       curve: Curves.ease,
@@ -135,12 +146,18 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _onPageChanged(int page) {
-    if(page > _pageViewController.page) {
-      _setNextStartWeek();
-    } else if(page < _pageViewController.page) {
-      _setPreviousStartWeek();
+    if (_usedPrevNextButton) {
+      setState(() {
+        _usedPrevNextButton = false;
+      });
+    } else {
+      if (page > _pageViewController.page) {
+        _setNextStartWeek();
+      } else if (page < _pageViewController.page) {
+        _setPreviousStartWeek();
+      }
+      _setCurrentMonthText();
     }
-    _setCurrentMonthText();
   }
 
   Color _getTimeSlotColor(int index) {
