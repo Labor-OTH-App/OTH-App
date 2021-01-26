@@ -12,7 +12,6 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
-import 'dart:developer';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
