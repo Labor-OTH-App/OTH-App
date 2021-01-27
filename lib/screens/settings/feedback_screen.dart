@@ -33,8 +33,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   final categoryTypes = ['Bug', 'Feedback', 'Idee'];
 
   List<Uint8List> selectedImages = [];
-  AssetImage emptyImg =
-      AssetImage("assets/icons/job_market/aktentasche-arbeiten.png");
+  AssetImage emptyImg = AssetImage("assets/icons/feedback/img_placeholder.png");
 
   @override
   void dispose() {
@@ -50,7 +49,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           title: Text("Feedback"),
         ),
         body: Container(
-            height: 350,
+            height: 330,
             child: Padding(
                 padding: EdgeInsets.only(top: 10.0, left: 12.0, right: 12.0),
                 child: Card(

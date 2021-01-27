@@ -82,6 +82,7 @@ flutter:
     - assets/images/othr_logo.png
     - assets/images/studv_logo.png
     - assets/icons/enter.png
+    - assets/icons/feedback/img_placeholder.png
     - assets/icons/nav_menu/calendar.png
     - assets/icons/nav_menu/mensa.png
     - assets/icons/nav_menu/news.png
