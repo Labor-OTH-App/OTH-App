@@ -1,0 +1,372 @@
+import 'dart:typed_data';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:convert';
+import 'package:oth_app/services/base_service.dart';
+import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/helpers/http_helper.dart';
+
+class FeedbackScreen extends StatefulWidget {
+  static const routeName = "/feedback-screen";
+
+  @override
+  _FeedbackScreenState createState() {
+    return _FeedbackScreenState();
+  }
+}
+
+class _FeedbackScreenState extends State<FeedbackScreen> {
+  MediaQueryData queryData;
+
+  BaseService _baseService = BaseService();
+
+  final _contactAddressController = TextEditingController();
+  final _messageController = TextEditingController();
+
+  static bool _catMissing = false; //initially text shall be normal
+  static bool _msgEmpty = false;
+
+  static String _selectedCat;
+  final categoryTypes = ['Bug', 'Feedback', 'Idee'];
+
+  List<Uint8List> selectedImages = [];
+  AssetImage emptyImg = AssetImage("assets/icons/feedback/img_placeholder.png");
+
+  @override
+  void dispose() {
+    // Clean up the controller when the widget is disposed.
+    _contactAddressController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          title: Text("Feedback"),
+        ),
+        body: Container(
+            height: 330,
+            child: Padding(
+                padding: EdgeInsets.only(top: 10.0, left: 12.0, right: 12.0),
+                child: Card(
+                    elevation: 4,
+                    color: Color.fromRGBO(196, 196, 196, 1),
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          top: 10.0, bottom: 10.0, left: 8.0, right: 8.0),
+                      child: Column(children: <Widget>[
+                        Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: _categoryDropDownButton(),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: _textFieldWidget("Kontaktadresse (optional)",
+                              _contactAddressController),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: _largeTextFieldWidget(
+                              "Gib hier deine Nachricht ein...",
+                              _messageController),
+                        ),
+                        Padding(
+                            padding: EdgeInsets.only(top: 6.0),
+                            child: Row(children: <Widget>[
+                              _buildImageUploadButton(onTap: _uploadImage),
+                              _buildSelectedImageButton(
+                                  img: selectedImages.length >= 1
+                                      ? MemoryImage(selectedImages.elementAt(0))
+                                      : emptyImg,
+                                  iImg: 0),
+                              _buildSelectedImageButton(
+                                  img: selectedImages.length >= 2
+                                      ? MemoryImage(selectedImages.elementAt(1))
+                                      : emptyImg,
+                                  iImg: 1),
+                              _buildSelectedImageButton(
+                                  img: selectedImages.length == 3
+                                      ? MemoryImage(selectedImages.elementAt(2))
+                                      : emptyImg,
+                                  iImg: 2),
+                              Padding(
+                                  padding: EdgeInsets.only(left: 6.0),
+                                  child: Text('${selectedImages.length}/3',
+                                      style: TextStyle(color: Colors.black54))),
+                              Spacer(),
+                              _buildSendButton(
+                                  text: "Senden", onTap: _sendFeedback),
+                            ]))
+                      ]),
+                    )))));
+  }
+
+  Widget _categoryDropDownButton() {
+    return Container(
+      height: 30,
+      width: 360,
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+        child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+          value: _selectedCat,
+          hint: Text(
+            "Bereich",
+            style: TextStyle(
+              fontSize: 15.0,
+              color: _catMissing ? Colors.red : Colors.grey,
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+          onChanged: (String newCat) {
+            setState(() {
+              _selectedCat = newCat;
+            });
+          },
+          items: categoryTypes.map((String value) {
+            return new DropdownMenuItem<String>(
+              value: value,
+              child: new Text(value),
+            );
+          }).toList(),
+        )),
+      ),
+    );
+  }
+
+  Widget _textFieldWidget(String hintText, TextEditingController controller) {
+    return Container(
+      height: 30,
+      child: TextField(
+        controller: controller,
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: 15.0,
+          color: Colors.black,
+        ),
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+          filled: true,
+          fillColor: Colors.white,
+          hintText: hintText,
+          hintStyle: TextStyle(color: Colors.grey),
+          border: OutlineInputBorder(
+              borderRadius: const BorderRadius.all(
+                const Radius.circular(8.0),
+              ),
+              borderSide: BorderSide(
+                width: 0,
+                style: BorderStyle.none,
+              )),
+        ),
+      ),
+    );
+  }
+
+  Widget _largeTextFieldWidget(
+      String hintText, TextEditingController controller) {
+    return Container(
+      height: 150,
+      child: TextField(
+        controller: controller,
+        maxLines: 8,
+        maxLength: 1024,
+        style: TextStyle(
+          fontSize: 15.0,
+          color: Colors.black,
+        ),
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+          filled: true,
+          fillColor: Colors.white,
+          hintText: hintText,
+          hintStyle: TextStyle(color: _msgEmpty ? Colors.red : Colors.grey),
+          border: OutlineInputBorder(
+              borderRadius: const BorderRadius.all(
+                const Radius.circular(8.0),
+              ),
+              borderSide: BorderSide(
+                width: 0,
+                style: BorderStyle.none,
+              )),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildImageUploadButton({@required Function onTap}) {
+    return GestureDetector(
+      onTap: () => onTap(),
+      child: Container(
+        width: 50,
+        height: 50,
+        decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+        child: Icon(Icons.upload_file, size: 40, color: Colors.white),
+      ),
+    );
+  }
+
+  Widget _buildSelectedImageButton(
+      {@required ImageProvider img, @required int iImg}) {
+    return GestureDetector(
+      onTap: null,
+      onLongPress: () => [_showImageDeleteDialog(context, iImg)],
+      child: Container(
+          width: 50,
+          height: 50,
+          child: CircleAvatar(radius: 50, backgroundImage: img)),
+    );
+  }
+
+  Widget _buildSendButton({@required String text, @required Function onTap}) {
+    return GestureDetector(
+      onTap: () => onTap(),
+      child: Container(
+        width: 100, //queryData.size.width * 0.30,
+        height: 30,
+        decoration: BoxDecoration(
+            color: Colors.black, borderRadius: BorderRadius.circular(8)),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 15.0, right: 15.0, top: 2.0),
+          child: Text(text,
+              style: TextStyle(color: Colors.white, fontSize: 18.0),
+              textAlign: TextAlign.center),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _uploadImage() async {
+    if (selectedImages.length < 3) {
+      PickedFile img =
+          await ImagePicker().getImage(source: ImageSource.gallery);
+      if (img != null) {
+        selectedImages.add(await img.readAsBytes());
+        setState(() {});
+      }
+    } else {
+      _showImageMaximumDialog(context);
+    }
+  }
+
+  void _showImageMaximumDialog(BuildContext context) {
+    showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text("Maximale Anzahl an Bilder bereits erreicht!"),
+            //content: Text(message),
+            actions: <Widget>[
+              FlatButton(
+                child: Text(
+                  'Ok',
+                  style: TextStyle(color: Theme.of(context).primaryColor),
+                ),
+                onPressed: () {
+                  Navigator.of(context, rootNavigator: true).pop();
+                },
+              ),
+            ],
+          );
+        });
+  }
+
+  void _showImageDeleteDialog(BuildContext context, int iImg) {
+    showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          if (selectedImages.length <= iImg) {
+            return AlertDialog(title: Text("Hier noch kein Bild hochgeladen!"),
+                //content: Text(message),
+                actions: <Widget>[
+                  FlatButton(
+                    child: Text(
+                      'Ok',
+                      style: TextStyle(color: Theme.of(context).primaryColor),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                    },
+                  )
+                ]);
+          } else {
+            return AlertDialog(
+              title: Text("Dieses Bild wirklich löschen?"),
+              //content: Text(message),
+              actions: <Widget>[
+                FlatButton(
+                  child: Text(
+                    'Ok',
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  ),
+                  onPressed: () {
+                    selectedImages.removeAt(iImg);
+                    setState(() {});
+                    Navigator.of(context, rootNavigator: true).pop();
+                  },
+                ),
+                FlatButton(
+                  child: Text(
+                    'Cancel',
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context, rootNavigator: true).pop();
+                  },
+                ),
+              ],
+            );
+          }
+        });
+  }
+
+  void _sendFeedback() async {
+    if (_selectedCat == null) {
+      _catMissing = true;
+    }
+    if (_messageController.text.isEmpty) {
+      _msgEmpty = true;
+    }
+    if (_msgEmpty || _catMissing) {
+      setState(() {});
+      return;
+    }
+
+    Map<String, dynamic> payload = {};
+
+    payload["category"] = _selectedCat;
+    payload["message"] = _messageController.text;
+    if (_contactAddressController.text.isNotEmpty)
+      payload["contactAddress"] = _contactAddressController.text;
+
+    if (selectedImages.length > 0) {
+      List<String> imageStrings = [];
+      for (var img in selectedImages) {
+        String img64 = base64Encode(img);
+        imageStrings.add(img64);
+      }
+      payload['attachments'] = imageStrings;
+    }
+
+    final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
+
+    final response =
+        await _baseService.post(apiUrl + APIConfig.FEEDBACK_PATH, payload);
+
+    //reset screen
+    selectedImages.clear();
+    _catMissing = false;
+    _msgEmpty = false;
+    _selectedCat = null;
+    _contactAddressController.clear();
+    _messageController.clear();
+    setState(() {});
+  }
+}

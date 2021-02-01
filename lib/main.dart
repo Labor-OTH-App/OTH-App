@@ -38,6 +38,7 @@ import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/settings/feedback_screen.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/settings/copyright_screen.dart';
@@ -161,6 +162,7 @@ class OthApp extends StatelessWidget {
           CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
           DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
           AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
+          FeedbackScreen.routeName: (ctx) => FeedbackScreen(),
           SettingsScreen.routeName: (ctx) => SettingsScreen(),
           RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
           FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
