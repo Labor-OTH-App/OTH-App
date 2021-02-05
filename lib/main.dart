@@ -11,6 +11,7 @@ import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
@@ -177,6 +178,7 @@ class OthApp extends StatelessWidget {
           SubjectsOverviewScreen.routeName: (ctx) => SubjectsOverviewScreen(),
           AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
           TimetableOccurrenceScreen.routeName: (ctx) => TimetableOccurrenceScreen(),
+          InfoScreen.routeName: (ctx) => InfoScreen(),
         },
       ),
     );
@@ -351,6 +353,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   appBar: AppBar(
                     centerTitle: true,
                     title: Text("OTH APP"),
+                    actions: [
+                      Padding(
+                          padding: EdgeInsets.only(right: 20.0),
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.of(context).pushNamed(InfoScreen.routeName);
+                            },
+                            child: Icon(
+                              Icons.info_outline,
+                              size: 30.0,
+                            ),
+                          )
+                      ),
+                    ],
                   ),
                   body: Center(
                     child: Row(
