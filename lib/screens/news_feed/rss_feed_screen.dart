@@ -73,6 +73,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.filter_list),
+            tooltip: "Liste filtern",
             onPressed: () {
               showDialog(
                   context: context,

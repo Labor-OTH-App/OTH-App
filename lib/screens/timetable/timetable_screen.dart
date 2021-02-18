@@ -252,6 +252,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _getMonth() {
     return Container(
+      height: 48,
       decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
           borderRadius: const BorderRadius.all(Radius.circular(8))
@@ -270,19 +271,19 @@ class _TimetableScreenState extends State<TimetableScreen> {
     List<Widget> widgets = [];
     widgets.add(InkWell(
         onTap: _openPreviousPage,
-        child: Icon(Icons.navigate_before, color: Colors.white,)),
+        child: Icon(Icons.navigate_before, size: 32, color: Colors.white, semanticLabel: "Vorherige Woche",)),
     );
     widgets.add(Text(_currentMonth, style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),));
     widgets.add(InkWell(
         onTap: _openNextPage,
-        child: Icon(Icons.navigate_next, color: Colors.white,)),
+        child: Icon(Icons.navigate_next, size: 32, color: Colors.white, semanticLabel: "Nächste Woche",)),
     );
     return widgets;
   }
 
   Widget _getTimetable() {
     return Padding(
-      padding: const EdgeInsets.only(top: 28.0),
+      padding: const EdgeInsets.only(top: 34.0),
       child: PageView.builder(
         onPageChanged: _onPageChanged,
         controller: _pageViewController,

@@ -106,48 +106,59 @@ class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => Config(),),
-        BlocProvider<DataBloc>(create: (context) => DataBloc()),
-        BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
-        BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
-        BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
-        BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
-        BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
-        BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
-        BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
-        BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
-        BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
-      ],
-      child: MaterialApp(
-        title: "OTH APP",
-        theme: ThemeData(
-          primaryColor: Colors.black,
-          accentColor: Color(0xffF2F2F2),
-          canvasColor: Color(0xffE0E0E0),
-          fontFamily: 'ABeeZee',
-        ),
-        home: HomeScreen(),
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        supportedLocales: [
-          const Locale('de', 'DE'),
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) => Config(),
+          ),
+          BlocProvider<DataBloc>(create: (context) => DataBloc()),
+          BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
+          BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
+          BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
+          BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
+          BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
+          BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
+          BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
+          BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
+          BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         ],
-        onGenerateRoute: (settings) {
-          final arguments = settings.arguments;
-          switch (settings.name) {
-            case EventDetailScreen.routeName:
-              if (arguments is Event) {
-                return MaterialPageRoute(
-                  builder: (context) {
-                    return EventDetailScreen(
-                      event: arguments,
+        child: Shortcuts(
+          shortcuts: <LogicalKeySet, Intent>{
+            LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
+          },
+          child: MaterialApp(
+            title: "OTH APP",
+            showSemanticsDebugger: false,
+            theme: ThemeData(
+              primaryColor: Colors.black,
+              accentColor: Color(0xffF2F2F2),
+              canvasColor: Color(0xffE0E0E0),
+              focusColor: Color(0xffA1CD08),
+              fontFamily: 'ABeeZee',
+            ),
+            home: HomeScreen(),
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            supportedLocales: [
+              const Locale('de', 'DE'),
+            ],
+            onGenerateRoute: (settings) {
+              final arguments = settings.arguments;
+              switch (settings.name) {
+                case EventDetailScreen.routeName:
+                  if (arguments is Event) {
+                    return MaterialPageRoute(
+                      builder: (context) {
+                        return EventDetailScreen(
+                          event: arguments,
+                        );
+                      },
                     );
-                  },
-                );
-              }
-              else {
-                // TODO: throw error
-                return null;
+                  } else {
+                    // TODO: throw error
+                    return null;
+                  }
+                  break;
+                default:
+                  return null;
               }
               break;
             default:
@@ -239,7 +250,7 @@ class _HomeScreenState extends State<HomeScreen> {
             if(state is JobMarketLoaded) {
               notificationCount = state.newItemCount;
             }
-            return _buildNotificationIcon(notificationCount, visible);
+            return _buildNotificationIcon(notificationCount, visible, name);
           });
     }
     else if(name == 'NEUIGKEITEN') {
@@ -250,15 +261,15 @@ class _HomeScreenState extends State<HomeScreen> {
             if(state is NewsFeedLoaded) {
               notificationCount = state.newItemCount;
             }
-            return _buildNotificationIcon(notificationCount, visible);
+            return _buildNotificationIcon(notificationCount, visible, name);
           });
     }
-    else{
+    else {
       return Visibility(visible:false, child: Container());
     }
   }
 
-  Widget _buildNotificationIcon(int notificationCount, bool visible) {
+  Widget _buildNotificationIcon(int notificationCount, bool visible, String name) {
     return Visibility(
         visible: notificationCount > 0 && visible,
         child: Positioned(
@@ -278,9 +289,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 alignment: Alignment.center,
                 child: Text(
                   '$notificationCount',
+                  semanticsLabel: "Benachrichtigungsanzahl für " + name + ": " + '$notificationCount',
                   style: TextStyle(
                     color: Colors.black,
-                    fontSize: 13,
+                    fontSize: 16,
                   ),
                   // textAlign: TextAlign.center,
                 )),
@@ -289,7 +301,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildNavButton(String iconPath, String text, Function onPressed) {
+  Widget _buildNavButton(String iconPath, String text, Function onPressed, [String tooltip]) {
+    if (tooltip == null) {
+      tooltip = text;
+    }
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -313,6 +328,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: IconButton(
               iconSize: 65,
               color: Theme.of(context).primaryColor,
+              tooltip: tooltip,
               icon: ImageIcon(AssetImage(iconPath)),
               onPressed: onPressed,
             ),
@@ -320,15 +336,18 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildNotificationBadge(text)
           ]
           ),
-          Card(
+        Semantics(
+          excludeSemantics: true,
+          child: Card(
             elevation: 4,
             color: Theme.of(context).accentColor,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 10),
               child: Text(
-                text,
-                style: TextStyle(color: Colors.black87),
+                  text,
+                  style: TextStyle(color: Colors.black87),
+                ),
               ),
             ),
           ),
@@ -351,6 +370,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   appBar: AppBar(
                     centerTitle: true,
                     title: Text("OTH APP"),
+                    actions: <Widget>[
+                      IconButton(
+                        icon: const Icon(Icons.settings),
+                        tooltip: "Einstellungen",
+                        onPressed: () {
+                          Navigator.of(context).pushNamed(SettingsScreen.routeName);
+                        },
+                      )
+                    ],
                   ),
                   body: Center(
                     child: Row(
@@ -391,6 +419,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               "assets/icons/nav_menu/office_desk.png",
                               "LERNRAUMSUCHE",
                               () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
+                              "LERNRAUM-SUCHE"
                             ),
                             _buildNavButton(
                               "assets/icons/nav_menu/work_briefcase.png",
@@ -402,16 +431,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-                  ),
-                  floatingActionButton: FloatingActionButton(
-                    heroTag: 'tag1',
-                    child: Icon(
-                      Icons.settings,
-                      size: 35,
-                    ),
-                    onPressed: () {
-                      Navigator.of(context).pushNamed(SettingsScreen.routeName);
-                    },
                   ),
                 );
         else
