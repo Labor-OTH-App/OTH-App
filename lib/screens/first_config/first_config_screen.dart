@@ -52,11 +52,8 @@ class FirstConfigScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Image.asset(
-              "assets/images/othr_logo.png",
-              height: 250,
-              width: 250,
-            ),
+            Image.asset("assets/images/othr_logo.png",
+                height: 250, width: 250, semanticLabel: "OTH Logo"),
             FacultySelection(),
             SizedBox(height: 45),
             Consumer<Config>(
@@ -80,6 +77,7 @@ class FirstConfigScreen extends StatelessWidget {
                     child: IconButton(
                       icon: Image.asset("assets/icons/enter.png"),
                       iconSize: 35,
+                      tooltip: "Weiter",
                       onPressed: () async {
                         if (config.getSelectedFaculty() == null) {
                           var title = "Fehler";

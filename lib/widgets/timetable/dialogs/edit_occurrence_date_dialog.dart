@@ -14,7 +14,7 @@ class EditOccurrenceDateDialog extends StatefulWidget {
 
 class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
 
-  static const BUTTON_HEIGHT = 40.0;
+  static const BUTTON_HEIGHT = 48.0;
 
   DateTime _newStartDate;
   DateTime _newEndDate;
