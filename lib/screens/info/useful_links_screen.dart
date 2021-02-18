@@ -1,9 +1,89 @@
-
 import 'package:flutter/material.dart';
+import 'package:oth_app/providers/config.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class UsefulLinksScreen extends StatelessWidget {
   static const routeName = "/useful-links-screen";
+  static const Map<String, String> linksToModuleHandBooks = {
+    'ANK':
+        'https://www.oth-regensburg.de/fakultaeten/angewandte-natur-und-kulturwissenschaften/studierende.html#panel-3042-2',
+    'ARC':
+        'https://www.oth-regensburg.de/fakultaeten/architektur/studiengaenge/katalog-der-modulhandbuecher.html',
+    'BAU':
+        'https://www.oth-regensburg.de/fakultaeten/bauingenieurwesen/studierende.html#panel-302-3',
+    'BW':
+        'https://www.oth-regensburg.de/fakultaeten/betriebswirtschaft/studierende.html#panel-55581-2',
+    'EI':
+        'https://www.oth-regensburg.de/fakultaeten/elektro-und-informationstechnik/studierende.html#panel-393-6',
+    'MB':
+        'https://www.oth-regensburg.de/de/fakultaeten/maschinenbau/studiengaenge/katalog-der-modulhandbuecher.html',
+    'ASG':
+        'https://www.oth-regensburg.de/fakultaeten/angewandte-sozial-und-gesundheitswissenschaften/studierende.html#panel-1691-2',
+    'IM':
+        'https://www.oth-regensburg.de/de/fakultaeten/informatik-und-mathematik/studierende.html#panel-505-2',
+    'AL': '',
+    'EXT': ''
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text("NÜTZLICHE LINKS"),
+      ),
+      body: ListView(
+        children: [
+          buildListTileForModuleHandBooks(context),
+          buildListTile(
+              'OTH Portal',
+              'https://hisinone-studium.oth-regensburg.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
+              Icons.turned_in_outlined),
+          buildListTile(
+              'Stundenplan - Web Untis',
+              'https://kephiso.webuntis.com/WebUntis/?school=OTH-Regensburg#/basic/login',
+              Icons.schedule),
+          buildListTile(
+              'Grips',
+              'https://elearning.uni-regensburg.de/course/index.php?categoryid=892',
+              Icons.view_list),
+          buildListTile(
+              'Prüfungsanmeldung - Noten',
+              'https://qis.oth-regensburg.de/qisserver/rds?state=user&type=0&topitem=&breadCrumbSource=&topitem=functions',
+              Icons.verified_rounded),
+          buildListTile(
+              'Prüfungsplan',
+              'https://java.fh-regensburg.de/ptp/view/login/login.jsf',
+              Icons.today_rounded),
+          buildListTile(
+              'Bibliothek Katalog',
+              'https://www.regensburger-katalog.de/TouchPoint/start.do?Language=de&View=ubr&Branch=0',
+              Icons.menu_book),
+          buildListTile(
+              'Software - Office - Windows',
+              'https://www.oth-regensburg.de/rechenzentrum/services-und-support/software/software-fuer-studierende.html',
+              Icons.settings_system_daydream_sharp),
+          buildListTile(
+              'Stuv Chat',
+              'https://stuv.oth-regensburg.de/stud-chat/channel/welcome',
+              Icons.chat_outlined),
+          buildListTile(
+              'OTH Shop', 'https://oth-shop.de/', Icons.shopping_cart_sharp),
+          buildListTile(
+              'Ersti Guide',
+              'https://www.oth-regensburg.de/fileadmin/user_upload/Studienf___hrer_Regensburg_WS_2019.pdf',
+              Icons.info_outline),
+          buildListTile(
+              'Alumni',
+              'https://his.othr.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
+              Icons.school),
+          buildListTile('Virtual Nanny', 'https://virtualnanny.de/home',
+              Icons.child_care),
+        ],
+      ),
+    );
+  }
 
   Widget buildListTile(String name, String link, IconData icon) {
     return ListTile(
@@ -12,40 +92,24 @@ class UsefulLinksScreen extends StatelessWidget {
           size: 35.0,
         ),
         title: Text(name),
-        onTap: () => launch(link)
-    );
+        onTap: () => launch(link));
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget buildListTileForModuleHandBooks(BuildContext context) {
+    String link;
+    String selectedFaculty = Provider.of<Config>(context, listen: false).getSelectedFaculty();
 
-    return Scaffold(
-        appBar: AppBar(
-          centerTitle: true,
-          title: Text("NÜTZLICHE LINKS"),
-        ),
-      body: ListView(
-      //itemCount: length,
-        children: [
-          buildListTile('OTH Portal', 'https://hisinone-studium.oth-regensburg.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y', Icons.turned_in_outlined ),
-          buildListTile('Stundenplan - Web Untis', 'https://kephiso.webuntis.com/WebUntis/?school=OTH-Regensburg#/basic/login',Icons.schedule),
-          buildListTile('Grips', 'https://elearning.uni-regensburg.de/course/index.php?categoryid=892',Icons.view_list ),
-          buildListTile('Prüfungsanmeldung - Noten', 'https://qis.oth-regensburg.de/qisserver/rds?state=user&type=0&topitem=&breadCrumbSource=&topitem=functions', Icons.verified_rounded),
-          buildListTile('Prüfungsplan', 'https://java.fh-regensburg.de/ptp/view/login/login.jsf', Icons.today_rounded),
-          buildListTile('Bibliothek Katalog', 'https://www.regensburger-katalog.de/TouchPoint/start.do?Language=de&View=ubr&Branch=0', Icons.menu_book),
-          buildListTile('Software -Office - Windows)', 'https://www.oth-regensburg.de/rechenzentrum/services-und-support/software/software-fuer-studierende.html', Icons.settings_system_daydream_sharp),
-          buildListTile('Stuv Chat', 'https://stuv.oth-regensburg.de/stud-chat/channel/welcome', Icons.chat_outlined),
-          buildListTile('OTH Shop', 'https://oth-shop.de/', Icons.shopping_cart_sharp),
-          buildListTile('Ersti Guide', 'https://www.oth-regensburg.de/fileadmin/user_upload/Studienf___hrer_Regensburg_WS_2019.pdf', Icons.info_outline),
-          buildListTile('Alumni', 'https://his.othr.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y', Icons.school),
-          buildListTile('Virtual Nanny', 'https://virtualnanny.de/home', Icons.child_care),
+    linksToModuleHandBooks.forEach((key, value) {
+      if (key == selectedFaculty) {
+        link = value;
+      }
+    });
 
-
-
-        ],
-    ),
-
-    );
+    if (link.length > 0) {
+      return buildListTile(
+          "Modulhandbuch ($selectedFaculty)", link, Icons.view_module);
+    }
+    return Text('');
   }
 
 }
