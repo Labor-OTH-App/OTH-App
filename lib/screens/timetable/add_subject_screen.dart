@@ -397,6 +397,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Widget _buildAppBar() {
     return AppBar(
       title: Text('Fach hinzufügen'),
+
       centerTitle: true,
     );
   }
@@ -464,7 +465,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
               ]
           ),
           child: IconButton(
-              icon: Icon(Icons.add, color: Theme.of(context).primaryColor,),
+              icon: Icon(Icons.add, color: Theme.of(context).primaryColor, ),
               onPressed: _addOccurrence
           ),
         ),
@@ -475,6 +476,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Widget _getFAB() {
     return FloatingActionButton(
       child: Icon(Icons.save, color: Colors.white,),
+      tooltip: "Fach speichern",
       onPressed: _saveSubject,
       backgroundColor: Theme.of(context).primaryColor,
     );

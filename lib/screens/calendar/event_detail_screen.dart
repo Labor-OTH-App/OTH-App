@@ -8,6 +8,7 @@ import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/models/calendar/organizer.dart';
 import 'package:share/share.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
@@ -170,7 +171,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   void _openOrganizerPopUp() {
-    _setOrganizerDescription();
     showDialog(
         context: context,
         builder: (context) {
@@ -189,8 +189,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     'Kontakt:',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  widget.event.organizer.email !=
-                          "keine Email-Adresse angegeben"
+                  widget.event.organizer.email != Organizer.EMAIL_NULL_VALUE
                       ? GestureDetector(
                           child: Text(
                             widget.event.organizer.email,

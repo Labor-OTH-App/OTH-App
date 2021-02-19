@@ -16,6 +16,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:provider/provider.dart';
+import 'package:oth_app/providers/config.dart';
 
 class RoomFinderOverviewScreen extends StatefulWidget {
   static const routeName = "/roomfinder_overview_screen";
@@ -37,12 +39,28 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
 
-
   @override
   void initState() {
     _refreshCompleter = Completer<void>();
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
+  }
+
+  // Sorting the Building after your selected Faculty (e.x. first all Faculty 'IM' instead of the Building Letter)
+  void sortSelectedFacultyRoomsFirst(List<Building> buildingList){
+    var config = Provider.of<Config>(context, listen: false);
+    String selectedFaculty = config.getSelectedFaculty();
+      buildingList.sort((a, b) {
+        bool buildingOne = a.faculties.contains(selectedFaculty) ? true : false;
+        bool buildingTwo = b.faculties.contains(selectedFaculty) ? true : false;
+        // Compare if one of the instances contains the selectedFaculty
+        if (buildingOne && buildingTwo){
+          return -1;
+        } else if (buildingTwo == true){
+          return 1;
+        }
+        return -1;
+      });
   }
 
   Future _refresh() async {
@@ -143,6 +161,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         } else if (state is RoomFinderLoaded) {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
+          sortSelectedFacultyRoomsFirst(state.buildings);
           _freeRoomsItems = state.buildings; //locale speicherung der rooms
           return _getLoadedBuildingsContent();
         } else if (state is RoomFinderLoadingError) {
@@ -158,6 +177,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         } else if (state is RoomFinderLoaded) {
           _refreshCompleter.complete();
           _refreshCompleter = Completer();
+          sortSelectedFacultyRoomsFirst(state.buildings);
           _freeRoomsItems = state.buildings; //locale speicherung der rooms
           return _getLoadedBuildingsContent();
         } else if (state is RoomFinderLoadingError) {
@@ -191,20 +211,21 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           title: Text("Lernraumsuche zurzeit deaktiviert"),
           content: Text(message),
           actions: <Widget>[
-
             FlatButton(
               child: Text(
                 'Zurück',
                 style: TextStyle(color: Theme.of(context).primaryColor),
+                semanticsLabel: "Zurück",
               ),
               onPressed: () {
-               Navigator.of(context).pushNamed(HomeScreen.routeName);
+                Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
               },
             ),
             FlatButton(
                 child: Text(
                   'Lernraumsuche testen',
                   style: TextStyle(color: Theme.of(context).primaryColor),
+                  semanticsLabel: "Lernraumsuche testen",
                 ),
                 onPressed: () {
                   Navigator.of(context).pop();
