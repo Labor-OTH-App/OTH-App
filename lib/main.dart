@@ -10,6 +10,7 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
@@ -157,6 +158,7 @@ class OthApp extends StatelessWidget {
         routes: {
           HomeScreen.routeName: (ctx) => HomeScreen(),
           CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+          BusConnectionOverviewScreen.routeName: (ctx) => BusConnectionOverviewScreen(),
           CanteenOverviewScreen.routeName: (ctx) => CanteenOverviewScreen(),
           FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
           CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
@@ -397,6 +399,12 @@ class _HomeScreenState extends State<HomeScreen> {
                               "JOBBÖRSE",
                               () => Navigator.pushNamed(
                                   context, JobMarketScreen.routeName),
+                            ),
+                            _buildNavButton(
+                              "assets/icons/nav_menu/bus.png",
+                              "FAHRPLÄNE",
+                                  () => Navigator.pushNamed(
+                                  context, BusConnectionOverviewScreen.routeName),
                             ),
                           ],
                         ),
