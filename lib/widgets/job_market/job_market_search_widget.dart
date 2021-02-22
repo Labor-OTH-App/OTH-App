@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
@@ -69,7 +68,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       industries: selectedFilter.industries == null
           ? null
           : JobMarketHelper.jobIndustryListToIdList(selectedFilter.industries),
-      //[selectedFilter.industries.id],
       country: selectedFilter.country == null ? "" : selectedFilter.country,
     ));
     super.initState();
@@ -211,12 +209,15 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Container(
-                child: Align(
-                  alignment: Alignment.center,
-                  child: ImageIcon(
-                    AssetImage(
-                        "assets/icons/job_market/aktentasche-arbeiten.png"),
-                    size: 24,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: ImageIcon(
+                      AssetImage(
+                          "assets/icons/job_market/aktentasche-arbeiten.png"),
+                      size: 28,
+                    ),
                   ),
                 ),
               ),
@@ -264,11 +265,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
             child: Align(
               alignment: Alignment.topCenter,
               child: Padding(
-                padding: const EdgeInsets.only(top: 3.0),
+                padding: const EdgeInsets.only(top: 10.0),
                 child: ImageIcon(
                   AssetImage(
                       "assets/icons/job_market/platzhalter-zuordnen.png"),
-                  size: 24,
+                  size: 28,
                 ),
               ),
             ),
@@ -305,7 +306,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 children: [
                                   Text("FINDEN",
                                       style: TextStyle(
-                                          fontSize: FONT_SIZE_FILTER, color: Colors.white)),
+                                          fontSize: FONT_SIZE_FILTER,
+                                          color: Colors.white)),
                                   Padding(
                                     padding: const EdgeInsets.only(left: 6.0),
                                     child: ImageIcon(
@@ -357,27 +359,28 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       height: TEXT_FIELD_HEIGHT,
       child: Row(children: [
         Expanded(
-          TextField(
-        controller: controller,
-        maxLines: 1,
-        style: TextStyle(
-          fontSize: FONT_SIZE_FILTER,
-          color: Colors.black,
-        ),
-        decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
-          filled: true,
-          fillColor: Colors.white,
-          hintText: hintText,
-          border: new OutlineInputBorder(
-              borderRadius: const BorderRadius.all(
-                const Radius.circular(8.0),
-              ),
-              borderSide: BorderSide(
-                width: 0,
-                style: BorderStyle.none,
-              )),
-        ),
+          child: TextField(
+            controller: controller,
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: FONT_SIZE_FILTER,
+              color: Colors.black,
+            ),
+            decoration: InputDecoration(
+              contentPadding:
+                  EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+              filled: true,
+              fillColor: Colors.white,
+              hintText: hintText,
+              border: new OutlineInputBorder(
+                  borderRadius: const BorderRadius.all(
+                    const Radius.circular(8.0),
+                  ),
+                  borderSide: BorderSide(
+                    width: 0,
+                    style: BorderStyle.none,
+                  )),
+            ),
           ),
         ),
         IconButton(
@@ -386,7 +389,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               color: _jobTitleController.value == TextEditingValue.empty
                   ? Colors.black54
                   : Colors.black,
-              size: 24,
+              size: 28,
             ),
             alignment: Alignment.center,
             padding: EdgeInsets.only(left: 4.0),
@@ -434,7 +437,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           overflow: TextOverflow.ellipsis,
                         )),
             ),
-            Icon(Icons.keyboard_arrow_down, size: 28, color: Colors.black),
+            Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: Colors.black),
             selectedFilter.country == null || selectedFilter.country.isEmpty
                 ? Padding(
                     padding: EdgeInsets.only(left: 8.0),
@@ -443,7 +446,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     icon: Icon(
                       Icons.clear,
                       color: Colors.black,
-                      size: 24,
+                      size: 28,
                     ),
                     alignment: Alignment.center,
                     padding: EdgeInsets.only(left: 4.0),
@@ -496,7 +499,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     value: item,
                     child: Text(
                       item.name,
-                      style: TextStyle(color: Colors.black, fontSize: FONT_SIZE_FILTER),
+                      style: TextStyle(
+                          color: Colors.black, fontSize: FONT_SIZE_FILTER),
                       overflow: TextOverflow.ellipsis,
                     ),
                   );
@@ -510,7 +514,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 icon: Icon(
                   Icons.clear,
                   color: Colors.black,
-                  size: 24,
+                  size: 28,
                 ),
                 alignment: Alignment.center,
                 padding: EdgeInsets.only(left: 4.0),
@@ -553,8 +557,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                     "..."
                                 : selectedFilter.industries[0].identifier,
                             textAlign: TextAlign.left,
-                            style:
-                                TextStyle(fontSize: FONT_SIZE_FILTER, color: Colors.black),
+                            style: TextStyle(
+                                fontSize: FONT_SIZE_FILTER,
+                                color: Colors.black),
                             overflow: TextOverflow.ellipsis,
                           )
                         : Text(
@@ -568,13 +573,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           ),
                   ),
                 ),
-                Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: Colors.black),
+                Icon(Icons.keyboard_arrow_down,
+                    size: DROPDOWN_ICON_SIZE, color: Colors.black),
                 selectedFilter.industries.length > 0
                     ? IconButton(
                         icon: Icon(
                           Icons.clear,
                           color: Colors.black,
-                          size: 24,
+                          size: 28,
                         ),
                         alignment: Alignment.center,
                         padding: EdgeInsets.only(left: 4.0),
@@ -628,14 +634,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             "Anstellungsart",
                             style: TextStyle(
                               color: Colors.black54,
-                              fontSize: 16.0,
+                              fontSize: FONT_SIZE_FILTER,
                             ),
                             textAlign: TextAlign.left,
                             overflow: TextOverflow.ellipsis,
                           ),
                   ),
                 ),
-                Icon(Icons.keyboard_arrow_down, size: 32, color: Colors.black),
+                Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: Colors.black),
                 selectedFilter.jobTypes.length > 0
                     ? IconButton(
                         icon: Icon(
@@ -643,7 +649,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           color: selectedFilter.jobTypes.length == 0
                               ? Colors.black54
                               : Colors.black,
-                          size: 24,
+                          size: 28,
                         ),
                         alignment: Alignment.center,
                         padding: EdgeInsets.only(left: 4.0),
@@ -891,7 +897,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     Padding(
                       padding: EdgeInsets.only(top: 10.0),
                       child: Container(
-
                         height: 50,
                         child: Row(
                           children: [
@@ -900,30 +905,34 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 controller: _filterCountryController,
                                 onChanged: (value) {
                                   setState(() {
-                                    filteredCountries = _filterSearchResults(value);
+                                    filteredCountries =
+                                        _filterSearchResults(value);
                                   });
                                 },
                                 decoration: InputDecoration(
                                     labelText: "Suche",
                                     border: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.all(Radius.circular(8.0)))),
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(8.0)))),
                               ),
                             ),
-                            _filterCountryController.text.length > 0 ? IconButton(
-                                icon: Icon(
-                                  Icons.clear,
-                                  color: Colors.black,
-                                  size: 24,
-                                ),
-                                alignment: Alignment.center,
-                                padding: EdgeInsets.only(left: 4.0),
-                                onPressed: () {
-                                  setState(() {
-                                    _filterCountryController.text = "";
-                                    filteredCountries = _filterSearchResults(_filterCountryController.text);
-                                  });
-                                })
+                            _filterCountryController.text.length > 0
+                                ? IconButton(
+                                    icon: Icon(
+                                      Icons.clear,
+                                      color: Colors.black,
+                                      size: 24,
+                                    ),
+                                    alignment: Alignment.center,
+                                    padding: EdgeInsets.only(left: 4.0),
+                                    onPressed: () {
+                                      setState(() {
+                                        _filterCountryController.text = "";
+                                        filteredCountries =
+                                            _filterSearchResults(
+                                                _filterCountryController.text);
+                                      });
+                                    })
                                 : new Container()
                           ],
                         ),
@@ -947,7 +956,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 )
               ],
               content: Container(
-                width: MediaQuery. of(context). size. width,
+                width: MediaQuery.of(context).size.width,
                 child: ListView.builder(
                   itemExtent: 50,
                   shrinkWrap: false,
