@@ -9,7 +9,7 @@ class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
   final Room room;
   final String planUrl;
-  
+
   RoomItemWidget(this.room, this.equipments, this.planUrl);
 
   @override
@@ -19,6 +19,8 @@ class RoomItemWidget extends StatefulWidget {
 class _RoomItemWidgetState extends State<RoomItemWidget> {
   List<String> eqItems = List<String>();
   MediaQueryData queryData;
+
+  static const FONT_SIZE_FILTER = 16.0;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +49,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           child: Text(
                             "Raumart: ",
                             style: const TextStyle(
-                              fontSize: 15,
+                              fontSize: FONT_SIZE_FILTER,
                               color: Colors.black87,
                             ),
                           ),
@@ -55,7 +57,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                         Text(
                           widget.room.type,
                           style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: FONT_SIZE_FILTER,
                             color: Colors.black87,
                           ),
                         )
@@ -69,7 +71,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           child: Text(
                             "Ausstattung:",
                             style: const TextStyle(
-                              fontSize: 15,
+                              fontSize: FONT_SIZE_FILTER,
                               color: Colors.black87,
                             ),
                           ),
@@ -79,7 +81,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           child: Container(
                             child: Text(_eqItems(),
                               style: const TextStyle(
-                                fontSize: 15,
+                                fontSize: FONT_SIZE_FILTER,
                                 color: Colors.black87,
                               ),
                             ),

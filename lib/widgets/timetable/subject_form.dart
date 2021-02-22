@@ -25,9 +25,10 @@ class _SubjectFormState extends State<SubjectForm> {
   static const DEFAULT_COLORS = [Color(0xffCCCC99), Color(0xffF0D700), Color(0xffF37623),
     Color(0xffD13D3D), Color(0xff660066), Color(0xff45A9A9), Color(0xff006633), Color(0xff4A78D3)];
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
-  static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
+  static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
   static const BORDER_RADIUS = 8.0;
-  static const TEXT_FIELD_HEIGHT = 38.0;
+  static const TEXT_FIELD_HEIGHT = 48.0;
+  static const FONT_SIZE_FILTER = 16.0;
   List<Color> _colors = [Color(0xffc280fc), Color(0xff1efc30), Color(0xff1eedfc), Color(0xff011bbf),
     Color(0xfffc1bf4), Color(0xfff26063), Color(0xfff2ab60), Color(0xffbab57e),
     Color(0xff8c6523), Color(0xffc0ef62), Color(0xff62ef96), Color(0xff84443e)];
@@ -106,9 +107,8 @@ class _SubjectFormState extends State<SubjectForm> {
         _shownColors.add(_selectedColor);
         _shownColors.addAll(_colors.sublist(0, 7));
       } else {
-        _shownColors = _colors.sublist(0, 8);
+        _shownColors = _colors.sublist(0, 7);
       }
-
     }
   }
 
@@ -148,9 +148,9 @@ class _SubjectFormState extends State<SubjectForm> {
       errorMaxLines: 1,
       errorText: "Null",
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: hintText == "Informationen" ? const EdgeInsets.only(left: 4.0, top: 8, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10, right: 4.0),
+      contentPadding: hintText == "Informationen (optional)" ? const EdgeInsets.only(left: 5.0, top: 0, bottom: 6.0) : const EdgeInsets.only(left: 5.0, top: 0, right: 4.0),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: hintText == "Informationen" ? TEXT_COLOR : _error ? Colors.red : TEXT_COLOR),
+      hintStyle: TextStyle(color: hintText == "Informationen (optional)" ? TEXT_COLOR : _error ? Colors.red.shade700 : TEXT_COLOR),
     );
   }
 
@@ -256,7 +256,7 @@ class _SubjectFormState extends State<SubjectForm> {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
-            child: Text("Allgemeine Infos", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
+            child: Text("Allgemeine Infos", style: TextStyle(fontSize: FONT_SIZE_FILTER, fontWeight: FontWeight.w500),),
           ),
           Padding(
             padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
@@ -348,7 +348,7 @@ class _SubjectFormState extends State<SubjectForm> {
       child: Text(
         "Keine Vorschläge gefunden...",
         style: TextStyle(
-            color: Theme.of(context).disabledColor, fontSize: 16.0),
+            color: Theme.of(context).disabledColor, fontSize: FONT_SIZE_FILTER),
       ),
     );
   }
@@ -414,7 +414,7 @@ class _SubjectFormState extends State<SubjectForm> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
-        height: TEXT_FIELD_HEIGHT * 3,
+        height: TEXT_FIELD_HEIGHT * 2,
         decoration: _getBoxDecoration(),
         child: TextFormField(
           decoration: _getInputDecoration("Informationen (optional)"),
@@ -437,7 +437,7 @@ class _SubjectFormState extends State<SubjectForm> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
-        height: TEXT_FIELD_HEIGHT * 1.5,
+        height: TEXT_FIELD_HEIGHT * 1.3,
         decoration: _getBoxDecoration(),
         child: Row(
           mainAxisSize: MainAxisSize.max,
@@ -451,8 +451,8 @@ class _SubjectFormState extends State<SubjectForm> {
   List<Widget> _getColors(BuildContext context) {
     List<Widget> colorWidgets = [
       Padding(
-        padding: const EdgeInsets.only(left: 4.0),
-        child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : TEXT_COLOR),),
+        padding: const EdgeInsets.only(left: 5.0, right: 0.0),
+        child: Text("Farbe", style: TextStyle(fontSize: FONT_SIZE_FILTER, color: _colorNotSet ? Colors.red.shade700 : TEXT_COLOR),),
       )
     ];
     if(_shownColors.length > 0) {
@@ -470,9 +470,9 @@ class _SubjectFormState extends State<SubjectForm> {
   Widget _getColorContainer(Color color, BuildContext context) {
     double size;
     if(color == _selectedColor)
-      size = TEXT_FIELD_HEIGHT - 6;
+      size = TEXT_FIELD_HEIGHT;
     else
-      size = TEXT_FIELD_HEIGHT - 10;
+      size = TEXT_FIELD_HEIGHT - 4;
     return InkWell(
       onTap: () => _selectColor(color),
       child: Center(

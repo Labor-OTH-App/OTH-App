@@ -12,7 +12,7 @@ description: A new Flutter application.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 
-version: 2.0.3
+version: 2.0.4
 
 environment:
   sdk: ">=2.1.0 <3.0.0"
@@ -54,6 +54,7 @@ dependencies:
   package_info: ^0.4.3
   flutter_widget_from_html_core: ^0.5.1
   flutter_typeahead: ^1.8.8
+  image_picker: ^0.6.7+17
 
 dev_dependencies:
   flutter_test:
@@ -81,6 +82,7 @@ flutter:
     - assets/images/othr_logo.png
     - assets/images/studv_logo.png
     - assets/icons/enter.png
+    - assets/icons/feedback/img_placeholder.png
     - assets/icons/nav_menu/calendar.png
     - assets/icons/nav_menu/mensa.png
     - assets/icons/nav_menu/news.png

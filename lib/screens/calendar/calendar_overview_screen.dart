@@ -284,6 +284,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         child: Align(
             alignment: Alignment.center,
             child: Text(day.toString(),
+                semanticsLabel: "Details zum " + day.toString() + "." + _selectedDate.month.toString() + "." + _selectedDate.year.toString(),
               style: TextStyle(fontSize: 18),)
         ),
       ),
@@ -321,7 +322,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     List<MapEntry> entries = _eventsMappedToDays.entries.toList();
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.only(top: 4.0),
+        padding: const EdgeInsets.only(top: 5.0),
         child: ListView.builder(
             controller: _scrollController,
             itemCount: entries.length,
@@ -351,7 +352,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(14.0, 14.0, 14.0, 0.0 ),
+        padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
         child: Column(
           children: <Widget>[
             Calendar(scrollToOffset: _scrollToOffset, selectedDateCallback: _setNewDate,),

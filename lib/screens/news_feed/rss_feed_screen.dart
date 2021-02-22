@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
+
   @override
   _RssFeedScreenState createState() {
     _saveLastVisitedDate();
@@ -72,6 +73,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.filter_list),
+            tooltip: "Liste filtern",
             onPressed: () {
               showDialog(
                   context: context,

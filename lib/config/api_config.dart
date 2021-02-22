@@ -14,6 +14,7 @@ class APIConfig {
   /// Paths for university endpoint
   ///
   static const String UNIVERSITY_PATH = "/university/info";
+  static const String ROOMS_PATH = "/university/room";
 
   ///
   /// Paths for faculty endpoint
@@ -39,6 +40,11 @@ class APIConfig {
   static const String JOB_MARKET_INFO = "/jobmarket";
   static const String JOB_MARKET_LIST_JOBS = "/jobmarket/job";
   static const String JOB_MARKET_NEW_JOBS = "/jobmarket/new";
+
+  ///
+  /// Paths for feedback endpoint
+  ///
+  static const String FEEDBACK_PATH = "/feedback";
 
   ///
   /// URL for canteen plan
