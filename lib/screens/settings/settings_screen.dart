@@ -67,7 +67,7 @@ class SettingsScreen extends StatelessWidget {
               SizedBox(height: 5,),
               _buildSettingsEntry("Fakultätsauswahl", textColor, boxColor,  () => _showRedoFacultyDialog(context)),
               _buildSettingsEntry("Benachrichtigungen", textColor, boxColor, () => Navigator.of(context).pushNamed(NotificationsScreen.routeName)),
-              SizedBox(height: 10),
+              SizedBox(height: 15),
               _buildSettingsEntry("Feedback geben", textColor, boxColor, () => Navigator.of(context).pushNamed(FeedbackScreen.routeName)),
             ],
           ),
