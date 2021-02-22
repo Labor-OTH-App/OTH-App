@@ -132,28 +132,33 @@ class _FoodListState extends State<FoodList> {
         )
     );
 
-    widgetList.addAll(
-        foodList[group].map((food) => Card(
+    widgetList.addAll(foodList[group].map((food) => InkWell(
+        // this enables us to focus the item and make the food list navigable via keyboard/dpad
+        onTap: () => {},
+        child: Card(
           margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
           elevation: 2.0,
           child: Container(
             decoration: new BoxDecoration(color: Colors.white),
             child: ListTile(
               dense: true,
-              title: Text(
-                  food.name,
+              title: Text(food.name,
                   style: TextStyle(
                       color: Theme.of(context).primaryColor,
                       fontSize: 16,
-                      fontWeight: FontWeight.normal)
-              ),
-              subtitle: Text(CanteenHelper.formatAllergens(food.ingredients.toSet()), style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal)),
+                      fontWeight: FontWeight.normal)),
+              subtitle: Text(
+                  CanteenHelper.formatAllergens(food.ingredients.toSet()),
+                  style: TextStyle(
+                      color: Colors.grey,
+                      fontSize: 14,
+                      fontWeight: FontWeight.normal)),
               trailing: _buildTrailingIcon(food),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
             ),
           ),
-        ))
-    );
+        ))));
 
     return widgetList;
   }

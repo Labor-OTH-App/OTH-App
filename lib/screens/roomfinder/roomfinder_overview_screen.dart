@@ -211,11 +211,11 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           title: Text("Lernraumsuche zurzeit deaktiviert"),
           content: Text(message),
           actions: <Widget>[
-
             FlatButton(
               child: Text(
                 'Zurück',
                 style: TextStyle(color: Theme.of(context).primaryColor),
+                semanticsLabel: "Zurück",
               ),
               onPressed: () {
                 Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
@@ -225,6 +225,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
                 child: Text(
                   'Lernraumsuche testen',
                   style: TextStyle(color: Theme.of(context).primaryColor),
+                  semanticsLabel: "Lernraumsuche testen",
                 ),
                 onPressed: () {
                   Navigator.of(context).pop();

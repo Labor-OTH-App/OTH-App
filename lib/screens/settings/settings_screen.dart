@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/screens/info/copyright_screen.dart';
-import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/settings/feedback_screen.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
-
-import '../info/acknowledgements_screen.dart';
 
 
 class SettingsScreen extends StatelessWidget {

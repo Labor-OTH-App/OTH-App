@@ -44,6 +44,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   @override
   Widget build(BuildContext context) {
+    queryData = MediaQuery.of(context);
     return Scaffold(
         appBar: AppBar(
           title: Text("Feedback"),
@@ -51,7 +52,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         body: Container(
             height: 330,
             child: Padding(
-                padding: EdgeInsets.only(top: 10.0, left: 12.0, right: 12.0),
+                padding: EdgeInsets.only(top: 10.0, left: 8.0, right: 8.0),
                 child: Card(
                     elevation: 4,
                     color: Color.fromRGBO(196, 196, 196, 1),
@@ -94,7 +95,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                       : emptyImg,
                                   iImg: 2),
                               Padding(
-                                  padding: EdgeInsets.only(left: 6.0),
+                                  padding: EdgeInsets.only(left: 4.0),
                                   child: Text('${selectedImages.length}/3',
                                       style: TextStyle(color: Colors.black54))),
                               Spacer(),
@@ -205,8 +206,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
-        width: 50,
-        height: 50,
+        width: 48,
+        height: 48,
         decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
         child: Icon(Icons.upload_file, size: 40, color: Colors.white),
       ),
@@ -219,9 +220,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       onTap: null,
       onLongPress: () => [_showImageDeleteDialog(context, iImg)],
       child: Container(
-          width: 50,
-          height: 50,
-          child: CircleAvatar(radius: 50, backgroundImage: img)),
+          width: 48,
+          height: 48,
+          child: CircleAvatar(radius: 48, backgroundImage: img)),
     );
   }
 
@@ -229,15 +230,16 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
-        width: 100, //queryData.size.width * 0.30,
-        height: 30,
+        width: queryData.size.width*0.21,
+        height: 48,
         decoration: BoxDecoration(
             color: Colors.black, borderRadius: BorderRadius.circular(8)),
         child: Padding(
-          padding: const EdgeInsets.only(left: 15.0, right: 15.0, top: 2.0),
+          padding: const EdgeInsets.only(left: 6.0, right: 6.0, top: 12.0),
           child: Text(text,
               style: TextStyle(color: Colors.white, fontSize: 18.0),
-              textAlign: TextAlign.center),
+              textAlign: TextAlign.center,
+              maxLines: 1),
         ),
       ),
     );

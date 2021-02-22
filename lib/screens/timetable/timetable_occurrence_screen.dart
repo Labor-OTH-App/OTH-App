@@ -25,11 +25,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
-  static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
+  static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
   static const double COLOR_CONTAINER_WIDTH = 10;
-  static const double BASIC_INFO_TILE_HEIGHT = 50;
-  static const TEXT_FIELD_HEIGHT = 38.0;
-  static const double BUTTON_DIAMETER = 50;
+  static const double BASIC_INFO_TILE_HEIGHT = 56;
+  static const TEXT_FIELD_HEIGHT = 48.0;
+  static const double BUTTON_DIAMETER = 48;
   static const double FONT_SIZE = 16;
   static const BORDER_RADIUS = 8.0;
 
@@ -64,7 +64,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       errorMaxLines: 1,
       errorText: "Null",
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: multiline ? const EdgeInsets.only(left: 4.0, top: 8.0, bottom: 8.0) : const EdgeInsets.only(left: 4.0, top: -10.0),
+      contentPadding: multiline ? const EdgeInsets.only(left: 5.0, top: 0.0, bottom: 8.0) : const EdgeInsets.only(left: 5.0, top: 0.0),
       border: InputBorder.none,
       hintStyle: TextStyle(color: TEXT_COLOR),
     );
@@ -198,6 +198,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       leading: IconButton(
         onPressed: () => Navigator.of(context).pop(),
         icon: Icon(Icons.arrow_back),
+        tooltip: "Zurück",
       ),
     );
   }
@@ -448,7 +449,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         child: IconButton(
           onPressed: _editMode ? _saveTimetableOccurrence : _deleteTimetableOccurrence,
           color: LIGHTER_COLOR,
-          icon: Icon(_editMode ? Icons.check : Icons.delete, color: Theme.of(context).primaryColor),
+          icon: Icon(_editMode ? Icons.check : Icons.delete, color: Theme.of(context).primaryColor,),
+          tooltip: "Serienelement löschen",
         ),
       ),
     );
@@ -466,6 +468,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         onPressed: _editMode ? _cancelEditation : _editTimetableOccurrence,
         color: LIGHTER_COLOR,
         icon: Icon(_editMode ? Icons.clear : Icons.edit, color: Theme.of(context).primaryColor),
+        tooltip: "Fach bearbeiten",
       ),
     );
   }
