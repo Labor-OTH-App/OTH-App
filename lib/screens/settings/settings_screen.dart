@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/screens/settings/copyright_screen.dart';
-import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/settings/feedback_screen.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
-
-import 'acknowledgements_screen.dart';
 
 
 class SettingsScreen extends StatelessWidget {
@@ -69,13 +65,6 @@ class SettingsScreen extends StatelessWidget {
             children: <Widget>[
               SizedBox(height: 5,),
               _buildSettingsEntry("Fakultätsauswahl", textColor, boxColor,  () => _showRedoFacultyDialog(context)),
-              SizedBox(height: 10,),
-              _buildSettingsEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
-              SizedBox(height: 10,),
-              _buildSettingsEntry("Datenschutzerklärung", textColor, boxColor, () => Navigator.of(context).pushNamed(DsgvoStatementScreen.routeName)),
-              SizedBox(height: 10,),
-              _buildSettingsEntry("Danksagungen", textColor, boxColor, () => Navigator.of(context).pushNamed(AcknowledgementsScreen.routeName)),
-              SizedBox(height: 10,),
               _buildSettingsEntry("Feedback geben", textColor, boxColor, () => Navigator.of(context).pushNamed(FeedbackScreen.routeName)),
             ],
           ),

@@ -11,6 +11,8 @@ import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/info/info_screen.dart';
+import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
@@ -37,12 +39,12 @@ import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
-import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/settings/feedback_screen.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
-import 'package:oth_app/screens/settings/copyright_screen.dart';
-import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
+import 'package:oth_app/screens/info/copyright_screen.dart';
+import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
@@ -187,6 +189,8 @@ class OthApp extends StatelessWidget {
             AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
             TimetableOccurrenceScreen.routeName: (ctx) =>
                 TimetableOccurrenceScreen(),
+            InfoScreen.routeName: (ctx) => InfoScreen(),
+            UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
           },
         ),
       ),
@@ -379,7 +383,16 @@ class _HomeScreenState extends State<HomeScreen> {
                           Navigator.of(context)
                               .pushNamed(SettingsScreen.routeName);
                         },
-                      )
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.info_outline),
+                        tooltip: "Informationen",
+                        onPressed: () {
+                          Navigator.of(context)
+                              .pushNamed(InfoScreen.routeName);
+                        },
+                      ),
+
                     ],
                   ),
                   body: Center(
