@@ -45,8 +45,10 @@ import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
+import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
@@ -170,6 +172,7 @@ class OthApp extends StatelessWidget {
             CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
             DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
             AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
+            NotificationsScreen.routeName: (ctx) => NotificationsScreen(),
             FeedbackScreen.routeName: (ctx) => FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
@@ -242,8 +245,18 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _buildNotificationBadge(String name) {
-    bool visible = (name == 'NEUIGKEITEN') || (name == 'JOBBÖRSE');
+  Widget _buildNotificationBadge(String name)
+  {
+    bool visible;
+    if(name == 'NEUIGKEITEN' && Provider.of<Config>(context, listen:true).isNotificationNews()){
+      visible = true;
+    }
+    else if(name == 'JOBBÖRSE' && Provider.of<Config>(context, listen:true).isNotificationJobs()){
+      visible = true;
+    }
+    else{
+      visible = false;
+    }
 
     if (name == 'JOBBÖRSE') {
       return BlocBuilder<JobMarketBloc, JobMarketState>(
