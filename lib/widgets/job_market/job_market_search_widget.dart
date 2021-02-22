@@ -447,6 +447,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     onPressed: () {
                       setState(() {
                         selectedFilter.country = "";
+                        _filterCountryController.text = "";
                       });
                     })
           ],
@@ -863,7 +864,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   void _showCountrySingleChoiceAlertDialog(BuildContext context) {
-    filteredCountries = _filterSearchResults("");
+    filteredCountries = _filterSearchResults(_filterCountryController.text);
 
     showDialog(
         context: context,
@@ -871,24 +872,81 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           return StatefulBuilder(builder: (context, setState) {
             return AlertDialog(
               title: Container(
-                child: TextField(
-                  controller: _filterCountryController,
-                  onChanged: (value) {
-                    setState(() {
-                      filteredCountries = _filterSearchResults(value);
-                    });
-                  },
-                  decoration: InputDecoration(
-                      labelText: "Suche",
-                      border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.all(Radius.circular(8.0)))),
+                child: Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Wähle ein Land...",
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.black,
+                            fontWeight: FontWeight.normal),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(top: 10.0),
+                      child: Container(
+
+                        height: 50,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: _filterCountryController,
+                                onChanged: (value) {
+                                  setState(() {
+                                    filteredCountries = _filterSearchResults(value);
+                                  });
+                                },
+                                decoration: InputDecoration(
+                                    labelText: "Suche",
+                                    border: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.all(Radius.circular(8.0)))),
+                              ),
+                            ),
+                            _filterCountryController.text.length > 0 ? IconButton(
+                                icon: Icon(
+                                  Icons.clear,
+                                  color: Colors.black,
+                                  size: 24,
+                                ),
+                                alignment: Alignment.center,
+                                padding: EdgeInsets.only(left: 4.0),
+                                onPressed: () {
+                                  setState(() {
+                                    _filterCountryController.text = "";
+                                    filteredCountries = _filterSearchResults(_filterCountryController.text);
+                                  });
+                                })
+                                : new Container()
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              actions: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: FlatButton(
+                    child: Text(
+                      "ABBRECHEN",
+                      textAlign: TextAlign.left,
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                )
+              ],
               content: Container(
-                width: 300,
-                height: 300,
+                width: MediaQuery. of(context). size. width,
                 child: ListView.builder(
+                  itemExtent: 50,
                   shrinkWrap: false,
                   itemCount:
                       filteredCountries == null ? 0 : filteredCountries.length,
@@ -897,7 +955,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       child: InkWell(
                         onTap: () {
                           setState(() {
-                            //selectedFilter.country = filteredCountries[index];
                             _setSelectedCountry(filteredCountries[index]);
                             Navigator.pop(context);
                           });

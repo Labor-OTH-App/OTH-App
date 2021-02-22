@@ -91,26 +91,31 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     //_refresh();
     return Scaffold(
       appBar: _appBarView(),
-      body: SingleChildScrollView(
-        child: Container(
-          // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
-          height: MediaQuery.of(context).size.height -
-              AppBar().preferredSize.height -
-              MediaQuery.of(context).padding.top,
-          width: MediaQuery.of(context).size.width,
-          child: Column(
-            children: <Widget>[
-              Container(
-                child: _jobMarketSearchWidget(),
-              ),
-              Expanded(
-                child: new RefreshIndicator(
-                  color: Theme.of(context).primaryColor,
-                  child: _jobItemsListView(),
-                  onRefresh: _refresh,
+      body: new GestureDetector(
+        onTap: () {
+          FocusScope.of(context).requestFocus(new FocusNode());
+        },
+        child: SingleChildScrollView(
+          child: Container(
+            // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
+            height: MediaQuery.of(context).size.height -
+                AppBar().preferredSize.height -
+                MediaQuery.of(context).padding.top,
+            width: MediaQuery.of(context).size.width,
+            child: Column(
+              children: <Widget>[
+                Container(
+                  child: _jobMarketSearchWidget(),
                 ),
-              ),
-            ],
+                Expanded(
+                  child: new RefreshIndicator(
+                    color: Theme.of(context).primaryColor,
+                    child: _jobItemsListView(),
+                    onRefresh: _refresh,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
