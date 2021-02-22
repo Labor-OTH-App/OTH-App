@@ -182,10 +182,10 @@ class _FoodListState extends State<FoodList> {
     var filteredIngredients = ingredients.where((ingredient) => !CanteenHelper.isAllergen(ingredient));
 
     return filteredIngredients.map(
-      (ingredient) => IconTheme(
-        data: IconThemeData(color: Theme.of(context).primaryColor),
-        child: ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredient))),
-      )
+            (ingredient) => IconTheme(
+          data: IconThemeData(color: Theme.of(context).primaryColor),
+          child: ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredient))),
+        )
     ).toList();
   }
 }

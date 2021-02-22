@@ -1,27 +1,26 @@
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/models/bus_connection/bus_line.dart';
+import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'base_service.dart';
-import 'package:oth_app/models/canteen/food.dart';
-import 'package:oth_app/models/canteen/canteen.dart';
 
 
 class BusConnectionService {
   BaseService _baseService = BaseService();
-  DateFormat _dateFormat = DateFormat("yyyy-MM-dd");
 
-  Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {
+  Future<List<BusLine>> fetchBusLinePlan(BusStartLocation busStartLocation) async {
     try {
-      var canteenId = canteen.id;
+      var busStartLocationId = busStartLocation.id;
 
-      var dateString = _dateFormat.format(date);
-
-      final response = await _baseService.get(APIConfig.OPEN_MENSA_API + "/$canteenId/days/$dateString/meals");
+      final response = await _baseService.get(APIConfig.BUS_CONNECTION_API + "$busStartLocationId");
       final rawFood = List.from(response.data);
 
-      List<Food> foodItems = rawFood.map((food) => Food.fromJson(food)).toList();
+      /// here alot of parsing stuff
 
-      return foodItems;
+      List<BusLine> busLineItems = rawFood.map((busLine) => BusLine.fromJson(busLine)).toList();
+
+      return busLineItems;
     }
     on DioError catch (error, stacktrace) {
       print(error);

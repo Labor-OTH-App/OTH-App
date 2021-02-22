@@ -51,6 +51,11 @@ class APIConfig {
   ///
   static const String OPEN_MENSA_API = "https://openmensa.org/api/v2/canteens";
 
+  ///
+  /// URL for bus connection plan
+  ///
+  static const String BUS_CONNECTION_API = "http://www.bayern-fahrplan.de/xhr_departures_monitor?limit=40&zope_command=dm_next&nameInfo_dm=";
+
 }
 
 enum ApiMode {
