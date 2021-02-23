@@ -8,7 +8,7 @@ import 'package:oth_app/screens/info/useful_links_screen.dart';
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
 
-  Widget _buildSettingsEntry(String title, Color textColor, Color backgroundColor, Function onPressed) {
+  Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor, Function onPressed) {
     return GestureDetector(
         child: Card(
           child: Center(
@@ -41,13 +41,13 @@ class InfoScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
                 SizedBox(height: 5,),
-                _buildSettingsEntry("Nützliche Links", textColor, boxColor, () => Navigator.of(context).pushNamed(UsefulLinksScreen.routeName)),
+                _buildInfosEntry("Nützliche Links", textColor, boxColor, () => Navigator.of(context).pushNamed(UsefulLinksScreen.routeName)),
                 SizedBox(height: 10,),
-                _buildSettingsEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
+                _buildInfosEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
                 SizedBox(height: 10,),
-                _buildSettingsEntry("Datenschutzerklärung", textColor, boxColor, () => Navigator.of(context).pushNamed(DsgvoStatementScreen.routeName)),
+                _buildInfosEntry("Datenschutzerklärung", textColor, boxColor, () => Navigator.of(context).pushNamed(DsgvoStatementScreen.routeName)),
                 SizedBox(height: 10,),
-                _buildSettingsEntry("Danksagungen", textColor, boxColor, () => Navigator.of(context).pushNamed(AcknowledgementsScreen.routeName)),
+                _buildInfosEntry("Danksagungen", textColor, boxColor, () => Navigator.of(context).pushNamed(AcknowledgementsScreen.routeName)),
                 SizedBox(height: 10,),
               ],
             ),
