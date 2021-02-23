@@ -52,6 +52,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   void initState() {
     _setHolidays();
     super.initState();
+    _usedPrevNextButton = false;
     _pageViewController = PageController(initialPage: 999);
     _setStartDateOfWeekAndLectures();
     _currentMonth = MONTHS[_startDateOfWeek.month - 1];
