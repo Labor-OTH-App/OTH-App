@@ -2,21 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
-import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
-import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
-import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/repositories/bus_connection_repository.dart';
-import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 
-class CanteenSelection extends StatefulWidget {
+class BusStartLocationSelection extends StatefulWidget {
   @override
-  _CanteenSelectionState createState() => _CanteenSelectionState();
+  _BusStartLocationSelectionState createState() => _BusStartLocationSelectionState();
 }
 
-class _CanteenSelectionState extends State<CanteenSelection> {
+class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
   final BusConnectionRepository _busStartLocationRepository = BusConnectionRepository.instance;
 
   BusStartLocation _selectedBusStartLocation;
@@ -71,15 +67,16 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         ),
         onTap: () => showDialog(
           context: context,
-          builder: (ctx) => createSelectedBusConnectionStopSelectionDialog(busStartLocations),
+          builder: (ctx) => createSelectedBusConnectionDialog(busStartLocations),
         ),
       ),
     );
   }
 
 
+  //createCanteenSelectionDialog
 
-  Widget createSelectedBusConnectionStopSelectionDialog(List<BusStartLocation> busStartLocations) {
+  Widget createSelectedBusConnectionDialog(List<BusStartLocation> busStartLocations) {
     return AlertDialog(
       title: Text("Wähle deinen Standort"),
       content: SingleChildScrollView(

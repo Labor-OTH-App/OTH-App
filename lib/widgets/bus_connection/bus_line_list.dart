@@ -1,18 +1,20 @@
+import 'dart:async';
+
 import "package:collection/collection.dart";
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
+import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_state.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
-import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 
 class BusLineList extends StatefulWidget {
-  final Function(int) _onPageChanged;
   final PageController _pageController;
 
-  BusLineList(this._onPageChanged, this._pageController);
+  BusLineList(this._pageController);
 
   @override
   _BusLineListState createState() => _BusLineListState();
@@ -20,11 +22,12 @@ class BusLineList extends StatefulWidget {
 
 class _BusLineListState extends State<BusLineList> {
 
+  DateFormat dateFormat = DateFormat("HH:mm");
+
   @override
   Widget build(BuildContext context) {
     return PageView.builder(
       controller: widget._pageController,
-      onPageChanged: widget._onPageChanged,
       itemBuilder: (context, _) {
         return BlocConsumer (
           bloc: BlocProvider.of<BusConnectionPlanBloc>(context),
@@ -33,6 +36,19 @@ class _BusLineListState extends State<BusLineList> {
         );
       },
     );
+  }
+
+  Completer<void> _refreshCompleter;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshCompleter = Completer<void>();
+  }
+
+  Future _refresh() async {
+    BlocProvider.of<BusConnectionPlanBloc>(context).add(UpdateSelectedBusStartLocation());
+    return _refreshCompleter.future;
   }
 
   Widget _buildUiOnState(BuildContext context, BusConnectionPlanState state) {
@@ -61,11 +77,11 @@ class _BusLineListState extends State<BusLineList> {
       return Container(
           margin: EdgeInsets.only(left: 10, right: 10),
           child: ListView(
-            children: _buildFoodListWidgets(groupBy(busLine, (val) => val.category)),
+            children: _buildBusLineListWidgets(groupBy(busLine, (val) => val.category)),
           )
       );
     else
-      return Center(child: Text("Mensaplan (noch) nicht verfügbar"));
+      return Center(child: Text("Busverbindungen (noch) nicht verfügbar"));
   }
 
   Widget _getErrorContent() {
@@ -77,7 +93,7 @@ class _BusLineListState extends State<BusLineList> {
     );
   }
 
-  List<Widget> _buildFoodListWidgets(Map<dynamic, List<BusLine>> groupedFood) {
+  List<Widget> _buildBusLineListWidgets(Map<dynamic, List<BusLine>> groupedFood) {
     var widgetList = <Widget>[];
       widgetList.addAll(_buildFoodGroup("Suppe", groupedFood));
     return widgetList;
@@ -96,23 +112,6 @@ class _BusLineListState extends State<BusLineList> {
               elevation: 4,
               child: Row(
                 mainAxisSize: MainAxisSize.max,
-                children: [
-                  Expanded(
-                    child: Container(
-                      child: Text(group,
-                          style: TextStyle(
-                              color: Theme.of(context).primaryColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.normal
-                          )
-                      ),
-                      decoration: BoxDecoration(
-                        color: Color(0xffe3e3e3),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
-                    ),
-                  ),
-                ],
               ),
             ),
           ],
@@ -128,49 +127,23 @@ class _BusLineListState extends State<BusLineList> {
             child: ListTile(
               dense: true,
               title: Text(
-                  busLine.line + "/ " + busLine.to,
+                  dateFormat.format(busLine.departure) + "     " + busLine.line,
                   style: TextStyle(
                       color: Theme.of(context).primaryColor,
                       fontSize: 16,
                       fontWeight: FontWeight.normal)
               ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+              subtitle: Padding(padding: EdgeInsets.only(top: 5), child: Row(children: [
+                Padding(child: Text('➔ '+ busLine.to, style: TextStyle(fontSize: 15),),padding: EdgeInsets.only(left: 70),),
+              ],
+              )
+              ),
+             // subtitle: Padding(padding: EdgeInsets.only(top: 10),  Text("➔ "+busLine.to,  style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal )),
+             // contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
             ),
           ),
         ))
     );
-
     return widgetList;
-  }
-
- /* Widget _buildTrailingIcon(Food food) {
-    return Column(
-      children: <Widget>[
-        Text(CanteenHelper.formatFoodPrice(food.foodPrice.student)),
-        Row(
-          children: _buildIngredientIconFor(food),
-          mainAxisSize: MainAxisSize.min,
-        )
-      ],
-      crossAxisAlignment: CrossAxisAlignment.end,
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-    );
-  } */
-
-  List<IconTheme> _buildIngredientIconFor(Food food) {
-    var ingredients = food.ingredients.toSet();
-    if (ingredients.contains('vegetarisch') && ingredients.contains('vegan')) {
-      ingredients.remove('vegetarisch');
-    }
-
-    // Filter allergens, since those are going to be displayed differently
-    //var filteredIngredients = ingredients.where((ingredient) => !CanteenHelper.isAllergen(ingredient));
-
-    /*return filteredIngredients.map(
-            (ingredient) => IconTheme(
-          data: IconThemeData(color: Theme.of(context).primaryColor),
-          child: ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredient))),
-        )
-    ).toList(); */
   }
 }

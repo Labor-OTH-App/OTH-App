@@ -1,12 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
-import 'package:oth_app/blocs/canteen/canteen_event.dart';
-import 'package:oth_app/helpers/canteen/canteen_helper.dart';
-import 'package:oth_app/widgets/canteen/canteen_selection.dart';
-import 'package:oth_app/widgets/canteen/date_selection.dart';
-import 'package:oth_app/widgets/canteen/food_list.dart';
+import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
+import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
+import 'package:oth_app/models/bus_connection/bus_start_location.dart';
+import 'package:oth_app/widgets/bus_connection/bus_line_list.dart';
+import 'package:oth_app/widgets/bus_connection/bus_start_location_selection.dart';
+
 
 
 class BusConnectionOverviewScreen extends StatefulWidget {
@@ -20,48 +22,48 @@ class BusConnectionOverviewScreen extends StatefulWidget {
 
 class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScreen> {
   PageController _pageController = PageController();
-  List<DateTime> selectableDates = CanteenHelper.getDatesForCurrentAndNextWeek();
-  DateTime selectedDate = CanteenHelper.getSelectedDate();
+  //List<DateTime> selectableDates = CanteenHelper.getDatesForCurrentAndNextWeek();
+  //DateTime selectedDate = CanteenHelper.getSelectedDate();
 
   // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
-  final Widget canteenSelection =  Container(
-    child: CanteenSelection(),
+  final Widget busStartLocationSelection =  Container(
+    child: BusStartLocationSelection(),
     margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
   );
 
-  void _updateDateFrom(int index) {
+  /*void _updateDateFrom(int index) {
     var date = selectableDates[index];
     setState(() => selectedDate = date);
     BlocProvider.of<CanteenPlanBloc>(context).add(UpdateSelectedDate(date: date));
-  }
+  } */
 
   @override
   Widget build(BuildContext context) {
 
+    /*body: new RefreshIndicator(
+      color: Theme.of(context).primaryColor,
+      child: _feedItemsListView(),
+      onRefresh: _refresh,
+    ), */
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text("MENSAPLAN"),
-        actions: <Widget>[
-          _buildIngredientPopupMenu()
-        ],
+        title: Text("BUSVERBINDUNGEN"),
       ),
       body: Column(
         children: <Widget> [
-          canteenSelection,
-          Container(
-            child: DateSelection(selectableDates, selectedDate, _pageController),
-            margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
-          ),
+          busStartLocationSelection,
           Expanded(
-            child: FoodList(selectableDates, _updateDateFrom, _pageController),
+            child: BusLineList(_pageController),
           )
         ],
       ),
     );
   }
 
-  Widget _buildIngredientPopupMenu() {
+
+  /*Widget _buildIngredientPopupMenu() {
     return PopupMenuButton(
         icon: const Icon(Icons.info_outline),
         tooltip: 'Inhaltsstoffe',
@@ -80,7 +82,7 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
           _buildIngredientPopupMenuButton("Vegan", "vegan"),
         ]
     );
-  }
+  } */
 
   Widget _buildIngredientPopupMenuButton(String ingredientName, String ingredientIconName) {
     var primaryColorOfTheme = Theme.of(context).primaryColor;
@@ -91,11 +93,7 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
             margin: EdgeInsets.only(right: 8),
             child: IconTheme(
               data: IconThemeData(color: primaryColorOfTheme),
-              child:  ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredientIconName))),
             )),
-        Expanded(
-            child: Text(ingredientName,
-                style: TextStyle(color: primaryColorOfTheme)))
       ]),
       enabled: false,
     );
