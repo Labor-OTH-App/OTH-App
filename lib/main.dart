@@ -356,7 +356,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     centerTitle: true,
                     title: Text("OTH APP"),
                   ),
-                  body: Center(
+                  body: Column(children: <Widget>[
+                  Padding(padding: EdgeInsets.only(top:30)),
+                  Center(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: <Widget>[
@@ -402,16 +404,25 @@ class _HomeScreenState extends State<HomeScreen> {
                               () => Navigator.pushNamed(
                                   context, JobMarketScreen.routeName),
                             ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/bus.png",
-                              "FAHRPLÄNE",
-                                  () => Navigator.pushNamed(
-                                  context, BusConnectionOverviewScreen.routeName),
-                            ),
                           ],
                         ),
                       ],
                     ),
+                  ),
+                    Center(
+                      child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          _buildNavButton(
+                            "assets/icons/nav_menu/bus.png",
+                            "FAHRPLÄNE",
+                                () => Navigator.pushNamed(
+                                context, BusConnectionOverviewScreen.routeName),
+                          ),
+                        ],
+                      )
+                  )
+                  ],
                   ),
                   floatingActionButton: FloatingActionButton(
                     heroTag: 'tag1',

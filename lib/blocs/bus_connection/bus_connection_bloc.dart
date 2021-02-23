@@ -1,9 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/repositories/bus_connection_repository.dart';
-
 import 'bus_connection_event.dart';
 import 'bus_connection_state.dart';
 
@@ -16,7 +14,6 @@ class BusConnectionPlanBloc extends Bloc<BusConnectionPlanEvent, BusConnectionPl
   }
 
   BusStartLocation _selectedBusStartLocation;
-  DateTime _selectedDate;
 
   @override
   BusConnectionPlanState get initialState => BusConnectionPlanUninitialized();
@@ -24,14 +21,15 @@ class BusConnectionPlanBloc extends Bloc<BusConnectionPlanEvent, BusConnectionPl
   @override
   Stream<BusConnectionPlanState> mapEventToState(BusConnectionPlanEvent event) async* {
     try {
+      print('here');
       yield BusConnectionPlanLoading();
-      if (event is InitCanteenPlan) {
+      if (event is InitBusConnectionPlan) {
         _selectedBusStartLocation = await _busConnectionRepository.getStoredBusStartLocation();
-        _selectedDate = DateTime.now();
+
+        print('here');
 
         List<BusLine> busLine = await _busConnectionRepository.fetchBusLinePlan(_selectedBusStartLocation);
 
-        yield BusConnectionPlanLoaded(busLine);
         yield BusConnectionPlanLoaded(busLine);
       }
       else if (event is UpdateSelectedBusStartLocation) {

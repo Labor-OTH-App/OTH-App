@@ -73,9 +73,6 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
     );
   }
 
-
-  //createCanteenSelectionDialog
-
   Widget createSelectedBusConnectionDialog(List<BusStartLocation> busStartLocations) {
     return AlertDialog(
       title: Text("Wähle deinen Standort"),

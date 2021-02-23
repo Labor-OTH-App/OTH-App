@@ -21,7 +21,6 @@ class BusConnectionRepository {
     BusStartLocation(id: 195, name: "Seybothstraße"),
     BusStartLocation(id: 300, name: "Galgenbergstraße"),
     BusStartLocation(id: 194, name: "Prüfening"),
-
   ];
 
   Future<List<BusLine>> fetchBusLinePlan(BusStartLocation busStartLocation) async {
@@ -40,9 +39,9 @@ class BusConnectionRepository {
     var busStartLocations = getBusStartLocations();
 
     if (_prefs.containsKey(recentSelectedBusStartLocation)) {
-      var storedCanteenId = _prefs.getInt(recentSelectedBusStartLocation);
+      var storedBusStartLocationId = _prefs.getInt(recentSelectedBusStartLocation);
 
-      return busStartLocations.firstWhere((busStartLocation) => busStartLocation.id == storedCanteenId, orElse: () => busStartLocations.first);
+      return busStartLocations.firstWhere((busStartLocation) => busStartLocation.id == storedBusStartLocationId, orElse: () => busStartLocations.first);
     }
     else
       return busStartLocations.first;

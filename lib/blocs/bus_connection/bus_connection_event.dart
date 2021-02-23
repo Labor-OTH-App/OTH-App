@@ -12,11 +12,6 @@ abstract class BusConnectionPlanEvent extends Equatable {
 
 class InitBusConnectionPlan extends BusConnectionPlanEvent {}
 
-class UpdateSelectedDate extends BusConnectionPlanEvent{
-  final DateTime date;
-
-  UpdateSelectedDate({@required this.date});
-}
 
 class UpdateSelectedBusStartLocation extends BusConnectionPlanEvent {
   final BusStartLocation busStartLocation;
