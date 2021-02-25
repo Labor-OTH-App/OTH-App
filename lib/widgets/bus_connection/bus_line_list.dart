@@ -106,7 +106,7 @@ class _BusLineListState extends State<BusLineList> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
-              child: Container(height: 34, color: Colors.white,),
+              child: Container(height: 0, color: Colors.white,),
             ),
             Card(
               elevation: 4,

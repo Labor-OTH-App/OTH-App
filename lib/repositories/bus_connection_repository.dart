@@ -21,6 +21,7 @@ class BusConnectionRepository {
     BusStartLocation(id: 195, name: "Seybothstraße"),
     BusStartLocation(id: 300, name: "Galgenbergstraße"),
     BusStartLocation(id: 194, name: "Prüfening"),
+    BusStartLocation(id: 4014030, name: "Test Bayern Fahrplan")
   ];
 
   Future<List<BusLine>> fetchBusLinePlan(BusStartLocation busStartLocation) async {

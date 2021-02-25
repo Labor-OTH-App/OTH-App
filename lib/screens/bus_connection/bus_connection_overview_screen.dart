@@ -31,6 +31,16 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
     margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
   );
 
+  final Widget busStartLocationSelection1 =
+  Container(
+    child: Row(
+      children: [
+        BusStartLocationSelection(),
+      ],
+    ),
+  );
+
+
   /*void _updateDateFrom(int index) {
     var date = selectableDates[index];
     setState(() => selectedDate = date);
