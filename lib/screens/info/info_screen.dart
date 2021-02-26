@@ -30,8 +30,7 @@ class InfoScreen extends StatelessWidget {
 
     return Scaffold(
         appBar: AppBar(
-          centerTitle: true,
-          title: Text("INFOS"),
+          title: Text("Infos"),
         ),
         body: Center(
           child: Container(
