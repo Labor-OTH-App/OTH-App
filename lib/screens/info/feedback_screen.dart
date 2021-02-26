@@ -50,7 +50,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           title: Text("Feedback"),
         ),
         body: Container(
-            height: 330,
+            height: 370,
             child: Padding(
                 padding: EdgeInsets.only(top: 10.0, left: 8.0, right: 8.0),
                 child: Card(
@@ -108,8 +108,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Widget _categoryDropDownButton() {
     return Container(
-      height: 30,
-      width: 360,
+      height: 48,
+      width: queryData.size.width,
       decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: const BorderRadius.all(Radius.circular(8))),
@@ -144,7 +144,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
     return Container(
-      height: 30,
+      height: 48,
       child: TextField(
         controller: controller,
         maxLines: 1,

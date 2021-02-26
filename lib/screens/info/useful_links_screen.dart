@@ -30,18 +30,17 @@ class UsefulLinksScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
-        title: Text("NÜTZLICHE LINKS"),
+        title: Text("Nützliche Links"),
       ),
       body: ListView(
         children: [
           buildListTileForModuleHandBooks(context),
           buildListTile(
-              'OTH Portal',
+              'OTH Portal (HisInOne)',
               'https://hisinone-studium.oth-regensburg.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
               Icons.turned_in_outlined),
           buildListTile(
-              'Stundenplan - Web Untis',
+              'Stundenplan (Web Untis)',
               'https://kephiso.webuntis.com/WebUntis/?school=OTH-Regensburg#/basic/login',
               Icons.schedule),
           buildListTile(
@@ -49,7 +48,7 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://elearning.uni-regensburg.de/course/index.php?categoryid=892',
               Icons.view_list),
           buildListTile(
-              'Prüfungsanmeldung - Noten',
+              'Prüfungsanmeldung - Noten (QIS)',
               'https://qis.oth-regensburg.de/qisserver/rds?state=user&type=0&topitem=&breadCrumbSource=&topitem=functions',
               Icons.verified_rounded),
           buildListTile(
@@ -65,21 +64,37 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://www.oth-regensburg.de/rechenzentrum/services-und-support/software/software-fuer-studierende.html',
               Icons.settings_system_daydream_sharp),
           buildListTile(
+              'Studierendenvertretung (Stuv)',
+              'https://stuv.othr.de/',
+              Icons.group_rounded),
+          buildListTile(
               'Stuv Chat',
               'https://stuv.oth-regensburg.de/stud-chat/channel/welcome',
               Icons.chat_outlined),
           buildListTile(
-              'OTH Shop', 'https://oth-shop.de/', Icons.shopping_cart_sharp),
-          buildListTile(
               'Ersti Guide',
               'https://www.oth-regensburg.de/fileadmin/user_upload/Studienf___hrer_Regensburg_WS_2019.pdf',
               Icons.info_outline),
+          buildListTile(
+              'Allgemeine Studienberatung',
+              'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung.html',
+              Icons.question_answer_outlined),
+          buildListTile(
+              'Familienbüro',
+              'https://www.oth-regensburg.de/studium/service-und-beratung/familienbuero.html',
+              Icons.family_restroom),
+          buildListTile(
+              'Psychosoziale Beratung',
+              'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung/psychosoziale-beratung.html',
+              Icons.group_outlined),
           buildListTile(
               'Alumni',
               'https://his.othr.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
               Icons.school),
           buildListTile('Virtual Nanny', 'https://virtualnanny.de/home',
               Icons.child_care),
+          buildListTile(
+              'OTH Shop', 'https://oth-shop.de/', Icons.shopping_cart_sharp),
         ],
       ),
     );
@@ -107,7 +122,7 @@ class UsefulLinksScreen extends StatelessWidget {
 
     if (link.length > 0) {
       return buildListTile(
-          "Modulhandbuch ($selectedFaculty)", link, Icons.view_module);
+          "Modulhandbücher ($selectedFaculty)", link, Icons.view_module);
     }
     return Text('');
   }

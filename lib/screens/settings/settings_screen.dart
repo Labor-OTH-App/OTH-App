@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/screens/settings/feedback_screen.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/providers/config.dart';
@@ -66,9 +65,8 @@ class SettingsScreen extends StatelessWidget {
             children: <Widget>[
               SizedBox(height: 5,),
               _buildSettingsEntry("Fakultätsauswahl", textColor, boxColor,  () => _showRedoFacultyDialog(context)),
+              SizedBox(height: 10,),
               _buildSettingsEntry("Benachrichtigungen", textColor, boxColor, () => Navigator.of(context).pushNamed(NotificationsScreen.routeName)),
-              SizedBox(height: 15),
-              _buildSettingsEntry("Feedback geben", textColor, boxColor, () => Navigator.of(context).pushNamed(FeedbackScreen.routeName)),
             ],
           ),
         ),
