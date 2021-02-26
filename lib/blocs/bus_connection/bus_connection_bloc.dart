@@ -21,12 +21,9 @@ class BusConnectionPlanBloc extends Bloc<BusConnectionPlanEvent, BusConnectionPl
   @override
   Stream<BusConnectionPlanState> mapEventToState(BusConnectionPlanEvent event) async* {
     try {
-      print('here');
       yield BusConnectionPlanLoading();
       if (event is InitBusConnectionPlan) {
         _selectedBusStartLocation = await _busConnectionRepository.getStoredBusStartLocation();
-
-        print('here');
 
         List<BusLine> busLine = await _busConnectionRepository.fetchBusLinePlan(_selectedBusStartLocation);
 

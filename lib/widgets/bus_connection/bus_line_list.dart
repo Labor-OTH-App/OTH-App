@@ -77,7 +77,7 @@ class _BusLineListState extends State<BusLineList> {
       return Container(
           margin: EdgeInsets.only(left: 10, right: 10),
           child: ListView(
-            children: _buildBusLineListWidgets(groupBy(busLine, (val) => val.category)),
+            children: _buildBusLineListWidgets(busLine),
           )
       );
     else
@@ -93,13 +93,13 @@ class _BusLineListState extends State<BusLineList> {
     );
   }
 
-  List<Widget> _buildBusLineListWidgets(Map<dynamic, List<BusLine>> groupedFood) {
+  List<Widget> _buildBusLineListWidgets(List<BusLine> busLineItems) {
     var widgetList = <Widget>[];
-      widgetList.addAll(_buildFoodGroup("Suppe", groupedFood));
+      widgetList.addAll(_buildFoodGroup(busLineItems));
     return widgetList;
   }
 
-  List<Widget> _buildFoodGroup(String group, Map<dynamic, List<BusLine>> busLineList) {
+  List<Widget> _buildFoodGroup(List<BusLine> busLineList) {
     var widgetList = <Widget>[];
     widgetList.add(
         Stack(
@@ -119,7 +119,7 @@ class _BusLineListState extends State<BusLineList> {
     );
 
     widgetList.addAll(
-      busLineList[group].map((busLine) => Card(
+      busLineList.map((busLine) => Card(
         margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
         elevation: 2.0,
         child: Container(

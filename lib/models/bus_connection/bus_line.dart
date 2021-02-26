@@ -2,9 +2,8 @@ class BusLine {
   final DateTime departure;
   final String line;
   final String to;
-  final String category;
 
-  BusLine(this.departure, this.line, this.to, this.category);
+  BusLine(this.departure, this.line, this.to);
 
   @override
   String toString() {
@@ -14,8 +13,7 @@ class BusLine {
     return BusLine(
         json['departure'],
         json['line'],
-        json['to'],
-        json['category'],
+        json['to']
     );
   }
 }
