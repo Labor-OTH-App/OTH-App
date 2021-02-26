@@ -4,6 +4,7 @@ import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
+import 'package:oth_app/screens/info/feedback_screen.dart';
 
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
@@ -47,7 +48,9 @@ class InfoScreen extends StatelessWidget {
                 _buildInfosEntry("Datenschutzerklärung", textColor, boxColor, () => Navigator.of(context).pushNamed(DsgvoStatementScreen.routeName)),
                 SizedBox(height: 10,),
                 _buildInfosEntry("Danksagungen", textColor, boxColor, () => Navigator.of(context).pushNamed(AcknowledgementsScreen.routeName)),
-                SizedBox(height: 10,),
+                //SizedBox(height: 10,),
+                Divider(color: Colors.black54, thickness: 4, indent: 20, endIndent: 20),
+                _buildInfosEntry("Feedback geben", textColor, boxColor, () => Navigator.of(context).pushNamed(FeedbackScreen.routeName)),
               ],
             ),
           ),

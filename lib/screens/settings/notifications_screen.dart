@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class NotificationsScreen extends StatefulWidget {
   static const routeName = "/notifications-screen";
