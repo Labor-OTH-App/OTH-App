@@ -18,10 +18,12 @@ class BusConnectionRepository {
   SharedPreferences _prefs;
 
   List<BusStartLocation> getBusStartLocations() => [
-    BusStartLocation(id: 195, name: "Seybothstraße"),
-    BusStartLocation(id: 300, name: "Galgenbergstraße"),
-    BusStartLocation(id: 194, name: "Prüfening"),
-    BusStartLocation(id: 4014030, name: "Test Bayern Fahrplan")
+    //BusStartLocation(id: 195, name: "Seybothstraße"),
+    //BusStartLocation(id: 4014030, name: "Test Bayern Fahrplan"),
+    BusStartLocation(id: 4014080, name: "Universität Regensburg"),
+    BusStartLocation(id: 4014030, name: "Techcampus / OTH"),
+    BusStartLocation(id: 4014025, name: "OTH Regensburg"),
+    BusStartLocation(id: 4015016, name: "Prüfening"),
   ];
 
   Future<List<BusLine>> fetchBusLinePlan(BusStartLocation busStartLocation) async {
