@@ -230,7 +230,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
-        width: queryData.size.width*0.21,
+        width: queryData.size.width * 0.21,
         height: 48,
         decoration: BoxDecoration(
             color: Colors.black, borderRadius: BorderRadius.circular(8)),
@@ -329,6 +329,28 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         });
   }
 
+  void _showSendingResponseDialog(BuildContext context, String text) {
+    showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(text),
+            //content: Text(message),
+            actions: <Widget>[
+              FlatButton(
+                child: Text(
+                  'Ok',
+                  style: TextStyle(color: Theme.of(context).primaryColor),
+                ),
+                onPressed: () {
+                  Navigator.of(context, rootNavigator: true).pop();
+                },
+              ),
+            ],
+          );
+        });
+  }
+
   void _sendFeedback() async {
     if (_selectedCat == null) {
       _catMissing = true;
@@ -340,35 +362,42 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       setState(() {});
       return;
     }
+    try {
+      Map<String, dynamic> payload = {};
 
-    Map<String, dynamic> payload = {};
+      payload["category"] = _selectedCat;
+      payload["message"] = _messageController.text;
+      if (_contactAddressController.text.isNotEmpty)
+        payload["contactAddress"] = _contactAddressController.text;
 
-    payload["category"] = _selectedCat;
-    payload["message"] = _messageController.text;
-    if (_contactAddressController.text.isNotEmpty)
-      payload["contactAddress"] = _contactAddressController.text;
-
-    if (selectedImages.length > 0) {
-      List<String> imageStrings = [];
-      for (var img in selectedImages) {
-        String img64 = base64Encode(img);
-        imageStrings.add(img64);
+      if (selectedImages.length > 0) {
+        List<String> imageStrings = [];
+        for (var img in selectedImages) {
+          String img64 = base64Encode(img);
+          imageStrings.add(img64);
+        }
+        payload['attachments'] = imageStrings;
       }
-      payload['attachments'] = imageStrings;
+
+      final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
+
+      final response =
+          await _baseService.post(apiUrl + APIConfig.FEEDBACK_PATH, payload);
+
+      _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
+      //reset screen
+      selectedImages.clear();
+      _catMissing = false;
+      _msgEmpty = false;
+      _selectedCat = null;
+      _contactAddressController.clear();
+      _messageController.clear();
+      setState(() {});
+    } catch (error) {
+      _showSendingResponseDialog(context,
+          "Fehler beim Senden des Feedbacks! Bitte später noch einmal versuchen.");
+      print(error);
+      return Future.error(error);
     }
-
-    final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
-
-    final response =
-        await _baseService.post(apiUrl + APIConfig.FEEDBACK_PATH, payload);
-
-    //reset screen
-    selectedImages.clear();
-    _catMissing = false;
-    _msgEmpty = false;
-    _selectedCat = null;
-    _contactAddressController.clear();
-    _messageController.clear();
-    setState(() {});
   }
 }
