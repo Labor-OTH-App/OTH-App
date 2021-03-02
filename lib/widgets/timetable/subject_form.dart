@@ -421,8 +421,10 @@ class _SubjectFormState extends State<SubjectForm> {
     return Container(
       width: 75,
       height: TEXT_FIELD_HEIGHT,
-      child: RaisedButton(
-        elevation: 3.0,
+      child: FlatButton(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(BORDER_RADIUS),
+        ),
         onPressed: () {
           showDialog(
             context: context,
