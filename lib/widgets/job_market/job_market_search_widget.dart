@@ -356,6 +356,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
     return Container(
+      decoration: _getBoxDecoration(),
       height: TEXT_FIELD_HEIGHT,
       child: Row(children: [
         Expanded(
@@ -437,7 +438,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           overflow: TextOverflow.ellipsis,
                         )),
             ),
-            Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: Colors.black),
+            Icon(Icons.keyboard_arrow_down,
+                size: DROPDOWN_ICON_SIZE, color: Colors.black),
             selectedFilter.country == null || selectedFilter.country.isEmpty
                 ? Padding(
                     padding: EdgeInsets.only(left: 8.0),
@@ -641,7 +643,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           ),
                   ),
                 ),
-                Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: Colors.black),
+                Icon(Icons.keyboard_arrow_down,
+                    size: DROPDOWN_ICON_SIZE, color: Colors.black),
                 selectedFilter.jobTypes.length > 0
                     ? IconButton(
                         icon: Icon(
