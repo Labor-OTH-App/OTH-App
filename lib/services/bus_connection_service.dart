@@ -44,6 +44,19 @@ class BusConnectionService {
 
           var jsonLinkData = json.decode(linkData[0]);
 
+          int delay = 0;
+
+          try{
+            if (tdItem[0].getElementsByTagName('span')[0].getElementsByTagName("span")[0] != null){
+              print(tdItem[0].getElementsByTagName('span')[0].getElementsByTagName("span")[0].text);
+              delay =  int.parse(tdItem[0].getElementsByTagName('span')[0].getElementsByTagName("span")[0].text);
+            } else {
+              print("Keine Verspätung");
+            }
+          } catch (error) {
+
+          }
+
           int y = int.parse(jsonLinkData['date'].toString().substring(0, 4));
           int m = int.parse(jsonLinkData['date'].toString().substring(4, 6));
           int d = int.parse(jsonLinkData['date'].toString().substring(6, 8));
@@ -56,11 +69,19 @@ class BusConnectionService {
               .getElementsByTagName('a')[0]
               .getElementsByTagName('span');
 
+          List<String> removeStringFromRouteData = ['Regensburg,', 'Regensburg', 'Rgbg.', 'Burgw.'];
+
+          String routeDataStr = tdItem[2].innerHtml.toString().trim();
+
+          for (var name in removeStringFromRouteData) {
+            routeDataStr = routeDataStr.replaceAll(name, "");
+          }
+
           if (departureDateTime != null &&
               routeData[0].innerHtml != null &&
               tdItem[2].innerHtml.toString() != null) {
-            busLineItems.add(BusLine(departureDateTime, "Linie " + routeData[0].innerHtml,
-                tdItem[2].innerHtml.toString().trim()));
+            busLineItems.add(BusLine(departureDateTime, delay, "Linie " + routeData[0].innerHtml,
+                routeDataStr.trim()));
           }
         }
       } else {

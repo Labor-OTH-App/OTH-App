@@ -10,7 +10,6 @@ import 'package:oth_app/blocs/bus_connection/bus_connection_state.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
-
 class BusLineList extends StatefulWidget {
   final PageController _pageController;
 
@@ -21,7 +20,6 @@ class BusLineList extends StatefulWidget {
 }
 
 class _BusLineListState extends State<BusLineList> {
-
   DateFormat dateFormat = DateFormat("HH:mm");
 
   @override
@@ -29,7 +27,7 @@ class _BusLineListState extends State<BusLineList> {
     return PageView.builder(
       controller: widget._pageController,
       itemBuilder: (context, _) {
-        return BlocConsumer (
+        return BlocConsumer(
           bloc: BlocProvider.of<BusConnectionPlanBloc>(context),
           listener: _buildUiOnState,
           builder: _buildUiOnState,
@@ -47,23 +45,20 @@ class _BusLineListState extends State<BusLineList> {
   }
 
   Future _refresh() async {
-    BlocProvider.of<BusConnectionPlanBloc>(context).add(UpdateSelectedBusStartLocation());
+    BlocProvider.of<BusConnectionPlanBloc>(context)
+        .add(UpdateSelectedBusStartLocation());
     return _refreshCompleter.future;
   }
 
   Widget _buildUiOnState(BuildContext context, BusConnectionPlanState state) {
     if (state is BusConnectionPlanUninitialized)
       return _getLoadingContent();
-
     else if (state is BusConnectionPlanLoading)
-      return  _getLoadingContent();
-
+      return _getLoadingContent();
     else if (state is BusConnectionPlanLoaded)
       return _buildLoadedContent(state.busLine);
-
     else if (state is BusConnectionPlanLoadingError)
       return _getErrorContent();
-
     else
       return _getLoadingContent();
   }
@@ -78,8 +73,7 @@ class _BusLineListState extends State<BusLineList> {
           margin: EdgeInsets.only(left: 10, right: 10),
           child: ListView(
             children: _buildBusLineListWidgets(busLine),
-          )
-      );
+          ));
     else
       return Center(child: Text("Busverbindungen (noch) nicht verfügbar"));
   }
@@ -88,41 +82,44 @@ class _BusLineListState extends State<BusLineList> {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?", textAlign: TextAlign.center,),
+        child: Text(
+          "Ups! Es ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?",
+          textAlign: TextAlign.center,
+        ),
       ),
     );
   }
 
   List<Widget> _buildBusLineListWidgets(List<BusLine> busLineItems) {
     var widgetList = <Widget>[];
-      widgetList.addAll(_buildFoodGroup(busLineItems));
+    widgetList.addAll(_buildFoodGroup(busLineItems));
     return widgetList;
   }
 
   List<Widget> _buildFoodGroup(List<BusLine> busLineList) {
     var widgetList = <Widget>[];
-    widgetList.add(
-        Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
-              child: Container(height: 0, color: Colors.white,),
-            ),
-            Card(
-              elevation: 4,
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-              ),
-            ),
-          ],
-        )
-    );
+    widgetList.add(Stack(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
+          child: Container(
+            height: 0,
+            color: Colors.white,
+          ),
+        ),
+        Card(
+          elevation: 4,
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+          ),
+        ),
+      ],
+    ));
 
-    widgetList.addAll(
-      busLineList.map((busLine) => Card(
-        margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
-        elevation: 2.0,
-        child: Container(
+    widgetList.addAll(busLineList.map((busLine) => Card(
+          margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
+          elevation: 2.0,
+          child: Container(
             decoration: new BoxDecoration(color: Colors.white),
             child: ListTile(
               dense: true,
@@ -131,19 +128,41 @@ class _BusLineListState extends State<BusLineList> {
                   style: TextStyle(
                       color: Theme.of(context).primaryColor,
                       fontSize: 16,
-                      fontWeight: FontWeight.normal)
-              ),
-              subtitle: Padding(padding: EdgeInsets.only(top: 5), child: Row(children: [
-                Padding(child: Text('➔ '+ busLine.to, style: TextStyle(fontSize: 15),),padding: EdgeInsets.only(left: 70),),
-              ],
-              )
-              ),
-             // subtitle: Padding(padding: EdgeInsets.only(top: 10),  Text("➔ "+busLine.to,  style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal )),
-             // contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+                      fontWeight: FontWeight.normal)),
+              subtitle: Padding(
+                  padding: EdgeInsets.only(top: 5),
+                  child: Row(
+                    children: [
+                      Padding(
+                        child: Text(
+                            ((busLine.delay > 0) ? " +" : "") +
+                                ((busLine.delay < 0) ? " -" : "") +
+                                ((busLine.delay != 0)
+                                    ? busLine.delay.toString()
+                                    : "     "),
+                            style: TextStyle(
+                                fontSize: 13,
+                                color: ((busLine.delay > 0)
+                                    ? Colors.red
+                                    : Colors.green)),
+                            overflow: TextOverflow.ellipsis),
+                        padding: EdgeInsets.only(left: 0),
+                      ),
+                      Flexible(
+                        child: Padding(
+                          child: Text('➔ ' + busLine.to,
+                              style: TextStyle(fontSize: 15),
+                              overflow: TextOverflow.ellipsis),
+                          padding: EdgeInsets.only(left: 50),
+                        ),
+                      )
+                    ],
+                  )),
+              // subtitle: Padding(padding: EdgeInsets.only(top: 10),  Text("➔ "+busLine.to,  style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal )),
+              // contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
             ),
           ),
-        ))
-    );
+        )));
     return widgetList;
   }
 }
