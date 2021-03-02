@@ -2,6 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -653,9 +654,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     Expanded(
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: AutoSizeText(subject.shortName,
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                          maxLines: 1,
+                        child: AutoSizeText(
+                                subject.shortName,
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: useWhiteForeground(subject.color)
+                                        ? const Color(0xffffffff)
+                                        : const Color(0xff000000)),
+                                maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           minFontSize: 10,
                         ),
@@ -663,7 +669,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     ),
                     Expanded(
                       child: AutoSizeText(timetableOccurrence.room,
-                        style: TextStyle(fontWeight: FontWeight.w500),
+                        style: TextStyle(fontWeight: FontWeight.w500,
+                            color: useWhiteForeground(subject.color)
+                                ? const Color(0xffffffff)
+                                : const Color(0xff000000)),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         minFontSize: 10,
