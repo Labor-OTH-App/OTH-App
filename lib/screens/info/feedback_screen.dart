@@ -2,12 +2,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
 import 'package:oth_app/services/base_service.dart';
 import 'package:oth_app/config/api_config.dart';
-import 'package:oth_app/helpers/http_helper.dart';
+import 'package:http/http.dart' as http;
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -379,10 +378,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         payload['attachments'] = imageStrings;
       }
 
-      final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
-
+      final apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
       final response =
-          await _baseService.post(apiUrl + APIConfig.FEEDBACK_PATH, payload);
+          await http.Client().post(apiUrl + APIConfig.FEEDBACK_PATH,
+              headers: <String, String>{
+                'Content-Type': 'application/json; charset=UTF-8',
+              },
+              body: json.encode(payload));
 
       _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
       //reset screen
@@ -396,7 +398,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     } catch (error) {
       _showSendingResponseDialog(context,
           "Fehler beim Senden des Feedbacks! Bitte später noch einmal versuchen.");
-      print(error);
+      print(error.toString());
       return Future.error(error);
     }
   }
