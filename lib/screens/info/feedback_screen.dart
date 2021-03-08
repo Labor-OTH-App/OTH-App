@@ -371,11 +371,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
       if (selectedImages.length > 0) {
         List<String> imageStrings = [];
-        for (var img in selectedImages) {
-          String img64 = base64Encode(img);
-          imageStrings.add(img64);
+        for (var iImg = 0; iImg < selectedImages.length; iImg++) {
+          if(iImg == 0) payload['image1'] = base64Encode(selectedImages.elementAt(iImg));
+          else if(iImg == 1)payload['image2'] = base64Encode(selectedImages.elementAt(iImg));
+          else if (iImg == 2)payload['image3'] = base64Encode(selectedImages.elementAt(iImg));
+          else print('Error: number of images exceeds maximum!');
         }
-        payload['attachments'] = imageStrings;
       }
 
       final apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
