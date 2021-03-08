@@ -386,7 +386,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 'Content-Type': 'application/json',
               },
               body: json.encode(payload));
-      if(response.statusCode == 201) {
+      if(response.statusCode >= 200 && response.statusCode <= 299) {
         //success - do nothing
       }
       else{
