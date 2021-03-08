@@ -382,10 +382,16 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       final response =
           await http.Client().post(apiUrl + APIConfig.FEEDBACK_PATH,
               headers: <String, String>{
-                'Content-Type': 'application/json; charset=UTF-8',
+                'Content-Type': 'application/json',
               },
               body: json.encode(payload));
-
+      if(response.statusCode == 201) {
+        //success - do nothing
+      }
+      else{
+        print(response.body);
+        throw Exception('FeedbackFailed');
+      }
       _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
       //reset screen
       selectedImages.clear();
