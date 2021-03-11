@@ -370,13 +370,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         payload["contactAddress"] = _contactAddressController.text;
 
       if (selectedImages.length > 0) {
-        List<String> imageStrings = [];
+        var imgArray = new List(selectedImages.length);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
-          if(iImg == 0) payload['image1'] = base64Encode(selectedImages.elementAt(iImg));
-          else if(iImg == 1)payload['image2'] = base64Encode(selectedImages.elementAt(iImg));
-          else if (iImg == 2)payload['image3'] = base64Encode(selectedImages.elementAt(iImg));
-          else print('Error: number of images exceeds maximum!');
+          imgArray[iImg] = "data:image/png;base64," + base64Encode(selectedImages.elementAt(iImg));
         }
+        payload["images"] = imgArray;
       }
 
       final apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
@@ -390,7 +388,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         //success - do nothing
       }
       else{
-        print(response.body);
+        //print(response.body);
         throw Exception('FeedbackFailed');
       }
       _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
