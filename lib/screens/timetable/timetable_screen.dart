@@ -238,8 +238,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _showHolidayDialog(BuildContext context) {
     showDialog(
-      context: context,
-      child: AlertDialog(
+      builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0)
         ),
@@ -253,7 +252,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
             },
           ),
         ],
-      )
+      ), context: context
     );
   }
 
