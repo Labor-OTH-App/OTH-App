@@ -2,12 +2,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
 import 'package:oth_app/services/base_service.dart';
 import 'package:oth_app/config/api_config.dart';
-import 'package:oth_app/helpers/http_helper.dart';
+import 'package:http/http.dart' as http;
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -371,19 +370,27 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         payload["contactAddress"] = _contactAddressController.text;
 
       if (selectedImages.length > 0) {
-        List<String> imageStrings = [];
-        for (var img in selectedImages) {
-          String img64 = base64Encode(img);
-          imageStrings.add(img64);
+        var imgArray = new List(selectedImages.length);
+        for (var iImg = 0; iImg < selectedImages.length; iImg++) {
+          imgArray[iImg] = "data:image/png;base64," + base64Encode(selectedImages.elementAt(iImg));
         }
-        payload['attachments'] = imageStrings;
+        payload["images"] = imgArray;
       }
 
-      final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
-
+      final apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
       final response =
-          await _baseService.post(apiUrl + APIConfig.FEEDBACK_PATH, payload);
-
+          await http.Client().post(apiUrl + APIConfig.FEEDBACK_PATH,
+              headers: <String, String>{
+                'Content-Type': 'application/json',
+              },
+              body: json.encode(payload));
+      if(response.statusCode >= 200 && response.statusCode <= 299) {
+        //success - do nothing
+      }
+      else{
+        //print(response.body);
+        throw Exception('FeedbackFailed');
+      }
       _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
       //reset screen
       selectedImages.clear();
@@ -396,7 +403,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     } catch (error) {
       _showSendingResponseDialog(context,
           "Fehler beim Senden des Feedbacks! Bitte später noch einmal versuchen.");
-      print(error);
+      print(error.toString());
       return Future.error(error);
     }
   }
