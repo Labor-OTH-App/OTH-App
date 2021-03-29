@@ -13,8 +13,8 @@ class TimeSelectionDialog extends StatefulWidget {
 
 class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
 
-  static const START_TIMES = ["08:15", "10:00", "11:45", "13:30", "15:15", "17:00", "18:45"];
-  static const END_TIMES = ["09:45", "11:30", "13:15", "15:00", "16:45", "18:30", "20:15"];
+  static const START_TIMES = ["08:15", "10:00", "11:45", "12:00", "13:45", "15:30", "17:15", "19:00"];
+  static const END_TIMES = ["09:45", "11:30", "13:15", "13:30", "15:15", "17:00", "18:45", "20:30"];
   int _selectedValue;
   bool _startTime;
   DateTime _selectedTime;

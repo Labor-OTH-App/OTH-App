@@ -32,10 +32,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   static const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
   static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "monatlich"];
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
-  static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
+  static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
   static const DROPDOWN_COLOR = Color.fromRGBO(51, 51, 51, 1);
   static const BORDER_RADIUS = 8.0;
-  static const TEXT_FIELD_HEIGHT = 38.0;
+  static const TEXT_FIELD_HEIGHT = 48.0;
   static const DROPDOWN_ICON_SIZE = 34.0;
 
   Occurrence _occurrence;
@@ -88,12 +88,12 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       errorMaxLines: 1,
       errorText: "Null",
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: dropdown ? const EdgeInsets.only(left: 4.0, top: 12, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10.0),
+      contentPadding: dropdown ? const EdgeInsets.only(left: 4.0, top: 23, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: 0),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: _error ? Colors.red : TEXT_COLOR),
+      hintStyle: TextStyle(color: _error ? Colors.red.shade700 : TEXT_COLOR),
       suffixIcon: dropdown ? Padding(
-        padding: const EdgeInsets.only(top: 6.0),
-        child: Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: DROPDOWN_COLOR,),
+        padding: const EdgeInsets.only(top: 10.0),
+        child: Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: DROPDOWN_COLOR, semanticLabel: "Ausklappen",),
       ) : null,
     );
   }
@@ -378,7 +378,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       },
       child: IgnorePointer(
         child: Container(
-          width: (MediaQuery.of(context).size.width - 48) / 2,
+          width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
           decoration: _getBoxDecoration(),
           child: SizedBox(
             height: TEXT_FIELD_HEIGHT,
@@ -396,24 +396,25 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   Widget _getTypeSwitch() {
     return Container(
-      width: (MediaQuery.of(context).size.width - 48) / 2,
+      width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text("VL", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.normal : FontWeight.bold),),
-          Switch(
-            activeTrackColor: Colors.white,
-            inactiveTrackColor: Colors.white,
-            activeColor: Theme.of(context).primaryColor,
-            inactiveThumbColor: Theme.of(context).primaryColor,
-            value: _exerciseValue,
-            onChanged: (newValue) {
-              widget.onChanged("");
-              setState(() {
-                _exerciseValue = newValue;
-              });
-            },
-          ),
+          Transform.scale(scale: 1.2,
+            child: new Switch(
+              activeTrackColor: Colors.white,
+              inactiveTrackColor: Colors.white,
+              activeColor: Theme.of(context).primaryColor,
+              inactiveThumbColor: Theme.of(context).primaryColor,
+              value: _exerciseValue,
+              onChanged: (newValue) {
+                widget.onChanged("");
+                setState(() {
+                  _exerciseValue = newValue;
+                });
+              },
+            ),),
           Text("ÜB", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.bold : FontWeight.normal),),
         ],
       ),
@@ -511,7 +512,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             height: TEXT_FIELD_HEIGHT,
             decoration: _getBoxDecoration(),
             child: TextFormField(
-              decoration: _getInputDecoration("Wiederholung", dropdown: true),
+              decoration: _getInputDecoration("Wiederholung", dropdown: true,),
               controller: _repetitionController,
               validator: _occurrenceDeleted ? _validateNull : _validateRepetition,
               onSaved: _occurrenceDeleted ? null : _saveRepetition,
@@ -539,15 +540,15 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   Widget _getDeleteButton() {
     return Padding(
-      padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+      padding: const EdgeInsets.only(top: 4.0, right: 8.0),
       child: Align(
         alignment: Alignment.centerRight,
         child: Container(
-          height: 36,
-          width: 36,
+          height: TEXT_FIELD_HEIGHT,
+          width: TEXT_FIELD_HEIGHT,
           decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.all(Radius.circular(18)),
+              borderRadius: BorderRadius.all(Radius.circular(TEXT_FIELD_HEIGHT / 2)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black12,
@@ -560,6 +561,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               icon: Icon(Icons.clear, color: Theme.of(context).primaryColor,),
               alignment: Alignment.center,
               splashRadius: 25,
+              tooltip: 'Vorkommen löschen',
               padding: const EdgeInsets.all(0.0),
               onPressed: () {
                 if(widget.last)
@@ -597,6 +599,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           ),
           child: IconButton(
               icon: Icon(Icons.add, color: Theme.of(context).primaryColor,),
+              tooltip: "Vorkommen hinzufügen",
               onPressed: widget.onAdded
           ),
         ),

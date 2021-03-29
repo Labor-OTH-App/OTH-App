@@ -40,6 +40,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   static const int openingHour = 8;
   static const int closingHour = 20;
+  static const FONT_SIZE_FILTER = 16.0;
+  static const FIELD_HEIGHT_FILTER = 48.0;
+  static const CUSTOM_GREY_FILTERTEXT = Color.fromRGBO(115, 115, 115, 1);
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +52,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       child: Container(
         decoration: BoxDecoration(
             color: Colors.grey, borderRadius: BorderRadius.circular(8)),
-        height: 160,
+        height: 200,
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
@@ -90,7 +93,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         },
         child: Container(
             width: queryData.size.width * 0.41,
-            height: 35,
+            height: FIELD_HEIGHT_FILTER,
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(8)),
             child: Row(
@@ -112,7 +115,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                       overflow: TextOverflow.fade,
                     )
                         : Text("Raumart",
-                        style: TextStyle(color: Colors.grey),
+                        style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: FONT_SIZE_FILTER),
                         textAlign: TextAlign.left),
                   ),
                 ),
@@ -132,7 +135,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         },
         child: Container(
             width: queryData.size.width * 0.415,
-            height: 35,
+            height: FIELD_HEIGHT_FILTER,
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(8)),
             child: Row(
@@ -149,7 +152,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                                 : multiSelectedEqValues[0].name,
                             textAlign: TextAlign.left)
                         : Text("Ausstattung",
-                            style: TextStyle(color: Colors.grey),
+                            style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: FONT_SIZE_FILTER),
                             textAlign: TextAlign.left),
                   ),
                 ),
@@ -268,7 +271,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         onTap: () => _selectDate(context),
         child: Container(
             width: queryData.size.width * 0.41,
-            height: 35,
+            height: FIELD_HEIGHT_FILTER,
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(8)),
             child: Row(
@@ -284,7 +287,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                               .toString(),
                           textAlign: TextAlign.left)
                       : Text("Tag",
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: 16),
                           textAlign: TextAlign.left),
                 ),
                 Padding(
@@ -299,7 +302,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   Widget _timePicker() {
     return Container(
       width: queryData.size.width * 0.415,
-      height: 35,
+      height: FIELD_HEIGHT_FILTER,
       child: Row(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -308,17 +311,17 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             onTap: () => _selectStartTime(context),
             child: Container(
                 width: queryData.size.width * 0.2,
-                height: 35,
+                height: FIELD_HEIGHT_FILTER,
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8)),
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 8.0, top: 10),
+                  padding: const EdgeInsets.only(left: 8.0, top: 14),
                   child: _isStartTimeSelected
                       ? Text(formatTimeOfDay(selectedStartTime) + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Beginn",
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: FONT_SIZE_FILTER),
                           textAlign: TextAlign.left),
                 )),
           ),
@@ -326,17 +329,17 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             onTap: () => _selectEndTime(context),
             child: Container(
                 width: queryData.size.width * 0.2,
-                height: 35,
+                height: FIELD_HEIGHT_FILTER,
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8)),
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 8, top: 10),
+                  padding: const EdgeInsets.only(left: 8, top: 14),
                   child: _isEndTimeSelected
                       ? Text(formatTimeOfDay(selectedEndTime) + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Ende",
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: FONT_SIZE_FILTER),
                           textAlign: TextAlign.left),
                 )),
           )
@@ -350,7 +353,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       onTap: () => onTap(),
       child: Container(
         width: queryData.size.width * 0.30,
-        height: 30,
+        height: FIELD_HEIGHT_FILTER,
         decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
         child: Row(
           mainAxisSize: MainAxisSize.max,
@@ -376,11 +379,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return GestureDetector(
       onTap: () => _resetFilter(),
       child: Container(
-        width: 30,
-        height: 30,
+        width: FIELD_HEIGHT_FILTER,
+        height: FIELD_HEIGHT_FILTER,
         decoration: BoxDecoration(color: Colors.black,
             shape: BoxShape.circle),
-        child: Icon(Icons.delete, size: 20, color: Colors.white),
+        child: Icon(Icons.delete, size: 26, color: Colors.white, semanticLabel: "Filter löschen",),
       ),
     );
   }

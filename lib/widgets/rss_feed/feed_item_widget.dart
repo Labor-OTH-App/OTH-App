@@ -19,13 +19,13 @@ class FeedItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
-      child: Stack(
-        children: <Widget>[
-          // Card with description/content and date
-          Padding(
-            padding: const EdgeInsets.only(top: 60.0),
-            child: InkWell(
-              onTap: () => _openFeedItem(context),
+      child: InkWell(
+        onTap: () => _openFeedItem(context),
+        child: Stack(
+          children: <Widget>[
+            // Card with description/content and date
+            Padding(
+              padding: const EdgeInsets.only(top: 60.0),
               child: Card(
                 child: Column(
                   children: <Widget>[
@@ -46,7 +46,9 @@ class FeedItemWidget extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(right: 8.0, bottom: 8.0),
                         child: Text(
-                          DateFormat.yMMMEd("de_DE").format(feedItem.date).toString(),
+                          DateFormat.yMMMEd("de_DE")
+                              .format(feedItem.date)
+                              .toString(),
                           textAlign: TextAlign.right,
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
@@ -61,37 +63,43 @@ class FeedItemWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-          // show title of feed
-          Card(
-            elevation: 5,
-            color: Theme.of(context).primaryColor,
-            child: ClipPath(
-              child: Container(
-                padding: const EdgeInsets.only(top: 5.5, left: 4.0, right: 4.0, bottom: 4.0),
-                width: MediaQuery.of(context).size.width,
-                height: _feedTitleHeight,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: InkWell(
-                    onTap: () => _openFeedItem(context),
+            // show title of feed
+            Card(
+              elevation: 5,
+              color: Theme.of(context).primaryColor,
+              child: ClipPath(
+                child: Container(
+                  padding: const EdgeInsets.only(
+                      top: 5.5, left: 4.0, right: 4.0, bottom: 4.0),
+                  width: MediaQuery.of(context).size.width,
+                  height: _feedTitleHeight,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
                     child: Text(
                       feedItem.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontSize: 15, letterSpacing: 1.2, color: Colors.white),
+                          fontSize: 15,
+                          letterSpacing: 1.2,
+                          color: Colors.white),
                     ),
                   ),
+                  decoration: BoxDecoration(
+                      border: Border(
+                          left: BorderSide(
+                              color: (feedItem.color != null
+                                  ? feedItem.color
+                                  : Theme.of(context).primaryColor),
+                              width: 5))),
                 ),
-                decoration: BoxDecoration(
-                    border: Border(left: BorderSide(color: (feedItem.color != null ? feedItem.color : Theme.of(context).primaryColor), width: 5))),
+                clipper: ShapeBorderClipper(
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(2))),
               ),
-              clipper: ShapeBorderClipper(shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(2))),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

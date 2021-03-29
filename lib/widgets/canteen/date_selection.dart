@@ -14,6 +14,7 @@ class DateSelection extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Container(
+      height: 48,
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor,
         borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -25,11 +26,13 @@ class DateSelection extends StatelessWidget {
     );
   }
 
-  Widget _buildChangeDateButton(Icon icon, Color color, Function onPressed) {
+  Widget _buildChangeDateButton(Icon icon, String tooltip, Function onPressed) {
     return IconButton(
       icon: icon,
-      color: color,
-      onPressed: onPressed
+      color: Colors.white,
+      disabledColor: Colors.black,
+      tooltip: tooltip,
+      onPressed: onPressed,
     );
   }
 
@@ -40,11 +43,13 @@ class DateSelection extends StatelessWidget {
     if (yesterday.weekday == DateTime.sunday)
       yesterday = yesterday.add(Duration(days: -1));
 
-    var backwardButton;
-    if (_selectableDates.contains(yesterday))
-      backwardButton = _buildChangeDateButton(Icon(Icons.arrow_back_ios), Colors.white, () => _pageController.previousPage(duration: Duration(milliseconds: 250), curve: Curves.ease));
-    else
-      backwardButton = _buildChangeDateButton(Icon(Icons.arrow_back_ios), Colors.black, null);
+    var backwardButton = _buildChangeDateButton(
+        Icon(Icons.arrow_back_ios),
+        "Einen Tag zurück",
+        _selectableDates.contains(yesterday)
+            ? () => _pageController.previousPage(
+                duration: Duration(milliseconds: 250), curve: Curves.ease)
+            : null);
 
     var formattedDate = Expanded(
       child: Text(
@@ -65,12 +70,13 @@ class DateSelection extends StatelessWidget {
     if (tomorrow.weekday == DateTime.sunday)
       tomorrow = tomorrow.add(Duration(days: 1));
 
-    var forwardButton;
-    if (_selectableDates.contains(tomorrow))
-      forwardButton = _buildChangeDateButton(Icon(Icons.arrow_forward_ios), Colors.white, () => _pageController.nextPage(duration: Duration(milliseconds: 250), curve: Curves.ease));
-    else
-      forwardButton = _buildChangeDateButton(Icon(Icons.arrow_forward_ios), Colors.black, null);
-
+    var forwardButton = _buildChangeDateButton(
+        Icon(Icons.arrow_forward_ios),
+        "Einen Tag vorwärts",
+        _selectableDates.contains(tomorrow)
+            ? () => _pageController.nextPage(
+                duration: Duration(milliseconds: 250), curve: Curves.ease)
+            : null);
     return [backwardButton, formattedDate, forwardButton];
   }
 }
