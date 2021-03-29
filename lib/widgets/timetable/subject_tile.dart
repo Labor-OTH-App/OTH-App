@@ -18,7 +18,7 @@ class SubjectTile extends StatelessWidget {
   static const PROF_FONT_SIZE = 15.0;
   static const COLOR_CONTAINER_WIDTH = 14.0;
   static const DELETE_BUTTON_CONTAINER_WIDTH = 60.0;
-  static const DELETE_BUTTON_WIDTH = DELETE_BUTTON_CONTAINER_WIDTH - 20;
+  static const DELETE_BUTTON_WIDTH = DELETE_BUTTON_CONTAINER_WIDTH - 12;
 
   SubjectTile(this._subject);
 
@@ -108,7 +108,7 @@ class SubjectTile extends StatelessWidget {
                             borderRadius: const BorderRadius.all(Radius.circular(DELETE_BUTTON_WIDTH / 2)),
                             color: Colors.white
                         ),
-                        child: Center(child: Icon(Icons.delete, color: Theme.of(context).primaryColor,))
+                        child: Center(child: Icon(Icons.delete, color: Theme.of(context).primaryColor, semanticLabel: "Fach löschen",))
                     ),
                   ),
                 ),

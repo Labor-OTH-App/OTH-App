@@ -38,13 +38,17 @@ class _CanteenSelectionState extends State<CanteenSelection> {
   }
 
   Widget buildLoadedContent(List<Canteen> canteens) {
-    return Container(
+    return InkWell(
+      onTap: () => showDialog(
+        context: context,
+        builder: (ctx) => createCanteenSelectionDialog(canteens),
+      ),
+      child: Container(
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor,
         borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
-      height: 40,
-      child: InkWell(
+      height: 48,
         child: Padding(
           padding: const EdgeInsets.all(2.5),
           child: Row(
@@ -64,10 +68,6 @@ class _CanteenSelectionState extends State<CanteenSelection> {
               ),
             ],
           ),
-        ),
-        onTap: () => showDialog(
-          context: context,
-          builder: (ctx) => createCanteenSelectionDialog(canteens),
         ),
       ),
     );

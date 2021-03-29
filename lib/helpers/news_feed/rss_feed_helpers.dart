@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 
 class RssFeedHelpers {
 
-  List<String> months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dez"];
+  List<String> months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
     var httpClient = new HttpClient();
