@@ -97,8 +97,6 @@ class FeedItemWidget extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(2))),
               ),
-              clipper: ShapeBorderClipper(shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(2))),
             ),
           ],
         ),
