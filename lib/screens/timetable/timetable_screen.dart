@@ -657,7 +657,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                                 subject.shortName,
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: useWhiteForeground(subject.color)
+                                    color: !timetableOccurrence.exercise && useWhiteForeground(subject.color)
                                         ? const Color(0xffffffff)
                                         : const Color(0xff000000)),
                                 maxLines: 1,
@@ -669,7 +669,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     Expanded(
                       child: AutoSizeText(timetableOccurrence.room,
                         style: TextStyle(fontWeight: FontWeight.w500,
-                            color: useWhiteForeground(subject.color)
+                            color: !timetableOccurrence.exercise && useWhiteForeground(subject.color)
                                 ? const Color(0xffffffff)
                                 : const Color(0xff000000)),
                         maxLines: 1,
