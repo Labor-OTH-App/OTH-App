@@ -97,7 +97,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
         FlatButton(
           child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
-            if(_selectedValue != 7)
+            if(_selectedValue != 8)
               _selectedTime = _startTime ? _getDateTimeFromString(START_TIMES[_selectedValue]) : _getDateTimeFromString(END_TIMES[_selectedValue]);
             Navigator.of(context).pop(_selectedTime);
           },

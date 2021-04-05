@@ -140,7 +140,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   String _validateStartTime(String _) {
-    if(_startTime == null || _startTime.isBefore(DateTime(_startTime.year, _startTime.month, _startTime.day, 8, 15)) || _startTime.isAfter(DateTime(_startTime.year, _startTime.month, _startTime.day, 18, 45))) {
+    if(_startTime == null || _startTime.isBefore(DateTime(_startTime.year, _startTime.month, _startTime.day, 8, 15)) || _startTime.isAfter(DateTime(_startTime.year, _startTime.month, _startTime.day, 19, 00))) {
       setState(() {
         _error = true;
       });
@@ -155,7 +155,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   String _validateEndTime(String _) {
-    if(_endTime == null || _endTime.isBefore(DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45)) || _endTime.isAfter(DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 15))) {
+    if(_endTime == null || _endTime.isBefore(DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45)) || _endTime.isAfter(DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 30))) {
       setState(() {
         _error = true;
       });
