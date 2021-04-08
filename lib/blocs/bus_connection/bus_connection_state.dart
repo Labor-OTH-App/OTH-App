@@ -8,9 +8,15 @@ abstract class BusConnectionPlanState extends Equatable {
   List<Object> get props => [];
 }
 
-class BusConnectionPlanUninitialized extends BusConnectionPlanState {}
+class BusConnectionPlanUninitialized extends BusConnectionPlanState {
+  @override
+  String toString() => 'DataUninitialized';
+}
 
-class BusConnectionPlanLoading extends BusConnectionPlanState {}
+class BusConnectionPlanLoading extends BusConnectionPlanState {
+  @override
+  String toString() => 'BusConnectionPlanLoading';
+}
 
 class BusConnectionPlanLoaded extends BusConnectionPlanState {
   final List<BusLine> busLine;

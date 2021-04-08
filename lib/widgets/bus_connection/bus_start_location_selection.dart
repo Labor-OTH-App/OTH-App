@@ -17,7 +17,6 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
 
   BusStartLocation _selectedBusStartLocation;
 
-
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<BusStartLocation>(

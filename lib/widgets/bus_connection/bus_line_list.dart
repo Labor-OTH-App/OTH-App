@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import "package:collection/collection.dart";
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ class BusLineList extends StatefulWidget {
 }
 
 class _BusLineListState extends State<BusLineList> {
+  Completer<void> _refreshCompleter;
   DateFormat dateFormat = DateFormat("HH:mm");
 
   @override
@@ -36,8 +38,6 @@ class _BusLineListState extends State<BusLineList> {
     );
   }
 
-  Completer<void> _refreshCompleter;
-
   @override
   void initState() {
     super.initState();
@@ -51,20 +51,35 @@ class _BusLineListState extends State<BusLineList> {
   }
 
   Widget _buildUiOnState(BuildContext context, BusConnectionPlanState state) {
-    if (state is BusConnectionPlanUninitialized)
+    if (state is BusConnectionPlanUninitialized) {
+      log('BusConnectionPlanUninitialized');
       return _getLoadingContent();
-    else if (state is BusConnectionPlanLoading)
+    }
+    else if (state is BusConnectionPlanLoading) {
+      log('BusConnectionPlanLoading');
       return _getLoadingContent();
-    else if (state is BusConnectionPlanLoaded)
+    }
+    else if (state is BusConnectionPlanLoaded) {
+      log('BusConnectionPlanLoaded');
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
       return _buildLoadedContent(state.busLine);
-    else if (state is BusConnectionPlanLoadingError)
+
+    }
+    else if (state is BusConnectionPlanLoadingError) {
+      log('BusConnectionPlanLoadingError');
       return _getErrorContent();
-    else
+    }
+    else {
+      log('LAST _getLoadingContent');
       return _getLoadingContent();
+    }
   }
 
   Widget _getLoadingContent() {
-    return Center(child: LoadingIndicator(context).get());
+    return Center(
+      child: LoadingIndicator(context).get(),
+    );
   }
 
   Widget _buildLoadedContent(List<BusLine> busLine) {
@@ -75,7 +90,7 @@ class _BusLineListState extends State<BusLineList> {
             children: _buildBusLineListWidgets(busLine),
           ));
     else
-      return Center(child: Text("Busverbindungen (noch) nicht verfügbar"));
+      return Center(child: Text("Busverbindungen nicht verfügbar"));
   }
 
   Widget _getErrorContent() {
@@ -92,11 +107,11 @@ class _BusLineListState extends State<BusLineList> {
 
   List<Widget> _buildBusLineListWidgets(List<BusLine> busLineItems) {
     var widgetList = <Widget>[];
-    widgetList.addAll(_buildFoodGroup(busLineItems));
+    widgetList.addAll(_buildBusLineGroup(busLineItems));
     return widgetList;
   }
 
-  List<Widget> _buildFoodGroup(List<BusLine> busLineList) {
+  List<Widget> _buildBusLineGroup(List<BusLine> busLineList) {
     var widgetList = <Widget>[];
     widgetList.add(Stack(
       children: [
