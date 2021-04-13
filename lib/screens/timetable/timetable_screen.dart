@@ -614,6 +614,19 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
+  // Checks whether or not the text color needs to be set to white or black depending on the
+  // given subject and timetableOccurrence
+  bool _useWhiteTextColor(Subject subject, TimetableOccurrence timetableOccurrence) {
+    // For exercises, the background of the timetable occurrence will be white
+    // -> the text needs to be black in any case
+    if (timetableOccurrence.exercise) {
+      return false;
+    } else {
+      // otherwise useWhiteForeground is used to fetch the text color
+      return useWhiteForeground(subject.color);
+    }
+  }
+
   Widget _getTimetableOccurrenceWidget({int length = 1, int weekday, Subject subject, TimetableOccurrence timetableOccurrence, int numberOfClass}) {
 
     double width = _timeSlotWidth / length;
@@ -657,7 +670,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                                 subject.shortName,
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: !timetableOccurrence.exercise && useWhiteForeground(subject.color)
+                                    color: _useWhiteTextColor(subject, timetableOccurrence)
                                         ? const Color(0xffffffff)
                                         : const Color(0xff000000)),
                                 maxLines: 1,
@@ -669,7 +682,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     Expanded(
                       child: AutoSizeText(timetableOccurrence.room,
                         style: TextStyle(fontWeight: FontWeight.w500,
-                            color: !timetableOccurrence.exercise && useWhiteForeground(subject.color)
+                            color: _useWhiteTextColor(subject, timetableOccurrence)
                                 ? const Color(0xffffffff)
                                 : const Color(0xff000000)),
                         maxLines: 1,
