@@ -14,6 +14,7 @@ import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:device_calendar/device_calendar.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -48,6 +49,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<Subject> _subjects;
   ScrollController _scrollController;
   List<Holiday> _holidays = [];
+  // For calendar export
+  DeviceCalendarPlugin _deviceCalendarPlugin;
+  List<Calendar> _calendars;
+  Calendar _selectedCalendar;
+
+  _TimetableScreenState() {
+    _deviceCalendarPlugin = new DeviceCalendarPlugin();
+  }
 
   @override
   void initState() {
@@ -57,6 +66,28 @@ class _TimetableScreenState extends State<TimetableScreen> {
     _pageViewController = PageController(initialPage: 999);
     _setStartDateOfWeekAndLectures();
     _currentMonth = MONTHS[_startDateOfWeek.month - 1];
+    _retrieveCalendars();
+  }
+
+  void _retrieveCalendars() async {
+    //Retrieve user's calendars from mobile device
+    //Request permissions first if they haven't been granted
+    try {
+      var permissionsGranted = await _deviceCalendarPlugin.hasPermissions();
+      if (permissionsGranted.isSuccess && !permissionsGranted.data) {
+        permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
+        if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
+          return;
+        }
+      }
+
+      final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();
+      setState(() {
+        _calendars = calendarsResult?.data;
+      });
+    } catch (e) {
+      print(e);
+    }
   }
 
 
@@ -109,6 +140,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
     setState(() {
       _usedPrevNextButton = used;
     });
+  }
+
+  void _exportTimetable () {
+    // TODO
+
+
   }
 
   void _setCurrentMonthText() {
@@ -270,6 +307,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           ],
         ),
       ),
+      floatingActionButton: _getFAB(),
     );
   }
 
@@ -279,9 +317,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
       centerTitle: true,
       actions: <Widget>[
         IconButton(
-          icon: const Icon(Icons.add),
-          tooltip: 'Fach hinzufügen',
-          onPressed: _openAddingSubjectScreen,
+          icon: const Icon(Icons.download_rounded, size: 28),
+          tooltip: 'Stundenplan exportieren',
+          onPressed: () {
+            _exportTimetable();
+          },
         ),
       ],
     );
@@ -695,6 +735,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
+  Widget _getFAB() {
+    return FloatingActionButton(
+      onPressed: _openAddingSubjectScreen,
+      child: Icon(
+        Icons.add,
+        color: Colors.white,
+      ),
+      backgroundColor: Theme.of(context).primaryColor,
+    );
+  }
+
   Widget _getEmptyTimeslot(int weekday, {bool holiday = false}) {
     return InkWell(
       onTap: _openAddingSubjectScreen,
@@ -705,6 +756,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 }
+
+
 
 class CurrentTimeIndicatorPainter extends CustomPainter {
   CurrentTimeIndicatorPainter({
