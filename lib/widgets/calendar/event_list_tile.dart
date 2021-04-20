@@ -38,7 +38,7 @@ class EventTile extends StatelessWidget {
     }
     return InkWell(
       onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event),
-      child: Container(
+    child: Padding(padding: EdgeInsets.only(right: 5), child: Container(
         decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.only(
@@ -78,6 +78,7 @@ class EventTile extends StatelessWidget {
           ],
         ),
       ),
+    )
     );
   }
 }

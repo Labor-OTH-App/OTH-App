@@ -5,7 +5,7 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 class EditOccurrenceDialog extends StatelessWidget {
   final Subject subject;
 
-  static const BUTTON_HEIGHT = 40.0;
+  static const BUTTON_HEIGHT = 48.0;
 
   EditOccurrenceDialog({this.subject});
 

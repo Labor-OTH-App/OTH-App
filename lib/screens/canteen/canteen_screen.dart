@@ -65,7 +65,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     return PopupMenuButton(
         icon: const Icon(Icons.info_outline),
         tooltip: 'Inhaltsstoffe',
-        itemBuilder: (BuildContext context) => <PopupMenuItem>[
+        itemBuilder: (BuildContext context) => <PopupMenuEntry>[
           _buildIngredientPopupMenuButton("Schwein", "Schweinefleisch"),
           _buildIngredientPopupMenuButton("Rind", "Rindfleisch"),
           _buildIngredientPopupMenuButton("Geflügel", "Geflügel"),
@@ -78,6 +78,8 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           _buildIngredientPopupMenuButton("DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen", "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen"),
           _buildIngredientPopupMenuButton("Vegetarisch", "vegetarisch"),
           _buildIngredientPopupMenuButton("Vegan", "vegan"),
+          PopupMenuDivider(),
+          PopupMenuItem(value: "ok", child: Text("Ok"))
         ]
     );
   }
@@ -86,6 +88,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     var primaryColorOfTheme = Theme.of(context).primaryColor;
 
     return PopupMenuItem(
+      value: ingredientName,
       child: Row(children: <Widget>[
         Container(
             margin: EdgeInsets.only(right: 8),

@@ -2,6 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -12,6 +13,7 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -24,10 +26,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   static const DAYS = ["M", "D", "M", "D", "F", "S"];
   static const MONTHS = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
-  static const START_TIMES = ["8:15", "10:00", "11:45", "13:30", "15:15", "17:00", "18:45"];
-  static const END_TIMES = ["9:45", "11:30", "13:15", "15:00", "16:45", "18:30", "20:15"];
+  static const START_TIMES = ["8:15", "10:00", "11:45", "13:45", "15:30", "17:15", "19:00"];
+  static const END_TIMES = ["9:45", "11:30","13:30", "15:15", "17:00", "18:45", "20:30"];
   static const LECTURE_DURATION = Duration(hours: 1, minutes: 30);
+  static const LONG_LECTURE_DURATION = Duration(hours: 1, minutes: 45);
   static const TIME_SLOT_HEIGHT = 80.0;
+  static const LONG_TIME_SLOT_HEIGHT = 103.0;
   static const BREAK_SLOT_HEIGHT = 4.0;
   static const LECTURE_PADDING = 1.5;
   static const TITLE_FONT_SIZE = 18.0;
@@ -49,6 +53,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   void initState() {
     _setHolidays();
     super.initState();
+    _usedPrevNextButton = false;
     _pageViewController = PageController(initialPage: 999);
     _setStartDateOfWeekAndLectures();
     _currentMonth = MONTHS[_startDateOfWeek.month - 1];
@@ -172,11 +177,18 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence ) {
-    DateTime occurrenceStart = timetableOccurrence.startTime;
-    DateTime occurrenceEnd = timetableOccurrence.endTime;
-
     int startHour = int.parse((START_TIMES[currentLectureIndex].split(":").first));
     int startMinute = int.parse((START_TIMES[currentLectureIndex].split(":").last));
+
+    if (startHour == 11 && startMinute == 45) {
+      return _calculateHeightsForLongSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
+    }
+    return _calculateHeightsForNormalSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
+  }
+
+  List<double> _calculateHeightsForNormalSlot(int currentLectureIndex, TimetableOccurrence timetableOccurrence, int startHour, int startMinute ) {
+    DateTime occurrenceStart = timetableOccurrence.startTime;
+    DateTime occurrenceEnd = timetableOccurrence.endTime;
     DateTime lectureStartTime = DateTime(occurrenceStart.year, occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
     DateTime lectureEndTime = lectureStartTime.add(LECTURE_DURATION);
 
@@ -199,10 +211,34 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return heights;
   }
 
+  List<double> _calculateHeightsForLongSlot(int currentLectureIndex, TimetableOccurrence timetableOccurrence, int startHour, int startMinute ) {
+    DateTime occurrenceStart = timetableOccurrence.startTime;
+    DateTime occurrenceEnd = timetableOccurrence.endTime;
+    DateTime lectureStartTime = DateTime(occurrenceStart.year, occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
+    DateTime lectureEndTime = lectureStartTime.add(LONG_LECTURE_DURATION);
+
+    List<double> heights;
+    if(occurrenceStart.isAfter(lectureStartTime) && occurrenceEnd.isBefore(lectureEndTime)) {
+      double containerHeightBefore = (occurrenceStart.difference(lectureStartTime).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+      double containerHeightAfter = (lectureEndTime.difference(occurrenceEnd).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+      heights = [containerHeightBefore, LONG_TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter, containerHeightAfter];
+    } else if(occurrenceStart.isAfter(lectureStartTime)) {
+      double lectureHeight = (lectureEndTime.difference(occurrenceStart).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+      heights = [LONG_TIME_SLOT_HEIGHT - lectureHeight, lectureHeight, 0.0];
+    } else if(occurrenceEnd.isBefore(lectureEndTime)) {
+      double lectureHeight = (occurrenceEnd.difference(lectureStartTime).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+      heights = [0.0, lectureHeight, LONG_TIME_SLOT_HEIGHT - lectureHeight];
+    } else {
+      heights = [0.0, LONG_TIME_SLOT_HEIGHT, 0.0];
+    }
+
+    // 0: heightBefore, 1: heightOfOccurrence, 2: heightAfter
+    return heights;
+  }
+
   void _showHolidayDialog(BuildContext context) {
     showDialog(
-      context: context,
-      child: AlertDialog(
+      builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.0)
         ),
@@ -216,9 +252,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
             },
           ),
         ],
-      )
+      ), context: context
     );
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -252,6 +289,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _getMonth() {
     return Container(
+      height: 48,
       decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
           borderRadius: const BorderRadius.all(Radius.circular(8))
@@ -270,19 +308,19 @@ class _TimetableScreenState extends State<TimetableScreen> {
     List<Widget> widgets = [];
     widgets.add(InkWell(
         onTap: _openPreviousPage,
-        child: Icon(Icons.navigate_before, color: Colors.white,)),
+        child: Icon(Icons.navigate_before, size: 32, color: Colors.white, semanticLabel: "Vorherige Woche",)),
     );
     widgets.add(Text(_currentMonth, style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),));
     widgets.add(InkWell(
         onTap: _openNextPage,
-        child: Icon(Icons.navigate_next, color: Colors.white,)),
+        child: Icon(Icons.navigate_next, size: 32, color: Colors.white, semanticLabel: "Nächste Woche",)),
     );
     return widgets;
   }
 
   Widget _getTimetable() {
     return Padding(
-      padding: const EdgeInsets.only(top: 28.0),
+      padding: const EdgeInsets.only(top: 34.0),
       child: PageView.builder(
         onPageChanged: _onPageChanged,
         controller: _pageViewController,
@@ -423,24 +461,27 @@ class _TimetableScreenState extends State<TimetableScreen> {
           breakHeight: BREAK_SLOT_HEIGHT,
           week: week + 999,
         ),
-        child: GridView.builder(
-          shrinkWrap: true,
-          itemCount: 49,
-          padding: const EdgeInsets.only(top: BREAK_SLOT_HEIGHT),
-          controller: _scrollController,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 7,
-              childAspectRatio: _timeSlotWidth / TIME_SLOT_HEIGHT,
-              mainAxisSpacing: BREAK_SLOT_HEIGHT
-          ),
-          itemBuilder: (context, index) {
-            if(index % 7 == 0) {
-              timeSlot++;
-              return _getLectureTime(timeSlot);
-            }
-            return _getEmptyTimeslot(index % 7 - 1);
-          },
-        ),
+        child: StaggeredGridView.countBuilder(
+            crossAxisCount: 7,
+            shrinkWrap: true,
+            itemCount: 49,
+            mainAxisSpacing: BREAK_SLOT_HEIGHT,
+            itemBuilder: (context, index) {
+              if(index % 7 == 0) {
+                timeSlot++;
+                return _getLectureTime(timeSlot);
+              }
+              return _getEmptyTimeslot(index % 7 - 1);
+            },
+            staggeredTileBuilder: (int index) {
+              if(index > 13 && index < 21) {
+                return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
+
+              }
+              return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
+            },
+          )
+
       ),
     ));
 
@@ -470,16 +511,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
           breakHeight: BREAK_SLOT_HEIGHT,
           week: week + 999,
         ),
-        child: GridView.builder(
+        child: StaggeredGridView.countBuilder(
+          controller: _scrollController,
+          crossAxisCount: 7,
           shrinkWrap: true,
           itemCount: 49,
-          padding: const EdgeInsets.only(top: BREAK_SLOT_HEIGHT),
-          controller: _scrollController,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 7,
-              childAspectRatio: _timeSlotWidth / TIME_SLOT_HEIGHT,
-              mainAxisSpacing: BREAK_SLOT_HEIGHT
-          ),
+          mainAxisSpacing: BREAK_SLOT_HEIGHT,
           itemBuilder: (context, index) {
             if(index % 7 == 0) {
               timeSlot++;
@@ -487,7 +524,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
             }
             return _lectureWidets(timeSlot, index % 7 - 1, week);
           },
-        ),
+          staggeredTileBuilder: (int index) {
+            if(index > 13 && index < 21) {
+              return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
+
+            }
+            return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
+          },)
+
       ),
     ));
 
@@ -573,16 +617,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Widget _getTimetableOccurrenceWidget({int length = 1, int weekday, Subject subject, TimetableOccurrence timetableOccurrence, int numberOfClass}) {
 
     double width = _timeSlotWidth / length;
-
     List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence);
-
     return Column(
       children: [
         InkWell(
           onTap: _openAddingSubjectScreen,
           child: Container(
             width: width,
-            height: TIME_SLOT_HEIGHT - heights[0] > 13 ? heights[0] : 67,
+            height: TIME_SLOT_HEIGHT - heights[0] > 13 ? heights[0] : 67 ,
             color: _getTimeSlotColor(weekday),
           ),
         ),
@@ -592,7 +634,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
             width: width,
             color: _getTimeSlotColor(weekday),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
+             padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
+
               child: Container(
                 height: heights[1] > 12 ? heights[1] : 12,
                 decoration: BoxDecoration(
@@ -610,9 +653,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     Expanded(
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: AutoSizeText(subject.shortName,
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                          maxLines: 1,
+                        child: AutoSizeText(
+                                subject.shortName,
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: useWhiteForeground(subject.color)
+                                        ? const Color(0xffffffff)
+                                        : const Color(0xff000000)),
+                                maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           minFontSize: 10,
                         ),
@@ -620,7 +668,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     ),
                     Expanded(
                       child: AutoSizeText(timetableOccurrence.room,
-                        style: TextStyle(fontWeight: FontWeight.w500),
+                        style: TextStyle(fontWeight: FontWeight.w500,
+                            color: useWhiteForeground(subject.color)
+                                ? const Color(0xffffffff)
+                                : const Color(0xff000000)),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         minFontSize: 10,
