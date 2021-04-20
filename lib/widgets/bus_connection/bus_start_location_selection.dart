@@ -50,7 +50,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  _selectedBusStartLocation == null ? '' : 'Von: '+ _selectedBusStartLocation.name,
+                  _selectedBusStartLocation == null ? '' : 'Von: ' + _selectedBusStartLocation.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
