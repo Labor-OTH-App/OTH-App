@@ -23,6 +23,8 @@ class Config with ChangeNotifier {
   ];
 
   var _selectedFaculty = "";
+  bool _isNotificationNews = true;
+  bool _isNotificationJobs = true;
 
   final backendUrl = "https://im-vm-031.oth-regensburg.de/";
 
@@ -33,6 +35,12 @@ class Config with ChangeNotifier {
       final extractedConfigData = json.decode(prefs.getString("configData"));
 
       _selectedFaculty = extractedConfigData["selectedFaculty"];
+
+      if (prefs.containsKey("notificationValueNews") &&
+          prefs.containsKey("notificationValueJobs")) {
+        _isNotificationNews = prefs.getBool("notificationValueNews");
+        _isNotificationJobs = prefs.getBool("notificationValueJobs");
+      }
 
       return true;
     }
@@ -46,18 +54,20 @@ class Config with ChangeNotifier {
     });
     prefs.setString("configData", configData);
     List<Faculty> faculties = await FacultyStore.instance.getAll();
-    if(faculties.length > 0) {
-      for(Faculty f in faculties) {
-        if(f.identifier == _selectedFaculty || _selectedFaculty == "EXT")
+    if (faculties.length > 0) {
+      for (Faculty f in faculties) {
+        if (f.identifier == _selectedFaculty || _selectedFaculty == "EXT")
           f.selectedInFeed = true;
       }
       await FacultyStore.instance.update(faculties, saveFeedSelection: false);
     } else {
-      await FacultyStore.instance.insert(
-          [
-            Faculty(identifier: _selectedFaculty, selectedInFeed: true, name: "", feeds: [])
-          ]
-      );
+      await FacultyStore.instance.insert([
+        Faculty(
+            identifier: _selectedFaculty,
+            selectedInFeed: true,
+            name: "",
+            feeds: [])
+      ]);
     }
   }
 
@@ -70,6 +80,14 @@ class Config with ChangeNotifier {
 
   String getSelectedFaculty() {
     return _selectedFaculty == "" ? null : _selectedFaculty;
+  }
+
+  bool isNotificationNews() {
+    return _isNotificationNews;
+  }
+
+  bool isNotificationJobs() {
+    return _isNotificationJobs;
   }
 
   List<Map<String, String>> get faculties {
@@ -112,8 +130,8 @@ class Config with ChangeNotifier {
           String content = utf8.decode(message.bytes);
 
           if (statusCode == 200) {
-            final responseData = List<Map<dynamic, dynamic>>.from(
-                json.decode(content));
+            final responseData =
+                List<Map<dynamic, dynamic>>.from(json.decode(content));
 
             // Manually parsing the response JSON because otherwise the data types were wrong
             List<Map<String, String>> parsedData = [];
@@ -127,25 +145,33 @@ class Config with ChangeNotifier {
             print(parsedData);
 
             _faculties = parsedData;
-            _faculties.add({
-              "id": "EXT",
-              "name": "Extern"
-            });
-          }
-          else {
+            _faculties.add({"id": "EXT", "name": "Extern"});
+          } else {
             // An error occurred, setting _faculties do hardcoded default
             _faculties = _defaultFaculties;
           }
         }
       }
       await transport.finish();
-    }
-    catch (error) {
+    } catch (error) {
       // An error occurred, setting _faculties do hardcoded default
       _faculties = _defaultFaculties;
-    }
-    finally {
+    } finally {
       notifyListeners();
     }
+  }
+
+  Future<void> setNotificationValueJobs(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setBool("notificationValueJobs", value);
+    _isNotificationJobs = value;
+    notifyListeners();
+  }
+
+  Future<void> setNotificationValueNews(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setBool("notificationValueNews", value);
+    _isNotificationNews = value;
+    notifyListeners();
   }
 }

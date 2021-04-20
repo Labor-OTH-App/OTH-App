@@ -81,6 +81,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   Widget _getFAB() {
     return FloatingActionButton(
       onPressed: _addSubject,
+      tooltip: "Fach hinzufügen",
       child: Icon(
         Icons.add,
         color: Colors.white,

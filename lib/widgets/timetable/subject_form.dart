@@ -9,6 +9,7 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/meta/professor.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
 class SubjectForm extends StatefulWidget {
   final Subject subject;
@@ -21,20 +22,22 @@ class SubjectForm extends StatefulWidget {
 }
 
 class _SubjectFormState extends State<SubjectForm> {
-
-  static const DEFAULT_COLORS = [Color(0xffCCCC99), Color(0xffF0D700), Color(0xffF37623),
-    Color(0xffD13D3D), Color(0xff660066), Color(0xff45A9A9), Color(0xff006633), Color(0xff4A78D3)];
+  // @formatter:off
+  static var defaultColors = [
+    Colors.red, Colors.pink, Colors.purple, Colors.deepPurple,
+    Colors.indigo, Colors.blue, Colors.lightBlue, Colors.cyan,
+    Colors.teal, Colors.green, Colors.lightGreen, Colors.lime,
+    Colors.yellow, Colors.amber, Colors.orange, Colors.deepOrange,
+    Colors.brown, Colors.grey, Colors.blueGrey, Colors.black,
+  ].map((e) => Color(e.value)).toList();
+  // @formatter:on
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
-  static const TEXT_COLOR = Color.fromRGBO(130, 130, 130, 1);
+  static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
   static const BORDER_RADIUS = 8.0;
-  static const TEXT_FIELD_HEIGHT = 38.0;
-  List<Color> _colors = [Color(0xffc280fc), Color(0xff1efc30), Color(0xff1eedfc), Color(0xff011bbf),
-    Color(0xfffc1bf4), Color(0xfff26063), Color(0xfff2ab60), Color(0xffbab57e),
-    Color(0xff8c6523), Color(0xffc0ef62), Color(0xff62ef96), Color(0xff84443e)];
+  static const TEXT_FIELD_HEIGHT = 48.0;
+  static const FONT_SIZE_FILTER = 16.0;
   List<Color> _usedColors = [];
-  List<Color> _shownColors = [];
   Color _selectedColor;
-  bool _colorNotSet = false;
   bool _error = false;
   Subject _subject;
   List<Professor> _professors = [];
@@ -51,13 +54,13 @@ class _SubjectFormState extends State<SubjectForm> {
   void initState() {
     super.initState();
 
-    _loadColors();
+    _setUsedAndShownColors();
     _loadProfessors();
 
     _subject = widget.subject;
-    if(_subject.color != null)
+    if(_subject.color != null) {
       _selectedColor = _subject.color;
-
+    }
     _professorController = TextEditingController(text: _subject.professor);
     _nameController = TextEditingController(text: _subject.name);
     _shortNameController = TextEditingController(text: _subject.shortName);
@@ -68,48 +71,18 @@ class _SubjectFormState extends State<SubjectForm> {
     FocusScope.of(context).requestFocus(nextFocus);
   }
 
-  Future _loadColors() async {
-    await _setFacultyColors();
-
-    await _setUsedAndShownColors();
-  }
-
-  Future _setFacultyColors() async {
-    List<Faculty> faculties = await FacultyStore.instance.getAll();
-    for(Faculty f in faculties) {
-      if(f.color != null)
-        _colors.add(f.color);
-    }
-  }
-
   Future _setUsedAndShownColors() async {
     List<Subject> subjects = await TimetableStore.instance.getAll();
     for(Subject s in subjects) {
       _usedColors.add(s.color);
     }
-
-    _setShownColors();
+    if (_selectedColor == null) {
+      _selectedColor = defaultColors.firstWhere(
+          (element) => !_usedColors.contains(element),
+          orElse: () => defaultColors.first);
+    }
 
     setState(() {});
-  }
-
-  void _setShownColors() {
-    if(_colors.length > 12) {
-      for(Color c in _usedColors) {
-        _colors.removeWhere((element) => element == c);
-      }
-      _colors.shuffle();
-
-      _subject = widget.subject;
-      if(_subject.color != null) {
-        _selectedColor = _subject.color;
-        _shownColors.add(_selectedColor);
-        _shownColors.addAll(_colors.sublist(0, 7));
-      } else {
-        _shownColors = _colors.sublist(0, 8);
-      }
-
-    }
   }
 
   Future _loadProfessors() async {
@@ -148,9 +121,16 @@ class _SubjectFormState extends State<SubjectForm> {
       errorMaxLines: 1,
       errorText: "Null",
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: hintText == "Informationen" ? const EdgeInsets.only(left: 4.0, top: 8, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: -10, right: 4.0),
+      contentPadding: hintText == "Informationen (optional)"
+          ? const EdgeInsets.only(left: 5.0, top: 0, bottom: 6.0)
+          : const EdgeInsets.only(left: 5.0, top: 0, right: 4.0),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: hintText == "Informationen" ? TEXT_COLOR : _error ? Colors.red : TEXT_COLOR),
+      hintStyle: TextStyle(
+          color: hintText == "Informationen (optional)"
+              ? TEXT_COLOR
+              : _error
+                  ? Colors.red.shade700
+                  : TEXT_COLOR),
     );
   }
 
@@ -198,15 +178,6 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   String _validateProfessorAndColor(String professor) {
-    if(_selectedColor == null) {
-      setState(() {
-        _colorNotSet = true;
-      });
-    } else {
-      setState(() {
-        _colorNotSet = false;
-      });
-    }
     if(professor == null || professor == "") {
       setState(() {
         _error = true;
@@ -256,7 +227,11 @@ class _SubjectFormState extends State<SubjectForm> {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
-            child: Text("Allgemeine Infos", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),),
+            child: Text(
+              "Allgemeine Infos",
+              style: TextStyle(
+                  fontSize: FONT_SIZE_FILTER, fontWeight: FontWeight.w500),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
@@ -268,9 +243,17 @@ class _SubjectFormState extends State<SubjectForm> {
               ],
             ),
           ),
-          _getProfessorField(),
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _getProfessorField(),
+                _getColorField(),
+              ],
+            ),
+          ),
           _getInfoField(),
-          _getColorField()
         ],
       ),
     );
@@ -348,7 +331,7 @@ class _SubjectFormState extends State<SubjectForm> {
       child: Text(
         "Keine Vorschläge gefunden...",
         style: TextStyle(
-            color: Theme.of(context).disabledColor, fontSize: 16.0),
+            color: Theme.of(context).disabledColor, fontSize: FONT_SIZE_FILTER),
       ),
     );
   }
@@ -377,6 +360,7 @@ class _SubjectFormState extends State<SubjectForm> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
+        width: MediaQuery.of(context).size.width - 132,
         height: TEXT_FIELD_HEIGHT,
         decoration: _getBoxDecoration(),
         child: TypeAheadFormField(
@@ -414,7 +398,7 @@ class _SubjectFormState extends State<SubjectForm> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
-        height: TEXT_FIELD_HEIGHT * 3,
+        height: TEXT_FIELD_HEIGHT * 2,
         decoration: _getBoxDecoration(),
         child: TextFormField(
           decoration: _getInputDecoration("Informationen (optional)"),
@@ -434,60 +418,39 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Widget _getColorField() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Container(
-        height: TEXT_FIELD_HEIGHT * 1.5,
-        decoration: _getBoxDecoration(),
-        child: Row(
-          mainAxisSize: MainAxisSize.max,
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: _getColors(context),
+    return Container(
+      width: 75,
+      height: TEXT_FIELD_HEIGHT,
+      child: FlatButton(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(BORDER_RADIUS),
         ),
-      ),
-    );
-  }
-
-  List<Widget> _getColors(BuildContext context) {
-    List<Widget> colorWidgets = [
-      Padding(
-        padding: const EdgeInsets.only(left: 4.0),
-        child: Text("Farbe", style: TextStyle(fontSize: 16, color: _colorNotSet ? Colors.red : TEXT_COLOR),),
-      )
-    ];
-    if(_shownColors.length > 0) {
-      for(Color c in _shownColors) {
-        colorWidgets.add(_getColorContainer(c, context));
-      }
-    } else {
-      for(Color c in DEFAULT_COLORS) {
-        colorWidgets.add(_getColorContainer(c, context));
-      }
-    }
-    return colorWidgets;
-  }
-
-  Widget _getColorContainer(Color color, BuildContext context) {
-    double size;
-    if(color == _selectedColor)
-      size = TEXT_FIELD_HEIGHT - 6;
-    else
-      size = TEXT_FIELD_HEIGHT - 10;
-    return InkWell(
-      onTap: () => _selectColor(color),
-      child: Center(
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.all(Radius.circular(size / 2)),
-              border: color == _selectedColor ? Border.all(
-                  color: TEXT_COLOR,
-                  width: 2.0
-              ) : const Border()
-          ),
-        ),
+        onPressed: () {
+          showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return AlertDialog(
+                title: Text('Farbe auswählen'),
+                content: SingleChildScrollView(
+                  child: BlockPicker(
+                    pickerColor: _selectedColor,
+                    onColorChanged: (color) {
+                      _selectColor(color);
+                      Navigator.of(context, rootNavigator: true)
+                          .pop('dialog');
+                    },
+                    availableColors: defaultColors,
+                  ),
+                ),
+              );
+            },
+          );
+        },
+        child: const Text('Farbe'),
+        color: _selectedColor,
+        textColor: _selectedColor == null || useWhiteForeground(_selectedColor)
+            ? const Color(0xffffffff)
+            : const Color(0xff000000),
       ),
     );
   }

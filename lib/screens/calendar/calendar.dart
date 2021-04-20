@@ -79,10 +79,11 @@ class _CalendarState extends State<Calendar> {
     return false;
   }
 
-  Widget _buildCalendarTitleArrow(IconData arrow) {
+  Widget _buildCalendarTitleArrow(IconData arrow, String tooltip) {
     return IconButton(
       icon: Icon(arrow, color: Colors.white,),
       iconSize: 18.0,
+      tooltip: tooltip,
       color: Theme.of(context).primaryColor,
       onPressed: () {
         // get new date depending on the direction
@@ -125,7 +126,7 @@ class _CalendarState extends State<Calendar> {
     return Padding(
       padding: EdgeInsets.only(left: 4.0, right: 4.0),
       child: Container(
-        height: 40,
+        height: 48,
         decoration: BoxDecoration(
             color: Theme.of(context).primaryColor,
             borderRadius: const BorderRadius.all(Radius.circular(8))
@@ -133,9 +134,9 @@ class _CalendarState extends State<Calendar> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            _buildCalendarTitleArrow(Icons.arrow_back_ios),
+            _buildCalendarTitleArrow(Icons.arrow_back_ios, "Einen Monat zurück"),
             _buildCalendarTitleText(),
-            _buildCalendarTitleArrow(Icons.arrow_forward_ios),
+            _buildCalendarTitleArrow(Icons.arrow_forward_ios, "Einen Monat vorwärts"),
           ],
         ),
       ),
@@ -176,6 +177,7 @@ class _CalendarState extends State<Calendar> {
         child: Align(
             alignment: Alignment.center,
             child: Text(day.toString(),
+              semanticsLabel: "Tag " + day.toString(),
               style: TextStyle(fontSize: 14, color: color == _calendarTodaySelectedDayColor ? Colors.white : Colors.black),)
         ),
       ),
@@ -199,7 +201,7 @@ class _CalendarState extends State<Calendar> {
         elevation: 4,
         child: Padding(
           // large padding so it looks like it is placed underneath the title without cutting anything
-          padding: const EdgeInsets.only(top: 45.0),
+          padding: const EdgeInsets.only(top: 53.0),
           child: TableCalendar(
             locale: 'de_DE',
             calendarStyle: CalendarStyle(

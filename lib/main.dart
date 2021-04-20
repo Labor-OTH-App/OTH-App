@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
@@ -11,8 +10,10 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
-import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
+import 'package:oth_app/screens/info/info_screen.dart';
+import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
@@ -39,25 +40,28 @@ import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
-import 'package:oth_app/screens/settings/dsgvo_statement_screen.dart';
-import 'package:oth_app/screens/settings/feedback_screen.dart';
+import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
-import 'package:oth_app/screens/settings/copyright_screen.dart';
-import 'package:oth_app/screens/settings/acknowledgements_screen.dart';
+import 'package:oth_app/screens/info/copyright_screen.dart';
+import 'package:oth_app/screens/info/acknowledgements_screen.dart';
+import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
+import 'blocs/bus_connection/bus_connection_bloc.dart';
+
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
+FlutterLocalNotificationsPlugin();
 
 // Streams are created so that app can respond to notification-related events since the plugin is initialised in the `main` function
 final BehaviorSubject<ReceivedNotification> didReceiveLocalNotificationSubject =
-    BehaviorSubject<ReceivedNotification>();
+BehaviorSubject<ReceivedNotification>();
 
 final BehaviorSubject<String> selectNotificationSubject =
-    BehaviorSubject<String>();
+BehaviorSubject<String>();
 
 class ReceivedNotification {
   final int id;
@@ -67,9 +71,9 @@ class ReceivedNotification {
 
   ReceivedNotification(
       {@required this.id,
-      @required this.title,
-      @required this.body,
-      @required this.payload});
+        @required this.title,
+        @required this.body,
+        @required this.payload});
 }
 
 void main() async {
@@ -82,20 +86,20 @@ void main() async {
   var initializationSettingsIOS = IOSInitializationSettings(
       onDidReceiveLocalNotification:
           (int id, String title, String body, String payload) async {
-    didReceiveLocalNotificationSubject.add(ReceivedNotification(
-        id: id, title: title, body: body, payload: payload));
-  });
+        didReceiveLocalNotificationSubject.add(ReceivedNotification(
+            id: id, title: title, body: body, payload: payload));
+      });
 
   // initialize the settings
   var initializationSettings = InitializationSettings(
       initializationSettingsAndroid, initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
-    if (payload != null) {
-      debugPrint('notification payload: ' + payload);
-    }
-    selectNotificationSubject.add(payload);
-  });
+        if (payload != null) {
+          debugPrint('notification payload: ' + payload);
+        }
+        selectNotificationSubject.add(payload);
+      });
 
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
@@ -109,7 +113,9 @@ class OthApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => Config(),),
+        ChangeNotifierProvider(
+          create: (_) => Config(),
+        ),
         BlocProvider<DataBloc>(create: (context) => DataBloc()),
         BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
@@ -122,66 +128,79 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
       ],
-      child: MaterialApp(
-        title: "OTH APP",
-        theme: ThemeData(
-          primaryColor: Colors.black,
-          accentColor: Color(0xffF2F2F2),
-          canvasColor: Color(0xffE0E0E0),
-          fontFamily: 'ABeeZee',
-        ),
-        home: HomeScreen(),
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        supportedLocales: [
-          const Locale('de', 'DE'),
-        ],
-        onGenerateRoute: (settings) {
-          final arguments = settings.arguments;
-          switch (settings.name) {
-            case EventDetailScreen.routeName:
-              if (arguments is Event) {
-                return MaterialPageRoute(
-                  builder: (context) {
-                    return EventDetailScreen(
-                      event: arguments,
-                    );
-                  },
-                );
-              }
-              else {
-                // TODO: throw error
+      child: Shortcuts(
+        shortcuts: <LogicalKeySet, Intent>{
+          LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
+        },
+        child: MaterialApp(
+          title: "OTH APP",
+          showSemanticsDebugger: false,
+          theme: ThemeData(
+            primaryColor: Colors.black,
+            accentColor: Color(0xffF2F2F2),
+            canvasColor: Color(0xffE0E0E0),
+            focusColor: Color(0xffA1CD08),
+            fontFamily: 'ABeeZee',
+          ),
+          home: HomeScreen(),
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          supportedLocales: [
+            const Locale('de', 'DE'),
+          ],
+          onGenerateRoute: (settings) {
+            final arguments = settings.arguments;
+            switch (settings.name) {
+              case EventDetailScreen.routeName:
+                if (arguments is Event) {
+                  return MaterialPageRoute(
+                    builder: (context) {
+                      return EventDetailScreen(
+                        event: arguments,
+                      );
+                    },
+                  );
+                } else {
+                  // TODO: throw error
+                  return null;
+                }
+                break;
+              default:
                 return null;
-              }
-              break;
-            default:
-              return null;
-          }
-        },
-        routes: {
-          HomeScreen.routeName: (ctx) => HomeScreen(),
-          CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
-          BusConnectionOverviewScreen.routeName: (ctx) => BusConnectionOverviewScreen(),
-          CanteenOverviewScreen.routeName: (ctx) => CanteenOverviewScreen(),
-          FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
-          CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
-          DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
-          AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
-          FeedbackScreen.routeName: (ctx) => FeedbackScreen(),
-          SettingsScreen.routeName: (ctx) => SettingsScreen(),
-          RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
-          FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
-          RoomFinderOverviewScreen.routeName: (ctx) => RoomFinderOverviewScreen(),
-          RoomFinderDetailRoomsScreen.routeName: (ctx) => RoomFinderDetailRoomsScreen(),
-          JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
-          JobMarketFavoritesScreen.routeName: (ctx) => JobMarketFavoritesScreen(),
-          JobItemDetailScreen.routeName: (ctx) => JobItemDetailScreen(),
-          ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
-          ShowPdfFromDataScreen.routeName: (ctx) => ShowPdfFromDataScreen(),
-          TimetableScreen.routeName: (ctx) => TimetableScreen(),
-          SubjectsOverviewScreen.routeName: (ctx) => SubjectsOverviewScreen(),
-          AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
-          TimetableOccurrenceScreen.routeName: (ctx) => TimetableOccurrenceScreen(),
-        },
+            }
+          },
+          routes: {
+            HomeScreen.routeName: (ctx) => HomeScreen(),
+            CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+            BusConnectionOverviewScreen.routeName: (ctx) => BusConnectionOverviewScreen(),
+            CanteenOverviewScreen.routeName: (ctx) => CanteenOverviewScreen(),
+            FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
+            CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
+            DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
+            AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
+            NotificationsScreen.routeName: (ctx) => NotificationsScreen(),
+            FeedbackScreen.routeName: (ctx) => FeedbackScreen(),
+            SettingsScreen.routeName: (ctx) => SettingsScreen(),
+            RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
+            FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
+            RoomFinderOverviewScreen.routeName: (ctx) =>
+                RoomFinderOverviewScreen(),
+            RoomFinderDetailRoomsScreen.routeName: (ctx) =>
+                RoomFinderDetailRoomsScreen(),
+            JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
+            JobMarketFavoritesScreen.routeName: (ctx) =>
+                JobMarketFavoritesScreen(),
+            JobItemDetailScreen.routeName: (ctx) => JobItemDetailScreen(),
+            ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
+            ShowPdfFromDataScreen.routeName: (ctx) => ShowPdfFromDataScreen(),
+            TimetableScreen.routeName: (ctx) => TimetableScreen(),
+            SubjectsOverviewScreen.routeName: (ctx) => SubjectsOverviewScreen(),
+            AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
+            TimetableOccurrenceScreen.routeName: (ctx) =>
+                TimetableOccurrenceScreen(),
+            InfoScreen.routeName: (ctx) => InfoScreen(),
+            UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
+          },
+        ),
       ),
     );
   }
@@ -233,36 +252,44 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildNotificationBadge(String name)
   {
-    bool visible = (name == 'NEUIGKEITEN') || (name == 'JOBBÖRSE');
+    bool visible;
+    if(name == 'NEUIGKEITEN' && Provider.of<Config>(context, listen:true).isNotificationNews()){
+      visible = true;
+    }
+    else if(name == 'JOBBÖRSE' && Provider.of<Config>(context, listen:true).isNotificationJobs()){
+      visible = true;
+    }
+    else{
+      visible = false;
+    }
 
-    if(name == 'JOBBÖRSE'){
+    if (name == 'JOBBÖRSE') {
       return BlocBuilder<JobMarketBloc, JobMarketState>(
           bloc: BlocProvider.of<JobMarketBloc>(context),
           builder: (BuildContext context, JobMarketState state) {
             var notificationCount = 0;
-            if(state is JobMarketLoaded) {
+            if (state is JobMarketLoaded) {
               notificationCount = state.newItemCount;
             }
-            return _buildNotificationIcon(notificationCount, visible);
+            return _buildNotificationIcon(notificationCount, visible, name);
           });
-    }
-    else if(name == 'NEUIGKEITEN') {
+    } else if (name == 'NEUIGKEITEN') {
       return BlocBuilder<NewsFeedBloc, NewsFeedState>(
           bloc: BlocProvider.of<NewsFeedBloc>(context),
           builder: (BuildContext context, NewsFeedState state) {
             var notificationCount = 0;
-            if(state is NewsFeedLoaded) {
+            if (state is NewsFeedLoaded) {
               notificationCount = state.newItemCount;
             }
-            return _buildNotificationIcon(notificationCount, visible);
+            return _buildNotificationIcon(notificationCount, visible, name);
           });
-    }
-    else{
-      return Visibility(visible:false, child: Container());
+    } else {
+      return Visibility(visible: false, child: Container());
     }
   }
 
-  Widget _buildNotificationIcon(int notificationCount, bool visible) {
+  Widget _buildNotificationIcon(
+      int notificationCount, bool visible, String name) {
     return Visibility(
         visible: notificationCount > 0 && visible,
         child: Positioned(
@@ -272,8 +299,7 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 //borderRadius: BorderRadius.circular(10),
-                color: Colors.deepOrange
-            ),
+                color: Colors.deepOrange),
             constraints: BoxConstraints(
               minWidth: 20,
               minHeight: 20,
@@ -282,57 +308,68 @@ class _HomeScreenState extends State<HomeScreen> {
                 alignment: Alignment.center,
                 child: Text(
                   '$notificationCount',
+                  semanticsLabel: "Benachrichtigungsanzahl für " +
+                      name +
+                      ": " +
+                      '$notificationCount',
                   style: TextStyle(
                     color: Colors.black,
-                    fontSize: 13,
+                    fontSize: 16,
                   ),
                   // textAlign: TextAlign.center,
                 )),
           ),
-        )
-    );
+        ));
   }
 
-  Widget _buildNavButton(String iconPath, String text, Function onPressed) {
+  Widget _buildNavButton(String iconPath, String text, Function onPressed,
+      [String tooltip]) {
+    if (tooltip == null) {
+      tooltip = text;
+    }
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       child: Column(
         children: <Widget>[
-          Stack(children:<Widget>[
+          Stack(children: <Widget>[
             Container(
-            margin: EdgeInsets.only(bottom: 5),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
+              margin: EdgeInsets.only(bottom: 5),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Theme.of(context).accentColor,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    offset: new Offset(0.0, 5.0),
+                    blurRadius: 5.0,
+                  ),
+                ],
+              ),
+              height: 100,
+              width: 100,
+              child: IconButton(
+                iconSize: 65,
+                color: Theme.of(context).primaryColor,
+                tooltip: tooltip,
+                icon: ImageIcon(AssetImage(iconPath)),
+                onPressed: onPressed,
+              ),
+            ),
+            _buildNotificationBadge(text)
+          ]),
+          Semantics(
+            excludeSemantics: true,
+            child: Card(
+              elevation: 4,
               color: Theme.of(context).accentColor,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black26,
-                  offset: new Offset(0.0, 5.0),
-                  blurRadius: 5.0,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(25)),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  text,
+                  style: TextStyle(color: Colors.black87),
                 ),
-              ],
-            ),
-            height: 100,
-            width: 100,
-            child: IconButton(
-              iconSize: 65,
-              color: Theme.of(context).primaryColor,
-              icon: ImageIcon(AssetImage(iconPath)),
-              onPressed: onPressed,
-            ),
-          ),
-          _buildNotificationBadge(text)
-          ]
-          ),
-          Card(
-            elevation: 4,
-            color: Theme.of(context).accentColor,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10),
-              child: Text(
-                text,
-                style: TextStyle(color: Colors.black87),
               ),
             ),
           ),
@@ -346,95 +383,105 @@ class _HomeScreenState extends State<HomeScreen> {
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
-      future: Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      future:
+      Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done)
           return !configResultSnapshot.data
               ? FirstConfigScreen()
               : Scaffold(
-                  appBar: AppBar(
-                    centerTitle: true,
-                    title: Text("OTH APP"),
-                  ),
-                  body: Column(children: <Widget>[
-                  Padding(padding: EdgeInsets.only(top:30)),
-                  Center(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            appBar: AppBar(
+              centerTitle: true,
+              title: Text("OTH APP"),
+              actions: <Widget>[
+                IconButton(
+                  icon: const Icon(Icons.settings),
+                  tooltip: "Einstellungen",
+                  onPressed: () {
+                    Navigator.of(context)
+                        .pushNamed(SettingsScreen.routeName);
+                  },
+                ),
+                IconButton(
+                  icon: const Icon(Icons.info_outline),
+                  tooltip: "Informationen",
+                  onPressed: () {
+                    Navigator.of(context)
+                        .pushNamed(InfoScreen.routeName);
+                  },
+                ),
+
+              ],
+            ),
+            body: Column(children: <Widget>[
+              Padding(padding: EdgeInsets.only(top:30)),
+              Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: <Widget>[
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            _buildNavButton(
-                              "assets/icons/nav_menu/news.png",
-                              "NEUIGKEITEN",
+                        _buildNavButton(
+                          "assets/icons/nav_menu/news.png",
+                          "NEUIGKEITEN",
                               () => Navigator.pushNamed(
-                                  context, RssFeedScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/calendar.png",
-                              "KALENDER",
-                              () => Navigator.pushNamed(
-                                  context, CalendarOverviewScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/mensa.png",
-                              "MENSAPLAN",
-                              () => Navigator.pushNamed(
-                                  context, CanteenOverviewScreen.routeName),
-                            ),
-                          ],
+                              context, RssFeedScreen.routeName),
                         ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            _buildNavButton(
-                              "assets/icons/nav_menu/graduate_cap.png",
-                              "STUNDENPLAN",
-                              () => Navigator.pushNamed(context, TimetableScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/office_desk.png",
-                              "LERNRAUMSUCHE",
-                              () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/work_briefcase.png",
-                              "JOBBÖRSE",
+                        _buildNavButton(
+                          "assets/icons/nav_menu/calendar.png",
+                          "KALENDER",
                               () => Navigator.pushNamed(
-                                  context, JobMarketScreen.routeName),
-                            ),
-                          ],
+                              context, CalendarOverviewScreen.routeName),
+                        ),
+                        _buildNavButton(
+                          "assets/icons/nav_menu/mensa.png",
+                          "MENSAPLAN",
+                              () => Navigator.pushNamed(
+                              context, CanteenOverviewScreen.routeName),
                         ),
                       ],
                     ),
-                  ),
-                    Center(
-                      child: Row(
+                    Column(
                       mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          _buildNavButton(
-                            "assets/icons/nav_menu/bus.png",
-                            "FAHRPLÄNE",
-                                () => Navigator.pushNamed(
-                                context, BusConnectionOverviewScreen.routeName),
-                          ),
-                        ],
-                      )
-                  )
-                  ],
-                  ),
-                  floatingActionButton: FloatingActionButton(
-                    heroTag: 'tag1',
-                    child: Icon(
-                      Icons.settings,
-                      size: 35,
+                      children: <Widget>[
+                        _buildNavButton(
+                          "assets/icons/nav_menu/graduate_cap.png",
+                          "STUNDENPLAN",
+                              () => Navigator.pushNamed(context, TimetableScreen.routeName),
+                        ),
+                        _buildNavButton(
+                          "assets/icons/nav_menu/office_desk.png",
+                          "LERNRAUMSUCHE",
+                              () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
+                        ),
+                        _buildNavButton(
+                          "assets/icons/nav_menu/work_briefcase.png",
+                          "JOBBÖRSE",
+                              () => Navigator.pushNamed(
+                              context, JobMarketScreen.routeName),
+                        ),
+                      ],
                     ),
-                    onPressed: () {
-                      Navigator.of(context).pushNamed(SettingsScreen.routeName);
-                    },
-                  ),
-                );
+                  ],
+                ),
+              ),
+              Center(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      _buildNavButton(
+                        "assets/icons/nav_menu/bus.png",
+                        "FAHRPLÄNE",
+                            () => Navigator.pushNamed(
+                            context, BusConnectionOverviewScreen.routeName),
+                      ),
+                    ],
+                  )
+              )
+            ],
+            ),
+          );
         else
           return Scaffold();
       },

@@ -14,10 +14,10 @@ class JobItem {
 
   JobItem.fromJson(Map<String, dynamic> data) {
     this.id = data["id"];
-    this.title = data["title"];
+    this.title = decode(data["title"]);
     this.logo = data["logo"];
     this.url = data["url"];
-    this.company = data["company"];
+    this.company = decode(data["company"]);
     this.country = data["country"];
     this.isFavorite = data["isFavorite"] == null ? false : data["isFavorite"];
     this.refreshDate = data["refreshDate"] == null
@@ -35,4 +35,8 @@ class JobItem {
         "refreshDate": refreshDate == null ? null : refreshDate.toString(),
         "isFavorite": isFavorite == null ? false : isFavorite,
       };
+
+  String decode(String input){
+    return input.replaceAll(RegExp(r'[^\x20-\x7E-ÄÖÜäöü]'), '');
+  }
 }
