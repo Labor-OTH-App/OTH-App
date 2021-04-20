@@ -45,7 +45,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
       height: 40,
       child: InkWell(
         child: Padding(
-          padding: const EdgeInsets.all(2.5),
+          padding: const EdgeInsets.symmetric(horizontal: 10.0),
           child: Row(
             children: <Widget>[
               Expanded(
@@ -61,6 +61,10 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                   ),
                 ),
               ),
+              Icon(
+                Icons.filter_list,
+                color: Colors.white,
+              )
             ],
           ),
         ),

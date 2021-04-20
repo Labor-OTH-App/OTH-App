@@ -7,3 +7,4 @@ class BusStartLocation {
 
   BusStartLocation({@required this.id, @required this.name});
 }
+

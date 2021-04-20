@@ -9,12 +9,8 @@ import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_state.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
-import 'package:oth_app/models/bus_connection/bus_start_location.dart';
-import 'package:oth_app/repositories/bus_connection_repository.dart';
-import 'package:oth_app/widgets/bus_connection/bus_line_list.dart';
 import 'package:oth_app/widgets/bus_connection/bus_start_location_selection.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-
 
 
 class BusConnectionOverviewScreen extends StatefulWidget {
@@ -32,11 +28,12 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
 
   PageController _pageController = PageController();
 
-  // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
+  // Made the BusStartSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget busStartLocationSelection =  Container(
     child: BusStartLocationSelection(),
     margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
   );
+
 
   final Widget busStartLocationSelection1 =
   Container(
@@ -53,16 +50,7 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
     super.initState();
   }
 
-  /*body: new RefreshIndicator(
-      color: Theme.of(context).primaryColor,
-      child: _feedItemsListView(),
-      onRefresh: _refresh,
-    ), */
-
-
-
   Future _refresh() async {
-    log('refresh');
     BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan(
     ));
     return _refreshCompleter.future;
@@ -87,7 +75,7 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
               Expanded(
                 child: new RefreshIndicator(
                   color: Theme.of(context).primaryColor,
-                  child: _jobItemsListView(),
+                  child: _busConnectionTimetableList(),
                   onRefresh: _refresh,
               ),
               )
@@ -98,7 +86,7 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
     );
   }
 
-  Widget _jobItemsListView() {
+  Widget _busConnectionTimetableList() {
     return BlocConsumer(
       bloc: BlocProvider.of<BusConnectionPlanBloc>(context),
       listener: buildUiOnState,
@@ -108,26 +96,21 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
 
   Widget buildUiOnState(BuildContext context, BusConnectionPlanState state) {
     if (state is BusConnectionPlanUninitialized) {
-      log('BusConnectionPlanUninitialized');
       return _getLoadingContent();
     }
     else if (state is BusConnectionPlanLoading) {
-      log('BusConnectionPlanLoading');
       return _getLoadingContent();
     }
     else if (state is BusConnectionPlanLoaded) {
-      log('BusConnectionPlanLoaded');
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       return _buildLoadedContent(state.busLine);
 
     }
     else if (state is BusConnectionPlanLoadingError) {
-      log('BusConnectionPlanLoadingError');
       return _getErrorContent();
     }
     else {
-      log('LAST _getLoadingContent');
       return _getLoadingContent();
     }
   }
