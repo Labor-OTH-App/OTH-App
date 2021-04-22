@@ -134,11 +134,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _saveSubject() async {
-    // pop TimetableOccurrenceScreen if we are editing a subject
-    bool subjectExists = await TimetableStore.instance.get(_subject.id) != null;
-    if(subjectExists)
-      Navigator.of(context).pop();
-
     if(_formKey.currentState.validate()) {
       _formKey.currentState.save();
 
@@ -151,6 +146,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         _showMissingOccurrenceDialog();
         return;
       }
+
+      // pop TimetableOccurrenceScreen if we are editing a subject
+      bool subjectExists = await TimetableStore.instance.get(_subject.id) != null;
+      if(subjectExists)
+        Navigator.of(context).pop();
 
       await _saveTimetableOccurrences();
 
