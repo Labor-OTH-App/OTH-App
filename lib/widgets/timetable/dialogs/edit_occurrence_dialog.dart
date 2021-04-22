@@ -16,8 +16,6 @@ class EditOccurrenceDialog extends StatelessWidget {
   void _editMaster(BuildContext context) {
     // pop EditOccurrenceDialog
     Navigator.of(context).pop();
-    // pop TimetableOccurrenceScreen
-    Navigator.of(context).pop();
 
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: subject);
   }
