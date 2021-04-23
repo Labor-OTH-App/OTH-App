@@ -11,6 +11,7 @@ import 'package:oth_app/models/meta/holiday.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -98,8 +99,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
   }
 
-  void _openAddingSubjectScreen() {
-    Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
+  void _openAddingSubjectScreen({DateTime timeSlotStartDate}) {
+    Map<String, dynamic> arguments = {
+      "timeSlotStartDate" : timeSlotStartDate,
+    };
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: arguments);
   }
 
   // When using arrow buttons to change page, set variable state because
@@ -130,7 +134,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       _startDateOfWeek = _startDateOfWeek.subtract(Duration(days: 7));
     });
   }
-  
+
   void _openPreviousPage() async {
     setUsedPrevNextCalenderButton(true);
     await _pageViewController.previousPage(
@@ -471,7 +475,13 @@ class _TimetableScreenState extends State<TimetableScreen> {
                 timeSlot++;
                 return _getLectureTime(timeSlot);
               }
-              return _getEmptyTimeslot(index % 7 - 1);
+              return InkWell(
+                onTap: _openAddingSubjectScreen,
+                child: Container(
+                  width: _timeSlotWidth,
+                  color: _getTimeSlotColor(index % 7 - 1),
+                ),
+              );
             },
             staggeredTileBuilder: (int index) {
               if(index > 13 && index < 21) {
@@ -522,7 +532,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
               timeSlot++;
               return _getLectureTime(timeSlot);
             }
-            return _lectureWidets(timeSlot, index % 7 - 1, week);
+            return _lectureWidgets(timeSlot, index % 7 - 1, week);
           },
           staggeredTileBuilder: (int index) {
             if(index > 13 && index < 21) {
@@ -546,7 +556,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _lectureWidets(int timeSlot, int weekday, int week) {
+  Widget _lectureWidgets(int timeSlot, int weekday, int week) {
     Map<Subject, TimetableOccurrence> _timeSlotOccurrences = {};
     List<Widget> lecturesOfTimeSlot = [];
 
@@ -587,7 +597,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
       return Row(
         children: lecturesOfTimeSlot,
       );
-    return _getEmptyTimeslot(weekday);
+
+    // calculate time slot start date (containing day and hour as well)
+    int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(":").first));
+    int timeSlotStartMinute = int.parse((START_TIMES[timeSlot].split(":").last));
+    DateTime timeSlotStartDate = _startDateOfWeek.add(Duration(days: weekday))
+        .add(Duration(hours: timeSlotStartHour))
+        .add(Duration(minutes: timeSlotStartMinute));
+    return _getEmptyTimeSlot(timeSlotStartDate);
   }
 
   Widget _buildDefaultErrorState() {
@@ -695,12 +712,13 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _getEmptyTimeslot(int weekday, {bool holiday = false}) {
+  Widget _getEmptyTimeSlot(DateTime timeSlotStartDate) {
     return InkWell(
-      onTap: _openAddingSubjectScreen,
+      onTap:() => _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
       child: Container(
         width: _timeSlotWidth,
-        color: holiday ? Color(0xffa840a8) : _getTimeSlotColor(weekday),
+        // in DateTime Monday == 1, in our implementation Monday == 0
+        color: _getTimeSlotColor(timeSlotStartDate.weekday - 1),
       ),
     );
   }

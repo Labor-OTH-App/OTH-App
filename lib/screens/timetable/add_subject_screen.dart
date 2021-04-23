@@ -30,12 +30,18 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   int _hiddenOccurrences = 0;
   bool _changed = false;
   int _existingOccurrences = 0;
+  DateTime _timeSlotStartDate;
+
 
   @override
   void didChangeDependencies() {
+    Map<String, dynamic> arguments = ModalRoute.of(context).settings.arguments;
+    if(_timeSlotStartDate == null)
+      _timeSlotStartDate = arguments["timeSlotStartDate"];
+
     super.didChangeDependencies();
     if(_subject == null) {
-      _subject = ModalRoute.of(context).settings.arguments;
+      _subject = arguments["subject"];
       if(_subject == null) {
         _subject = Subject(
             id: Uuid().v1(),
@@ -434,6 +440,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       if(i + 1 == (_newOccurrences - _hiddenOccurrences))
         last = true;
       basic.add(OccurrenceForm(
+        timeSlotStartDate: _timeSlotStartDate,
         onSaved: _saveOccurrences,
         onChanged: _onChanged,
         onDeleted: _onDeleted,

@@ -23,7 +23,10 @@ class SubjectTile extends StatelessWidget {
   SubjectTile(this._subject);
 
   void _editSubject(Subject subject, BuildContext context) {
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: subject);
+    Map<String, dynamic> arguments = {
+      "subject" : subject,
+    };
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: arguments);
   }
 
   void _deleteSubject(Subject subject, BuildContext context) async {

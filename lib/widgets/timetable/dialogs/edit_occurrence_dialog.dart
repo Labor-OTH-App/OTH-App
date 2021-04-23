@@ -15,7 +15,10 @@ class EditOccurrenceDialog extends StatelessWidget {
 
   void _editMaster(BuildContext context) {
     Navigator.of(context).pop();
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: subject);
+    Map<String, dynamic> arguments = {
+      "subject" : subject,
+    };
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: arguments);
   }
 
   @override
