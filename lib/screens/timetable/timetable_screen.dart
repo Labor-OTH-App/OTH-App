@@ -245,7 +245,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         title: Text("Vorlesungsfrei"),
         content: Text("An diesem Tag finden offiziell keine Vorlesungen oder Übungen statt."),
         actions: [
-          FlatButton(
+          TextButton(
             child: Text('Okay', style: TextStyle(color: Colors.black,)),
             onPressed: () {
               Navigator.of(context).pop();

@@ -72,11 +72,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             title: Text("Nicht gespeichert"),
             content: Text("Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?"),
             actions: [
-              FlatButton(
+              TextButton(
                 child: Text("Abbrechen", style: TextStyle(color: Theme.of(context).primaryColor),),
                 onPressed: () => Navigator.of(context).pop(false),
               ),
-              FlatButton(
+              TextButton(
                 child: Text("Verlassen", style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () {
                   for(Occurrence occ in _subject.occurrences)
@@ -165,7 +165,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
           title: Text("Vorkommen fehlt"),
           content: Text("Du musst mindestens eine Vorlesung oder Übung hinzufügen."),
           actions: [
-            FlatButton(
+            TextButton(
               child: Text("Ok", style: TextStyle(color: Theme.of(context).primaryColor),),
               onPressed: () => Navigator.of(context).pop(),
             )
@@ -183,7 +183,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             title: Text("Fehlende Informationen"),
             content: Text("Du musst alle markierten Felder ausfüllen."),
             actions: [
-              FlatButton(
+              TextButton(
                 child: Text("Ok", style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () => Navigator.of(context).pop(),
               )

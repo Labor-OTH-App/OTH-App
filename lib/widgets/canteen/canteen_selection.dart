@@ -96,7 +96,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         ),
       ),
       actions: <Widget>[
-        FlatButton(
+        TextButton(
           child: Text("Ok", style: TextStyle(color: Colors.black)),
           onPressed: () => Navigator.of(context).pop(),
         ),

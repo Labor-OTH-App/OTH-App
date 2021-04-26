@@ -33,7 +33,7 @@ class SettingsScreen extends StatelessWidget {
             content: FacultySelection(),
             actions: <Widget>[
               Consumer<Config>(
-                builder: (ctx, config, _) => FlatButton(
+                builder: (ctx, config, _) => TextButton(
                   child: Text("Ok"),
                   onPressed: () {
                     config.storeConfigData();
