@@ -212,8 +212,6 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
                   )
                 ],
               )),
-          // subtitle: Padding(padding: EdgeInsets.only(top: 10),  Text("➔ "+busLine.to,  style: TextStyle(color: Colors.grey, fontSize: 14, fontWeight: FontWeight.normal )),
-          // contentPadding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
         ),
       ),
     )));
