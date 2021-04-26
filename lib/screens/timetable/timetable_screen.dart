@@ -462,6 +462,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           week: week + 999,
         ),
         child: StaggeredGridView.countBuilder(
+            controller: _scrollController,
             crossAxisCount: 7,
             shrinkWrap: true,
             itemCount: 49,
