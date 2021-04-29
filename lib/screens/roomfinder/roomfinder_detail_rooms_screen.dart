@@ -64,7 +64,6 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
         child: Text(
           "Ups! Beim Laden der Räume ist leider ein Fehler aufgetreten.\n Probier's bitte später nochmal.",
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 20),
         ),
       ),
     );
