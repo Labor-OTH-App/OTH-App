@@ -117,7 +117,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
           textAlign: TextAlign.center),
     );
   }

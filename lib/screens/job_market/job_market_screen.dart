@@ -172,7 +172,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       padding: const EdgeInsets.all(16),
       child: Center(
         child: Text(
-            "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+            "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
             textAlign: TextAlign.center
         ),
       ),
