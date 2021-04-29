@@ -94,7 +94,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
       child:Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
           textAlign: TextAlign.center,
       ),
     )
