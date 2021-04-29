@@ -145,7 +145,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       child: Text(
         "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\n Probier's bitte später nochmal.",
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 20),
       ),
     ),
   );
