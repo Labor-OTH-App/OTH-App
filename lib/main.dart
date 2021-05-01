@@ -293,7 +293,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Visibility(
         visible: notificationCount > 0 && visible,
         child: Positioned(
-          right: 0,
+          right: 35,
           child: Container(
             padding: EdgeInsets.all(3),
             decoration: BoxDecoration(
@@ -324,6 +324,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildNavButton(String iconPath, String text, Function onPressed,
       [String tooltip]) {
+
+    // Calculation for the dynamic button and icon size
+    double homeScreenButtonSize = ((WidgetsBinding.instance.window.physicalSize.height - MediaQuery.of(context).padding.top) / 22);
+
     if (tooltip == null) {
       tooltip = text;
     }
@@ -333,7 +337,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: <Widget>[
           Stack(children: <Widget>[
             Container(
-              margin: EdgeInsets.only(bottom: 5),
+              margin: EdgeInsets.only(left: 40, right: 40),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Theme.of(context).accentColor,
@@ -345,10 +349,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-              height: 100,
-              width: 100,
+              height: homeScreenButtonSize,
+              width: homeScreenButtonSize,
               child: IconButton(
-                iconSize: 65,
+                iconSize: homeScreenButtonSize - (homeScreenButtonSize/2),
                 color: Theme.of(context).primaryColor,
                 tooltip: tooltip,
                 icon: ImageIcon(AssetImage(iconPath)),
@@ -414,12 +418,13 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
             body: Column(children: <Widget>[
-              Padding(padding: EdgeInsets.only(top:30)),
-              Center(
-                child: Row(
+              Padding(padding: EdgeInsets.only(top:10)),
+              Flexible(
+                flex: 6,
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: <Widget>[
-                    Column(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         _buildNavButton(
@@ -429,31 +434,36 @@ class _HomeScreenState extends State<HomeScreen> {
                               context, RssFeedScreen.routeName),
                         ),
                         _buildNavButton(
+                          "assets/icons/nav_menu/graduate_cap.png",
+                          "STUNDENPLAN",
+                              () => Navigator.pushNamed(context, TimetableScreen.routeName),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        _buildNavButton(
                           "assets/icons/nav_menu/calendar.png",
                           "KALENDER",
                               () => Navigator.pushNamed(
                               context, CalendarOverviewScreen.routeName),
                         ),
                         _buildNavButton(
+                          "assets/icons/nav_menu/office_desk.png",
+                          "LERNRAUMSUCHE",
+                              () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        _buildNavButton(
                           "assets/icons/nav_menu/mensa.png",
                           "MENSAPLAN",
                               () => Navigator.pushNamed(
                               context, CanteenOverviewScreen.routeName),
-                        ),
-                      ],
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        _buildNavButton(
-                          "assets/icons/nav_menu/graduate_cap.png",
-                          "STUNDENPLAN",
-                              () => Navigator.pushNamed(context, TimetableScreen.routeName),
-                        ),
-                        _buildNavButton(
-                          "assets/icons/nav_menu/office_desk.png",
-                          "LERNRAUMSUCHE",
-                              () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
                         ),
                         _buildNavButton(
                           "assets/icons/nav_menu/work_briefcase.png",
@@ -463,22 +473,20 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        _buildNavButton(
+                          "assets/icons/nav_menu/bus.png",
+                          "FAHRPLÄNE",
+                              () => Navigator.pushNamed(
+                              context, BusConnectionOverviewScreen.routeName),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
-              Center(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      _buildNavButton(
-                        "assets/icons/nav_menu/bus.png",
-                        "FAHRPLÄNE",
-                            () => Navigator.pushNamed(
-                            context, BusConnectionOverviewScreen.routeName),
-                      ),
-                    ],
-                  )
-              )
             ],
             ),
           );
