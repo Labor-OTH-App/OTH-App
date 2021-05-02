@@ -42,7 +42,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
         color: Theme.of(context).primaryColor,
         borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
-      height: 40,
+      height: 48,
       child: InkWell(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10.0),

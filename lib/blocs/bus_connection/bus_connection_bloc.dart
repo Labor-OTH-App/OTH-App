@@ -9,8 +9,11 @@ import 'bus_connection_state.dart';
 class BusConnectionPlanBloc extends Bloc<BusConnectionPlanEvent, BusConnectionPlanState> {
   BusConnectionRepository _busConnectionRepository;
 
+  List<BusLine> _busLine;
+
   BusConnectionPlanBloc() {
     _busConnectionRepository = BusConnectionRepository.instance;
+    _busLine = [];
   }
 
   BusStartLocation _selectedBusStartLocation;
@@ -24,19 +27,13 @@ class BusConnectionPlanBloc extends Bloc<BusConnectionPlanEvent, BusConnectionPl
       yield BusConnectionPlanLoading();
       if (event is InitBusConnectionPlan) {
         _selectedBusStartLocation = await _busConnectionRepository.getStoredBusStartLocation();
-
-        List<BusLine> busLine = await _busConnectionRepository.fetchBusLinePlan(_selectedBusStartLocation);
-
-        yield BusConnectionPlanLoaded(busLine);
-      }
-      else if (event is UpdateSelectedBusStartLocation) {
+        this._busLine = await _busConnectionRepository.fetchBusLinePlan(_selectedBusStartLocation);
+      } else if (event is UpdateSelectedBusStartLocation) {
         _selectedBusStartLocation = event.busStartLocation;
         _busConnectionRepository.storeSelectedBusStartLocation(_selectedBusStartLocation);
-
-        List<BusLine> busLine = await _busConnectionRepository.fetchBusLinePlan(_selectedBusStartLocation);
-
-        yield BusConnectionPlanLoaded(busLine);
+        this._busLine = await _busConnectionRepository.fetchBusLinePlan(_selectedBusStartLocation);
       }
+      yield BusConnectionPlanLoaded(this._busLine);
     }
     catch (error, stacktrace) {
       print(error);

@@ -17,7 +17,7 @@ class BusConnectionOverviewScreen extends StatefulWidget {
   static const routeName = "/bus-connection-overview-screen";
 
   @override
-  State<StatefulWidget> createState() {
+  _BusConnectionOverviewScreenState createState() {
     return _BusConnectionOverviewScreenState();
   }
 }
@@ -26,22 +26,10 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
   Completer<void> _refreshCompleter;
   DateFormat dateFormat = DateFormat("HH:mm");
 
-  PageController _pageController = PageController();
-
   // Made the BusStartSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
-  final Widget busStartLocationSelection =  Container(
+  final Widget busStartLocationSelection = Container(
     child: BusStartLocationSelection(),
     margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
-  );
-
-
-  final Widget busStartLocationSelection1 =
-  Container(
-    child: Row(
-      children: [
-        BusStartLocationSelection(),
-      ],
-    ),
   );
 
   @override
@@ -51,8 +39,7 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
   }
 
   Future _refresh() async {
-    BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan(
-    ));
+    BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
     return _refreshCompleter.future;
   }
 
@@ -94,6 +81,11 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
     );
   }
 
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
+  }
+
   Widget buildUiOnState(BuildContext context, BusConnectionPlanState state) {
     if (state is BusConnectionPlanUninitialized) {
       return _getLoadingContent();
@@ -105,7 +97,6 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       return _buildLoadedContent(state.busLine);
-
     }
     else if (state is BusConnectionPlanLoadingError) {
       return _getErrorContent();
