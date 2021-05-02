@@ -359,28 +359,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         padding: const EdgeInsets.only(bottom: 8.0, right: 8.0),
         child: FloatingActionButton(
           onPressed: () {
-            Platform.isIOS
-                ? showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: Text('iOS Unterstützung'),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Text(
-                                'Dieses Feature wird für iOS noch nicht unterstützt, aber folgt in der nächsten Version.')
-                          ],
-                        ),
-                        actions: <Widget>[
-                          FlatButton(
-                            child: Text('Ok'),
-                            onPressed: () => Navigator.of(context).pop(),
-                          )
-                        ],
-                      );
-                    })
-                : _showNotificationDialog();
+            _showNotificationDialog();
           },
           child: Icon(
             Icons.alarm,
@@ -459,7 +438,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     Duration duration;
     switch (_radioValue) {
       case 0:
-        duration = Duration(seconds: earlier);
+        duration = Duration(minutes: earlier);
         break;
       case 1:
         duration = Duration(hours: earlier);
