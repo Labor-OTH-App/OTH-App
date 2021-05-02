@@ -18,13 +18,13 @@ class ClearStores {
         bool calendarEvents = false,
         bool faculties = false,
         bool newsFeed = false,
+        SharedPreferences prefs,
       }) async {
     if(calendarCategories) {
       await CalendarCategoriesStore.instance.deleteAll();
     }
     if(calendarEvents) {
       await CalendarStore.instance.deleteAll();
-      final prefs = await SharedPreferences.getInstance();
       await prefs.remove("deltaToken");
     }
     if(faculties) {
@@ -38,22 +38,16 @@ class ClearStores {
 
   static Future resetStoresAfterNewVersion() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    int buildNr = int.parse(packageInfo.buildNumber);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    if (await needToClearStores()) {
-      await clearData(calendarEvents: true);
+    int buildNr = int.tryParse(packageInfo.buildNumber) ?? 1;
+    int lastBuildNr = prefs.getInt("lastBuildNr") ?? 0;
+
+    if (ALWAYS_CLEAR_STORES || (buildNr >= BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES && buildNr != lastBuildNr)) {
+      await clearData(calendarEvents: true, prefs: prefs);
       print("cleared events and deltaToken");
     }
 
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setInt("lastBuildNr", buildNr);
-  }
-
-  static Future<bool> needToClearStores() async {
-    PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    int buildNumber = int.parse(packageInfo.buildNumber);
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    int lastBuildNr = prefs.getInt("lastBuildNr") ?? 0;
-    return ALWAYS_CLEAR_STORES || (buildNumber >= BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES && buildNumber != lastBuildNr);
   }
 }
