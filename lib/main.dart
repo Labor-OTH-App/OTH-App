@@ -293,7 +293,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Visibility(
         visible: notificationCount > 0 && visible,
         child: Positioned(
-          right: 35,
+          right: 0,
           child: Container(
             padding: EdgeInsets.all(3),
             decoration: BoxDecoration(
@@ -326,18 +326,20 @@ class _HomeScreenState extends State<HomeScreen> {
       [String tooltip]) {
 
     // Calculation for the dynamic button and icon size
-    double homeScreenButtonSize = ((WidgetsBinding.instance.window.physicalSize.height - MediaQuery.of(context).padding.top) / 22);
+    double homeScreenButtonSize = ((WidgetsBinding.instance.window.physicalSize.height
+        - MediaQuery.of(context).padding.top) / 22);
 
     if (tooltip == null) {
       tooltip = text;
     }
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 10),
+      margin: EdgeInsets.symmetric(vertical: 5),
       child: Column(
         children: <Widget>[
           Stack(children: <Widget>[
             Container(
-              margin: EdgeInsets.only(left: 40, right: 40),
+              margin: EdgeInsets.only(left: MediaQuery.of(context).size.width/10,
+                  right: MediaQuery.of(context).size.width/10),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Theme.of(context).accentColor,
@@ -424,66 +426,66 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: <Widget>[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        _buildNavButton(
-                          "assets/icons/nav_menu/news.png",
-                          "NEUIGKEITEN",
-                              () => Navigator.pushNamed(
-                              context, RssFeedScreen.routeName),
-                        ),
-                        _buildNavButton(
-                          "assets/icons/nav_menu/graduate_cap.png",
-                          "STUNDENPLAN",
-                              () => Navigator.pushNamed(context, TimetableScreen.routeName),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        _buildNavButton(
-                          "assets/icons/nav_menu/calendar.png",
-                          "KALENDER",
-                              () => Navigator.pushNamed(
-                              context, CalendarOverviewScreen.routeName),
-                        ),
-                        _buildNavButton(
-                          "assets/icons/nav_menu/office_desk.png",
-                          "LERNRAUMSUCHE",
-                              () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        _buildNavButton(
-                          "assets/icons/nav_menu/mensa.png",
-                          "MENSAPLAN",
-                              () => Navigator.pushNamed(
-                              context, CanteenOverviewScreen.routeName),
-                        ),
-                        _buildNavButton(
-                          "assets/icons/nav_menu/work_briefcase.png",
-                          "JOBBÖRSE",
-                              () => Navigator.pushNamed(
-                              context, JobMarketScreen.routeName),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        _buildNavButton(
-                          "assets/icons/nav_menu/bus.png",
-                          "FAHRPLÄNE",
-                              () => Navigator.pushNamed(
-                              context, BusConnectionOverviewScreen.routeName),
-                        ),
-                      ],
-                    ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: <Widget>[
+                          _buildNavButton(
+                            "assets/icons/nav_menu/news.png",
+                            "NEUIGKEITEN",
+                                () => Navigator.pushNamed(
+                                context, RssFeedScreen.routeName),
+                          ),
+                          _buildNavButton(
+                            "assets/icons/nav_menu/graduate_cap.png",
+                            "STUNDENPLAN",
+                                () => Navigator.pushNamed(context, TimetableScreen.routeName),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: <Widget>[
+                          _buildNavButton(
+                            "assets/icons/nav_menu/calendar.png",
+                            "KALENDER",
+                                () => Navigator.pushNamed(
+                                context, CalendarOverviewScreen.routeName),
+                          ),
+                          _buildNavButton(
+                            "assets/icons/nav_menu/office_desk.png",
+                            "LERNRAUMSUCHE",
+                                () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: <Widget>[
+                          _buildNavButton(
+                            "assets/icons/nav_menu/mensa.png",
+                            "MENSAPLAN",
+                                () => Navigator.pushNamed(
+                                context, CanteenOverviewScreen.routeName),
+                          ),
+                          _buildNavButton(
+                            "assets/icons/nav_menu/work_briefcase.png",
+                            "JOBBÖRSE",
+                                () => Navigator.pushNamed(
+                                context, JobMarketScreen.routeName),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: <Widget>[
+                          _buildNavButton(
+                            "assets/icons/nav_menu/bus.png",
+                            "FAHRPLÄNE",
+                                () => Navigator.pushNamed(
+                                context, BusConnectionOverviewScreen.routeName),
+                          ),
+                        ],
+                      ),
                   ],
                 ),
               ),
