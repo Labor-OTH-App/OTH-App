@@ -48,13 +48,13 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
         ),
       ),
       actions: <Widget>[
-        FlatButton(
+        TextButton(
           child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
-        FlatButton(
+        TextButton(
           child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             Navigator.of(context).pop(_selectedRepetition);

@@ -29,7 +29,7 @@ class CanteenService {
 
       if (error.response.statusCode == 404)
         // Mensa API returns 404, when there is no food plan for the specific day
-        return List();
+        return List.empty(growable: true);
       else
         return Future.error(error);
     }

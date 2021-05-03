@@ -106,13 +106,13 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
           title: Text('Favoriten löschen?'),
           content: const Text('Sollen alle Favoriten gelöscht werden?'),
           actions: [
-            FlatButton(
+            TextButton(
               child: const Text('ABBRECHEN'),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.CANCEL);
               },
             ),
-            FlatButton(
+            TextButton(
               child: const Text('OK'),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.ACCEPT);
