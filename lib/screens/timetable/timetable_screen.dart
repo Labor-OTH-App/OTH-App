@@ -106,6 +106,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: arguments);
   }
 
+  void _openSubjectOverviewScreen(){
+    Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
+  }
+
   // When using arrow buttons to change page, set variable state because
   // _pageViewController.previousPage triggers the _onPageChanged function
   // so the page jumps 2 weeks
@@ -285,7 +289,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         IconButton(
           icon: const Icon(Icons.add),
           tooltip: 'Fach hinzufügen',
-          onPressed: _openAddingSubjectScreen,
+          onPressed: _openSubjectOverviewScreen,
         ),
       ],
     );
@@ -476,7 +480,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                 return _getLectureTime(timeSlot);
               }
               return InkWell(
-                onTap: _openAddingSubjectScreen,
+                onTap: _openSubjectOverviewScreen,
                 child: Container(
                   width: _timeSlotWidth,
                   color: _getTimeSlotColor(index % 7 - 1),
@@ -638,7 +642,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return Column(
       children: [
         InkWell(
-          onTap: _openAddingSubjectScreen,
+          onTap: _openSubjectOverviewScreen,
           child: Container(
             width: width,
             height: TIME_SLOT_HEIGHT - heights[0] > 13 ? heights[0] : 67 ,
@@ -701,7 +705,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           ),
         ),
         InkWell(
-          onTap: _openAddingSubjectScreen,
+          onTap: _openSubjectOverviewScreen,
           child: Container(
             width: width,
             height: TIME_SLOT_HEIGHT - heights[2] > 13 ? heights[2] : 67,

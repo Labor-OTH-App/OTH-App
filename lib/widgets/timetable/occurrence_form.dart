@@ -55,14 +55,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   @override
   void initState() {
     super.initState();
-    if(widget.occurrence == null){
-      _occurrence = Occurrence(id: Uuid().v1());
-      // pre fill values for start and end time if available
+    _occurrence = widget.occurrence ?? Occurrence(id: Uuid().v1());
+    // pre fill values for start and end time if available
       if(widget.timeSlotStartDate != null){
         _occurrence.startTime = widget.timeSlotStartDate;
         _occurrence.endTime = widget.timeSlotStartDate.add(Duration(minutes: 90));
       }
-    }
+
     _repetitionController = TextEditingController(text: _newOccurrence() ? null : REPETITION[RepetitionEnumMap[_occurrence.repetition]]);
     _repetitionController.addListener(() => widget.onChanged(""));
     if(_repetitionController.value.text == REPETITION[1])
