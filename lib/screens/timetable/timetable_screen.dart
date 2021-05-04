@@ -260,7 +260,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         title: Text("Vorlesungsfrei"),
         content: Text("An diesem Tag finden offiziell keine Vorlesungen oder Übungen statt."),
         actions: [
-          FlatButton(
+          TextButton(
             child: Text('Okay', style: TextStyle(color: Colors.black,)),
             onPressed: () {
               Navigator.of(context).pop();
@@ -477,6 +477,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           week: week + 999,
         ),
         child: StaggeredGridView.countBuilder(
+            controller: _scrollController,
             crossAxisCount: 7,
             shrinkWrap: true,
             itemCount: 49,
@@ -636,6 +637,15 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
+  // Returns the background color for the timetableOccurrence referring to the given subject
+  Color _getBackgroundColorForSubjectAndOccurrence(Subject subject, TimetableOccurrence timetableOccurrence) {
+    if (timetableOccurrence.exercise) {
+      return Colors.white;
+    } else {
+      return subject.color;
+    }
+  }
+
   Widget _getTimetableOccurrenceWidget({int length = 1, int weekday, Subject subject, TimetableOccurrence timetableOccurrence, int numberOfClass}) {
 
     double width = _timeSlotWidth / length;
@@ -661,7 +671,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
               child: Container(
                 height: heights[1] > 12 ? heights[1] : 12,
                 decoration: BoxDecoration(
-                    color: timetableOccurrence.exercise ? Colors.white : subject.color,
+                    color: _getBackgroundColorForSubjectAndOccurrence(subject, timetableOccurrence),
                     border: timetableOccurrence.exercise ? Border.all(
                         color: subject.color,
                         width: 4.0,
@@ -679,7 +689,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                                 subject.shortName,
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: useWhiteForeground(subject.color)
+                                    color: useWhiteForeground(_getBackgroundColorForSubjectAndOccurrence(subject, timetableOccurrence))
                                         ? const Color(0xffffffff)
                                         : const Color(0xff000000)),
                                 maxLines: 1,
@@ -691,7 +701,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     Expanded(
                       child: AutoSizeText(timetableOccurrence.room,
                         style: TextStyle(fontWeight: FontWeight.w500,
-                            color: useWhiteForeground(subject.color)
+                            color: useWhiteForeground(_getBackgroundColorForSubjectAndOccurrence(subject, timetableOccurrence))
                                 ? const Color(0xffffffff)
                                 : const Color(0xff000000)),
                         maxLines: 1,

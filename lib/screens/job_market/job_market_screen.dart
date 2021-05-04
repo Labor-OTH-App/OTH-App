@@ -53,8 +53,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     if (_selectedFilter == null)
       _selectedFilter = new JobFilter(
           jobTitle: "",
-          industries: new List(),
-          jobTypes: new List(),
+          industries: new List.empty(growable: true),
+          jobTypes: new List.empty(growable: true),
           country: "",
           faculty: null);
   }
