@@ -8,21 +8,21 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class ExportCalendarDialog extends StatefulWidget {
-
   @override
   _ExportCalendarDialogState createState() => _ExportCalendarDialogState();
-
 }
 
 class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
-
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
-  bool calendarSelected = false;
-  String selectedCalendar = "";
-  String calendarSelectionText = 'Kalender für Stundenplan-Export auswählen.';
+  String exportFailedNoCalendar =
+      'Konnte nicht exportiert werden, kein Kalender auf dem Handy gefunden.';
+  String exportFailedNoSubjects =
+      'Konnte nicht exportiert werden, da keine Fächer angelegt wurden.';
+  String exportSuccess = 'Kalender erfolgreich auf das Handy exportiert.';
   String _currentCalendarID = '';
   List<Subject> _subjects;
+  List<Calendar> _calendars;
 
   _ExportCalendarDialogState() {
     _deviceCalendarPlugin = new DeviceCalendarPlugin();
@@ -38,7 +38,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text("Stundenplan exportieren"),
-      content: Text("Der Stundenplan aus der OTH-App wird in den Systemkalender exportiert."),
+      content: Text(
+          "Der Stundenplan aus der OTH-App wird in den Systemkalender exportiert."),
       actions: <Widget>[
         TextButton(
           child: Text(
@@ -58,45 +59,45 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
             ),
             onPressed: () {
               exportCalendar();
-            }
-        )
+            })
       ],
     );
   }
 
   void exportCalendar() async {
-    var result = await  _deviceCalendarPlugin.createCalendar('abc', localAccountName: '');
-    print(result?.data);
-
-
-
-   // print(calendarId?.isSuccess);
-  //  print(calendarId?.data);
-
-   // if (calendarId.isSuccess &&
-   //     (calendarId.data?.isNotEmpty ?? false)) {
-   //   setState(() {
-   //     _currentCalendarID = calendarId.data;
-   //   });
- //   }
-   // print(_currentCalendarID);
-   // _addEventsToCalendar();
+    if (_calendars.isNotEmpty) {
+      setState(() {
+        _currentCalendarID = _calendars[0].id;
+      });
+      await _addEventsToCalendar();
+      Navigator.of(context).pop();
+      showSuccessOrFailureDialog(exportSuccess);
+    } else {
+      Navigator.of(context).pop();
+      showSuccessOrFailureDialog(exportFailedNoCalendar);
+    }
   }
 
   Future _addEventsToCalendar() async {
     TimetableState state = BlocProvider.of<TimetableBloc>(context).state;
-    if(state is TimetableLoaded) {
+    if (state is TimetableLoaded) {
       _subjects = state.subjects;
     }
 
-    for (Subject subject in _subjects) {
-      for (Occurrence occurrence in subject.occurrences) {
-        Event event = ExportHelper.createEvent(subject, occurrence, _currentCalendarID);
-        final createEventResult = await _deviceCalendarPlugin.createOrUpdateEvent(event);
-        if (createEventResult.isSuccess &&
-            (createEventResult.data?.isNotEmpty ?? false)) {
+    if (_subjects != null && _subjects.isNotEmpty) {
+      for (Subject subject in _subjects) {
+        for (Occurrence occurrence in subject.occurrences) {
+          Event event =
+              ExportHelper.createEvent(subject, occurrence, _currentCalendarID);
+          final createEventResult =
+              await _deviceCalendarPlugin.createOrUpdateEvent(event);
+          if (!createEventResult.isSuccess &&
+              (createEventResult.data?.isNotEmpty ?? true)) {}
         }
       }
+    } else {
+      Navigator.of(context).pop();
+      showSuccessOrFailureDialog(exportFailedNoSubjects);
     }
   }
 
@@ -109,8 +110,30 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
           return;
         }
       }
+      final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();
+      setState(() {
+        _calendars = calendarsResult?.data;
+      });
     } catch (e) {
       print(e);
     }
+  }
+
+  void showSuccessOrFailureDialog(String text) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(text),
+          actions: <Widget>[
+            TextButton(
+                child: Text('OK'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                }),
+          ],
+        );
+      },
+    );
   }
 }

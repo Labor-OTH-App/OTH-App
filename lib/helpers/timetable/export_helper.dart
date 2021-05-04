@@ -6,17 +6,19 @@ class ExportHelper {
   static RecurrenceRule getRecurrenceRule(Occurrence occurrence) {
     Repetition rep = occurrence.repetition;
     if ("Repetition.weekly" == rep.toString()) {
-       return RecurrenceRule(RecurrenceFrequency.Weekly);
-    }
-    else if ("Repetition.twoWeekly" == rep.toString()) {
-       return RecurrenceRule(RecurrenceFrequency.Weekly, interval: 2);
+      return RecurrenceRule(RecurrenceFrequency.Weekly);
+    } else if ("Repetition.twoWeekly" == rep.toString()) {
+      return RecurrenceRule(RecurrenceFrequency.Weekly, interval: 2);
     }
     return RecurrenceRule(RecurrenceFrequency.Monthly);
   }
 
-  static Event createEvent(Subject subject, Occurrence occurrence, String calendarId) {
+  static Event createEvent(
+      Subject subject, Occurrence occurrence, String calendarId) {
     String exerciseOrLecture;
-    occurrence.exercise ? exerciseOrLecture = "Übung" : exerciseOrLecture = "Vorlesung";
+    occurrence.exercise
+        ? exerciseOrLecture = "Übung"
+        : exerciseOrLecture = "Vorlesung";
     Repetition rep = occurrence.repetition;
     final event = new Event(calendarId);
     event.title = subject.shortName;
@@ -26,8 +28,11 @@ class ExportHelper {
     if (rep != Repetition.once && rep != null) {
       event.recurrenceRule = getRecurrenceRule(occurrence);
     }
-    event.description = subject.name + "\n\n" + exerciseOrLecture + "\n\n" + subject.generalNote;
+    event.description = subject.name +
+        "\n\n" +
+        exerciseOrLecture +
+        "\n\n" +
+        subject.generalNote;
     return event;
-
   }
 }
