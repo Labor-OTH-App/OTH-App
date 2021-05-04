@@ -143,13 +143,13 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
         ),
       ),
       actions: [
-        FlatButton(
+        TextButton(
           child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
-        FlatButton(
+        TextButton(
           child: Text('Okay', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             Navigator.of(context).pop([_newStartDate, _newEndDate]);

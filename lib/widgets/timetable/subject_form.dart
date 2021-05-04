@@ -95,7 +95,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
   
   List<String> _getProfSuggestions(String query) {
-    List<String> matches = List();
+    List<String> matches = List.empty(growable: true);
     for (Professor prof in _professors) {
       if((prof.foreName + prof.longName).length > 8)
         matches.add("${prof.longName} ${prof.foreName}");
@@ -421,10 +421,8 @@ class _SubjectFormState extends State<SubjectForm> {
     return Container(
       width: 75,
       height: TEXT_FIELD_HEIGHT,
-      child: FlatButton(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(BORDER_RADIUS),
-        ),
+      child: TextButton(
+
         onPressed: () {
           showDialog(
             context: context,
@@ -446,11 +444,16 @@ class _SubjectFormState extends State<SubjectForm> {
             },
           );
         },
-        child: const Text('Farbe'),
-        color: _selectedColor,
-        textColor: _selectedColor == null || useWhiteForeground(_selectedColor)
+        child: Text('Farbe', style: TextStyle(color: _selectedColor == null || useWhiteForeground(_selectedColor)
             ? const Color(0xffffffff)
-            : const Color(0xff000000),
+            : const Color(0xff000000) )
+        ),
+        style: TextButton.styleFrom(shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(BORDER_RADIUS),
+        ),
+        backgroundColor: _selectedColor,
+
+        )
       ),
     );
   }

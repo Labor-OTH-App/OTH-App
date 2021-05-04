@@ -6,6 +6,11 @@ import '../providers/config.dart';
 
 
 class FacultySelection extends StatelessWidget {
+
+  final String newFaculty;
+  final ValueChanged<String> setNewFaculty;
+
+  FacultySelection({@required this.newFaculty, @required this.setNewFaculty});
   @override
   Widget build(BuildContext context) {
     var config = Provider.of<Config>(context, listen: false);
@@ -38,9 +43,9 @@ class FacultySelection extends StatelessWidget {
                         );
                       }).toList(),
                       onChanged: (value) {
-                        config.setSelectedFaculty(value);
+                        setNewFaculty(value);
                       },
-                      value: config.getSelectedFaculty(),
+                      value: this.newFaculty,
                       style: TextStyle(fontSize: 15, color: Colors.black),
                     ),
                   ),
