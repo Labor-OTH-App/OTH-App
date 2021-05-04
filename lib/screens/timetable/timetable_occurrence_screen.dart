@@ -137,7 +137,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     }
   }
 
-  // TODO WES move to helpers
   void _exportTimetableOccurrence() {
     String exerciseOrLecture;
     _timetableOccurrence.exercise ? exerciseOrLecture = "Übung" : exerciseOrLecture = "Vorlesung";
@@ -151,7 +150,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     ));
   }
 
-  // TODO WES move to helpers
   void _exportRecurringTimetableOccurrence() {
     Repetition rep;
     int frequency;

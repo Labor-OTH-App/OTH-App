@@ -3,10 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
+import 'package:oth_app/helpers/timetable/export_helper.dart';
 import 'package:oth_app/models/meta/holiday.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
@@ -15,6 +17,7 @@ import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:device_calendar/device_calendar.dart';
+import 'package:oth_app/widgets/timetable/dialogs/export_calendar_dialog.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -49,14 +52,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<Subject> _subjects;
   ScrollController _scrollController;
   List<Holiday> _holidays = [];
-  // For calendar export
+  bool calendarSelected = false;
   DeviceCalendarPlugin _deviceCalendarPlugin;
-  List<Calendar> _calendars;
-  Calendar _selectedCalendar;
-
-  _TimetableScreenState() {
-    _deviceCalendarPlugin = new DeviceCalendarPlugin();
-  }
+  String selectedCalendar = "";
+  String calendarSelectionText = 'Kalender für Stundenplan-Export auswählen.';
 
   @override
   void initState() {
@@ -66,30 +65,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     _pageViewController = PageController(initialPage: 999);
     _setStartDateOfWeekAndLectures();
     _currentMonth = MONTHS[_startDateOfWeek.month - 1];
-    _retrieveCalendars();
   }
-
-  void _retrieveCalendars() async {
-    //Retrieve user's calendars from mobile device
-    //Request permissions first if they haven't been granted
-    try {
-      var permissionsGranted = await _deviceCalendarPlugin.hasPermissions();
-      if (permissionsGranted.isSuccess && !permissionsGranted.data) {
-        permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
-        if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
-          return;
-        }
-      }
-
-      final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();
-      setState(() {
-        _calendars = calendarsResult?.data;
-      });
-    } catch (e) {
-      print(e);
-    }
-  }
-
 
   @override
   void didChangeDependencies() {
@@ -140,12 +116,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
     setState(() {
       _usedPrevNextButton = used;
     });
-  }
-
-  void _exportTimetable () {
-    // TODO
-
-
   }
 
   void _setCurrentMonthText() {
@@ -320,11 +290,25 @@ class _TimetableScreenState extends State<TimetableScreen> {
           icon: const Icon(Icons.download_rounded, size: 28),
           tooltip: 'Stundenplan exportieren',
           onPressed: () {
-            _exportTimetable();
+             showExportDialog();
           },
         ),
       ],
     );
+  }
+
+  void _retrieveCalendars() async {
+    try {
+      var permissionsGranted = await _deviceCalendarPlugin.hasPermissions();
+      if (permissionsGranted.isSuccess && !permissionsGranted.data) {
+        permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
+        if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
+          return;
+        }
+      }
+    } catch (e) {
+      print(e);
+    }
   }
 
   Widget _getMonth() {
@@ -516,7 +500,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
             staggeredTileBuilder: (int index) {
               if(index > 13 && index < 21) {
                 return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
-
               }
               return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
             },
@@ -755,9 +738,16 @@ class _TimetableScreenState extends State<TimetableScreen> {
       ),
     );
   }
+
+  void showExportDialog() async {
+    await showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return ExportCalendarDialog();
+        }
+    );
+  }
 }
-
-
 
 class CurrentTimeIndicatorPainter extends CustomPainter {
   CurrentTimeIndicatorPainter({
