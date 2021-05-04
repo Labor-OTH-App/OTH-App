@@ -6,6 +6,7 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/meta/semester_period.dart';
+import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
@@ -35,27 +36,29 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   @override
   void didChangeDependencies() {
-    Map<String, dynamic> arguments = ModalRoute.of(context).settings.arguments;
-    if(_timeSlotStartDate == null)
-      _timeSlotStartDate = arguments["timeSlotStartDate"];
-
     super.didChangeDependencies();
-    if(_subject == null) {
-      _subject = arguments["subject"];
-      if(_subject == null) {
-        _subject = Subject(
-            id: Uuid().v1(),
-            name: "",
-            shortName: "",
-            professor: "",
-            generalNote: "",
-            occurrences: []
-        );
-        _newOccurrences = 1;
-      } else {
-        _existingOccurrences = _subject.occurrences.length;
-        _newOccurrences = 0;
+
+    AddSubjectScreenArguments arguments = ModalRoute.of(context).settings.arguments;
+    if(arguments != null){
+      if(_timeSlotStartDate == null)
+        _timeSlotStartDate = arguments.timeSlotStartDate;
+      if(_subject == null){
+        _subject = arguments.subject;
       }
+    }
+    if(_subject == null) {
+      _subject = Subject(
+          id: Uuid().v1(),
+          name: "",
+          shortName: "",
+          professor: "",
+          generalNote: "",
+          occurrences: []
+      );
+        _newOccurrences = 1;
+    } else {
+      _existingOccurrences = _subject.occurrences.length;
+      _newOccurrences = 0;
     }
   }
 

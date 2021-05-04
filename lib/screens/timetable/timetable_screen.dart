@@ -8,6 +8,7 @@ import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/models/meta/holiday.dart';
+import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
@@ -99,11 +100,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
   }
 
+  DateTime _calculateTimeSlotStart(int weekday, int timeSlot){
+    int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(":").first));
+    int timeSlotStartMinute = int.parse((START_TIMES[timeSlot].split(":").last));
+    return _startDateOfWeek.add(Duration(days: weekday))
+        .add(Duration(hours: timeSlotStartHour))
+        .add(Duration(minutes: timeSlotStartMinute));
+  }
+
   void _openAddingSubjectScreen({DateTime timeSlotStartDate}) {
-    Map<String, dynamic> arguments = {
-      "timeSlotStartDate" : timeSlotStartDate,
-    };
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: arguments);
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+        arguments: AddSubjectScreenArguments(timeSlotStartDate: timeSlotStartDate));
   }
 
   void _openSubjectOverviewScreen(){
@@ -602,13 +609,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         children: lecturesOfTimeSlot,
       );
 
-    // calculate time slot start date (containing day and hour as well)
-    int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(":").first));
-    int timeSlotStartMinute = int.parse((START_TIMES[timeSlot].split(":").last));
-    DateTime timeSlotStartDate = _startDateOfWeek.add(Duration(days: weekday))
-        .add(Duration(hours: timeSlotStartHour))
-        .add(Duration(minutes: timeSlotStartMinute));
-    return _getEmptyTimeSlot(timeSlotStartDate);
+    return _getEmptyTimeSlot(_calculateTimeSlotStart(weekday, timeSlot));
   }
 
   Widget _buildDefaultErrorState() {
