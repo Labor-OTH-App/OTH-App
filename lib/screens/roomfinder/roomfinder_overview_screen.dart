@@ -85,31 +85,39 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         ],
         centerTitle: true,
       ),
-      body: BlocBuilder(
-        bloc: BlocProvider.of<MetaDataBloc>(context),
-        builder: (BuildContext context, MetaDataState state) {
-          if (state is MetaDataUninitialized)
-            return _getLoadingContent();
-          else if (state is MetaDataLoading)
-            return _getLoadingContent();
-          else if (state is MetaDataLoaded) {
-            this._equipmentFilter = state.metaData.equipments;
-            this._roomTypeFilter = state.metaData.roomTypes;
-            return _getLoadedContent();
-          }
-          else if (state is MetaDataLoadingError)
-            return _getErrorContent();
-          else
-            return _getErrorContent();
-        },
-      ),
+      body: new RefreshIndicator(
+          child: BlocBuilder(
+            bloc: BlocProvider.of<MetaDataBloc>(context),
+            builder: (BuildContext context, MetaDataState state) {
+              if (state is MetaDataUninitialized)
+                return _getLoadingContent();
+              else if (state is MetaDataLoading)
+                return _getLoadingContent();
+              else if (state is MetaDataLoaded) {
+                _refreshCompleter.complete();
+                _refreshCompleter = Completer();
+                this._equipmentFilter = state.metaData.equipments;
+                this._roomTypeFilter = state.metaData.roomTypes;
+                return _getLoadedContent();
+              }
+              else if (state is MetaDataLoadingError) {
+                _refreshCompleter.complete();
+                _refreshCompleter = Completer();
+                return _getErrorContent();
+              }
+              else {
+                return _getErrorContent();
+              }
+            },
+          ),
+          onRefresh: _refresh,
+      )
+
     );
   }
 
   Widget _getLoadedContent() {
-    return new RefreshIndicator(
-      color: Theme.of(context).primaryColor,
-      child: Column(
+    return Column(
         children: <Widget>[
           FreeRoomsFilter(
             this._equipmentFilter,
@@ -119,8 +127,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
             child: _freeRoomsItemsListView(),
           ),
         ],
-      ),
-      onRefresh: _refresh,
     );
   }
 
@@ -139,15 +145,26 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       )
   );
 
-  Widget _getErrorContent() => Padding(
-    padding: const EdgeInsets.all(16),
-    child: Center(
-      child: Text(
-        "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
-        textAlign: TextAlign.center,
-      ),
-    ),
-  );
+  Widget _getErrorContent() {
+    return SingleChildScrollView(
+      physics: AlwaysScrollableScrollPhysics(),
+      child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(padding: EdgeInsets.fromLTRB(0, 20, 0, 0)),
+                Text(
+                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                    textAlign: TextAlign.center
+                ),
+                IconButton(
+                  icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                  tooltip: 'Refresh',
+                  onPressed: _refresh,
+                ),
+              ]
+          ),
+    );
+  }
 
   Widget _freeRoomsItemsListView() {
     return BlocConsumer(
@@ -164,8 +181,12 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           _freeRoomsItems = state.buildings; //locale speicherung der rooms
           return _getLoadedBuildingsContent();
         } else if (state is RoomFinderLoadingError) {
+          _refreshCompleter.complete();
+          _refreshCompleter = Completer();
           return _getErrorContent();
         }
+        _refreshCompleter.complete();
+        _refreshCompleter = Completer();
         return _getErrorContent();
       },
       listener: (BuildContext context, RoomFinderState state) {
