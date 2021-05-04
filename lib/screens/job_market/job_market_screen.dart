@@ -171,25 +171,21 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Widget _getErrorContent() {
     return SingleChildScrollView(
-      child: Container(
-        height: MediaQuery.of(context).size.height - AppBar().preferredSize.height - MediaQuery.of(context).padding.top,
-        child:
-          Center(
-            child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                      'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                      textAlign: TextAlign.center
-                  ),
-                  IconButton(
-                    icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-                    tooltip: 'Refresh',
-                    onPressed: _refresh,
-                  ),
-                ]
+      physics: AlwaysScrollableScrollPhysics(),
+      child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Padding(padding: EdgeInsets.fromLTRB(0, 20, 0, 0)),
+            Text(
+                'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                textAlign: TextAlign.center
             ),
-          ),
+            IconButton(
+              icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+              tooltip: 'Refresh',
+              onPressed: _refresh,
+            ),
+          ]
       ),
     );
   }
