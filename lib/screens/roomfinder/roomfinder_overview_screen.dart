@@ -85,39 +85,31 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         ],
         centerTitle: true,
       ),
-      body: new RefreshIndicator(
-          child: BlocBuilder(
-            bloc: BlocProvider.of<MetaDataBloc>(context),
-            builder: (BuildContext context, MetaDataState state) {
-              if (state is MetaDataUninitialized)
-                return _getLoadingContent();
-              else if (state is MetaDataLoading)
-                return _getLoadingContent();
-              else if (state is MetaDataLoaded) {
-                _refreshCompleter.complete();
-                _refreshCompleter = Completer();
-                this._equipmentFilter = state.metaData.equipments;
-                this._roomTypeFilter = state.metaData.roomTypes;
-                return _getLoadedContent();
-              }
-              else if (state is MetaDataLoadingError) {
-                _refreshCompleter.complete();
-                _refreshCompleter = Completer();
-                return _getErrorContent();
-              }
-              else {
-                return _getErrorContent();
-              }
-            },
-          ),
-          onRefresh: _refresh,
-      )
-
+      body: BlocBuilder(
+        bloc: BlocProvider.of<MetaDataBloc>(context),
+        builder: (BuildContext context, MetaDataState state) {
+          if (state is MetaDataUninitialized)
+            return _getLoadingContent();
+          else if (state is MetaDataLoading)
+            return _getLoadingContent();
+          else if (state is MetaDataLoaded) {
+            this._equipmentFilter = state.metaData.equipments;
+            this._roomTypeFilter = state.metaData.roomTypes;
+            return _getLoadedContent();
+          }
+          else if (state is MetaDataLoadingError)
+            return _getErrorContent();
+          else
+            return _getErrorContent();
+        },
+      ),
     );
   }
 
   Widget _getLoadedContent() {
-    return Column(
+    return new RefreshIndicator(
+      color: Theme.of(context).primaryColor,
+      child: Column(
         children: <Widget>[
           FreeRoomsFilter(
             this._equipmentFilter,
@@ -127,6 +119,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
             child: _freeRoomsItemsListView(),
           ),
         ],
+      ),
+      onRefresh: _refresh,
     );
   }
 
@@ -146,9 +140,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   );
 
   Widget _getErrorContent() {
-    return SingleChildScrollView(
-      physics: AlwaysScrollableScrollPhysics(),
-      child: Column(
+    return new RefreshIndicator(
+        child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Padding(padding: EdgeInsets.fromLTRB(0, 20, 0, 0)),
@@ -163,6 +158,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
                 ),
               ]
           ),
+        ),
+        onRefresh: _refresh
     );
   }
 
@@ -170,6 +167,20 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     return BlocConsumer(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
       builder: (BuildContext context, RoomFinderState state) {
+        if (state is RoomFinderUninitialized) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoading) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoaded) {
+          sortSelectedFacultyRoomsFirst(state.buildings);
+          _freeRoomsItems = state.buildings; //locale speicherung der rooms
+          return _getLoadedBuildingsContent();
+        } else if (state is RoomFinderLoadingError) {
+          return _getErrorContent();
+        }
+        return _getErrorContent();
+      },
+      listener: (BuildContext context, RoomFinderState state) {
         if (state is RoomFinderUninitialized) {
           return _getLoadingContent();
         } else if (state is RoomFinderLoading) {
@@ -187,22 +198,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         }
         _refreshCompleter.complete();
         _refreshCompleter = Completer();
-        return _getErrorContent();
-      },
-      listener: (BuildContext context, RoomFinderState state) {
-        if (state is RoomFinderUninitialized) {
-          return _getLoadingContent();
-        } else if (state is RoomFinderLoading) {
-          return _getLoadingContent();
-        } else if (state is RoomFinderLoaded) {
-          _refreshCompleter.complete();
-          _refreshCompleter = Completer();
-          sortSelectedFacultyRoomsFirst(state.buildings);
-          _freeRoomsItems = state.buildings; //locale speicherung der rooms
-          return _getLoadedBuildingsContent();
-        } else if (state is RoomFinderLoadingError) {
-          return _getErrorContent();
-        }
         return _getErrorContent();
       },
     );

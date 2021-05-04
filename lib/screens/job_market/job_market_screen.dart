@@ -193,11 +193,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   Widget _getNoContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Center(
-        child:Text(
-          "Es wurden keine Jobs für den ausgewählten Filter gefunden.",
-          textAlign: TextAlign.center,
-        ),
+      child: Text(
+        "Es wurden keine Jobs für den ausgewählten Filter gefunden.",
+        textAlign: TextAlign.center,
       ),
     );
   }
