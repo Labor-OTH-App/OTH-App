@@ -17,7 +17,7 @@ class RoomItemWidget extends StatefulWidget {
 }
 
 class _RoomItemWidgetState extends State<RoomItemWidget> {
-  List<String> eqItems = List<String>();
+  List<String> eqItems = List<String>.empty(growable: true);
   MediaQueryData queryData;
 
   static const FONT_SIZE_FILTER = 16.0;

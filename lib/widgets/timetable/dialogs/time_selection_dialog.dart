@@ -88,13 +88,13 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
         ),
       ),
       actions: <Widget>[
-        FlatButton(
+        TextButton(
           child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
-        FlatButton(
+        TextButton(
           child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
           onPressed: () {
             if(_selectedValue != 8)

@@ -82,7 +82,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return rooms;
   }
 
-  InputDecoration _getInputDecoration(String hintText, {bool dropdown = false}) {
+  InputDecoration _getInputDecoration(String hintText, {bool dropdown = false, bool ignoreError = false}) {
+    // makes it possible to ignore error, so color is not changed to red
+    bool error = _error;
+    if (ignoreError) error = false;
+
     return InputDecoration(
       hintText: hintText,
       errorMaxLines: 1,
@@ -90,7 +94,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: dropdown ? const EdgeInsets.only(left: 4.0, top: 23, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: 0),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: _error ? Colors.red.shade700 : TEXT_COLOR),
+      hintStyle: TextStyle(color: error ? Colors.red.shade700 : TEXT_COLOR),
       suffixIcon: dropdown ? Padding(
         padding: const EdgeInsets.only(top: 10.0),
         child: Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: DROPDOWN_COLOR, semanticLabel: "Ausklappen",),
@@ -476,7 +480,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         },
         controller: _roomController,
       ),
-      validator: _occurrenceDeleted ? _validateNull : _validateRoom,
       onSaved: _occurrenceDeleted ? null : _saveRoom,
     );
   }
@@ -494,9 +497,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   Widget _buildDefaultTextFormField() {
     return TextFormField(
-      decoration: _getInputDecoration("Raum"),
+      // ignoreError so room field is not drawn in red
+      decoration: _getInputDecoration("Raum", ignoreError: true),
       initialValue: _newOccurrence() ? null : _occurrence.room,
-      validator: _occurrenceDeleted ? _validateNull : _validateRoom,
       onChanged: widget.onChanged,
       onSaved: _occurrenceDeleted ? null : _saveRoom,
     );

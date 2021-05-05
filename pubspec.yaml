@@ -86,6 +86,7 @@ flutter:
     - assets/icons/enter.png
     - assets/icons/feedback/img_placeholder.png
     - assets/icons/nav_menu/calendar.png
+    - assets/icons/nav_menu/bus.png
     - assets/icons/nav_menu/mensa.png
     - assets/icons/nav_menu/news.png
     - assets/icons/nav_menu/graduate_cap.png

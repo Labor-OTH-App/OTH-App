@@ -1,6 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
@@ -328,7 +329,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               ),
               decoration: _getBoxDecoration(),
               child: TextFormField(
-                maxLengthEnforced: multiline ? true : false,
+                maxLengthEnforcement: multiline ? true: MaxLengthEnforcement.none,
                 maxLines: multiline ? null : 1,
                 keyboardType: multiline ? TextInputType.multiline : TextInputType.text,
                 controller: controller,
