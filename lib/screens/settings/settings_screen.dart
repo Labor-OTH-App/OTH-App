@@ -31,24 +31,24 @@ class SettingsScreen extends StatelessWidget {
     var textColor = Theme.of(context).accentColor;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Einstellungen"),
-      ),
-      body: Center(
-        child: Container(
-          height: MediaQuery.of(context).size.height * 0.85,
-          width: MediaQuery.of(context).size.width * 0.9,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              SizedBox(height: 5,),
-              _buildSettingsEntry("Fakultätsauswahl", textColor, boxColor,  () => showDialog(context: context, builder: (context) { return FacultySelectionDialog(); })),
-              SizedBox(height: 10,),
-              _buildSettingsEntry("Benachrichtigungen", textColor, boxColor, () => Navigator.of(context).pushNamed(NotificationsScreen.routeName)),
-            ],
-          ),
+        appBar: AppBar(
+          title: Text("Einstellungen"),
         ),
-      )
+        body: Center(
+          child: Container(
+            height: MediaQuery.of(context).size.height * 0.85,
+            width: MediaQuery.of(context).size.width * 0.9,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                SizedBox(height: 5,),
+                _buildSettingsEntry("Fakultätsauswahl", textColor, boxColor,  () => showDialog(context: context, builder: (context) { return FacultySelectionDialog(); })),
+                SizedBox(height: 10,),
+                _buildSettingsEntry("Benachrichtigungen", textColor, boxColor, () => Navigator.of(context).pushNamed(NotificationsScreen.routeName)),
+              ],
+            ),
+          ),
+        )
     );
   }
 }

@@ -35,7 +35,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
             title: Text(title),
             content: Text(description,),
             actions: <Widget>[
-              FlatButton(
+              TextButton(
                 child: Text("Ok"),
                 onPressed: () {
                   Navigator.of(context).pop();

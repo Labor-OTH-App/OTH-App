@@ -43,7 +43,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
         },
       ),
       actions: <Widget>[
-        FlatButton(
+        TextButton(
           child: Text(
             'Abbrechen',
             style: TextStyle(color: Theme.of(context).primaryColor),
@@ -52,7 +52,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             Navigator.of(context).pop();
           },
         ),
-        FlatButton(
+        TextButton(
           child: Text(
             'Ok',
             style: TextStyle(color: Theme.of(context).primaryColor),

@@ -205,7 +205,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               ),
             ),
             actions: <Widget>[
-              FlatButton(
+              TextButton(
                 child: Text(
                   'Ok',
                   style: TextStyle(color: Theme.of(context).primaryColor),
@@ -373,7 +373,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           ],
                         ),
                         actions: <Widget>[
-                          FlatButton(
+                          TextButton(
                             child: Text('Ok'),
                             onPressed: () => Navigator.of(context).pop(),
                           )
@@ -474,6 +474,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     _date = _event.startTime.subtract(duration);
     _scheduleNotification();
     Navigator.of(context).pop();
+/*
     widget.scaffoldState.currentState.showSnackBar(SnackBar(
       content: Text('Benachrichtigung gesetzt'),
       duration: Duration(seconds: 3),
@@ -482,6 +483,19 @@ class _NotificationDialogState extends State<NotificationDialog> {
         label: 'Rückgängig',
       ),
     ));
+    */
+
+
+    ScaffoldMessenger.of(widget.scaffoldState.currentState.context).showSnackBar(SnackBar(
+      content: Text('Benachrichtigung gesetzt'),
+      duration: Duration(seconds: 3),
+      action: SnackBarAction(
+        onPressed: () => _flutterLocalNotificationsPlugin.cancel(uuid),
+        label: 'Rückgängig',
+      ),
+    ));
+
+
   }
 
   @override
@@ -559,14 +573,14 @@ class _NotificationDialogState extends State<NotificationDialog> {
               ),
             ),
       actions: <Widget>[
-        FlatButton(
+        TextButton(
           child: Text(
             'Abbrechen',
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        FlatButton(
+        TextButton(
           child: Text(
             'Ok',
             style: TextStyle(

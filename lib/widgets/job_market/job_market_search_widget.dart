@@ -33,16 +33,16 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   bool _isExpanded = false;
   final _jobTitleController = TextEditingController();
   final _filterCountryController = TextEditingController();
-  List<MultiSelectDialogItem<int>> multiItem = List();
+  List<MultiSelectDialogItem<int>> multiItem = List.empty(growable: true);
   Set<int> multiSelectedJobIndustryKey = Set();
-  List<JobIndustry> multiSelectedJobIndustriesValues = new List();
-  List<String> filteredCountries = List();
+  List<JobIndustry> multiSelectedJobIndustriesValues = new List.empty(growable: true);
+  List<String> filteredCountries = List.empty(growable: true);
 
   JobFilterOptions jobFilterOptions;
   JobFilter selectedFilter = new JobFilter(
-      jobTypes: new List(),
+      jobTypes: new List.empty(growable: true),
       jobTitle: "",
-      industries: new List(),
+      industries: new List.empty(growable: true),
       country: "",
       faculty: null);
   JobFilter savedFilter;
@@ -299,8 +299,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           child: SizedBox(
                             height: TEXT_FIELD_HEIGHT,
                             width: 115,
-                            child: FlatButton(
-                              color: Colors.black,
+                            child: TextButton(
+                              style: TextButton.styleFrom(backgroundColor: Colors.black,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8.0))),
+                              //color: Colors.black,
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
@@ -318,13 +321,16 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                   ),
                                 ],
                               ),
+                              /*
                               shape: OutlineInputBorder(
                                 borderSide: BorderSide(
                                     style: BorderStyle.none,
                                     width: 0.0,
                                     color: Colors.black),
                                 borderRadius: new BorderRadius.circular(8.0),
-                              ),
+                              )
+                              ,
+                               */
                               onPressed: () {
                                 _updateJobList();
                               },
@@ -672,8 +678,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     setState(() {
       selectedFilter = new JobFilter(
         jobTitle: "",
-        industries: new List(),
-        jobTypes: new List(),
+        industries: new List.empty(growable: true),
+        jobTypes: new List.empty(growable: true),
         country: "",
         faculty: null,
       );
@@ -768,7 +774,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     } else {
       if (selectedValues.length == 0 && selectedFilter.industries.length > 0) {
         setState(() {
-          selectedFilter.industries = new List();
+          selectedFilter.industries = new List.empty(growable: true);
         });
       }
     }
@@ -782,8 +788,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   List<JobIndustry> getValueFromKey(
       Set selection, List<JobIndustry> industries) {
-    List<JobIndustry> selectedMultiList = new List();
-    selectedFilter.industries = new List();
+    List<JobIndustry> selectedMultiList = new List.empty(growable: true);
+    selectedFilter.industries = new List.empty(growable: true);
 
     if (selection != null) {
       for (int x in selection.toList()) {
@@ -824,7 +830,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     } else {
       if (selectedValues.length == 0 && selectedFilter.jobTypes.length > 0) {
         setState(() {
-          selectedFilter.jobTypes = new List();
+          selectedFilter.jobTypes = new List.empty(growable: true);
         });
       }
     }
@@ -837,8 +843,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   List<JobType> getValueFromKeyJobTypes(Set selection, List<JobType> jobTypes) {
-    List<JobType> selectedMultiList = new List();
-    selectedFilter.jobTypes = new List();
+    List<JobType> selectedMultiList = new List.empty(growable: true);
+    selectedFilter.jobTypes = new List.empty(growable: true);
 
     if (selection != null) {
       for (int x in selection.toList()) {
@@ -947,7 +953,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               actions: <Widget>[
                 Padding(
                   padding: const EdgeInsets.only(right: 8.0),
-                  child: FlatButton(
+                  child: TextButton(
                     child: Text(
                       "ABBRECHEN",
                       textAlign: TextAlign.left,
@@ -994,7 +1000,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   List<String> _filterSearchResults(String query) {
-    List<String> matches = List();
+    List<String> matches = List.empty(growable: true);
 
     for (String item in jobFilterOptions.countries) {
       item == "Deutschland" ? matches.insert(0, item) : matches.add(item);

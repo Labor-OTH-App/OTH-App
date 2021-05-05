@@ -200,13 +200,13 @@ class _JobItemWidgetState extends State<JobItemWidget> {
           title: Text('Favorit löschen?'),
           content: const Text('Soll der Favorit gelöscht werden?'),
           actions: [
-            FlatButton(
+            TextButton(
               child: const Text('ABBRECHEN'),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.CANCEL);
               },
             ),
-            FlatButton(
+            TextButton(
               child: const Text('OK'),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.ACCEPT);

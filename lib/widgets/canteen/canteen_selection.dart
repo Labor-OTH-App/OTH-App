@@ -17,7 +17,6 @@ class _CanteenSelectionState extends State<CanteenSelection> {
 
   Canteen _selectedCanteen;
 
-
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<Canteen>(
@@ -53,6 +52,17 @@ class _CanteenSelectionState extends State<CanteenSelection> {
           padding: const EdgeInsets.all(2.5),
           child: Row(
             children: <Widget>[
+              IconButton(
+                  icon: Icon(Icons.filter_list),
+                  color: Colors.transparent,
+                  tooltip: "Mensa wählen",
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (ctx) => createCanteenSelectionDialog(canteens),
+                    );
+                },
+              ),
               Expanded(
                 child: Text(
                   _selectedCanteen == null ? "" : _selectedCanteen.name,
@@ -66,6 +76,17 @@ class _CanteenSelectionState extends State<CanteenSelection> {
                   ),
                 ),
               ),
+              IconButton(
+                icon: Icon(Icons.filter_list),
+                color: Colors.white,
+                tooltip: "Mensa wählen",
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (ctx) => createCanteenSelectionDialog(canteens),
+                  );
+                },
+              )
             ],
           ),
         ),
@@ -96,7 +117,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         ),
       ),
       actions: <Widget>[
-        FlatButton(
+        TextButton(
           child: Text("Ok", style: TextStyle(color: Colors.black)),
           onPressed: () => Navigator.of(context).pop(),
         ),
