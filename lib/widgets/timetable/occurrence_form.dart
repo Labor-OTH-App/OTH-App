@@ -20,8 +20,9 @@ class OccurrenceForm extends StatefulWidget {
   final Function(Occurrence, bool) onDeleted;
   final Function onAdded;
   final bool last;
+  final DateTime timeSlotStartDate;
 
-  OccurrenceForm({this.occurrence, this.onSaved, this.onChanged, this.onDeleted, this.onAdded, this.last});
+  OccurrenceForm({this.occurrence, this.onSaved, this.onChanged, this.onDeleted, this.onAdded, this.last, this.timeSlotStartDate});
 
   @override
   _OccurrenceFormState createState() => _OccurrenceFormState();
@@ -55,18 +56,24 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   void initState() {
     super.initState();
     _occurrence = widget.occurrence ?? Occurrence(id: Uuid().v1());
+    // pre fill values for start and end time if available
+      if(widget.timeSlotStartDate != null){
+        _occurrence.startTime = widget.timeSlotStartDate;
+        _occurrence.endTime = widget.timeSlotStartDate.add(Duration(minutes: 90));
+      }
+
     _repetitionController = TextEditingController(text: _newOccurrence() ? null : REPETITION[RepetitionEnumMap[_occurrence.repetition]]);
     _repetitionController.addListener(() => widget.onChanged(""));
     if(_repetitionController.value.text == REPETITION[1])
-      _dayController = TextEditingController(text: _newOccurrence() ? null : DAYS[_occurrence.startTime.weekday - 1]);
+      _dayController = TextEditingController(text: _occurrence.startTime == null ? null : DAYS[_occurrence.startTime.weekday - 1]);
     else
-      _dayController = TextEditingController(text: _newOccurrence() ? null : DateFormat.MMMEd("de_DE").format(_occurrence.startTime));
+      _dayController = TextEditingController(text: _occurrence.startTime == null ? null : DateFormat.MMMEd("de_DE").format(_occurrence.startTime));
     _dayController.addListener(() => widget.onChanged(""));
     _startTime = _occurrence.startTime;
     _endTime = _occurrence.endTime;
-    _startTimeController = TextEditingController(text: _newOccurrence() ? null : DateFormat("HH:mm").format(_startTime));
+    _startTimeController = TextEditingController(text: _occurrence.startTime == null ? null : DateFormat("HH:mm").format(_startTime));
     _startTimeController.addListener(() => widget.onChanged(""));
-    _endTimeController = TextEditingController(text: _newOccurrence() ? null : DateFormat("HH:mm").format(_endTime));
+    _endTimeController = TextEditingController(text: _occurrence.endTime == null ? null : DateFormat("HH:mm").format(_endTime));
     _endTimeController.addListener(() => widget.onChanged(""));
     _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
     _roomController = TextEditingController(text: _newOccurrence() ? null : _occurrence.room);
@@ -144,7 +151,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   String _validateStartTime(String _) {
-    if(_startTime == null || _startTime.isBefore(DateTime(_startTime.year, _startTime.month, _startTime.day, 8, 15)) || _startTime.isAfter(DateTime(_startTime.year, _startTime.month, _startTime.day, 18, 45))) {
+    if(_startTime == null || _startTime.isBefore(DateTime(_startTime.year, _startTime.month, _startTime.day, 8, 15)) || _startTime.isAfter(DateTime(_startTime.year, _startTime.month, _startTime.day, 19, 00))) {
       setState(() {
         _error = true;
       });
@@ -159,7 +166,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   String _validateEndTime(String _) {
-    if(_endTime == null || _endTime.isBefore(DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45)) || _endTime.isAfter(DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 15))) {
+    if(_endTime == null || _endTime.isBefore(DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45)) || _endTime.isAfter(DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 30))) {
       setState(() {
         _error = true;
       });
@@ -279,7 +286,21 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       String repetition = _repetitionController.value.text;
       if(repetition != REPETITION[1] && DAYS.contains(_dayController.value.text)) {
         _dayController.clear();
-      } else if(repetition == REPETITION[1] && !(DAYS.contains(_dayController.value.text))){
+      }
+      else if(repetition == REPETITION[1] && !(DAYS.contains(_dayController.value.text))){
+        // prevents substring on empty string
+        if(_dayController.value.text.length >= 2) {
+          // get day abbreviation e. g. Mo
+          String dayAbbreviation = _dayController.value.text.substring(0, 2);
+          // map day abbreviation to day
+          for (String day in DAYS) {
+            if (day.contains(dayAbbreviation)) {
+              _dayController.text = day;
+              break;
+            }
+          }
+        }
+        if(!(DAYS.contains(_dayController.value.text)))
         _dayController.clear();
       }
     });

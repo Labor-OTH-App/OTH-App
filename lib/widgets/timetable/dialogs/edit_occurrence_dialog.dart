@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 
@@ -16,8 +17,8 @@ class EditOccurrenceDialog extends StatelessWidget {
   void _editMaster(BuildContext context) {
     // pop EditOccurrenceDialog
     Navigator.of(context).pop();
-
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: subject);
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+        arguments: AddSubjectScreenArguments(subject: subject));
   }
 
   @override

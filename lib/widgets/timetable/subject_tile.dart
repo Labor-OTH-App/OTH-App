@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
+import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
@@ -23,7 +24,8 @@ class SubjectTile extends StatelessWidget {
   SubjectTile(this._subject);
 
   void _editSubject(Subject subject, BuildContext context) {
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: subject);
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+        arguments: AddSubjectScreenArguments(subject: subject));
   }
 
   void _deleteSubject(Subject subject, BuildContext context) async {
