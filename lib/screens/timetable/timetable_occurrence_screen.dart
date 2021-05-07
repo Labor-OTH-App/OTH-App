@@ -329,7 +329,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               ),
               decoration: _getBoxDecoration(),
               child: TextFormField(
-                maxLengthEnforcement: multiline ? true: MaxLengthEnforcement.none,
+                maxLengthEnforced: multiline ? true : false,
                 maxLines: multiline ? null : 1,
                 keyboardType: multiline ? TextInputType.multiline : TextInputType.text,
                 controller: controller,
