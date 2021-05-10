@@ -32,7 +32,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   static const String campusPlanUrl = "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
 
   Completer<void> _refreshCompleter;
-  List<Building> _freeRoomsItems = new List<Building>();
+  List<Building> _freeRoomsItems = new List<Building>.empty(growable: true);
   List<Building>_searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
   bool _searching = false; //true, wenn Eingabe vorhanden
 
@@ -211,7 +211,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           title: Text("Lernraumsuche zurzeit deaktiviert"),
           content: Text(message),
           actions: <Widget>[
-            FlatButton(
+            TextButton(
               child: Text(
                 'Zurück',
                 style: TextStyle(color: Theme.of(context).primaryColor),
@@ -221,7 +221,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
                 Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
               },
             ),
-            FlatButton(
+            TextButton(
                 child: Text(
                   'Lernraumsuche testen',
                   style: TextStyle(color: Theme.of(context).primaryColor),
