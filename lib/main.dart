@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
@@ -94,9 +95,6 @@ void main() async {
       initializationSettingsAndroid, initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
-        if (payload != null) {
-          debugPrint('notification payload: ' + payload);
-        }
         selectNotificationSubject.add(payload);
       });
 
@@ -213,11 +211,15 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
+  StreamSubscription<String> _selectListener;
+  StreamSubscription<ReceivedNotification> _didReceiveListener;
+
   @override
   void initState() {
     DataHelper.initBlocs(context);
     super.initState();
-    didReceiveLocalNotificationSubject.stream
+    _didReceiveListener = didReceiveLocalNotificationSubject.stream
         .listen((ReceivedNotification receivedNotification) async {
 
       await showDialog(
@@ -235,19 +237,19 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Text('Ok'),
               onPressed: () async {
                 Navigator.of(context, rootNavigator: true).pop();
-                goToScreenAfterNavigation(receivedNotification.payload);
+                goToScreenAfterNotification(receivedNotification.payload);
               },
             )
           ],
         ),
       );
     });
-    selectNotificationSubject.stream.listen((String payload) async {
-      goToScreenAfterNavigation(payload);
+    _selectListener = selectNotificationSubject.stream.listen((String payload) async {
+      goToScreenAfterNotification(payload);
     });
   }
 
-  void goToScreenAfterNavigation(String payload) async {
+  void goToScreenAfterNotification(String payload) async {
     if (payload != null && payload != "") {
       Map<String, dynamic> jsonPayload = json.decode(payload);
 
@@ -268,6 +270,15 @@ class _HomeScreenState extends State<HomeScreen> {
       print("No notification payload received.");
     }
   }
+
+
+  @override
+  void dispose() {
+    _selectListener.cancel();
+    _didReceiveListener.cancel();
+    super.dispose();
+  }
+
 
   Widget _buildNotificationBadge(String name)
   {
