@@ -299,7 +299,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if(newOcc.reminder)
-        await scheduleTimetableOccurrenceNotification(flutterLocalNotificationsPlugin, _subject, newTtOcc);
+        await scheduleTimetableOccurrenceNotification(_subject, newTtOcc);
 
       i++;
     } while(_changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);

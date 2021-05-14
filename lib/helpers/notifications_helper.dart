@@ -21,7 +21,7 @@ var platformChannelSpecifics = NotificationDetails(
     androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
 
 
-Future<void> scheduleTimetableOccurrenceNotification(FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin, Subject subject, TimetableOccurrence ttOcc) async {
+Future<void> scheduleTimetableOccurrenceNotification(Subject subject, TimetableOccurrence ttOcc) async {
   await flutterLocalNotificationsPlugin.schedule(
       ttOcc.id.hashCode,
       subject.name,

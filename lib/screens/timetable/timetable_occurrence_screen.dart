@@ -156,7 +156,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     await TimetableStore.instance.update(_subject);
     if(_occurrence.reminder){
       await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
-      await scheduleTimetableOccurrenceNotification(flutterLocalNotificationsPlugin, _subject, _timetableOccurrence);
+      await scheduleTimetableOccurrenceNotification(_subject, _timetableOccurrence);
     }
     BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
   }
