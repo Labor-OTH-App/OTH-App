@@ -389,8 +389,79 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildElectionButton(){
+    // TODO get contents via API
+    // TODO make it scale correctly ???
+    String date = "02. Mai - 16. Mai";
+    String heading = "Hochschulwahlen 2021";
+    double maxHeight = MediaQuery.of(context).size.height / 8;
+    double maxWidth = MediaQuery.of(context).size.width * 0.9;
+    double marginLeftRight = MediaQuery.of(context).size.width * 0.05;
+    double containerHeight = 35;
+
+    return Container(
+      height: containerHeight * 2,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5),
+        color: Theme.of(context).accentColor,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            offset: new Offset(0.0, 5.0),
+            blurRadius: 5.0,
+          ),
+        ],
+      ),
+      constraints: BoxConstraints(maxHeight: maxHeight, maxWidth: maxWidth),
+      margin: EdgeInsets.only(left: marginLeftRight, right: marginLeftRight),
+      child: InkWell(
+        onTap: () => print("TODO NAVIGATE TO NEXT PAGE"),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5),
+                color: Theme.of(context).primaryColor,
+              ),
+              height: containerHeight,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                crossAxisAlignment: CrossAxisAlignment.center,
+
+                children: [
+                  ImageIcon(
+                    AssetImage(
+                        "assets/icons/election/dropping-vote-in-box.png"),
+                    size: 30,
+                    color: Theme.of(context).accentColor,
+                  ),
+                  Text(heading, style: TextStyle(color: Theme.of(context).accentColor, fontSize: 18)),
+                  Icon(Icons.arrow_forward_ios,
+                      color: Theme.of(context).accentColor, size: 24)
+                ],
+              ),
+            ),
+                Container(
+                  height: containerHeight,
+                  child: Center(
+                    child: Text(
+                      date,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  )
+                )
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    // TODO get via api if we want to show
+    bool showElectionButton = true;
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
@@ -431,6 +502,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: <Widget>[
+                    // show the election button only when we are in the election timebox
+                    showElectionButton ?
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: <Widget>[
+                      _buildElectionButton()
+                      ],
+                    )
+                    : Container(),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: <Widget>[
