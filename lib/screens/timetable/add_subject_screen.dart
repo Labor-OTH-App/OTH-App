@@ -151,7 +151,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         return;
       }
 
-      if(_subject.occurrences.length == 0) {
+      if(_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
         _showMissingOccurrenceDialog();
         return;
       }
