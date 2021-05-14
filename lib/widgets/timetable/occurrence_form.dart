@@ -31,7 +31,7 @@ class OccurrenceForm extends StatefulWidget {
 class _OccurrenceFormState extends State<OccurrenceForm> {
 
   static const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "monatlich"];
+  static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "vier-wöchentlich"];
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
   static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
   static const DROPDOWN_COLOR = Color.fromRGBO(51, 51, 51, 1);
