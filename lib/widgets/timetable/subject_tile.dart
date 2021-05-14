@@ -43,7 +43,7 @@ class SubjectTile extends StatelessWidget {
               for(Occurrence o in _subject.occurrences) {
                 if (o.reminder) {
                   for (TimetableOccurrence ttOcc in o.timetableOccurrences) {
-                    flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+                    await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
                   }
                 }
               }

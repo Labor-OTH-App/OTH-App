@@ -92,7 +92,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             contentText: "Willst du das Serienelement wirklich löschen?",
             onDelete: () async {
               if(_occurrence.reminder)
-                flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
+                await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
               _occurrence.timetableOccurrences.removeWhere((element) => element.id == _timetableOccurrence.id);
 
               await TimetableStore.instance.update(_subject);
@@ -155,8 +155,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     });
     await TimetableStore.instance.update(_subject);
     if(_occurrence.reminder){
-      flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
-      scheduleTimetableOccurrenceNotification(flutterLocalNotificationsPlugin, _subject, _timetableOccurrence);
+      await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
+      await scheduleTimetableOccurrenceNotification(flutterLocalNotificationsPlugin, _subject, _timetableOccurrence);
     }
     BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
   }

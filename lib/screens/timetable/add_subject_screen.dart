@@ -216,7 +216,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         if (origOcc != null && origOcc.reminder)
           if (occ.reminder || _changed || occ.isDeleted) {
             for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
-              flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+              await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
             }
           }
       }
@@ -233,12 +233,14 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
   }
 
-  Future _createTimetableOccurrences(Occurrence newOcc) async {
+  Future<void> _createTimetableOccurrences(Occurrence newOcc) async {
 
     SemesterPeriod currentPeriod = await getCurrentPeriod();
 
+    int repeatingDays = 0;
+
     switch (newOcc.repetition) {
-      case Repetition.once: addTimetableOccurrences(0, newOcc, currentPeriod); break;
+      case Repetition.once: repeatingDays = 0; break;
 
       case Repetition.weekly:
 
@@ -247,13 +249,15 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         newOcc.startTime = _changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
         newOcc.endTime = _changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
 
-        addTimetableOccurrences(7, newOcc, currentPeriod);
+        repeatingDays = 7; break;
         break;
 
-      case Repetition.twoWeekly: addTimetableOccurrences(14, newOcc, currentPeriod); break;
+      case Repetition.twoWeekly: repeatingDays = 14; break;
 
-      case Repetition.fourWeekly: addTimetableOccurrences(28, newOcc, currentPeriod); break;
+      case Repetition.fourWeekly: repeatingDays = 28; break;
     }
+
+    await addTimetableOccurrences(repeatingDays, newOcc, currentPeriod);
   }
 
   Future<SemesterPeriod> getCurrentPeriod() async {
@@ -277,7 +281,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return periods.firstWhere((period) => period.start.isBefore(DateTime.now()) && period.end.isAfter(DateTime.now()));
   }
 
-  void addTimetableOccurrences(int repeatingDays, Occurrence newOcc, SemesterPeriod currentPeriod) {
+  Future<void> addTimetableOccurrences(int repeatingDays, Occurrence newOcc, SemesterPeriod currentPeriod) async {
     newOcc.timetableOccurrences = [];
     int i = 0;
     do {
@@ -295,7 +299,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if(newOcc.reminder)
-        scheduleTimetableOccurrenceNotification(flutterLocalNotificationsPlugin, _subject, newTtOcc);
+        await scheduleTimetableOccurrenceNotification(flutterLocalNotificationsPlugin, _subject, newTtOcc);
 
       i++;
     } while(_changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);

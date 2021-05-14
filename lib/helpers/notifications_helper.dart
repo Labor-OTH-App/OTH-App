@@ -22,7 +22,7 @@ var platformChannelSpecifics = NotificationDetails(
 
 
 Future<void> scheduleTimetableOccurrenceNotification(FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin, Subject subject, TimetableOccurrence ttOcc) async {
-  return await flutterLocalNotificationsPlugin.schedule(
+  await flutterLocalNotificationsPlugin.schedule(
       ttOcc.id.hashCode,
       subject.name,
       (ttOcc.exercise ? "Übung" : "Vorlesung") + " beginnt in 15 Minuten.",
