@@ -1,10 +1,10 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
@@ -12,9 +12,9 @@ import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 
+
 class SubjectTile extends StatelessWidget {
   final Subject _subject;
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
   static const SUBJECT_TILE_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const SUBJECT_TILE_HEIGHT = 80.0;
@@ -43,7 +43,7 @@ class SubjectTile extends StatelessWidget {
               for(Occurrence o in _subject.occurrences) {
                 if (o.reminder) {
                   for (TimetableOccurrence ttOcc in o.timetableOccurrences) {
-                    _flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+                    flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
                   }
                 }
               }

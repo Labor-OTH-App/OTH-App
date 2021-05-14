@@ -10,8 +10,6 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
-import 'package:oth_app/models/timetable/subject.dart' as data;
-import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
@@ -54,10 +52,8 @@ import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 import 'blocs/bus_connection/bus_connection_bloc.dart';
+import 'helpers/notifications_helper.dart';
 
-
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-FlutterLocalNotificationsPlugin();
 
 // Streams are created so that app can respond to notification-related events since the plugin is initialised in the `main` function
 final BehaviorSubject<ReceivedNotification> didReceiveLocalNotificationSubject =

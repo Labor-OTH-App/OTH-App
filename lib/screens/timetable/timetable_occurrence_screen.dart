@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
@@ -48,7 +47,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   TextEditingController _generalNoteController = TextEditingController();
   DateTime _newStartDate;
   DateTime _newEndDate;
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
   void _getRouteArguments(BuildContext context) {
     TimetableOccurrenceScreenArguments arguments = ModalRoute.of(context).settings.arguments;
@@ -94,7 +92,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             contentText: "Willst du das Serienelement wirklich löschen?",
             onDelete: () async {
               if(_occurrence.reminder)
-                _flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
+                flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
               _occurrence.timetableOccurrences.removeWhere((element) => element.id == _timetableOccurrence.id);
 
               await TimetableStore.instance.update(_subject);
@@ -157,8 +155,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     });
     await TimetableStore.instance.update(_subject);
     if(_occurrence.reminder){
-      _flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
-      scheduleTimetableOccurrenceNotification(_flutterLocalNotificationsPlugin, _subject, _timetableOccurrence);
+      flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
+      scheduleTimetableOccurrenceNotification(flutterLocalNotificationsPlugin, _subject, _timetableOccurrence);
     }
     BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
   }

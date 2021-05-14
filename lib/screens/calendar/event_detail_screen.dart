@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
@@ -430,13 +429,11 @@ class _NotificationDialogState extends State<NotificationDialog> {
     });
   }
 
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-
 
   Future<void> _scheduleNotification() async {
     uuid = Uuid().hashCode;
 
-    await _flutterLocalNotificationsPlugin.schedule(
+    await flutterLocalNotificationsPlugin.schedule(
         uuid,
         _event.name,
         'Beginnt am ${DateFormat.yMMMEd("de_DE").format(_event.startTime).toString()} ${_event.isAllDay ? '(ganztägig)' : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
@@ -471,7 +468,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
       content: Text('Benachrichtigung gesetzt'),
       duration: Duration(seconds: 3),
       action: SnackBarAction(
-        onPressed: () => _flutterLocalNotificationsPlugin.cancel(uuid),
+        onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
         label: 'Rückgängig',
       ),
     ));
@@ -482,7 +479,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
       content: Text('Benachrichtigung gesetzt'),
       duration: Duration(seconds: 3),
       action: SnackBarAction(
-        onPressed: () => _flutterLocalNotificationsPlugin.cancel(uuid),
+        onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
         label: 'Rückgängig',
       ),
     ));

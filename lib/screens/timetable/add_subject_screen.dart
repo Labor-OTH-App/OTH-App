@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -38,8 +37,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   bool _changed = false;
   int _existingOccurrences = 0;
   DateTime _timeSlotStartDate;
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-
 
 
   @override
@@ -219,7 +216,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         if (origOcc != null && origOcc.reminder)
           if (occ.reminder || _changed || occ.isDeleted) {
             for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
-              _flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+              flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
             }
           }
       }
@@ -298,7 +295,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if(newOcc.reminder)
-        scheduleTimetableOccurrenceNotification(_flutterLocalNotificationsPlugin, _subject, newTtOcc);
+        scheduleTimetableOccurrenceNotification(flutterLocalNotificationsPlugin, _subject, newTtOcc);
 
       i++;
     } while(_changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);

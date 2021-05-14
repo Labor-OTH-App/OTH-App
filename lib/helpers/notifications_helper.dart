@@ -6,6 +6,8 @@ import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 
 
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+
 var androidPlatformChannelSpecifics = AndroidNotificationDetails(
     'oth_app_channel_id',
     'oth_app',
