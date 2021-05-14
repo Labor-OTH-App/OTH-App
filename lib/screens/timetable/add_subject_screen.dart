@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -14,7 +17,10 @@ import 'package:oth_app/services/meta_service.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
 import 'package:oth_app/widgets/timetable/subject_form.dart';
+import 'package:sembast/sembast.dart';
 import 'package:uuid/uuid.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
+
 
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
@@ -32,6 +38,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   bool _changed = false;
   int _existingOccurrences = 0;
   DateTime _timeSlotStartDate;
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+
 
 
   @override
@@ -201,8 +209,21 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Future _saveTimetableOccurrences() async {
 
-    // Needed for later implementation of notifications
     Subject originalSubject = await TimetableStore.instance.get(_subject.id);
+
+    // Delete notifications
+    if(originalSubject != null) {
+      for (Occurrence occ in _subject.occurrences) {
+        Occurrence origOcc = originalSubject.occurrences.firstWhere((
+            origOcc) => origOcc.id == occ.id);
+        if (origOcc != null && origOcc.reminder)
+          if (occ.reminder || _changed || occ.isDeleted) {
+            for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
+              _flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+            }
+          }
+      }
+    }
 
     // Remove deleted Occurrences
     _subject.occurrences = _subject.occurrences.where((occ) => !(occ.isDeleted ?? false)).toList();
@@ -234,7 +255,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       case Repetition.twoWeekly: addTimetableOccurrences(14, newOcc, currentPeriod); break;
 
-      case Repetition.monthly: addTimetableOccurrences(28, newOcc, currentPeriod); break;
+      case Repetition.fourWeekly: addTimetableOccurrences(28, newOcc, currentPeriod); break;
     }
   }
 
@@ -263,7 +284,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     newOcc.timetableOccurrences = [];
     int i = 0;
     do {
-      newOcc.timetableOccurrences.add(TimetableOccurrence(
+
+      TimetableOccurrence newTtOcc = TimetableOccurrence(
           id: Uuid().v1(),
           room: newOcc.room,
           name: _subject.name,
@@ -272,7 +294,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
           professor: _subject.professor,
           startTime: _changeDaysSecure(newOcc.startTime, i * repeatingDays),
           endTime: _changeDaysSecure(newOcc.endTime, i * repeatingDays)
-      ));
+      );
+
+      newOcc.timetableOccurrences.add(newTtOcc);
+      if(newOcc.reminder)
+        scheduleTimetableOccurrenceNotification(_flutterLocalNotificationsPlugin, _subject, newTtOcc);
+
       i++;
     } while(_changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);
   }

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
@@ -12,6 +13,7 @@ import 'package:oth_app/models/calendar/organizer.dart';
 import 'package:share/share.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
 
 class EventDetailScreen extends StatefulWidget {
   static const routeName = '/event-details-screen';
@@ -428,22 +430,12 @@ class _NotificationDialogState extends State<NotificationDialog> {
     });
   }
 
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+
 
   Future<void> _scheduleNotification() async {
     uuid = Uuid().hashCode;
-    var androidPlatformChannelSpecifics = AndroidNotificationDetails(
-        'oth_app_channel_id',
-        'oth_app',
-        'OTH-App lokale Benachrichtigungen bei Events',
-        importance: Importance.Max,
-        priority: Priority.High,
-        ticker: 'ticker',
-        icon: 'notification_icon');
-    var iOSPlatformChannelSpecifics = IOSNotificationDetails();
-    var platformChannelSpecifics = NotificationDetails(
-        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
+
     await _flutterLocalNotificationsPlugin.schedule(
         uuid,
         _event.name,
@@ -451,7 +443,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
         _date,
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
-        payload: _event.toJsonString());
+        payload: jsonEncode({"event":_event.toMap()}));
   }
 
   void _setNotification() {
@@ -459,7 +451,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     Duration duration;
     switch (_radioValue) {
       case 0:
-        duration = Duration(seconds: earlier);
+        duration = Duration(minutes: earlier);
         break;
       case 1:
         duration = Duration(hours: earlier);

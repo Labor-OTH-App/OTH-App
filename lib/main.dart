@@ -10,6 +10,9 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/models/timetable/subject.dart' as data;
+import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
@@ -220,6 +223,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     didReceiveLocalNotificationSubject.stream
         .listen((ReceivedNotification receivedNotification) async {
+
       await showDialog(
         context: context,
         builder: (BuildContext context) => CupertinoAlertDialog(
@@ -235,9 +239,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Text('Ok'),
               onPressed: () async {
                 Navigator.of(context, rootNavigator: true).pop();
-                await Navigator.pushNamed(context, EventDetailScreen.routeName,
-                    arguments: Event.fromJson(
-                        json.decode(receivedNotification.payload)));
+                goToScreenAfterNavigation(receivedNotification.payload);
               },
             )
           ],
@@ -245,9 +247,30 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     });
     selectNotificationSubject.stream.listen((String payload) async {
-      await Navigator.pushNamed(context, EventDetailScreen.routeName,
-          arguments: Event.fromJson(json.decode(payload)));
+      goToScreenAfterNavigation(payload);
     });
+  }
+
+  void goToScreenAfterNavigation(String payload) async {
+    if (payload != null && payload != "") {
+      Map<String, dynamic> jsonPayload = json.decode(payload);
+
+
+      if(jsonPayload.containsKey("event")) {
+        print("Received Event Payload.");
+        await Navigator.pushNamed(context, EventDetailScreen.routeName,
+            arguments: Event.fromJson(jsonPayload["event"]));
+
+      } else if (jsonPayload.containsKey("timetableOccurrence") && jsonPayload.containsKey("subject")) {
+        print("Received TimetableOccurrence Payload.");
+        await Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+            arguments: TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
+      } else {
+        print("Unknown payload received:" + payload);
+      }
+    } else {
+      print("No notification payload received.");
+    }
   }
 
   Widget _buildNotificationBadge(String name)
