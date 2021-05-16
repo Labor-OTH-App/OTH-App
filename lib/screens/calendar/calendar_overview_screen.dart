@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_state.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
@@ -22,6 +25,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   final _calendarDayColor = Color.fromRGBO(196, 196, 196, 1);
   final _secondEventTileColor = Color.fromRGBO(224, 224, 224, 1);
 
+  Completer<void> _refreshCompleter;
   DateTime _selectedDate;
   ScrollController _scrollController;
   List<Event> _allEvents;
@@ -32,10 +36,17 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   @override
   void initState() {
+    _refreshCompleter = Completer<void>();
     super.initState();
     DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
+
+  }
+
+  Future _refresh() async {
+    BlocProvider.of<CalendarBloc>(context).add(UpdateCalendar());
+    return _refreshCompleter.future;
   }
 
   void _setNewDate(DateTime newDate) {
@@ -335,17 +346,59 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildDefaultErrorState() {
-    return Expanded(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Icon(Icons.error, size: 60.0,),
-          SizedBox(height: 10.0,),
-          Text('Fehler beim Laden der Veranstaltungen...', style: TextStyle(fontSize: 18)),
-        ],
-      ),
+    return new RefreshIndicator(
+        child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(padding: EdgeInsets.fromLTRB(0, 20, 0, 0)),
+                Text(
+                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                    textAlign: TextAlign.center
+                ),
+                CircleAvatar(
+                  radius: 28,
+                  backgroundColor: Color(int.parse("0xffcfd1d1")),
+                  child:IconButton(
+                    icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                    tooltip: 'Refresh',
+                    onPressed: _refresh,
+                  ),
+                )
+              ]
+          ),
+        ),
+        onRefresh: _refresh,
     );
   }
+
+  Widget buildUiOnState(BuildContext context, CalendarState state) {
+    if(state is CalendarLoading) {
+      return _buildCalendarLoadingState();
+    } else if(state is CalendarLoaded) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      _allEvents = state.events;
+      _filters = state.filters;
+      _setEventsOfMonth();
+      _setScrollingOffsetsAndGroupedEvents();
+      return _buildCalendarLoadedState();
+    } else if(state is CalendarLoadingError) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _buildDefaultErrorState();
+    } else if(state is CalendarUninitialized) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _buildDefaultErrorState();
+    } else {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _buildDefaultErrorState();
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -353,26 +406,19 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       appBar: _buildAppBar(),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
-        child: Column(
-          children: <Widget>[
-            Calendar(scrollToOffset: _scrollToOffset, selectedDateCallback: _setNewDate,),
-            BlocBuilder<CalendarBloc, CalendarState>(
-              bloc: BlocProvider.of<CalendarBloc>(context),
-              builder: (BuildContext context, CalendarState state) {
-                if(state is CalendarLoading) {
-                  return _buildCalendarLoadingState();
-                } else if(state is CalendarLoaded) {
-                  _allEvents = state.events;
-                  _filters = state.filters;
-                  _setEventsOfMonth();
-                  _setScrollingOffsetsAndGroupedEvents();
-                  return _buildCalendarLoadedState();
-                }
-                return _buildDefaultErrorState();
-              }
+        child: new RefreshIndicator(
+            child: Column(
+              children: <Widget>[
+                Calendar(scrollToOffset: _scrollToOffset, selectedDateCallback: _setNewDate,),
+                BlocConsumer(
+                  bloc: BlocProvider.of<CalendarBloc>(context),
+                  builder: buildUiOnState,
+                  listener: buildUiOnState,
+                ),
+              ],
             ),
-          ],
-        ),
+            onRefresh: _refresh,
+        )
       ),
     );
   }

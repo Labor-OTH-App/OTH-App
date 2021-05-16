@@ -56,7 +56,6 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   @override
   Widget build(BuildContext context) {
-    BlocProvider.of<NewsFeedBloc>(context).add(UpdateDateNewsFeed());
     return Scaffold(
       appBar: _appBarView(),
       body: new RefreshIndicator(
@@ -86,25 +85,30 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       );
 
   Widget _feedItemsListView() {
-    return BlocBuilder(
+    return BlocConsumer(
       bloc: BlocProvider.of<NewsFeedBloc>(context),
-      builder: (BuildContext context, NewsFeedState state) {
-        if (state is NewsFeedUninitialized) {
-          return _getLoadingContent();
-        } else if (state is NewsFeedLoading) {
-          return _getLoadingContent();
-        } else if (state is NewsFeedLoaded) {
-          _refreshCompleter.complete();
-          _refreshCompleter = Completer();
-
-          return _getLoadedContent(state.feedItems);
-        } else if (state is NewsFeedFailed) {
-          return _getErrorContent();
-        }
-
-        return _getErrorContent();
-      },
+      builder: buildUiOnState,
+      listener: buildUiOnState,
     );
+  }
+
+  Widget buildUiOnState(BuildContext context, NewsFeedState state) {
+    if (state is NewsFeedUninitialized) {
+      return _getLoadingContent();
+    } else if (state is NewsFeedLoading) {
+      return _getLoadingContent();
+    } else if (state is NewsFeedLoaded) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getLoadedContent(state.feedItems);
+    } else if (state is NewsFeedFailed) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getErrorContent();
+    }
+    _refreshCompleter.complete();
+    _refreshCompleter = Completer();
+    return _getErrorContent();
   }
 
   Widget _getLoadingContent() {
@@ -114,11 +118,30 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(
-          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
-          textAlign: TextAlign.center),
+    return new RefreshIndicator(
+      child: SingleChildScrollView(
+        physics: AlwaysScrollableScrollPhysics(),
+        child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(padding: EdgeInsets.fromLTRB(0, 20, 0, 0)),
+              Text(
+                  'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                  textAlign: TextAlign.center
+              ),
+              CircleAvatar(
+                radius: 28,
+                backgroundColor: Color(int.parse("0xffcfd1d1")),
+                child:IconButton(
+                  icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                  tooltip: 'Refresh',
+                  onPressed: _refresh,
+                ),
+              )
+            ]
+        ),
+      ),
+      onRefresh: _refresh,
     );
   }
 

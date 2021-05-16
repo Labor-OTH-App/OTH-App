@@ -41,9 +41,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   @override
   void initState() {
-    _refreshCompleter = Completer<void>();
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
+    _refreshCompleter = Completer<void>();
+
   }
 
   // Sorting the Building after your selected Faculty (e.x. first all Faculty 'IM' instead of the Building Letter)
@@ -151,11 +152,15 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
                     'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
                     textAlign: TextAlign.center
                 ),
-                IconButton(
-                  icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-                  tooltip: 'Refresh',
-                  onPressed: _refresh,
-                ),
+                CircleAvatar(
+                  radius: 28,
+                  backgroundColor: Color(int.parse("0xffcfd1d1")),
+                  child:IconButton(
+                    icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                    tooltip: 'Refresh',
+                    onPressed: _refresh,
+                  ),
+                )
               ]
           ),
         ),
@@ -166,41 +171,34 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget _freeRoomsItemsListView() {
     return BlocConsumer(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
-      builder: (BuildContext context, RoomFinderState state) {
-        if (state is RoomFinderUninitialized) {
-          return _getLoadingContent();
-        } else if (state is RoomFinderLoading) {
-          return _getLoadingContent();
-        } else if (state is RoomFinderLoaded) {
-          sortSelectedFacultyRoomsFirst(state.buildings);
-          _freeRoomsItems = state.buildings; //locale speicherung der rooms
-          return _getLoadedBuildingsContent();
-        } else if (state is RoomFinderLoadingError) {
-          return _getErrorContent();
-        }
-        return _getErrorContent();
-      },
-      listener: (BuildContext context, RoomFinderState state) {
-        if (state is RoomFinderUninitialized) {
-          return _getLoadingContent();
-        } else if (state is RoomFinderLoading) {
-          return _getLoadingContent();
-        } else if (state is RoomFinderLoaded) {
-          _refreshCompleter.complete();
-          _refreshCompleter = Completer();
-          sortSelectedFacultyRoomsFirst(state.buildings);
-          _freeRoomsItems = state.buildings; //locale speicherung der rooms
-          return _getLoadedBuildingsContent();
-        } else if (state is RoomFinderLoadingError) {
-          _refreshCompleter.complete();
-          _refreshCompleter = Completer();
-          return _getErrorContent();
-        }
-        _refreshCompleter.complete();
-        _refreshCompleter = Completer();
-        return _getErrorContent();
-      },
+      builder: buildUiOnState,
+      listener: buildUiOnState,
     );
+  }
+
+  Widget buildUiOnState(BuildContext context, RoomFinderState state) {
+    if (state is RoomFinderUninitialized) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getLoadingContent();
+    } else if (state is RoomFinderLoading) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getLoadingContent();
+    } else if (state is RoomFinderLoaded) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      sortSelectedFacultyRoomsFirst(state.buildings);
+      _freeRoomsItems = state.buildings; //locale speicherung der rooms
+      return _getLoadedBuildingsContent();
+    } else if (state is RoomFinderLoadingError) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getErrorContent();
+    }
+    _refreshCompleter.complete();
+    _refreshCompleter = Completer();
+    return _getErrorContent();
   }
 
   Widget _getLoadedBuildingsContent() {

@@ -39,6 +39,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
           yield NewsFeedLoaded(faculties, feedItems, newItemCount);
         }
       } catch (error, stacktrace) {
+        yield NewsFeedLoading();
+        yield NewsFeedFailed();
         print(error);
         print(stacktrace);
       }
@@ -49,6 +51,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoading();
         yield NewsFeedLoaded(faculties, feedItems, newItemCount);
       } catch (error, stacktrace) {
+        yield NewsFeedLoading();
+        yield NewsFeedFailed();
         print(error);
         print(stacktrace);
       }
@@ -75,6 +79,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoading();
         yield NewsFeedLoaded(detailedFaculties, feedItems, newItemCount);
       } catch (error, stacktrace) {
+        yield NewsFeedLoading();
+        yield NewsFeedFailed();
         print(error);
         print(stacktrace);
       }
@@ -87,6 +93,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoading();
         yield NewsFeedLoaded(tmpFaculties, tmpItems, newItemCount);
       } catch (error, stacktrace) {
+        yield NewsFeedLoading();
+        yield NewsFeedFailed();
         print(error);
         print(stacktrace);
       }
