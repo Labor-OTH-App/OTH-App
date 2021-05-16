@@ -180,11 +180,15 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
                 'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
                 textAlign: TextAlign.center
             ),
-            IconButton(
-              icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-              tooltip: 'Refresh',
-              onPressed: _refresh,
-            ),
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse("0xffcfd1d1")),
+              child:IconButton(
+                icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                tooltip: 'Refresh',
+                onPressed: _refresh,
+              ),
+            )
           ]
       ),
     );

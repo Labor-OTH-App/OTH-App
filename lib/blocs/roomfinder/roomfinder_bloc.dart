@@ -30,6 +30,8 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
+        yield RoomFinderLoading();
+        yield RoomFinderLoadingError();
       }
       try {
         List<Building> buildings = await _roomFinderRepository.getBuildings();
