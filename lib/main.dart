@@ -12,6 +12,9 @@ import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
+import 'package:oth_app/screens/election/candidate_detail_screen.dart';
+import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
+import 'package:oth_app/screens/election/candidate_overview_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
@@ -199,6 +202,9 @@ class OthApp extends StatelessWidget {
                 TimetableOccurrenceScreen(),
             InfoScreen.routeName: (ctx) => InfoScreen(),
             UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
+            CandidateOverviewScreen.routeName: (ctx) => CandidateOverviewScreen(),
+            CandidateFavoritesScreen.routeName: (ctx) => CandidateFavoritesScreen(),
+            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen(),
           },
         ),
       ),
