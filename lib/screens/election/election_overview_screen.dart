@@ -1,5 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/election/election_bloc.dart';
+import 'package:oth_app/blocs/election/election_state.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 
 class ElectionOverviewScreen extends StatefulWidget {
   static const routeName = "/election_overview_screen";
@@ -17,12 +21,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: new GestureDetector(
-        onTap: () {
-          FocusScope.of(context).requestFocus(new FocusNode());
-        },
-        child: SingleChildScrollView(//
-          child: Container(
+      body: Container(
             // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
             height: MediaQuery.of(context).size.height -
                 AppBar().preferredSize.height -
@@ -36,9 +35,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               ]
             )
           )
-        )
-      )
-    );
+        );
   }
 
   int _getCurrentYear() {
@@ -51,7 +48,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     centerTitle: true,
   );
 
-  Widget _buildTitle(String text, double height, double paddingTop, double paddingBottom, [StatelessWidget leftIcon, StatelessWidget rightIcon]) {
+  Widget _buildTitle(String text, double height, double paddingTop, double paddingBottom, [Widget leftIcon, Widget rightIcon]) {
     return Padding(
       padding: EdgeInsets.only(top: paddingTop, left: 14.0, right: 14.0, bottom: paddingBottom),
       child: Container(
@@ -73,15 +70,18 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             //_buildCalendarTitleArrow(Icons.arrow_back_ios, "Einen Monat zurück"),
             _getPaddingForIcon(10, 0, leftIcon),
             Expanded(
-              child: Text(
-                text,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.white,
-                    fontWeight: FontWeight.normal,
-                    letterSpacing: 1.2)
-              ),
+              child: Padding(
+                padding:EdgeInsets.only(left: 8.0),
+                child: Text(
+                    text,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.white,
+                        fontWeight: FontWeight.normal,
+                        letterSpacing: 1.2)
+                ),
+              )
             ),
             _getPaddingForIcon(0, 10, rightIcon),
           ],
@@ -98,6 +98,39 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   Widget _buildBody() {
+    return BlocBuilder(
+      bloc: BlocProvider.of<ElectionBloc>(context),
+        // ignore: missing_return
+        builder: (BuildContext context, ElectionState state) {
+          if (state is ElectionUninitialized) {
+            return _getLoadingContent();
+          } else if (state is ElectionLoading) {
+            return _getLoadingContent();
+          } else if (state is ElectionLoaded) {
+            return _getLoadedContent();
+          } else {
+            return _getErrorContent();
+          }
+        }
+        );
+  }
+
+  Widget _getLoadingContent() {
+    return Center(
+      child: LoadingIndicator(context).get(),
+    );
+  }
+
+  Widget _getErrorContent() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text(
+          "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+          textAlign: TextAlign.center),
+    );
+  }
+
+  Widget _getLoadedContent() {
     return Padding(
       padding: const EdgeInsets.only(top: 130.0, left: 12.0, right: 12.0),
       child: Container(
@@ -153,9 +186,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     );
   }
 
-  Widget _buildColumn(var widgets) {
-    var rows = <Row>[];
-    for (var widget in widgets) {
+  Widget _buildColumn(Iterable<Widget> widgets) {
+    List<Row> rows = <Row>[];
+    for (Widget widget in widgets) {
         rows.add(Row(
           children: <Widget>[
             widget
@@ -169,10 +202,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     );
   }
 
-  Widget _buildBoxComponent() { // Ticking box for "Stimmen"
+  Widget _buildBoxComponent() {
 
     // Todo: Load election data from backend
-    var electionEntries = Map();
+    Map<String, int> electionEntries = Map();
     electionEntries.putIfAbsent("Senat", () => 2);
     electionEntries.putIfAbsent("Fakultätsrat", () => 4);
     electionEntries.putIfAbsent("Konvent", () => 16);
@@ -180,7 +213,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
       children: <Widget>[
             Expanded(child: Row(
               children: <Widget>[
-                _buildColumn(electionEntries.entries.map((e) => _buildText(e.value.toString())).toList()),
+                _buildColumn(electionEntries.entries.map((e) => _buildText(e.value.toString(), const EdgeInsets.only(bottom: 5.0, left: 17.0)),).toList()),
                 _buildColumn(electionEntries.entries.map((e) => _buildText(" x")).toList()),
                 _buildColumn(electionEntries.entries.map((e) => Container(
                   padding: const EdgeInsets.only(bottom: 6.0, left: 5.0),
@@ -208,11 +241,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   Widget _buildText(String text, [EdgeInsetsGeometry padding]) { // Text used in Allgemeine Informationen
     return Padding(
       padding: padding != null ? padding : const EdgeInsets.only(bottom: 5.0),
-      child: Text(
-          text,
-          //overflow: TextOverflow.ellipsis,
-          //textAlign: TextAlign.center
-    ));
+      child: Text(text)
+    );
   }
 
   Widget _buildForwardingButton(String buttonText, Function onPressed) {
@@ -250,7 +280,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                             style: TextStyle(
                                 color: Colors.white,
                                 letterSpacing: 1.0,
-                                fontSize: 16,
+                                fontSize: 15,
                                 fontWeight: FontWeight.normal
                             ),
                           ),
@@ -276,7 +306,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   Widget _electionOverviewGeneralInfoWidget() {
     return Stack(
       children: <Widget>[
-        _buildBody(),
+        _getLoadedContent(),
         _buildTitle("Kandidat:innen für die Gremien", 53.0, 20.0, 0.0,
             Icon(Icons.info,
                 size: 30.0,
