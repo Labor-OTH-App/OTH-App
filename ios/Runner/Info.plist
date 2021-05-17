@@ -46,6 +46,6 @@
 	<key>NSPhotoLibraryUsageDescription</key>
     <string>Zugriff auf deine Fotos wird benötigt, um Fotos für das Feedback hochzuladen.</string>
 	<key>NSCalendarsUsageDescription</key>
-	<string>Zugriff auf den Kalender wird benötigt, um den Stundenplan aus der App darin integrieren zu können.</string>
+	<string>Zugriff auf den Kalender wird benötigt, um den Stundenplan exportieren zu können.</string>
 </dict>
 </plist>

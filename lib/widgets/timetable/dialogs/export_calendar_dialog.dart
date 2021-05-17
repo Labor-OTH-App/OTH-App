@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
-import 'package:oth_app/helpers/timetable/export_helper.dart';
+import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
@@ -16,10 +16,10 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
   String exportFailedNoCalendar =
-      'Konnte nicht exportiert werden, kein Kalender auf dem Handy gefunden.';
+      'Konnte nicht exportiert werden, kein Kalender auf dem Gerät gefunden.';
   String exportFailedNoSubjects =
       'Konnte nicht exportiert werden, da keine Fächer angelegt wurden.';
-  String exportSuccess = 'Kalender erfolgreich auf das Handy exportiert.';
+  String exportSuccess = 'Kalender erfolgreich exportiert.';
   String _currentCalendarID = '';
   List<Subject> _subjects;
   List<Calendar> _calendars;

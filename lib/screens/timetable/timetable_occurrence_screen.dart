@@ -157,8 +157,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     String exerciseOrLecture;
     _timetableOccurrence.exercise ? exerciseOrLecture = "Übung" : exerciseOrLecture = "Vorlesung";
 
-    //   rep = _subject.occurrences[0].repetition;
-
     _subject.occurrences.forEach((element) {
       rep = element.repetition;
       if ("Repetition.weekly" == rep.toString()) {
@@ -503,6 +501,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           onPressed: ("Repetition.once" ==_subject.occurrences[0].repetition.toString()) ? _exportTimetableOccurrence : _exportRecurringTimetableOccurrence,
           color: LIGHTER_COLOR,
           icon: Icon(Icons.download_rounded, color: Theme.of(context).primaryColor),
+          tooltip: "Ereignis exportieren",
         ),
       ),
     );

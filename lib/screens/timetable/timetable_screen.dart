@@ -3,12 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
-import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
-import 'package:oth_app/helpers/timetable/export_helper.dart';
 import 'package:oth_app/models/meta/holiday.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
@@ -277,7 +275,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           ],
         ),
       ),
-      floatingActionButton: _getFAB(),
+      floatingActionButton: _addSubjectFab(),
     );
   }
 
@@ -295,20 +293,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
         ),
       ],
     );
-  }
-
-  void _retrieveCalendars() async {
-    try {
-      var permissionsGranted = await _deviceCalendarPlugin.hasPermissions();
-      if (permissionsGranted.isSuccess && !permissionsGranted.data) {
-        permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
-        if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
-          return;
-        }
-      }
-    } catch (e) {
-      print(e);
-    }
   }
 
   Widget _getMonth() {
@@ -718,7 +702,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _getFAB() {
+  Widget _addSubjectFab() {
     return FloatingActionButton(
       onPressed: _openAddingSubjectScreen,
       child: Icon(
@@ -726,6 +710,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         color: Colors.white,
       ),
       backgroundColor: Theme.of(context).primaryColor,
+      tooltip: "Neues Fach anlegen",
     );
   }
 

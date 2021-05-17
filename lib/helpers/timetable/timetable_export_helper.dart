@@ -10,7 +10,7 @@ class ExportHelper {
     } else if ("Repetition.twoWeekly" == rep.toString()) {
       return RecurrenceRule(RecurrenceFrequency.Weekly, interval: 2, endDate: occurrence.timetableOccurrences.last.endTime);
     }
-    return RecurrenceRule(RecurrenceFrequency.Monthly, endDate: occurrence.timetableOccurrences.last.endTime);
+    return RecurrenceRule(RecurrenceFrequency.Weekly, interval: 4, endDate: occurrence.timetableOccurrences.last.endTime);
   }
 
   static Event createEvent(
