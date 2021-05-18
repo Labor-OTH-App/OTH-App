@@ -191,11 +191,9 @@ class _BusConnectionOverviewScreenState
                       Flexible(
                         child: Padding(
                           child: Row(children: <Widget>[
-                            Text(
-                              String.fromCharCode(58803),
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                  fontSize: 18, fontFamily: 'MaterialIcons'),
+                            Icon(
+                              Icons.arrow_right_alt,
+                              color: Colors.black38,
                             ),
                             Text(' ' + busLine.to,
                                 style: TextStyle(fontSize: 15),
