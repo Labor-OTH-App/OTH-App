@@ -16,6 +16,8 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:device_calendar/device_calendar.dart';
+import 'package:oth_app/widgets/timetable/dialogs/export_calendar_dialog.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -50,6 +52,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<Subject> _subjects;
   ScrollController _scrollController;
   List<Holiday> _holidays = [];
+  bool calendarSelected = false;
+  DeviceCalendarPlugin _deviceCalendarPlugin;
+  String selectedCalendar = "";
+  String calendarSelectionText = 'Kalender für Stundenplan-Export auswählen.';
 
   @override
   void initState() {
@@ -60,7 +66,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
     _setStartDateOfWeekAndLectures();
     _currentMonth = MONTHS[_startDateOfWeek.month - 1];
   }
-
 
   @override
   void didChangeDependencies() {
@@ -285,6 +290,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           ],
         ),
       ),
+      floatingActionButton: _addSubjectFab(),
     );
   }
 
@@ -294,9 +300,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
       centerTitle: true,
       actions: <Widget>[
         IconButton(
-          icon: const Icon(Icons.add),
-          tooltip: 'Fach hinzufügen',
-          onPressed: _openSubjectOverviewScreen,
+          icon: const Icon(Icons.download_rounded, size: 28),
+          tooltip: 'Stundenplan exportieren',
+          onPressed: () {
+             showExportDialog();
+          },
         ),
       ],
     );
@@ -498,7 +506,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
             staggeredTileBuilder: (int index) {
               if(index > 13 && index < 21) {
                 return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
-
               }
               return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
             },
@@ -727,6 +734,18 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
+  Widget _addSubjectFab() {
+    return FloatingActionButton(
+      onPressed: _openSubjectOverviewScreen,
+      child: Icon(
+        Icons.add,
+        color: Colors.white,
+      ),
+      backgroundColor: Theme.of(context).primaryColor,
+      tooltip: "Neues Fach anlegen",
+    );
+  }
+
   Widget _getEmptyTimeSlot(DateTime timeSlotStartDate) {
     return InkWell(
       onTap:() => _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
@@ -735,6 +754,15 @@ class _TimetableScreenState extends State<TimetableScreen> {
         // in DateTime Monday == 1, in our implementation Monday == 0
         color: _getTimeSlotColor(timeSlotStartDate.weekday - 1),
       ),
+    );
+  }
+
+  void showExportDialog() async {
+    await showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return ExportCalendarDialog();
+        }
     );
   }
 }
