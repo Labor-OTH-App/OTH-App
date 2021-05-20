@@ -132,7 +132,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   Widget _getLoadedContent() {
     return Padding(
-      padding: const EdgeInsets.only(top: 130.0, left: 12.0, right: 12.0),
+      padding: const EdgeInsets.only(top: 126.0, left: 12.0, right: 12.0),
       child: Container(
       decoration: BoxDecoration(
         boxShadow: [
@@ -144,19 +144,22 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         ],
       ),
       child:Card(
-        elevation:4,
+          elevation:4,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(8)),
+          ),
           child: Column(
             children: <Widget>[
               Padding(
-                padding: const EdgeInsets.only(top: 10.0),
+                padding: const EdgeInsets.only(top: 15.0),
                 child: Column(
                     children: <Widget>[
-                      _buildText("Zeitraum: __ bis __"),
+                      _buildText("Zeitraum: 02. Mai bis 16. Mai"),
                       _buildText("Briefwahlen"),
                       _buildDivider(),
                       Row(
                           children: <Widget>[
-                            _buildText("Verfügbare Stimmen:", const EdgeInsets.only(bottom: 5.0, left: 30.0),),
+                            _buildText("Verfügbare Stimmen:", const EdgeInsets.only(top: 8.0, bottom: 8.0, left: 30.0),),
                             Expanded(
                                 child: Text("")
                             )
@@ -213,11 +216,11 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
       children: <Widget>[
             Expanded(child: Row(
               children: <Widget>[
-                _buildColumn(electionEntries.entries.map((e) => _buildText(e.value.toString(), const EdgeInsets.only(bottom: 5.0, left: 17.0)),).toList()),
+                _buildColumn(electionEntries.entries.map((e) => _buildText(e.value.toString(), const EdgeInsets.only(bottom: 5.0, left: 10.0)),).toList()),
                 _buildColumn(electionEntries.entries.map((e) => _buildText(" x")).toList()),
                 _buildColumn(electionEntries.entries.map((e) => Container(
-                  padding: const EdgeInsets.only(bottom: 6.0, left: 5.0),
-                  child: ImageIcon(AssetImage("assets/icons/election/check_box.png"), size:15.0)
+                  padding: const EdgeInsets.only(bottom: 5.0, left: 5.0, right: 5.0),
+                  child: ImageIcon(AssetImage("assets/icons/election/vote_checkbox.png"), size:18.0)
                   ))),
                 _buildColumn(electionEntries.entries.map((e) => _buildText(e.key, const EdgeInsets.only(bottom: 5.0, left: 5.0))).toList())
               ],
@@ -229,6 +232,16 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   Widget _buildDivider() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4.0, bottom: 4.0),
+      child: Divider(
+          height: 5,
+          thickness: 3,
+          indent: 8,
+          endIndent: 8,
+          color: Colors.grey
+      )
+    );
     return Divider(
         height: 5,
         thickness: 3,
@@ -307,15 +320,13 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     return Stack(
       children: <Widget>[
         _getLoadedContent(),
-        _buildTitle("Kandidat:innen für die Gremien", 53.0, 20.0, 0.0,
-            Icon(Icons.info,
-                size: 30.0,
-                color:Colors.white),
+        _buildTitle("Kandidat:Innen für die Gremien", 53.0, 20.0, 0.0,
+            ImageIcon(AssetImage("assets/icons/election/candidates.png"), size:27.0, color: Colors.white),
             IconButton(
                 icon:  Icon(Icons.arrow_forward_ios),
                 padding: EdgeInsets.only(top: 2, left:20, bottom: 2),
                 color:Colors.white,
-                tooltip: "Kandidat:innen für die Gremien", //TODO: Tooltip check
+                tooltip: "Kandidat:Innen für die Gremien", //TODO: Tooltip check
                 onPressed: () => {})),
         _buildTitle("Allgemeine Informationen", 45.0, 90.0, 0.0,
             Icon(Icons.info, size: 30.0, color:Colors.white),
