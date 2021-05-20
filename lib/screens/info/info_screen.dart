@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
-import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:package_info/package_info.dart';
 
@@ -46,8 +45,6 @@ class InfoScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                SizedBox(height: 5,),
-                _buildInfosEntry("Nützliche Links", textColor, boxColor, () => Navigator.of(context).pushNamed(UsefulLinksScreen.routeName)),
                 SizedBox(height: 10,),
                 _buildInfosEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
                 SizedBox(height: 10,),
