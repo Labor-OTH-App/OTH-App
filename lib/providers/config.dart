@@ -47,35 +47,34 @@ class Config with ChangeNotifier {
     return false;
   }
 
-  Future<void> storeConfigData() async {
+  Future<void> storeConfigData(String newFaculty) async {
+
+    // Updating selected Faculty
     final prefs = await SharedPreferences.getInstance();
     final configData = json.encode({
-      "selectedFaculty": _selectedFaculty,
+      "selectedFaculty": newFaculty,
     });
     prefs.setString("configData", configData);
+    _selectedFaculty = newFaculty;
+
+    // Updating selectedInFeed of selected Faculty
     List<Faculty> faculties = await FacultyStore.instance.getAll();
     if (faculties.length > 0) {
       for (Faculty f in faculties) {
-        if (f.identifier == _selectedFaculty || _selectedFaculty == "EXT")
+        if (f.identifier == newFaculty || newFaculty == "EXT") {
           f.selectedInFeed = true;
+        }
       }
       await FacultyStore.instance.update(faculties, saveFeedSelection: false);
     } else {
       await FacultyStore.instance.insert([
         Faculty(
-            identifier: _selectedFaculty,
+            identifier: newFaculty,
             selectedInFeed: true,
             name: "",
             feeds: [])
       ]);
     }
-  }
-
-  // Had to use "manual" type of setters/getters here because the dart syntax
-  // caused problems while loading the data onto the screen (I have no idea why)
-  void setSelectedFaculty(String value) {
-    _selectedFaculty = value;
-    notifyListeners();
   }
 
   String getSelectedFaculty() {

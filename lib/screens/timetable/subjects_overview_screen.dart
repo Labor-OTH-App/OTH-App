@@ -29,7 +29,6 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
         padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 0.0),
         child: _buildSubjects(),
       ),
-      floatingActionButton: _getFAB(),
     );
   }
 
@@ -37,6 +36,9 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     return AppBar(
       title: Text('Fächer'),
       centerTitle: true,
+      actions: <Widget>[
+        _getFAB(),
+      ],
     );
   }
 
