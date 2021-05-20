@@ -734,10 +734,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _getEmptyTimeSlot(DateTime timeSlotStartDate) {
   Widget _addSubjectFab() {
     return FloatingActionButton(
-      onPressed: _openAddingSubjectScreen,
+      onPressed: _openSubjectOverviewScreen,
       child: Icon(
         Icons.add,
         color: Colors.white,
@@ -747,7 +746,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _getEmptyTimeslot(int weekday, {bool holiday = false}) {
+  Widget _getEmptyTimeSlot(DateTime timeSlotStartDate) {
     return InkWell(
       onTap:() => _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
       child: Container(
