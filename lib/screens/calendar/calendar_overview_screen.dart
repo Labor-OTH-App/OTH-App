@@ -352,10 +352,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Padding(padding: EdgeInsets.fromLTRB(0, 20, 0, 0)),
-                Text(
+                Padding(
+                    padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+
+                    child: Text(
                     'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
                     textAlign: TextAlign.center
+                    )
                 ),
                 CircleAvatar(
                   radius: 28,
