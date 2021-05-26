@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:oth_app/models/election/election_info.dart';
 
 abstract class ElectionState extends Equatable {
   const ElectionState();
@@ -12,11 +13,12 @@ class ElectionLoading extends ElectionState {}
 
 class ElectionLoaded extends ElectionState {
 
-  final List electionTypes;
+  final ElectionInfo info;
 
-  ElectionLoaded(this.electionTypes);
+  ElectionLoaded(this.info);
 
-  List<Object> get props => [electionTypes];
+  @override
+  List<Object> get props => [info];
 }
 
 class ElectionLoadingError extends ElectionState {}

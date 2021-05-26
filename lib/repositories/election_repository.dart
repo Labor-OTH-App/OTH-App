@@ -1,3 +1,4 @@
+import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/services/election_service.dart';
 
 class ElectionRepository {
@@ -10,7 +11,11 @@ class ElectionRepository {
 
   static final ElectionRepository instance = ElectionRepository._();
 
-  Future<List> fetchElectionTypes() async {
-    return _electionService.fetchElectionTypes();
+  Future<ElectionInfo> fetchElectionInfo() async {
+    return _electionService.fetchElectionInfo();
+  }
+
+  Future<ElectionInfo> fetchElectionInfoLive() async {
+    return _electionService.fetchElectionInfoLive();
   }
 }

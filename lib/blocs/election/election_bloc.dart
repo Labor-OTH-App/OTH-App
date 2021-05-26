@@ -1,5 +1,6 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
 import 'election_event.dart';
@@ -18,12 +19,12 @@ class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
 
   @override
   Stream<ElectionState> mapEventToState(ElectionEvent event) async* {
+    yield ElectionLoading();
     try {
-      yield ElectionLoading();
       if (event is InitElection) {
-        List electionTypes = await _electionRepository.fetchElectionTypes();
-
-        yield ElectionLoaded(electionTypes);
+        //ElectionInfo info = await _electionRepository.fetchElectionInfo();
+        ElectionInfo info = await _electionRepository.fetchElectionInfoLive();
+        yield ElectionLoaded(info);
       }
     }
     catch (error, stacktrace) {

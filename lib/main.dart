@@ -10,6 +10,7 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/screens/Election/election_overview_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
@@ -48,6 +49,7 @@ import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+import 'blocs/election/election_bloc.dart';
 
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -123,6 +125,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
+        BlocProvider<ElectionBloc>(create: (context) => ElectionBloc())
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
@@ -194,6 +197,7 @@ class OthApp extends StatelessWidget {
                 TimetableOccurrenceScreen(),
             InfoScreen.routeName: (ctx) => InfoScreen(),
             UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
+            ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen()
           },
         ),
       ),
