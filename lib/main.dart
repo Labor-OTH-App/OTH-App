@@ -408,7 +408,7 @@ class _HomeScreenState extends State<HomeScreen> {
               String date = formatter.format(electionInfo.electionStart) +
                   " - " +
                   formatter.format(electionInfo.electionEnd);
-              // TODO use heading form ElectionInfo when https://gitlab.oth-regensburg.de/IM/labor_oth-app/oth-app-server/-/issues/72 is done
+              // get year for heading
               String heading = "Hochschulwahlen " +
                   DateFormat("yyyy").format(electionInfo.electionStart);
 
