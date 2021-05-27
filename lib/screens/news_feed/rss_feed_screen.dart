@@ -126,9 +126,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
             children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
-                child: Text(
-                  'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                  textAlign: TextAlign.center,
+                child: Center(
+                  child: Text(
+                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
               CircleAvatar(

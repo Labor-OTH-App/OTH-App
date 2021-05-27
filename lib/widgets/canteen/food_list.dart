@@ -73,7 +73,9 @@ class _FoodListState extends State<FoodList> {
   Widget _getErrorContent() {
     return Padding(
         padding: const EdgeInsets.all(16),
-        child: Text("Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.", textAlign: TextAlign.center,),
+        child: Center(
+          child: Text("Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.", textAlign: TextAlign.center,),
+        ),
     );
   }
 
