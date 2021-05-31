@@ -51,6 +51,12 @@ class APIConfig {
   ///
   static const String OPEN_MENSA_API = "https://openmensa.org/api/v2/canteens";
 
+  ///
+  /// URL for election endpoint
+  ///
+  static const String ELECTION_INFO_API = "/election";
+  static const String ELECTION_CANDIDATES_API = "/candidates";
+
 }
 
 enum ApiMode {

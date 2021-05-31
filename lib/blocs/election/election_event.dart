@@ -7,3 +7,5 @@ abstract class ElectionEvent extends Equatable {
 }
 
 class InitElection extends ElectionEvent {}
+
+class UpdateElection extends ElectionEvent {}

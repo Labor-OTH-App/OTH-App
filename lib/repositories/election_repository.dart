@@ -14,8 +14,4 @@ class ElectionRepository {
   Future<ElectionInfo> fetchElectionInfo() async {
     return _electionService.fetchElectionInfo();
   }
-
-  Future<ElectionInfo> fetchElectionInfoLive() async {
-    return _electionService.fetchElectionInfoLive();
-  }
 }

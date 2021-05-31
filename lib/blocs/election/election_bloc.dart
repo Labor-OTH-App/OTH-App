@@ -1,4 +1,3 @@
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/repositories/election_repository.dart';
@@ -7,7 +6,6 @@ import 'election_event.dart';
 import 'election_state.dart';
 
 class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
-
   ElectionRepository _electionRepository;
 
   ElectionBloc() {
@@ -19,19 +17,25 @@ class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
 
   @override
   Stream<ElectionState> mapEventToState(ElectionEvent event) async* {
-    yield ElectionLoading();
-    try {
-      if (event is InitElection) {
-        //ElectionInfo info = await _electionRepository.fetchElectionInfo();
-        ElectionInfo info = await _electionRepository.fetchElectionInfoLive();
+    if (event is InitElection) {
+      yield ElectionLoading();
+      try {
+        ElectionInfo info = await _electionRepository.fetchElectionInfo();
         yield ElectionLoaded(info);
+      } catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+        yield ElectionLoadingError();
+      }
+    } else if (event is UpdateElection) {
+      try {
+        ElectionInfo info = await _electionRepository.fetchElectionInfo();
+        yield ElectionLoaded(info);
+      } catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+        yield ElectionLoadingError();
       }
     }
-    catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
-      yield ElectionLoadingError();
-    }
   }
-
 }
