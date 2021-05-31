@@ -1,70 +1,70 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/repositories/election_repository.dart';
-import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
+import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+import 'package:oth_app/screens/canteen/canteen_screen.dart';
+import 'package:oth_app/screens/first_config/first_config_screen.dart';
+import 'package:oth_app/screens/info/acknowledgements_screen.dart';
+import 'package:oth_app/screens/info/copyright_screen.dart';
+import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
+import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
+import 'package:oth_app/screens/job_market/job_market_screen.dart';
+import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
+import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
+import 'package:oth_app/screens/settings/notifications_screen.dart';
+import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
-import 'package:oth_app/screens/canteen/canteen_screen.dart';
-import 'package:oth_app/screens/first_config/first_config_screen.dart';
+import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
-import 'package:rxdart/rxdart.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:page_indicator/page_indicator.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
-import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
-import 'package:oth_app/blocs/job_market/job_market_state.dart';
-import 'package:oth_app/providers/config.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
-import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
-import 'package:oth_app/screens/job_market/job_market_screen.dart';
-import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
-import 'package:oth_app/screens/info/feedback_screen.dart';
-import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
-import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
-import 'package:oth_app/screens/info/copyright_screen.dart';
-import 'package:oth_app/screens/info/acknowledgements_screen.dart';
-import 'package:oth_app/screens/settings/notifications_screen.dart';
-import 'package:oth_app/screens/settings/settings_screen.dart';
-import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+import 'package:rxdart/rxdart.dart';
 
 import 'blocs/bus_connection/bus_connection_bloc.dart';
 import 'models/election/election_info.dart';
 
-
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-FlutterLocalNotificationsPlugin();
+    FlutterLocalNotificationsPlugin();
 
 // Streams are created so that app can respond to notification-related events since the plugin is initialised in the `main` function
 final BehaviorSubject<ReceivedNotification> didReceiveLocalNotificationSubject =
-BehaviorSubject<ReceivedNotification>();
+    BehaviorSubject<ReceivedNotification>();
 
 final BehaviorSubject<String> selectNotificationSubject =
-BehaviorSubject<String>();
+    BehaviorSubject<String>();
 
 class ReceivedNotification {
   final int id;
@@ -74,9 +74,9 @@ class ReceivedNotification {
 
   ReceivedNotification(
       {@required this.id,
-        @required this.title,
-        @required this.body,
-        @required this.payload});
+      @required this.title,
+      @required this.body,
+      @required this.payload});
 }
 
 void main() async {
@@ -89,20 +89,20 @@ void main() async {
   var initializationSettingsIOS = IOSInitializationSettings(
       onDidReceiveLocalNotification:
           (int id, String title, String body, String payload) async {
-        didReceiveLocalNotificationSubject.add(ReceivedNotification(
-            id: id, title: title, body: body, payload: payload));
-      });
+    didReceiveLocalNotificationSubject.add(ReceivedNotification(
+        id: id, title: title, body: body, payload: payload));
+  });
 
   // initialize the settings
   var initializationSettings = InitializationSettings(
       initializationSettingsAndroid, initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
-        if (payload != null) {
-          debugPrint('notification payload: ' + payload);
-        }
-        selectNotificationSubject.add(payload);
-      });
+    if (payload != null) {
+      debugPrint('notification payload: ' + payload);
+    }
+    selectNotificationSubject.add(payload);
+  });
 
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
@@ -127,7 +127,8 @@ class OthApp extends StatelessWidget {
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
-        BlocProvider<BusConnectionPlanBloc>(create: (context) => BusConnectionPlanBloc()),
+        BlocProvider<BusConnectionPlanBloc>(
+            create: (context) => BusConnectionPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
       ],
@@ -174,7 +175,8 @@ class OthApp extends StatelessWidget {
           routes: {
             HomeScreen.routeName: (ctx) => HomeScreen(),
             CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
-            BusConnectionOverviewScreen.routeName: (ctx) => BusConnectionOverviewScreen(),
+            BusConnectionOverviewScreen.routeName: (ctx) =>
+                BusConnectionOverviewScreen(),
             CanteenOverviewScreen.routeName: (ctx) => CanteenOverviewScreen(),
             FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
             CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
@@ -216,11 +218,14 @@ class HomeScreen extends StatefulWidget {
   _HomeScreenState createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+PageController controller = PageController(initialPage: 0);
+
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void initState() {
     DataHelper.initBlocs(context);
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     didReceiveLocalNotificationSubject.stream
         .listen((ReceivedNotification receivedNotification) async {
       await showDialog(
@@ -253,16 +258,42 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _buildNotificationBadge(String name)
-  {
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /*
+  Homepage isn't refreshing
+  (needed for election request when error occurred at first time)
+   */
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) async {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        int currentPage = controller.page.toInt();
+        controller = PageController(initialPage: currentPage);
+        setState(() {});
+        break;
+      case AppLifecycleState.detached:
+        break;
+      case AppLifecycleState.inactive:
+        break;
+      case AppLifecycleState.paused:
+        break;
+    }
+  }
+
+  Widget _buildNotificationBadge(String name) {
     bool visible;
-    if(name == 'NEUIGKEITEN' && Provider.of<Config>(context, listen:true).isNotificationNews()){
+    if (name == 'NEUIGKEITEN' &&
+        Provider.of<Config>(context, listen: true).isNotificationNews()) {
       visible = true;
-    }
-    else if(name == 'JOBBÖRSE' && Provider.of<Config>(context, listen:true).isNotificationJobs()){
+    } else if (name == 'JOBBÖRSE' &&
+        Provider.of<Config>(context, listen: true).isNotificationJobs()) {
       visible = true;
-    }
-    else{
+    } else {
       visible = false;
     }
 
@@ -327,15 +358,20 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildNavButton(String iconPath, String text, Function onPressed,
       [String tooltip]) {
+    double homeScreenButtonSize = ((MediaQuery.of(context).size.height -
+            MediaQuery.of(context).padding.top) /
+        7);
 
-    double homeScreenButtonSize = ((MediaQuery.of(context).size.height
-        - MediaQuery.of(context).padding.top) / 7);
+    double homeScreenButtonMargin = (0.088 *
+            (MediaQuery.of(context).size.height -
+                MediaQuery.of(context).padding.top)) -
+        40.023;
 
     if (tooltip == null) {
       tooltip = text;
     }
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 5),
+      margin: EdgeInsets.symmetric(vertical: homeScreenButtonMargin),
       child: Column(
         children: <Widget>[
           Stack(children: <Widget>[
@@ -355,7 +391,7 @@ class _HomeScreenState extends State<HomeScreen> {
               height: homeScreenButtonSize,
               width: homeScreenButtonSize,
               child: IconButton(
-                iconSize: homeScreenButtonSize - (homeScreenButtonSize/2),
+                iconSize: homeScreenButtonSize - (homeScreenButtonSize / 2),
                 color: Theme.of(context).primaryColor,
                 tooltip: tooltip,
                 icon: ImageIcon(AssetImage(iconPath)),
@@ -367,7 +403,8 @@ class _HomeScreenState extends State<HomeScreen> {
           // Aligns the buttons with each other because the text had different lengths
           Container(
             constraints: BoxConstraints(
-            minWidth: (MediaQuery.of(context).size.width/2)-(MediaQuery.of(context).size.width/12),
+              minWidth: (MediaQuery.of(context).size.width / 2) -
+                  (MediaQuery.of(context).size.width / 12),
             ),
           ),
           Semantics(
@@ -497,168 +534,176 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final PageController controller = PageController(initialPage: 0);
     bool showElectionButton = true;
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
       future:
-      Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done)
           return !configResultSnapshot.data
               ? FirstConfigScreen()
               : Scaffold(
-            appBar: AppBar(
-              centerTitle: true,
-              title: Text("OTH APP"),
-              actions: <Widget>[
-                IconButton(
-                  icon: const Icon(Icons.settings),
-                  tooltip: "Einstellungen",
-                  onPressed: () {
-                    Navigator.of(context)
-                        .pushNamed(SettingsScreen.routeName);
-                  },
-                ),
-                IconButton(
-                  icon: const Icon(Icons.info_outline),
-                  tooltip: "Informationen",
-                  onPressed: () {
-                    Navigator.of(context)
-                        .pushNamed(InfoScreen.routeName);
-                  },
-                ),
-
-              ],
-            ),
-            body: PageView(
-              scrollDirection: Axis.horizontal,
-              controller: controller,
-              children: <Widget>[
-                Column(children: <Widget>[
-                  Padding(padding: EdgeInsets.only(top:10)),
-                  Flexible(
-                    fit: FlexFit.tight,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
+                  appBar: AppBar(
+                    centerTitle: true,
+                    title: Text("OTH APP"),
+                    actions: <Widget>[
+                      IconButton(
+                        icon: const Icon(Icons.settings),
+                        tooltip: "Einstellungen",
+                        onPressed: () {
+                          Navigator.of(context)
+                              .pushNamed(SettingsScreen.routeName);
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.info_outline),
+                        tooltip: "Informationen",
+                        onPressed: () {
+                          Navigator.of(context).pushNamed(InfoScreen.routeName);
+                        },
+                      ),
+                    ],
+                  ),
+                  body: PageIndicatorContainer(
+                    child: PageView(
+                      scrollDirection: Axis.horizontal,
+                      controller: controller,
                       children: <Widget>[
-                        Offstage(
-                          offstage: !showElectionButton,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: <Widget>[
-                              _buildElectionButton()
-                            ],
-                          ),
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        Column(
                           children: <Widget>[
-                            _buildNavButton(
-                              "assets/icons/nav_menu/news.png",
-                              "NEUIGKEITEN",
-                                  () => Navigator.pushNamed(
-                                  context, RssFeedScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/graduate_cap.png",
-                              "STUNDENPLAN",
-                                  () => Navigator.pushNamed(context, TimetableScreen.routeName),
+                            Padding(padding: EdgeInsets.only(top: 10)),
+                            Flexible(
+                              fit: FlexFit.tight,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: <Widget>[
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: <Widget>[
+                                      _buildElectionButton(),
+                                      Padding(
+                                          padding: EdgeInsets.only(top: 10)),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: <Widget>[
+                                      _buildNavButton(
+                                        "assets/icons/nav_menu/news.png",
+                                        "NEUIGKEITEN",
+                                        () => Navigator.pushNamed(
+                                            context, RssFeedScreen.routeName),
+                                      ),
+                                      _buildNavButton(
+                                        "assets/icons/nav_menu/graduate_cap.png",
+                                        "STUNDENPLAN",
+                                        () => Navigator.pushNamed(
+                                            context, TimetableScreen.routeName),
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: <Widget>[
+                                      _buildNavButton(
+                                        "assets/icons/nav_menu/calendar.png",
+                                        "KALENDER",
+                                        () => Navigator.pushNamed(context,
+                                            CalendarOverviewScreen.routeName),
+                                      ),
+                                      _buildNavButton(
+                                        "assets/icons/nav_menu/office_desk.png",
+                                        "LERNRAUMSUCHE",
+                                        () => Navigator.pushNamed(context,
+                                            RoomFinderOverviewScreen.routeName),
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: <Widget>[
+                                      _buildNavButton(
+                                        "assets/icons/nav_menu/mensa.png",
+                                        "MENSAPLAN",
+                                        () => Navigator.pushNamed(context,
+                                            CanteenOverviewScreen.routeName),
+                                      ),
+                                      _buildNavButton(
+                                        "assets/icons/nav_menu/work_briefcase.png",
+                                        "JOBBÖRSE",
+                                        () => Navigator.pushNamed(
+                                            context, JobMarketScreen.routeName),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        Column(
                           children: <Widget>[
-                            _buildNavButton(
-                              "assets/icons/nav_menu/calendar.png",
-                              "KALENDER",
-                                  () => Navigator.pushNamed(
-                                  context, CalendarOverviewScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/office_desk.png",
-                              "LERNRAUMSUCHE",
-                                  () => Navigator.pushNamed(context, RoomFinderOverviewScreen.routeName),
+                            Padding(padding: EdgeInsets.only(top: 10)),
+                            Flexible(
+                              flex: 1,
+                              fit: FlexFit.tight,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: <Widget>[
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: <Widget>[_buildElectionButton()],
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: <Widget>[
+                                      _buildNavButton(
+                                        "assets/icons/nav_menu/bus.png",
+                                        "FAHRPLÄNE",
+                                        () => Navigator.pushNamed(
+                                            context,
+                                            BusConnectionOverviewScreen
+                                                .routeName),
+                                      ),
+                                      _buildNavButton(
+                                        "assets/icons/nav_menu/link.png",
+                                        "NÜTZLICHE LINKS",
+                                        () => Navigator.pushNamed(context,
+                                            UsefulLinksScreen.routeName),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: <Widget>[
-                            _buildNavButton(
-                              "assets/icons/nav_menu/mensa.png",
-                              "MENSAPLAN",
-                                  () => Navigator.pushNamed(
-                                  context, CanteenOverviewScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/work_briefcase.png",
-                              "JOBBÖRSE",
-                                  () => Navigator.pushNamed(
-                                  context, JobMarketScreen.routeName),
-                            ),
-                          ],
-                        ),
-/*                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: <Widget>[
-                        _buildNavButton(
-                          "assets/icons/nav_menu/bus.png",
-                          "FAHRPLÄNE",
-                              () => Navigator.pushNamed(
-                              context, BusConnectionOverviewScreen.routeName),
-                        ),
-                      ],
-                    ),*/
                       ],
                     ),
+                    align: IndicatorAlign.bottom,
+                    length: 2,
+                    indicatorSpace: 10.0,
+                    padding: EdgeInsets.fromLTRB(
+                        10,
+                        10,
+                        10,
+                        (((MediaQuery.of(context).size.height -
+                                    MediaQuery.of(context).padding.top) /
+                                50) *
+                            1.1)),
+                    indicatorColor: Colors.grey,
+                    indicatorSelectorColor: Colors.black,
+                    shape: IndicatorShape.circle(size: 12),
                   ),
-                ],
-                ),
-                Column(children: <Widget>[
-                  Padding(padding: EdgeInsets.only(top:10)),
-                  Flexible(
-                    flex: 1,
-                    fit: FlexFit.tight,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: <Widget>[
-                        Offstage(
-                          offstage: !showElectionButton,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: <Widget>[
-                              _buildElectionButton()
-                            ],
-                          ),
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: <Widget>[
-                            _buildNavButton(
-                              "assets/icons/nav_menu/bus.png",
-                              "FAHRPLÄNE",
-                                  () => Navigator.pushNamed(
-                                  context, BusConnectionOverviewScreen.routeName),
-                            ),
-                            _buildNavButton(
-                              "assets/icons/nav_menu/link.png",
-                              "NÜTZLICHE LINKS",
-                                  () => Navigator.pushNamed(
-                                  context, UsefulLinksScreen.routeName),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                ),
-              ],
-            ),
-          );
+                );
         else
           return Scaffold();
       },
