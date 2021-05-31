@@ -88,7 +88,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   @override
   Widget build(BuildContext context) {
-    //_refresh();
     return Scaffold(
       appBar: _appBarView(),
       body: new GestureDetector(
@@ -130,15 +129,17 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     } else if (state is JobMarketLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
-
       if (state.jobItems.length == 0) {
         return _getNoContent();
       }
-
       return _getLoadedContent(state.jobItems);
     } else if (state is JobMarketFailed) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
       return _getErrorContent();
     }
+    _refreshCompleter.complete();
+    _refreshCompleter = Completer();
     return _getErrorContent();
   }
 
@@ -169,11 +170,31 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
-          textAlign: TextAlign.center),
+    return SingleChildScrollView(
+      physics: AlwaysScrollableScrollPhysics(),
+      child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Padding(
+                padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+                child: Center(
+                  child: Text(
+                      'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                      textAlign: TextAlign.center
+                  ),
+                ),
+            ),
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse("0xffcfd1d1")),
+              child:IconButton(
+                icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                tooltip: 'Refresh',
+                onPressed: _refresh,
+              ),
+            )
+          ]
+      ),
     );
   }
 
@@ -212,9 +233,11 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       _selectedFilter = state.selectedFilter;
       return _buildSearchWidget(state.jobFilterOptions, state.selectedFilter);
     } else if (state is MetaDataLoadingError) {
-      return _getErrorContent();
+      return SizedBox.shrink(); // return empty text instead of error content because otherwise the error msg will be displayed twice
     }
-    return _getErrorContent();
+    return SizedBox.shrink(); // return empty text instead of error content because otherwise the error msg will be displayed twice
+
+
   }
 
   Widget _buildSearchWidget(

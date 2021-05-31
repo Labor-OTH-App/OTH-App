@@ -204,7 +204,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "Ups, es ist ein Fehler beim Laden der Jobdetails aufgetreten. Bitte versuche es später erneut.",
+                      "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 18,
