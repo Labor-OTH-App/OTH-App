@@ -12,6 +12,7 @@ import 'package:oth_app/models/calendar/organizer.dart';
 import 'package:share/share.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
+import 'package:html/parser.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 
 class EventDetailScreen extends StatefulWidget {
