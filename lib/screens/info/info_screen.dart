@@ -65,7 +65,7 @@ class InfoScreen extends StatelessWidget {
                         child: Text(
                           snapshot.hasData ? 'Version ${snapshot.data}' : "Loading ...",
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.black38,),
+                          style: TextStyle(fontSize: 16, color: Colors.black38,),
                         ),
                       ),
                     ),
