@@ -385,6 +385,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 MediaQuery.of(context).padding.top)) -
         40.023;
 
+    double homeScreenButtonIconSize = homeScreenButtonSize * 0.65 ;
+
     if (tooltip == null) {
       tooltip = text;
     }
@@ -409,7 +411,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               height: homeScreenButtonSize,
               width: homeScreenButtonSize,
               child: IconButton(
-                iconSize: homeScreenButtonSize - (homeScreenButtonSize / 2),
+                iconSize: homeScreenButtonIconSize,
                 color: Theme.of(context).primaryColor,
                 tooltip: tooltip,
                 icon: ImageIcon(AssetImage(iconPath)),
@@ -585,6 +587,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ),
                   body: PageIndicatorContainer(
                     child: PageView(
+                      allowImplicitScrolling: true,
                       scrollDirection: Axis.horizontal,
                       physics: const CustomPageViewScrollPhysics(),
                       controller: controller,
