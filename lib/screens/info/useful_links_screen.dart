@@ -39,6 +39,10 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung.html',
               Icons.question_answer_outlined),
           buildListTile(
+              'Allgemeine Umfragen an Studierende',
+              'https://elearning.uni-regensburg.de/enrol/index.php?id=32438',
+              Icons.poll_outlined),
+          buildListTile(
               'Alumni',
               'https://his.othr.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
               Icons.school),
@@ -46,6 +50,10 @@ class UsefulLinksScreen extends StatelessWidget {
               'Beratung bei sexueller Belästigung und Diskriminierung',
               'https://www.oth-regensburg.de/studium/service-und-beratung/gender-und-diversity/sexuelle-belaestigung-und-diskriminierung.html#panel-19429-0',
               Icons.group_outlined),
+          buildListTile(
+              'Bibliothek',
+              'https://www.oth-regensburg.de/hochschule/einrichtungen/hochschulbibliothek.html',
+              Icons.library_books),
           buildListTile(
               'Bibliothek Katalog',
               'https://www.regensburger-katalog.de/TouchPoint/start.do?Language=de&View=ubr&Branch=0',
@@ -59,16 +67,26 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://www.oth-regensburg.de/studium/service-und-beratung/familienbuero.html',
               Icons.family_restroom),
           buildListTile(
+              'Gesunde Hochschule',
+              'https://www.oth-regensburg.de/en/our-university/organisation/verwaltung/gesunde-hochschule/gesund-studieren.html#c3509',
+              Icons.local_hospital),
+          buildListTile(
               'Grips',
               'https://elearning.uni-regensburg.de/course/index.php?categoryid=892',
               Icons.view_list),
+          buildListTile(
+              'Hochschulführer für Studierende mit Behinderung/psychischer und chronischer Erkrankung',
+              'https://www.oth-regensburg.de/fileadmin/media/studium/service_und_beratung/chancengleichheit/pdf/2020_10_HS-Fuehrer_Handicap_Langfassung.pdf',
+              Icons.accessible),
           buildListTileForModuleHandBooks(context),
           buildListTile(
               'OTH Portal (HisInOne)',
               'https://hisinone-studium.oth-regensburg.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
               Icons.turned_in_outlined),
           buildListTile(
-              'OTH Shop', 'https://oth-shop.de/', Icons.shopping_cart_sharp),
+              'OTH Shop',
+              'https://oth-shop.de/',
+              Icons.shopping_cart_sharp),
           buildListTile(
               'Prüfungsanmeldung - Noten (QIS)',
               'https://qis.oth-regensburg.de/qisserver/rds?state=user&type=0&topitem=&breadCrumbSource=&topitem=functions',
@@ -97,9 +115,14 @@ class UsefulLinksScreen extends StatelessWidget {
               'Stuv Chat',
               'https://stuv.oth-regensburg.de/stud-chat/channel/welcome',
               Icons.chat_outlined),
-          buildListTile('Virtual Nanny', 'https://virtualnanny.de/home',
+          buildListTile(
+              'Virtual Nanny',
+              'https://virtualnanny.de/home',
               Icons.child_care),
-
+          buildListTile(
+              'Webmail',
+              'https://exchange.hs-regensburg.de/owa/',
+              Icons.email),
         ],
       ),
     );

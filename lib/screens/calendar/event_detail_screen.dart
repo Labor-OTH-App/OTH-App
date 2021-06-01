@@ -245,15 +245,16 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             onPressed: () {
               add2.Add2Calendar.addEvent2Cal(add2.Event(
                   title: widget.event.name,
-                  description: widget.event.description,
+                  description: _parseDescription(widget.event.description),
                   location: widget.event.location,
                   startDate: widget.event.startTime,
                   endDate: widget.event.endTime,
                   allDay: widget.event.isAllDay));
             },
             icon: Icon(
-              Icons.add,
+              Icons.download_rounded,
               color: Colors.white,
+              size: 28,
             ),
           ),
         ],
@@ -392,6 +393,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       ),
     );
   }
+
+  String _parseDescription(String description) {
+    final descriptionParsed = parse(description);
+    final String parsedString = parse(descriptionParsed.body.text).documentElement.text;
+    return parsedString;
+  }
+
 }
 
 class NotificationDialog extends StatefulWidget {
