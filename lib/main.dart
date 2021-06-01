@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
@@ -14,6 +15,7 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
+import 'package:oth_app/screens/election/election_overview_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
@@ -124,6 +126,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<BusConnectionPlanBloc>(create: (context) => BusConnectionPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
+        BlocProvider<ElectionBloc>(create: (context) => ElectionBloc())
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
@@ -196,6 +199,7 @@ class OthApp extends StatelessWidget {
                 TimetableOccurrenceScreen(),
             InfoScreen.routeName: (ctx) => InfoScreen(),
             UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
+            ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen()
           },
         ),
       ),
