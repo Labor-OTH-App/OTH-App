@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
@@ -14,7 +16,10 @@ import 'package:oth_app/services/meta_service.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
 import 'package:oth_app/widgets/timetable/subject_form.dart';
+import 'package:sembast/sembast.dart';
 import 'package:uuid/uuid.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
+
 
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
@@ -151,7 +156,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         return;
       }
 
-      if(_subject.occurrences.length == 0) {
+      if(_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
         _showMissingOccurrenceDialog();
         return;
       }
@@ -174,30 +179,20 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _showMissingOccurrenceDialog() {
-    showDialog(
-      context: context,
-      builder: (BuildContext ctx) {
-        return AlertDialog(
-          title: Text("Vorkommen fehlt"),
-          content: Text("Du musst mindestens eine Vorlesung oder Übung hinzufügen."),
-          actions: [
-            TextButton(
-              child: Text("Ok", style: TextStyle(color: Theme.of(context).primaryColor),),
-              onPressed: () => Navigator.of(context).pop(),
-            )
-          ],
-        );
-      }
-    );
+    _showMissingDialog("Vorkommen fehlt", "Du musst mindestens eine Vorlesung oder Übung hinzufügen.");
   }
 
   void _showMissingInformationDialog() {
+    _showMissingDialog("Fehlende Informationen", "Du musst alle markierten Felder ausfüllen.");
+  }
+
+  void _showMissingDialog(String title, String content) {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
           return AlertDialog(
-            title: Text("Fehlende Informationen"),
-            content: Text("Du musst alle markierten Felder ausfüllen."),
+            title: Text(title),
+            content: Text(content),
             actions: [
               TextButton(
                 child: Text("Ok", style: TextStyle(color: Theme.of(context).primaryColor)),
@@ -210,62 +205,62 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future _saveTimetableOccurrences() async {
+
     Subject originalSubject = await TimetableStore.instance.get(_subject.id);
 
-    List<int> removeIndex = [];
-
-    for(int i = 0; i < _subject.occurrences.length; i++) {
-      if(originalSubject != null) {
-        int storedOccIndex = originalSubject.occurrences.indexWhere((oldOcc) => oldOcc.id == _subject.occurrences[i].id);
-        if (storedOccIndex != -1) {
-          if(_subject.occurrences[i].isDeleted != null && _subject.occurrences[i].isDeleted)
-            removeIndex.add(i);
-          else
-            _updateTimetableOccurrences(originalSubject.occurrences[storedOccIndex], _subject.occurrences[i]);
-          continue;
-        }
-      }
-      await _createTimetableOccurrences(_subject.occurrences[i]);
-    }
-
-    for(int index in removeIndex)
-      _subject.occurrences.removeAt(index);
-  }
-
-  void _updateTimetableOccurrences(Occurrence stored, Occurrence newOcc) {
-    if(_changed) {
-      newOcc.timetableOccurrences = [];
-      for (TimetableOccurrence timetableOcc in stored.timetableOccurrences) {
-        // set new date
-        DateTime startTime = timetableOcc.startTime;
-        DateTime endTime = timetableOcc.endTime;
-        int startDay = startTime.day;
-        if (startTime.weekday != newOcc.startTime.weekday) {
-          if (startTime.weekday < newOcc.startTime.weekday) {
-            startDay += (newOcc.startTime.weekday - startTime.weekday);
-          } else {
-            startDay -= (startTime.weekday - newOcc.startTime.weekday);
+    // Delete notifications
+    if(originalSubject != null) {
+      for (Occurrence occ in _subject.occurrences) {
+        Occurrence origOcc = originalSubject.occurrences.firstWhere((
+            origOcc) => origOcc.id == occ.id);
+        if (origOcc != null && origOcc.reminder)
+          if (occ.reminder || _changed || occ.isDeleted) {
+            for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
+              await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+            }
           }
-        }
-        timetableOcc.startTime = DateTime(
-            startTime.year, startTime.month, startDay,
-            newOcc.startTime.hour, newOcc.startTime.minute);
-        timetableOcc.endTime = DateTime(
-            endTime.year, endTime.month, startDay,
-            newOcc.endTime.hour, newOcc.endTime.minute);
+      }
+    }
 
-        timetableOcc.exercise = newOcc.exercise;
-        timetableOcc.room = newOcc.room;
-        timetableOcc.shortName = _subject.shortName;
-        timetableOcc.name = _subject.name;
-        timetableOcc.professor = _subject.professor;
+    // Remove deleted Occurrences
+    _subject.occurrences = _subject.occurrences.where((occ) => !(occ.isDeleted ?? false)).toList();
 
-        newOcc.timetableOccurrences.add(timetableOcc);
+    // In case of change create/recreate Timetable Occurrences
+    if(_changed) {
+      for (Occurrence occ in _subject.occurrences) {
+        await _createTimetableOccurrences(occ);
       }
     }
   }
 
-  Future _createTimetableOccurrences(Occurrence newOcc) async {
+  Future<void> _createTimetableOccurrences(Occurrence newOcc) async {
+
+    SemesterPeriod currentPeriod = await getCurrentPeriod();
+
+    int repeatingDays = 0;
+
+    switch (newOcc.repetition) {
+      case Repetition.once: repeatingDays = 0; break;
+
+      case Repetition.weekly:
+
+        // Repetition starts at the beginning of the semester
+        int weeksFromSemStartInDays = (-1) * ((newOcc.startTime.difference(currentPeriod.start).inDays~/7)*7);
+        newOcc.startTime = _changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
+        newOcc.endTime = _changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
+
+        repeatingDays = 7; break;
+        break;
+
+      case Repetition.twoWeekly: repeatingDays = 14; break;
+
+      case Repetition.fourWeekly: repeatingDays = 28; break;
+    }
+
+    await addTimetableOccurrences(repeatingDays, newOcc, currentPeriod);
+  }
+
+  Future<SemesterPeriod> getCurrentPeriod() async {
     MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
     List<SemesterPeriod> periods;
     if(state is MetaDataLoaded) {
@@ -275,128 +270,48 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         LoadingIndicator loading = LoadingIndicator(context);
         loading.show(context);
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
-        loading.hide();
-      } catch(error, stacktrace) {
-        print(error);
-        print(stacktrace);
-        // TODO: show snack bar with error
+    loading.hide();
+    } catch(error, stacktrace) {
+      print(error);
+      print(stacktrace);
+      // TODO: show snack bar with error
       }
     }
 
-    SemesterPeriod currentPeriod = periods.firstWhere((period) {
-      return period.start.isBefore(DateTime.now()) && period.end.isAfter(DateTime.now());
-    });
-
-    DateTime semesterStart = currentPeriod.start;
-
-    switch (newOcc.repetition) {
-      case Repetition.once:
-        newOcc.timetableOccurrences = [TimetableOccurrence(
-            id: Uuid().v1(),
-            room: newOcc.room,
-            name: _subject.name,
-            shortName: _subject.shortName,
-            exercise: newOcc.exercise,
-            professor: _subject.professor,
-            startTime: newOcc.startTime,
-            endTime: newOcc.endTime)
-        ];
-        break;
-      case Repetition.weekly:
-        if(newOcc.startTime.weekday > semesterStart.weekday) {
-          newOcc.startTime = DateTime(
-              semesterStart.year, semesterStart.month, semesterStart.day,
-              newOcc.startTime.hour, newOcc.startTime.minute)
-              .add(Duration(days: newOcc.startTime.weekday - semesterStart.weekday));
-          newOcc.endTime = DateTime(
-              semesterStart.year, semesterStart.month, semesterStart.day,
-              newOcc.endTime.hour, newOcc.endTime.minute)
-              .add(Duration(days: newOcc.endTime.weekday - semesterStart.weekday));
-        } else {
-          newOcc.startTime = DateTime(
-              semesterStart.year, semesterStart.month, semesterStart.day,
-              newOcc.startTime.hour, newOcc.startTime.minute)
-              .add(Duration(days: 7 - (semesterStart.weekday - newOcc.startTime.weekday)));
-          newOcc.endTime = DateTime(
-              semesterStart.year, semesterStart.month, semesterStart.day,
-              newOcc.endTime.hour, newOcc.endTime.minute)
-              .add(Duration(days: 7 - (semesterStart.weekday - newOcc.endTime.weekday)));
-        }
-        List<TimetableOccurrence> timetableOccurrences = [];
-        int i = 0;
-        while(_getNewEndTime(newOcc.endTime, i * 7).isBefore(currentPeriod.end)) {
-          DateTime newStartTime = _getNewStartTime(newOcc.startTime, i * 7);
-          DateTime newEndTime = _getNewEndTime(newOcc.endTime, i * 7);
-          timetableOccurrences.add(TimetableOccurrence(
-              id: Uuid().v1(),
-              room: newOcc.room,
-              name: _subject.name,
-              shortName: _subject.shortName,
-              exercise: newOcc.exercise,
-              professor: _subject.professor,
-              startTime: newStartTime,
-              endTime: newEndTime
-          ));
-          i++;
-        }
-        newOcc.timetableOccurrences = timetableOccurrences;
-        break;
-      case Repetition.twoWeekly:
-        List<TimetableOccurrence> timetableOccurrences = [];
-        int i = 0;
-        while(_getNewEndTime(newOcc.endTime, i * 14).isBefore(currentPeriod.end)) {
-          DateTime newStartTime = _getNewStartTime(newOcc.startTime, i * 14);
-          DateTime newEndTime = _getNewEndTime(newOcc.endTime, i * 14);
-          timetableOccurrences.add(TimetableOccurrence(
-              id: Uuid().v1(),
-              room: newOcc.room,
-              name: _subject.name,
-              shortName: _subject.shortName,
-              exercise: newOcc.exercise,
-              professor: _subject.professor,
-              startTime: newStartTime,
-              endTime: newEndTime
-          ));
-          i++;
-        }
-        newOcc.timetableOccurrences = timetableOccurrences;
-        break;
-      case Repetition.monthly:
-        List<TimetableOccurrence> timetableOccurrences = [];
-        int i = 0;
-        while(_getNewEndTime(newOcc.endTime, i * 28).isBefore(currentPeriod.end)) {
-          DateTime newStartTime = _getNewStartTime(newOcc.startTime, i * 28);
-          DateTime newEndTime = _getNewEndTime(newOcc.endTime, i * 28);
-          timetableOccurrences.add(TimetableOccurrence(
-              id: Uuid().v1(),
-              room: newOcc.room,
-              name: _subject.name,
-              shortName: _subject.shortName,
-              exercise: newOcc.exercise,
-              professor: _subject.professor,
-              startTime: newStartTime,
-              endTime: newEndTime
-          ));
-          i++;
-        }
-        newOcc.timetableOccurrences = timetableOccurrences;
-        break;
-    }
+    return periods.firstWhere((period) => period.start.isBefore(DateTime.now()) && period.end.isAfter(DateTime.now()));
   }
 
-  DateTime _getNewStartTime(DateTime occStart, int addedDays) {
-    DateTime newStartTime = occStart.add(Duration(days: addedDays));
-    if(newStartTime.hour != occStart.hour)
-      newStartTime = DateTime(newStartTime.year, newStartTime.month, newStartTime.day, occStart.hour, newStartTime.minute);
-    return newStartTime;
+  Future<void> addTimetableOccurrences(int repeatingDays, Occurrence newOcc, SemesterPeriod currentPeriod) async {
+    newOcc.timetableOccurrences = [];
+    int i = 0;
+    do {
+
+      TimetableOccurrence newTtOcc = TimetableOccurrence(
+          id: Uuid().v1(),
+          room: newOcc.room,
+          name: _subject.name,
+          shortName: _subject.shortName,
+          exercise: newOcc.exercise,
+          professor: _subject.professor,
+          startTime: _changeDaysSecure(newOcc.startTime, i * repeatingDays),
+          endTime: _changeDaysSecure(newOcc.endTime, i * repeatingDays)
+      );
+
+      newOcc.timetableOccurrences.add(newTtOcc);
+      if(newOcc.reminder)
+        await scheduleTimetableOccurrenceNotification(_subject, newTtOcc);
+
+      i++;
+    } while(_changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);
   }
 
-  DateTime _getNewEndTime(DateTime occEnd, int addedDays) {
-    DateTime newEndTime = occEnd.add(Duration(days: addedDays));
-    if(newEndTime.hour != occEnd.hour)
-      newEndTime = DateTime(newEndTime.year, newEndTime.month, newEndTime.day, occEnd.hour, newEndTime.minute);
-    return newEndTime;
+  DateTime _changeDaysSecure(DateTime time, int days) {
+    // Use negative days for subtraction
+    DateTime newTime = time.add(Duration(days: days));
+    // Corrects the twice yearly time change
+    return newTime.add(Duration(hours: (time.hour-newTime.hour)));
   }
+
 
   @override
   Widget build(BuildContext context) {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
@@ -10,6 +11,7 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
@@ -51,10 +53,8 @@ import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 import 'blocs/bus_connection/bus_connection_bloc.dart';
+import 'helpers/notifications_helper.dart';
 
-
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-FlutterLocalNotificationsPlugin();
 
 // Streams are created so that app can respond to notification-related events since the plugin is initialised in the `main` function
 final BehaviorSubject<ReceivedNotification> didReceiveLocalNotificationSubject =
@@ -95,9 +95,6 @@ void main() async {
       initializationSettingsAndroid, initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
-        if (payload != null) {
-          debugPrint('notification payload: ' + payload);
-        }
         selectNotificationSubject.add(payload);
       });
 
@@ -214,12 +211,17 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
+  StreamSubscription<String> _selectListener;
+  StreamSubscription<ReceivedNotification> _didReceiveListener;
+
   @override
   void initState() {
     DataHelper.initBlocs(context);
     super.initState();
-    didReceiveLocalNotificationSubject.stream
+    _didReceiveListener = didReceiveLocalNotificationSubject.stream
         .listen((ReceivedNotification receivedNotification) async {
+
       await showDialog(
         context: context,
         builder: (BuildContext context) => CupertinoAlertDialog(
@@ -235,20 +237,48 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Text('Ok'),
               onPressed: () async {
                 Navigator.of(context, rootNavigator: true).pop();
-                await Navigator.pushNamed(context, EventDetailScreen.routeName,
-                    arguments: Event.fromJson(
-                        json.decode(receivedNotification.payload)));
+                goToScreenAfterNotification(receivedNotification.payload);
               },
             )
           ],
         ),
       );
     });
-    selectNotificationSubject.stream.listen((String payload) async {
-      await Navigator.pushNamed(context, EventDetailScreen.routeName,
-          arguments: Event.fromJson(json.decode(payload)));
+    _selectListener = selectNotificationSubject.stream.listen((String payload) async {
+      goToScreenAfterNotification(payload);
     });
   }
+
+  void goToScreenAfterNotification(String payload) async {
+    if (payload != null && payload != "") {
+      Map<String, dynamic> jsonPayload = json.decode(payload);
+
+
+      if(jsonPayload.containsKey("event")) {
+        print("Received Event Payload.");
+        await Navigator.pushNamed(context, EventDetailScreen.routeName,
+            arguments: Event.fromJson(jsonPayload["event"]));
+
+      } else if (jsonPayload.containsKey("timetableOccurrence") && jsonPayload.containsKey("subject")) {
+        print("Received TimetableOccurrence Payload.");
+        await Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+            arguments: TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
+      } else {
+        print("Unknown payload received:" + payload);
+      }
+    } else {
+      print("No notification payload received.");
+    }
+  }
+
+
+  @override
+  void dispose() {
+    _selectListener.cancel();
+    _didReceiveListener.cancel();
+    super.dispose();
+  }
+
 
   Widget _buildNotificationBadge(String name)
   {

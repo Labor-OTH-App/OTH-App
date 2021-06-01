@@ -11,7 +11,7 @@ class RepetitionSelectionDialog extends StatefulWidget {
 
 class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
 
-  static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "monatlich"];
+  static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "vier-wöchentlich"];
   int _selectedRepetition;
 
   @override
