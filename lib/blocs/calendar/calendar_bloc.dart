@@ -56,6 +56,8 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
+        yield CalendarLoading();
+        yield CalendarLoadingError();
       }
     }
   }

@@ -4,9 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
+import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
+import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
+
 
 class SubjectTile extends StatelessWidget {
   final Subject _subject;
@@ -23,7 +28,8 @@ class SubjectTile extends StatelessWidget {
   SubjectTile(this._subject);
 
   void _editSubject(Subject subject, BuildContext context) {
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName, arguments: subject);
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+        arguments: AddSubjectScreenArguments(subject: subject));
   }
 
   void _deleteSubject(Subject subject, BuildContext context) async {
@@ -34,6 +40,13 @@ class SubjectTile extends StatelessWidget {
             title: "Fach löschen",
             contentText: "Willst du das Fach ${subject.name} wirklich löschen? Es werden dadurch auch alle Vorlesungen/Übungen dieses Faches gelöscht.",
             onDelete: () async {
+              for(Occurrence o in _subject.occurrences) {
+                if (o.reminder) {
+                  for (TimetableOccurrence ttOcc in o.timetableOccurrences) {
+                    await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+                  }
+                }
+              }
               await TimetableStore.instance.delete(subject);
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
               Navigator.of(context).pop();

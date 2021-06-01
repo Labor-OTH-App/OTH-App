@@ -20,8 +20,9 @@ class OccurrenceForm extends StatefulWidget {
   final Function(Occurrence, bool) onDeleted;
   final Function onAdded;
   final bool last;
+  final DateTime timeSlotStartDate;
 
-  OccurrenceForm({this.occurrence, this.onSaved, this.onChanged, this.onDeleted, this.onAdded, this.last});
+  OccurrenceForm({this.occurrence, this.onSaved, this.onChanged, this.onDeleted, this.onAdded, this.last, this.timeSlotStartDate});
 
   @override
   _OccurrenceFormState createState() => _OccurrenceFormState();
@@ -30,7 +31,7 @@ class OccurrenceForm extends StatefulWidget {
 class _OccurrenceFormState extends State<OccurrenceForm> {
 
   static const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "monatlich"];
+  static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "vier-wöchentlich"];
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
   static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
   static const DROPDOWN_COLOR = Color.fromRGBO(51, 51, 51, 1);
@@ -44,6 +45,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   TextEditingController _startTimeController;
   TextEditingController _endTimeController;
   bool _exerciseValue;
+  bool _reminderValue;
   bool _occurrenceDeleted = false;
   bool _error = false;
   DateTime _startTime;
@@ -55,20 +57,27 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   void initState() {
     super.initState();
     _occurrence = widget.occurrence ?? Occurrence(id: Uuid().v1());
+    // pre fill values for start and end time if available
+      if(widget.timeSlotStartDate != null){
+        _occurrence.startTime = widget.timeSlotStartDate;
+        _occurrence.endTime = widget.timeSlotStartDate.add(Duration(minutes: 90));
+      }
+
     _repetitionController = TextEditingController(text: _newOccurrence() ? null : REPETITION[RepetitionEnumMap[_occurrence.repetition]]);
     _repetitionController.addListener(() => widget.onChanged(""));
     if(_repetitionController.value.text == REPETITION[1])
-      _dayController = TextEditingController(text: _newOccurrence() ? null : DAYS[_occurrence.startTime.weekday - 1]);
+      _dayController = TextEditingController(text: _occurrence.startTime == null ? null : DAYS[_occurrence.startTime.weekday - 1]);
     else
-      _dayController = TextEditingController(text: _newOccurrence() ? null : DateFormat.MMMEd("de_DE").format(_occurrence.startTime));
+      _dayController = TextEditingController(text: _occurrence.startTime == null ? null : DateFormat.MMMEd("de_DE").format(_occurrence.startTime));
     _dayController.addListener(() => widget.onChanged(""));
     _startTime = _occurrence.startTime;
     _endTime = _occurrence.endTime;
-    _startTimeController = TextEditingController(text: _newOccurrence() ? null : DateFormat("HH:mm").format(_startTime));
+    _startTimeController = TextEditingController(text: _occurrence.startTime == null ? null : DateFormat("HH:mm").format(_startTime));
     _startTimeController.addListener(() => widget.onChanged(""));
-    _endTimeController = TextEditingController(text: _newOccurrence() ? null : DateFormat("HH:mm").format(_endTime));
+    _endTimeController = TextEditingController(text: _occurrence.endTime == null ? null : DateFormat("HH:mm").format(_endTime));
     _endTimeController.addListener(() => widget.onChanged(""));
     _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
+    _reminderValue = _newOccurrence() ? false : _occurrence.reminder ?? false;
     _roomController = TextEditingController(text: _newOccurrence() ? null : _occurrence.room);
   }
 
@@ -82,7 +91,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return rooms;
   }
 
-  InputDecoration _getInputDecoration(String hintText, {bool dropdown = false}) {
+  InputDecoration _getInputDecoration(String hintText, {bool dropdown = false, bool ignoreError = false}) {
+    // makes it possible to ignore error, so color is not changed to red
+    bool error = _error;
+    if (ignoreError) error = false;
+
     return InputDecoration(
       hintText: hintText,
       errorMaxLines: 1,
@@ -90,7 +103,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: dropdown ? const EdgeInsets.only(left: 4.0, top: 23, bottom: 6.0) : const EdgeInsets.only(left: 4.0, top: 0),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: _error ? Colors.red.shade700 : TEXT_COLOR),
+      hintStyle: TextStyle(color: error ? Colors.red.shade700 : TEXT_COLOR),
       suffixIcon: dropdown ? Padding(
         padding: const EdgeInsets.only(top: 10.0),
         child: Icon(Icons.keyboard_arrow_down, size: DROPDOWN_ICON_SIZE, color: DROPDOWN_COLOR, semanticLabel: "Ausklappen",),
@@ -140,7 +153,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   String _validateStartTime(String _) {
-    if(_startTime == null || _startTime.isBefore(DateTime(_startTime.year, _startTime.month, _startTime.day, 8, 15)) || _startTime.isAfter(DateTime(_startTime.year, _startTime.month, _startTime.day, 18, 45))) {
+    if(_startTime == null || _startTime.isBefore(DateTime(_startTime.year, _startTime.month, _startTime.day, 8, 15)) || _startTime.isAfter(DateTime(_startTime.year, _startTime.month, _startTime.day, 19, 00))) {
       setState(() {
         _error = true;
       });
@@ -155,7 +168,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   String _validateEndTime(String _) {
-    if(_endTime == null || _endTime.isBefore(DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45)) || _endTime.isAfter(DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 15))) {
+    if(_endTime == null || _endTime.isBefore(DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45)) || _endTime.isAfter(DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 30))) {
       setState(() {
         _error = true;
       });
@@ -197,6 +210,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     int rep = REPETITION.indexWhere((r) => r == repetition);
     _occurrence.repetition = Occurrence.enumDecode(RepetitionEnumMap, rep);
     _occurrence.exercise = _exerciseValue;
+    _occurrence.reminder = _reminderValue;
     widget.onSaved(_occurrence, _occurrenceDeleted);
   }
 
@@ -275,7 +289,21 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       String repetition = _repetitionController.value.text;
       if(repetition != REPETITION[1] && DAYS.contains(_dayController.value.text)) {
         _dayController.clear();
-      } else if(repetition == REPETITION[1] && !(DAYS.contains(_dayController.value.text))){
+      }
+      else if(repetition == REPETITION[1] && !(DAYS.contains(_dayController.value.text))){
+        // prevents substring on empty string
+        if(_dayController.value.text.length >= 2) {
+          // get day abbreviation e. g. Mo
+          String dayAbbreviation = _dayController.value.text.substring(0, 2);
+          // map day abbreviation to day
+          for (String day in DAYS) {
+            if (day.contains(dayAbbreviation)) {
+              _dayController.text = day;
+              break;
+            }
+          }
+        }
+        if(!(DAYS.contains(_dayController.value.text)))
         _dayController.clear();
       }
     });
@@ -325,6 +353,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               _getOccurrenceTitle(),
               _getRepetitionField(),
               _getDayAndType(),
+              _getReminder(),
               _getTimesAndRoom(),
               widget.last ? SizedBox(height: 22,) : Container(),
             ],
@@ -348,7 +377,26 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _getDayField(),
-          _getTypeSwitch()
+          _getSwitch("VL", "ÜB", _exerciseValue, (nV) => _exerciseValue = nV)
+        ],
+      ),
+    );
+  }
+
+  Widget _getReminder() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Container(
+            width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
+            child: Text(
+              "Erinnerung (-15 Min)",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+            ),
+          ),
+          _getSwitch("aus", "an", _reminderValue, (nV) => _reminderValue = nV)
         ],
       ),
     );
@@ -394,28 +442,28 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
   }
 
-  Widget _getTypeSwitch() {
+  Widget _getSwitch(String option1, String option2, bool value, ValueChanged<bool> updateValue) {
     return Container(
       width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text("VL", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.normal : FontWeight.bold),),
+          Text(option1, style: TextStyle(fontWeight: value ? FontWeight.normal : FontWeight.bold),),
           Transform.scale(scale: 1.2,
             child: new Switch(
               activeTrackColor: Colors.white,
               inactiveTrackColor: Colors.white,
               activeColor: Theme.of(context).primaryColor,
               inactiveThumbColor: Theme.of(context).primaryColor,
-              value: _exerciseValue,
+              value: value,
               onChanged: (newValue) {
                 widget.onChanged("");
                 setState(() {
-                  _exerciseValue = newValue;
+                  updateValue(newValue);
                 });
               },
             ),),
-          Text("ÜB", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.bold : FontWeight.normal),),
+          Text(option2, style: TextStyle(fontWeight: value ? FontWeight.bold : FontWeight.normal),),
         ],
       ),
     );
@@ -476,7 +524,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         },
         controller: _roomController,
       ),
-      validator: _occurrenceDeleted ? _validateNull : _validateRoom,
       onSaved: _occurrenceDeleted ? null : _saveRoom,
     );
   }
@@ -494,9 +541,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   Widget _buildDefaultTextFormField() {
     return TextFormField(
-      decoration: _getInputDecoration("Raum"),
+      // ignoreError so room field is not drawn in red
+      decoration: _getInputDecoration("Raum", ignoreError: true),
       initialValue: _newOccurrence() ? null : _occurrence.room,
-      validator: _occurrenceDeleted ? _validateNull : _validateRoom,
       onChanged: widget.onChanged,
       onSaved: _occurrenceDeleted ? null : _saveRoom,
     );

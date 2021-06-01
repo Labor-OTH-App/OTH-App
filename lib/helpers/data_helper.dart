@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
+import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
@@ -38,6 +40,7 @@ class DataHelper {
     _initJobMarket(context);
     _initCanteenPlan(context);
     _initLectureBloc(context);
+    _initBusConnectionPlan(context);
     _initElection(context);
     loadSelectedFacultyDetails(context);
   }
@@ -76,6 +79,10 @@ class DataHelper {
 
   static void _initLectureBloc(BuildContext context) {
     BlocProvider.of<LectureBloc>(context).add(InitLecture());
+  }
+
+  static void _initBusConnectionPlan(BuildContext context) {
+    BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
   }
 
   static void _initElection(BuildContext context) {

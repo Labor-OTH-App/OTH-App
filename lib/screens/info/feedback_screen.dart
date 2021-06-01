@@ -265,7 +265,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             title: Text("Maximale Anzahl an Bilder bereits erreicht!"),
             //content: Text(message),
             actions: <Widget>[
-              FlatButton(
+              TextButton(
                 child: Text(
                   'Ok',
                   style: TextStyle(color: Theme.of(context).primaryColor),
@@ -287,7 +287,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             return AlertDialog(title: Text("Hier noch kein Bild hochgeladen!"),
                 //content: Text(message),
                 actions: <Widget>[
-                  FlatButton(
+                  TextButton(
                     child: Text(
                       'Ok',
                       style: TextStyle(color: Theme.of(context).primaryColor),
@@ -302,7 +302,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               title: Text("Dieses Bild wirklich löschen?"),
               //content: Text(message),
               actions: <Widget>[
-                FlatButton(
+                TextButton(
                   child: Text(
                     'Ok',
                     style: TextStyle(color: Theme.of(context).primaryColor),
@@ -313,7 +313,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                     Navigator.of(context, rootNavigator: true).pop();
                   },
                 ),
-                FlatButton(
+                TextButton(
                   child: Text(
                     'Cancel',
                     style: TextStyle(color: Theme.of(context).primaryColor),
@@ -336,7 +336,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             title: Text(text),
             //content: Text(message),
             actions: <Widget>[
-              FlatButton(
+              TextButton(
                 child: Text(
                   'Ok',
                   style: TextStyle(color: Theme.of(context).primaryColor),
@@ -370,7 +370,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         payload["contactAddress"] = _contactAddressController.text;
 
       if (selectedImages.length > 0) {
-        var imgArray = new List(selectedImages.length);
+        var imgArray = new List.filled(selectedImages.length, "", growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
           imgArray[iImg] = "data:image/png;base64," + base64Encode(selectedImages.elementAt(iImg));
         }

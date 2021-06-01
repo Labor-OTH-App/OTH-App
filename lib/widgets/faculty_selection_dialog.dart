@@ -39,7 +39,7 @@ class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
       content: FacultySelection(newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
       actions: <Widget>[
         Consumer<Config>(
-          builder: (ctx, config, _) => FlatButton(
+          builder: (ctx, config, _) => TextButton(
             child: Text("Ok"),
             onPressed: () async {
               await config.storeConfigData(_newFaculty);

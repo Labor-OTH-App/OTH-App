@@ -25,10 +25,10 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
 
     _selectedJobFilter = new JobFilter(
         jobTitle: "",
-        jobTypes: new List<JobType>(),
+        jobTypes: List<JobType>.empty(growable: true),
         faculty: null,
         country: "",
-        industries: new List<JobIndustry>());
+        industries: List<JobIndustry>.empty(growable: true));
   }
 
   @override
@@ -51,6 +51,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
+      yield MetaDataLoading();
       yield MetaDataLoadingError();
     }
   }

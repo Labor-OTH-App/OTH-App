@@ -29,11 +29,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   bool _isEndTimeSelected = false;
   String dropDownRoomTypeValue;
   String dropDownEquipmentValue;
-  List<MultiSelectDialogItem<int>> multiItem = List();
+  List<MultiSelectDialogItem<int>> multiItem = List.empty(growable: true);
   Set<int> multiSelectedEqKey = Set();
-  List<Equipment> multiSelectedEqValues = new List();
+  List<Equipment> multiSelectedEqValues = new List.empty(growable: true);
   Set<int> multiSelectedRoomTypeKey = Set();
-  List<String> multiSelectedRoomTypeValues = new List();
+  List<String> multiSelectedRoomTypeValues = new List.empty(growable: true);
   MediaQueryData queryData;
 
   String buildingLetter;
@@ -246,7 +246,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   List<String> getMultiSelectRTValueFromKey(Set selection, List<dynamic> multiItems) {
-    List<String> selectedMultiList = new List();
+    List<String> selectedMultiList = new List.empty(growable: true);
     if (selection != null) {
       for (int x in selection.toList()) {
         selectedMultiList.add(multiItems[x].toString());
@@ -256,7 +256,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   List<Equipment> getMultiSelectEqValueFromKey(Set selection, List<Equipment> eq){
-    List<Equipment> selectedMultiList = new List();
+    List<Equipment> selectedMultiList = new List.empty(growable: true);
     if (selection != null) {
       for (int x in selection.toList()) {
         selectedMultiList.add(eq[x]);
@@ -449,7 +449,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 child: Text("Bitte wähle eine Zeit zwischen 8 und 20 Uhr!"),
               ),
               actions: [
-              FlatButton(
+                TextButton(
                 child: Text("OK", style: TextStyle(fontSize: 15 , color: Colors.black87),),
                 onPressed: () => Navigator.of(context).pop(),
               ),
@@ -502,11 +502,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       _isStartTimeSelected = false;
       selectedEndTime = TimeOfDay.now();
       _isEndTimeSelected = false;
-      multiSelectedEqValues = new List();
-      multiSelectedRoomTypeValues = new List();
+      multiSelectedEqValues = new List.empty(growable: true);
+      multiSelectedRoomTypeValues = new List.empty(growable: true);
       dropDownRoomTypeValue = null;
       dropDownEquipmentValue = null;
-      multiItem = List();
+      multiItem = List.empty(growable: true);
       multiSelectedEqKey = Set();
       multiSelectedRoomTypeKey = Set();
     });

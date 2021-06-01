@@ -1,18 +1,24 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
+import 'package:add_2_calendar/add_2_calendar.dart' as add2calendarsimple;
+import 'package:add_to_calendar/add_to_calendar.dart' as add2calendar;
+
 
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';
@@ -35,6 +41,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   TimetableOccurrence _timetableOccurrence;
   Subject _subject;
+  Occurrence _occurrence;
   bool _editMode = false;
   TextEditingController _professorController = TextEditingController();
   TextEditingController _dateController = TextEditingController();
@@ -45,9 +52,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   DateTime _newEndDate;
 
   void _getRouteArguments(BuildContext context) {
-    Map<String, dynamic> arguments = ModalRoute.of(context).settings.arguments;
-    _timetableOccurrence = arguments["timetableOccurrence"];
-    _subject = arguments["subject"];
+    TimetableOccurrenceScreenArguments arguments = ModalRoute.of(context).settings.arguments;
+    _timetableOccurrence = arguments.timetableOccurrence;
+    _subject = arguments.subject;
+    _occurrence = _subject.occurrences.firstWhere((occ) =>
+        occ.timetableOccurrences.any((ttOcc) => ttOcc.id==_timetableOccurrence.id));
     _professorController.text = _timetableOccurrence.professor;
     _dateController.text = DateHelper.getFormattedDateSpan(_timetableOccurrence.startTime, _timetableOccurrence.endTime);
     _roomController.text = _timetableOccurrence.room;
@@ -85,9 +94,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             title: "Serienelement löschen",
             contentText: "Willst du das Serienelement wirklich löschen?",
             onDelete: () async {
-              for(Occurrence o in _subject.occurrences) {
-                o.timetableOccurrences.removeWhere((element) => element.id == _timetableOccurrence.id);
-              }
+              if(_occurrence.reminder)
+                await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
+              _occurrence.timetableOccurrences.removeWhere((element) => element.id == _timetableOccurrence.id);
+
               await TimetableStore.instance.update(_subject);
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
               Navigator.of(context).popUntil(ModalRoute.withName(TimetableScreen.routeName));
@@ -134,6 +144,54 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     }
   }
 
+  void _exportTimetableOccurrence() {
+    String exerciseOrLecture;
+    _timetableOccurrence.exercise ? exerciseOrLecture = "Übung" : exerciseOrLecture = "Vorlesung";
+    add2calendarsimple.Add2Calendar.addEvent2Cal(add2calendarsimple.Event(
+      title: _timetableOccurrence.shortName,
+      description: _timetableOccurrence.name + "\n\n" + exerciseOrLecture + "\n\n" + _timetableOccurrence.eventNote + "\n\n" + _subject.generalNote,
+      location: _timetableOccurrence.room,
+      startDate: _timetableOccurrence.startTime,
+      endDate: _timetableOccurrence.endTime,
+      allDay: false,
+    ));
+  }
+
+  void _exportRecurringTimetableOccurrence() {
+    Repetition rep;
+    int frequency;
+    add2calendar.FrequencyType type;
+    String exerciseOrLecture;
+    _timetableOccurrence.exercise ? exerciseOrLecture = "Übung" : exerciseOrLecture = "Vorlesung";
+
+    _subject.occurrences.forEach((element) {
+      rep = element.repetition;
+      if ("Repetition.weekly" == rep.toString()) {
+        type = add2calendar.FrequencyType.WEEKLY;
+        frequency = 1;
+      }
+      else if ("Repetition.twoWeekly" == rep.toString()) {
+        type = add2calendar.FrequencyType.WEEKLY;
+        frequency = 2;
+      }
+      else if ("Repetition.monthly" == rep.toString()) {
+        type = add2calendar.FrequencyType.MONTHLY;
+        frequency = 1;
+      }
+
+      add2calendar.AddToCalendar.addToCalendar(
+        title: _timetableOccurrence.shortName,
+        startTime: _timetableOccurrence.startTime,
+        endTime: _timetableOccurrence.endTime,
+        location: _timetableOccurrence.room,
+        description: _timetableOccurrence.name + "\n\n" + exerciseOrLecture + "\n\n" + _timetableOccurrence.eventNote + "\n\n" + _subject.generalNote,
+        isAllDay: false,
+        frequency: frequency,
+        frequencyType: type,
+      );
+    });
+  }
+
   void _saveTimetableOccurrence() async {
     setState(() {
       _timetableOccurrence.professor = _professorController.text;
@@ -147,6 +205,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       _editMode = false;
     });
     await TimetableStore.instance.update(_subject);
+    if(_occurrence.reminder){
+      await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
+      await scheduleTimetableOccurrenceNotification(_subject, _timetableOccurrence);
+    }
     BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
   }
 
@@ -429,9 +491,29 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
+          _editMode ? SizedBox.shrink() : _getExportButton(),
           _getDeleteButton(),
           _getEditButton()
         ],
+      ),
+    );
+  }
+
+  Widget _getExportButton() {
+    return Container(
+      child: Container(
+        height: BUTTON_DIAMETER,
+        width: BUTTON_DIAMETER,
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
+            color: LIGHTER_COLOR
+        ),
+        child: IconButton(
+          onPressed: ("Repetition.once" ==_subject.occurrences[0].repetition.toString()) ? _exportTimetableOccurrence : _exportRecurringTimetableOccurrence,
+          color: LIGHTER_COLOR,
+          icon: Icon(Icons.download_rounded, color: Theme.of(context).primaryColor),
+          tooltip: "Ereignis exportieren",
+        ),
       ),
     );
   }
