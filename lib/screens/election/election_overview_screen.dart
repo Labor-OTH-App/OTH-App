@@ -97,7 +97,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                   child: Text(text,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 16,
                           color: Colors.white,
                           fontWeight: FontWeight.normal,
                           letterSpacing: 1.2)),
@@ -305,7 +305,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     // Text used in Allgemeine Informationen
     return Padding(
         padding: padding != null ? padding : const EdgeInsets.only(bottom: 5.0),
-        child: Text(text));
+        child: Text(text,
+            style: TextStyle(
+                fontSize: 15
+            )));
   }
 
   /**
@@ -349,13 +352,12 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         style: TextStyle(
                             color: Colors.white,
                             letterSpacing: 1.0,
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.normal),
                       ),
                     ),
                     IconButton(
                         icon: Icon(Icons.arrow_forward_ios),
-                        //padding: EdgeInsets.only(top: 2, left:20, bottom: 2),
                         padding: EdgeInsets.only(left: 20),
                         color: Colors.white,
                         tooltip: buttonText,
@@ -387,7 +389,6 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     return Stack(
       children: <Widget>[
         _buildBody(),
-        //_getLoadedContent(new ElectionInfo(DateTime.now(), DateTime.now())),
         _buildHeaderBox(
             "Kandidat:Innen für die Gremien",
             53.0,
