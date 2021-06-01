@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/election/candidate_bloc.dart';
+import 'package:oth_app/blocs/election/candidate_state.dart';
+import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
+import 'package:oth_app/widgets/election/candidate_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class CandidateFavoritesScreen extends StatefulWidget {
@@ -45,14 +48,8 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
             width: MediaQuery.of(context).size.width,
             child: Column(
               children: <Widget>[
-                Container(
-                  child: _jobMarketSearchWidget(),
-                ),
                 Expanded(
-                  child: new RefreshIndicator(
-                    color: Theme.of(context).primaryColor,
-                    //   child: _jobItemsListView(),
-                  ),
+                    child: _favoriteCandidatesListView(),
                 ),
               ],
             ),
@@ -67,12 +64,52 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
     centerTitle: true,
     actions: <Widget>[
       IconButton(
-        icon: const Icon(Icons.bookmark),
+        icon: const Icon(Icons.delete),
         onPressed: () => Navigator.pushNamed(
             context, JobMarketFavoritesScreen.routeName), // TODO CANDIDATEFAVORITESCREEN
       )
     ],
   );
+
+  Widget _favoriteCandidatesListView() {
+    return BlocConsumer(
+      bloc: BlocProvider.of<CandidateBloc>(context),
+      listener: buildUiOnState,
+      builder: buildUiOnState,
+    );
+  }
+
+  Widget buildUiOnState(BuildContext context, CandidateState state) {
+    if (state is CandidateUninitialized || state is CandidateLoading) {
+      return _getLoadingContent();
+    }
+    if (state is CandidateLoaded) {
+      if (state.candidates.length == 0) {
+        return _getNoContent();
+      }
+      return _getLoadedContent(state.candidates);
+    }
+    return _getErrorContent();
+  }
+
+  Widget _getNoContent() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text(
+        "Keine Kandidat:innen zu Favoriten hinzugefügt.",
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  Widget _getLoadedContent(List<Candidate> favoriteCandidates) {
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: favoriteCandidates.length,
+      itemBuilder: (BuildContext context, int index) =>
+          CandidateWidget(favoriteCandidates[index], false),
+    );
+  }
 
   Widget _getLoadingContent() {
     return Center(
@@ -89,28 +126,6 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
     );
   }
 
-  /**
-  Widget _getLoadedContent(List<JobItem> jobItems) {
-    return ListView.builder(
-      shrinkWrap: true,
-      itemCount: jobItems.length,
-      itemBuilder: (BuildContext context, int index) =>
-          JobItemWidget(jobItems[index], false),
-    );
-  }
-      */
 
-  Widget _jobMarketSearchWidget() {
-    return BlocBuilder(
-      bloc: BlocProvider.of<MetaDataBloc>(context),
-    );
-  }
 
-  /**
-  Widget _buildSearchWidget(
-      JobFilterOptions filterOptions, JobFilter selectedFilter) {
-    return JobMarketSearchWidget(
-        filterOptions: filterOptions, selectedFilter: selectedFilter);
-  }
-      */
 }

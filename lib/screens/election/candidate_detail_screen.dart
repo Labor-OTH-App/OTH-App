@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:oth_app/models/election/candidate.dart';
+import 'package:oth_app/repositories/election_repository.dart';
 import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
@@ -19,9 +21,64 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
     //
   }
 
+  final jobMarketRepo = ElectionRepository.instance;
+
+  Candidate _candidate;
+  Future<Candidate> _candidateFuture;
+
+
   @override
   void initState() {
     super.initState();
+  }
+
+
+  Widget _buildContent() {
+
+
+    return Container(
+      padding: const EdgeInsets.all(8.0),
+      child: Card(
+        elevation: 8.0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(8)),
+        ),
+        child: Container(
+          padding: const EdgeInsets.only(top: 8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Row(
+                children: [Column(
+                      children: [
+                        // Bild
+                      ],
+                ), Column(
+                      // Name und Zeug
+                  children: [
+                    Text(_candidate.firstName + _candidate.lastName),
+                    Text(_candidate.course),
+                    Text("Semester " + _candidate.term.toString()),
+                    Text(_candidate.motto),
+                  ],
+                )],
+              ),
+              Row(
+                children: [ListView(
+                  children: <Widget>[ Text("Wahlziele: \n"),
+
+
+
+
+                  ],
+                ),
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
 
@@ -30,33 +87,34 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
     //_refresh();
     return Scaffold(
       appBar: _appBarView(),
-      body: new GestureDetector(
-        onTap: () {
-          FocusScope.of(context).requestFocus(new FocusNode());
-        },
-        child: SingleChildScrollView(
-          child: Container(
-            // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
-            height: MediaQuery.of(context).size.height -
-                AppBar().preferredSize.height -
-                MediaQuery.of(context).padding.top,
-            width: MediaQuery.of(context).size.width,
-            child: Column(
-              children: <Widget>[
-                Container(
-                 // child
-                ),
-                Expanded(
-                  child: new RefreshIndicator(
-                    color: Theme.of(context).primaryColor,
-                    //   child: _jobItemsListView(),
+    body: Center(
+        child: FutureBuilder(
+          future: this._candidateFuture,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.done) {
+              if (!snapshot.hasError && snapshot.hasData) {
+                _candidate = snapshot.data;
+                return _buildContent();
+              } else
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 18,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+                );
+            } else
+              return LoadingIndicator(context).get();
+          },
+        )),
+
     );
   }
 
@@ -64,11 +122,6 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
     title: Text("KANDIDAT:INNEN"),
     centerTitle: true,
     actions: <Widget>[
-      IconButton(
-        icon: const Icon(Icons.bookmark),
-        onPressed: () => Navigator.pushNamed(
-            context, CandidateFavoritesScreen.routeName),
-      )
     ],
   );
 
@@ -86,30 +139,4 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
           textAlign: TextAlign.center),
     );
   }
-
-  /**
-  Widget _getLoadedContent(List<JobItem> jobItems) {
-    return ListView.builder(
-      shrinkWrap: true,
-      itemCount: jobItems.length,
-      itemBuilder: (BuildContext context, int index) =>
-          JobItemWidget(jobItems[index], false),
-    );
-  } */
-
-  /**
-  Widget _jobMarketSearchWidget() {
-    return BlocBuilder(
-      bloc: BlocProvider.of<MetaDataBloc>(context),
-    );
-  }
-      */
-
-  /**
-  Widget _buildSearchWidget(
-      JobFilterOptions filterOptions, JobFilter selectedFilter) {
-    return JobMarketSearchWidget(
-        filterOptions: filterOptions, selectedFilter: selectedFilter);
-  }
-      */
 }

@@ -54,6 +54,7 @@ import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 import 'blocs/bus_connection/bus_connection_bloc.dart';
+import 'blocs/election/candidate_bloc.dart';
 
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -127,6 +128,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
+        BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()), // TODO
         BlocProvider<BusConnectionPlanBloc>(create: (context) => BusConnectionPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
@@ -494,6 +496,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           "FAHRPLÄNE",
                               () => Navigator.pushNamed(
                               context, BusConnectionOverviewScreen.routeName),
+                        ),
+                        _buildNavButton(
+                          "assets/icons/nav_menu/work_briefcase.png",
+                          "WAHLZEITUNG",
+                              () => Navigator.pushNamed(
+                              context, CandidateOverviewScreen.routeName),
                         ),
                       ],
                     ),
