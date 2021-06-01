@@ -57,10 +57,10 @@ class APIConfig {
   static const String BUS_CONNECTION_API = "https://www.bayern-fahrplan.de/xhr_departures_monitor?limit=40&zope_command=dm_next&nameInfo_dm=";
 
   ///
-  /// URL for election info
+  /// URL for election endpoint
   ///
-  static const String ELECTION_INFO = "/election";
-
+  static const String ELECTION_INFO_API = "/election";
+  static const String ELECTION_CANDIDATES_API = "/candidates";
 }
 
 enum ApiMode {

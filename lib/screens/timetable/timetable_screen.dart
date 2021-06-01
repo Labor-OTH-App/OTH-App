@@ -12,6 +12,7 @@ import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
@@ -189,11 +190,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _openTimetableOccurrenceScreen(Subject subject, TimetableOccurrence timetableOccurrence) async {
-    Map<String, dynamic> arguments = {
-      "timetableOccurrence" : timetableOccurrence,
-      "subject" : subject
-    };
-    Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName, arguments: arguments);
+    Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+        arguments: TimetableOccurrenceScreenArguments(subject, timetableOccurrence));
   }
 
   List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence ) {
