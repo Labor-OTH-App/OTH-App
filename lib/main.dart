@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -77,6 +78,23 @@ class ReceivedNotification {
       @required this.title,
       @required this.body,
       @required this.payload});
+}
+
+class CustomPageViewScrollPhysics extends ScrollPhysics {
+  const CustomPageViewScrollPhysics({ScrollPhysics parent})
+      : super(parent: parent);
+
+  @override
+  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) {
+    return CustomPageViewScrollPhysics(parent: buildParent(ancestor));
+  }
+
+  @override
+  SpringDescription get spring => const SpringDescription(
+    mass: 80,
+    stiffness: 100,
+    damping: 1,
+  );
 }
 
 void main() async {
@@ -568,6 +586,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   body: PageIndicatorContainer(
                     child: PageView(
                       scrollDirection: Axis.horizontal,
+                      physics: const CustomPageViewScrollPhysics(),
                       controller: controller,
                       children: <Widget>[
                         Column(
