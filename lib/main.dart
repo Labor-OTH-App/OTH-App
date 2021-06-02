@@ -514,21 +514,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   void scheduleNotifications(DateTime start, DateTime end, DateTime now) {
-    int startTimeInHours = 8;
-    DateTime notificationTime = DateTime(start.year, start.month, start.day, startTimeInHours);
-    while(notificationTime.isBefore(end)) {
-      if(now.isBefore(notificationTime)) {
-        flutterLocalNotificationsPlugin.schedule(
-          notificationTime.hashCode,
-          "Es finden gerade Wahlen an der OTH statt",
-          "Genauere Infos dazu findest du in der App",
-          notificationTime,
-          platformChannelSpecifics,
-          androidAllowWhileIdle: true,
-          payload: json.encode({ "elections": null })
-        );
+    try {
+      int startTimeInHours = 8;
+      DateTime notificationTime = DateTime(
+          start.year, start.month, start.day, startTimeInHours);
+      while (notificationTime.isBefore(end)) {
+        if (now.isBefore(notificationTime)) {
+          flutterLocalNotificationsPlugin.schedule(
+              notificationTime.hashCode,
+              "Es finden gerade Wahlen an der OTH statt",
+              "Genauere Infos dazu findest du in der App",
+              notificationTime,
+              platformChannelSpecifics,
+              androidAllowWhileIdle: true,
+              payload: json.encode({ "elections": null})
+          );
+        }
+        notificationTime = notificationTime.add(Duration(days: 1));
       }
-      notificationTime = notificationTime.add(Duration(days: 1));
+    } catch (error) {
+      print("An error occurred while scheduling election notifications:"+ error.toString());
     }
   }
 
