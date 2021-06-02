@@ -547,9 +547,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       height: containerHeight * 2,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(5),
-                        color: Theme
-                            .of(context)
-                            .accentColor,
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black26,
@@ -562,59 +559,45 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           maxHeight: maxHeight, maxWidth: maxWidth),
                       margin: EdgeInsets.only(
                           left: marginLeftRight, right: marginLeftRight),
-                      child: ElevatedButton(
-                        style: ButtonStyle(
-                          padding: MaterialStateProperty.all<EdgeInsets>(
-                              EdgeInsets.all(0)),
-                          backgroundColor:
-                              // if the button is focused set focus color, otherwise use the default color
-                              MaterialStateProperty.resolveWith<Color>(
-                            (Set<MaterialState> states) {
-                              if (states.contains(MaterialState.focused))
-                                return Theme.of(context).focusColor;
-                              return Theme.of(context).accentColor;
-                            },
-                          ),
-                        ),
-                        onPressed: () => Navigator.of(context)
-                            .pushNamed(ElectionOverviewScreen.routeName),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                                color: Theme.of(context).primaryColor,
+                      child: Semantics(
+                        child: MaterialButton(
+                          padding: EdgeInsets.all(0),
+                          minWidth: double.infinity,
+                          color: Theme.of(context).accentColor,
+                          onPressed: () => Navigator.of(context)
+                              .pushNamed(ElectionOverviewScreen.routeName),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                                height: containerHeight,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    ImageIcon(
+                                      AssetImage(
+                                          "assets/icons/election/dropping-vote-in-box.png"),
+                                      size: 30,
+                                      color: Theme.of(context).accentColor,
+                                    ),
+                                    Text(heading,
+                                        style: TextStyle(
+                                            color:
+                                                Theme.of(context).accentColor,
+                                            fontSize: 18)),
+                                    Icon(Icons.arrow_forward_ios,
+                                        color: Theme.of(context).accentColor,
+                                        size: 24)
+                                  ],
+                                ),
                               ),
-                              height: containerHeight,
-                              child: Row(
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceAround,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  ImageIcon(
-                                    AssetImage(
-                                        "assets/icons/election/dropping-vote-in-box.png"),
-                                    size: 30,
-                                    color: Theme
-                                        .of(context)
-                                        .accentColor,
-                                  ),
-                                  Text(heading,
-                                      style: TextStyle(
-                                          color: Theme
-                                              .of(context)
-                                              .accentColor,
-                                          fontSize: 18)),
-                                  Icon(Icons.arrow_forward_ios,
-                                      color: Theme
-                                          .of(context)
-                                          .accentColor,
-                                      size: 24)
-                                ],
-                              ),
-                            ),
-                            Container(
+                              Container(
                                 height: containerHeight,
                                 child: Center(
                                   child: Text(
@@ -623,11 +606,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                     style: TextStyle(
                                         fontSize: 16, color: Colors.black),
                                   ),
-                                ))
-                          ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    )
+                    ),
                   ]);
             } else {
               return Container();
