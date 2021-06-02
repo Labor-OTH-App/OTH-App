@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/physics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
@@ -562,10 +563,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       margin: EdgeInsets.only(
                           left: marginLeftRight, right: marginLeftRight),
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.all(0),
-                            onPrimary: Theme.of(context).focusColor,
-                            primary: Theme.of(context).accentColor),
+                        style: ButtonStyle(
+                          padding: MaterialStateProperty.all<EdgeInsets>(
+                              EdgeInsets.all(0)),
+                          backgroundColor:
+                              // if the button is focused set focus color, otherwise use the default color
+                              MaterialStateProperty.resolveWith<Color>(
+                            (Set<MaterialState> states) {
+                              if (states.contains(MaterialState.focused))
+                                return Theme.of(context).focusColor;
+                              return Theme.of(context).accentColor;
+                            },
+                          ),
+                        ),
                         onPressed: () => Navigator.of(context)
                             .pushNamed(ElectionOverviewScreen.routeName),
                         child: Column(
