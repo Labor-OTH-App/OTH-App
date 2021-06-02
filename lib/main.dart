@@ -59,6 +59,7 @@ import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
 
 import 'blocs/bus_connection/bus_connection_bloc.dart';
+import 'helpers/notifications_helper.dart';
 import 'models/election/election_info.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -305,16 +306,24 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (payload != null && payload != "") {
       Map<String, dynamic> jsonPayload = json.decode(payload);
 
+      Navigator.of(context).popUntil((route) => route.isFirst);
 
       if(jsonPayload.containsKey("event")) {
         print("Received Event Payload.");
-        await Navigator.pushNamed(context, EventDetailScreen.routeName,
+        Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
+        Navigator.pushNamed(context, EventDetailScreen.routeName,
             arguments: Event.fromJson(jsonPayload["event"]));
 
       } else if (jsonPayload.containsKey("timetableOccurrence") && jsonPayload.containsKey("subject")) {
         print("Received TimetableOccurrence Payload.");
-        await Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+        Navigator.pushNamed(context, TimetableScreen.routeName);
+        Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
             arguments: TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
+
+      } else if (jsonPayload.containsKey("elections")) {
+        print("Received Election Payload.");
+        Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
+
       } else {
         print("Unknown payload received:" + payload);
       }
@@ -504,6 +513,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  void scheduleNotifications(DateTime start, DateTime end, DateTime now) {
+    try {
+      int startTimeInHours = 8;
+      DateTime notificationTime = DateTime(
+          start.year, start.month, start.day, startTimeInHours);
+      while (notificationTime.isBefore(end)) {
+        if (now.isBefore(notificationTime)) {
+          flutterLocalNotificationsPlugin.schedule(
+              notificationTime.hashCode,
+              "Hochschuhlwahlen 2021!",
+              "Ab jetzt kannst du wählen!",
+              notificationTime,
+              platformChannelSpecifics,
+              androidAllowWhileIdle: true,
+              payload: json.encode({ "elections": null})
+          );
+        }
+        notificationTime = notificationTime.add(Duration(days: 1));
+      }
+    } catch (error) {
+      print("An error occurred while scheduling election notifications:"+ error.toString());
+    }
+  }
+
   Widget _buildElectionButton() {
     ElectionRepository electionRepository = ElectionRepository.instance;
     return FutureBuilder(
@@ -513,6 +546,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             // show the election button only when we are in the election time box
             ElectionInfo electionInfo = snapshot.data;
             DateTime now = DateTime.now();
+
+            scheduleNotifications(electionInfo.electionStart, electionInfo.electionEnd, now);
+            
             if (electionInfo.startShowElectionInfo.isBefore(now) &&
                 electionInfo.endShowElectionInfo.isAfter(now)) {
               // format text for button

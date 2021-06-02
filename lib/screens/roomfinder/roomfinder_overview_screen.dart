@@ -235,7 +235,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
                 semanticsLabel: "Zurück",
               ),
               onPressed: () {
-                Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
               },
             ),
             TextButton(
