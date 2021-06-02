@@ -561,8 +561,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           maxHeight: maxHeight, maxWidth: maxWidth),
                       margin: EdgeInsets.only(
                           left: marginLeftRight, right: marginLeftRight),
-                      child: InkWell(
-                        onTap: () => Navigator.of(context)
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            padding: EdgeInsets.all(0),
+                            onPrimary: Theme.of(context).focusColor,
+                            primary: Theme.of(context).accentColor),
+                        onPressed: () => Navigator.of(context)
                             .pushNamed(ElectionOverviewScreen.routeName),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -570,9 +574,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(5),
-                                color: Theme
-                                    .of(context)
-                                    .primaryColor,
+                                color: Theme.of(context).primaryColor,
                               ),
                               height: containerHeight,
                               child: Row(
@@ -608,7 +610,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                   child: Text(
                                     date,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 16),
+                                    style: TextStyle(
+                                        fontSize: 16, color: Colors.black),
                                   ),
                                 ))
                           ],
