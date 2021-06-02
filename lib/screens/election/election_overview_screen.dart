@@ -60,21 +60,17 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
    * as well as the header for the election information overview. As such, in case of the
    * candidates header, a function forwarding to the detailed candidates page may be provided
    */
-  Widget _buildHeaderBox(
-      String text,
-      double height,
-      double paddingTop,
-      double paddingBottom,
-      Widget leftIcon,
-      Widget rightIcon,
+  Widget _buildHeaderBox(String text, double height, double paddingTop,
+      double paddingBottom, Widget leftIcon, Widget rightIcon,
       [Function onPressed]) {
     return Padding(
       padding: EdgeInsets.only(
           top: paddingTop, left: 14.0, right: 14.0, bottom: paddingBottom),
       child: InkWell(
           // Set the onTap property to the optional forwarding function
-          onTap: onPressed == null ? () => {} : () => onPressed,
-          child: Container(
+          onTap: onPressed == null ? () => {} : onPressed,
+          child: IgnorePointer(
+              child: Container(
             height: height,
             decoration: BoxDecoration(
               color: Theme.of(context).primaryColor,
@@ -105,7 +101,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 rightIcon,
               ],
             ),
-          )),
+          ))),
     );
   }
 
@@ -305,10 +301,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     // Text used in Allgemeine Informationen
     return Padding(
         padding: padding != null ? padding : const EdgeInsets.only(bottom: 5.0),
-        child: Text(text,
-            style: TextStyle(
-                fontSize: 15
-            )));
+        child: Text(text, style: TextStyle(fontSize: 15)));
   }
 
   /**
@@ -323,8 +316,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
           child: Padding(
             padding: const EdgeInsets.only(top: 10, left: 8, right: 8),
             child: InkWell(
-              onTap: () => onPressed,
-              child: Container(
+              onTap: onPressed,
+              child: IgnorePointer(
+                  child: Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).primaryColor,
                   borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -342,7 +336,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     IconButton(
                         icon: Icon(Icons.arrow_forward_ios),
                         color: Colors.transparent,
-                        onPressed: () => onPressed,
+                        onPressed: onPressed,
                         tooltip: buttonText),
                     Expanded(
                       child: Text(
@@ -361,10 +355,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         padding: EdgeInsets.only(left: 20),
                         color: Colors.white,
                         tooltip: buttonText,
-                        onPressed: () => onPressed)
+                        onPressed: onPressed)
                   ],
                 ),
-              ),
+              )),
             ),
           ),
         ),
