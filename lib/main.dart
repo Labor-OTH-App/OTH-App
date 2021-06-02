@@ -522,8 +522,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         if (now.isBefore(notificationTime)) {
           flutterLocalNotificationsPlugin.schedule(
               notificationTime.hashCode,
-              "Es finden gerade Wahlen an der OTH statt",
-              "Genauere Infos dazu findest du in der App",
+              "Hochschuhlwahlen 2021!",
+              "Ab jetzt kannst du wählen!",
               notificationTime,
               platformChannelSpecifics,
               androidAllowWhileIdle: true,
