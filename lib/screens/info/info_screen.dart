@@ -10,18 +10,25 @@ class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
 
   Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor, Function onPressed) {
-    return GestureDetector(
+    return Container(
+      child: Semantics(
+        label: title,
         child: Card(
-          child: Center(
-            heightFactor: 1.75,
+          elevation: 4,
+          child: MaterialButton(
+            minWidth: double.infinity,
+            height: 48,
+            onPressed: onPressed,
+            color: backgroundColor,
+            textColor: textColor,
             child: Text(
               title,
-              style: TextStyle(color: textColor, fontSize: 20),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 20),
             ),
           ),
-          color: backgroundColor,
         ),
-        onTap: onPressed
+      ),
     );
   }
   @override
