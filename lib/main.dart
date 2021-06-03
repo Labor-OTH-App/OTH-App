@@ -21,6 +21,9 @@ import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 import 'package:oth_app/screens/election/election_overview_screen.dart';
+import 'package:oth_app/screens/election/candidate_detail_screen.dart';
+import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
+import 'package:oth_app/screens/election/candidate_overview_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
@@ -62,6 +65,8 @@ import 'package:page_indicator/page_indicator.dart';
 import 'blocs/bus_connection/bus_connection_bloc.dart';
 import 'helpers/notifications_helper.dart';
 import 'models/election/election_info.dart';
+import 'blocs/election/candidate_bloc.dart';
+
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 FlutterLocalNotificationsPlugin();
@@ -149,6 +154,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
+        BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()),
         BlocProvider<BusConnectionPlanBloc>(create: (context) => BusConnectionPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
@@ -225,6 +231,9 @@ class OthApp extends StatelessWidget {
                 TimetableOccurrenceScreen(),
             InfoScreen.routeName: (ctx) => InfoScreen(),
             UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
+            CandidateOverviewScreen.routeName: (ctx) => CandidateOverviewScreen(),
+            CandidateFavoritesScreen.routeName: (ctx) => CandidateFavoritesScreen(),
+            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen(),
             ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen()
           },
         ),
@@ -549,7 +558,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             DateTime now = DateTime.now();
 
             scheduleNotifications(electionInfo.electionStart, electionInfo.electionEnd, now);
-            
+
             if (electionInfo.startShowElectionInfo.isBefore(now) &&
                 electionInfo.endShowElectionInfo.isAfter(now)) {
               // format text for button
