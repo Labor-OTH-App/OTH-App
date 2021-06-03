@@ -154,6 +154,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                       icon: Icon(
                           _isFavorite ? Icons.bookmark : Icons.bookmark_border),
                       iconSize: 30,
+                      tooltip: _isFavorite ? "Von Favoriten entfernen" : "Zu Favoriten hinzufügen",
                       onPressed: () async {
                         if (_isFavorite && showDeleteDialog) {
                           final ConfirmAction action =

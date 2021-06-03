@@ -63,6 +63,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.delete),
+            tooltip: "Alle Favoriten löschen",
             onPressed: () async {
               final ConfirmAction action = await _asyncConfirmDialog(context);
 
