@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/physics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
@@ -582,9 +583,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       height: containerHeight * 2,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(5),
-                        color: Theme
-                            .of(context)
-                            .accentColor,
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black26,
@@ -597,60 +595,60 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           maxHeight: maxHeight, maxWidth: maxWidth),
                       margin: EdgeInsets.only(
                           left: marginLeftRight, right: marginLeftRight),
-                      child: InkWell(
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(ElectionOverviewScreen.routeName),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                                color: Theme
-                                    .of(context)
-                                    .primaryColor,
+                      child: Semantics(
+                        child: MaterialButton(
+                          padding: EdgeInsets.all(0),
+                          minWidth: double.infinity,
+                          color: Theme.of(context).accentColor,
+                          onPressed: () => Navigator.of(context)
+                              .pushNamed(ElectionOverviewScreen.routeName),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                                height: containerHeight,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    ImageIcon(
+                                      AssetImage(
+                                          "assets/icons/election/dropping-vote-in-box.png"),
+                                      size: 30,
+                                      color: Theme.of(context).accentColor,
+                                    ),
+                                    Text(heading,
+                                        style: TextStyle(
+                                            color:
+                                                Theme.of(context).accentColor,
+                                            fontSize: 18)),
+                                    Icon(Icons.arrow_forward_ios,
+                                        color: Theme.of(context).accentColor,
+                                        size: 24)
+                                  ],
+                                ),
                               ),
-                              height: containerHeight,
-                              child: Row(
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceAround,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  ImageIcon(
-                                    AssetImage(
-                                        "assets/icons/election/dropping-vote-in-box.png"),
-                                    size: 30,
-                                    color: Theme
-                                        .of(context)
-                                        .accentColor,
-                                  ),
-                                  Text(heading,
-                                      style: TextStyle(
-                                          color: Theme
-                                              .of(context)
-                                              .accentColor,
-                                          fontSize: 18)),
-                                  Icon(Icons.arrow_forward_ios,
-                                      color: Theme
-                                          .of(context)
-                                          .accentColor,
-                                      size: 24)
-                                ],
-                              ),
-                            ),
-                            Container(
+                              Container(
                                 height: containerHeight,
                                 child: Center(
                                   child: Text(
                                     date,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 16),
+                                    style: TextStyle(
+                                        fontSize: 16, color: Colors.black),
                                   ),
-                                ))
-                          ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    )
+                    ),
                   ]);
             } else {
               return Container();
