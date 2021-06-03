@@ -1,0 +1,422 @@
+import 'dart:async';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/election/election_bloc.dart';
+import 'package:oth_app/blocs/election/election_event.dart';
+import 'package:oth_app/blocs/election/election_state.dart';
+import 'package:oth_app/models/election/election_info.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
+
+class ElectionOverviewScreen extends StatefulWidget {
+  static const routeName = "/election_overview_screen";
+
+  @override
+  State<StatefulWidget> createState() {
+    return _ElectionOverviewScreenState();
+  }
+}
+
+class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
+  Completer<void> _refreshCompleter;
+
+  void initState() {
+    _refreshCompleter = Completer<void>();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: _appBarView(),
+        body: new RefreshIndicator(
+            color: Theme.of(context).primaryColor,
+            child: Container(
+                // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
+                height: MediaQuery.of(context).size.height -
+                    AppBar().preferredSize.height -
+                    MediaQuery.of(context).padding.top,
+                width: MediaQuery.of(context).size.width,
+                child: Column(children: <Widget>[
+                  Container(child: _electionOverviewGeneralInfoWidget()),
+                ])),
+            onRefresh: _refresh));
+  }
+
+  int _getCurrentYear() {
+    DateTime now = DateTime.now();
+    return now.year;
+  }
+
+  Widget _appBarView() => AppBar(
+        title: Text("HOCHSCHULWAHLEN " + _getCurrentYear().toString()),
+        centerTitle: true,
+      );
+
+  /**
+   * Builds a header widget which is used as both the candidates forwarding button / box
+   * as well as the header for the election information overview. As such, in case of the
+   * candidates header, a function forwarding to the detailed candidates page may be provided
+   */
+  Widget _buildHeaderBox(String text, double height, double paddingTop,
+      double paddingBottom, Widget leftIcon, Widget rightIcon,
+      [Function onPressed]) {
+    return Padding(
+      padding: EdgeInsets.only(
+          top: paddingTop, left: 14.0, right: 14.0, bottom: paddingBottom),
+      child: InkWell(
+          // Set the onTap property to the optional forwarding function
+          onTap: onPressed == null ? () => {} : onPressed,
+          child: IgnorePointer(
+              child: Container(
+            height: height,
+            decoration: BoxDecoration(
+              color: Theme.of(context).primaryColor,
+              borderRadius: const BorderRadius.all(Radius.circular(8)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  offset: new Offset(0.0, 5.0),
+                  blurRadius: 5.0,
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                leftIcon,
+                Expanded(
+                    child: Padding(
+                  padding: EdgeInsets.only(left: 8.0),
+                  child: Text(text,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.normal,
+                          letterSpacing: 1.2)),
+                )),
+                rightIcon,
+              ],
+            ),
+          ))),
+    );
+  }
+
+  Widget _buildBody() {
+    return BlocConsumer(
+        bloc: BlocProvider.of<ElectionBloc>(context),
+        builder: buildUionState,
+        listener: buildUionState);
+  }
+
+  Widget buildUionState(BuildContext context, ElectionState state) {
+    if (state is ElectionUninitialized) {
+      return _getLoadingContent();
+    } else if (state is ElectionLoading) {
+      return _getLoadingContent();
+    } else if (state is ElectionLoaded) {
+      return _getLoadedContent(state.info);
+    } else {
+      return _getErrorContent();
+    }
+  }
+
+  Future _refresh() async {
+    BlocProvider.of<ElectionBloc>(context).add(UpdateElection());
+    return _refreshCompleter.future;
+  }
+
+  Widget _getLoadingContent() {
+    return Center(
+      child: LoadingIndicator(context).get(),
+    );
+  }
+
+  Widget _getErrorContent() {
+    return Padding(
+        padding: const EdgeInsets.all(16),
+        child: Center(
+          child: Text(
+              "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+              textAlign: TextAlign.center),
+        ));
+  }
+
+  /**
+   * Builds and returns the body widget that depends on the provided info coming from the API
+   */
+  Widget _getLoadedContent(ElectionInfo info) {
+    return Padding(
+        padding: const EdgeInsets.only(top: 126.0, left: 12.0, right: 12.0),
+        child: Container(
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black26,
+                offset: new Offset(0.0, 5.0),
+                blurRadius: 5.0,
+              ),
+            ],
+          ),
+          child: Card(
+            elevation: 4,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8)),
+            ),
+            child: Padding(
+                padding: const EdgeInsets.only(top: 15.0),
+                child: Column(
+                  children: <Widget>[
+                    // Create text components displaying general election information
+                    _buildText("Zeitraum: " +
+                        _dateToString(info.electionStart) +
+                        " bis " +
+                        _dateToString(info.electionEnd)),
+                    _buildText(
+                        info.howToVoteShort == null ? "" : info.howToVoteShort),
+                    // Build divider which separates the area displaying the short general explanation for the election
+                    // from the information about the amount of votes
+                    _buildDivider(),
+                    Row(children: <Widget>[
+                      _buildText(
+                        "Verfügbare Stimmen:",
+                        const EdgeInsets.only(
+                            top: 8.0, bottom: 8.0, left: 30.0),
+                      ),
+                      Expanded(child: Text(""))
+                    ], mainAxisAlignment: MainAxisAlignment.center),
+                    // Next the information about the votes is displayed
+                    _buildVotingInfoComponent(),
+                    _buildDivider(),
+                    // Finally, the buttons forwarding to the detailed election pages are added
+                    _buildForwardingButton("Wie könnt ihr wählen?", () => {}),
+                    _buildForwardingButton("Was könnt ihr wählen?", () => {}),
+                    _buildForwardingButton(
+                        "Org. Stud. Mitbestimmung", () => {}),
+                    Divider(
+                        height: 15,
+                        thickness: 3,
+                        indent: 8,
+                        endIndent: 8,
+                        color: Colors.transparent),
+                  ],
+                )),
+          ),
+        ));
+  }
+
+  /**
+   * Returns a formatted string for the given date
+   */
+  String _dateToString(DateTime date) {
+    Locale myLocale = Localizations.localeOf(context);
+    return DateFormat("dd. LLLL", myLocale.countryCode).format(date);
+  }
+
+  /**
+   * Returns a column containing one row for each widget in the given widgets
+   */
+  Widget _buildColumn(Iterable<Widget> widgets) {
+    List<Row> rows = <Row>[];
+    for (Widget widget in widgets) {
+      rows.add(Row(
+        children: <Widget>[widget],
+        crossAxisAlignment: CrossAxisAlignment.start,
+      ));
+    }
+    return Column(
+      children: rows,
+      crossAxisAlignment: CrossAxisAlignment.start,
+    );
+  }
+
+  /**
+   * Returns a map containing the voting information
+   * (keys: university institutions to elect, values: respective amount of votes)
+   * Note: this information may be better suited for the API instead of being provided in a static way
+   * as the amount of votes for certain university institutions may vary from time to time
+   */
+  Map<String, int> _getVotingInformationMap() {
+    Map<String, int> votingInfoMap = Map();
+    votingInfoMap.putIfAbsent("Senat", () => 2);
+    votingInfoMap.putIfAbsent("Fakultätsrat", () => 4);
+    votingInfoMap.putIfAbsent("Konvent", () => 16);
+    return votingInfoMap;
+  }
+
+  /**
+   * Builds the widget displaying the voting information
+   */
+  Widget _buildVotingInfoComponent() {
+    Map<String, int> votingInfoMap = _getVotingInformationMap();
+    return Row(
+      children: <Widget>[
+        Expanded(
+            // Build the columns making up this component
+            child: Row(children: <Widget>[
+          _buildColumn(votingInfoMap.entries
+              .map(
+                (e) => _buildText(e.value.toString(),
+                    const EdgeInsets.only(bottom: 5.0, left: 13.0)),
+              )
+              .toList()),
+          _buildColumn(
+              votingInfoMap.entries.map((e) => _buildText(" x")).toList()),
+          _buildColumn(votingInfoMap.entries.map((e) => Container(
+              padding:
+                  const EdgeInsets.only(bottom: 5.0, left: 5.0, right: 5.0),
+              child: ImageIcon(
+                  AssetImage("assets/icons/election/vote_checkbox.png"),
+                  size: 18.0)))),
+          _buildColumn(votingInfoMap.entries
+              .map((e) => _buildText(
+                  e.key, const EdgeInsets.only(bottom: 5.0, left: 5.0)))
+              .toList())
+        ], mainAxisAlignment: MainAxisAlignment.center)),
+        // Add another (empty) expanded text component which fills up the right side of the widget
+        Expanded(child: Text(""))
+      ],
+    );
+  }
+
+  Widget _buildDivider() {
+    return Padding(
+        padding: const EdgeInsets.only(top: 4.0, bottom: 4.0),
+        child: Divider(
+            height: 5,
+            thickness: 3,
+            indent: 8,
+            endIndent: 8,
+            color: Colors.grey));
+  }
+
+  /**
+   * Returns a padding with a default bottom padding containing the provided text.
+   * In addition, a custom padding may be provided
+   */
+  Widget _buildText(String text, [EdgeInsetsGeometry padding]) {
+    // Text used in Allgemeine Informationen
+    return Padding(
+        padding: padding != null ? padding : const EdgeInsets.only(bottom: 5.0),
+        child: Text(text, style: TextStyle(fontSize: 15)));
+  }
+
+  /**
+   * Function for building the buttons forwarding to the detailed election information pages.
+   * The forwarding logic is provided via the onPressed argument
+   */
+  Widget _buildForwardingButton(String buttonText, Function onPressed) {
+    return Row(
+      children: <Widget>[
+        Expanded(
+          flex: 2,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 10, left: 8, right: 8),
+            child: InkWell(
+              onTap: onPressed,
+              child: IgnorePointer(
+                  child: Container(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).primaryColor,
+                  borderRadius: BorderRadius.all(Radius.circular(8)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black26,
+                      offset: new Offset(0.0, 5.0),
+                      blurRadius: 5.0,
+                    ),
+                  ],
+                ),
+                height: 48,
+                child: Row(
+                  children: <Widget>[
+                    IconButton(
+                        icon: Icon(Icons.arrow_forward_ios),
+                        color: Colors.transparent,
+                        onPressed: onPressed,
+                        tooltip: buttonText),
+                    Expanded(
+                      child: Text(
+                        buttonText,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.white,
+                            letterSpacing: 1.0,
+                            fontSize: 16,
+                            fontWeight: FontWeight.normal),
+                      ),
+                    ),
+                    IconButton(
+                        icon: Icon(Icons.arrow_forward_ios),
+                        padding: EdgeInsets.only(left: 20),
+                        color: Colors.white,
+                        tooltip: buttonText,
+                        onPressed: onPressed)
+                  ],
+                ),
+              )),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /**
+   * Returns a padding which may wrap an optional icon
+   */
+  Widget _getPaddingForIcon(double leftPadding, double rightPadding,
+      [StatelessWidget icon]) {
+    return Padding(
+        padding: EdgeInsets.only(left: leftPadding, right: rightPadding),
+        child: icon);
+  }
+
+  /**
+   * Returns the overarching election overview widget
+   */
+  Widget _electionOverviewGeneralInfoWidget() {
+    return Stack(
+      children: <Widget>[
+        _buildBody(),
+        _buildHeaderBox(
+            "Kandidat:Innen für die Gremien",
+            53.0,
+            20.0,
+            0.0,
+            _getPaddingForIcon(
+                10,
+                0,
+                ImageIcon(AssetImage("assets/icons/election/candidates.png"),
+                    size: 27.0, color: Colors.white)),
+            _getPaddingForIcon(
+                0,
+                0,
+                IconButton(
+                    icon: Icon(Icons.arrow_forward_ios),
+                    padding: EdgeInsets.only(top: 2, left: 20, bottom: 2),
+                    color: Colors.white,
+                    tooltip: "Kandidat:Innen für die Gremien",
+                    onPressed: () => {})),
+            () => {}),
+        _buildHeaderBox(
+            "Allgemeine Informationen",
+            45.0,
+            90.0,
+            0.0,
+            _getPaddingForIcon(
+                10, 0, Icon(Icons.info, size: 30.0, color: Colors.white)),
+            _getPaddingForIcon(
+              0,
+              10,
+              Icon(Icons.info, size: 30.0, color: Colors.transparent),
+            ),
+            () => {})
+      ],
+    );
+  }
+}

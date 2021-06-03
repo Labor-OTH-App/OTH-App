@@ -74,7 +74,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center),
+      child: Text("Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.", textAlign: TextAlign.center),
     );
   }
 }
@@ -121,36 +121,39 @@ class _FilterListState extends State<FilterList> {
     return Container(
       width: MediaQuery.of(context).size.width * 0.9,
       height: MediaQuery.of(context).size.height * 0.9,
+    child: Scrollbar(
+    isAlwaysShown: true,
       child: ListView.builder(
-        shrinkWrap: true,
-        primary: true,
-        itemCount: _eventCategories.length + 1,
-        itemBuilder: (context, index) {
-          if(index == 0) {
-            return CheckboxListTile(
-              activeColor: Theme.of(context).primaryColor,
-              value: _eventCategories.every((value) {
-                return value.isSelected == true;
-              }),
-              onChanged: (allSelected) => _handleAllSelected(allSelected),
-              title: const Text('Alle auswählen'),
-            );
-          } else {
-            return CheckboxListTile(
-              activeColor: Theme
-                  .of(context)
-                  .primaryColor,
-              value: _eventCategories[index - 1].isSelected,
-              onChanged: (changedValue) {
-                setState(() {
-                  _eventCategories[index - 1].isSelected = changedValue;
-                });
-              },
-              title: Text(_eventCategories[index - 1].name),
-            );
-          }
-        },
-      ),
+          shrinkWrap: true,
+          primary: true,
+          itemCount: _eventCategories.length + 1,
+          itemBuilder: (context, index) {
+            if(index == 0) {
+              return CheckboxListTile(
+                activeColor: Theme.of(context).primaryColor,
+                value: _eventCategories.every((value) {
+                  return value.isSelected == true;
+                }),
+                onChanged: (allSelected) => _handleAllSelected(allSelected),
+                title: const Text('Alle auswählen'),
+              );
+            } else {
+              return CheckboxListTile(
+                activeColor: Theme
+                    .of(context)
+                    .primaryColor,
+                value: _eventCategories[index - 1].isSelected,
+                onChanged: (changedValue) {
+                  setState(() {
+                    _eventCategories[index - 1].isSelected = changedValue;
+                  });
+                },
+                title: Text(_eventCategories[index - 1].name),
+              );
+            }
+          },
+        ),
+      )
     );
   }
 }

@@ -12,7 +12,6 @@ import 'package:oth_app/models/bus_connection/bus_line.dart';
 import 'package:oth_app/widgets/bus_connection/bus_start_location_selection.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
-
 class BusConnectionOverviewScreen extends StatefulWidget {
   static const routeName = "/bus-connection-overview-screen";
 
@@ -22,7 +21,8 @@ class BusConnectionOverviewScreen extends StatefulWidget {
   }
 }
 
-class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScreen> {
+class _BusConnectionOverviewScreenState
+    extends State<BusConnectionOverviewScreen> {
   Completer<void> _refreshCompleter;
   DateFormat dateFormat = DateFormat("HH:mm");
 
@@ -39,38 +39,36 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
   }
 
   Future _refresh() async {
-    BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
+    BlocProvider.of<BusConnectionPlanBloc>(context)
+        .add(InitBusConnectionPlan());
     return _refreshCompleter.future;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text("BUSVERBINDUNGEN"),
-      ),
-      body: SingleChildScrollView(
-        child: Container(
-            height: MediaQuery.of(context).size.height -
-                AppBar().preferredSize.height -
-                MediaQuery.of(context).padding.top,
-            width: MediaQuery.of(context).size.width,
-          child: Column(
-            children: <Widget> [
-              busStartLocationSelection,
-              Expanded(
-                child: new RefreshIndicator(
-                  color: Theme.of(context).primaryColor,
-                  child: _busConnectionTimetableList(),
-                  onRefresh: _refresh,
-              ),
-              )
-            ],
-          )
-        )
-      )
-    );
+        appBar: AppBar(
+          centerTitle: true,
+          title: Text("BUSVERBINDUNGEN"),
+        ),
+        body: SingleChildScrollView(
+            child: Container(
+                height: MediaQuery.of(context).size.height -
+                    AppBar().preferredSize.height -
+                    MediaQuery.of(context).padding.top,
+                width: MediaQuery.of(context).size.width,
+                child: Column(
+                  children: <Widget>[
+                    busStartLocationSelection,
+                    Expanded(
+                      child: new RefreshIndicator(
+                        color: Theme.of(context).primaryColor,
+                        child: _busConnectionTimetableList(),
+                        onRefresh: _refresh,
+                      ),
+                    )
+                  ],
+                ))));
   }
 
   Widget _busConnectionTimetableList() {
@@ -83,25 +81,22 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
 
   void didChangeDependencies() {
     super.didChangeDependencies();
-    BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
+    BlocProvider.of<BusConnectionPlanBloc>(context)
+        .add(InitBusConnectionPlan());
   }
 
   Widget buildUiOnState(BuildContext context, BusConnectionPlanState state) {
     if (state is BusConnectionPlanUninitialized) {
       return _getLoadingContent();
-    }
-    else if (state is BusConnectionPlanLoading) {
+    } else if (state is BusConnectionPlanLoading) {
       return _getLoadingContent();
-    }
-    else if (state is BusConnectionPlanLoaded) {
+    } else if (state is BusConnectionPlanLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       return _buildLoadedContent(state.busLine);
-    }
-    else if (state is BusConnectionPlanLoadingError) {
+    } else if (state is BusConnectionPlanLoadingError) {
       return _getErrorContent();
-    }
-    else {
+    } else {
       return _getLoadingContent();
     }
   }
@@ -162,53 +157,56 @@ class _BusConnectionOverviewScreenState extends State<BusConnectionOverviewScree
     ));
 
     widgetList.addAll(busLineList.map((busLine) => Card(
-      margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
-      elevation: 2.0,
-      child: Container(
-        decoration: new BoxDecoration(color: Colors.white),
-        child: ListTile(
-          dense: true,
-          title: Text(
-              dateFormat.format(busLine.departure) + "     " + busLine.line,
-              style: TextStyle(
-                  color: Theme.of(context).primaryColor,
-                  fontSize: 16,
-                  fontWeight: FontWeight.normal)),
-          subtitle: Padding(
-              padding: EdgeInsets.only(top: 5),
-              child: Row(
-                children: [
-                  Padding(
-                    child: Text(
-                        ((busLine.delay > 0) ? " +" : "") +
-                            ((busLine.delay < 0) ? " -" : "") +
-                            ((busLine.delay != 0)
-                                ? busLine.delay.toString()
-                                : "     "),
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: ((busLine.delay > 0)
-                                ? Colors.red
-                                : Colors.green)),
-                        overflow: TextOverflow.ellipsis),
-                    padding: EdgeInsets.only(left: 0),
-                  ),
-                  Flexible(
-                    child: Padding(
-                      child: Text('➔ ' + busLine.to,
-                          style: TextStyle(fontSize: 15),
-                          overflow: TextOverflow.ellipsis),
-                      padding: EdgeInsets.only(left: 50),
-                    ),
-                  )
-                ],
-              )),
-        ),
-      ),
-    )));
+          margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
+          elevation: 2.0,
+          child: Container(
+            decoration: new BoxDecoration(color: Colors.white),
+            child: ListTile(
+              dense: true,
+              title: Text(
+                  dateFormat.format(busLine.departure) + "     " + busLine.line,
+                  style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.normal)),
+              subtitle: Padding(
+                  padding: EdgeInsets.only(top: 5),
+                  child: Row(
+                    children: [
+                      Padding(
+                        child: Text(
+                            ((busLine.delay > 0) ? " +" : "") +
+                                ((busLine.delay < 0) ? " -" : "") +
+                                ((busLine.delay != 0)
+                                    ? busLine.delay.toString()
+                                    : "     "),
+                            style: TextStyle(
+                                fontSize: 13,
+                                color: ((busLine.delay > 0)
+                                    ? Colors.red
+                                    : Colors.green)),
+                            overflow: TextOverflow.ellipsis),
+                        padding: EdgeInsets.only(left: 0),
+                      ),
+                      Flexible(
+                        child: Padding(
+                          child: Row(children: <Widget>[
+                            Icon(
+                              Icons.arrow_right_alt,
+                              color: Colors.black38,
+                            ),
+                            Text(' ' + busLine.to,
+                                style: TextStyle(fontSize: 15),
+                                overflow: TextOverflow.ellipsis),
+                          ]),
+                          padding: EdgeInsets.only(left: 46),
+                        ),
+                      )
+                    ],
+                  )),
+            ),
+          ),
+        )));
     return widgetList;
   }
-
-
-
 }
