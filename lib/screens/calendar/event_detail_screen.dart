@@ -1,9 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
@@ -12,6 +12,8 @@ import 'package:oth_app/models/calendar/organizer.dart';
 import 'package:share/share.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
+import 'package:html/parser.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
 
 class EventDetailScreen extends StatefulWidget {
   static const routeName = '/event-details-screen';
@@ -244,15 +246,16 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             onPressed: () {
               add2.Add2Calendar.addEvent2Cal(add2.Event(
                   title: widget.event.name,
-                  description: widget.event.description,
+                  description: _parseDescription(widget.event.description),
                   location: widget.event.location,
                   startDate: widget.event.startTime,
                   endDate: widget.event.endTime,
                   allDay: widget.event.isAllDay));
             },
             icon: Icon(
-              Icons.add,
+              Icons.download_rounded,
               color: Colors.white,
+              size: 28,
             ),
           ),
         ],
@@ -391,6 +394,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       ),
     );
   }
+
+  String _parseDescription(String description) {
+    final descriptionParsed = parse(description);
+    final String parsedString = parse(descriptionParsed.body.text).documentElement.text;
+    return parsedString;
+  }
+
 }
 
 class NotificationDialog extends StatefulWidget {
@@ -428,30 +438,18 @@ class _NotificationDialogState extends State<NotificationDialog> {
     });
   }
 
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
 
   Future<void> _scheduleNotification() async {
     uuid = Uuid().hashCode;
-    var androidPlatformChannelSpecifics = AndroidNotificationDetails(
-        'oth_app_channel_id',
-        'oth_app',
-        'OTH-App lokale Benachrichtigungen bei Events',
-        importance: Importance.Max,
-        priority: Priority.High,
-        ticker: 'ticker',
-        icon: 'notification_icon');
-    var iOSPlatformChannelSpecifics = IOSNotificationDetails();
-    var platformChannelSpecifics = NotificationDetails(
-        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
-    await _flutterLocalNotificationsPlugin.schedule(
+
+    await flutterLocalNotificationsPlugin.schedule(
         uuid,
         _event.name,
         'Beginnt am ${DateFormat.yMMMEd("de_DE").format(_event.startTime).toString()} ${_event.isAllDay ? '(ganztägig)' : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
         _date,
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
-        payload: _event.toJsonString());
+        payload: jsonEncode({"event":_event.toMap()}));
   }
 
   void _setNotification() {
@@ -459,7 +457,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     Duration duration;
     switch (_radioValue) {
       case 0:
-        duration = Duration(seconds: earlier);
+        duration = Duration(minutes: earlier);
         break;
       case 1:
         duration = Duration(hours: earlier);
@@ -479,7 +477,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
       content: Text('Benachrichtigung gesetzt'),
       duration: Duration(seconds: 3),
       action: SnackBarAction(
-        onPressed: () => _flutterLocalNotificationsPlugin.cancel(uuid),
+        onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
         label: 'Rückgängig',
       ),
     ));
@@ -490,7 +488,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
       content: Text('Benachrichtigung gesetzt'),
       duration: Duration(seconds: 3),
       action: SnackBarAction(
-        onPressed: () => _flutterLocalNotificationsPlugin.cancel(uuid),
+        onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
         label: 'Rückgängig',
       ),
     ));

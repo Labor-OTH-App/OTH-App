@@ -75,6 +75,7 @@ class _ElectionInformationsScreenState
               ),
               Container(
                 height: 70,
+                padding: EdgeInsets.only(top: 16.0),
                 child: Text( whatTo)
               )
             ],

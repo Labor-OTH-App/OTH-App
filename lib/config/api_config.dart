@@ -59,7 +59,9 @@ class APIConfig {
   ///
   /// URL for election
   ///
-  static const String ELECTION = "/election";
+  static const String ELECTION_INFO_API = "/election";
+  static const String ELECTION_CANDIDATES_API = "/candidates";
+
 
 }
 

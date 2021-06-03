@@ -18,7 +18,7 @@ class ElectionInformationsHelper {
 
       final apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
       final response =
-          await http.Client().get(apiUrl + APIConfig.ELECTION,
+          await http.Client().get(apiUrl + APIConfig.ELECTION_INFO_API,
           headers: <String, String>{
             'Content-Type': 'application/json'
           });

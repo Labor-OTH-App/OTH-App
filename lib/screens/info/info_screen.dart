@@ -3,25 +3,32 @@ import 'package:flutter/widgets.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
-import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
+import 'package:package_info/package_info.dart';
 
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
 
   Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor, Function onPressed) {
-    return GestureDetector(
+    return Container(
+      child: Semantics(
+        label: title,
         child: Card(
-          child: Center(
-            heightFactor: 1.75,
+          elevation: 4,
+          child: MaterialButton(
+            minWidth: double.infinity,
+            height: 48,
+            onPressed: onPressed,
+            color: backgroundColor,
+            textColor: textColor,
             child: Text(
               title,
-              style: TextStyle(color: textColor, fontSize: 20),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 20),
             ),
           ),
-          color: backgroundColor,
         ),
-        onTap: onPressed
+      ),
     );
   }
   @override
@@ -29,7 +36,12 @@ class InfoScreen extends StatelessWidget {
     var boxColor = Theme.of(context).primaryColor;
     var textColor = Theme.of(context).accentColor;
 
-    return Scaffold(
+    Future<String> getVersionNumber() async {
+      PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      return packageInfo.version;
+    }
+
+  return Scaffold(
         appBar: AppBar(
           title: Text("Infos"),
         ),
@@ -40,8 +52,6 @@ class InfoScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                SizedBox(height: 5,),
-                _buildInfosEntry("Nützliche Links", textColor, boxColor, () => Navigator.of(context).pushNamed(UsefulLinksScreen.routeName)),
                 SizedBox(height: 10,),
                 _buildInfosEntry("Impressum", textColor, boxColor, () => Navigator.of(context).pushNamed(CopyrightScreen.routeName)),
                 SizedBox(height: 10,),
@@ -51,10 +61,27 @@ class InfoScreen extends StatelessWidget {
                 //SizedBox(height: 10,),
                 Divider(color: Colors.black54, thickness: 4, indent: 20, endIndent: 20),
                 _buildInfosEntry("Feedback geben", textColor, boxColor, () => Navigator.of(context).pushNamed(FeedbackScreen.routeName)),
+                FutureBuilder(
+                  future: getVersionNumber(),
+                  builder: (BuildContext context, AsyncSnapshot<String> snapshot) =>
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: MaterialButton(
+                        onPressed: () => {},
+                        child: Text(
+                          snapshot.hasData ? 'Version ${snapshot.data}' : "Loading ...",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 16, color: Colors.black38,),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
-        )
+        ),
     );
   }
 

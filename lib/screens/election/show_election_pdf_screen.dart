@@ -9,17 +9,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 
+
 class ShowElectionPdfScreen extends StatelessWidget {
   static const routeName = "/show_election_pdf_screen";
 
-  /*
   Widget _buildPdfContent(BuildContext context, String pdfUrl, String errorMessage) {
     return FutureBuilder(
-      future: PDFDocument.fromURL("assets/Infografik_Wahlzeitung.pdf"),
+      future: PDFDocument.fromURL(pdfUrl),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           if (!snapshot.hasError && snapshot.hasData) {
-            return PDFViewer(document: PDFDocument.fromAsset("assets/Infografik_Wahlzeitung.pdf"));
+            return PDFViewer(document: snapshot.data);
           }
           else {
             return Center(
@@ -39,22 +39,17 @@ class ShowElectionPdfScreen extends StatelessWidget {
       },
     );
   }
-  */
-  final pdfController = PdfController(
-    document: PdfDocument.openAsset('assets/Infografik_Wahlzeitung.pdf'),
-  );
 
   @override
   Widget build(BuildContext context) {
-    //PdfScreenArguments arguments = ModalRoute.of(context).settings.arguments;
+    PdfScreenArguments arguments = ModalRoute.of(context).settings.arguments;
 
     return Scaffold(
       appBar: AppBar(
         title: Text("ORG. STUD. MITBESTIMMUNG"),
       ),
-      body: PdfView(
-        controller: pdfController,
-      )
+      body: _buildPdfContent(context, arguments.pdfUrl, arguments.errorMessage),
     );
   }
 }
+
