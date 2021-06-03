@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
+import 'package:oth_app/blocs/election/candidate_event.dart';
 import 'package:oth_app/blocs/election/candidate_state.dart';
 import 'package:oth_app/models/election/candidate.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
 import 'package:oth_app/widgets/election/candidate_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:provider/provider.dart';
 
 class CandidateOverviewScreen extends StatefulWidget {
   static const routeName = "/candidate_overview_screen";
@@ -19,6 +22,7 @@ class CandidateOverviewScreen extends StatefulWidget {
 
 class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
 
+  String _type;
   _CandidateOverviewScreenState() {
   //
   }
@@ -36,7 +40,6 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         onTap: () {
           FocusScope.of(context).requestFocus(new FocusNode());
         },
-
           child: SingleChildScrollView (
             child: Container(
               // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
@@ -48,7 +51,6 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
             ),
           )
         ),
-
     );
   }
 
@@ -80,7 +82,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
       if (state.candidates.length == 0) {
         return _getNoContent();
       }
-      return _getLoadedContent(state.candidates);
+      String type = state.type;
+      return _getLoadedContent(filterCandidatesForType(state.candidates, type), type);
     }
     return _getErrorContent();
   }
@@ -101,7 +104,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
     );
   }
 
-  Widget _getLoadedContent(List<Candidate> candidates) {
+  Widget _getLoadedContent(List<Candidate> candidates, String type) {
     return Column(
           children: [
             Padding (
@@ -111,41 +114,44 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 mainAxisSize: MainAxisSize.max,
-
                 children: [
-
-                      TextButton(child: Text("Senat", style: TextStyle(color: Colors.black)), onPressed: applyFilter("Senat"), autofocus: true,),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                    ),
-                    height: 48,
-                    child:
-                      TextButton(child: Text("Konvent", style: TextStyle(color: Colors.black)), onPressed: applyFilter("Konvent"), ),
+                  TextButton(
+                  style: ButtonStyle(
+                    foregroundColor: type == "Senat" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.grey),
+                    backgroundColor: type == "Senat" ? MaterialStateProperty.all<Color>(Colors.black) : MaterialStateProperty.all<Color>(Colors.white),
+                    overlayColor: type == "Senat" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.black),
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                    ),
-                    height: 48,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 2.5, right: 2.5, top: 0, bottom: 0),
-                      child:
-                      TextButton(child: Text("Fakultätsrat", style: TextStyle(color: Colors.black)), onPressed: applyFilter("Fakultaetsrat"),),
-                    ),
+                    onPressed: () {setStateForFilterType("Senat");},
+                    child: Text('Senat'),
                   ),
+                  TextButton(
+                    style: ButtonStyle(
+                      foregroundColor: type == "Studentischer Konvent" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.grey),
+                      backgroundColor: type == "Studentischer Konvent" ? MaterialStateProperty.all<Color>(Colors.black) : MaterialStateProperty.all<Color>(Colors.white),
+                      overlayColor: type == "Studentischer Konvent" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.black),
+                    ),
+                    onPressed: () {setStateForFilterType("Studentischer Konvent"); },
+                    child: Text('Konvent'),
+                  ),
+                  TextButton(
+                  style: ButtonStyle(
+                    foregroundColor: type == "Fakultaetsrat" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.grey),
+                    backgroundColor: type == "Fakultaetsrat" ? MaterialStateProperty.all<Color>(Colors.black) : MaterialStateProperty.all<Color>(Colors.white),
+                    overlayColor: type == "Fakultaetsrat" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.black),
+                  ),
+                    onPressed: () {setStateForFilterType("Fakultaetsrat"); },
+                    child: Text('Fakultätsrat'),
+                ),
               ],
                   ),
             ),
 
             Expanded (
-              child:  ListView.builder(
+              child: ListView.builder(
                 shrinkWrap: true,
-                itemCount: candidates.length,
+                itemCount: candidates != null ? candidates.length : 0, // should not be the case, but if it was there would be an error
                 itemBuilder: (BuildContext context, int index) =>
-                    CandidateWidget(candidates[index], false),
+                    new CandidateWidget(candidate: candidates[index], showDeleteDialog: false),
               ),
             )
 
@@ -167,22 +173,51 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                     textAlign: TextAlign.center
                 )
             ),
-       //     CircleAvatar( // TODO
-        //      radius: 28,
-        //      backgroundColor: Color(int.parse("0xffcfd1d1")),
-        //      child:IconButton(
-         //       icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-        //        tooltip: 'Refresh',
-        //        onPressed: _refresh,
-         //     ),
-          //  )
           ]
       ),
     );
   }
 
-  applyFilter(String s) {
-    print(s + " " + DateTime.now().toString() );
-
+  List<Candidate> filterCandidatesForType(List<Candidate> candidates, String type) {
+    if (candidates.isEmpty) {
+      return List.empty();
+    }
+    List<Candidate> filteredCandidates = [];
+    for (Candidate candidate in candidates) {
+      if (candidate.offices.isNotEmpty) {
+        for (String office in candidate.offices) {
+          if (office == type) {
+            if (office == "Fakultaetsrat") {
+                String faculty = Provider.of<Config>(context, listen: false).getSelectedFaculty();
+                if (faculty == candidate.faculty) {
+                  if (!filteredCandidates.contains(candidate)) {
+                    filteredCandidates.add(candidate);
+                  }
+                }
+            }
+            else {
+              if (!filteredCandidates.contains(candidate)) {
+                filteredCandidates.add(candidate);
+              }
+            }
+          }
+        }
+      }
+      else {
+        return List.empty();
+      }
+    }
+    return filteredCandidates;
   }
+
+  setStateForFilterType(String type) {
+    setState(() {
+      this._type = type;
+      BlocProvider.of<CandidateBloc>(context)
+          .add(
+          UpdateFilterType(this._type));
+    });
+  }
+
+
 }

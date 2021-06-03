@@ -14,12 +14,16 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   List<Candidate> _candidates;
   List<Candidate> _favoriteCandidates;
 
+  String _type;
+
   CandidateBloc() {
     _electionRepository = ElectionRepository.instance;
     _electionFavoriteStore = ElectionFavoriteStore.instance;
 
     _candidates = [];
     _favoriteCandidates = [];
+
+    _type = "Senat";
   }
 
   @override
@@ -30,24 +34,21 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     try {
       yield CandidateLoading();
       if (event is InitCandidate) {
-        this._favoriteCandidates = List.empty();
-        // await _loadFavoriteCandidates(); // TODO
-        print("hi");
+        this._favoriteCandidates = await _loadFavoriteCandidates();
 
         // Loading the data from the backend
         var candidatesBackend = await _electionRepository.getCandidates();
-        print("hi2");
         this._candidates =
             _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
-        print("hi3");
       } else if (event is UpdateFavoriteStatus) {
-        _updateFavouritesList(event.candidate);
+        _updateFavoritesList(event.candidate);
       } else if (event is DeleteFavorites) {
         _deleteFavouritesList();
+      } else if (event is UpdateFilterType) {
+        _updateFiltertype(event.type);
       }
-      print("hi4");
-      yield CandidateLoaded(this._candidates, this._favoriteCandidates);
-      print("hi5");
+
+      yield CandidateLoaded(this._candidates, this._favoriteCandidates, this._type);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -58,7 +59,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   Future<List<Candidate>> _loadFavoriteCandidates() async =>
       await _electionFavoriteStore.getAll();
 
-  void _updateFavouritesList(Candidate candidate) {
+  void _updateFavoritesList(Candidate candidate) {
     var favoritesIndex = this
         ._favoriteCandidates
         .indexWhere((itCandidate) => itCandidate.id == candidate.id);
@@ -76,6 +77,10 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       this._favoriteCandidates.add(candidate);
 
     this._electionFavoriteStore.update(this._favoriteCandidates);
+  }
+
+  void _updateFiltertype(String type) {
+      _type = type;
   }
 
   void _deleteFavouritesList() {

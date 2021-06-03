@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/services/election_service.dart';
 

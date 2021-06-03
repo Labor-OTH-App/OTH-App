@@ -16,11 +16,12 @@ class CandidateLoading extends CandidateState {}
 class CandidateLoaded extends CandidateState {
   final List<Candidate> candidates;
   final List<Candidate> favoriteCandidates;
+  final String type;
 
-  CandidateLoaded(this.candidates, this.favoriteCandidates);
+  CandidateLoaded(this.candidates, this.favoriteCandidates, this.type);
 
   @override
-  List<Object> get props => [candidates]; // TODO favorite? oder brauch ich das überhaupt?
+  List<Object> get props => [candidates, this.favoriteCandidates, this.type];
 }
 
 class CandidateFailed extends CandidateState {}

@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/services/base_service.dart';
@@ -10,7 +9,6 @@ class ElectionService {
     try {
       final dynamic response =
           await _baseService.get(APIConfig.ELECTION_CANDIDATES_API);
-      print("hereabc");
       List candidatesRaw = List.from(response.data);
       List<Candidate> candidates =
       candidatesRaw.map((job) => Candidate.fromJson(job)).toList();
@@ -26,5 +24,4 @@ class ElectionService {
       final response = await _baseService.get(APIConfig.ELECTION_CANDIDATES_API + "/$id");
       return Candidate.fromJson(response.data);
   }
-
 }

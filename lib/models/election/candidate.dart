@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 class Candidate {
   int id;
   String firstName;
@@ -8,6 +10,8 @@ class Candidate {
   List<String> goals;
   String motto;
   String faculty;
+
+  Image image;
 
   bool isFavorite = false;
 

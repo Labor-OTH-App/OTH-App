@@ -1,9 +1,14 @@
+import 'dart:ui' as Img;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
+import 'package:oth_app/blocs/election/candidate_event.dart';
 import 'package:oth_app/blocs/election/candidate_state.dart';
+import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/helpers/api_config_helper.dart';
 import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/models/election/candidate_detail_screen_arguments.dart';
+import 'package:oth_app/repositories/election_repository.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 
@@ -11,7 +16,11 @@ class CandidateWidget extends StatefulWidget {
   final Candidate candidate;
   final bool showDeleteDialog;
 
-  CandidateWidget(this.candidate, this.showDeleteDialog);
+  CandidateWidget(
+      {Candidate candidate, bool showDeleteDialog})
+      : this.candidate = candidate,
+        this.showDeleteDialog = showDeleteDialog;
+
 
   @override
   _CandidateWidgetState createState() =>
@@ -19,11 +28,25 @@ class CandidateWidget extends StatefulWidget {
 }
 
 class _CandidateWidgetState extends State<CandidateWidget> {
+  final electionRepo = ElectionRepository.instance;
+
+  @override
+  void initState() {
+    _candidate = widget.candidate;
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
   Candidate candidate;
+  Candidate _candidate;
   bool _isFavorite;
   bool showDeleteDialog;
 
-  _CandidateWidgetState(this.candidate, this._isFavorite, bool showDeleteDialog);
+  _CandidateWidgetState(this.candidate, this._isFavorite, this.showDeleteDialog);
 
   @override
   Widget build(BuildContext context) {
@@ -32,10 +55,10 @@ class _CandidateWidgetState extends State<CandidateWidget> {
         listener: (BuildContext context, CandidateState state) {
           if (state is CandidateLoaded) {
             setState(() {
-              candidate.isFavorite = state.candidates
-                  .firstWhere((itCandidate) => itCandidate.id == candidate.id)
+              _candidate.isFavorite = state.candidates
+                  .firstWhere((itCandidate) => itCandidate.id == _candidate.id)
                   .isFavorite;
-              _isFavorite = candidate.isFavorite;
+              _isFavorite = _candidate.isFavorite;
             });
           }
         },
@@ -51,7 +74,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
           onTap: () => Navigator.of(context).pushNamed(
               CandidateDetailScreen.routeName,
               arguments: CandidateDetailScreenArguments(
-                  candidateId: candidate.id)),
+                  candidateId: _candidate.id, isFavorite: _candidate.isFavorite)),
           child: Card(
             elevation: 5,
             margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
@@ -64,6 +87,17 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
+                    Container(
+                        width: 75.0,
+                        height: 75.0,
+                        decoration: new BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: new DecorationImage(
+                                fit: BoxFit.fill,
+                                image: NetworkImage(ApiConfigHelper.getApiUrl() + APIConfig.ELECTION_CANDIDATES_API + "/" + _candidate.id.toString() + "/image"),
+                            )
+                        )
+            ),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,101 +107,54 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                 left: 10.0, top: 7.0, bottom: 3.0),
                             child: Row(
                               children: <Widget>[
-                                Expanded(
-                                  child: Text(
-                                    candidate.firstName + candidate.lastName,
-                                    style: TextStyle(
-                                        fontSize: 16,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.normal),
-                                  ),
+                                Expanded (
+                                  child: Column (
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    Text(_candidate.firstName + " " + _candidate.lastName, style: TextStyle(fontSize: 16, color: Colors.black)),
+                                    Text(_candidate.course, style: TextStyle(fontSize: 14, color: Colors.grey)),
+                                    Text("Semester " + _candidate.term.toString(), style: TextStyle(fontSize: 14, color: Colors.grey)),
+                                    Text(""),
+                                    Text("\"" + _candidate.motto + "\"", style: TextStyle(fontSize: 18, color: Colors.grey)),],
                                 ),
-                                IconButton(
-                                  icon: Icon(_isFavorite
-                                      ? Icons.bookmark
-                                      : Icons.bookmark_border),
-                                  iconSize: 30,
-                                  onPressed: () async {
-                                    if (this._isFavorite && showDeleteDialog) { // TODO
-                                //      final ConfirmAction action =
-                                //      await _asyncConfirmDialog(context);
+                                ),
 
-                                 //     setState(() {
-                                 //       if (action == ConfirmAction.ACCEPT) {
-                                 //         setState(
-                                   //               () => this._isFavourite = false);
-                                    //      BlocProvider.of<JobMarketBloc>(
-                                   //           context)
-                                   //           .add(UpdateFavouriteStatus(
-                                   //           jobItem));
-                                   //     }
-                                   //   });
-                                 //   } else {
-                                    //  setState(() {
-                                    //    this._isFavourite = !_isFavourite;
-                                    //    BlocProvider.of<JobMarketBloc>(context)
-                                    //        .add(
-                                   //         UpdateFavouriteStatus(jobItem));
-                                   //   });
-                                    }
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(left: 9.0),
-                            child: Row(
-                              children: <Widget>[
-                                const ImageIcon(
-                                  AssetImage(
-                                      "assets/icons/job_market/hotel-mit-drei-etagen.png"),
-                                  size: 16,
-                                ),
-                                Flexible(
-                                  child: Wrap(
-                                    children: [
-                                      Padding(
-                                        padding: EdgeInsets.only(
-                                            left: 9.0, top: 1.0),
-                                        child: Text(
-                                          candidate.course,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                                left: 9.0, top: 0.0, bottom: 0.0),
-                            child: Row(
-                              children: <Widget>[
-                                const ImageIcon(
-                                  AssetImage(
-                                      "assets/icons/job_market/platzhalter-zuordnen.png"),
-                                  size: 16,
-                                ),
-                                Flexible(
-                                  child: Wrap(
-                                    children: [
-                                      Padding(
-                                        padding: EdgeInsets.only(
-                                            left: 9.0, top: 6.0, bottom: 8.0),
-                                        child: Text(
-                                          "Semester " + candidate.term.toString(),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
                               ],
                             ),
                           ),
                         ],
                       ),
+                    ),
+                    IconButton(
+                      icon: Icon(_isFavorite
+                          ? Icons.bookmark
+                          : Icons.bookmark_border),
+                      iconSize: 30,
+                      onPressed: () async {
+                        if (_isFavorite && showDeleteDialog) { // TODO
+                          final ConfirmAction action =
+                          await _asyncConfirmDialog(context);
+
+                          setState(() {
+                            if (action == ConfirmAction.ACCEPT) {
+                              setState(
+                                      () => this._isFavorite = false);
+                              BlocProvider.of<CandidateBloc>(
+                                  context)
+                                  .add(UpdateFavoriteStatus(
+                                  _candidate));
+                            }
+                          });
+                        } else {
+                          setState(() {
+                            _isFavorite = !_isFavorite;
+                            BlocProvider.of<CandidateBloc>(context)
+                                .add(
+                                UpdateFavoriteStatus(_candidate));
+                          });
+                        }
+                      },
                     ),
                   ],
                 ),
@@ -186,7 +173,8 @@ class _CandidateWidgetState extends State<CandidateWidget> {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text('Favorit löschen?'),
-          content: const Text('Soll der Favorit gelöscht werden?'),
+          semanticLabel: 'Favorit löschen?',
+          content: const Text('Kandidat:in aus Favoriten entfernen?'),
           actions: [
             TextButton(
               child: const Text('ABBRECHEN'),
