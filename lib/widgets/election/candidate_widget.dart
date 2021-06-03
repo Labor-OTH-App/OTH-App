@@ -89,7 +89,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                     Container(
                         width: 80.0,
                         height: 80.0,
-                        margin: EdgeInsets.fromLTRB(8.0, 12.0, 4.0, 2.0),
+                        margin: EdgeInsets.fromLTRB(8.0, 8.0, 4.0, 4.0),
                         decoration: new BoxDecoration(
                             shape: BoxShape.circle,
                             image: new DecorationImage(
