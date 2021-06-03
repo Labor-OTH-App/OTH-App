@@ -8,6 +8,7 @@ import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/election/election_bloc.dart';
+import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
@@ -22,6 +23,9 @@ import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.da
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 import 'package:oth_app/screens/election/election_informations_screen.dart';
 import 'package:oth_app/screens/election/election_overview_screen.dart';
+import 'package:oth_app/screens/election/candidate_detail_screen.dart';
+import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
+import 'package:oth_app/screens/election/candidate_overview_screen.dart';
 import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
@@ -151,6 +155,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
+        BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()),
         BlocProvider<BusConnectionPlanBloc>(create: (context) => BusConnectionPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
@@ -229,7 +234,10 @@ class OthApp extends StatelessWidget {
             UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
             ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen(),
             ElectionInformationsScreen.routeName: (ctx) => ElectionInformationsScreen(),
-            ShowElectionPdfScreen.routeName: (ctx) => ShowElectionPdfScreen()
+            ShowElectionPdfScreen.routeName: (ctx) => ShowElectionPdfScreen(),
+            CandidateOverviewScreen.routeName: (ctx) => CandidateOverviewScreen(),
+            CandidateFavoritesScreen.routeName: (ctx) => CandidateFavoritesScreen(),
+            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen()
           },
         ),
       ),
@@ -617,7 +625,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 height: containerHeight,
                                 child: Row(
                                   mainAxisAlignment:
-                                  MainAxisAlignment.spaceAround,
+                                      MainAxisAlignment.spaceAround,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     ImageIcon(
@@ -629,7 +637,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                     Text(heading,
                                         style: TextStyle(
                                             color:
-                                            Theme.of(context).accentColor,
+                                                Theme.of(context).accentColor,
                                             fontSize: 18)),
                                     Icon(Icons.arrow_forward_ios,
                                         color: Theme.of(context).accentColor,
