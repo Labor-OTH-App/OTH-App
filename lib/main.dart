@@ -128,7 +128,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
-        BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()), // TODO
+        BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()),
         BlocProvider<BusConnectionPlanBloc>(create: (context) => BusConnectionPlanBloc()),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
