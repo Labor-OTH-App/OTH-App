@@ -3,16 +3,14 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/election_informations/election_informations_helper.dart';
 
-class ElectionInformationsScreen extends StatefulWidget {
-  static const routeName = "/election_informations_screen";
+class ElectionInformationScreen extends StatefulWidget {
+  static const routeName = "/election_information_screen";
 
   @override
-  State<StatefulWidget> createState() => _ElectionInformationsScreenState();
+  State<StatefulWidget> createState() => _ElectionInformationScreenState();
 }
 
-class _ElectionInformationsScreenState
-    extends State<ElectionInformationsScreen> {
-
+class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   int _selectedIndex = 0;
   List<String> _options = ['Senat', 'Konvent', 'Fakultätsrat'];
   String whatTo = "";

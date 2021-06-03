@@ -233,10 +233,13 @@ class OthApp extends StatelessWidget {
             InfoScreen.routeName: (ctx) => InfoScreen(),
             UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
             ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen(),
-            ElectionInformationsScreen.routeName: (ctx) => ElectionInformationsScreen(),
+            ElectionInformationScreen.routeName: (ctx) =>
+                ElectionInformationScreen(),
             ShowElectionPdfScreen.routeName: (ctx) => ShowElectionPdfScreen(),
-            CandidateOverviewScreen.routeName: (ctx) => CandidateOverviewScreen(),
-            CandidateFavoritesScreen.routeName: (ctx) => CandidateFavoritesScreen(),
+            CandidateOverviewScreen.routeName: (ctx) =>
+                CandidateOverviewScreen(),
+            CandidateFavoritesScreen.routeName: (ctx) =>
+                CandidateFavoritesScreen(),
             CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen()
           },
         ),
