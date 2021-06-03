@@ -1,4 +1,3 @@
-import 'dart:ui' as Img;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
@@ -16,11 +15,9 @@ class CandidateWidget extends StatefulWidget {
   final Candidate candidate;
   final bool showDeleteDialog;
 
-  CandidateWidget(
-      {Candidate candidate, bool showDeleteDialog})
+  CandidateWidget({Candidate candidate, bool showDeleteDialog})
       : this.candidate = candidate,
         this.showDeleteDialog = showDeleteDialog;
-
 
   @override
   _CandidateWidgetState createState() =>
@@ -32,7 +29,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
 
   @override
   void initState() {
-    _candidate = widget.candidate;
     super.initState();
   }
 
@@ -42,11 +38,11 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   }
 
   Candidate candidate;
-  Candidate _candidate;
   bool _isFavorite;
   bool showDeleteDialog;
 
-  _CandidateWidgetState(this.candidate, this._isFavorite, this.showDeleteDialog);
+  _CandidateWidgetState(
+      this.candidate, this._isFavorite, this.showDeleteDialog);
 
   @override
   Widget build(BuildContext context) {
@@ -55,10 +51,11 @@ class _CandidateWidgetState extends State<CandidateWidget> {
         listener: (BuildContext context, CandidateState state) {
           if (state is CandidateLoaded) {
             setState(() {
-              _candidate.isFavorite = state.candidates
-                  .firstWhere((itCandidate) => itCandidate.id == _candidate.id)
+              candidate = widget.candidate;
+              candidate.isFavorite = state.candidates
+                  .firstWhere((itCandidate) => itCandidate.id == candidate.id)
                   .isFavorite;
-              _isFavorite = _candidate.isFavorite;
+              _isFavorite = candidate.isFavorite;
             });
           }
         },
@@ -74,7 +71,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
           onTap: () => Navigator.of(context).pushNamed(
               CandidateDetailScreen.routeName,
               arguments: CandidateDetailScreenArguments(
-                  candidateId: _candidate.id, isFavorite: _candidate.isFavorite)),
+                  candidateId: candidate.id, isFavorite: _isFavorite)),
           child: Card(
             elevation: 5,
             margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
@@ -86,40 +83,67 @@ class _CandidateWidgetState extends State<CandidateWidget> {
               children: <Widget>[
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  verticalDirection: VerticalDirection.down,
                   children: <Widget>[
                     Container(
-                        width: 75.0,
-                        height: 75.0,
+                        width: 80.0,
+                        height: 80.0,
+                        margin: EdgeInsets.fromLTRB(8.0, 12.0, 4.0, 2.0),
                         decoration: new BoxDecoration(
                             shape: BoxShape.circle,
                             image: new DecorationImage(
-                                fit: BoxFit.fill,
-                                image: NetworkImage(ApiConfigHelper.getApiUrl() + APIConfig.ELECTION_CANDIDATES_API + "/" + _candidate.id.toString() + "/image"),
-                            )
-                        )
-            ),
+                              fit: BoxFit.fill,
+                              image: NetworkImage(ApiConfigHelper.getApiUrl() +
+                                  APIConfig.ELECTION_CANDIDATES_API +
+                                  "/" +
+                                  candidate.id.toString() +
+                                  "/image"),
+                            ))),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Padding(
                             padding: EdgeInsets.only(
-                                left: 10.0, top: 7.0, bottom: 3.0),
+                                left: 10.0, top: 8.0, bottom: 8.0),
                             child: Row(
                               children: <Widget>[
-                                Expanded (
-                                  child: Column (
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    Text(_candidate.firstName + " " + _candidate.lastName, style: TextStyle(fontSize: 16, color: Colors.black)),
-                                    Text(_candidate.course, style: TextStyle(fontSize: 14, color: Colors.grey)),
-                                    Text("Semester " + _candidate.term.toString(), style: TextStyle(fontSize: 14, color: Colors.grey)),
-                                    Text(""),
-                                    Text("\"" + _candidate.motto + "\"", style: TextStyle(fontSize: 18, color: Colors.grey)),],
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      Text(
+                                          candidate.firstName +
+                                              " " +
+                                              candidate.lastName,
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.black)),
+                                      Text(candidate.course,
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.black54)),
+                                      Text(
+                                          "Semester " +
+                                              candidate.term.toString(),
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.black54)),
+                                      Text(""),
+                                      Text(
+                                          (candidate.motto != null &&
+                                                  candidate.motto != "")
+                                              ? "\"" + candidate.motto + "\""
+                                              : "",
+                                          style: TextStyle(
+                                              fontSize: 17,
+                                              color: Colors.black54)),
+                                    ],
+                                  ),
                                 ),
-                                ),
-
                               ],
                             ),
                           ),
@@ -127,31 +151,26 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                       ),
                     ),
                     IconButton(
-                      icon: Icon(_isFavorite
-                          ? Icons.bookmark
-                          : Icons.bookmark_border),
+                      icon: Icon(
+                          _isFavorite ? Icons.bookmark : Icons.bookmark_border),
                       iconSize: 30,
                       onPressed: () async {
-                        if (_isFavorite && showDeleteDialog) { // TODO
+                        if (_isFavorite && showDeleteDialog) {
                           final ConfirmAction action =
-                          await _asyncConfirmDialog(context);
+                              await _asyncConfirmDialog(context);
 
                           setState(() {
                             if (action == ConfirmAction.ACCEPT) {
-                              setState(
-                                      () => this._isFavorite = false);
-                              BlocProvider.of<CandidateBloc>(
-                                  context)
-                                  .add(UpdateFavoriteStatus(
-                                  _candidate));
+                              setState(() => this._isFavorite = false);
+                              BlocProvider.of<CandidateBloc>(context)
+                                  .add(UpdateFavoriteStatus(candidate));
                             }
                           });
                         } else {
                           setState(() {
                             _isFavorite = !_isFavorite;
                             BlocProvider.of<CandidateBloc>(context)
-                                .add(
-                                UpdateFavoriteStatus(_candidate));
+                                .add(UpdateFavoriteStatus(candidate));
                           });
                         }
                       },

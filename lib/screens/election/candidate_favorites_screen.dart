@@ -16,11 +16,9 @@ class CandidateFavoritesScreen extends StatefulWidget {
   _CandidateFavoritesScreenState createState() {
     return _CandidateFavoritesScreenState();
   }
-
 }
 
 class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
-
   _CandidateFavoritesScreenState() {
     //
   }
@@ -29,7 +27,6 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   void initState() {
     super.initState();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +47,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
             child: Column(
               children: <Widget>[
                 Expanded(
-                    child: _favoriteCandidatesListView(),
+                  child: _favoriteCandidatesListView(),
                 ),
               ],
             ),
@@ -61,24 +58,24 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   }
 
   Widget _appBarView() => AppBar(
-    title: Text("KANDIDAT:INNEN"),
-    centerTitle: true,
-    actions: <Widget>[
-      IconButton(
-        icon: const Icon(Icons.delete),
-        onPressed: () async {
-          final ConfirmAction action = await _asyncConfirmDialog(context);
+        title: Text("KANDIDAT:INNEN"),
+        centerTitle: true,
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.delete),
+            onPressed: () async {
+              final ConfirmAction action = await _asyncConfirmDialog(context);
 
-          setState(() {
-            if (action == ConfirmAction.ACCEPT) {
-              BlocProvider.of<CandidateBloc>(context)
-                  .add(DeleteFavorites());
-            }
-          });
-        },
-      )
-    ],
-  );
+              setState(() {
+                if (action == ConfirmAction.ACCEPT) {
+                  BlocProvider.of<CandidateBloc>(context)
+                      .add(DeleteFavorites());
+                }
+              });
+            },
+          )
+        ],
+      );
 
   Widget _favoriteCandidatesListView() {
     return BlocConsumer(
@@ -115,8 +112,8 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
     return ListView.builder(
       shrinkWrap: true,
       itemCount: favoriteCandidates.length,
-      itemBuilder: (BuildContext context, int index) =>
-          CandidateWidget(candidate: favoriteCandidates[index], showDeleteDialog: true),
+      itemBuilder: (BuildContext context, int index) => CandidateWidget(
+          candidate: favoriteCandidates[index], showDeleteDialog: true),
     );
   }
 

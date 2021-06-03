@@ -27,7 +27,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   }
 
   @override
-  CandidateState get initialState => CandidateUninitialized(); // TODO
+  CandidateState get initialState => CandidateUninitialized();
 
   @override
   Stream<CandidateState> mapEventToState(CandidateEvent event) async* {
@@ -47,8 +47,9 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       } else if (event is UpdateFilterType) {
         _updateFiltertype(event.type);
       }
-
+       // this._candidates = filterCandidatesForType(this._candidates, this._type);
       yield CandidateLoaded(this._candidates, this._favoriteCandidates, this._type);
+
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -80,7 +81,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   }
 
   void _updateFiltertype(String type) {
-      _type = type;
+    _type = type;
   }
 
   void _deleteFavouritesList() {
@@ -97,16 +98,16 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     this._electionFavoriteStore.deleteAll();
   }
 
-  List<Candidate> _markFavoriteCandidates(
-      List<Candidate> jobs, List<Candidate> favoriteJobs) {
-    for (int i = 0; i < jobs.length; i++) {
+  List<Candidate> _markFavoriteCandidates(List<Candidate> candidates,
+      List<Candidate> favoriteJobs) {
+    for (int i = 0; i < candidates.length; i++) {
       for (int k = 0; k < favoriteJobs.length; k++) {
-        if (jobs[i].id == favoriteJobs[k].id) {
-          jobs[i].isFavorite = favoriteJobs[k].isFavorite;
+        if (candidates[i].id == favoriteJobs[k].id) {
+          candidates[i].isFavorite = favoriteJobs[k].isFavorite;
           continue;
         }
       }
     }
-    return jobs;
+    return candidates;
   }
 }

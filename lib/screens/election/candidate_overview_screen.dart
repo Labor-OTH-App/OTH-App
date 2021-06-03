@@ -21,10 +21,9 @@ class CandidateOverviewScreen extends StatefulWidget {
 }
 
 class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
-
   String _type;
   _CandidateOverviewScreenState() {
-  //
+    //
   }
 
   @override
@@ -37,34 +36,33 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
     return Scaffold(
       appBar: _appBarView(),
       body: new GestureDetector(
-        onTap: () {
-          FocusScope.of(context).requestFocus(new FocusNode());
-        },
-          child: SingleChildScrollView (
+          onTap: () {
+            FocusScope.of(context).requestFocus(new FocusNode());
+          },
+          child: SingleChildScrollView(
             child: Container(
               // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
               height: MediaQuery.of(context).size.height -
                   AppBar().preferredSize.height -
                   MediaQuery.of(context).padding.top,
               width: MediaQuery.of(context).size.width,
-              child:_candidatesListView(),
+              child: _candidatesListView(),
             ),
-          )
-        ),
+          )),
     );
   }
 
   Widget _appBarView() => AppBar(
-    title: Text("KANDIDAT:INNEN"),
-    centerTitle: true,
-    actions: <Widget>[
-      IconButton(
-        icon: const Icon(Icons.bookmark),
-        onPressed: () => Navigator.pushNamed(
-            context, CandidateFavoritesScreen.routeName),
-      )
-    ],
-  );
+        title: Text("KANDIDAT:INNEN"),
+        centerTitle: true,
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.bookmark),
+            onPressed: () => Navigator.pushNamed(
+                context, CandidateFavoritesScreen.routeName),
+          )
+        ],
+      );
 
   Widget _candidatesListView() {
     return BlocConsumer(
@@ -83,7 +81,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         return _getNoContent();
       }
       String type = state.type;
-      return _getLoadedContent(filterCandidatesForType(state.candidates, type), type);
+      return _getLoadedContent(
+          filterCandidatesForType(state.candidates, type), type);
     }
     return _getErrorContent();
   }
@@ -105,80 +104,103 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   }
 
   Widget _getLoadedContent(List<Candidate> candidates, String type) {
-    return Column(
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          mainAxisSize: MainAxisSize.max,
           children: [
-            Padding (
-              padding: const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 6),
-              child:
-               Row (
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  TextButton(
-                  style: ButtonStyle(
-                    foregroundColor: type == "Senat" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.grey),
-                    backgroundColor: type == "Senat" ? MaterialStateProperty.all<Color>(Colors.black) : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Senat" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.black),
-                  ),
-                    onPressed: () {setStateForFilterType("Senat");},
-                    child: Text('Senat'),
-                  ),
-                  TextButton(
-                    style: ButtonStyle(
-                      foregroundColor: type == "Studentischer Konvent" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.grey),
-                      backgroundColor: type == "Studentischer Konvent" ? MaterialStateProperty.all<Color>(Colors.black) : MaterialStateProperty.all<Color>(Colors.white),
-                      overlayColor: type == "Studentischer Konvent" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.black),
-                    ),
-                    onPressed: () {setStateForFilterType("Studentischer Konvent"); },
-                    child: Text('Konvent'),
-                  ),
-                  TextButton(
-                  style: ButtonStyle(
-                    foregroundColor: type == "Fakultaetsrat" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.grey),
-                    backgroundColor: type == "Fakultaetsrat" ? MaterialStateProperty.all<Color>(Colors.black) : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Fakultaetsrat" ? MaterialStateProperty.all<Color>(Colors.white) : MaterialStateProperty.all<Color>(Colors.black),
-                  ),
-                    onPressed: () {setStateForFilterType("Fakultaetsrat"); },
-                    child: Text('Fakultätsrat'),
+            Container(
+              width: (MediaQuery.of(context).size.width - 45) / 3,
+              child: TextButton(
+                style: ButtonStyle(
+                  foregroundColor: type == "Senat"
+                      ? MaterialStateProperty.all<Color>(Colors.white)
+                      : MaterialStateProperty.all<Color>(Colors.black54),
+                  backgroundColor: type == "Senat"
+                      ? MaterialStateProperty.all<Color>(Colors.black)
+                      : MaterialStateProperty.all<Color>(Colors.white),
+                  overlayColor: type == "Senat"
+                      ? MaterialStateProperty.all<Color>(Colors.white)
+                      : MaterialStateProperty.all<Color>(Colors.black),
                 ),
-              ],
-                  ),
-            ),
-
-            Expanded (
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: candidates != null ? candidates.length : 0, // should not be the case, but if it was there would be an error
-                itemBuilder: (BuildContext context, int index) =>
-                    new CandidateWidget(candidate: candidates[index], showDeleteDialog: false),
+                onPressed: () {
+                  setStateForFilterType("Senat");
+                },
+                child: Text('Senat'),
               ),
-            )
-
+            ),
+            Container(
+              width: (MediaQuery.of(context).size.width - 45) / 3,
+              child: TextButton(
+                style: ButtonStyle(
+                  foregroundColor: type == "Studentischer Konvent"
+                      ? MaterialStateProperty.all<Color>(Colors.white)
+                      : MaterialStateProperty.all<Color>(Colors.black54),
+                  backgroundColor: type == "Studentischer Konvent"
+                      ? MaterialStateProperty.all<Color>(Colors.black)
+                      : MaterialStateProperty.all<Color>(Colors.white),
+                  overlayColor: type == "Studentischer Konvent"
+                      ? MaterialStateProperty.all<Color>(Colors.white)
+                      : MaterialStateProperty.all<Color>(Colors.black),
+                ),
+                onPressed: () {
+                  setStateForFilterType("Studentischer Konvent");
+                },
+                child: Text('Konvent'),
+              ),
+            ),
+            Container(
+              width: (MediaQuery.of(context).size.width - 45) / 3,
+              child: TextButton(
+                style: ButtonStyle(
+                  foregroundColor: type == "Fakultaetsrat"
+                      ? MaterialStateProperty.all<Color>(Colors.white)
+                      : MaterialStateProperty.all<Color>(Colors.black54),
+                  backgroundColor: type == "Fakultaetsrat"
+                      ? MaterialStateProperty.all<Color>(Colors.black)
+                      : MaterialStateProperty.all<Color>(Colors.white),
+                  overlayColor: type == "Fakultaetsrat"
+                      ? MaterialStateProperty.all<Color>(Colors.white)
+                      : MaterialStateProperty.all<Color>(Colors.black),
+                ),
+                onPressed: () {
+                  setStateForFilterType("Fakultaetsrat");
+                },
+                child: Text('Fakultätsrat'),
+              ),
+            ),
           ],
-
-    );
+        ),
+      ),
+      Expanded(
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: candidates != null ? candidates.length : 0,
+          itemBuilder: (BuildContext context, int index) => new CandidateWidget(
+              candidate: candidates[index], showDeleteDialog: false),
+        ),
+      ),
+    ]);
   }
 
   Widget _getErrorContent() {
     return SingleChildScrollView(
       physics: AlwaysScrollableScrollPhysics(),
-      child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Padding(
-                padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
-                child: Text(
-                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                    textAlign: TextAlign.center
-                )
-            ),
-          ]
-      ),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Padding(
+            padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+            child: Text(
+                'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                textAlign: TextAlign.center)),
+      ]),
     );
   }
 
-  List<Candidate> filterCandidatesForType(List<Candidate> candidates, String type) {
+  List<Candidate> filterCandidatesForType(
+      List<Candidate> candidates, String type) {
     if (candidates.isEmpty) {
       return List.empty();
     }
@@ -188,22 +210,21 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         for (String office in candidate.offices) {
           if (office == type) {
             if (office == "Fakultaetsrat") {
-                String faculty = Provider.of<Config>(context, listen: false).getSelectedFaculty();
-                if (faculty == candidate.faculty) {
-                  if (!filteredCandidates.contains(candidate)) {
-                    filteredCandidates.add(candidate);
-                  }
+              String faculty = Provider.of<Config>(context, listen: false)
+                  .getSelectedFaculty();
+              if (faculty == candidate.faculty) {
+                if (!filteredCandidates.contains(candidate)) {
+                  filteredCandidates.add(candidate);
                 }
-            }
-            else {
+              }
+            } else {
               if (!filteredCandidates.contains(candidate)) {
                 filteredCandidates.add(candidate);
               }
             }
           }
         }
-      }
-      else {
+      } else {
         return List.empty();
       }
     }
@@ -213,11 +234,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   setStateForFilterType(String type) {
     setState(() {
       this._type = type;
-      BlocProvider.of<CandidateBloc>(context)
-          .add(
-          UpdateFilterType(this._type));
+      BlocProvider.of<CandidateBloc>(context).add(UpdateFilterType(this._type));
     });
   }
-
-
 }
