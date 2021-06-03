@@ -179,6 +179,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
       Expanded(
         child: ListView.builder(
           shrinkWrap: true,
+          // provide the type as key, so the list is updated correctly
+          key: new Key(type),
           itemCount: candidates != null ? candidates.length : 0,
           itemBuilder: (BuildContext context, int index) => new CandidateWidget(
               candidate: candidates[index], showDeleteDialog: false),
