@@ -8,7 +8,11 @@ import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/election/election_event.dart';
 import 'package:oth_app/blocs/election/election_state.dart';
 import 'package:oth_app/models/election/election_info.dart';
+import 'package:oth_app/screens/election/election_informations_screen.dart';
+import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:oth_app/models/pdf_screen_arguments.dart';
+
 
 class ElectionOverviewScreen extends StatefulWidget {
   static const routeName = "/election_overview_screen";
@@ -193,9 +197,14 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     _buildDivider(),
                     // Finally, the buttons forwarding to the detailed election pages are added
                     _buildForwardingButton("Wie könnt ihr wählen?", () => {}),
-                    _buildForwardingButton("Was könnt ihr wählen?", () => {}),
+                    _buildForwardingButton("Was könnt ihr wählen?", () => {Navigator
+                        .pushNamed(context, ElectionInformationsScreen.routeName)}),
                     _buildForwardingButton(
-                        "Org. Stud. Mitbestimmung", () => {}),
+                        "Org. Stud. Mitbestimmung", () => {Navigator.pushNamed(
+                      context,
+                      ShowElectionPdfScreen.routeName,
+                      arguments: PdfScreenArguments(title: "ORG. STUD. MITBESTIMMUNG", pdfUrl: "https://www.oth-regensburg.de/fileadmin/media/studium/campus-leben/studierendenvertretung/Hochschulwahl/infografik_studentische_mitbestimmung_neu.pdf", errorMessage: "Fehler"),
+                    )}),
                     Divider(
                         height: 15,
                         thickness: 3,

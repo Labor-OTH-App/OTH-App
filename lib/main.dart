@@ -8,6 +8,7 @@ import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/election/election_bloc.dart';
+import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
@@ -20,10 +21,12 @@ import 'package:oth_app/repositories/election_repository.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+import 'package:oth_app/screens/election/election_informations_screen.dart';
 import 'package:oth_app/screens/election/election_overview_screen.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
 import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
 import 'package:oth_app/screens/election/candidate_overview_screen.dart';
+import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
@@ -65,8 +68,6 @@ import 'package:page_indicator/page_indicator.dart';
 import 'blocs/bus_connection/bus_connection_bloc.dart';
 import 'helpers/notifications_helper.dart';
 import 'models/election/election_info.dart';
-import 'blocs/election/candidate_bloc.dart';
-
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 FlutterLocalNotificationsPlugin();
@@ -231,10 +232,12 @@ class OthApp extends StatelessWidget {
                 TimetableOccurrenceScreen(),
             InfoScreen.routeName: (ctx) => InfoScreen(),
             UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
+            ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen(),
+            ElectionInformationsScreen.routeName: (ctx) => ElectionInformationsScreen(),
+            ShowElectionPdfScreen.routeName: (ctx) => ShowElectionPdfScreen(),
             CandidateOverviewScreen.routeName: (ctx) => CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) => CandidateFavoritesScreen(),
-            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen(),
-            ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen()
+            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen()
           },
         ),
       ),
