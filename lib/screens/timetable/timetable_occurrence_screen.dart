@@ -7,9 +7,11 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
+import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
@@ -39,6 +41,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   TimetableOccurrence _timetableOccurrence;
   Subject _subject;
+  Occurrence _occurrence;
   bool _editMode = false;
   TextEditingController _professorController = TextEditingController();
   TextEditingController _dateController = TextEditingController();
@@ -49,9 +52,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   DateTime _newEndDate;
 
   void _getRouteArguments(BuildContext context) {
-    Map<String, dynamic> arguments = ModalRoute.of(context).settings.arguments;
-    _timetableOccurrence = arguments["timetableOccurrence"];
-    _subject = arguments["subject"];
+    TimetableOccurrenceScreenArguments arguments = ModalRoute.of(context).settings.arguments;
+    _timetableOccurrence = arguments.timetableOccurrence;
+    _subject = arguments.subject;
+    _occurrence = _subject.occurrences.firstWhere((occ) =>
+        occ.timetableOccurrences.any((ttOcc) => ttOcc.id==_timetableOccurrence.id));
     _professorController.text = _timetableOccurrence.professor;
     _dateController.text = DateHelper.getFormattedDateSpan(_timetableOccurrence.startTime, _timetableOccurrence.endTime);
     _roomController.text = _timetableOccurrence.room;
@@ -89,9 +94,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             title: "Serienelement löschen",
             contentText: "Willst du das Serienelement wirklich löschen?",
             onDelete: () async {
-              for(Occurrence o in _subject.occurrences) {
-                o.timetableOccurrences.removeWhere((element) => element.id == _timetableOccurrence.id);
-              }
+              if(_occurrence.reminder)
+                await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
+              _occurrence.timetableOccurrences.removeWhere((element) => element.id == _timetableOccurrence.id);
+
               await TimetableStore.instance.update(_subject);
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
               Navigator.of(context).popUntil(ModalRoute.withName(TimetableScreen.routeName));
@@ -199,6 +205,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       _editMode = false;
     });
     await TimetableStore.instance.update(_subject);
+    if(_occurrence.reminder){
+      await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
+      await scheduleTimetableOccurrenceNotification(_subject, _timetableOccurrence);
+    }
     BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
   }
 

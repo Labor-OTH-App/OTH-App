@@ -8,6 +8,10 @@ import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/election/candidate_bloc.dart';
+import 'package:oth_app/blocs/election/candidate_event.dart';
+import 'package:oth_app/blocs/election/election_bloc.dart';
+import 'package:oth_app/blocs/election/election_event.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
@@ -39,6 +43,8 @@ class DataHelper {
     _initCanteenPlan(context);
     _initLectureBloc(context);
     _initBusConnectionPlan(context);
+    _initCandidateBloc(context);
+    _initElection(context);
     loadSelectedFacultyDetails(context);
   }
 
@@ -80,6 +86,14 @@ class DataHelper {
 
   static void _initBusConnectionPlan(BuildContext context) {
     BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
+  }
+
+  static void _initCandidateBloc(BuildContext context) {
+    BlocProvider.of<CandidateBloc>(context).add(InitCandidate());
+  }
+
+  static void _initElection(BuildContext context) {
+    BlocProvider.of<ElectionBloc>(context).add(InitElection());
   }
 
   static void loadSelectedFacultyDetails(BuildContext context) async {

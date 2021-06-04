@@ -31,7 +31,7 @@ class OccurrenceForm extends StatefulWidget {
 class _OccurrenceFormState extends State<OccurrenceForm> {
 
   static const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "monatlich"];
+  static const REPETITION = ["einmalig", "wöchentlich", "zwei-wöchentlich", "vier-wöchentlich"];
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
   static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
   static const DROPDOWN_COLOR = Color.fromRGBO(51, 51, 51, 1);
@@ -45,6 +45,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   TextEditingController _startTimeController;
   TextEditingController _endTimeController;
   bool _exerciseValue;
+  bool _reminderValue;
   bool _occurrenceDeleted = false;
   bool _error = false;
   DateTime _startTime;
@@ -76,6 +77,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     _endTimeController = TextEditingController(text: _occurrence.endTime == null ? null : DateFormat("HH:mm").format(_endTime));
     _endTimeController.addListener(() => widget.onChanged(""));
     _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
+    _reminderValue = _newOccurrence() ? false : _occurrence.reminder ?? false;
     _roomController = TextEditingController(text: _newOccurrence() ? null : _occurrence.room);
   }
 
@@ -208,6 +210,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     int rep = REPETITION.indexWhere((r) => r == repetition);
     _occurrence.repetition = Occurrence.enumDecode(RepetitionEnumMap, rep);
     _occurrence.exercise = _exerciseValue;
+    _occurrence.reminder = _reminderValue;
     widget.onSaved(_occurrence, _occurrenceDeleted);
   }
 
@@ -350,6 +353,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               _getOccurrenceTitle(),
               _getRepetitionField(),
               _getDayAndType(),
+              _getReminder(),
               _getTimesAndRoom(),
               widget.last ? SizedBox(height: 22,) : Container(),
             ],
@@ -373,7 +377,26 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _getDayField(),
-          _getTypeSwitch()
+          _getSwitch("VL", "ÜB", _exerciseValue, (nV) => _exerciseValue = nV)
+        ],
+      ),
+    );
+  }
+
+  Widget _getReminder() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Container(
+            width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
+            child: Text(
+              "Erinnerung (-15 Min)",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+            ),
+          ),
+          _getSwitch("aus", "an", _reminderValue, (nV) => _reminderValue = nV)
         ],
       ),
     );
@@ -419,28 +442,28 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
   }
 
-  Widget _getTypeSwitch() {
+  Widget _getSwitch(String option1, String option2, bool value, ValueChanged<bool> updateValue) {
     return Container(
       width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text("VL", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.normal : FontWeight.bold),),
+          Text(option1, style: TextStyle(fontWeight: value ? FontWeight.normal : FontWeight.bold),),
           Transform.scale(scale: 1.2,
             child: new Switch(
               activeTrackColor: Colors.white,
               inactiveTrackColor: Colors.white,
               activeColor: Theme.of(context).primaryColor,
               inactiveThumbColor: Theme.of(context).primaryColor,
-              value: _exerciseValue,
+              value: value,
               onChanged: (newValue) {
                 widget.onChanged("");
                 setState(() {
-                  _exerciseValue = newValue;
+                  updateValue(newValue);
                 });
               },
             ),),
-          Text("ÜB", style: TextStyle(fontWeight: _exerciseValue ? FontWeight.bold : FontWeight.normal),),
+          Text(option2, style: TextStyle(fontWeight: value ? FontWeight.bold : FontWeight.normal),),
         ],
       ),
     );
