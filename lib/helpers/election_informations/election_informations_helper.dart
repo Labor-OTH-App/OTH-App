@@ -16,7 +16,7 @@ class ElectionInformationsHelper {
     try {
       Map<String, dynamic> payload = {};
 
-      final apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
+      final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
       final response =
           await http.Client().get(apiUrl + APIConfig.ELECTION_INFO_API,
           headers: <String, String>{
