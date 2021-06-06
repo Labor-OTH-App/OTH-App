@@ -24,7 +24,7 @@ class ElectionInformationsHelper {
           });
           //body: json.encode(payload));
       if(response.statusCode == 200) {
-        electionInfo = ElectionInfo.fromJson(jsonDecode(response.body));
+        electionInfo = ElectionInfo.fromJson(json.decode(utf8.decode(response.bodyBytes)));
         //success - do nothing
       }
       else{
@@ -43,8 +43,6 @@ class ElectionInformationsHelper {
     }
 
     } catch (error) {
-      //_showSendingResponseDialog(context,
-         // "Fehler beim Senden des Feedbacks! Bitte später noch einmal versuchen.");
       print(error.toString());
       return Future.error(error);
     }
