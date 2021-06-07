@@ -66,7 +66,6 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
             tooltip: "Alle Favoriten löschen",
             onPressed: () async {
               final ConfirmAction action = await _asyncConfirmDialog(context);
-
               setState(() {
                 if (action == ConfirmAction.ACCEPT) {
                   BlocProvider.of<CandidateBloc>(context)
