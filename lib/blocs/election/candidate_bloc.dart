@@ -74,8 +74,10 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
 
     if (favoritesIndex != -1)
       this._favoriteCandidates.removeAt(favoritesIndex);
-    else
+    else {
+      candidate.isFavorite = true;
       this._favoriteCandidates.add(candidate);
+    }
 
     this._electionFavoriteStore.update(this._favoriteCandidates);
   }
