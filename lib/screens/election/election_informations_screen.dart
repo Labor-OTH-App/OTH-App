@@ -11,8 +11,7 @@ class ElectionInformationScreen extends StatefulWidget {
   State<StatefulWidget> createState() => _ElectionInformationScreenState();
 }
 
-class _ElectionInformationScreenState
-    extends State<ElectionInformationScreen> {
+class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   String _type = "Senat";
   String _whatTo = "";
 
@@ -27,26 +26,26 @@ class _ElectionInformationScreenState
 
   Widget build(BuildContext context) {
     ElectionInformationsHelper.getTextFor(_type).then((val) => setState(() {
-      _whatTo = val;
-    }));
+          _whatTo = val;
+        }));
     return Scaffold(
       appBar: AppBar(
         title: Text('WAS KÖNNT IHR WÄHLEN?'),
       ),
       body: new GestureDetector(
-          onTap: () {
-            FocusScope.of(context).requestFocus(new FocusNode());
-          },
-          child: SingleChildScrollView(
+        onTap: () {
+          FocusScope.of(context).requestFocus(new FocusNode());
+        },
+        child: SingleChildScrollView(
             child: Container(
-              // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
-              height: MediaQuery.of(context).size.height -
-                  AppBar().preferredSize.height -
-                  MediaQuery.of(context).padding.top,
-              width: MediaQuery.of(context).size.width,
-              child: _getLoadedContent(_type),
-            ),
-          )),
+          // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
+          height: MediaQuery.of(context).size.height -
+              AppBar().preferredSize.height -
+              MediaQuery.of(context).padding.top,
+          width: MediaQuery.of(context).size.width,
+          child: _getLoadedContent(_type),
+        )),
+      ),
     );
   }
 
@@ -109,13 +108,13 @@ class _ElectionInformationScreenState
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
-                  foregroundColor: type == "Fakultaetsrat"
+                  foregroundColor: type == "Fakultätsrat"
                       ? MaterialStateProperty.all<Color>(Colors.white)
                       : MaterialStateProperty.all<Color>(Colors.black54),
-                  backgroundColor: type == "Fakultaetsrat"
+                  backgroundColor: type == "Fakultätsrat"
                       ? MaterialStateProperty.all<Color>(Colors.black)
                       : MaterialStateProperty.all<Color>(Colors.white),
-                  overlayColor: type == "Fakultaetsrat"
+                  overlayColor: type == "Fakultätsrat"
                       ? MaterialStateProperty.all<Color>(Colors.white)
                       : MaterialStateProperty.all<Color>(Colors.black),
                 ),
@@ -139,7 +138,8 @@ class _ElectionInformationScreenState
                   shadowColor: Colors.black,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0)),
-                  child: Column(children: <Widget>[
+                  child: SingleChildScrollView(
+                      child: Column(children: <Widget>[
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -157,7 +157,7 @@ class _ElectionInformationScreenState
                                     Expanded(
                                       child: Column(
                                         crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                            CrossAxisAlignment.start,
                                         mainAxisSize: MainAxisSize.max,
                                         children: [Text(_whatTo)],
                                       ),
@@ -170,7 +170,7 @@ class _ElectionInformationScreenState
                         )
                       ],
                     ),
-                  ]))))
+                  ])))))
     ]);
   }
 }
