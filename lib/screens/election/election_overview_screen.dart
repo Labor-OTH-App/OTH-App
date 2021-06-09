@@ -206,12 +206,12 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         () => Navigator.pushNamed(
                             context, ElectionInformationScreen.routeName)),
                     _buildForwardingButton(
-                        "Org. Stud. Mitbestimmung",
+                        "Stud. Mitbestimmung",
                         () => Navigator.pushNamed(
                               context,
                               ShowElectionPdfScreen.routeName,
                               arguments: PdfScreenArguments(
-                                  title: "ORG. STUD. MITBESTIMMUNG",
+                                  title: "STUD. MITBESTIMMUNG",
                                   pdfUrl:
                                       "https://www.oth-regensburg.de/fileadmin/media/studium/campus-leben/studierendenvertretung/Hochschulwahl/infografik_studentische_mitbestimmung_neu.pdf",
                                   errorMessage: "Fehler"),
