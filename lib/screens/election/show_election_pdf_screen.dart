@@ -46,7 +46,7 @@ class ShowElectionPdfScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("ORG. STUD. MITBESTIMMUNG"),
+        title: Text("STUD. MITBESTIMMUNG"),
       ),
       body: _buildPdfContent(context, arguments.pdfUrl, arguments.errorMessage),
     );
