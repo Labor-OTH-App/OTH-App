@@ -87,6 +87,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
     _lectureStartDates = List.generate(7, (index) => DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 8, 15).add(Duration(hours: index * 1, minutes: index * 45)));
     _lectureEndDates = List.generate(7, (index) => DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 9, 45).add(Duration(hours: index * 1, minutes: index * 45)));
+    // In order to account for the long time slot at starting time 11:45, 15 minutes need to be added to all subsequent date times
+    _lectureStartDates = _lectureStartDates.asMap().map((index, value) => index >= 3 ? MapEntry(index, value.add(Duration(minutes: 15))) : MapEntry(index, value)).values.toList();
+    _lectureEndDates = _lectureEndDates.asMap().map((index, value) => index >= 2 ? MapEntry(index, value.add(Duration(minutes: 15))) : MapEntry(index, value)).values.toList();
   }
 
   void _setHolidays() {
@@ -194,11 +197,21 @@ class _TimetableScreenState extends State<TimetableScreen> {
         arguments: TimetableOccurrenceScreenArguments(subject, timetableOccurrence));
   }
 
-  List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence ) {
+  bool _isLongSlot(int currentLectureIndex) {
     int startHour = int.parse((START_TIMES[currentLectureIndex].split(":").first));
     int startMinute = int.parse((START_TIMES[currentLectureIndex].split(":").last));
 
     if (startHour == 11 && startMinute == 45) {
+      return true;
+    }
+    return false;
+  }
+
+  List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence ) {
+    int startHour = int.parse((START_TIMES[currentLectureIndex].split(":").first));
+    int startMinute = int.parse((START_TIMES[currentLectureIndex].split(":").last));
+
+    if (_isLongSlot(currentLectureIndex)) {
       return _calculateHeightsForLongSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
     }
     return _calculateHeightsForNormalSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
@@ -655,13 +668,15 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
     double width = _timeSlotWidth / length;
     List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence);
+    double timeSlotHeight = _isLongSlot(numberOfClass) ? LONG_TIME_SLOT_HEIGHT : TIME_SLOT_HEIGHT;
+
     return Column(
       children: [
         InkWell(
           onTap: _openSubjectOverviewScreen,
           child: Container(
             width: width,
-            height: TIME_SLOT_HEIGHT - heights[0] > 13 ? heights[0] : 67 ,
+            height: timeSlotHeight - heights[0] > 13 ? heights[0] : 67 ,
             color: _getTimeSlotColor(weekday),
           ),
         ),
@@ -724,7 +739,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           onTap: _openSubjectOverviewScreen,
           child: Container(
             width: width,
-            height: TIME_SLOT_HEIGHT - heights[2] > 13 ? heights[2] : 67,
+            height: timeSlotHeight - heights[2] > 13 ? heights[2] : 67,
             color: _getTimeSlotColor(weekday),
           ),
         ),
