@@ -320,12 +320,16 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   Widget _getOccurrenceFields() {
-    return Stack(
+    return Column(
+      children: [
+        Stack(
         children: [
           _getOccurrenceCard(),
           _getDeleteButton(),
+          ]
+        ),
           widget.last ? _getAddButton() : Container(),
-        ]
+      ],
     );
   }
 
@@ -392,7 +396,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           Container(
             width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
             child: Text(
-              "Erinnerung (-15 Min)",
+              "Erinnerung (15 Min)",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
           ),
@@ -626,29 +630,19 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   Widget _getAddButton() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 210.0, right: 16.0, bottom: 16.0),
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Container(
-          height: 56,
-          width: 56,
-          decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.all(Radius.circular(28)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                  spreadRadius: 0,
-                )
-              ]
-          ),
-          child: IconButton(
-              icon: Icon(Icons.add, color: Theme.of(context).primaryColor,),
-              tooltip: "Vorkommen hinzufügen",
-              onPressed: widget.onAdded
-          ),
+    return Container(
+      margin: EdgeInsets.all(15),
+      child: Ink(
+        padding: EdgeInsets.all(5),
+        decoration: const ShapeDecoration(
+          color: Colors.white,
+          shape: CircleBorder(),
+        ),
+        child: IconButton(
+          icon: Icon(Icons.add, color: Theme.of(context).primaryColor),
+          tooltip: "Vorkommen hinzufügen",
+          onPressed: widget.onAdded,
+
         ),
       ),
     );
