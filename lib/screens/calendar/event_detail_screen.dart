@@ -362,28 +362,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         padding: const EdgeInsets.only(bottom: 8.0, right: 8.0),
         child: FloatingActionButton(
           onPressed: () {
-            Platform.isIOS
-                ? showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: Text('iOS Unterstützung'),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Text(
-                                'Dieses Feature wird für iOS noch nicht unterstützt, aber folgt in der nächsten Version.')
-                          ],
-                        ),
-                        actions: <Widget>[
-                          TextButton(
-                            child: Text('Ok'),
-                            onPressed: () => Navigator.of(context).pop(),
-                          )
-                        ],
-                      );
-                    })
-                : _showNotificationDialog();
+            _showNotificationDialog();
           },
           child: Icon(
             Icons.alarm,
