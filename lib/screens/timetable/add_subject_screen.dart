@@ -19,6 +19,7 @@ import 'package:oth_app/widgets/timetable/subject_form.dart';
 import 'package:sembast/sembast.dart';
 import 'package:uuid/uuid.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
+import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
@@ -249,16 +250,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       case Repetition.weekly:
         // Repetition starts at the beginning of the semester
-        int weeksFromSemStartInDays = (-1) *
-            ((newOcc.startTime.difference(currentPeriod.start).inDays ~/ 7) *
-                7);
-        newOcc.startTime =
-            _changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
-        newOcc.endTime =
-            _changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
+        int weeksFromSemStartInDays = (-1) * ((newOcc.startTime.difference(currentPeriod.start).inDays~/7)*7);
+        newOcc.startTime = changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
+        newOcc.endTime = changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
 
-        repeatingDays = 7;
-        break;
+        repeatingDays = 7; break;
         break;
 
       case Repetition.twoWeekly:
@@ -308,24 +304,16 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
           shortName: _subject.shortName,
           exercise: newOcc.exercise,
           professor: _subject.professor,
-          startTime: _changeDaysSecure(newOcc.startTime, i * repeatingDays),
-          endTime: _changeDaysSecure(newOcc.endTime, i * repeatingDays));
+          startTime: changeDaysSecure(newOcc.startTime, i * repeatingDays),
+          endTime: changeDaysSecure(newOcc.endTime, i * repeatingDays)
+      );
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if (newOcc.reminder)
         await scheduleTimetableOccurrenceNotification(_subject, newTtOcc);
 
       i++;
-    } while (_changeDaysSecure(newOcc.endTime, i * repeatingDays)
-            .isBefore(currentPeriod.end) &&
-        repeatingDays > 0);
-  }
-
-  DateTime _changeDaysSecure(DateTime time, int days) {
-    // Use negative days for subtraction
-    DateTime newTime = time.add(Duration(days: days));
-    // Corrects the twice yearly time change
-    return newTime.add(Duration(hours: (time.hour - newTime.hour)));
+    } while(changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);
   }
 
   @override
