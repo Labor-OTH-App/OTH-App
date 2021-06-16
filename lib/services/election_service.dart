@@ -36,6 +36,7 @@ class ElectionService {
       List candidatesRaw = List.from(response.data);
       List<Candidate> candidates =
       candidatesRaw.map((job) => Candidate.fromJson(job)).toList();
+      candidates.sort((a,b) => a.lastName.compareTo(b.lastName) );
       return candidates;
     } catch (error, stacktrace) {
       print(error);
