@@ -39,8 +39,7 @@ class Event {
     ??
     '
     noMaster
-    '
-    ;
+    ';
   }
 
   String toJsonString() {
