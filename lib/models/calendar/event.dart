@@ -33,13 +33,7 @@ class Event {
     this.location = _checkNullOrEmpty(data['location']) ? 'keine Ortsangabe' : data['location'];
     this.organizer = data['organizer'] != null ? Organizer.fromJson(data['organizer']) : Organizer.fallback();
     this.description = _checkNullOrEmpty(data['description']) ? 'keine Beschreibung' : data['description'];
-    this.masterId = data['masterId
-    '
-    ]
-    ??
-    '
-    noMaster
-    ';
+    this.masterId = data['masterId'] ?? 'noMaster';
   }
 
   String toJsonString() {
