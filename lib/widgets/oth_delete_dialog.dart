@@ -11,20 +11,26 @@ class OthDeleteDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8.0)
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
       title: Text(title),
       content: Text(contentText),
       actions: [
         TextButton(
-          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
-          onPressed: onCancel != null ? onCancel : () {
-            Navigator.of(context).pop();
-          },
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
+          onPressed: onCancel != null
+              ? onCancel
+              : () {
+                  Navigator.of(context).pop();
+                },
         ),
         TextButton(
-          child: Text('Löschen', style: TextStyle(color: Colors.red),),
+          child: Text(
+            'Löschen',
+            style: TextStyle(color: Colors.red),
+          ),
           onPressed: onDelete,
         )
       ],

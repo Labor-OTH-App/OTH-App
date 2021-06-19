@@ -48,7 +48,6 @@ class Config with ChangeNotifier {
   }
 
   Future<void> storeConfigData(String newFaculty) async {
-
     // Updating selected Faculty
     final prefs = await SharedPreferences.getInstance();
     final configData = json.encode({
@@ -69,10 +68,7 @@ class Config with ChangeNotifier {
     } else {
       await FacultyStore.instance.insert([
         Faculty(
-            identifier: newFaculty,
-            selectedInFeed: true,
-            name: "",
-            feeds: [])
+            identifier: newFaculty, selectedInFeed: true, name: "", feeds: [])
       ]);
     }
   }

@@ -26,17 +26,18 @@ class EditOccurrenceDialog extends StatelessWidget {
     return AlertDialog(
       title: Text("Was willst du bearbeiten?"),
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(8.0))
-      ),
+          borderRadius: const BorderRadius.all(Radius.circular(8.0))),
       content: Container(
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _getButton(context, "Serienelement bearbeiten", () => _editOccurrence(context)),
+            _getButton(context, "Serienelement bearbeiten",
+                () => _editOccurrence(context)),
             Padding(
               padding: const EdgeInsets.only(top: 16.0),
-              child: _getButton(context, "Serie bearbeiten", () => _editMaster(context)),
+              child: _getButton(
+                  context, "Serie bearbeiten", () => _editMaster(context)),
             ),
           ],
         ),
@@ -44,7 +45,8 @@ class EditOccurrenceDialog extends StatelessWidget {
     );
   }
 
-  Widget _getButton(BuildContext context, String text, GestureTapCallback onTap) {
+  Widget _getButton(
+      BuildContext context, String text, GestureTapCallback onTap) {
     return InkWell(
       onTap: onTap,
       child: Row(
@@ -55,9 +57,13 @@ class EditOccurrenceDialog extends StatelessWidget {
               height: BUTTON_HEIGHT,
               decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(8.0)),
-                  color: Theme.of(context).primaryColor
-              ),
-              child: Center(child: Text(text, style: TextStyle(color: Colors.white, fontSize: 16), textAlign: TextAlign.center,)),
+                  color: Theme.of(context).primaryColor),
+              child: Center(
+                  child: Text(
+                text,
+                style: TextStyle(color: Colors.white, fontSize: 16),
+                textAlign: TextAlign.center,
+              )),
             ),
           ),
         ],

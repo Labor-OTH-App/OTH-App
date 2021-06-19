@@ -10,7 +10,7 @@ class Plan {
   }
 
   toMap() => {
-    "floor" : this.floor,
-    "plan" : this.url,
-  };
+        "floor": this.floor,
+        "plan": this.url,
+      };
 }

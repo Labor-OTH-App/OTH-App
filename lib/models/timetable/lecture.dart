@@ -10,7 +10,7 @@ class Lecture {
   }
 
   Map<String, dynamic> toMap() => {
-    "name" : name,
-    "shortName" : shortName,
-  };
+        "name": name,
+        "shortName": shortName,
+      };
 }

@@ -84,9 +84,7 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://hisinone-studium.oth-regensburg.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
               Icons.turned_in_outlined),
           buildListTile(
-              'OTH Shop',
-              'https://oth-shop.de/',
-              Icons.shopping_cart_sharp),
+              'OTH Shop', 'https://oth-shop.de/', Icons.shopping_cart_sharp),
           buildListTile(
               'Prüfungsanmeldung - Noten (QIS)',
               'https://qis.oth-regensburg.de/qisserver/rds?state=user&type=0&topitem=&breadCrumbSource=&topitem=functions',
@@ -103,10 +101,8 @@ class UsefulLinksScreen extends StatelessWidget {
               'Software - Office - Windows',
               'https://www.oth-regensburg.de/rechenzentrum/services-und-support/software/software-fuer-studierende.html',
               Icons.settings_system_daydream_sharp),
-          buildListTile(
-              'Studierendenvertretung (Stuv)',
-              'https://stuv.othr.de/',
-              Icons.group_rounded),
+          buildListTile('Studierendenvertretung (Stuv)',
+              'https://stuv.othr.de/', Icons.group_rounded),
           buildListTile(
               'Stundenplan (Web Untis)',
               'https://kephiso.webuntis.com/WebUntis/?school=OTH-Regensburg#/basic/login',
@@ -115,14 +111,10 @@ class UsefulLinksScreen extends StatelessWidget {
               'Stuv Chat',
               'https://stuv.oth-regensburg.de/stud-chat/channel/welcome',
               Icons.chat_outlined),
-          buildListTile(
-              'Virtual Nanny',
-              'https://virtualnanny.de/home',
+          buildListTile('Virtual Nanny', 'https://virtualnanny.de/home',
               Icons.child_care),
           buildListTile(
-              'Webmail',
-              'https://exchange.hs-regensburg.de/owa/',
-              Icons.email),
+              'Webmail', 'https://exchange.hs-regensburg.de/owa/', Icons.email),
         ],
       ),
     );
@@ -140,7 +132,8 @@ class UsefulLinksScreen extends StatelessWidget {
 
   Widget buildListTileForModuleHandBooks(BuildContext context) {
     String link;
-    String selectedFaculty = Provider.of<Config>(context, listen: false).getSelectedFaculty();
+    String selectedFaculty =
+        Provider.of<Config>(context, listen: false).getSelectedFaculty();
 
     linksToModuleHandBooks.forEach((key, value) {
       if (key == selectedFaculty) {
@@ -154,5 +147,4 @@ class UsefulLinksScreen extends StatelessWidget {
     }
     return Text('');
   }
-
 }

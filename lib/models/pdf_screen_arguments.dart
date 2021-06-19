@@ -5,5 +5,8 @@ class PdfScreenArguments {
   final String pdfUrl;
   final String errorMessage;
 
-  PdfScreenArguments({@required this.title, @required this.pdfUrl, @required this.errorMessage});
+  PdfScreenArguments(
+      {@required this.title,
+      @required this.pdfUrl,
+      @required this.errorMessage});
 }

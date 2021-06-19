@@ -19,7 +19,6 @@ class EventCategoryDialog extends StatefulWidget {
 }
 
 class _EventCategoryDialogState extends State<EventCategoryDialog> {
-
   List<EventCategory> _eventCategories = [];
 
   @override
@@ -34,7 +33,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
           } else if (state is DataLoading) {
             return _getLoadingContent();
           } else if (state is DataLoaded) {
-            for(EventCategory f in state.eventCategories) {
+            for (EventCategory f in state.eventCategories) {
               _eventCategories.add(EventCategory.fromJson(f.toMap()));
             }
             return FilterList(eventCategories: _eventCategories);
@@ -47,16 +46,23 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         TextButton(
-          child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Ok',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () async {
-            if(_eventCategories.length > 0) {
-              await CalendarCategoriesStore.instance.update(_eventCategories, saveSelection: false);
+            if (_eventCategories.length > 0) {
+              await CalendarCategoriesStore.instance
+                  .update(_eventCategories, saveSelection: false);
               BlocProvider.of<DataBloc>(context).add(UpdateData());
               BlocProvider.of<CalendarBloc>(context).add(UpdateCalendar());
             }
@@ -68,13 +74,17 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
   }
 
   Widget _getLoadingContent() {
-    return Center(child: LoadingIndicator(context).get(),);
+    return Center(
+      child: LoadingIndicator(context).get(),
+    );
   }
 
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.", textAlign: TextAlign.center),
+      child: Text(
+          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+          textAlign: TextAlign.center),
     );
   }
 }
@@ -89,9 +99,7 @@ class FilterList extends StatefulWidget {
 }
 
 class _FilterListState extends State<FilterList> {
-
   List<EventCategory> _eventCategories;
-
 
   @override
   void initState() {
@@ -100,14 +108,14 @@ class _FilterListState extends State<FilterList> {
   }
 
   void _handleAllSelected(bool allSelected) {
-    if(allSelected) {
-      for(int i = 0; i < _eventCategories.length; i++) {
+    if (allSelected) {
+      for (int i = 0; i < _eventCategories.length; i++) {
         setState(() {
           _eventCategories[i].isSelected = true;
         });
       }
     } else {
-      for(int i = 0; i < _eventCategories.length; i++) {
+      for (int i = 0; i < _eventCategories.length; i++) {
         setState(() {
           _eventCategories[i].isSelected = false;
         });
@@ -119,42 +127,38 @@ class _FilterListState extends State<FilterList> {
   Widget build(BuildContext context) {
     _eventCategories.sort((c1, c2) => c1.name.compareTo(c2.name));
     return Container(
-      width: MediaQuery.of(context).size.width * 0.9,
-      height: MediaQuery.of(context).size.height * 0.9,
-    child: Scrollbar(
-    isAlwaysShown: true,
-      child: ListView.builder(
-          shrinkWrap: true,
-          primary: true,
-          itemCount: _eventCategories.length + 1,
-          itemBuilder: (context, index) {
-            if(index == 0) {
-              return CheckboxListTile(
-                activeColor: Theme.of(context).primaryColor,
-                value: _eventCategories.every((value) {
-                  return value.isSelected == true;
-                }),
-                onChanged: (allSelected) => _handleAllSelected(allSelected),
-                title: const Text('Alle auswählen'),
-              );
-            } else {
-              return CheckboxListTile(
-                activeColor: Theme
-                    .of(context)
-                    .primaryColor,
-                value: _eventCategories[index - 1].isSelected,
-                onChanged: (changedValue) {
-                  setState(() {
-                    _eventCategories[index - 1].isSelected = changedValue;
-                  });
-                },
-                title: Text(_eventCategories[index - 1].name),
-              );
-            }
-          },
-        ),
-      )
-    );
+        width: MediaQuery.of(context).size.width * 0.9,
+        height: MediaQuery.of(context).size.height * 0.9,
+        child: Scrollbar(
+          isAlwaysShown: true,
+          child: ListView.builder(
+            shrinkWrap: true,
+            primary: true,
+            itemCount: _eventCategories.length + 1,
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return CheckboxListTile(
+                  activeColor: Theme.of(context).primaryColor,
+                  value: _eventCategories.every((value) {
+                    return value.isSelected == true;
+                  }),
+                  onChanged: (allSelected) => _handleAllSelected(allSelected),
+                  title: const Text('Alle auswählen'),
+                );
+              } else {
+                return CheckboxListTile(
+                  activeColor: Theme.of(context).primaryColor,
+                  value: _eventCategories[index - 1].isSelected,
+                  onChanged: (changedValue) {
+                    setState(() {
+                      _eventCategories[index - 1].isSelected = changedValue;
+                    });
+                  },
+                  title: Text(_eventCategories[index - 1].name),
+                );
+              }
+            },
+          ),
+        ));
   }
 }
-

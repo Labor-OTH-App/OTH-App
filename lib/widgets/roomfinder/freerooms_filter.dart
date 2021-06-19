@@ -8,11 +8,10 @@ import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/multiselect_dialog.dart';
 
-
 class FreeRoomsFilter extends StatefulWidget {
   final List<String> roomTypeFilter;
   final List<Equipment> equipmentFilter;
-  
+
   FreeRoomsFilter(this.equipmentFilter, this.roomTypeFilter);
 
   @override
@@ -20,7 +19,6 @@ class FreeRoomsFilter extends StatefulWidget {
 }
 
 class _FreeRoomsFilter extends State<FreeRoomsFilter> {
-
   DateTime selectedDate = DateTime.now();
   bool _isDateSelected = false;
   TimeOfDay selectedStartTime = TimeOfDay.now();
@@ -73,7 +71,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  _buildFilterButton(text: "Suchen", icon: Icon(Icons.search, size: 20, color: Colors.white), onTap: _getSearchedRooms,),
+                  _buildFilterButton(
+                    text: "Suchen",
+                    icon: Icon(Icons.search, size: 20, color: Colors.white),
+                    onTap: _getSearchedRooms,
+                  ),
                   Spacer(),
                   _deleteButton(),
                   //_buildFilterButton(text: "Löschen", icon: Icon(Icons.delete, size: 20, color: Colors.white), onTap: _resetFilter,),
@@ -105,18 +107,21 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                     padding: const EdgeInsets.only(left: 8.0),
                     child: multiSelectedRoomTypeValues.length > 0
                         ? Text(
-                      multiSelectedRoomTypeValues.length > 1
-                          ? multiSelectedRoomTypeValues
-                          .sublist(0, 2)
-                          .join(", ") + "..."
-                          : multiSelectedRoomTypeValues[0],
-                      textAlign: TextAlign.left,
-                      softWrap: false,
-                      overflow: TextOverflow.fade,
-                    )
+                            multiSelectedRoomTypeValues.length > 1
+                                ? multiSelectedRoomTypeValues
+                                        .sublist(0, 2)
+                                        .join(", ") +
+                                    "..."
+                                : multiSelectedRoomTypeValues[0],
+                            textAlign: TextAlign.left,
+                            softWrap: false,
+                            overflow: TextOverflow.fade,
+                          )
                         : Text("Raumart",
-                        style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: FONT_SIZE_FILTER),
-                        textAlign: TextAlign.left),
+                            style: TextStyle(
+                                color: CUSTOM_GREY_FILTERTEXT,
+                                fontSize: FONT_SIZE_FILTER),
+                            textAlign: TextAlign.left),
                   ),
                 ),
                 Padding(
@@ -147,12 +152,18 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                     padding: const EdgeInsets.only(left: 8.0),
                     child: multiSelectedEqValues.length > 0
                         ? Text(
-                            multiSelectedEqValues.length > 1
-                                ? multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(", ") + "..."
+                        multiSelectedEqValues.length > 1
+                                ? multiSelectedEqValues
+                                        .sublist(0, 2)
+                                        .map((eq) => eq.name)
+                                        .join(", ") +
+                                    "..."
                                 : multiSelectedEqValues[0].name,
                             textAlign: TextAlign.left)
                         : Text("Ausstattung",
-                            style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: FONT_SIZE_FILTER),
+                            style: TextStyle(
+                                color: CUSTOM_GREY_FILTERTEXT,
+                                fontSize: FONT_SIZE_FILTER),
                             textAlign: TextAlign.left),
                   ),
                 ),
@@ -183,13 +194,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       },
     );
 
-    if(selectedValues == null){
+    if (selectedValues == null) {
       return;
     } else if (selectedValues.isNotEmpty) {
       multiSelectedEqKey = selectedValues;
       setState(() {
-        multiSelectedEqValues =
-            getMultiSelectEqValueFromKey(multiSelectedEqKey, widget.equipmentFilter);
+        multiSelectedEqValues = getMultiSelectEqValueFromKey(
+            multiSelectedEqKey, widget.equipmentFilter);
       });
     } else {
       setState(() {
@@ -217,7 +228,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       },
     );
 
-    if(selectedValues == null){
+    if (selectedValues == null) {
       return;
     } else if (selectedValues.isNotEmpty) {
       multiSelectedRoomTypeKey = selectedValues;
@@ -245,7 +256,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     }
   }
 
-  List<String> getMultiSelectRTValueFromKey(Set selection, List<dynamic> multiItems) {
+  List<String> getMultiSelectRTValueFromKey(
+      Set selection, List<dynamic> multiItems) {
     List<String> selectedMultiList = new List.empty(growable: true);
     if (selection != null) {
       for (int x in selection.toList()) {
@@ -255,7 +267,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return selectedMultiList;
   }
 
-  List<Equipment> getMultiSelectEqValueFromKey(Set selection, List<Equipment> eq){
+  List<Equipment> getMultiSelectEqValueFromKey(
+      Set selection, List<Equipment> eq) {
     List<Equipment> selectedMultiList = new List.empty(growable: true);
     if (selection != null) {
       for (int x in selection.toList()) {
@@ -264,7 +277,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     }
     return selectedMultiList;
   }
-
 
   Widget _datePickerButton() {
     return GestureDetector(
@@ -287,7 +299,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                               .toString(),
                           textAlign: TextAlign.left)
                       : Text("Tag",
-                          style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: 16),
+                          style: TextStyle(
+                              color: CUSTOM_GREY_FILTERTEXT, fontSize: 16),
                           textAlign: TextAlign.left),
                 ),
                 Padding(
@@ -321,7 +334,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                       ? Text(formatTimeOfDay(selectedStartTime) + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Beginn",
-                          style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: FONT_SIZE_FILTER),
+                          style: TextStyle(
+                              color: CUSTOM_GREY_FILTERTEXT,
+                              fontSize: FONT_SIZE_FILTER),
                           textAlign: TextAlign.left),
                 )),
           ),
@@ -339,7 +354,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                       ? Text(formatTimeOfDay(selectedEndTime) + " Uhr",
                           textAlign: TextAlign.left)
                       : Text("Ende",
-                          style: TextStyle(color: CUSTOM_GREY_FILTERTEXT, fontSize: FONT_SIZE_FILTER),
+                          style: TextStyle(
+                              color: CUSTOM_GREY_FILTERTEXT,
+                              fontSize: FONT_SIZE_FILTER),
                           textAlign: TextAlign.left),
                 )),
           )
@@ -348,13 +365,15 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
-  Widget _buildFilterButton({@required String text, @required Icon icon, @required Function onTap}) {
+  Widget _buildFilterButton(
+      {@required String text, @required Icon icon, @required Function onTap}) {
     return GestureDetector(
       onTap: () => onTap(),
       child: Container(
         width: queryData.size.width * 0.30,
         height: FIELD_HEIGHT_FILTER,
-        decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(8)),
+        decoration: BoxDecoration(
+            color: Colors.black, borderRadius: BorderRadius.circular(8)),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -375,15 +394,19 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
-  Widget _deleteButton(){
+  Widget _deleteButton() {
     return GestureDetector(
       onTap: () => _resetFilter(),
       child: Container(
         width: FIELD_HEIGHT_FILTER,
         height: FIELD_HEIGHT_FILTER,
-        decoration: BoxDecoration(color: Colors.black,
-            shape: BoxShape.circle),
-        child: Icon(Icons.delete, size: 26, color: Colors.white, semanticLabel: "Filter löschen",),
+        decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+        child: Icon(
+          Icons.delete,
+          size: 26,
+          color: Colors.white,
+          semanticLabel: "Filter löschen",
+        ),
       ),
     );
   }
@@ -391,7 +414,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   Future<void> _selectDate(BuildContext context) async {
     final DateTime date = await showDatePicker(
       context: context,
-      initialDate: selectedDate.weekday == 7 ? selectedDate.add(Duration(days: 1)) : selectedDate, // Disables sundays, since OTH is not open then
+      initialDate: selectedDate.weekday == 7
+          ? selectedDate.add(Duration(days: 1))
+          : selectedDate,
+      // Disables sundays, since OTH is not open then
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(Duration(days: 6)),
       selectableDayPredicate: (date) => date.weekday == 7 ? false : true,
@@ -410,53 +436,52 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       });
   }
 
-  Future<TimeOfDay> _pickTime(BuildContext context, TimeOfDay initialTime) async {
+  Future<TimeOfDay> _pickTime(
+      BuildContext context, TimeOfDay initialTime) async {
     TimeOfDay value;
     while (true) {
       value = await showTimePicker(
-        context: context,
-        initialTime: initialTime,
-        builder: (BuildContext context, Widget child) {
-          return Theme(
-            data: ThemeData.dark(),
-            child: MediaQuery(
-              data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-              child: child,
-            ),
-          );
-        }
-      );
+          context: context,
+          initialTime: initialTime,
+          builder: (BuildContext context, Widget child) {
+            return Theme(
+              data: ThemeData.dark(),
+              child: MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(alwaysUse24HourFormat: true),
+                child: child,
+              ),
+            );
+          });
 
       if (value.hour >= openingHour && value.hour < closingHour) {
         break;
-      }
-      else {
+      } else {
         await showDialog(
-          context: context,
-          builder: (context) {
-            return AlertDialog(
-              title: Row(
-                  children:[
-                    Icon(Icons.error_outline, color: const Color(0xFFD13D3D)),
-                    Text('  Fehler', style: TextStyle(
-                      color: const Color(0xFFD13D3D)
-                    ))
-                  ]
-              ),
-              content: Container(
-                height: MediaQuery.of(context).size.height * 0.05,
-                width:  MediaQuery.of(context).size.width * 0.30,
-                child: Text("Bitte wähle eine Zeit zwischen 8 und 20 Uhr!"),
-              ),
-              actions: [
-                TextButton(
-                child: Text("OK", style: TextStyle(fontSize: 15 , color: Colors.black87),),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-              ],
-            );
-          }
-        );
+            context: context,
+            builder: (context) {
+              return AlertDialog(
+                title: Row(children: [
+                  Icon(Icons.error_outline, color: const Color(0xFFD13D3D)),
+                  Text('  Fehler',
+                      style: TextStyle(color: const Color(0xFFD13D3D)))
+                ]),
+                content: Container(
+                  height: MediaQuery.of(context).size.height * 0.05,
+                  width: MediaQuery.of(context).size.width * 0.30,
+                  child: Text("Bitte wähle eine Zeit zwischen 8 und 20 Uhr!"),
+                ),
+                actions: [
+                  TextButton(
+                    child: Text(
+                      "OK",
+                      style: TextStyle(fontSize: 15, color: Colors.black87),
+                    ),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              );
+            });
       }
     }
 
@@ -483,15 +508,17 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   void _getSearchedRooms() {
     BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
-      date: _isDateSelected ? selectedDate : null,
-      roomTime: RoomTime(
-        _isStartTimeSelected ? formatTimeOfDay(selectedStartTime) : "",
-        _isEndTimeSelected ? formatTimeOfDay(selectedEndTime) : "",
-      ),
-      buildingLetter: buildingLetter,
-      equipment: multiSelectedEqValues.length > 0 ? multiSelectedEqValues : null,
-      roomTypes: multiSelectedRoomTypeValues.length > 0 ? multiSelectedRoomTypeValues : null
-    ));
+        date: _isDateSelected ? selectedDate : null,
+        roomTime: RoomTime(
+          _isStartTimeSelected ? formatTimeOfDay(selectedStartTime) : "",
+          _isEndTimeSelected ? formatTimeOfDay(selectedEndTime) : "",
+        ),
+        buildingLetter: buildingLetter,
+        equipment:
+            multiSelectedEqValues.length > 0 ? multiSelectedEqValues : null,
+        roomTypes: multiSelectedRoomTypeValues.length > 0
+            ? multiSelectedRoomTypeValues
+            : null));
   }
 
   void _resetFilter() {

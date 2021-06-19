@@ -7,7 +7,6 @@ import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
-
 class FoodList extends StatefulWidget {
   final List<DateTime> _selectableDates;
   final Function(int) _onPageChanged;
@@ -20,14 +19,13 @@ class FoodList extends StatefulWidget {
 }
 
 class _FoodListState extends State<FoodList> {
-
   @override
   Widget build(BuildContext context) {
     return PageView.builder(
       controller: widget._pageController,
       onPageChanged: widget._onPageChanged,
       itemBuilder: (context, _) {
-        return BlocConsumer (
+        return BlocConsumer(
           bloc: BlocProvider.of<CanteenPlanBloc>(context),
           listener: _buildUiOnState,
           builder: _buildUiOnState,
@@ -40,16 +38,12 @@ class _FoodListState extends State<FoodList> {
   Widget _buildUiOnState(BuildContext context, CanteenPlanState state) {
     if (state is CanteenPlanUninitialized)
       return _getLoadingContent();
-
     else if (state is CanteenPlanLoading)
-      return  _getLoadingContent();
-
+      return _getLoadingContent();
     else if (state is CanteenPlanLoaded)
       return _buildLoadedContent(state.food);
-
     else if (state is CanteenPlanLoadingError)
       return _getErrorContent();
-
     else
       return _getLoadingContent();
   }
@@ -63,19 +57,22 @@ class _FoodListState extends State<FoodList> {
       return Container(
           margin: EdgeInsets.only(left: 10, right: 10),
           child: ListView(
-            children: _buildFoodListWidgets(groupBy(food, (val) => val.category)),
-          )
-      );
+            children:
+                _buildFoodListWidgets(groupBy(food, (val) => val.category)),
+          ));
     else
       return Center(child: Text("Mensaplan (noch) nicht verfügbar"));
   }
 
   Widget _getErrorContent() {
     return Padding(
-        padding: const EdgeInsets.all(16),
-        child: Center(
-          child: Text("Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.", textAlign: TextAlign.center,),
+      padding: const EdgeInsets.all(16),
+      child: Center(
+        child: Text(
+          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+          textAlign: TextAlign.center,
         ),
+      ),
     );
   }
 
@@ -96,41 +93,42 @@ class _FoodListState extends State<FoodList> {
     return widgetList;
   }
 
-  List<Widget> _buildFoodGroup(String group, Map<dynamic, List<Food>> foodList) {
+  List<Widget> _buildFoodGroup(
+      String group, Map<dynamic, List<Food>> foodList) {
     var widgetList = <Widget>[];
-    widgetList.add(
-        Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
-              child: Container(height: 34, color: Colors.white,),
-            ),
-            Card(
-              elevation: 4,
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Expanded(
-                    child: Container(
-                      child: Text(group,
-                          style: TextStyle(
-                              color: Theme.of(context).primaryColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.normal
-                          )
-                      ),
-                      decoration: BoxDecoration(
-                        color: Color(0xffe3e3e3),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
-                    ),
+    widgetList.add(Stack(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
+          child: Container(
+            height: 34,
+            color: Colors.white,
+          ),
+        ),
+        Card(
+          elevation: 4,
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Expanded(
+                child: Container(
+                  child: Text(group,
+                      style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontSize: 16,
+                          fontWeight: FontWeight.normal)),
+                  decoration: BoxDecoration(
+                    color: Color(0xffe3e3e3),
                   ),
-                ],
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 15.0, vertical: 3.0),
+                ),
               ),
-            ),
-          ],
-        )
-    );
+            ],
+          ),
+        ),
+      ],
+    ));
 
     widgetList.addAll(foodList[group].map((food) => InkWell(
         // this enables us to focus the item and make the food list navigable via keyboard/dpad
@@ -184,13 +182,15 @@ class _FoodListState extends State<FoodList> {
     }
 
     // Filter allergens, since those are going to be displayed differently
-    var filteredIngredients = ingredients.where((ingredient) => !CanteenHelper.isAllergen(ingredient));
+    var filteredIngredients = ingredients
+        .where((ingredient) => !CanteenHelper.isAllergen(ingredient));
 
-    return filteredIngredients.map(
-            (ingredient) => IconTheme(
-          data: IconThemeData(color: Theme.of(context).primaryColor),
-          child: ImageIcon(AssetImage(CanteenHelper.getIconPathFor(ingredient))),
-        )
-    ).toList();
+    return filteredIngredients
+        .map((ingredient) => IconTheme(
+              data: IconThemeData(color: Theme.of(context).primaryColor),
+              child: ImageIcon(
+                  AssetImage(CanteenHelper.getIconPathFor(ingredient))),
+            ))
+        .toList();
   }
 }

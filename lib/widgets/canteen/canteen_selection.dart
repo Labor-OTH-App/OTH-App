@@ -6,7 +6,6 @@ import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
-
 class CanteenSelection extends StatefulWidget {
   @override
   _CanteenSelectionState createState() => _CanteenSelectionState();
@@ -26,11 +25,10 @@ class _CanteenSelectionState extends State<CanteenSelection> {
           if (!snapshot.hasError) {
             _selectedCanteen = snapshot.data;
             return buildLoadedContent(_canteenRepository.getCanteens());
-          }
-          else
-            return Text("Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
-        }
-        else
+          } else
+            return Text(
+                "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
+        } else
           return LoadingIndicator(context).get();
       },
     );
@@ -43,24 +41,24 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         builder: (ctx) => createCanteenSelectionDialog(canteens),
       ),
       child: Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor,
-        borderRadius: BorderRadius.all(Radius.circular(8)),
-      ),
-      height: 48,
+        decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor,
+          borderRadius: BorderRadius.all(Radius.circular(8)),
+        ),
+        height: 48,
         child: Padding(
           padding: const EdgeInsets.all(2.5),
           child: Row(
             children: <Widget>[
               IconButton(
-                  icon: Icon(Icons.filter_list),
-                  color: Colors.transparent,
-                  tooltip: "Mensa wählen",
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (ctx) => createCanteenSelectionDialog(canteens),
-                    );
+                icon: Icon(Icons.filter_list),
+                color: Colors.transparent,
+                tooltip: "Mensa wählen",
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (ctx) => createCanteenSelectionDialog(canteens),
+                  );
                 },
               ),
               Expanded(
@@ -72,8 +70,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
                       color: Colors.white,
                       letterSpacing: 1.5,
                       fontSize: 18,
-                      fontWeight: FontWeight.normal
-                  ),
+                      fontWeight: FontWeight.normal),
                 ),
               ),
               IconButton(
@@ -108,7 +105,8 @@ class _CanteenSelectionState extends State<CanteenSelection> {
                 title: Text(canteens[index].name),
                 activeColor: Colors.black,
                 value: canteens[index],
-                groupValue: canteens.firstWhere((canteen) => canteen.id == _selectedCanteen.id),
+                groupValue: canteens
+                    .firstWhere((canteen) => canteen.id == _selectedCanteen.id),
                 onChanged: _selectCanteen,
                 controlAffinity: ListTileControlAffinity.trailing,
               );
@@ -127,7 +125,8 @@ class _CanteenSelectionState extends State<CanteenSelection> {
 
   void _selectCanteen(Canteen canteen) {
     setState(() => _selectedCanteen = canteen);
-    BlocProvider.of<CanteenPlanBloc>(context).add(UpdateSelectedCanteen(canteen: _selectedCanteen));
+    BlocProvider.of<CanteenPlanBloc>(context)
+        .add(UpdateSelectedCanteen(canteen: _selectedCanteen));
     Navigator.of(context).pop();
   }
 }

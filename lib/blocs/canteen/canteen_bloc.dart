@@ -5,7 +5,6 @@ import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 
-
 class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
   CanteenRepository _canteenRepository;
 
@@ -27,27 +26,27 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
         _selectedCanteen = await _canteenRepository.getStoredCanteen();
         _selectedDate = DateTime.now();
 
-        List<Food> food = await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
+        List<Food> food =
+            await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
 
         yield CanteenPlanLoaded(food);
-      }
-      else if (event is UpdateSelectedCanteen) {
+      } else if (event is UpdateSelectedCanteen) {
         _selectedCanteen = event.canteen;
         _canteenRepository.storeSelectedCanteen(_selectedCanteen);
 
-        List<Food> food = await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
+        List<Food> food =
+            await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
 
         yield CanteenPlanLoaded(food);
-      }
-      else if (event is UpdateSelectedDate) {
+      } else if (event is UpdateSelectedDate) {
         _selectedDate = event.date;
 
-        List<Food> food = await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
+        List<Food> food =
+            await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
 
         yield CanteenPlanLoaded(food);
       }
-    }
-    catch (error, stacktrace) {
+    } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
       yield CanteenPlanLoadingError();
