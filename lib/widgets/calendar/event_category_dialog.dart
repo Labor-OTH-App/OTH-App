@@ -139,9 +139,7 @@ class _FilterListState extends State<FilterList> {
               );
             } else {
               return CheckboxListTile(
-                activeColor: Theme
-                    .of(context)
-                    .primaryColor,
+                activeColor: _eventCategories[index - 1].color != null ? _eventCategories[index - 1].color : Theme.of(context).primaryColor,
                 value: _eventCategories[index - 1].isSelected,
                 onChanged: (changedValue) {
                   setState(() {
