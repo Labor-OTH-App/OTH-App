@@ -44,7 +44,7 @@ class _RoomFinderDetailRoomsScreenState
   }
 
   Widget _getLoadingContent() => Center(
-      child: Column(
+          child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),

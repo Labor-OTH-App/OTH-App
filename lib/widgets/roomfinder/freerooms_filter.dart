@@ -152,7 +152,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                     padding: const EdgeInsets.only(left: 8.0),
                     child: multiSelectedEqValues.length > 0
                         ? Text(
-                        multiSelectedEqValues.length > 1
+                            multiSelectedEqValues.length > 1
                                 ? multiSelectedEqValues
                                         .sublist(0, 2)
                                         .map((eq) => eq.name)
