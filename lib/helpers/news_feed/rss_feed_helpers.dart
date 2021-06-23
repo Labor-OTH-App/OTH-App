@@ -6,8 +6,20 @@ import 'package:xml/xml.dart' as xml;
 import 'package:flutter/material.dart';
 
 class RssFeedHelpers {
-
-  List<String> months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  List<String> months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ];
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
     var httpClient = new HttpClient();
@@ -19,7 +31,9 @@ class RssFeedHelpers {
       if (response.statusCode == HttpStatus.ok) {
         String rawOut = await response.transform(utf8.decoder).join();
         Iterable xmlOut = xml.parse(rawOut).findAllElements('item');
-        xmlOut.map((node) => parseFeedItem(node, color)).forEach((a) => result.add(a));
+        xmlOut
+            .map((node) => parseFeedItem(node, color))
+            .forEach((a) => result.add(a));
       } else {
         error = 'Error getting URL:\nHttp status ${response.statusCode}';
       }
@@ -48,8 +62,7 @@ class RssFeedHelpers {
     DateFormat dateFormat = DateFormat("yyyy-MM-dd HH:mm:ss");
     String year = dateRss.substring(12, 16);
     String month = (months.indexOf(dateRss.substring(8, 11)) + 1).toString();
-    if(month.length == 1)
-      month = "0" + month;
+    if (month.length == 1) month = "0" + month;
     String day = dateRss.substring(5, 7);
     String hour = dateRss.substring(17, 19);
     String minute = dateRss.substring(20, 22);

@@ -6,7 +6,6 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/repositories/roomfinder_repository.dart';
 
 class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
-
   RoomFinderStore _roomFinderStore;
   RoomFinderRepository _roomFinderRepository;
 
@@ -20,7 +19,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
 
   @override
   Stream<RoomFinderState> mapEventToState(RoomFinderEvent event) async* {
-    if(event is InitRoomFinder) {
+    if (event is InitRoomFinder) {
       yield RoomFinderLoading();
       try {
         List<Building> buildings = await _roomFinderStore.getAll();
@@ -37,7 +36,6 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
         List<Building> buildings = await _roomFinderRepository.getBuildings();
         yield RoomFinderLoading();
         yield RoomFinderLoaded(buildings);
-
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
@@ -46,7 +44,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
       }
     }
 
-    if(event is UpdateRoomFinder) {
+    if (event is UpdateRoomFinder) {
       yield RoomFinderLoading();
       try {
         List<Building> buildings = await _roomFinderRepository.getBuildings(
@@ -58,7 +56,6 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
         );
         yield RoomFinderLoading();
         yield RoomFinderLoaded(buildings);
-
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);

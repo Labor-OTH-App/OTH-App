@@ -6,14 +6,15 @@ import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/repositories/bus_connection_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
-
 class BusStartLocationSelection extends StatefulWidget {
   @override
-  _BusStartLocationSelectionState createState() => _BusStartLocationSelectionState();
+  _BusStartLocationSelectionState createState() =>
+      _BusStartLocationSelectionState();
 }
 
 class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
-  final BusConnectionRepository _busStartLocationRepository = BusConnectionRepository.instance;
+  final BusConnectionRepository _busStartLocationRepository =
+      BusConnectionRepository.instance;
 
   BusStartLocation _selectedBusStartLocation;
 
@@ -25,12 +26,12 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
         if (snapshot.connectionState == ConnectionState.done) {
           if (!snapshot.hasError) {
             _selectedBusStartLocation = snapshot.data;
-            return buildLoadedContent(_busStartLocationRepository.getBusStartLocations());
-          }
-          else
-            return Text("Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
-        }
-        else
+            return buildLoadedContent(
+                _busStartLocationRepository.getBusStartLocations());
+          } else
+            return Text(
+                "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
+        } else
           return LoadingIndicator(context).get();
       },
     );
@@ -50,15 +51,16 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  _selectedBusStartLocation == null ? '' : 'Von: ' + _selectedBusStartLocation.name,
+                  _selectedBusStartLocation == null
+                      ? ''
+                      : 'Von: ' + _selectedBusStartLocation.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: Colors.white,
                       letterSpacing: 1.5,
                       fontSize: 18,
-                      fontWeight: FontWeight.normal
-                  ),
+                      fontWeight: FontWeight.normal),
                 ),
               ),
               Icon(
@@ -70,13 +72,15 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
         ),
         onTap: () => showDialog(
           context: context,
-          builder: (ctx) => createSelectedBusConnectionDialog(busStartLocations),
+          builder: (ctx) =>
+              createSelectedBusConnectionDialog(busStartLocations),
         ),
       ),
     );
   }
 
-  Widget createSelectedBusConnectionDialog(List<BusStartLocation> busStartLocations) {
+  Widget createSelectedBusConnectionDialog(
+      List<BusStartLocation> busStartLocations) {
     return AlertDialog(
       title: Text("Wähle deinen Standort"),
       content: SingleChildScrollView(
@@ -90,7 +94,8 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                 title: Text(busStartLocations[index].name),
                 activeColor: Colors.black,
                 value: busStartLocations[index],
-                groupValue: busStartLocations.firstWhere((busStartLocation) => busStartLocation.id == _selectedBusStartLocation.id),
+                groupValue: busStartLocations.firstWhere((busStartLocation) =>
+                    busStartLocation.id == _selectedBusStartLocation.id),
                 onChanged: _selectBusStartLocation,
                 controlAffinity: ListTileControlAffinity.trailing,
               );
@@ -109,7 +114,9 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
 
   void _selectBusStartLocation(BusStartLocation busStartLocation) {
     setState(() => _selectedBusStartLocation = busStartLocation);
-    BlocProvider.of<BusConnectionPlanBloc>(context).add(UpdateSelectedBusStartLocation(busStartLocation: _selectedBusStartLocation));
+    BlocProvider.of<BusConnectionPlanBloc>(context).add(
+        UpdateSelectedBusStartLocation(
+            busStartLocation: _selectedBusStartLocation));
     Navigator.of(context).pop();
   }
 }

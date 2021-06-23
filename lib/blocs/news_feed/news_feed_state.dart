@@ -6,6 +6,7 @@ abstract class NewsFeedState extends Equatable {
   NewsFeedState([List props = const []]) : super(props);
 
   List<FeedItem> get myItems => [];
+
   List<Faculty> get myFaculties => [];
 }
 
@@ -24,9 +25,9 @@ class NewsFeedLoaded extends NewsFeedState {
 
   @override
   List<FeedItem> get myItems => this.feedItems;
+
   @override
   List<Faculty> get myFaculties => this.faculties;
-
 
   @override
   String toString() =>

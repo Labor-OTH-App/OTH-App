@@ -5,7 +5,6 @@ import 'package:oth_app/services/election_service.dart';
 import 'package:oth_app/models/election/election_info.dart';
 
 class ElectionRepository {
-
   ElectionService _electionService;
 
   ElectionRepository._() {

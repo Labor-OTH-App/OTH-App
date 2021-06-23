@@ -24,12 +24,28 @@ class SubjectForm extends StatefulWidget {
 class _SubjectFormState extends State<SubjectForm> {
   // @formatter:off
   static var defaultColors = [
-    Colors.red, Colors.pink, Colors.purple, Colors.deepPurple,
-    Colors.indigo, Colors.blue, Colors.lightBlue, Colors.cyan,
-    Colors.teal, Colors.green, Colors.lightGreen, Colors.lime,
-    Colors.yellow, Colors.amber, Colors.orange, Colors.deepOrange,
-    Colors.brown, Colors.grey, Colors.blueGrey, Colors.black,
+    Colors.red,
+    Colors.pink,
+    Colors.purple,
+    Colors.deepPurple,
+    Colors.indigo,
+    Colors.blue,
+    Colors.lightBlue,
+    Colors.cyan,
+    Colors.teal,
+    Colors.green,
+    Colors.lightGreen,
+    Colors.lime,
+    Colors.yellow,
+    Colors.amber,
+    Colors.orange,
+    Colors.deepOrange,
+    Colors.brown,
+    Colors.grey,
+    Colors.blueGrey,
+    Colors.black,
   ].map((e) => Color(e.value)).toList();
+
   // @formatter:on
   static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
   static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
@@ -58,7 +74,7 @@ class _SubjectFormState extends State<SubjectForm> {
     _loadProfessors();
 
     _subject = widget.subject;
-    if(_subject.color != null) {
+    if (_subject.color != null) {
       _selectedColor = _subject.color;
     }
     _professorController = TextEditingController(text: _subject.professor);
@@ -66,14 +82,15 @@ class _SubjectFormState extends State<SubjectForm> {
     _shortNameController = TextEditingController(text: _subject.shortName);
   }
 
-  void _changeFieldFocus(BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
+  void _changeFieldFocus(
+      BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
     currentFocus.unfocus();
     FocusScope.of(context).requestFocus(nextFocus);
   }
 
   Future _setUsedAndShownColors() async {
     List<Subject> subjects = await TimetableStore.instance.getAll();
-    for(Subject s in subjects) {
+    for (Subject s in subjects) {
       _usedColors.add(s.color);
     }
     if (_selectedColor == null) {
@@ -87,17 +104,18 @@ class _SubjectFormState extends State<SubjectForm> {
 
   Future _loadProfessors() async {
     List<Faculty> faculties = await FacultyStore.instance.getAll();
-    for(Faculty faculty in faculties) {
-      if(faculty.professors != null && faculty.professors.length != 0)
+    for (Faculty faculty in faculties) {
+      if (faculty.professors != null && faculty.professors.length != 0)
         _professors.addAll(faculty.professors);
     }
-    _professors.sort((prof1, prof2) => prof1.longName.compareTo(prof2.longName));
+    _professors
+        .sort((prof1, prof2) => prof1.longName.compareTo(prof2.longName));
   }
-  
+
   List<String> _getProfSuggestions(String query) {
     List<String> matches = List.empty(growable: true);
     for (Professor prof in _professors) {
-      if((prof.foreName + prof.longName).length > 8)
+      if ((prof.foreName + prof.longName).length > 8)
         matches.add("${prof.longName} ${prof.foreName}");
     }
 
@@ -107,11 +125,13 @@ class _SubjectFormState extends State<SubjectForm> {
 
   List<Lecture> _getNameSuggestions(String query) {
     List<Lecture> lectureNames = [];
-    for(Lecture l in _lectures) {
-      if(l.name.toLowerCase().contains(query.toLowerCase()) || l.shortName.toLowerCase().contains(query.toLowerCase()))
+    for (Lecture l in _lectures) {
+      if (l.name.toLowerCase().contains(query.toLowerCase()) ||
+          l.shortName.toLowerCase().contains(query.toLowerCase()))
         lectureNames.add(l);
     }
-    lectureNames.sort((lecture1, lecture2) => lecture1.name.compareTo(lecture2.name));
+    lectureNames
+        .sort((lecture1, lecture2) => lecture1.name.compareTo(lecture2.name));
     return lectureNames;
   }
 
@@ -137,20 +157,18 @@ class _SubjectFormState extends State<SubjectForm> {
   BoxDecoration _getBoxDecoration() {
     return BoxDecoration(
         color: Colors.white,
-        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS))
-    );
+        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)));
   }
 
   void _selectColor(Color color) {
-    if(_selectedColor != color)
-      widget.onChanged("_");
+    if (_selectedColor != color) widget.onChanged("_");
     setState(() {
       _selectedColor = color;
     });
   }
 
   String _validateName(String name) {
-    if(name == null || name == "") {
+    if (name == null || name == "") {
       setState(() {
         _error = true;
       });
@@ -164,7 +182,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   String _validateShortName(String shortName) {
-    if(shortName == null || shortName == "") {
+    if (shortName == null || shortName == "") {
       setState(() {
         _error = true;
       });
@@ -178,7 +196,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   String _validateProfessorAndColor(String professor) {
-    if(professor == null || professor == "") {
+    if (professor == null || professor == "") {
       setState(() {
         _error = true;
       });
@@ -204,15 +222,15 @@ class _SubjectFormState extends State<SubjectForm> {
       child: Container(
         decoration: BoxDecoration(
             color: BACKGROUND_COLOR,
-            borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+            borderRadius:
+                const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black12,
                 blurRadius: 2,
                 spreadRadius: 0,
               )
-            ]
-        ),
+            ]),
         child: _getSubjectFormFields(),
       ),
     );
@@ -267,15 +285,14 @@ class _SubjectFormState extends State<SubjectForm> {
       child: BlocBuilder<LectureBloc, LectureState>(
           bloc: BlocProvider.of<LectureBloc>(context),
           builder: (BuildContext context, LectureState state) {
-            if(state is LectureLoading) {
+            if (state is LectureLoading) {
               return _buildDefaultTextFormField();
-            } else if(state is LectureLoaded) {
+            } else if (state is LectureLoaded) {
               _lectures = state.lectures;
               return _buildTypeAheadFormField();
             }
             return _buildDefaultTextFormField();
-          }
-      ),
+          }),
     );
   }
 
@@ -309,16 +326,16 @@ class _SubjectFormState extends State<SubjectForm> {
         _changeFieldFocus(context, _nameFocus, _professorFocus);
       },
       textFieldConfiguration: TextFieldConfiguration(
-          decoration: _getInputDecoration("Name"),
-          onChanged: (text) {
-            widget.onChanged(text);
-          },
-          controller: _nameController,
-          focusNode: _nameFocus,
-          textInputAction: TextInputAction.next,
-          onSubmitted: (_) {
-            _changeFieldFocus(context, _nameFocus, _shortNameFocus);
-          },
+        decoration: _getInputDecoration("Name"),
+        onChanged: (text) {
+          widget.onChanged(text);
+        },
+        controller: _nameController,
+        focusNode: _nameFocus,
+        textInputAction: TextInputAction.next,
+        onSubmitted: (_) {
+          _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+        },
       ),
       validator: _validateName,
       onSaved: _saveName,
@@ -376,16 +393,16 @@ class _SubjectFormState extends State<SubjectForm> {
             _changeFieldFocus(context, _professorFocus, _informationFocus);
           },
           textFieldConfiguration: TextFieldConfiguration(
-              decoration: _getInputDecoration("Professor"),
-              onChanged: (text) {
-                widget.onChanged(text);
-              },
-              controller: _professorController,
-              focusNode: _professorFocus,
-              textInputAction: TextInputAction.next,
-              onSubmitted: (_) {
-                _changeFieldFocus(context, _professorFocus, _informationFocus);
-              },
+            decoration: _getInputDecoration("Professor"),
+            onChanged: (text) {
+              widget.onChanged(text);
+            },
+            controller: _professorController,
+            focusNode: _professorFocus,
+            textInputAction: TextInputAction.next,
+            onSubmitted: (_) {
+              _changeFieldFocus(context, _professorFocus, _informationFocus);
+            },
           ),
           validator: _validateProfessorAndColor,
           onSaved: _saveProfessor,
@@ -422,39 +439,39 @@ class _SubjectFormState extends State<SubjectForm> {
       width: 75,
       height: TEXT_FIELD_HEIGHT,
       child: TextButton(
-
-        onPressed: () {
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text('Farbe auswählen'),
-                content: SingleChildScrollView(
-                  child: BlockPicker(
-                    pickerColor: _selectedColor,
-                    onColorChanged: (color) {
-                      _selectColor(color);
-                      Navigator.of(context, rootNavigator: true)
-                          .pop('dialog');
-                    },
-                    availableColors: defaultColors,
+          onPressed: () {
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return AlertDialog(
+                  title: Text('Farbe auswählen'),
+                  content: SingleChildScrollView(
+                    child: BlockPicker(
+                      pickerColor: _selectedColor,
+                      onColorChanged: (color) {
+                        _selectColor(color);
+                        Navigator.of(context, rootNavigator: true)
+                            .pop('dialog');
+                      },
+                      availableColors: defaultColors,
+                    ),
                   ),
-                ),
-              );
-            },
-          );
-        },
-        child: Text('Farbe', style: TextStyle(color: _selectedColor == null || useWhiteForeground(_selectedColor)
-            ? const Color(0xffffffff)
-            : const Color(0xff000000) )
-        ),
-        style: TextButton.styleFrom(shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(BORDER_RADIUS),
-        ),
-        backgroundColor: _selectedColor,
-
-        )
-      ),
+                );
+              },
+            );
+          },
+          child: Text('Farbe',
+              style: TextStyle(
+                  color: _selectedColor == null ||
+                          useWhiteForeground(_selectedColor)
+                      ? const Color(0xffffffff)
+                      : const Color(0xff000000))),
+          style: TextButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(BORDER_RADIUS),
+            ),
+            backgroundColor: _selectedColor,
+          )),
     );
   }
 }

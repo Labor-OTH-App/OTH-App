@@ -4,30 +4,34 @@ import 'package:flutter/material.dart';
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 
-
 class ShowPdfFromUrlScreen extends StatelessWidget {
   static const routeName = "/show_pdf_from_url_screen";
 
-  Widget _buildPdfContent(BuildContext context, String pdfUrl, String errorMessage) {
+  Widget _buildPdfContent(
+      BuildContext context, String pdfUrl, String errorMessage) {
     return FutureBuilder(
       future: PDFDocument.fromURL(pdfUrl),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           if (!snapshot.hasError && snapshot.hasData) {
             return PDFViewer(document: snapshot.data);
-          }
-          else {
+          } else {
             return Center(
               child: Container(
                 width: MediaQuery.of(context).size.width * 0.75,
-                child: Text(errorMessage, textAlign: TextAlign.center, style: TextStyle(fontSize: 20),),
+                child: Text(
+                  errorMessage,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 20),
+                ),
               ),
             );
           }
-        }
-        else {
+        } else {
           if (Platform.isAndroid)
-            return Center(child: CircularProgressIndicator(backgroundColor: Theme.of(context).primaryColor));
+            return Center(
+                child: CircularProgressIndicator(
+                    backgroundColor: Theme.of(context).primaryColor));
           else
             return Center(child: CupertinoActivityIndicator());
         }

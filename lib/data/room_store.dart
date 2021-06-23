@@ -7,14 +7,15 @@ class RoomStore {
   static const NAME = "room_store";
 
   static final instance = RoomStore._();
+
   RoomStore._();
 
   final _roomStore = intMapStoreFactory.store(NAME);
+
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   factory RoomStore() => _singleton;
   static final _singleton = RoomStore._();
-
 
   Future insert(List<UniversityRoom> rooms) async {
     for (UniversityRoom room in rooms) {
@@ -27,7 +28,7 @@ class RoomStore {
     await db.transaction((txn) async {
       await _roomStore.delete(txn);
 
-      for (UniversityRoom room in rooms){
+      for (UniversityRoom room in rooms) {
         await _roomStore.add(txn, room.toMap());
       }
     });
@@ -35,10 +36,7 @@ class RoomStore {
 
   Future delete(UniversityRoom room) async {
     final finder = Finder(filter: Filter.matches('id', room.id));
-    await _roomStore.delete(
-        await _db,
-        finder: finder
-    );
+    await _roomStore.delete(await _db, finder: finder);
   }
 
   Future deleteAll() async {
@@ -56,12 +54,9 @@ class RoomStore {
 
   Future<UniversityRoom> get(String roomId) async {
     final finder = Finder(filter: Filter.matches('id', roomId));
-    final recordSnapshot = await _roomStore.find(
-        await _db,
-        finder: finder
-    );
+    final recordSnapshot = await _roomStore.find(await _db, finder: finder);
 
-    if(recordSnapshot.length > 0)
+    if (recordSnapshot.length > 0)
       return UniversityRoom.fromJson(recordSnapshot.first.value);
     return null;
   }

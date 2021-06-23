@@ -5,7 +5,6 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class CalendarSearchDelegate extends SearchDelegate<String> {
-
   CalendarSearchDelegate() : super(searchFieldLabel: 'Suche');
 
   Widget _buildCalendarSearchingState() {
@@ -13,8 +12,12 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          CircularProgressIndicator(backgroundColor: Colors.black,),
-          SizedBox(height: 10.0,),
+          CircularProgressIndicator(
+            backgroundColor: Colors.black,
+          ),
+          SizedBox(
+            height: 10.0,
+          ),
           Text('Suche nach Veranstaltungen...', style: TextStyle(fontSize: 18)),
         ],
       ),
@@ -26,9 +29,15 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Icon(Icons.error, size: 60.0,),
-          SizedBox(height: 10.0,),
-          Text('Fehler beim Laden der Veranstaltungen...', style: TextStyle(fontSize: 18)),
+          Icon(
+            Icons.error,
+            size: 60.0,
+          ),
+          SizedBox(
+            height: 10.0,
+          ),
+          Text('Fehler beim Laden der Veranstaltungen...',
+              style: TextStyle(fontSize: 18)),
         ],
       ),
     );
@@ -38,21 +47,28 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     List<Event> eventsInFuture = [];
     List<Event> eventsInPast = [];
     DateTime now = DateTime.now();
-    for(Event e in events) {
-      if(e.startTime.difference(now).isNegative)
+    for (Event e in events) {
+      if (e.startTime.difference(now).isNegative)
         eventsInPast.add(e);
       else
         eventsInFuture.add(e);
     }
-    eventsInPast.sort((e1, e2) => e2.startTime.difference(now).compareTo(e1.startTime.difference(now)));
+    eventsInPast.sort((e1, e2) =>
+        e2.startTime.difference(now).compareTo(e1.startTime.difference(now)));
     events = eventsInFuture + eventsInPast;
-    if(events.length > 0) {
+    if (events.length > 0) {
       return ListView(
         primary: true,
         children: [
-          eventsInFuture.length > 0 ? _buildTitle("Bevorstehende Veranstaltungen:") : Container(),
-          eventsInFuture.length > 0 ? _buildEvents(eventsInFuture) : Container(),
-          eventsInPast.length > 0 ? _buildTitle("Vergangene Veranstaltungen:") : Container(),
+          eventsInFuture.length > 0
+              ? _buildTitle("Bevorstehende Veranstaltungen:")
+              : Container(),
+          eventsInFuture.length > 0
+              ? _buildEvents(eventsInFuture)
+              : Container(),
+          eventsInPast.length > 0
+              ? _buildTitle("Vergangene Veranstaltungen:")
+              : Container(),
           eventsInPast.length > 0 ? _buildEvents(eventsInPast) : Container(),
         ],
       );
@@ -61,9 +77,18 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Icon(Icons.search, size: 60.0,),
-            SizedBox(height: 10.0,),
-            Text('Leider keine Veranstaltung mit dem Namen \'$query\' gefunden...', style: TextStyle(fontSize: 18), textAlign: TextAlign.center,),
+            Icon(
+              Icons.search,
+              size: 60.0,
+            ),
+            SizedBox(
+              height: 10.0,
+            ),
+            Text(
+              'Leider keine Veranstaltung mit dem Namen \'$query\' gefunden...',
+              style: TextStyle(fontSize: 18),
+              textAlign: TextAlign.center,
+            ),
           ],
         ),
       );
@@ -73,8 +98,10 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   Widget _buildTitle(String text) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 8.0),
-      child: Text(text,
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      ),
     );
   }
 
@@ -89,11 +116,14 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
           isThreeLine: true,
           title: Text(event.name),
           subtitle: Text(DateHelper.getFormattedDateString(event)),
-          onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event),
+          onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
+              arguments: event),
         );
       },
       separatorBuilder: (context, index) {
-        return Divider(color: Colors.black,);
+        return Divider(
+          color: Colors.black,
+        );
       },
     );
   }
@@ -129,14 +159,14 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     return FutureBuilder(
       future: CalendarStore.instance.getSearchedEvents(query),
       builder: (context, snapshot) {
-        if(snapshot.connectionState == ConnectionState.waiting) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
           return _buildCalendarSearchingState();
         }
-        if(snapshot.hasData ?? false) {
+        if (snapshot.hasData ?? false) {
           List<Event> events = snapshot.data;
           return _buildCalendarEventsSearchResultsState(events);
         }
-        if(snapshot.hasError ?? false) {
+        if (snapshot.hasError ?? false) {
           return _buildDefaultErrorState();
         }
         return Container();
@@ -152,8 +182,16 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   @override
   ThemeData appBarTheme(BuildContext context) {
     assert(context != null);
-    final newTextTheme = Theme.of(context).textTheme.apply(bodyColor: Colors.white, displayColor: Colors.white);
-    final ThemeData theme = Theme.of(context).copyWith(textTheme: newTextTheme, inputDecorationTheme: InputDecorationTheme(hintStyle: Theme.of(context).textTheme.headline6.copyWith(color: Colors.white70)));
+    final newTextTheme = Theme.of(context)
+        .textTheme
+        .apply(bodyColor: Colors.white, displayColor: Colors.white);
+    final ThemeData theme = Theme.of(context).copyWith(
+        textTheme: newTextTheme,
+        inputDecorationTheme: InputDecorationTheme(
+            hintStyle: Theme.of(context)
+                .textTheme
+                .headline6
+                .copyWith(color: Colors.white70)));
     assert(theme != null);
     return theme;
   }

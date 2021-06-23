@@ -1,7 +1,6 @@
 import 'package:intl/intl.dart';
 
 class ElectionInfo {
-
   final DateFormat _formatter = DateFormat("yyyy-MM-dd");
 
   DateTime electionStart;
@@ -16,8 +15,16 @@ class ElectionInfo {
   String whatToVoteKonvent;
   String whatToVoteFaculty;
 
-  ElectionInfo(this.electionStart, this.electionEnd, this.startShowElectionInfo, this.endShowElectionInfo,
-      this.howToVoteShort, this.howToVoteLong, this.whatToVoteSenat, this.whatToVoteKonvent, this.whatToVoteFaculty);
+  ElectionInfo(
+      this.electionStart,
+      this.electionEnd,
+      this.startShowElectionInfo,
+      this.endShowElectionInfo,
+      this.howToVoteShort,
+      this.howToVoteLong,
+      this.whatToVoteSenat,
+      this.whatToVoteKonvent,
+      this.whatToVoteFaculty);
 
   ElectionInfo.fromJson(Map<String, dynamic> data) {
     this.electionStart = DateTime.parse(data["electionStart"]);
@@ -32,15 +39,14 @@ class ElectionInfo {
   }
 
   Map<String, dynamic> toMap() => {
-    "electionStart": _formatter.format(electionStart),
-    "electionEnd": _formatter.format(electionEnd),
-    "startShowElectionInfo": _formatter.format(startShowElectionInfo),
-    "endShowElectionInfo": _formatter.format(endShowElectionInfo),
-    "howToVoteShort": howToVoteShort,
-    "howToVoteLong": howToVoteLong,
-    "whatToVoteSenat": whatToVoteSenat,
-    "whatToVoteKonvent": whatToVoteKonvent,
-    "whatToVoteFaculty": whatToVoteFaculty
-  };
-
+        "electionStart": _formatter.format(electionStart),
+        "electionEnd": _formatter.format(electionEnd),
+        "startShowElectionInfo": _formatter.format(startShowElectionInfo),
+        "endShowElectionInfo": _formatter.format(endShowElectionInfo),
+        "howToVoteShort": howToVoteShort,
+        "howToVoteLong": howToVoteLong,
+        "whatToVoteSenat": whatToVoteSenat,
+        "whatToVoteKonvent": whatToVoteKonvent,
+        "whatToVoteFaculty": whatToVoteFaculty
+      };
 }

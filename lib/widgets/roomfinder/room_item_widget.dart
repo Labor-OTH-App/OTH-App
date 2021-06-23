@@ -79,18 +79,20 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                         Flexible(
                           flex: 3, //only 3 rows of eq possible
                           child: Container(
-                            child: Text(_eqItems(),
+                            child: Text(
+                              _eqItems(),
                               style: const TextStyle(
                                 fontSize: FONT_SIZE_FILTER,
                                 color: Colors.black87,
                               ),
                             ),
                           ),
-                      ),
+                        ),
                       ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top: 5, right: 10.0, bottom: 10.0),
+                      padding: const EdgeInsets.only(
+                          top: 5, right: 10.0, bottom: 10.0),
                       child: _timesOfRooms(),
                     ),
                   ],
@@ -132,15 +134,19 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                 color: Colors.white),
                           ),
                           widget.planUrl != null
-                            ? GestureDetector(
-                              onTap: () => Navigator.pushNamed(
-                                context,
-                                ShowPdfFromUrlScreen.routeName,
-                                arguments: PdfScreenArguments(title: "Raumplan", pdfUrl: widget.planUrl, errorMessage: "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
-                              ),
-                              child: Icon(Icons.location_on, size: 25, color: Colors.white)
-                            )
-                            : SizedBox(),
+                              ? GestureDetector(
+                                  onTap: () => Navigator.pushNamed(
+                                        context,
+                                        ShowPdfFromUrlScreen.routeName,
+                                        arguments: PdfScreenArguments(
+                                            title: "Raumplan",
+                                            pdfUrl: widget.planUrl,
+                                            errorMessage:
+                                                "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
+                                      ),
+                                  child: Icon(Icons.location_on,
+                                      size: 25, color: Colors.white))
+                              : SizedBox(),
                         ],
                       ),
                     ],
@@ -155,17 +161,20 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   }
 
   Widget _timesOfRooms() {
-    widget.room.times.forEach((element) => print(widget.room.longName + ": " + element.start + " " +  element.end));
+    widget.room.times.forEach((element) =>
+        print(widget.room.longName + ": " + element.start + " " + element.end));
 
-    if (widget.room.times[0].start == "start" && widget.room.times[0].end == "end") {
+    if (widget.room.times[0].start == "start" &&
+        widget.room.times[0].end == "end") {
       return Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Text("FREI BIS 20:00", style: TextStyle(fontSize: 17, color: Colors.black)),
+          Text("FREI BIS 20:00",
+              style: TextStyle(fontSize: 17, color: Colors.black)),
         ],
       );
-    }
-    else { //if(widget.room.times.length>=1)
+    } else {
+      //if(widget.room.times.length>=1)
       return ListView.builder(
         primary: false,
         shrinkWrap: true,
@@ -173,9 +182,12 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         itemBuilder: (BuildContext context, int index) {
           return Text(
             "FREI AB " +
-                (widget.room.times[index].start=="start"? "JETZT": widget.room.times[index].start)
-              +
-                (widget.room.times[index].end == "end"? " - 20:00":  " - " + widget.room.times[index].end),
+                (widget.room.times[index].start == "start"
+                    ? "JETZT"
+                    : widget.room.times[index].start) +
+                (widget.room.times[index].end == "end"
+                    ? " - 20:00"
+                    : " - " + widget.room.times[index].end),
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -196,8 +208,10 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     for (int eqId in widget.room.equipmentIds) {
       if (count <= 6) {
         // Match the current eqId given in room.equipmentIds with the actual equipment
-        Equipment eq = widget.equipments.firstWhere((equipment) => equipment.id == eqId, orElse: () => null);
-        
+        Equipment eq = widget.equipments.firstWhere(
+            (equipment) => equipment.id == eqId,
+            orElse: () => null);
+
         eqItems.add(eq.name.toString());
         count++;
       } else {

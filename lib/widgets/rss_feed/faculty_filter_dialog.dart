@@ -30,9 +30,12 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             return _getLoadingContent();
           } else if (state is NewsFeedLoaded) {
             for (Faculty f in state.faculties) {
-               if (_faculties.singleWhere((element) => element.identifier == f.identifier, orElse: () => null) == null)  {
-                 _faculties.add(Faculty.fromJson(f.toMap()));
-                }
+              if (_faculties.singleWhere(
+                      (element) => element.identifier == f.identifier,
+                      orElse: () => null) ==
+                  null) {
+                _faculties.add(Faculty.fromJson(f.toMap()));
+              }
             }
             return FacultyList(faculties: _faculties);
           } else if (state is NewsFeedFailed) {
@@ -80,7 +83,9 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center),
+      child: Text(
+          "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+          textAlign: TextAlign.center),
     );
   }
 }
@@ -122,46 +127,47 @@ class _FacultyListState extends State<FacultyList> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.9,
-      height: MediaQuery.of(context).size.height * 0.9,
-      child: Scrollbar(
-        isAlwaysShown: true,
-        child: ListView.builder(
-          shrinkWrap: true,
-          primary: true,
-          itemCount: _faculties.length + 1,
-          itemBuilder: (context, index) {
-            if (index == 0) {
-              return CheckboxListTile(
-                activeColor: Theme.of(context).primaryColor,
-                value: _faculties.every((faculty) {
-                  return faculty.selectedInFeed == true;
-                }),
-                onChanged: (allSelected) => _handleAllSelected(allSelected),
-                title: const Text('Alle auswählen'),
-              );
-            } else if (![""].contains(_faculties[index - 1].identifier)) {
-              return CheckboxListTile(
-                activeColor: _faculties[index - 1].color != null ? _faculties[index - 1].color : Theme.of(context).primaryColor,
-                value: _faculties[index - 1].selectedInFeed,
-                onChanged: (changedValue) async {
-                  setState(() {
-                    _faculties[index - 1].selectedInFeed = changedValue;
-                  });
-                },
-                title: Text(_faculties[index - 1].name),
-              );
-            } else {
-              return CheckboxListTile(
-                onChanged: null,
-                activeColor: Theme.of(context).primaryColor,
-                value: _faculties[index - 1].selectedInFeed,
-                title: Text(_faculties[index - 1].name),
-              );
-            }
-          },
-        ),
-      )
-    );
+        width: MediaQuery.of(context).size.width * 0.9,
+        height: MediaQuery.of(context).size.height * 0.9,
+        child: Scrollbar(
+          isAlwaysShown: true,
+          child: ListView.builder(
+            shrinkWrap: true,
+            primary: true,
+            itemCount: _faculties.length + 1,
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return CheckboxListTile(
+                  activeColor: Theme.of(context).primaryColor,
+                  value: _faculties.every((faculty) {
+                    return faculty.selectedInFeed == true;
+                  }),
+                  onChanged: (allSelected) => _handleAllSelected(allSelected),
+                  title: const Text('Alle auswählen'),
+                );
+              } else if (![""].contains(_faculties[index - 1].identifier)) {
+                return CheckboxListTile(
+                  activeColor: _faculties[index - 1].color != null
+                      ? _faculties[index - 1].color
+                      : Theme.of(context).primaryColor,
+                  value: _faculties[index - 1].selectedInFeed,
+                  onChanged: (changedValue) async {
+                    setState(() {
+                      _faculties[index - 1].selectedInFeed = changedValue;
+                    });
+                  },
+                  title: Text(_faculties[index - 1].name),
+                );
+              } else {
+                return CheckboxListTile(
+                  onChanged: null,
+                  activeColor: Theme.of(context).primaryColor,
+                  value: _faculties[index - 1].selectedInFeed,
+                  title: Text(_faculties[index - 1].name),
+                );
+              }
+            },
+          ),
+        ));
   }
 }
