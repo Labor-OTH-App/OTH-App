@@ -61,6 +61,7 @@ dependencies:
   page_indicator: ^0.4.1
   device_calendar: ^3.1.0
   add_to_calendar: ^1.2.0+1
+  reorderables: ^0.4.1
 
 dev_dependencies:
   flutter_test:
@@ -126,6 +127,7 @@ flutter:
     - assets/icons/job_market/rounded-info-button.png
     - assets/icons/job_market/map-placeholder.png
     - assets/icons/job_market/pdf.png
+    - assets/icons/placeholder.png
     - assets/fonts/
     - assets/icons/election/dropping-vote-in-box.png
 

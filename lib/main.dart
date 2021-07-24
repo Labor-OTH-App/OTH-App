@@ -37,6 +37,7 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -137,6 +138,8 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]).then((_) => runApp(OthApp()));
 }
+
+enum Feature {calendar, canteen, job_market, lecture, news_feed, roomfinder, timetable, university_room}
 
 class OthApp extends StatelessWidget {
   @override
@@ -427,7 +430,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Widget _buildNavButton(String iconPath, String text, Function onPressed,
-      [String tooltip]) {
+      [Feature feature, String tooltip]) {
     double homeScreenButtonSize = ((MediaQuery.of(context).size.height -
             MediaQuery.of(context).padding.top) /
         7);
@@ -442,6 +445,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (tooltip == null) {
       tooltip = text;
     }
+
     return Container(
       margin: EdgeInsets.symmetric(vertical: homeScreenButtonMargin),
       child: Column(
@@ -646,6 +650,47 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
       future:
+      Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+      builder: (ctx, configResultSnapshot) {
+        if (configResultSnapshot.connectionState == ConnectionState.done)
+          return !configResultSnapshot.data
+              ? FirstConfigScreen()
+              : Scaffold(
+            appBar: AppBar(
+              centerTitle: true,
+              title: Text("OTH APP"),
+              actions: <Widget>[
+                IconButton(
+                  icon: const Icon(Icons.settings),
+                  tooltip: "Einstellungen",
+                  onPressed: () {
+                    Navigator.of(context)
+                        .pushNamed(SettingsScreen.routeName);
+                  },
+                ),
+                IconButton(
+                  icon: const Icon(Icons.info_outline),
+                  tooltip: "Informationen",
+                  onPressed: () {
+                    Navigator.of(context).pushNamed(InfoScreen.routeName);
+                  },
+                ),
+              ],
+            ),
+            body: ReorderableFeatureWidget(_buildElectionButton())
+          );
+        else
+          return Scaffold();
+      },
+    );
+  }
+
+  //@override
+  Widget buildold(BuildContext context) {
+    // FutureBuilder is used because there has to be checked asynchronously whether
+    // there is already configuration stored on the device (with shared_preferences)
+    return FutureBuilder(
+      future:
           Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done)
@@ -706,12 +751,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                         "NEUIGKEITEN",
                                         () => Navigator.pushNamed(
                                             context, RssFeedScreen.routeName),
+                                        Feature.news_feed,
                                       ),
                                       _buildNavButton(
                                         "assets/icons/nav_menu/graduate_cap.png",
                                         "STUNDENPLAN",
                                         () => Navigator.pushNamed(
                                             context, TimetableScreen.routeName),
+                                        Feature.timetable,
                                       ),
                                     ],
                                   ),
@@ -724,12 +771,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                         "KALENDER",
                                         () => Navigator.pushNamed(context,
                                             CalendarOverviewScreen.routeName),
+                                        Feature.calendar,
                                       ),
                                       _buildNavButton(
                                         "assets/icons/nav_menu/office_desk.png",
                                         "LERNRAUMSUCHE",
                                         () => Navigator.pushNamed(context,
                                             RoomFinderOverviewScreen.routeName),
+                                        Feature.roomfinder,
                                       ),
                                     ],
                                   ),
@@ -742,12 +791,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                         "MENSAPLAN",
                                         () => Navigator.pushNamed(context,
                                             CanteenOverviewScreen.routeName),
+                                        Feature.canteen,
                                       ),
                                       _buildNavButton(
                                         "assets/icons/nav_menu/work_briefcase.png",
                                         "JOBBÖRSE",
                                         () => Navigator.pushNamed(
                                             context, JobMarketScreen.routeName),
+                                        Feature.job_market,
                                       ),
                                     ],
                                   ),
