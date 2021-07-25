@@ -36,6 +36,7 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
   List<Widget> navButtonList;
   HashMap<Feature, Widget> featureButtonMap = new HashMap<Feature, Widget>();
   PageController controller = PageController(initialPage: 0);
+
   // The number of feature rows / rows containing feature buttons per page (excluding the election button)
   static const FEATURE_ROWS_PER_PAGE = 3;
   // The maximum number of features per row
@@ -115,10 +116,9 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
   void _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature) {
     int oldIndex = navButtonList.indexOf(featureButtonMap[draggedFeature]);
     int newIndex = navButtonList.indexOf(featureButtonMap[dragTargetFeature]);
-    debugPrint('${DateTime.now().toString().substring(5, 22)} reorder: oldindex:$oldIndex, newindex:$newIndex');
     setState(() {
-      navButtonList.insert(newIndex, navButtonList.removeAt(oldIndex));
-      print(navButtonList);
+      navButtonList.replaceRange(oldIndex, oldIndex+1, [featureButtonMap[dragTargetFeature]]);
+      navButtonList.replaceRange(newIndex, newIndex+1, [featureButtonMap[draggedFeature]]);
     });
   }
 
@@ -138,6 +138,16 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
     if (tooltip == null) {
       tooltip = text;
     }
+
+    double maxScreenWidth = MediaQuery.of(context).size.width;
+
+    IconButton iconButton = IconButton(
+        iconSize: homeScreenButtonIconSize,
+        color: Theme.of(context).primaryColor,
+        tooltip: tooltip,
+        icon: ImageIcon(AssetImage(iconPath)),
+        onPressed: onPressed
+    );
 
     Container featureButtonContainer = Container(
       constraints: BoxConstraints(minWidth: 100, maxWidth: 200),
@@ -160,13 +170,7 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
               ),
               height: homeScreenButtonSize,
               width: homeScreenButtonSize,
-              child: IconButton(
-                iconSize: homeScreenButtonIconSize,
-                color: Theme.of(context).primaryColor,
-                tooltip: tooltip,
-                icon: ImageIcon(AssetImage(iconPath)),
-                onPressed: onPressed,
-              ),
+              child: iconButton,
             ),
             _buildNotificationBadge(text)
           ]),
@@ -197,9 +201,26 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
         ],
       ),
     );
-    Widget featureButton =  DragTarget(
+
+    Widget featureButton =  Expanded(
+        child: DragTarget(
         builder: (context, accepted, rejected) {
           return Draggable(
+            onDragUpdate: (details) {
+              double xPos = details.globalPosition.dx;
+              double maxScreenWidthOffset = maxScreenWidth - xPos;
+              if (controller.page <= _getTotalPageAmount() - 1 && maxScreenWidthOffset.floor() == 0) {
+                controller.animateToPage(
+                    controller.page.toInt() +1,
+                    curve: Curves.easeIn,
+                    duration: Duration(milliseconds: 500));
+              } else if (controller.page > 0 && xPos.floor() == 0) {
+                controller.animateToPage(
+                    controller.page.toInt() -1,
+                    curve: Curves.easeIn,
+                    duration: Duration(milliseconds: 500));
+              }
+            },
             data: feature,
             child: featureButtonContainer,
             feedback: Material(
@@ -225,7 +246,8 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
                     icon: ImageIcon(AssetImage(iconPath)),
                     onPressed: onPressed,
                   ),
-                )
+                ),
+                    borderRadius: BorderRadius.circular(homeScreenButtonSize)
             ),
             childWhenDragging: Material(
                 child: Container(
@@ -245,12 +267,13 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
                   width: homeScreenButtonSize,
                   child: IconButton(
                     iconSize: homeScreenButtonIconSize,
-                    color: Theme.of(context).hintColor,
                     tooltip: tooltip,
-                    icon: ImageIcon(AssetImage("assets/icons/placeholder.png")),
+                    icon: Icon(null),
                     onPressed: onPressed,
                   ),
-                )
+                ),
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+
             )
           );
         },
@@ -260,7 +283,7 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
         onAccept: (data) {
           _reorderFeatureList(data, feature);
         }
-    );
+    ));
     featureButtonMap.putIfAbsent(feature, () => featureButton);
     return featureButton;
   }
@@ -333,8 +356,8 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
     super.initState();
   }
 
-  List<Row> _buildFeatureRows() {
-    List<Row> rows = [];
+  List<Widget> _buildFeatureRows() {
+    List<Widget> rows = [];
     for (var i = 0; i < navButtonList.length; i = i + 2) {
       Widget leftFeature = navButtonList.elementAt(i);
       Widget rightFeature;
@@ -353,6 +376,10 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
     return rows;
   }
 
+  int _getTotalPageAmount() {
+    return (navButtonList.length / (FEATURE_ROWS_PER_PAGE*FEATURES_PER_ROW)).ceil();
+  }
+
   @override
   Widget build(BuildContext context) {
 
@@ -360,11 +387,11 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
       this.navButtonList = _getNavButtonList();
     }
 
-    int totalPageAmount = (navButtonList.length / (FEATURE_ROWS_PER_PAGE*FEATURES_PER_ROW)).ceil();
-    List<Row> featureRows = _buildFeatureRows();
+    int totalPageAmount = _getTotalPageAmount();
+    List<Widget> featureRows = _buildFeatureRows();
     List<Widget> columns = [];
     for (int i = 0; i < totalPageAmount; i++) {
-      List<Row> rowsToAdd = [Row(
+      List<Widget> rowsToAdd = [Row(
         mainAxisAlignment:
         MainAxisAlignment.spaceEvenly,
         children: <Widget>[
@@ -426,7 +453,6 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
       shape: IndicatorShape.circle(size: 12),
     );
   }
-
 }
 
 class CustomPageViewScrollPhysics extends ScrollPhysics {
