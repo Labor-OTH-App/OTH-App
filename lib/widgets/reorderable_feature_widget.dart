@@ -4,6 +4,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
+import 'package:oth_app/blocs/feature_button_order/feature_button_order_event.dart';
+import 'package:oth_app/blocs/feature_button_order/feature_button_order_state.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
@@ -30,10 +33,11 @@ class ReorderableFeatureWidget extends StatefulWidget {
   _ReorderableFeatureWidgetState createState() => _ReorderableFeatureWidgetState();
 }
 
-enum Feature {busplans, calendar, canteen, job_market, lecture, news_feed, roomfinder, timetable, university_room, useful_links}
+enum Feature {busplans, calendar, canteen, job_market, news_feed, roomfinder, timetable, useful_links}
 
 class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
   List<Widget> navButtonList;
+  List<Feature> featureOrder;
   HashMap<Feature, Widget> featureButtonMap = new HashMap<Feature, Widget>();
   PageController controller = PageController(initialPage: 0);
 
@@ -114,12 +118,38 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
   }
 
   void _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature) {
-    int oldIndex = navButtonList.indexOf(featureButtonMap[draggedFeature]);
-    int newIndex = navButtonList.indexOf(featureButtonMap[dragTargetFeature]);
+    int oldIndex = featureOrder.indexOf(draggedFeature);
+    int newIndex = featureOrder.indexOf(dragTargetFeature);
+    featureOrder.replaceRange(oldIndex, oldIndex+1, [dragTargetFeature]);
+    featureOrder.replaceRange(newIndex, newIndex+1, [draggedFeature]);
     setState(() {
-      navButtonList.replaceRange(oldIndex, oldIndex+1, [featureButtonMap[dragTargetFeature]]);
-      navButtonList.replaceRange(newIndex, newIndex+1, [featureButtonMap[draggedFeature]]);
+      BlocProvider.of<FeatureButtonOrderBloc>(context)
+          .add(UpdateFeatureButtonOrder(_buildFeatureStringsFromFeatures(featureOrder)));
     });
+  }
+
+  /**
+   * Converts the given list of feature strings to a list of Features
+   */
+  List<Feature> _buildFeatureListFromStrings(List<String> featureStrings) {
+    Map<String, Feature> stringToFeature = Map.fromIterable(Feature.values, key: (f) => f.toString(), value: (f) => f);
+    List<Feature> orderedFeatures = [];
+    for (String featureString in featureStrings) {
+      orderedFeatures.add(stringToFeature[featureString]);
+    }
+    return orderedFeatures;
+  }
+
+  /**
+   * Converts the given list of Features to a list of feature strings
+   */
+  List<String> _buildFeatureStringsFromFeatures(List<Feature> features) {
+    Map<Feature, String> stringToFeature = Map.fromIterable(Feature.values, key: (f) => f, value: (f) => f.toString());
+    List<String> orderedFeatureStrings = [];
+    for (Feature feature in features) {
+      orderedFeatureStrings.add(stringToFeature[feature]);
+    }
+    return orderedFeatureStrings;
   }
 
   Widget _buildNavButton(String iconPath, String text, Function onPressed,
@@ -207,14 +237,20 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
         builder: (context, accepted, rejected) {
           return Draggable(
             onDragUpdate: (details) {
-              double xPos = details.globalPosition.dx;
-              double maxScreenWidthOffset = maxScreenWidth - xPos;
-              if (controller.page <= _getTotalPageAmount() - 1 && maxScreenWidthOffset.floor() == 0) {
+              // TODO: class parameter for specifying the offset percentage
+              double xPos = details.localPosition.dx;
+              double maxScreenWidthOffset;
+              if (xPos != 0) {
+                maxScreenWidthOffset = xPos / maxScreenWidth;
+              } else {
+                maxScreenWidthOffset = 0.0;
+              }
+              if (controller.page <= _getTotalPageAmount() - 1 && maxScreenWidthOffset >= 0.99) {
                 controller.animateToPage(
                     controller.page.toInt() +1,
                     curve: Curves.easeIn,
                     duration: Duration(milliseconds: 500));
-              } else if (controller.page > 0 && xPos.floor() == 0) {
+              } else if (controller.page > 0 && maxScreenWidthOffset <= 0.1) {
                 controller.animateToPage(
                     controller.page.toInt() -1,
                     curve: Curves.easeIn,
@@ -284,54 +320,69 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
           _reorderFeatureList(data, feature);
         }
     ));
-    featureButtonMap.putIfAbsent(feature, () => featureButton);
     return featureButton;
   }
 
   List<Widget> _getNavButtonList() {
-    return <Widget>[
+    featureButtonMap = _buildNavButtons();
+    List<Widget> navButtonList = [];
+    for (Feature feature in featureOrder) {
+      navButtonList.add(featureButtonMap[feature]);
+    }
+    return navButtonList;
+  }
+
+  HashMap<Feature, Widget> _buildNavButtons() {
+    HashMap<Feature, Widget> featureButtonMap = new HashMap<Feature, Widget>();
+    featureButtonMap.putIfAbsent(Feature.news_feed, () =>
       _buildNavButton(
         "assets/icons/nav_menu/news.png",
         "NEUIGKEITEN",
             () => Navigator.pushNamed(
             context, RssFeedScreen.routeName),
         Feature.news_feed,
-      ),
+      ));
+    featureButtonMap.putIfAbsent(Feature.timetable, () =>
       _buildNavButton(
         "assets/icons/nav_menu/graduate_cap.png",
         "STUNDENPLAN",
             () => Navigator.pushNamed(
             context, TimetableScreen.routeName),
         Feature.timetable,
-      ),
+      ));
+    featureButtonMap.putIfAbsent(Feature.calendar, () =>
       _buildNavButton(
         "assets/icons/nav_menu/calendar.png",
         "KALENDER",
             () => Navigator.pushNamed(context,
             CalendarOverviewScreen.routeName),
         Feature.calendar,
-      ),
+      ));
+    featureButtonMap.putIfAbsent(Feature.roomfinder, () =>
       _buildNavButton(
         "assets/icons/nav_menu/office_desk.png",
         "LERNRAUMSUCHE",
             () => Navigator.pushNamed(context,
             RoomFinderOverviewScreen.routeName),
         Feature.roomfinder,
-      ),
+      ));
+    featureButtonMap.putIfAbsent(Feature.canteen, () =>
       _buildNavButton(
         "assets/icons/nav_menu/mensa.png",
         "MENSAPLAN",
             () => Navigator.pushNamed(context,
             CanteenOverviewScreen.routeName),
         Feature.canteen,
-      ),
+      ));
+    featureButtonMap.putIfAbsent(Feature.job_market, () =>
       _buildNavButton(
         "assets/icons/nav_menu/work_briefcase.png",
         "JOBBÖRSE",
             () => Navigator.pushNamed(
             context, JobMarketScreen.routeName),
         Feature.job_market,
-      ),
+      ));
+    featureButtonMap.putIfAbsent(Feature.busplans, () =>
       _buildNavButton(
         "assets/icons/nav_menu/bus.png",
         "FAHRPLÄNE",
@@ -340,15 +391,16 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
             BusConnectionOverviewScreen
                 .routeName),
         Feature.busplans
-      ),
+      ));
+    featureButtonMap.putIfAbsent(Feature.useful_links, () =>
       _buildNavButton(
         "assets/icons/nav_menu/link.png",
         "NÜTZLICHE LINKS",
             () => Navigator.pushNamed(context,
             UsefulLinksScreen.routeName),
         Feature.useful_links
-      )
-    ];
+      ));
+    return featureButtonMap;
   }
 
   @override
@@ -382,24 +434,37 @@ class _ReorderableFeatureWidgetState extends State<ReorderableFeatureWidget> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocBuilder(
+        bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
+        builder: (BuildContext context, FeatureButtonOrderState state) {
+          if (state is FeatureButtonOrderLoaded) {
+            List<String> featureStrings = state.featureStrings == null ? _buildFeatureStringsFromFeatures(Feature.values) : state.featureStrings;
+            featureOrder = _buildFeatureListFromStrings(featureStrings);
+          }
+          return _getContent();
+        });
+  }
 
-    if (this.navButtonList == null) {
-      this.navButtonList = _getNavButtonList();
-    }
+  Widget _getContent() {
+
+    this.navButtonList = _getNavButtonList();
 
     int totalPageAmount = _getTotalPageAmount();
     List<Widget> featureRows = _buildFeatureRows();
     List<Widget> columns = [];
     for (int i = 0; i < totalPageAmount; i++) {
-      List<Widget> rowsToAdd = [Row(
-        mainAxisAlignment:
-        MainAxisAlignment.spaceEvenly,
-        children: <Widget>[
-          widget._electionButton,
-          Padding(
-              padding: EdgeInsets.only(top: 10)),
-        ],
-      )];
+      List<Widget> rowsToAdd = [];
+      if (widget._electionButton != null) {
+        rowsToAdd = [Row(
+          mainAxisAlignment:
+          MainAxisAlignment.spaceEvenly,
+          children: <Widget>[
+            widget._electionButton,
+            Padding(
+                padding: EdgeInsets.only(top: 10)),
+          ],
+        )];
+      }
       int indexOfLastRowOfPage;
       int featuresPerPage = FEATURE_ROWS_PER_PAGE * FEATURES_PER_ROW;
       int remaingFeatureAmount = navButtonList.length - i * featuresPerPage;
