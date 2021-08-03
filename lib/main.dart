@@ -679,7 +679,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
               ],
             ),
-            body: ReorderableFeatureWidget(_buildElectionButton())
+            body: RearrangeableFeaturePageview(_buildElectionButton())
           );
         else
           return Scaffold();
