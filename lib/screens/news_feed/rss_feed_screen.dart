@@ -21,6 +21,18 @@ class RssFeedScreen extends StatefulWidget {
     return _RssFeedScreenState();
   }
 
+  static Future<void> _updateAdditionalSelectedFeeds(String feedName, bool isDelete) async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> selectedFeeds = prefs.getStringList('selected_feeds');
+    isDelete ? selectedFeeds.remove(feedName) : selectedFeeds.add(feedName);
+    prefs.setStringList('selected_feeds', selectedFeeds);
+  }
+
+  static Future<List<String>> _getAdditionalSelectedFeeds() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList('selected_feeds');
+  }
+
   static Future<void> _saveLastVisitedDate() async {
     int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
