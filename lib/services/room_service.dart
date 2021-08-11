@@ -12,7 +12,7 @@ class RoomService {
 
     List<UniversityRoom> parsedRooms = [];
 
-    for(int i = 0; i < rawRooms.length; i++) {
+    for (int i = 0; i < rawRooms.length; i++) {
       var room = rawRooms[i];
       parsedRooms.add(UniversityRoom.fromJson(room));
     }

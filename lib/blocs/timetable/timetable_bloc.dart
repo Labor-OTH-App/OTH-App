@@ -5,7 +5,6 @@ import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
-
   TimetableStore _timetableStore;
 
   TimetableBloc() {
@@ -17,7 +16,7 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
 
   @override
   Stream<TimetableState> mapEventToState(TimetableEvent event) async* {
-    if(event is InitTimetable) {
+    if (event is InitTimetable) {
       yield TimetableLoading();
       try {
         List<Subject> subjects = await _timetableStore.getAll();
@@ -29,12 +28,11 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
         print(stacktrace);
       }
     }
-    if(event is UpdateTimetable) {
+    if (event is UpdateTimetable) {
       try {
         List<Subject> subjects = await _timetableStore.getAll();
         yield TimetableLoading();
         yield TimetableLoaded(subjects);
-
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);

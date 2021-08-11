@@ -85,7 +85,8 @@ class DataHelper {
   }
 
   static void _initBusConnectionPlan(BuildContext context) {
-    BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
+    BlocProvider.of<BusConnectionPlanBloc>(context)
+        .add(InitBusConnectionPlan());
   }
 
   static void _initCandidateBloc(BuildContext context) {
@@ -99,9 +100,10 @@ class DataHelper {
   static void loadSelectedFacultyDetails(BuildContext context) async {
     List<Faculty> faculties = await FacultyStore.instance.getAll();
     List<Faculty> detailedFaculties = [];
-    for(Faculty f in faculties) {
-      if(f.selectedInFeed) {
-        Faculty faculty = await FacultyRepository.instance.getFacultyById(f.identifier);
+    for (Faculty f in faculties) {
+      if (f.selectedInFeed) {
+        Faculty faculty =
+            await FacultyRepository.instance.getFacultyById(f.identifier);
         faculty.selectedInFeed = true;
         detailedFaculties.add(faculty);
       } else {
@@ -110,6 +112,7 @@ class DataHelper {
         detailedFaculties.add(f);
       }
     }
-    await FacultyStore.instance.update(detailedFaculties, saveFeedSelection: false);
+    await FacultyStore.instance
+        .update(detailedFaculties, saveFeedSelection: false);
   }
 }

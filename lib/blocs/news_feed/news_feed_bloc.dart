@@ -12,7 +12,6 @@ import 'package:oth_app/repositories/faculty_repository.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
-
   FacultyRepository _facultyRepository;
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
@@ -35,7 +34,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _newsFeedStore.getAll();
         int newItemCount = _calcNewItemCount(feedItems, lastDate);
-        if(faculties.length > 0 || feedItems.length > 0) {
+        if (faculties.length > 0 || feedItems.length > 0) {
           yield NewsFeedLoaded(faculties, feedItems, newItemCount);
         }
       } catch (error, stacktrace) {
@@ -64,9 +63,10 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoading();
         yield NewsFeedLoaded(faculties, feedItems, newItemCount);
         List<Faculty> detailedFaculties = [];
-        for(Faculty f in faculties) {
-          if(f.selectedInFeed) {
-            Faculty faculty = await _facultyRepository.getFacultyById(f.identifier);
+        for (Faculty f in faculties) {
+          if (f.selectedInFeed) {
+            Faculty faculty =
+                await _facultyRepository.getFacultyById(f.identifier);
             faculty.selectedInFeed = true;
             detailedFaculties.add(faculty);
           } else {
@@ -84,8 +84,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         print(error);
         print(stacktrace);
       }
-    }
-    else if(event is UpdateDateNewsFeed) {
+    } else if (event is UpdateDateNewsFeed) {
       try {
         List<Faculty> tmpFaculties = state.myFaculties;
         List<FeedItem> tmpItems = state.myItems;
@@ -103,10 +102,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
   Future<List<FeedItem>> _loadFeedItems(List<Faculty> faculties) async {
     List<FeedItem> feedItems = [];
-    for(Faculty f in faculties) {
-      if(f.selectedInFeed) {
+    for (Faculty f in faculties) {
+      if (f.selectedInFeed) {
         for (Feed feed in f.feeds) {
-          feedItems.addAll(await RssFeedHelpers().getFeed(feed.rssUrl, f.color));
+          feedItems
+              .addAll(await RssFeedHelpers().getFeed(feed.rssUrl, f.color));
         }
       }
     }
@@ -118,9 +118,9 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   int _calcNewItemCount(List<FeedItem> feedItems, DateTime lastDate) {
     // set new item count
     var newItemCount = 0;
-    for(var item in feedItems){
+    for (var item in feedItems) {
       //TODO: clarify if items should have a date in the future and not the upload date!?
-      if(item.date.isAfter(lastDate) && !item.date.isAfter(DateTime.now())){
+      if (item.date.isAfter(lastDate) && !item.date.isAfter(DateTime.now())) {
         newItemCount++;
       }
     }

@@ -83,7 +83,8 @@ class OverviewItemWidget extends StatelessWidget {
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
-                          Text( buildings.letter+ " Gebäude",
+                          Text(
+                            buildings.letter + " Gebäude",
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -91,10 +92,15 @@ class OverviewItemWidget extends StatelessWidget {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          buildings.plans.length > 0 ? GestureDetector(
-                            onTap: () => showDialog(context: context, builder: (context) => _buildPlanDialog(context)),
-                            child: Icon(Icons.location_on, size: 25, color: Colors.white)
-                          ) : SizedBox(),
+                          buildings.plans.length > 0
+                              ? GestureDetector(
+                                  onTap: () => showDialog(
+                                      context: context,
+                                      builder: (context) =>
+                                          _buildPlanDialog(context)),
+                                  child: Icon(Icons.location_on,
+                                      size: 25, color: Colors.white))
+                              : SizedBox(),
                         ])
                   ],
                 ),
@@ -110,7 +116,10 @@ class OverviewItemWidget extends StatelessWidget {
     var size = MediaQuery.of(context).size;
 
     return AlertDialog(
-      title: Text("Gebäudepläne", style: TextStyle(fontSize: 20),),
+      title: Text(
+        "Gebäudepläne",
+        style: TextStyle(fontSize: 20),
+      ),
       content: Container(
         height: size.height * 0.21,
         width: size.width * 0.75,
@@ -129,13 +138,21 @@ class OverviewItemWidget extends StatelessWidget {
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    Text(description, style: TextStyle(fontSize: 18),),
+                    Text(
+                      description,
+                      style: TextStyle(fontSize: 18),
+                    ),
                     IconButton(
-                      icon: Icon(Icons.picture_as_pdf, size: 30, color: Colors.black),
+                      icon: Icon(Icons.picture_as_pdf,
+                          size: 30, color: Colors.black),
                       onPressed: () => Navigator.pushNamed(
                         context,
                         ShowPdfFromUrlScreen.routeName,
-                        arguments: PdfScreenArguments(title: description, pdfUrl: plan.url, errorMessage: "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
+                        arguments: PdfScreenArguments(
+                            title: description,
+                            pdfUrl: plan.url,
+                            errorMessage:
+                                "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
                       ),
                     )
                   ],

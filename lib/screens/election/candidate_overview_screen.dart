@@ -22,6 +22,7 @@ class CandidateOverviewScreen extends StatefulWidget {
 
 class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   String _type;
+
   _CandidateOverviewScreenState() {
     //
   }

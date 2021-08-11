@@ -20,7 +20,6 @@ import 'package:sembast/sembast.dart';
 import 'package:uuid/uuid.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 
-
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
 
@@ -29,7 +28,6 @@ class AddSubjectScreen extends StatefulWidget {
 }
 
 class _AddSubjectScreenState extends State<AddSubjectScreen> {
-
   final _formKey = GlobalKey<FormState>();
   Subject _subject;
   int _newOccurrences;
@@ -38,29 +36,28 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   int _existingOccurrences = 0;
   DateTime _timeSlotStartDate;
 
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    AddSubjectScreenArguments arguments = ModalRoute.of(context).settings.arguments;
-    if(arguments != null){
-      if(_timeSlotStartDate == null)
+    AddSubjectScreenArguments arguments =
+        ModalRoute.of(context).settings.arguments;
+    if (arguments != null) {
+      if (_timeSlotStartDate == null)
         _timeSlotStartDate = arguments.timeSlotStartDate;
-      if(_subject == null){
+      if (_subject == null) {
         _subject = arguments.subject;
       }
     }
-    if(_subject == null) {
+    if (_subject == null) {
       _subject = Subject(
           id: Uuid().v1(),
           name: "",
           shortName: "",
           professor: "",
           generalNote: "",
-          occurrences: []
-      );
-        _newOccurrences = 1;
+          occurrences: []);
+      _newOccurrences = 1;
     } else {
       _existingOccurrences = _subject.occurrences.length;
       _newOccurrences = 0;
@@ -68,11 +65,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<bool> _onWillPop() async {
-    if(_changed || (_existingOccurrences != _subject.occurrences.length && _subject.occurrences.length != 0))
+    if (_changed ||
+        (_existingOccurrences != _subject.occurrences.length &&
+            _subject.occurrences.length != 0))
       return await _showNotSavedDialog();
     else {
-      for(Occurrence occ in _subject.occurrences)
-        occ.isDeleted = false;
+      for (Occurrence occ in _subject.occurrences) occ.isDeleted = false;
       return true;
     }
   }
@@ -84,24 +82,28 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         builder: (BuildContext ctx) {
           return AlertDialog(
             title: Text("Nicht gespeichert"),
-            content: Text("Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?"),
+            content: Text(
+                "Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?"),
             actions: [
               TextButton(
-                child: Text("Abbrechen", style: TextStyle(color: Theme.of(context).primaryColor),),
+                child: Text(
+                  "Abbrechen",
+                  style: TextStyle(color: Theme.of(context).primaryColor),
+                ),
                 onPressed: () => Navigator.of(context).pop(false),
               ),
               TextButton(
-                child: Text("Verlassen", style: TextStyle(color: Theme.of(context).primaryColor)),
+                child: Text("Verlassen",
+                    style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () {
-                  for(Occurrence occ in _subject.occurrences)
+                  for (Occurrence occ in _subject.occurrences)
                     occ.isDeleted = false;
                   Navigator.of(context).pop(true);
                 },
               )
             ],
           );
-        }
-    );
+        });
   }
 
   void _addOccurrence() {
@@ -111,14 +113,14 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _saveOccurrences(Occurrence occ, bool deleted) {
-    int index = _subject.occurrences.indexWhere((element) =>
-    element.id == occ.id);
+    int index =
+        _subject.occurrences.indexWhere((element) => element.id == occ.id);
     if (index != -1) {
       if (deleted)
         _subject.occurrences.removeAt(index);
       else
         _subject.occurrences[index] = occ;
-    } else if(!deleted) {
+    } else if (!deleted) {
       _subject.occurrences.add(occ);
     }
   }
@@ -128,17 +130,18 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _onDeleted(Occurrence occurrence, bool last) {
-    int index = _subject.occurrences.indexWhere((element) => element.id == occurrence.id);
-    if(index != -1) {
-      if(last)
+    int index = _subject.occurrences
+        .indexWhere((element) => element.id == occurrence.id);
+    if (index != -1) {
+      if (last)
         setState(() {
           _existingOccurrences--;
         });
       else
         _existingOccurrences--;
       _subject.occurrences[index].isDeleted = true;
-    } else if(index == -1) {
-      if(last)
+    } else if (index == -1) {
+      if (last)
         setState(() {
           _hiddenOccurrences++;
         });
@@ -148,15 +151,15 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _saveSubject() async {
-    if(_formKey.currentState.validate()) {
+    if (_formKey.currentState.validate()) {
       _formKey.currentState.save();
 
-      if(_subject.color == null) {
+      if (_subject.color == null) {
         _showMissingInformationDialog();
         return;
       }
 
-      if(_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
+      if (_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
         _showMissingOccurrenceDialog();
         return;
       }
@@ -169,21 +172,21 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       await TimetableStore.instance.update(_subject);
       BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
       // if we are editing we can pop TimeTableOccurrence dialog so we are back in calendar after saving
-      if(editMode)
-        Navigator.of(context).pop();
+      if (editMode) Navigator.of(context).pop();
       Navigator.of(context).pop();
-
     } else {
       _showMissingInformationDialog();
     }
   }
 
   void _showMissingOccurrenceDialog() {
-    _showMissingDialog("Vorkommen fehlt", "Du musst mindestens eine Vorlesung oder Übung hinzufügen.");
+    _showMissingDialog("Vorkommen fehlt",
+        "Du musst mindestens eine Vorlesung oder Übung hinzufügen.");
   }
 
   void _showMissingInformationDialog() {
-    _showMissingDialog("Fehlende Informationen", "Du musst alle markierten Felder ausfüllen.");
+    _showMissingDialog(
+        "Fehlende Informationen", "Du musst alle markierten Felder ausfüllen.");
   }
 
   void _showMissingDialog(String title, String content) {
@@ -195,38 +198,39 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             content: Text(content),
             actions: [
               TextButton(
-                child: Text("Ok", style: TextStyle(color: Theme.of(context).primaryColor)),
+                child: Text("Ok",
+                    style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () => Navigator.of(context).pop(),
               )
             ],
           );
-        }
-    );
+        });
   }
 
   Future _saveTimetableOccurrences() async {
-
     Subject originalSubject = await TimetableStore.instance.get(_subject.id);
 
     // Delete notifications
-    if(originalSubject != null) {
+    if (originalSubject != null) {
       for (Occurrence occ in _subject.occurrences) {
-        Occurrence origOcc = originalSubject.occurrences.firstWhere((
-            origOcc) => origOcc.id == occ.id);
-        if (origOcc != null && origOcc.reminder)
-          if (occ.reminder || _changed || occ.isDeleted) {
-            for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
-              await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
-            }
+        Occurrence origOcc = originalSubject.occurrences
+            .firstWhere((origOcc) => origOcc.id == occ.id);
+        if (origOcc != null && origOcc.reminder) if (occ.reminder ||
+            _changed ||
+            occ.isDeleted) {
+          for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
+            await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
           }
+        }
       }
     }
 
     // Remove deleted Occurrences
-    _subject.occurrences = _subject.occurrences.where((occ) => !(occ.isDeleted ?? false)).toList();
+    _subject.occurrences =
+        _subject.occurrences.where((occ) => !(occ.isDeleted ?? false)).toList();
 
     // In case of change create/recreate Timetable Occurrences
-    if(_changed) {
+    if (_changed) {
       for (Occurrence occ in _subject.occurrences) {
         await _createTimetableOccurrences(occ);
       }
@@ -234,27 +238,36 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<void> _createTimetableOccurrences(Occurrence newOcc) async {
-
     SemesterPeriod currentPeriod = await getCurrentPeriod();
 
     int repeatingDays = 0;
 
     switch (newOcc.repetition) {
-      case Repetition.once: repeatingDays = 0; break;
-
-      case Repetition.weekly:
-
-        // Repetition starts at the beginning of the semester
-        int weeksFromSemStartInDays = (-1) * ((newOcc.startTime.difference(currentPeriod.start).inDays~/7)*7);
-        newOcc.startTime = _changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
-        newOcc.endTime = _changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
-
-        repeatingDays = 7; break;
+      case Repetition.once:
+        repeatingDays = 0;
         break;
 
-      case Repetition.twoWeekly: repeatingDays = 14; break;
+      case Repetition.weekly:
+        // Repetition starts at the beginning of the semester
+        int weeksFromSemStartInDays = (-1) *
+            ((newOcc.startTime.difference(currentPeriod.start).inDays ~/ 7) *
+                7);
+        newOcc.startTime =
+            _changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
+        newOcc.endTime =
+            _changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
 
-      case Repetition.fourWeekly: repeatingDays = 28; break;
+        repeatingDays = 7;
+        break;
+        break;
+
+      case Repetition.twoWeekly:
+        repeatingDays = 14;
+        break;
+
+      case Repetition.fourWeekly:
+        repeatingDays = 28;
+        break;
     }
 
     await addTimetableOccurrences(repeatingDays, newOcc, currentPeriod);
@@ -263,29 +276,31 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Future<SemesterPeriod> getCurrentPeriod() async {
     MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
     List<SemesterPeriod> periods;
-    if(state is MetaDataLoaded) {
+    if (state is MetaDataLoaded) {
       periods = state.metaData.semesterPeriods;
     } else {
       try {
         LoadingIndicator loading = LoadingIndicator(context);
         loading.show(context);
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
-    loading.hide();
-    } catch(error, stacktrace) {
-      print(error);
-      print(stacktrace);
-      // TODO: show snack bar with error
+        loading.hide();
+      } catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+        // TODO: show snack bar with error
       }
     }
 
-    return periods.firstWhere((period) => period.start.isBefore(DateTime.now()) && period.end.isAfter(DateTime.now()));
+    return periods.firstWhere((period) =>
+        period.start.isBefore(DateTime.now()) &&
+        period.end.isAfter(DateTime.now()));
   }
 
-  Future<void> addTimetableOccurrences(int repeatingDays, Occurrence newOcc, SemesterPeriod currentPeriod) async {
+  Future<void> addTimetableOccurrences(int repeatingDays, Occurrence newOcc,
+      SemesterPeriod currentPeriod) async {
     newOcc.timetableOccurrences = [];
     int i = 0;
     do {
-
       TimetableOccurrence newTtOcc = TimetableOccurrence(
           id: Uuid().v1(),
           room: newOcc.room,
@@ -294,24 +309,24 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
           exercise: newOcc.exercise,
           professor: _subject.professor,
           startTime: _changeDaysSecure(newOcc.startTime, i * repeatingDays),
-          endTime: _changeDaysSecure(newOcc.endTime, i * repeatingDays)
-      );
+          endTime: _changeDaysSecure(newOcc.endTime, i * repeatingDays));
 
       newOcc.timetableOccurrences.add(newTtOcc);
-      if(newOcc.reminder)
+      if (newOcc.reminder)
         await scheduleTimetableOccurrenceNotification(_subject, newTtOcc);
 
       i++;
-    } while(_changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);
+    } while (_changeDaysSecure(newOcc.endTime, i * repeatingDays)
+            .isBefore(currentPeriod.end) &&
+        repeatingDays > 0);
   }
 
   DateTime _changeDaysSecure(DateTime time, int days) {
     // Use negative days for subtraction
     DateTime newTime = time.add(Duration(days: days));
     // Corrects the twice yearly time change
-    return newTime.add(Duration(hours: (time.hour-newTime.hour)));
+    return newTime.add(Duration(hours: (time.hour - newTime.hour)));
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -328,7 +343,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Widget _buildAppBar() {
     return AppBar(
       title: Text('Fach hinzufügen'),
-
       centerTitle: true,
     );
   }
@@ -347,11 +361,14 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   List<Widget> _getListView() {
     List<Widget> basic = [];
-    basic.add(SubjectForm(subject: _subject, onChanged: _onChanged,));
+    basic.add(SubjectForm(
+      subject: _subject,
+      onChanged: _onChanged,
+    ));
     bool last = false;
     for (int i = 0; i < _subject.occurrences.length; i++) {
-      if(_newOccurrences == _hiddenOccurrences && (i + 1) == _existingOccurrences)
-        last = true;
+      if (_newOccurrences == _hiddenOccurrences &&
+          (i + 1) == _existingOccurrences) last = true;
       basic.add(OccurrenceForm(
         occurrence: _subject.occurrences[i],
         onSaved: _saveOccurrences,
@@ -361,18 +378,18 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         last: last,
       ));
     }
-    for(int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
-      if(i + 1 == (_newOccurrences - _hiddenOccurrences))
-        last = true;
+    for (int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
+      if (i + 1 == (_newOccurrences - _hiddenOccurrences)) last = true;
       basic.add(OccurrenceForm(
         timeSlotStartDate: _timeSlotStartDate,
         onSaved: _saveOccurrences,
         onChanged: _onChanged,
         onDeleted: _onDeleted,
         onAdded: _addOccurrence,
-        last: last,));
+        last: last,
+      ));
     }
-    if(_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0)
+    if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0)
       basic.add(_getAddButton());
     return basic;
   }
@@ -394,12 +411,13 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                   blurRadius: 2,
                   spreadRadius: 0,
                 )
-              ]
-          ),
+              ]),
           child: IconButton(
-              icon: Icon(Icons.add, color: Theme.of(context).primaryColor, ),
-              onPressed: _addOccurrence
-          ),
+              icon: Icon(
+                Icons.add,
+                color: Theme.of(context).primaryColor,
+              ),
+              onPressed: _addOccurrence),
         ),
       ),
     );
@@ -407,7 +425,10 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Widget _getFAB() {
     return FloatingActionButton(
-      child: Icon(Icons.save, color: Colors.white,),
+      child: Icon(
+        Icons.save,
+        color: Colors.white,
+      ),
       tooltip: "Fach speichern",
       onPressed: _saveSubject,
       backgroundColor: Theme.of(context).primaryColor,

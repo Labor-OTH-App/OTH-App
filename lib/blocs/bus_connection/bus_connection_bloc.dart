@@ -5,8 +5,8 @@ import 'package:oth_app/repositories/bus_connection_repository.dart';
 import 'bus_connection_event.dart';
 import 'bus_connection_state.dart';
 
-
-class BusConnectionPlanBloc extends Bloc<BusConnectionPlanEvent, BusConnectionPlanState> {
+class BusConnectionPlanBloc
+    extends Bloc<BusConnectionPlanEvent, BusConnectionPlanState> {
   BusConnectionRepository _busConnectionRepository;
 
   List<BusLine> _busLine;
@@ -22,20 +22,24 @@ class BusConnectionPlanBloc extends Bloc<BusConnectionPlanEvent, BusConnectionPl
   BusConnectionPlanState get initialState => BusConnectionPlanUninitialized();
 
   @override
-  Stream<BusConnectionPlanState> mapEventToState(BusConnectionPlanEvent event) async* {
+  Stream<BusConnectionPlanState> mapEventToState(
+      BusConnectionPlanEvent event) async* {
     try {
       yield BusConnectionPlanLoading();
       if (event is InitBusConnectionPlan) {
-        _selectedBusStartLocation = await _busConnectionRepository.getStoredBusStartLocation();
-        this._busLine = await _busConnectionRepository.fetchBusLinePlan(_selectedBusStartLocation);
+        _selectedBusStartLocation =
+            await _busConnectionRepository.getStoredBusStartLocation();
+        this._busLine = await _busConnectionRepository
+            .fetchBusLinePlan(_selectedBusStartLocation);
       } else if (event is UpdateSelectedBusStartLocation) {
         _selectedBusStartLocation = event.busStartLocation;
-        _busConnectionRepository.storeSelectedBusStartLocation(_selectedBusStartLocation);
-        this._busLine = await _busConnectionRepository.fetchBusLinePlan(_selectedBusStartLocation);
+        _busConnectionRepository
+            .storeSelectedBusStartLocation(_selectedBusStartLocation);
+        this._busLine = await _busConnectionRepository
+            .fetchBusLinePlan(_selectedBusStartLocation);
       }
       yield BusConnectionPlanLoaded(this._busLine);
-    }
-    catch (error, stacktrace) {
+    } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
       yield BusConnectionPlanLoadingError();
