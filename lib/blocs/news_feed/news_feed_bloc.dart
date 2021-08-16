@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
@@ -12,6 +11,7 @@ import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   FacultyRepository _facultyRepository;
@@ -30,15 +30,16 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   @override
   Stream<NewsFeedState> mapEventToState(NewsFeedEvent event) async* {
     DateTime lastDate = await RssFeedScreen.getLastVisitedDate();
-    List<Feed> additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
     if (event is InitNewsFeed) {
       yield NewsFeedLoading();
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<FeedItem> feedItems = await _newsFeedStore.getAll();
+        List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
         int newItemCount = _calcNewItemCount(feedItems, lastDate);
         if (faculties.length > 0 || feedItems.length > 0) {
-          yield NewsFeedLoaded(faculties, additionalFeeds, feedItems, newItemCount);
+          yield NewsFeedLoaded(
+              faculties, additionalFeeds, feedItems, newItemCount);
         }
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
@@ -48,10 +49,13 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
       try {
         List<Faculty> faculties = await _facultyRepository.getAll();
-        List<FeedItem> feedItems = await _loadFeedItems(faculties, additionalFeeds); // TODO load proper feeds
+        List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
+        List<FeedItem> feedItems = await _loadFeedItems(
+            faculties, additionalFeeds);
         int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
-        yield NewsFeedLoaded(faculties, additionalFeeds, feedItems, newItemCount);
+        yield NewsFeedLoaded(
+            faculties, additionalFeeds, feedItems, newItemCount);
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
@@ -61,10 +65,16 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     } else if (event is UpdateNewsFeed) {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
-        List<FeedItem> feedItems = await _loadFeedItems(faculties, additionalFeeds);
+        List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
+        if (additionalFeeds == null) {
+          additionalFeeds = List.empty();
+        }
+        List<FeedItem> feedItems =
+            await _loadFeedItems(faculties, additionalFeeds);
         int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
-        yield NewsFeedLoaded(faculties, additionalFeeds, feedItems, newItemCount);
+        yield NewsFeedLoaded(
+            faculties, additionalFeeds, feedItems, newItemCount);
         List<Faculty> detailedFaculties = [];
         for (Faculty f in faculties) {
           if (f.selectedInFeed) {
@@ -79,13 +89,14 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
           }
         }
         for (Feed f in additionalFeeds) {
-          if (f.selected) {
+          if (f.selected != null && f.selected) {
             f.selected = true;
           }
         }
         await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
         yield NewsFeedLoading();
-        yield NewsFeedLoaded(detailedFaculties, additionalFeeds, feedItems, newItemCount);
+        yield NewsFeedLoaded(
+            detailedFaculties, additionalFeeds, feedItems, newItemCount);
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
@@ -99,7 +110,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         List<Feed> tmpAdditionalFeeds = state.myAdditionalFeeds;
         int newItemCount = _calcNewItemCount(tmpItems, lastDate);
         yield NewsFeedLoading();
-        yield NewsFeedLoaded(tmpFaculties, tmpAdditionalFeeds, tmpItems, newItemCount);
+        yield NewsFeedLoaded(
+            tmpFaculties, tmpAdditionalFeeds, tmpItems, newItemCount);
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
@@ -109,7 +121,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     }
   }
 
-  Future<List<FeedItem>> _loadFeedItems(List<Faculty> faculties, List<Feed> additionalFeeds) async { // TODO
+  Future<List<FeedItem>> _loadFeedItems(
+      List<Faculty> faculties, List<Feed> additionalFeeds) async {
     List<FeedItem> feedItems = [];
     for (Faculty f in faculties) {
       if (f.selectedInFeed) {
@@ -119,14 +132,47 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         }
       }
     }
-    for (Feed f in additionalFeeds) {
-      if (f.selected != null && f.selected) {
-        feedItems.addAll(await RssFeedHelpers().getFeed(f.rssUrl, Colors.black));
+    for (Faculty f in faculties) {
+      if (f.name != "Alumni") {
+        if (f.selectedInFeed) {
+          feedItems.addAll(await RssFeedHelpers()
+              .getFeed(RssFeedHelpers.STUDIUM_URL, Colors.black));
+          break;
+        }
       }
     }
+
+    if (additionalFeeds != null) {
+      for (Feed f in additionalFeeds) {
+        if (f.selected != null && f.selected) {
+          feedItems
+              .addAll(await RssFeedHelpers().getFeed(f.rssUrl, Colors.black));
+        }
+      }
+    }
+
     feedItems.sort((item1, item2) => item2.date.compareTo(item1.date));
     _newsFeedStore.update(feedItems);
     return feedItems;
+  }
+
+  Future<List<Feed>> _getAdditionalSelectedFeeds() async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> additionalFeedsStringList = [];
+    additionalFeedsStringList = prefs.getStringList('selected_feeds');
+    List<Feed> allAdditionalFeeds = RssFeedHelpers().getAdditionalFeeds();
+    List<Feed> additionalFeeds = [];
+    if (additionalFeedsStringList != null) {
+      for (String f in additionalFeedsStringList) {
+        for (Feed feed in allAdditionalFeeds) {
+          if (feed.alias == f) {
+            feed.selected = true;
+            additionalFeeds.add(feed);
+          }
+        }
+      }
+    }
+    return additionalFeeds;
   }
 
   int _calcNewItemCount(List<FeedItem> feedItems, DateTime lastDate) {

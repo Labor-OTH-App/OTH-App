@@ -10,6 +10,7 @@ import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
   @override
@@ -40,10 +41,25 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
                 _faculties.add(Faculty.fromJson(f.toMap()));
               }
             }
-            for (Feed f in state.additionalFeeds) {
-              _additionalFeeds.add(Feed.fromJson(f.toMap()));
+            _additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
+            if (state.additionalFeeds != null) {
+              for (Feed f in state.additionalFeeds) {
+                _additionalFeeds
+                    .singleWhere((element) => element.alias == f.alias)
+                    .selected = true;
+              }
             }
-            return FacultyList(faculties: _faculties, additionalFeeds: _additionalFeeds,);
+            for (Feed f in _additionalFeeds) {
+              if (f.selected == null) {
+                _additionalFeeds
+                    .singleWhere((element) => element.alias == f.alias)
+                    .selected = false;
+              }
+            }
+            return FacultyList(
+              faculties: _faculties,
+              additionalFeeds: _additionalFeeds,
+            );
           } else if (state is NewsFeedFailed) {
             return _getErrorContent();
           }
@@ -70,6 +86,13 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             if (_faculties.length > 0) {
               await FacultyStore.instance
                   .update(_faculties, saveFeedSelection: false);
+              List<Feed> feeds = [];
+              for (Feed f in _additionalFeeds) {
+                if (f.selected) {
+                  feeds.add(f);
+                }
+              }
+              _updateAdditionalSelectedFeeds(feeds);
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
               BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
             }
@@ -84,6 +107,15 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     return Center(
       child: LoadingIndicator(context).get(),
     );
+  }
+
+  void _updateAdditionalSelectedFeeds(List<Feed> additionalFeeds) async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> feeds = [];
+    for (Feed f in additionalFeeds) {
+      feeds.add(f.alias);
+    }
+    prefs.setStringList('selected_feeds', feeds);
   }
 
   Widget _getErrorContent() {
@@ -131,6 +163,9 @@ class _FacultyListState extends State<FacultyList> {
       for (int i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = false;
+          if (i < _additionalFeeds.length) {
+            _additionalFeeds[i].selected = false;
+          }
         });
       }
     }
@@ -147,7 +182,7 @@ class _FacultyListState extends State<FacultyList> {
           child: ListView.builder(
             shrinkWrap: true,
             primary: true,
-            itemCount: _faculties.length + additionalFeeds.length, // last item of additionalFeeds doesnt get shown on purpose as it's contained in each faculty, instead the selectAll is shown
+            itemCount: _faculties.length + _additionalFeeds.length + 1,
             itemBuilder: (context, index) {
               if (index == 0) {
                 return CheckboxListTile(
@@ -158,17 +193,19 @@ class _FacultyListState extends State<FacultyList> {
                   onChanged: (allSelected) => _handleAllSelected(allSelected),
                   title: const Text('Alle auswählen'),
                 );
-              } else if (index > _faculties.length) { // TODO
+              } else if (index > _faculties.length) {
                 return CheckboxListTile(
                   activeColor: Theme.of(context).primaryColor,
-                  value: _additionalFeeds[index - 1 - _faculties.length].selected,
+                  value:
+                      _additionalFeeds[index - _faculties.length - 1].selected,
                   onChanged: (changedValue) async {
                     setState(() {
-                      _additionalFeeds[index - 1 - _faculties.length].selected = changedValue;
-                      print(_additionalFeeds[index - 1 - _faculties.length].selected);
+                      _additionalFeeds[index - _faculties.length - 1].selected =
+                          changedValue;
                     });
                   },
-                  title: Text(additionalFeeds[index - _faculties.length - 1].alias),
+                  title: Text(
+                      additionalFeeds[index - _faculties.length - 1].alias),
                 );
               } else if (![""].contains(_faculties[index - 1].identifier)) {
                 return CheckboxListTile(
