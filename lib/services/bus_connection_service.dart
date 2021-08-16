@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:html/parser.dart' show parse;
 import 'package:http/http.dart' as http;
@@ -88,6 +89,8 @@ class BusConnectionService {
             routeDataStr = routeDataStr.replaceAll(name, "");
           }
 
+          routeDataStr = routeDataStr.replaceAll('Straße', 'Str.');
+
           if (departureDateTime != null &&
               routeData[0].innerHtml != null &&
               tdItem[2].innerHtml.toString() != null) {
@@ -123,6 +126,58 @@ class BusConnectionService {
       BusLineData busLineData) async {
     List<BusLineInfo> busLineInfoItems = [];
 
+    String trimAndRemoveStationName(
+        String busLineInfoData, int trimLength, int trimChar) {
+      List<String> removeStringFromRouteData = [
+        'Regensburg,',
+        'Regensburg-',
+        'Regensburg',
+        'Rgbg.',
+        'Burgw.'
+      ];
+      var replaceStr = busLineInfoData;
+      for (var name in removeStringFromRouteData) {
+        replaceStr = replaceStr.replaceAll(name, "").trim();
+      }
+      replaceStr = replaceStr.replaceAll('Straße', 'Str.');
+      var replaceAndTrimStr = '';
+      if (replaceStr.length > trimLength) {
+        var i = replaceStr.indexOf(RegExp(r'-| '), trimChar);
+        if (i > -1) {
+          replaceAndTrimStr = replaceStr.substring(0, i + 1);
+          replaceAndTrimStr += '\n';
+          replaceAndTrimStr += replaceStr.substring(i + 1);
+        } else {
+          replaceAndTrimStr = replaceStr;
+        }
+      } else {
+        replaceAndTrimStr = replaceStr;
+      }
+      return replaceAndTrimStr;
+    }
+
+    String trimArrivalDeparture(String busLineInfoData) {
+      var result = '';
+      if (busLineInfoData.contains('entfällt')) {
+        var i = busLineInfoData.indexOf('entfällt');
+        if (i > -1) {
+          result = busLineInfoData.substring(0, i - 1);
+          result += '\n';
+          result += busLineInfoData.substring(i);
+        }
+      } else if (busLineInfoData.contains('+')) {
+        var i = busLineInfoData.indexOf('+');
+        if (i > -1) {
+          result = busLineInfoData.substring(0, i);
+          result += '\n';
+          result += busLineInfoData.substring(i);
+        }
+      } else {
+        result = busLineInfoData;
+      }
+      return result;
+    }
+
     try {
       String url = 'line=${busLineData.line}&stop=${busLineData.stop}&tripCode='
           '${busLineData.tripCode}&date=${busLineData.date}&time=${busLineData.time}&tStOTType=no&useRealtime=1';
@@ -140,13 +195,13 @@ class BusConnectionService {
             .toList();
 
         resultTables.forEach((element) {
-          var test = element.getElementsByTagName('td').toList();
+          var busLineInfoData = element.getElementsByTagName('td').toList();
+
           busLineInfoItems.add(BusLineInfo(
-            test[0].text,
-            test[1].text,
-            test[2].text,
-            test[3].text,
-          ));
+              trimAndRemoveStationName(busLineInfoData[0].text, 18, 10),
+              trimArrivalDeparture(busLineInfoData[1].text),
+              trimArrivalDeparture(busLineInfoData[2].text),
+              busLineInfoData[3].text));
         });
       } else {
         throw Exception();
