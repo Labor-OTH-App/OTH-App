@@ -2,7 +2,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
 
-
 abstract class CanteenPlanEvent extends Equatable {
   const CanteenPlanEvent();
 
@@ -12,7 +11,7 @@ abstract class CanteenPlanEvent extends Equatable {
 
 class InitCanteenPlan extends CanteenPlanEvent {}
 
-class UpdateSelectedDate extends CanteenPlanEvent{
+class UpdateSelectedDate extends CanteenPlanEvent {
   final DateTime date;
 
   UpdateSelectedDate({@required this.date});

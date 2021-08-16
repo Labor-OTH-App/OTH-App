@@ -9,11 +9,11 @@ class EditOccurrenceDateDialog extends StatefulWidget {
   EditOccurrenceDateDialog(this.oldStartDate, this.oldEndDate);
 
   @override
-  _EditOccurrenceDateDialogState createState() => _EditOccurrenceDateDialogState();
+  _EditOccurrenceDateDialogState createState() =>
+      _EditOccurrenceDateDialogState();
 }
 
 class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
-
   static const BUTTON_HEIGHT = 48.0;
 
   DateTime _newStartDate;
@@ -30,54 +30,61 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   }
 
   void _editDate() {
-    DatePicker.showDatePicker(
-        context,
-        currentTime: _newStartDate,
+    DatePicker.showDatePicker(context, currentTime: _newStartDate,
         onConfirm: (date) {
-          _newStartDate = DateTime(date.year, date.month, date.day, _newStartDate.hour, _newStartDate.minute);
-          _newEndDate = DateTime(date.year, date.month, date.day, _newEndDate.hour, _newEndDate.minute);
-          if(_newStartDate.year == widget.oldStartDate.year && _newStartDate.month == widget.oldStartDate.month && _newStartDate.day == widget.oldStartDate.day) {
-            setState(() {
-              _dateChanged = false;
-            });
-          } else if(!_dateChanged) {
-            setState(() {
-              _dateChanged = true;
-            });
-          }
-        },
-        showTitleActions: true,
-        locale: LocaleType.de
-    );
+      _newStartDate = DateTime(date.year, date.month, date.day,
+          _newStartDate.hour, _newStartDate.minute);
+      _newEndDate = DateTime(date.year, date.month, date.day, _newEndDate.hour,
+          _newEndDate.minute);
+      if (_newStartDate.year == widget.oldStartDate.year &&
+          _newStartDate.month == widget.oldStartDate.month &&
+          _newStartDate.day == widget.oldStartDate.day) {
+        setState(() {
+          _dateChanged = false;
+        });
+      } else if (!_dateChanged) {
+        setState(() {
+          _dateChanged = true;
+        });
+      }
+    }, showTitleActions: true, locale: LocaleType.de);
   }
 
   void _editStartTime() async {
     final result = await showDialog<DateTime>(
         context: context,
         builder: (BuildContext ctx) {
-          return TimeSelectionDialog(selectedTime: (_newStartDate.hour.toString().length == 1 ? "0${_newStartDate.hour}" : _newStartDate.hour.toString()) + ":" + (_newStartDate.minute.toString().length == 1 ? "0${_newStartDate.minute}" : _newStartDate.minute.toString()), startTime: true,);
-        }
-    );
-    if(result != null) {
-      _newStartDate = DateTime(
-          _newStartDate.year, _newStartDate.month, _newStartDate.day,
-          result.hour, result.minute);
+          return TimeSelectionDialog(
+            selectedTime: (_newStartDate.hour.toString().length == 1
+                    ? "0${_newStartDate.hour}"
+                    : _newStartDate.hour.toString()) +
+                ":" +
+                (_newStartDate.minute.toString().length == 1
+                    ? "0${_newStartDate.minute}"
+                    : _newStartDate.minute.toString()),
+            startTime: true,
+          );
+        });
+    if (result != null) {
+      _newStartDate = DateTime(_newStartDate.year, _newStartDate.month,
+          _newStartDate.day, result.hour, result.minute);
       _setStartChanged();
       if (_newEndDate.isBefore(_newStartDate)) {
-        _newEndDate = DateTime(
-            _newEndDate.year, _newEndDate.month, _newEndDate.day, result.hour,
-            result.minute).add(Duration(hours: 1, minutes: 30));
+        _newEndDate = DateTime(_newEndDate.year, _newEndDate.month,
+                _newEndDate.day, result.hour, result.minute)
+            .add(Duration(hours: 1, minutes: 30));
         _setEndChanged();
       }
     }
   }
 
   void _setStartChanged() {
-    if(_newStartDate.hour == widget.oldStartDate.hour && _newStartDate.minute == widget.oldStartDate.minute) {
+    if (_newStartDate.hour == widget.oldStartDate.hour &&
+        _newStartDate.minute == widget.oldStartDate.minute) {
       setState(() {
         _startChanged = false;
       });
-    } else if(!_startChanged) {
+    } else if (!_startChanged) {
       setState(() {
         _startChanged = true;
       });
@@ -88,30 +95,37 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     final result = await showDialog<DateTime>(
         context: context,
         builder: (BuildContext ctx) {
-          return TimeSelectionDialog(selectedTime: (_newEndDate.hour.toString().length == 1 ? "0${_newEndDate.hour}" : _newEndDate.hour.toString()) + ":" + (_newEndDate.minute.toString().length == 1 ? "0${_newEndDate.minute}" : _newEndDate.minute.toString()), startTime: false,);
-        }
-    );
-    if(result != null) {
-      _newEndDate = DateTime(
-          _newEndDate.year, _newEndDate.month, _newEndDate.day, result.hour,
-          result.minute);
+          return TimeSelectionDialog(
+            selectedTime: (_newEndDate.hour.toString().length == 1
+                    ? "0${_newEndDate.hour}"
+                    : _newEndDate.hour.toString()) +
+                ":" +
+                (_newEndDate.minute.toString().length == 1
+                    ? "0${_newEndDate.minute}"
+                    : _newEndDate.minute.toString()),
+            startTime: false,
+          );
+        });
+    if (result != null) {
+      _newEndDate = DateTime(_newEndDate.year, _newEndDate.month,
+          _newEndDate.day, result.hour, result.minute);
       _setEndChanged();
       if (_newStartDate.isAfter(_newEndDate)) {
-        _newStartDate = DateTime(
-            _newStartDate.year, _newStartDate.month, _newStartDate.day,
-            result.hour, result.minute).subtract(
-            Duration(hours: 1, minutes: 30));
+        _newStartDate = DateTime(_newStartDate.year, _newStartDate.month,
+                _newStartDate.day, result.hour, result.minute)
+            .subtract(Duration(hours: 1, minutes: 30));
         _setStartChanged();
       }
     }
   }
 
   void _setEndChanged() {
-    if(_newEndDate.hour == widget.oldEndDate.hour && _newEndDate.minute == widget.oldEndDate.minute) {
+    if (_newEndDate.hour == widget.oldEndDate.hour &&
+        _newEndDate.minute == widget.oldEndDate.minute) {
       setState(() {
         _endChanged = false;
       });
-    } else if(!_endChanged) {
+    } else if (!_endChanged) {
       setState(() {
         _endChanged = true;
       });
@@ -123,8 +137,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     return AlertDialog(
       title: Text("Was willst du ändern?"),
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(8.0))
-      ),
+          borderRadius: const BorderRadius.all(Radius.circular(8.0))),
       content: Container(
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
@@ -133,24 +146,32 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
             _getButton(context, "Datum ändern", _editDate, _dateChanged),
             Padding(
               padding: const EdgeInsets.only(top: 16.0),
-              child: _getButton(context, "Start ändern", _editStartTime, _startChanged),
+              child: _getButton(
+                  context, "Start ändern", _editStartTime, _startChanged),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 16.0),
-              child: _getButton(context, "Ende ändern", _editEndTime, _endChanged),
+              child:
+                  _getButton(context, "Ende ändern", _editEndTime, _endChanged),
             ),
           ],
         ),
       ),
       actions: [
         TextButton(
-          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         TextButton(
-          child: Text('Okay', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Okay',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
             Navigator.of(context).pop([_newStartDate, _newEndDate]);
           },
@@ -159,7 +180,8 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     );
   }
 
-  Widget _getButton(BuildContext context, String text, GestureTapCallback onTap, bool changed) {
+  Widget _getButton(BuildContext context, String text, GestureTapCallback onTap,
+      bool changed) {
     return InkWell(
       onTap: onTap,
       child: Row(
@@ -170,12 +192,16 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
               height: BUTTON_HEIGHT,
               decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(8.0)),
-                  color: Theme.of(context).primaryColor
-              ),
+                  color: Theme.of(context).primaryColor),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Center(child: Text(text, style: TextStyle(color: Colors.white, fontSize: 16), textAlign: TextAlign.center,)),
+                  Center(
+                      child: Text(
+                    text,
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    textAlign: TextAlign.center,
+                  )),
                   _getChangedIcon(changed),
                 ],
               ),
@@ -187,17 +213,23 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   }
 
   Widget _getChangedIcon(bool changed) {
-    return changed ? Padding(
-      padding: const EdgeInsets.only(left: 8.0),
-      child: Container(
-        height: 16,
-        width: 16,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.0),
-            color: Colors.white
-        ),
-        child: Center(child: Icon(Icons.check_circle_outline, color: Theme.of(context).primaryColor, size: 16,)),
-      ),
-    ) : Container();
+    return changed
+        ? Padding(
+            padding: const EdgeInsets.only(left: 8.0),
+            child: Container(
+              height: 16,
+              width: 16,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8.0),
+                  color: Colors.white),
+              child: Center(
+                  child: Icon(
+                Icons.check_circle_outline,
+                color: Theme.of(context).primaryColor,
+                size: 16,
+              )),
+            ),
+          )
+        : Container();
   }
 }

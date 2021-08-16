@@ -437,7 +437,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               10,
               Icon(Icons.info, size: 30.0, color: Colors.transparent),
             ),
-                () => {})
+            () => {})
       ],
     );
   }

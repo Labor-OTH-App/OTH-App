@@ -316,7 +316,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ),
                     ),
                     Container(
-                        margin: EdgeInsets.only(top: 10, bottom:20),
+                        margin: EdgeInsets.only(top: 10, bottom: 20),
                         child: Table(
                           columnWidths: {
                             0: FixedColumnWidth(100.0),
@@ -325,9 +325,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           children: [
                             TableRow(children: [
                               Padding(
-                                padding: EdgeInsets.only(left:15),
+                                padding: EdgeInsets.only(left: 15),
                                 child: Text(
-
                                   'Kategorie:',
                                   style: Theme.of(context)
                                       .textTheme
@@ -362,28 +361,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         padding: const EdgeInsets.only(bottom: 8.0, right: 8.0),
         child: FloatingActionButton(
           onPressed: () {
-            Platform.isIOS
-                ? showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: Text('iOS Unterstützung'),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Text(
-                                'Dieses Feature wird für iOS noch nicht unterstützt, aber folgt in der nächsten Version.')
-                          ],
-                        ),
-                        actions: <Widget>[
-                          TextButton(
-                            child: Text('Ok'),
-                            onPressed: () => Navigator.of(context).pop(),
-                          )
-                        ],
-                      );
-                    })
-                : _showNotificationDialog();
+            _showNotificationDialog();
           },
           child: Icon(
             Icons.alarm,
@@ -397,10 +375,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   String _parseDescription(String description) {
     final descriptionParsed = parse(description);
-    final String parsedString = parse(descriptionParsed.body.text).documentElement.text;
+    final String parsedString =
+        parse(descriptionParsed.body.text).documentElement.text;
     return parsedString;
   }
-
 }
 
 class NotificationDialog extends StatefulWidget {
@@ -438,7 +416,6 @@ class _NotificationDialogState extends State<NotificationDialog> {
     });
   }
 
-
   Future<void> _scheduleNotification() async {
     uuid = Uuid().hashCode;
 
@@ -449,7 +426,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
         _date,
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
-        payload: jsonEncode({"event":_event.toMap()}));
+        payload: jsonEncode({"event": _event.toMap()}));
   }
 
   void _setNotification() {
@@ -483,8 +460,8 @@ class _NotificationDialogState extends State<NotificationDialog> {
     ));
     */
 
-
-    ScaffoldMessenger.of(widget.scaffoldState.currentState.context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(widget.scaffoldState.currentState.context)
+        .showSnackBar(SnackBar(
       content: Text('Benachrichtigung gesetzt'),
       duration: Duration(seconds: 3),
       action: SnackBarAction(
@@ -492,8 +469,6 @@ class _NotificationDialogState extends State<NotificationDialog> {
         label: 'Rückgängig',
       ),
     ));
-
-
   }
 
   @override

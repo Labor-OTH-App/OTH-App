@@ -6,7 +6,7 @@ class LoadingIndicator {
   final BuildContext context;
   bool _hasPopped = false;
 
-  LoadingIndicator (this.context);
+  LoadingIndicator(this.context);
 
   void showV2() {
     _hasPopped = false;
@@ -30,14 +30,12 @@ class LoadingIndicator {
   }
 
   void hide() {
-    if(!_hasPopped) {
+    if (!_hasPopped) {
       Navigator.pop(context);
     }
   }
 
   void show(BuildContext context) {
-
-
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -49,6 +47,10 @@ class LoadingIndicator {
 
   Widget get() {
     final bool isAndroid = Platform.isAndroid;
-    return isAndroid ? CircularProgressIndicator(backgroundColor: Theme.of(context).primaryColor,) : CupertinoActivityIndicator();
+    return isAndroid
+        ? CircularProgressIndicator(
+            backgroundColor: Theme.of(context).primaryColor,
+          )
+        : CupertinoActivityIndicator();
   }
 }

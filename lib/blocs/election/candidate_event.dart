@@ -18,6 +18,7 @@ class UpdateFavoriteStatus extends CandidateEvent {
 
 class UpdateFilterType extends CandidateEvent {
   final String type;
+
   UpdateFilterType(this.type);
 }
 

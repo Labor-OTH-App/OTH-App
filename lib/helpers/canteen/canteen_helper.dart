@@ -1,11 +1,19 @@
 import 'package:intl/intl.dart';
 
-
 class CanteenHelper {
   static const nonAllergens = [
-    "Geflügel", "Schweinefleisch", "Rindfleisch", "Lamm", "Wild", "Fisch",
-    "Alkohol", "Mensa Vital", "Aktionsgericht", "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
-    "vegetarisch", "vegan",
+    "Geflügel",
+    "Schweinefleisch",
+    "Rindfleisch",
+    "Lamm",
+    "Wild",
+    "Fisch",
+    "Alkohol",
+    "Mensa Vital",
+    "Aktionsgericht",
+    "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
+    "vegetarisch",
+    "vegan",
   ];
 
   static final dateFormat = DateFormat.EEEE("de").add_MMMd();

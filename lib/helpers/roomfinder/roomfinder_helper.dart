@@ -14,7 +14,9 @@ String formatTimeOfDay(TimeOfDay time) {
   var timeString = "";
   time.hour < 10 ? timeString += "0${time.hour}" : timeString += "${time.hour}";
   timeString += ":";
-  time.minute < 10 ? timeString += "0${time.minute}" : timeString += "${time.minute}";
+  time.minute < 10
+      ? timeString += "0${time.minute}"
+      : timeString += "${time.minute}";
 
   return timeString;
 }

@@ -2,17 +2,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 
-
 class DateSelection extends StatelessWidget {
   final List<DateTime> _selectableDates;
   final DateTime _selectedDate;
   final PageController _pageController;
 
-  DateSelection(this._selectableDates, this._selectedDate, this._pageController);
+  DateSelection(
+      this._selectableDates, this._selectedDate, this._pageController);
 
   @override
   Widget build(BuildContext context) {
-
     return Container(
       height: 48,
       decoration: BoxDecoration(

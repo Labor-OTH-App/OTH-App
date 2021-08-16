@@ -14,7 +14,6 @@ class SubjectsOverviewScreen extends StatefulWidget {
 }
 
 class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
-
   List<Subject> _subjects;
 
   void _addSubject() {
@@ -48,15 +47,14 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
       child: BlocBuilder<TimetableBloc, TimetableState>(
           bloc: BlocProvider.of<TimetableBloc>(context),
           builder: (BuildContext context, TimetableState state) {
-            if(state is TimetableLoading) {
+            if (state is TimetableLoading) {
               return _buildTimetableLoadingState();
-            } else if(state is TimetableLoaded) {
+            } else if (state is TimetableLoaded) {
               _subjects = state.subjects;
               return _buildTimetableLoadedState();
             }
             return _buildDefaultErrorState();
-          }
-      ),
+          }),
     );
   }
 
@@ -66,17 +64,17 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
 
   Widget _buildTimetableLoadedState() {
     return ListView.builder(
-      itemCount: _subjects.length,
-      itemBuilder: (context, index) {
-        return SubjectTile(_subjects[index]);
-      }
-    );
+        itemCount: _subjects.length,
+        itemBuilder: (context, index) {
+          return SubjectTile(_subjects[index]);
+        });
   }
 
   Widget _buildDefaultErrorState() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+      child: Text(
+          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
     );
   }
 
