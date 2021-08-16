@@ -4,6 +4,7 @@ import 'package:html/parser.dart' show parse;
 import 'package:http/http.dart' as http;
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
+import 'package:oth_app/models/bus_connection/bus_line_info.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 
 class BusConnectionService {
@@ -37,6 +38,13 @@ class BusConnectionService {
               .toList();
 
           var jsonLinkData = json.decode(linkData[0]);
+
+          BusLineData busLineData = new BusLineData(
+              jsonLinkData['line'],
+              jsonLinkData['stop'],
+              jsonLinkData['tripCode'],
+              jsonLinkData['date'],
+              jsonLinkData['time']);
 
           int delay = 0;
 
@@ -83,8 +91,12 @@ class BusConnectionService {
           if (departureDateTime != null &&
               routeData[0].innerHtml != null &&
               tdItem[2].innerHtml.toString() != null) {
-            busLineItems.add(BusLine(departureDateTime, delay,
-                "Linie " + routeData[0].innerHtml, routeDataStr.trim()));
+            busLineItems.add(BusLine(
+                departureDateTime,
+                delay,
+                "Linie " + routeData[0].innerHtml,
+                routeDataStr.trim(),
+                busLineData));
           }
         }
       } else {
@@ -92,6 +104,54 @@ class BusConnectionService {
       }
 
       return busLineItems;
+    } on DioError catch (error, stacktrace) {
+      print(error);
+      print(stacktrace);
+
+      if (error.response.statusCode == 404)
+        return List();
+      else
+        return Future.error(error);
+    } catch (error, stacktrace) {
+      print(error);
+      print(stacktrace);
+      return Future.error(error);
+    }
+  }
+
+  static Future<List<BusLineInfo>> fetchBusLineInfo(
+      BusLineData busLineData) async {
+    List<BusLineInfo> busLineInfoItems = [];
+
+    try {
+      String url = 'line=${busLineData.line}&stop=${busLineData.stop}&tripCode='
+          '${busLineData.tripCode}&date=${busLineData.date}&time=${busLineData.time}&tStOTType=no&useRealtime=1';
+
+      // Dont work with _baseService, because here is coming an HTML Website back
+      final response = await http.Client()
+          .get(Uri.parse(APIConfig.BUS_CONNECTION_LINE_API + url));
+
+      if (response.statusCode == 200) {
+        // Parsing Website for Bus Info Data (no official api available)
+        var document = parse(response.body);
+        var resultTables = document
+            .getElementsByTagName('tr')
+            .where((element) => element.className.contains("stops-on"))
+            .toList();
+
+        resultTables.forEach((element) {
+          var test = element.getElementsByTagName('td').toList();
+          busLineInfoItems.add(BusLineInfo(
+            test[0].text,
+            test[1].text,
+            test[2].text,
+            test[3].text,
+          ));
+        });
+      } else {
+        throw Exception();
+      }
+      return busLineInfoItems;
     } on DioError catch (error, stacktrace) {
       print(error);
       print(stacktrace);

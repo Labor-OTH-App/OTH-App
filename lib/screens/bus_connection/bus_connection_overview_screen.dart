@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +8,8 @@ import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_state.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
+import 'package:oth_app/models/bus_connection/bus_line_info.dart';
+import 'package:oth_app/services/bus_connection_service.dart';
 import 'package:oth_app/widgets/bus_connection/bus_start_location_selection.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
@@ -23,6 +24,7 @@ class BusConnectionOverviewScreen extends StatefulWidget {
 
 class _BusConnectionOverviewScreenState
     extends State<BusConnectionOverviewScreen> {
+
   Completer<void> _refreshCompleter;
   DateFormat dateFormat = DateFormat("HH:mm");
 
@@ -53,16 +55,27 @@ class _BusConnectionOverviewScreenState
         ),
         body: SingleChildScrollView(
             child: Container(
-                height: MediaQuery.of(context).size.height -
+                height: MediaQuery
+                    .of(context)
+                    .size
+                    .height -
                     AppBar().preferredSize.height -
-                    MediaQuery.of(context).padding.top,
-                width: MediaQuery.of(context).size.width,
+                    MediaQuery
+                        .of(context)
+                        .padding
+                        .top,
+                width: MediaQuery
+                    .of(context)
+                    .size
+                    .width,
                 child: Column(
                   children: <Widget>[
                     busStartLocationSelection,
                     Expanded(
                       child: new RefreshIndicator(
-                        color: Theme.of(context).primaryColor,
+                        color: Theme
+                            .of(context)
+                            .primaryColor,
                         child: _busConnectionTimetableList(),
                         onRefresh: _refresh,
                       ),
@@ -136,6 +149,98 @@ class _BusConnectionOverviewScreenState
     return widgetList;
   }
 
+/*  Widget setupAlertDialoadContainer1(context, List<BusLineInfo> busLineInfo) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: MediaQuery
+              .of(context)
+              .size
+              .height - 300, // Change as per your requirement
+          width: MediaQuery
+              .of(context)
+              .size
+              .width - 100, // Change as per your requirement
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: busLineInfo.length,
+            itemBuilder: (BuildContext context, int index) {
+              return ListTile(
+                  title: Text(
+                      '${busLineInfo[index].station} | ${busLineInfo[index]
+                          .arrival} |'
+                          ' ${busLineInfo[index]
+                          .departure} | ${busLineInfo[index].platform}',
+                      style: TextStyle(
+                          color: Theme
+                              .of(context)
+                              .primaryColor,
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal))
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }*/
+
+  Widget setupAlertDialoadContainer(context, List<BusLineInfo> busLineInfo) {
+    return DataTable(
+      columnSpacing: 0,
+      columns: [
+        DataColumn(label: Container( width: 100,
+            child: Text('Haltestelle'))),
+        DataColumn(label: Text('Ankunft')),
+        DataColumn(label: Text('Abfahrt')),
+        DataColumn(label: Text('Gleis')),
+      ],
+      rows: busLineInfo
+          .map(
+            (element) => DataRow(
+            cells: [
+              DataCell(
+                Text(element.station),
+              ),
+              DataCell(
+                Text(element.arrival),
+              ),
+              DataCell(
+                Text('${element.departure}'),
+              ),
+              DataCell(
+                Text('${element.platform}'),
+              ),
+            ]),
+      ) .toList(),
+    );
+  }
+
+  Future<Widget> _buildPopupDialog(BuildContext context,
+      BusLine busLine) async {
+    List<BusLineInfo> busLineInfo = await BusConnectionService.fetchBusLineInfo(busLine.data);
+    showDialog(
+        context: context,
+        builder: (context) =>
+        new AlertDialog(
+          title: const Text('Fahrtauskunft'),
+          insetPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 25),
+          content: Container(
+            // await BusConnectionService.fetchBusLineInfo(busLine.data)
+              child: setupAlertDialoadContainer(context, busLineInfo)),
+          actions: <Widget>[
+            new TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Schließen'),
+            ),
+          ],
+        ));
+  }
+
   List<Widget> _buildBusLineGroup(List<BusLine> busLineList) {
     var widgetList = <Widget>[];
     widgetList.add(Stack(
@@ -156,17 +261,21 @@ class _BusConnectionOverviewScreenState
       ],
     ));
 
-    widgetList.addAll(busLineList.map((busLine) => Card(
+    widgetList.addAll(busLineList.map((busLine) =>
+        Card(
           margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
           elevation: 2.0,
           child: Container(
             decoration: new BoxDecoration(color: Colors.white),
             child: ListTile(
+              onTap: () => _buildPopupDialog(context, busLine),
               dense: true,
               title: Text(
                   dateFormat.format(busLine.departure) + "     " + busLine.line,
                   style: TextStyle(
-                      color: Theme.of(context).primaryColor,
+                      color: Theme
+                          .of(context)
+                          .primaryColor,
                       fontSize: 16,
                       fontWeight: FontWeight.normal)),
               subtitle: Padding(
