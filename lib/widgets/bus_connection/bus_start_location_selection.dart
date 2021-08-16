@@ -81,8 +81,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
       title: Text("Wähle deinen Standort"),
       content: SingleChildScrollView(
         child: Container(
-          height: MediaQuery.of(context).size.height * 0.6,
-          width: MediaQuery.of(context).size.height * 0.9,
+          height: MediaQuery.of(context).size.height * 0.3,
           child: ListView.builder(
             itemCount: busStartLocations.length,
             itemBuilder: (context, index) {
