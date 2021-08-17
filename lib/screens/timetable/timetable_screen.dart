@@ -7,6 +7,7 @@ import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
+import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 import 'package:oth_app/models/meta/holiday.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
@@ -159,10 +160,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   DateTime _calculateTimeSlotStart(int weekday, int timeSlot) {
     int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(":").first));
-    int timeSlotStartMinute =
-        int.parse((START_TIMES[timeSlot].split(":").last));
-    return _startDateOfWeek
-        .add(Duration(days: weekday))
+    int timeSlotStartMinute = int.parse((START_TIMES[timeSlot].split(":").last));
+    return changeDaysSecure(_startDateOfWeek,weekday)
         .add(Duration(hours: timeSlotStartHour))
         .add(Duration(minutes: timeSlotStartMinute));
   }
@@ -196,13 +195,13 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _setNextStartWeek() {
     setState(() {
-      _startDateOfWeek = _startDateOfWeek.add(Duration(days: 7));
+      _startDateOfWeek = changeDaysSecure(_startDateOfWeek, 7);
     });
   }
 
   void _setPreviousStartWeek() {
     setState(() {
-      _startDateOfWeek = _startDateOfWeek.subtract(Duration(days: 7));
+      _startDateOfWeek = changeDaysSecure(_startDateOfWeek, -7);
     });
   }
 
@@ -495,10 +494,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   List<Widget> _getTextForDay() {
     return List.generate(6, (index) {
-      DateTime date = _startDateOfWeek.add(Duration(days: index));
-      if (date.day == _today.day &&
-          date.month == _today.month &&
-          date.year == _today.year) {
+      DateTime date = changeDaysSecure(_startDateOfWeek, index);
+      if(date.day == _today.day && date.month == _today.month && date.year == _today.year) {
         return _getDayWidget(index, date);
       } else {
         return _getTodayWidget(index, date);
@@ -567,9 +564,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
     for (int weekday in [0, 1, 2, 3, 4, 5]) {
       for (Holiday holiday in _holidays) {
-        DateTime holidayEnd =
-            holiday.end.add(Duration(days: 1)).subtract(Duration(seconds: 1));
-        DateTime weekdayDate = _startDateOfWeek.add(Duration(days: weekday));
+        DateTime holidayEnd = holiday.end.add(Duration(days: 1)).subtract(
+            Duration(seconds: 1));
+        DateTime weekdayDate = changeDaysSecure(_startDateOfWeek, weekday);
         if (weekdayDate.compareTo(holiday.start) >= 0 &&
             weekdayDate.compareTo(holidayEnd) <= 0) {
           holidayOverlays.add(Padding(
