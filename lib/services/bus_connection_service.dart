@@ -175,6 +175,7 @@ class BusConnectionService {
       } else {
         result = busLineInfoData;
       }
+      result = result.replaceAll('+0', '');
       return result;
     }
 
