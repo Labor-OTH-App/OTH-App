@@ -54,9 +54,8 @@ class APIConfig {
   ///
   /// URL for bus connection plan
   ///
-  static const String BUS_CONNECTION_API =
-      "https://www.bayern-fahrplan.de/xhr_departures_monitor?limit=40&zope_command=dm_next&nameInfo_dm=";
-
+  static const String BUS_CONNECTION_API = "https://www.bayern-fahrplan.de/xhr_departures_monitor?limit=50&zope_command=dm_next&nameInfo_dm=";
+  static const String BUS_CONNECTION_LINE_API = "https://www.bayern-fahrplan.de/xhr_stopseq_leg?";
   ///
   /// URL for election
   ///
