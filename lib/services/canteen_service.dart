@@ -5,7 +5,6 @@ import 'base_service.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
 
-
 class CanteenService {
   BaseService _baseService = BaseService();
   DateFormat _dateFormat = DateFormat("yyyy-MM-dd");
@@ -16,14 +15,15 @@ class CanteenService {
 
       var dateString = _dateFormat.format(date);
 
-      final response = await _baseService.get(APIConfig.OPEN_MENSA_API + "/$canteenId/days/$dateString/meals");
+      final response = await _baseService
+          .get(APIConfig.OPEN_MENSA_API + "/$canteenId/days/$dateString/meals");
       final rawFood = List.from(response.data);
 
-      List<Food> foodItems = rawFood.map((food) => Food.fromJson(food)).toList();
+      List<Food> foodItems =
+          rawFood.map((food) => Food.fromJson(food)).toList();
 
       return foodItems;
-    }
-    on DioError catch (error, stacktrace) {
+    } on DioError catch (error, stacktrace) {
       print(error);
       print(stacktrace);
 
@@ -32,8 +32,7 @@ class CanteenService {
         return List.empty(growable: true);
       else
         return Future.error(error);
-    }
-    catch (error, stacktrace) {
+    } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
       return Future.error(error);

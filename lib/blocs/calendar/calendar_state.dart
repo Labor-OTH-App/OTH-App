@@ -19,6 +19,7 @@ class CalendarLoaded extends CalendarState {
   CalendarLoaded(this._events, this._filters);
 
   List<Event> get events => _events;
+
   List<String> get filters => _filters;
 
   @override

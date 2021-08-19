@@ -4,54 +4,65 @@ import 'package:provider/provider.dart';
 
 import '../providers/config.dart';
 
-
 class FacultySelection extends StatelessWidget {
-
   final String newFaculty;
   final ValueChanged<String> setNewFaculty;
 
   FacultySelection({@required this.newFaculty, @required this.setNewFaculty});
+
   @override
   Widget build(BuildContext context) {
     var config = Provider.of<Config>(context, listen: false);
     config.loadFaculties();
 
     return Container(
-      width: MediaQuery.of(context).size.width * 0.7 > 250 ? 250 : MediaQuery.of(context).size.width * 0.7,
+      width: MediaQuery.of(context).size.width * 0.7 > 250
+          ? 250
+          : MediaQuery.of(context).size.width * 0.7,
       height: 75,
       child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: <Widget>[
-            Consumer<Config>(
-              builder: (ctx, config, _) => config.faculties.isEmpty
-                ? Column(children: <Widget>[LoadingIndicator(context).get(), SizedBox(height: 10), Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))],)
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: <Widget>[
+          Consumer<Config>(
+            builder: (ctx, config, _) => config.faculties.isEmpty
+                ? Column(
+                    children: <Widget>[
+                      LoadingIndicator(context).get(),
+                      SizedBox(height: 10),
+                      Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))
+                    ],
+                  )
                 : Card(
-                  elevation: 2,
-                  color: Theme.of(context).accentColor,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15)
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child:DropdownButton<String>(
-                      isExpanded: true,
-                      hint: Text("FAKULTÄTEN",),
-                      items: config.faculties.map((faculty) {
-                        return DropdownMenuItem<String>(
-                          value: faculty["id"],
-                          child: Text(faculty["name"], overflow: TextOverflow.ellipsis,),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        setNewFaculty(value);
-                      },
-                      value: this.newFaculty,
-                      style: TextStyle(fontSize: 15, color: Colors.black),
+                    elevation: 2,
+                    color: Theme.of(context).accentColor,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15)),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        hint: Text(
+                          "FAKULTÄTEN",
+                        ),
+                        items: config.faculties.map((faculty) {
+                          return DropdownMenuItem<String>(
+                            value: faculty["id"],
+                            child: Text(
+                              faculty["name"],
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (value) {
+                          setNewFaculty(value);
+                        },
+                        value: this.newFaculty,
+                        style: TextStyle(fontSize: 15, color: Colors.black),
+                      ),
                     ),
                   ),
-                ),
-            )
-          ],
+          )
+        ],
       ),
     );
   }

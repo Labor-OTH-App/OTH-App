@@ -1,0 +1,531 @@
+import 'dart:collection';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
+import 'package:oth_app/blocs/feature_button_order/feature_button_order_event.dart';
+import 'package:oth_app/blocs/feature_button_order/feature_button_order_state.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
+import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
+import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
+import 'package:oth_app/screens/canteen/canteen_screen.dart';
+import 'package:oth_app/screens/info/useful_links_screen.dart';
+import 'package:oth_app/screens/job_market/job_market_screen.dart';
+import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
+import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:page_indicator/page_indicator.dart';
+import 'package:provider/provider.dart';
+
+class RearrangeableFeaturePageview extends StatefulWidget {
+  final Widget _electionButton;
+
+  RearrangeableFeaturePageview(this._electionButton);
+
+  @override
+  _RearrangeableFeaturePageviewState createState() =>
+      _RearrangeableFeaturePageviewState();
+}
+
+enum Feature {
+  busplans,
+  calendar,
+  canteen,
+  job_market,
+  news_feed,
+  roomfinder,
+  timetable,
+  useful_links
+}
+
+class _RearrangeableFeaturePageviewState
+    extends State<RearrangeableFeaturePageview> {
+  List<Widget> navButtonList;
+  List<Feature> featureOrder;
+  HashMap<Feature, Widget> featureButtonMap = new HashMap<Feature, Widget>();
+  PageController controller = PageController(initialPage: 0);
+
+  static const FEATURE_ROWS_PER_PAGE = 3;
+
+  static const FEATURES_PER_ROW = 2;
+
+  // The threshold percentage value at which a right screen switch will be initialized if a feature button is dragged to the edge of the screen
+  static const RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.06;
+
+  // The threshold percentage value at which a left screen switch will be initialized if a feature button is dragged to the edge of the screen
+  static const LEFT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.20;
+
+  Widget _buildNotificationIcon(
+      int notificationCount, bool visible, String name) {
+    return Visibility(
+        visible: notificationCount > 0 && visible,
+        child: Positioned(
+          right: 0,
+          child: Container(
+            padding: EdgeInsets.all(3),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                //borderRadius: BorderRadius.circular(10),
+                color: Colors.deepOrange),
+            constraints: BoxConstraints(
+              minWidth: 20,
+              minHeight: 20,
+            ),
+            child: Align(
+                alignment: Alignment.center,
+                child: Text(
+                  '$notificationCount',
+                  semanticsLabel: "Benachrichtigungsanzahl für " +
+                      name +
+                      ": " +
+                      '$notificationCount',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                  ),
+                  // textAlign: TextAlign.center,
+                )),
+          ),
+        ));
+  }
+
+  Widget _buildNotificationBadge(String name) {
+    bool visible;
+    if (name == 'NEUIGKEITEN' &&
+        Provider.of<Config>(context, listen: true).isNotificationNews()) {
+      visible = true;
+    } else if (name == 'JOBBÖRSE' &&
+        Provider.of<Config>(context, listen: true).isNotificationJobs()) {
+      visible = true;
+    } else {
+      visible = false;
+    }
+
+    if (name == 'JOBBÖRSE') {
+      return BlocBuilder<JobMarketBloc, JobMarketState>(
+          bloc: BlocProvider.of<JobMarketBloc>(context),
+          builder: (BuildContext context, JobMarketState state) {
+            var notificationCount = 0;
+            if (state is JobMarketLoaded) {
+              notificationCount = state.newItemCount;
+            }
+            return _buildNotificationIcon(notificationCount, visible, name);
+          });
+    } else if (name == 'NEUIGKEITEN') {
+      return BlocBuilder<NewsFeedBloc, NewsFeedState>(
+          bloc: BlocProvider.of<NewsFeedBloc>(context),
+          builder: (BuildContext context, NewsFeedState state) {
+            var notificationCount = 0;
+            if (state is NewsFeedLoaded) {
+              notificationCount = state.newItemCount;
+            }
+            return _buildNotificationIcon(notificationCount, visible, name);
+          });
+    } else {
+      return Visibility(visible: false, child: Container());
+    }
+  }
+
+  // Swaps the positions of the given features and persists the change
+  void _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature) {
+    int oldIndex = featureOrder.indexOf(draggedFeature);
+    int newIndex = featureOrder.indexOf(dragTargetFeature);
+    featureOrder.replaceRange(oldIndex, oldIndex + 1, [dragTargetFeature]);
+    featureOrder.replaceRange(newIndex, newIndex + 1, [draggedFeature]);
+    setState(() {
+      BlocProvider.of<FeatureButtonOrderBloc>(context).add(
+          UpdateFeatureButtonOrder(
+              _buildFeatureStringsFromFeatures(featureOrder)));
+    });
+  }
+
+  List<Feature> _buildFeatureListFromStrings(List<String> featureStrings) {
+    Map<String, Feature> stringToFeature = Map.fromIterable(Feature.values,
+        key: (f) => f.toString(), value: (f) => f);
+    List<Feature> orderedFeatures = [];
+    for (String featureString in featureStrings) {
+      orderedFeatures.add(stringToFeature[featureString]);
+    }
+    return orderedFeatures;
+  }
+
+  List<String> _buildFeatureStringsFromFeatures(List<Feature> features) {
+    Map<Feature, String> stringToFeature = Map.fromIterable(Feature.values,
+        key: (f) => f, value: (f) => f.toString());
+    List<String> orderedFeatureStrings = [];
+    for (Feature feature in features) {
+      orderedFeatureStrings.add(stringToFeature[feature]);
+    }
+    return orderedFeatureStrings;
+  }
+
+  Widget _getFeatureButtonContainer(homeScreenButtonSize,
+      homeScreenButtonIconSize, icon, onPressed, tooltip) {
+    return Container(
+        margin: EdgeInsets.only(bottom: 2),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Theme.of(context).accentColor,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black26,
+              offset: new Offset(0.0, 5.0),
+              blurRadius: 5.0,
+            ),
+          ],
+        ),
+        height: homeScreenButtonSize,
+        width: homeScreenButtonSize,
+        child: IconButton(
+            iconSize: homeScreenButtonIconSize,
+            color: Theme.of(context).primaryColor,
+            tooltip: tooltip,
+            icon: icon,
+            onPressed: onPressed));
+  }
+
+  // This function is needed for switching the screen once a feature button has been dragged to the edge
+  // of the screen and a new page in that direction exists.
+  void onDragUpdate(DragUpdateDetails details) {
+    double maxScreenWidth = MediaQuery.of(context).size.width;
+    double xPos = details.globalPosition.dx;
+    double maxScreenWidthOffsetRatio;
+    if (xPos != 0) {
+      maxScreenWidthOffsetRatio = xPos / maxScreenWidth;
+    } else {
+      maxScreenWidthOffsetRatio = 0.0;
+    }
+    // Check if a switch to the next page is necessary or else if a switch to the previous page is necessary
+    if (controller.page < _getTotalPageAmount() - 1 &&
+        maxScreenWidthOffsetRatio >= 1.0 - RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD) {
+      controller.animateToPage(controller.page.toInt() + 1,
+          curve: Curves.fastLinearToSlowEaseIn, duration: Duration(milliseconds: 600));
+    } else if (controller.page > 0 &&
+        maxScreenWidthOffsetRatio <= LEFT_SCREEN_SWITCH_RATIO_THRESHOLD) {
+      controller.animateToPage(controller.page.toInt() - 1,
+          curve: Curves.fastLinearToSlowEaseIn, duration: Duration(milliseconds: 600));
+    }
+  }
+
+  Widget _buildDraggableFeatureNavButton(
+      String iconPath, String text, Function onPressed, Feature feature,
+      [String tooltip]) {
+    double homeScreenButtonSize = ((MediaQuery.of(context).size.height -
+            MediaQuery.of(context).padding.top) /
+        7);
+
+    double homeScreenButtonMargin = (0.088 *
+            (MediaQuery.of(context).size.height -
+                MediaQuery.of(context).padding.top)) -
+        40.023;
+
+    double homeScreenButtonIconSize = homeScreenButtonSize * 0.65;
+
+    if (tooltip == null) {
+      tooltip = text;
+    }
+
+    Container featureButton = Container(
+      constraints: BoxConstraints(minWidth: 100, maxWidth: 200),
+      margin: EdgeInsets.symmetric(vertical: homeScreenButtonMargin),
+      child: Column(
+        children: <Widget>[
+          Stack(children: <Widget>[
+            _getFeatureButtonContainer(
+                homeScreenButtonSize,
+                homeScreenButtonIconSize,
+                ImageIcon(AssetImage(iconPath)),
+                onPressed,
+                tooltip),
+            _buildNotificationBadge(text)
+          ]),
+          // Aligns the buttons with each other because the text had different lengths
+          Container(
+            constraints: BoxConstraints(
+              minWidth: (MediaQuery.of(context).size.width / 2) -
+                  (MediaQuery.of(context).size.width / 12),
+            ),
+          ),
+          Semantics(
+            excludeSemantics: true,
+            child: Card(
+              elevation: 4,
+              color: Theme.of(context).accentColor,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(25)),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  text,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.black87),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    Widget draggableFeatureButton = Expanded(
+        child: DragTarget(builder: (context, accepted, rejected) {
+      return Draggable(
+          onDragUpdate: onDragUpdate,
+          data: feature,
+          child: featureButton,
+          feedback: Material(
+              child: _getFeatureButtonContainer(
+                  homeScreenButtonSize,
+                  homeScreenButtonIconSize,
+                  ImageIcon(AssetImage(iconPath)),
+                  onPressed,
+                  tooltip),
+              borderRadius: BorderRadius.circular(homeScreenButtonSize)),
+          childWhenDragging: Material(
+            child: _getFeatureButtonContainer(homeScreenButtonSize,
+                homeScreenButtonIconSize, Icon(null), onPressed, tooltip),
+            borderRadius: BorderRadius.all(Radius.circular(10)),
+          ));
+    }, onWillAccept: (data) {
+      return true;
+    }, onAccept: (data) {
+      _reorderFeatureList(data, feature);
+    }));
+    return draggableFeatureButton;
+  }
+
+  List<Widget> _getNavButtonList() {
+    featureButtonMap = _buildNavButtons();
+    List<Widget> navButtonList = [];
+    for (Feature feature in featureOrder) {
+      navButtonList.add(featureButtonMap[feature]);
+    }
+    return navButtonList;
+  }
+
+  // Builds and returns a map containing a navigation button for each feature
+  HashMap<Feature, Widget> _buildNavButtons() {
+    HashMap<Feature, Widget> featureButtonMap = new HashMap<Feature, Widget>();
+    featureButtonMap.putIfAbsent(
+        Feature.news_feed,
+        () => _buildDraggableFeatureNavButton(
+              "assets/icons/nav_menu/news.png",
+              "NEUIGKEITEN",
+              () => Navigator.pushNamed(context, RssFeedScreen.routeName),
+              Feature.news_feed,
+            ));
+    featureButtonMap.putIfAbsent(
+        Feature.timetable,
+        () => _buildDraggableFeatureNavButton(
+              "assets/icons/nav_menu/graduate_cap.png",
+              "STUNDENPLAN",
+              () => Navigator.pushNamed(context, TimetableScreen.routeName),
+              Feature.timetable,
+            ));
+    featureButtonMap.putIfAbsent(
+        Feature.calendar,
+        () => _buildDraggableFeatureNavButton(
+              "assets/icons/nav_menu/calendar.png",
+              "KALENDER",
+              () => Navigator.pushNamed(
+                  context, CalendarOverviewScreen.routeName),
+              Feature.calendar,
+            ));
+    featureButtonMap.putIfAbsent(
+        Feature.roomfinder,
+        () => _buildDraggableFeatureNavButton(
+              "assets/icons/nav_menu/office_desk.png",
+              "LERNRAUMSUCHE",
+              () => Navigator.pushNamed(
+                  context, RoomFinderOverviewScreen.routeName),
+              Feature.roomfinder,
+            ));
+    featureButtonMap.putIfAbsent(
+        Feature.canteen,
+        () => _buildDraggableFeatureNavButton(
+              "assets/icons/nav_menu/mensa.png",
+              "MENSAPLAN",
+              () =>
+                  Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
+              Feature.canteen,
+            ));
+    featureButtonMap.putIfAbsent(
+        Feature.job_market,
+        () => _buildDraggableFeatureNavButton(
+              "assets/icons/nav_menu/work_briefcase.png",
+              "JOBBÖRSE",
+              () => Navigator.pushNamed(context, JobMarketScreen.routeName),
+              Feature.job_market,
+            ));
+    featureButtonMap.putIfAbsent(
+        Feature.busplans,
+        () => _buildDraggableFeatureNavButton(
+            "assets/icons/nav_menu/bus.png",
+            "FAHRPLÄNE",
+            () => Navigator.pushNamed(
+                context, BusConnectionOverviewScreen.routeName),
+            Feature.busplans));
+    featureButtonMap.putIfAbsent(
+        Feature.useful_links,
+        () => _buildDraggableFeatureNavButton(
+            "assets/icons/nav_menu/link.png",
+            "NÜTZLICHE LINKS",
+            () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
+            Feature.useful_links));
+    return featureButtonMap;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  List<Widget> _buildFeatureRows() {
+    List<Widget> rows = [];
+    for (var i = 0; i < navButtonList.length; i = i + FEATURES_PER_ROW) {
+      List<Widget> features = [];
+      features.add(navButtonList.elementAt(i));
+      // Fill up the rest of the row until it is either full or no features are remaining
+      for (var j = 0; j < FEATURES_PER_ROW - 1; j++) {
+        // Check if there is a remaining element for this row
+        if (i + 1 + j <= (navButtonList.length - 1)) {
+          features.add(navButtonList.elementAt(i + 1 + j));
+        }
+      }
+      rows.add(Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: features));
+    }
+    return rows;
+  }
+
+  int _getTotalPageAmount() {
+    return (navButtonList.length / (FEATURE_ROWS_PER_PAGE * FEATURES_PER_ROW))
+        .ceil();
+  }
+
+  int _getIndexOfLastRowOfPage(int currentIndex, int remaingFeatureAmount) {
+    int rowsNeededForRemainingFeatures =
+        (remaingFeatureAmount / FEATURES_PER_ROW).ceil();
+    // Do all remaining rows fit on the current page?
+    if (rowsNeededForRemainingFeatures <= FEATURE_ROWS_PER_PAGE) {
+      // If so, the index of the last row of the page is the index for the last feature of the page divided by the features per row
+      int indexOfLastFeatureOfPage = navButtonList.length - 1;
+      return (indexOfLastFeatureOfPage / FEATURES_PER_ROW).floor();
+    } else {
+      // Otherwise, the index of the last row of the page depends on the current page number
+      // and amount of rows per page
+      return ((currentIndex + 1) * FEATURE_ROWS_PER_PAGE) - 1;
+    }
+  }
+
+  // Builds the pages / columns and fills them with the feature navigation buttons
+  List<Widget> _buildColumns() {
+    this.navButtonList = _getNavButtonList();
+
+    int totalPageAmount = _getTotalPageAmount();
+    List<Widget> featureRows = _buildFeatureRows();
+    List<Widget> columns = [];
+
+    int featuresPerPage = FEATURE_ROWS_PER_PAGE * FEATURES_PER_ROW;
+
+    for (int i = 0; i < totalPageAmount; i++) {
+      List<Widget> rowsToAdd = [];
+      // First, the election button is added as the first element of the page / column if it is not null (meaning the election is active)
+      if (widget._electionButton != null) {
+        rowsToAdd = [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: <Widget>[
+              widget._electionButton,
+              Padding(padding: EdgeInsets.only(top: 10)),
+            ],
+          )
+        ];
+      }
+      int remainingFeatureAmount = navButtonList.length - i * featuresPerPage;
+      int indexOfLastRowOfPage =
+          _getIndexOfLastRowOfPage(i, remainingFeatureAmount);
+      rowsToAdd.addAll(featureRows.getRange(
+          i * FEATURE_ROWS_PER_PAGE, indexOfLastRowOfPage + 1));
+      columns.add(Column(
+        children: <Widget>[
+          Padding(padding: EdgeInsets.only(top: 10)),
+          Flexible(
+            fit: FlexFit.tight,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: rowsToAdd,
+            ),
+          ),
+        ],
+      ));
+    }
+    return columns;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder(
+        bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
+        builder: (BuildContext context, FeatureButtonOrderState state) {
+          if (state is FeatureButtonOrderLoaded) {
+            List<String> featureStrings = state.featureStrings == null
+                ? _buildFeatureStringsFromFeatures(Feature.values)
+                : state.featureStrings;
+            featureOrder = _buildFeatureListFromStrings(featureStrings);
+          }
+          return _getContent();
+        });
+  }
+
+  Widget _getContent() {
+    List<Widget> columns = _buildColumns();
+
+    return PageIndicatorContainer(
+      child: PageView(
+          allowImplicitScrolling: true,
+          scrollDirection: Axis.horizontal,
+          physics: const CustomPageViewScrollPhysics(),
+          controller: controller,
+          children: columns),
+      align: IndicatorAlign.bottom,
+      length: 2,
+      indicatorSpace: 10.0,
+      padding: EdgeInsets.fromLTRB(
+          10,
+          10,
+          10,
+          (((MediaQuery.of(context).size.height -
+                      MediaQuery.of(context).padding.top) /
+                  50) *
+              1.1)),
+      indicatorColor: Colors.grey,
+      indicatorSelectorColor: Colors.black,
+      shape: IndicatorShape.circle(size: 12),
+    );
+  }
+}
+
+class CustomPageViewScrollPhysics extends ScrollPhysics {
+  const CustomPageViewScrollPhysics({ScrollPhysics parent})
+      : super(parent: parent);
+
+  @override
+  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) {
+    return CustomPageViewScrollPhysics(parent: buildParent(ancestor));
+  }
+
+  @override
+  SpringDescription get spring => const SpringDescription(
+        mass: 80,
+        stiffness: 100,
+        damping: 1,
+      );
+}

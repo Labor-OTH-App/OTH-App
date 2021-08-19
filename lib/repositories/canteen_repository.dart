@@ -3,7 +3,6 @@ import 'package:oth_app/services/canteen_service.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 class CanteenRepository {
   CanteenService _canteenService;
 
@@ -18,14 +17,14 @@ class CanteenRepository {
   SharedPreferences _prefs;
 
   List<Canteen> getCanteens() => [
-    Canteen(id: 195, name: "Mensa OTH Regensburg"),
-    Canteen(id: 300, name: "Abendsmensa OTH Regensburg"),
-    Canteen(id: 194, name: "Mensa UNI Regensburg"),
-    Canteen(id: 314, name: "Cafeteria Prüfening Regensburg"),
-    Canteen(id: 316, name: "Cafeteria Chemie Regensburg"),
-    Canteen(id: 315, name: "Cafeteria Philosophie-Theologie Regensburg"),
-    Canteen(id: 319, name: "Cafeteria Sport Regensburg")
-  ];
+        Canteen(id: 195, name: "Mensa OTH Regensburg"),
+        Canteen(id: 300, name: "Abendsmensa OTH Regensburg"),
+        Canteen(id: 194, name: "Mensa UNI Regensburg"),
+        Canteen(id: 314, name: "Cafeteria Prüfening Regensburg"),
+        Canteen(id: 316, name: "Cafeteria Chemie Regensburg"),
+        Canteen(id: 315, name: "Cafeteria Philosophie-Theologie Regensburg"),
+        Canteen(id: 319, name: "Cafeteria Sport Regensburg")
+      ];
 
   Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {
     return _canteenService.fetchFood(canteen, date);
@@ -45,9 +44,9 @@ class CanteenRepository {
     if (_prefs.containsKey(recentSelectedCanteen)) {
       var storedCanteenId = _prefs.getInt(recentSelectedCanteen);
 
-      return canteens.firstWhere((canteen) => canteen.id == storedCanteenId, orElse: () => canteens.first);
-    }
-    else
+      return canteens.firstWhere((canteen) => canteen.id == storedCanteenId,
+          orElse: () => canteens.first);
+    } else
       return canteens.first;
   }
 }

@@ -3,9 +3,9 @@ import 'package:oth_app/config/api_config.dart';
 
 class ApiConfigHelper {
   static ApiMode currentApiMode = ApiMode.Prod;
+
   static String getApiUrl() {
-    if(kReleaseMode)
-      return _getApiUrlForMode(currentApiMode);
+    if (kReleaseMode) return _getApiUrlForMode(currentApiMode);
 
     return _getApiUrlForMode(APIConfig.API_MODE);
   }

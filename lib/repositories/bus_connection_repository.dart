@@ -3,7 +3,6 @@ import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/services/bus_connection_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 class BusConnectionRepository {
   BusConnectionService _busConnectionService;
 
@@ -18,17 +17,19 @@ class BusConnectionRepository {
   SharedPreferences _prefs;
 
   List<BusStartLocation> getBusStartLocations() => [
-    BusStartLocation(id: 4014025, name: "OTH Regensburg"),
-    BusStartLocation(id: 4015016, name: "Prüfening"),
-    BusStartLocation(id: 4014030, name: "Techcampus / OTH"),
-    BusStartLocation(id: 4014080, name: "Universität Regensburg"),
-  ];
+        BusStartLocation(id: 4014025, name: "OTH Regensburg"),
+        BusStartLocation(id: 4015016, name: "Prüfening"),
+        BusStartLocation(id: 4014030, name: "Techcampus / OTH"),
+        BusStartLocation(id: 4014080, name: "Universität Regensburg"),
+      ];
 
-  Future<List<BusLine>> fetchBusLinePlan(BusStartLocation busStartLocation) async {
+  Future<List<BusLine>> fetchBusLinePlan(
+      BusStartLocation busStartLocation) async {
     return _busConnectionService.fetchBusLinePlan(busStartLocation);
   }
 
-  Future<void> storeSelectedBusStartLocation(BusStartLocation busStartLocation) async {
+  Future<void> storeSelectedBusStartLocation(
+      BusStartLocation busStartLocation) async {
     if (_prefs == null) _prefs = await SharedPreferences.getInstance();
 
     _prefs.setInt(recentSelectedBusStartLocation, busStartLocation.id);
@@ -40,11 +41,13 @@ class BusConnectionRepository {
     var busStartLocations = getBusStartLocations();
 
     if (_prefs.containsKey(recentSelectedBusStartLocation)) {
-      var storedBusStartLocationId = _prefs.getInt(recentSelectedBusStartLocation);
+      var storedBusStartLocationId =
+          _prefs.getInt(recentSelectedBusStartLocation);
 
-      return busStartLocations.firstWhere((busStartLocation) => busStartLocation.id == storedBusStartLocationId, orElse: () => busStartLocations.first);
-    }
-    else
+      return busStartLocations.firstWhere(
+          (busStartLocation) => busStartLocation.id == storedBusStartLocationId,
+          orElse: () => busStartLocations.first);
+    } else
       return busStartLocations.first;
   }
 }

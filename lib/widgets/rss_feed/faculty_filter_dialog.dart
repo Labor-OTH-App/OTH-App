@@ -6,8 +6,11 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
+import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
 import 'package:oth_app/models/meta/faculty.dart';
+import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
   @override
@@ -16,6 +19,7 @@ class FacultyFilterDialog extends StatefulWidget {
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   List<Faculty> _faculties = [];
+  List<Feed> _additionalFeeds = [];
 
   @override
   Widget build(BuildContext context) {
@@ -30,11 +34,32 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             return _getLoadingContent();
           } else if (state is NewsFeedLoaded) {
             for (Faculty f in state.faculties) {
-               if (_faculties.singleWhere((element) => element.identifier == f.identifier, orElse: () => null) == null)  {
-                 _faculties.add(Faculty.fromJson(f.toMap()));
-                }
+              if (_faculties.singleWhere(
+                      (element) => element.identifier == f.identifier,
+                      orElse: () => null) ==
+                  null) {
+                _faculties.add(Faculty.fromJson(f.toMap()));
+              }
             }
-            return FacultyList(faculties: _faculties);
+            _additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
+            if (state.additionalFeeds != null) {
+              for (Feed f in state.additionalFeeds) {
+                _additionalFeeds
+                    .singleWhere((element) => element.alias == f.alias)
+                    .selected = true;
+              }
+            }
+            for (Feed f in _additionalFeeds) {
+              if (f.selected == null) {
+                _additionalFeeds
+                    .singleWhere((element) => element.alias == f.alias)
+                    .selected = false;
+              }
+            }
+            return FacultyList(
+              faculties: _faculties,
+              additionalFeeds: _additionalFeeds,
+            );
           } else if (state is NewsFeedFailed) {
             return _getErrorContent();
           }
@@ -61,6 +86,13 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             if (_faculties.length > 0) {
               await FacultyStore.instance
                   .update(_faculties, saveFeedSelection: false);
+              List<Feed> feeds = [];
+              for (Feed f in _additionalFeeds) {
+                if (f.selected) {
+                  feeds.add(f);
+                }
+              }
+              _updateAdditionalSelectedFeeds(feeds);
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
               BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
             }
@@ -77,18 +109,30 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     );
   }
 
+  void _updateAdditionalSelectedFeeds(List<Feed> additionalFeeds) async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> feeds = [];
+    for (Feed f in additionalFeeds) {
+      feeds.add(f.alias);
+    }
+    prefs.setStringList('selected_feeds', feeds);
+  }
+
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.", textAlign: TextAlign.center),
+      child: Text(
+          "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+          textAlign: TextAlign.center),
     );
   }
 }
 
 class FacultyList extends StatefulWidget {
   final List<Faculty> faculties;
+  final List<Feed> additionalFeeds;
 
-  FacultyList({@required this.faculties});
+  FacultyList({@required this.faculties, this.additionalFeeds});
 
   @override
   _FacultyListState createState() => _FacultyListState();
@@ -96,11 +140,13 @@ class FacultyList extends StatefulWidget {
 
 class _FacultyListState extends State<FacultyList> {
   List<Faculty> _faculties;
+  List<Feed> _additionalFeeds;
 
   @override
   void initState() {
     super.initState();
     _faculties = widget.faculties;
+    _additionalFeeds = widget.additionalFeeds;
   }
 
   void _handleAllSelected(bool allSelected) {
@@ -108,12 +154,18 @@ class _FacultyListState extends State<FacultyList> {
       for (int i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = true;
+          if (i < _additionalFeeds.length) {
+            _additionalFeeds[i].selected = true;
+          }
         });
       }
     } else {
       for (int i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = false;
+          if (i < _additionalFeeds.length) {
+            _additionalFeeds[i].selected = false;
+          }
         });
       }
     }
@@ -121,47 +173,63 @@ class _FacultyListState extends State<FacultyList> {
 
   @override
   Widget build(BuildContext context) {
+    List<Feed> additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
     return Container(
-      width: MediaQuery.of(context).size.width * 0.9,
-      height: MediaQuery.of(context).size.height * 0.9,
-      child: Scrollbar(
-        isAlwaysShown: true,
-        child: ListView.builder(
-          shrinkWrap: true,
-          primary: true,
-          itemCount: _faculties.length + 1,
-          itemBuilder: (context, index) {
-            if (index == 0) {
-              return CheckboxListTile(
-                activeColor: Theme.of(context).primaryColor,
-                value: _faculties.every((faculty) {
-                  return faculty.selectedInFeed == true;
-                }),
-                onChanged: (allSelected) => _handleAllSelected(allSelected),
-                title: const Text('Alle auswählen'),
-              );
-            } else if (![""].contains(_faculties[index - 1].identifier)) {
-              return CheckboxListTile(
-                activeColor: _faculties[index - 1].color != null ? _faculties[index - 1].color : Theme.of(context).primaryColor,
-                value: _faculties[index - 1].selectedInFeed,
-                onChanged: (changedValue) async {
-                  setState(() {
-                    _faculties[index - 1].selectedInFeed = changedValue;
-                  });
-                },
-                title: Text(_faculties[index - 1].name),
-              );
-            } else {
-              return CheckboxListTile(
-                onChanged: null,
-                activeColor: Theme.of(context).primaryColor,
-                value: _faculties[index - 1].selectedInFeed,
-                title: Text(_faculties[index - 1].name),
-              );
-            }
-          },
-        ),
-      )
-    );
+        width: MediaQuery.of(context).size.width * 0.9,
+        height: MediaQuery.of(context).size.height * 0.9,
+        child: Scrollbar(
+          isAlwaysShown: true,
+          child: ListView.builder(
+            shrinkWrap: true,
+            primary: true,
+            itemCount: _faculties.length + _additionalFeeds.length + 1,
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return CheckboxListTile(
+                  activeColor: Theme.of(context).primaryColor,
+                  value: _faculties.every((faculty) {
+                    return faculty.selectedInFeed == true;
+                  }),
+                  onChanged: (allSelected) => _handleAllSelected(allSelected),
+                  title: const Text('Alle auswählen'),
+                );
+              } else if (index > _faculties.length) {
+                return CheckboxListTile(
+                  activeColor: Theme.of(context).primaryColor,
+                  value:
+                      _additionalFeeds[index - _faculties.length - 1].selected,
+                  onChanged: (changedValue) async {
+                    setState(() {
+                      _additionalFeeds[index - _faculties.length - 1].selected =
+                          changedValue;
+                    });
+                  },
+                  title: Text(
+                      additionalFeeds[index - _faculties.length - 1].alias),
+                );
+              } else if (![""].contains(_faculties[index - 1].identifier)) {
+                return CheckboxListTile(
+                  activeColor: _faculties[index - 1].color != null
+                      ? _faculties[index - 1].color
+                      : Theme.of(context).primaryColor,
+                  value: _faculties[index - 1].selectedInFeed,
+                  onChanged: (changedValue) async {
+                    setState(() {
+                      _faculties[index - 1].selectedInFeed = changedValue;
+                    });
+                  },
+                  title: Text(_faculties[index - 1].name),
+                );
+              } else {
+                return CheckboxListTile(
+                  onChanged: null,
+                  activeColor: Theme.of(context).primaryColor,
+                  value: _faculties[index - 1].selectedInFeed,
+                  title: Text(_faculties[index - 1].name),
+                );
+              }
+            },
+          ),
+        ));
   }
 }

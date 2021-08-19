@@ -8,15 +8,16 @@ import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
-
 class RoomFinderDetailRoomsScreen extends StatefulWidget {
   static const routeName = "/roomfinder_free_rooms_screen";
 
   @override
-  _RoomFinderDetailRoomsScreenState createState() => _RoomFinderDetailRoomsScreenState();
+  _RoomFinderDetailRoomsScreenState createState() =>
+      _RoomFinderDetailRoomsScreenState();
 }
 
-class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScreen> {
+class _RoomFinderDetailRoomsScreenState
+    extends State<RoomFinderDetailRoomsScreen> {
   Building buldings;
   List<Equipment> _equipments;
 
@@ -34,8 +35,7 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
         else if (state is MetaDataLoaded) {
           this._equipments = state.metaData.equipments;
           return _getLoadedContent();
-        }
-        else if (state is MetaDataLoadingError)
+        } else if (state is MetaDataLoadingError)
           return _getErrorContent();
         else
           return _getErrorContent();
@@ -44,7 +44,7 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
   }
 
   Widget _getLoadingContent() => Center(
-      child: Column(
+          child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),
@@ -82,19 +82,19 @@ class _RoomFinderDetailRoomsScreenState extends State<RoomFinderDetailRoomsScree
   }
 
   Widget _appBarView() => AppBar(
-    title: Text(buldings.letter+ " GEBÄUDE"), //freeRooms.faculties.join(',').toString()
-    centerTitle: true
-  );
+      title: Text(buldings.letter + " GEBÄUDE"),
+      //freeRooms.faculties.join(',').toString()
+      centerTitle: true);
 
   Widget _roomItemsListView() => ListView.builder(
-    primary: false,
-    shrinkWrap: true,
-    itemCount: buldings.rooms.length,
-    itemBuilder: (BuildContext context, int index) {
-      Room room = buldings.rooms[index];
-      var plan = buldings.plans.firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
-      var planUrl = plan == null ? null : plan.url;
-      return RoomItemWidget(room, this._equipments, planUrl);
-    }
-  );
+      primary: false,
+      shrinkWrap: true,
+      itemCount: buldings.rooms.length,
+      itemBuilder: (BuildContext context, int index) {
+        Room room = buldings.rooms[index];
+        var plan = buldings.plans
+            .firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
+        var planUrl = plan == null ? null : plan.url;
+        return RoomItemWidget(room, this._equipments, planUrl);
+      });
 }

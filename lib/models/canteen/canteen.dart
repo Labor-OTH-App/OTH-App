@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-
 class Canteen {
   final int id;
   final String name;
