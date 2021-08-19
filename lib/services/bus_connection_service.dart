@@ -165,6 +165,8 @@ class BusConnectionService {
           result += '\n';
           result += busLineInfoData.substring(i);
         }
+      } else if (busLineInfoData.contains('+0')) {
+        result = busLineInfoData.replaceAll('+0', '');
       } else if (busLineInfoData.contains('+')) {
         var i = busLineInfoData.indexOf('+');
         if (i > -1) {
@@ -175,7 +177,6 @@ class BusConnectionService {
       } else {
         result = busLineInfoData;
       }
-      result = result.replaceAll('+0', '');
       return result;
     }
 
