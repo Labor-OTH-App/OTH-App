@@ -9,7 +9,6 @@ import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/main.dart';
 
-
 class FirstConfigScreen extends StatefulWidget {
   static const routeName = "/first-config-screen";
 
@@ -18,7 +17,6 @@ class FirstConfigScreen extends StatefulWidget {
 }
 
 class _FirstConfigScreenState extends State<FirstConfigScreen> {
-
   String _newFaculty;
 
   void _setNewFaculty(String newFaculty) {
@@ -27,13 +25,16 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     });
   }
 
-  void _showAlertDialog(BuildContext context, String title, String description) {
+  void _showAlertDialog(
+      BuildContext context, String title, String description) {
     showDialog(
         context: context,
         builder: (context) {
           return AlertDialog(
             title: Text(title),
-            content: Text(description,),
+            content: Text(
+              description,
+            ),
             actions: <Widget>[
               TextButton(
                 child: Text("Ok"),
@@ -43,8 +44,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
               )
             ],
           );
-        }
-    );
+        });
   }
 
   @override
@@ -64,7 +64,6 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       body: Container(
         margin: EdgeInsets.only(top: 40),
@@ -73,7 +72,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
           children: <Widget>[
             Image.asset("assets/images/othr_logo.png",
                 height: 250, width: 250, semanticLabel: "OTH Logo"),
-            FacultySelection(newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
+            FacultySelection(
+                newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
             SizedBox(height: 45),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(
@@ -102,12 +102,14 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                           var title = "Fehler";
                           var description = "Bitte wähle eine Fakultät!";
                           _showAlertDialog(context, title, description);
-                        }
-                        else {
+                        } else {
                           await config.storeConfigData(_newFaculty);
-                          BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
+                          BlocProvider.of<LectureBloc>(context)
+                              .add(UpdateLecture());
                           DataHelper.loadSelectedFacultyDetails(context);
-                          Navigator.of(context).pushNamedAndRemoveUntil(HomeScreen.routeName, (Route<dynamic> route) => false);
+                          Navigator.of(context).pushNamedAndRemoveUntil(
+                              HomeScreen.routeName,
+                              (Route<dynamic> route) => false);
                         }
                       },
                     ),

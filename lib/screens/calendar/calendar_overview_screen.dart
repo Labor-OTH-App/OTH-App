@@ -20,8 +20,15 @@ class CalendarOverviewScreen extends StatefulWidget {
 }
 
 class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
-
-  final _days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+  final _days = [
+    'Montag',
+    'Dienstag',
+    'Mittwoch',
+    'Donnerstag',
+    'Freitag',
+    'Samstag',
+    'Sonntag'
+  ];
   final _calendarDayColor = Color.fromRGBO(196, 196, 196, 1);
   final _secondEventTileColor = Color.fromRGBO(224, 224, 224, 1);
 
@@ -41,7 +48,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
-
   }
 
   Future _refresh() async {
@@ -53,7 +59,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     setState(() {
       _selectedDate = newDate;
     });
-    if(_selectedDate.month != newDate.month) {
+    if (_selectedDate.month != newDate.month) {
       _setEventsOfMonth();
       _setScrollingOffsetsAndGroupedEvents();
     }
@@ -61,8 +67,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   void _setInitialScrollingOffset() {
     if (_scrollingOffsets.length > 0) {
-      for (int i = _selectedDate.day; i <=
-          _scrollingOffsets.keys.last; i++) {
+      for (int i = _selectedDate.day; i <= _scrollingOffsets.keys.last; i++) {
         if (_scrollingOffsets[i] != null) {
           _scrollController =
               ScrollController(initialScrollOffset: _scrollingOffsets[i]);
@@ -73,30 +78,31 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   void _openSearchScreen() async {
-    await showSearch(
-        context: context, delegate: CalendarSearchDelegate());
+    await showSearch(context: context, delegate: CalendarSearchDelegate());
   }
 
   void _showFilterDialog() {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return EventCategoryDialog(selectedDate: _selectedDate,);
-        }
-    );
+          return EventCategoryDialog(
+            selectedDate: _selectedDate,
+          );
+        });
   }
 
   void _scrollToOffset([double offset]) {
     // check if offset is given
-    if(offset == null) {
+    if (offset == null) {
       // scroll to cached offset of selected day
       double offsetValue;
       // check if there are stored offsets for the current month
       if (_scrollingOffsets != null && _scrollingOffsets.length > 0) {
         // check if there is an offset stored later then the currently selected day
         if (_selectedDate.day <= _scrollingOffsets.keys.last) {
-          for (int i = _selectedDate.day; i <=
-              _scrollingOffsets.keys.last; i++) {
+          for (int i = _selectedDate.day;
+              i <= _scrollingOffsets.keys.last;
+              i++) {
             // scroll to the next stored offset or to max extent of the list
             offsetValue = _scrollingOffsets[i];
             if (offsetValue != null) {
@@ -104,23 +110,24 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               if (offsetValue < _scrollController.position.maxScrollExtent)
                 _scrollController.jumpTo(offsetValue);
               else
-                _scrollController.jumpTo(
-                    _scrollController.position.maxScrollExtent);
+                _scrollController
+                    .jumpTo(_scrollController.position.maxScrollExtent);
               break;
             }
           }
         } else {
           // scroll to the offset stored before the currently selected day
-          for (int i = _selectedDate.day; i >=
-              _scrollingOffsets.keys.first; i--) {
+          for (int i = _selectedDate.day;
+              i >= _scrollingOffsets.keys.first;
+              i--) {
             offsetValue = _scrollingOffsets[i];
             if (offsetValue != null) {
               // check if offset is too high
               if (offsetValue < _scrollController.position.maxScrollExtent)
                 _scrollController.jumpTo(offsetValue);
               else
-                _scrollController.jumpTo(
-                    _scrollController.position.maxScrollExtent);
+                _scrollController
+                    .jumpTo(_scrollController.position.maxScrollExtent);
               break;
             }
           }
@@ -134,8 +141,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     // clear current list of events
     _eventsOfMonth.clear();
     _allEvents.forEach((event) {
-      if(event.startTime.year == _selectedDate.year && event.startTime.month == _selectedDate.month || event.endTime.year == _selectedDate.year && event.endTime.month == _selectedDate.month && event.endTime.difference(event.startTime).inHours > 24 || event.endTime.isAfter(_selectedDate) && event.startTime.isBefore(_selectedDate)) {
-        if(_filters != null) {
+      if (event.startTime.year == _selectedDate.year &&
+              event.startTime.month == _selectedDate.month ||
+          event.endTime.year == _selectedDate.year &&
+              event.endTime.month == _selectedDate.month &&
+              event.endTime.difference(event.startTime).inHours > 24 ||
+          event.endTime.isAfter(_selectedDate) &&
+              event.startTime.isBefore(_selectedDate)) {
+        if (_filters != null) {
           if (event.categories.any((category) {
             return _filters.contains(category);
           })) {
@@ -148,50 +161,53 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   int _getDaysOfMonth() {
-    if(_selectedDate.month == 12)
-      return DateTime(_selectedDate.year + 1, 1, 1).difference(DateTime(_selectedDate.year, _selectedDate.month, 1)).inDays;
-    return DateTime(_selectedDate.year, _selectedDate.month + 1, 1).difference(DateTime(_selectedDate.year, _selectedDate.month, 1)).inDays;
+    if (_selectedDate.month == 12)
+      return DateTime(_selectedDate.year + 1, 1, 1)
+          .difference(DateTime(_selectedDate.year, _selectedDate.month, 1))
+          .inDays;
+    return DateTime(_selectedDate.year, _selectedDate.month + 1, 1)
+        .difference(DateTime(_selectedDate.year, _selectedDate.month, 1))
+        .inDays;
   }
 
   void _setScrollingOffsetsAndGroupedEvents() {
     _scrollingOffsets.clear();
     _eventsMappedToDays.clear();
-    if(_eventsOfMonth.length > 0) {
+    if (_eventsOfMonth.length > 0) {
       double offset = 0.0;
       final double listTileHeight = 68.0;
-      _scrollingOffsets.addAll({1 : offset});
+      _scrollingOffsets.addAll({1: offset});
 
-      for(int i = 1; i <= _getDaysOfMonth(); i++) {
+      for (int i = 1; i <= _getDaysOfMonth(); i++) {
         List<Event> eventsOfDay = [];
-        for(Event event in _eventsOfMonth) {
-          if(event.startTime.month == _selectedDate.month && event.endTime.month == _selectedDate.month) {
+        for (Event event in _eventsOfMonth) {
+          if (event.startTime.month == _selectedDate.month &&
+              event.endTime.month == _selectedDate.month) {
             // same month
-            if(event.startTime.day <= i && event.endTime.day >= (event.isAllDay ? i + 1 : i)) {
-              if(!(event.startTime.day != i && event.endTime.day == i && event.endTime.hour < 7))
-                eventsOfDay.add(event);
+            if (event.startTime.day <= i &&
+                event.endTime.day >= (event.isAllDay ? i + 1 : i)) {
+              if (!(event.startTime.day != i &&
+                  event.endTime.day == i &&
+                  event.endTime.hour < 7)) eventsOfDay.add(event);
             }
           } else {
             // monthly overlapping
-            if((event.endTime.month - _selectedDate.month).abs() >= 1) {
+            if ((event.endTime.month - _selectedDate.month).abs() >= 1) {
               // everyday of the month
-              if(event.startTime.month == _selectedDate.month) {
-                if(event.startTime.day <= i)
-                  eventsOfDay.add(event);
+              if (event.startTime.month == _selectedDate.month) {
+                if (event.startTime.day <= i) eventsOfDay.add(event);
               } else {
                 eventsOfDay.add(event);
               }
-
             } else {
               // only specific days of month
-              if(event.endTime.day >= (event.isAllDay ? i + 1 : i))
-
+              if (event.endTime.day >= (event.isAllDay ? i + 1 : i))
                 eventsOfDay.add(event);
-
             }
           }
         }
 
-        if(eventsOfDay.length > 0) {
+        if (eventsOfDay.length > 0) {
           offset += eventsOfDay.length * listTileHeight + 42;
           _scrollingOffsets.addAll({i + 1: offset});
           _eventsMappedToDays.addAll({i: eventsOfDay});
@@ -227,27 +243,31 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   Widget _buildCardWithEventTiles(List<Event> eventsOfDay) {
     List<EventTile> eventTiles = [];
     bool roundedCorners;
-    for(int i = 0; i < eventsOfDay.length; i++) {
+    for (int i = 0; i < eventsOfDay.length; i++) {
       // Rounded corners for last event tile
       roundedCorners = i + 1 == eventsOfDay.length ? true : false;
       // different color for every 2nd event
-      i % 2 == 1 ?
-      eventTiles.add(EventTile(color: _secondEventTileColor, event: eventsOfDay[i], roundedCorners: roundedCorners,))
-          : eventTiles.add(EventTile(color: Colors.white, event: eventsOfDay[i], roundedCorners: roundedCorners));
+      i % 2 == 1
+          ? eventTiles.add(EventTile(
+              color: _secondEventTileColor,
+              event: eventsOfDay[i],
+              roundedCorners: roundedCorners,
+            ))
+          : eventTiles.add(EventTile(
+              color: Colors.white,
+              event: eventsOfDay[i],
+              roundedCorners: roundedCorners));
     }
     return Padding(
       padding: const EdgeInsets.only(top: 8.0, left: 3.0),
       child: Card(
         elevation: 8.0,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(
-              Radius.circular(8)),
+          borderRadius: BorderRadius.all(Radius.circular(8)),
         ),
         child: Padding(
           padding: const EdgeInsets.only(top: 26.0),
-          child: Column(
-              children: eventTiles
-          ),
+          child: Column(children: eventTiles),
         ),
       ),
     );
@@ -257,25 +277,23 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     return Padding(
       padding: const EdgeInsets.only(top: 5.5, left: 7.0),
       child: Container(
-        width: MediaQuery
-            .of(context)
-            .size
-            .width,
+        width: MediaQuery.of(context).size.width,
         height: 42,
         child: Card(
           elevation: 5,
           color: Theme.of(context).primaryColor,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(
-                Radius.circular(8)),
+            borderRadius: BorderRadius.all(Radius.circular(8)),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: 42, vertical: 7),
-            child: Text(_days[DateTime(_selectedDate.year, _selectedDate.month, day).weekday - 1],
-              style: const TextStyle(fontSize: 16,
-                  letterSpacing: 1.2,
-                  color: Colors.white),),
+            padding: const EdgeInsets.symmetric(horizontal: 42, vertical: 7),
+            child: Text(
+              _days[DateTime(_selectedDate.year, _selectedDate.month, day)
+                      .weekday -
+                  1],
+              style: const TextStyle(
+                  fontSize: 16, letterSpacing: 1.2, color: Colors.white),
+            ),
           ),
         ),
       ),
@@ -289,15 +307,19 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       child: Card(
         elevation: 5,
         color: _calendarDayColor,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(25)
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
         child: Align(
             alignment: Alignment.center,
-            child: Text(day.toString(),
-                semanticsLabel: "Details zum " + day.toString() + "." + _selectedDate.month.toString() + "." + _selectedDate.year.toString(),
-              style: TextStyle(fontSize: 18),)
-        ),
+            child: Text(
+              day.toString(),
+              semanticsLabel: "Details zum " +
+                  day.toString() +
+                  "." +
+                  _selectedDate.month.toString() +
+                  "." +
+                  _selectedDate.year.toString(),
+              style: TextStyle(fontSize: 18),
+            )),
       ),
     );
   }
@@ -321,7 +343,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),
-          SizedBox(height: 10.0,),
+          SizedBox(
+            height: 10.0,
+          ),
           Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
         ],
       ),
@@ -338,49 +362,45 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             controller: _scrollController,
             itemCount: entries.length,
             itemBuilder: (ctx, index) {
-              return _buildSingleEventBlock(entries[index].key, entries[index].value);
-            }
-        ),
+              return _buildSingleEventBlock(
+                  entries[index].key, entries[index].value);
+            }),
       ),
     );
   }
 
   Widget _buildDefaultErrorState() {
     return new RefreshIndicator(
-        child: SingleChildScrollView(
-          physics: AlwaysScrollableScrollPhysics(),
-          child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Padding(
-                    padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
-                    child: Center(
-                      child: Text(
-                          'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                          textAlign: TextAlign.center
-                      ),
-                    ),
-                ),
-                CircleAvatar(
-                  radius: 28,
-                  backgroundColor: Color(int.parse("0xffcfd1d1")),
-                  child:IconButton(
-                    icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-                    tooltip: 'Refresh',
-                    onPressed: _refresh,
-                  ),
-                )
-              ]
+      child: SingleChildScrollView(
+        physics: AlwaysScrollableScrollPhysics(),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+            child: Center(
+              child: Text(
+                  'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                  textAlign: TextAlign.center),
+            ),
           ),
-        ),
-        onRefresh: _refresh,
+          CircleAvatar(
+            radius: 28,
+            backgroundColor: Color(int.parse("0xffcfd1d1")),
+            child: IconButton(
+              icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+              tooltip: 'Refresh',
+              onPressed: _refresh,
+            ),
+          )
+        ]),
+      ),
+      onRefresh: _refresh,
     );
   }
 
   Widget buildUiOnState(BuildContext context, CalendarState state) {
-    if(state is CalendarLoading) {
+    if (state is CalendarLoading) {
       return _buildCalendarLoadingState();
-    } else if(state is CalendarLoaded) {
+    } else if (state is CalendarLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       _allEvents = state.events;
@@ -388,11 +408,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       _setEventsOfMonth();
       _setScrollingOffsetsAndGroupedEvents();
       return _buildCalendarLoadedState();
-    } else if(state is CalendarLoadingError) {
+    } else if (state is CalendarLoadingError) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       return _buildDefaultErrorState();
-    } else if(state is CalendarUninitialized) {
+    } else if (state is CalendarUninitialized) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       return _buildDefaultErrorState();
@@ -403,17 +423,19 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
-        child: new RefreshIndicator(
+          padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
+          child: new RefreshIndicator(
             child: Column(
               children: <Widget>[
-                Calendar(scrollToOffset: _scrollToOffset, selectedDateCallback: _setNewDate,),
+                Calendar(
+                  scrollToOffset: _scrollToOffset,
+                  selectedDateCallback: _setNewDate,
+                ),
                 BlocConsumer(
                   bloc: BlocProvider.of<CalendarBloc>(context),
                   builder: buildUiOnState,
@@ -422,8 +444,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               ],
             ),
             onRefresh: _refresh,
-        )
-      ),
+          )),
     );
   }
 }

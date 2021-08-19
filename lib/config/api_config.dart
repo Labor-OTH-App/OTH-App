@@ -1,12 +1,12 @@
 class APIConfig {
-
   ///
   /// Base API Url and Version Path
   ///
   static const ApiMode API_MODE = ApiMode.Stg;
 
   static const String PROD_API_URL = "https://im-vm-031.oth-regensburg.de";
-  static const String STG_API_URL = "https://im-vm-031-staging.hs-regensburg.de";
+  static const String STG_API_URL =
+      "https://im-vm-031-staging.hs-regensburg.de";
 
   static const String API_VERSION_PATH = "/v1";
 
@@ -61,8 +61,6 @@ class APIConfig {
   ///
   static const String ELECTION_INFO_API = "/election";
   static const String ELECTION_CANDIDATES_API = "/candidates";
-
-
 }
 
 enum ApiMode {

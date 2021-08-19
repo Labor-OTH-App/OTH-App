@@ -12,7 +12,6 @@ import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 
-
 class SubjectTile extends StatelessWidget {
   final Subject _subject;
 
@@ -38,12 +37,14 @@ class SubjectTile extends StatelessWidget {
         builder: (BuildContext ctx) {
           return OthDeleteDialog(
             title: "Fach löschen",
-            contentText: "Willst du das Fach ${subject.name} wirklich löschen? Es werden dadurch auch alle Vorlesungen/Übungen dieses Faches gelöscht.",
+            contentText:
+                "Willst du das Fach ${subject.name} wirklich löschen? Es werden dadurch auch alle Vorlesungen/Übungen dieses Faches gelöscht.",
             onDelete: () async {
-              for(Occurrence o in _subject.occurrences) {
+              for (Occurrence o in _subject.occurrences) {
                 if (o.reminder) {
                   for (TimetableOccurrence ttOcc in o.timetableOccurrences) {
-                    await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+                    await flutterLocalNotificationsPlugin
+                        .cancel(ttOcc.id.hashCode);
                   }
                 }
               }
@@ -52,8 +53,7 @@ class SubjectTile extends StatelessWidget {
               Navigator.of(context).pop();
             },
           );
-        }
-    );
+        });
   }
 
   @override
@@ -66,15 +66,15 @@ class SubjectTile extends StatelessWidget {
           height: SUBJECT_TILE_HEIGHT,
           decoration: BoxDecoration(
               color: SUBJECT_TILE_COLOR,
-              borderRadius: const BorderRadius.all(Radius.circular(SUBJECT_TILE_BORDER_RADIUS)),
+              borderRadius: const BorderRadius.all(
+                  Radius.circular(SUBJECT_TILE_BORDER_RADIUS)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black12,
                   blurRadius: 2,
                   spreadRadius: 0,
                 )
-              ]
-          ),
+              ]),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -86,8 +86,7 @@ class SubjectTile extends StatelessWidget {
                       border: Border.all(
                           color: _subject.color,
                           width: COLOR_CONTAINER_WIDTH / 2,
-                          style: BorderStyle.solid
-                      ),
+                          style: BorderStyle.solid),
                       borderRadius: BorderRadius.horizontal(
                         left: Radius.circular(SUBJECT_TILE_BORDER_RADIUS),
                       ),
@@ -96,13 +95,25 @@ class SubjectTile extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Container(
-                      width: MediaQuery.of(context).size.width - COLOR_CONTAINER_WIDTH - DELETE_BUTTON_CONTAINER_WIDTH - 48.0,
+                      width: MediaQuery.of(context).size.width -
+                          COLOR_CONTAINER_WIDTH -
+                          DELETE_BUTTON_CONTAINER_WIDTH -
+                          48.0,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          AutoSizeText(_subject.name, style: TextStyle(fontSize: NAME_FONT_SIZE), maxLines: 2, minFontSize: 16, overflow: TextOverflow.ellipsis,),
-                          AutoSizeText(_subject.professor, style: TextStyle(fontSize: PROF_FONT_SIZE), maxLines: 1, overflow: TextOverflow.ellipsis),
+                          AutoSizeText(
+                            _subject.name,
+                            style: TextStyle(fontSize: NAME_FONT_SIZE),
+                            maxLines: 2,
+                            minFontSize: 16,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          AutoSizeText(_subject.professor,
+                              style: TextStyle(fontSize: PROF_FONT_SIZE),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis),
                         ],
                       ),
                     ),
@@ -118,11 +129,15 @@ class SubjectTile extends StatelessWidget {
                         height: DELETE_BUTTON_WIDTH,
                         width: DELETE_BUTTON_WIDTH,
                         decoration: BoxDecoration(
-                            borderRadius: const BorderRadius.all(Radius.circular(DELETE_BUTTON_WIDTH / 2)),
-                            color: Colors.white
-                        ),
-                        child: Center(child: Icon(Icons.delete, color: Theme.of(context).primaryColor, semanticLabel: "Fach löschen",))
-                    ),
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(DELETE_BUTTON_WIDTH / 2)),
+                            color: Colors.white),
+                        child: Center(
+                            child: Icon(
+                          Icons.delete,
+                          color: Theme.of(context).primaryColor,
+                          semanticLabel: "Fach löschen",
+                        ))),
                   ),
                 ),
               )

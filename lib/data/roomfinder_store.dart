@@ -7,14 +7,15 @@ class RoomFinderStore {
   static const NAME = "rooms_store";
 
   static final instance = RoomFinderStore._();
+
   RoomFinderStore._();
 
   final _roomFinderStore = intMapStoreFactory.store(NAME);
+
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   factory RoomFinderStore() => _singleton;
   static final _singleton = RoomFinderStore._();
-
 
   Future insert(List<Building> freeRoomsItems) async {
     for (Building freeRoom in freeRoomsItems) {
@@ -27,7 +28,7 @@ class RoomFinderStore {
     await db.transaction((txn) async {
       await _roomFinderStore.delete(txn);
 
-      for (Building freeRooms in freeRoomsItems){
+      for (Building freeRooms in freeRoomsItems) {
         await _roomFinderStore.add(txn, freeRooms.toMap());
       }
     });
@@ -35,10 +36,7 @@ class RoomFinderStore {
 
   Future delete(Building freeRooms) async {
     final finder = Finder(filter: Filter.matches('Letter', freeRooms.letter));
-    await _roomFinderStore.delete(
-        await _db,
-        finder: finder
-    );
+    await _roomFinderStore.delete(await _db, finder: finder);
   }
 
   Future deleteAll() async {

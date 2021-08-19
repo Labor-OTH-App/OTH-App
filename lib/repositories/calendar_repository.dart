@@ -19,17 +19,17 @@ class CalendarRepository {
   static final CalendarRepository instance = CalendarRepository._();
 
   Future<List<Event>> getEvents() async {
-
     final prefs = await SharedPreferences.getInstance();
 
     List<Event> events = [];
-    if(prefs.containsKey('deltaToken')) {
-      events = await _calendarService.getEvents(deltaToken: prefs.getString('deltaToken'));
+    if (prefs.containsKey('deltaToken')) {
+      events = await _calendarService.getEvents(
+          deltaToken: prefs.getString('deltaToken'));
     } else {
       events = await _calendarService.getEvents();
     }
 
-    if(events.length > 0) {
+    if (events.length > 0) {
       await _calendarStore.insert(events);
     }
 
@@ -39,7 +39,8 @@ class CalendarRepository {
   }
 
   Future<List<EventCategory>> getAllCategories() async {
-    List<EventCategory> eventCategories = await _calendarService.getAllCategories();
+    List<EventCategory> eventCategories =
+        await _calendarService.getAllCategories();
 
     _calendarCategoriesStore.update(eventCategories, saveSelection: true);
 

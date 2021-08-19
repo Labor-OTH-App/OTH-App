@@ -64,7 +64,8 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       }
       DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
       int newItemCount = _calcNewItemCount(this._loadedJobItems, lastDate);
-      yield JobMarketLoaded(this._loadedJobItems, this._favouriteJobItems, newItemCount);
+      yield JobMarketLoaded(
+          this._loadedJobItems, this._favouriteJobItems, newItemCount);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -126,8 +127,8 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   int _calcNewItemCount(List<JobItem> jobItems, DateTime lastDate) {
     // set new item count
     var newItemCount = 0;
-    for(var item in jobItems){
-      if(item.refreshDate.isAfter(lastDate)){
+    for (var item in jobItems) {
+      if (item.refreshDate.isAfter(lastDate)) {
         newItemCount++;
       }
     }

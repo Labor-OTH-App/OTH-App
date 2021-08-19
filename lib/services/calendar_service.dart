@@ -9,19 +9,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 class CalendarService {
   BaseService _baseService = BaseService();
 
-  Future<List<Event>> getEvents({String deltaToken : '', int requestCount : 0}) async {
+  Future<List<Event>> getEvents(
+      {String deltaToken: '', int requestCount: 0}) async {
     try {
       var queryParameters = {
         'minStartDate': '2020-01-01',
         'maxStartDate': '2030-01-01',
       };
 
-      if(deltaToken != '')
+      if (deltaToken != '')
         queryParameters.addAll({
           'deltaToken': deltaToken,
         });
 
-      final res = await _baseService.get(APIConfig.CALENDAR_EVENT, query: queryParameters, requestCount: requestCount);
+      final res = await _baseService.get(APIConfig.CALENDAR_EVENT,
+          query: queryParameters, requestCount: requestCount);
 
       // get events and deltaToken
       List rawEvents = List.from(res.data['events']);
@@ -31,11 +33,10 @@ class CalendarService {
       final prefs = await SharedPreferences.getInstance();
       prefs.setString('deltaToken', newDeltaToken);
 
-
       List<Event> parsedEvents = [];
 
-      if(rawEvents.length > 0) {
-        for(int i = 0; i < rawEvents.length; i++) {
+      if (rawEvents.length > 0) {
+        for (int i = 0; i < rawEvents.length; i++) {
           var event = rawEvents[i];
           switch (event['eventType']) {
             case 'occurrence':
@@ -47,7 +48,7 @@ class CalendarService {
                 mappedMaster['eventType'] = event['eventType'];
                 mappedMaster['startTime'] = event['startTime'];
                 mappedMaster['endTime'] = event['endTime'];
-                mappedMaster.addAll({'masterId' : event['masterId']});
+                mappedMaster.addAll({'masterId': event['masterId']});
                 parsedEvents.add(Event.fromJson(mappedMaster));
                 break;
               }
@@ -73,8 +74,8 @@ class CalendarService {
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
-      if(error is DioError) {
-        if(error.response.statusCode == 400) {
+      if (error is DioError) {
+        if (error.response.statusCode == 400) {
           await CalendarStore.instance.deleteAll();
           return await getEvents();
         }
@@ -83,13 +84,13 @@ class CalendarService {
     }
   }
 
-  Future<List<EventCategory>> getAllCategories({int requestCount : 0}) async {
+  Future<List<EventCategory>> getAllCategories({int requestCount: 0}) async {
     try {
-      final res = await _baseService.get(APIConfig.CALENDAR_CATEGORY, requestCount: requestCount);
+      final res = await _baseService.get(APIConfig.CALENDAR_CATEGORY,
+          requestCount: requestCount);
       final data = res.data;
 
       assert(data is List);
-
 
       List<EventCategory> categories = [];
       for (var v in res.data) {

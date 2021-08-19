@@ -12,7 +12,6 @@ class ElectionUninitialized extends ElectionState {}
 class ElectionLoading extends ElectionState {}
 
 class ElectionLoaded extends ElectionState {
-
   final ElectionInfo info;
 
   ElectionLoaded(this.info);

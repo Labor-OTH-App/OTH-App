@@ -6,11 +6,14 @@ class ExportHelper {
   static RecurrenceRule getRecurrenceRule(Occurrence occurrence) {
     Repetition rep = occurrence.repetition;
     if ("Repetition.weekly" == rep.toString()) {
-      return RecurrenceRule(RecurrenceFrequency.Weekly, endDate: occurrence.timetableOccurrences.last.endTime);
+      return RecurrenceRule(RecurrenceFrequency.Weekly,
+          endDate: occurrence.timetableOccurrences.last.endTime);
     } else if ("Repetition.twoWeekly" == rep.toString()) {
-      return RecurrenceRule(RecurrenceFrequency.Weekly, interval: 2, endDate: occurrence.timetableOccurrences.last.endTime);
+      return RecurrenceRule(RecurrenceFrequency.Weekly,
+          interval: 2, endDate: occurrence.timetableOccurrences.last.endTime);
     }
-    return RecurrenceRule(RecurrenceFrequency.Weekly, interval: 4, endDate: occurrence.timetableOccurrences.last.endTime);
+    return RecurrenceRule(RecurrenceFrequency.Weekly,
+        interval: 4, endDate: occurrence.timetableOccurrences.last.endTime);
   }
 
   static Event createEvent(

@@ -6,7 +6,6 @@ import 'package:sembast/sembast.dart';
 import 'package:sembast/sembast_io.dart';
 
 class AppDatabase {
-
   static final AppDatabase _singleton = AppDatabase._();
 
   static AppDatabase get instance => _singleton;

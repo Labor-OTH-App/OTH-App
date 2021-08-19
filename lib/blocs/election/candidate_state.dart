@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/election/candidate.dart';
 
-
 abstract class CandidateState extends Equatable {
   const CandidateState();
 
@@ -25,4 +24,3 @@ class CandidateLoaded extends CandidateState {
 }
 
 class CandidateFailed extends CandidateState {}
-

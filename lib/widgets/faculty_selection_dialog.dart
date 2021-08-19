@@ -9,15 +9,12 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-
 class FacultySelectionDialog extends StatefulWidget {
-
   @override
   _FacultySelectionDialogState createState() => _FacultySelectionDialogState();
 }
 
 class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
-
   String _newFaculty;
 
   void _setNewFaculty(String newFaculty) {
@@ -29,14 +26,16 @@ class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
   @override
   void initState() {
     super.initState();
-    _newFaculty = Provider.of<Config>(context, listen: false).getSelectedFaculty();
+    _newFaculty =
+        Provider.of<Config>(context, listen: false).getSelectedFaculty();
   }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text("Wähle deine Fakultät"),
-      content: FacultySelection(newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
+      content: FacultySelection(
+          newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
       actions: <Widget>[
         Consumer<Config>(
           builder: (ctx, config, _) => TextButton(
