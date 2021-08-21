@@ -7,14 +7,15 @@ class TimetableStore {
   static const NAME = "timetable_store";
 
   static final instance = TimetableStore._();
+
   TimetableStore._();
 
   final _timetableStore = intMapStoreFactory.store(NAME);
+
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   factory TimetableStore() => _singleton;
   static final _singleton = TimetableStore._();
-
 
   Future insert(List<Subject> subjects) async {
     for (Subject subject in subjects) {
@@ -24,8 +25,9 @@ class TimetableStore {
 
   Future update(Subject subject) async {
     List<Subject> storedSubjects = await getAll();
-    if(storedSubjects.any((element) => element.id == subject.id)) {
-      int index = storedSubjects.indexWhere((element) => element.id == subject.id);
+    if (storedSubjects.any((element) => element.id == subject.id)) {
+      int index =
+          storedSubjects.indexWhere((element) => element.id == subject.id);
       storedSubjects[index] = subject;
     } else {
       storedSubjects.add(subject);
@@ -34,7 +36,7 @@ class TimetableStore {
     await db.transaction((txn) async {
       await _timetableStore.delete(txn);
 
-      for (Subject s in storedSubjects){
+      for (Subject s in storedSubjects) {
         await _timetableStore.add(txn, s.toMap());
       }
     });
@@ -42,10 +44,7 @@ class TimetableStore {
 
   Future delete(Subject subject) async {
     final finder = Finder(filter: Filter.matches('id', subject.id));
-    await _timetableStore.delete(
-        await _db,
-        finder: finder
-    );
+    await _timetableStore.delete(await _db, finder: finder);
   }
 
   Future deleteAll() async {
@@ -63,12 +62,10 @@ class TimetableStore {
 
   Future<Subject> get(String subjectId) async {
     final finder = Finder(filter: Filter.matches('id', subjectId));
-    final recordSnapshot = await _timetableStore.find(
-        await _db,
-        finder: finder
-    );
+    final recordSnapshot =
+        await _timetableStore.find(await _db, finder: finder);
 
-    if(recordSnapshot.length > 0)
+    if (recordSnapshot.length > 0)
       return Subject.fromJson(recordSnapshot.first.value);
     return null;
   }

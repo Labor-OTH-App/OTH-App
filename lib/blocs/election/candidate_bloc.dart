@@ -47,9 +47,9 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       } else if (event is UpdateFilterType) {
         _updateFiltertype(event.type);
       }
-       // this._candidates = filterCandidatesForType(this._candidates, this._type);
-      yield CandidateLoaded(this._candidates, this._favoriteCandidates, this._type);
-
+      // this._candidates = filterCandidatesForType(this._candidates, this._type);
+      yield CandidateLoaded(
+          this._candidates, this._favoriteCandidates, this._type);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -70,7 +70,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
 
     if (normalIndex != -1)
       this._candidates[normalIndex].isFavorite =
-      !this._candidates[normalIndex].isFavorite;
+          !this._candidates[normalIndex].isFavorite;
 
     if (favoritesIndex != -1)
       this._favoriteCandidates.removeAt(favoritesIndex);
@@ -100,8 +100,8 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     this._electionFavoriteStore.deleteAll();
   }
 
-  List<Candidate> _markFavoriteCandidates(List<Candidate> candidates,
-      List<Candidate> favoriteJobs) {
+  List<Candidate> _markFavoriteCandidates(
+      List<Candidate> candidates, List<Candidate> favoriteJobs) {
     for (int i = 0; i < candidates.length; i++) {
       for (int k = 0; k < favoriteJobs.length; k++) {
         if (candidates[i].id == favoriteJobs[k].id) {

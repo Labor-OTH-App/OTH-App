@@ -29,11 +29,13 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   // PDF Url for the campus plan
-  static const String campusPlanUrl = "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
+  static const String campusPlanUrl =
+      "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
 
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = new List<Building>.empty(growable: true);
-  List<Building>_searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
+  List<Building>
+      _searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
   bool _searching = false; //true, wenn Eingabe vorhanden
 
   List<Equipment> _equipmentFilter;
@@ -42,26 +44,26 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
+    SchedulerBinding.instance
+        .addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
     _refreshCompleter = Completer<void>();
-
   }
 
   // Sorting the Building after your selected Faculty (e.x. first all Faculty 'IM' instead of the Building Letter)
-  void sortSelectedFacultyRoomsFirst(List<Building> buildingList){
+  void sortSelectedFacultyRoomsFirst(List<Building> buildingList) {
     var config = Provider.of<Config>(context, listen: false);
     String selectedFaculty = config.getSelectedFaculty();
-      buildingList.sort((a, b) {
-        bool buildingOne = a.faculties.contains(selectedFaculty) ? true : false;
-        bool buildingTwo = b.faculties.contains(selectedFaculty) ? true : false;
-        // Compare if one of the instances contains the selectedFaculty
-        if (buildingOne && buildingTwo){
-          return -1;
-        } else if (buildingTwo == true){
-          return 1;
-        }
+    buildingList.sort((a, b) {
+      bool buildingOne = a.faculties.contains(selectedFaculty) ? true : false;
+      bool buildingTwo = b.faculties.contains(selectedFaculty) ? true : false;
+      // Compare if one of the instances contains the selectedFaculty
+      if (buildingOne && buildingTwo) {
         return -1;
-      });
+      } else if (buildingTwo == true) {
+        return 1;
+      }
+      return -1;
+    });
   }
 
   Future _refresh() async {
@@ -76,13 +78,14 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         title: Text("LERNRAUMSUCHE"),
         actions: <Widget>[
           IconButton(
-            icon: Icon(Icons.map),
-            onPressed: () => launch(campusPlanUrl)/*Navigator.pushNamed(
+              icon: Icon(Icons.map),
+              onPressed: () => launch(
+                  campusPlanUrl) /*Navigator.pushNamed(
               context,
               ShowPdfFromUrlScreen.routeName,
               arguments: PdfScreenArguments(title: "CAMPUSPLAN", pdfUrl: campusPlanUrl, errorMessage: "Ups, der Campusplan konnte nicht geladen werden. Bist du mit dem Internet verbunden?"),
             ),*/
-          )
+              )
         ],
         centerTitle: true,
       ),
@@ -97,8 +100,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
             this._equipmentFilter = state.metaData.equipments;
             this._roomTypeFilter = state.metaData.roomTypes;
             return _getLoadedContent();
-          }
-          else if (state is MetaDataLoadingError)
+          } else if (state is MetaDataLoadingError)
             return _getErrorContent();
           else
             return _getErrorContent();
@@ -112,10 +114,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       color: Theme.of(context).primaryColor,
       child: Column(
         children: <Widget>[
-          FreeRoomsFilter(
-            this._equipmentFilter,
-            this._roomTypeFilter
-          ), //get from here all filter infos, give filter var
+          FreeRoomsFilter(this._equipmentFilter, this._roomTypeFilter),
+          //get from here all filter infos, give filter var
           Expanded(
             child: _freeRoomsItemsListView(),
           ),
@@ -126,7 +126,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Widget _getLoadingContent() => Center(
-      child: Column(
+          child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),
@@ -137,39 +137,34 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
             style: TextStyle(fontSize: 20),
           ),
         ],
-      )
-  );
+      ));
 
   Widget _getErrorContent() {
     return new RefreshIndicator(
         child: SingleChildScrollView(
           physics: AlwaysScrollableScrollPhysics(),
-          child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Padding(
-                    padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
-                    child: Center(
-                      child: Text(
-                          'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                          textAlign: TextAlign.center
-                      ),
-                    ),
-                ),
-                CircleAvatar(
-                  radius: 28,
-                  backgroundColor: Color(int.parse("0xffcfd1d1")),
-                  child:IconButton(
-                    icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-                    tooltip: 'Refresh',
-                    onPressed: _refresh,
-                  ),
-                )
-              ]
-          ),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+              child: Center(
+                child: Text(
+                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                    textAlign: TextAlign.center),
+              ),
+            ),
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse("0xffcfd1d1")),
+              child: IconButton(
+                icon:
+                    Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                tooltip: 'Refresh',
+                onPressed: _refresh,
+              ),
+            )
+          ]),
         ),
-        onRefresh: _refresh
-    );
+        onRefresh: _refresh);
   }
 
   Widget _freeRoomsItemsListView() {
@@ -209,7 +204,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     return ListView.builder(
       primary: false,
       shrinkWrap: true,
-      itemCount: _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
+      itemCount:
+          _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
       itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
         _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
       ),
@@ -222,37 +218,34 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         "Ihr könnt die Lernraumsuche trotzdem schonmal ausprobieren, um euch einen Überblick zu verschaffen.";
 
     showDialog<bool>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text("Lernraumsuche zurzeit deaktiviert"),
-          content: Text(message),
-          actions: <Widget>[
-            TextButton(
-              child: Text(
-                'Zurück',
-                style: TextStyle(color: Theme.of(context).primaryColor),
-                semanticsLabel: "Zurück",
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text("Lernraumsuche zurzeit deaktiviert"),
+            content: Text(message),
+            actions: <Widget>[
+              TextButton(
                 child: Text(
-                  'Lernraumsuche testen',
+                  'Zurück',
                   style: TextStyle(color: Theme.of(context).primaryColor),
-                  semanticsLabel: "Lernraumsuche testen",
+                  semanticsLabel: "Zurück",
                 ),
                 onPressed: () {
                   Navigator.of(context).pop();
-                }
-            )
-          ],
-        );
-      }
-    );
-
+                  Navigator.of(context).pop();
+                },
+              ),
+              TextButton(
+                  child: Text(
+                    'Lernraumsuche testen',
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                    semanticsLabel: "Lernraumsuche testen",
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  })
+            ],
+          );
+        });
   }
 }

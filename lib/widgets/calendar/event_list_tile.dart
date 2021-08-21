@@ -9,27 +9,27 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class EventTile extends StatelessWidget {
-
   final Event event;
   final Color color;
   final bool roundedCorners;
   final double _listTileHeight = 68.0;
 
-  const EventTile({Key key, this.event, this.color, this.roundedCorners}) : super(key: key);
+  const EventTile({Key key, this.event, this.color, this.roundedCorners})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     NewsFeedBloc newsFeedBloc = BlocProvider.of<NewsFeedBloc>(context);
     NewsFeedState state = newsFeedBloc.state;
     Faculty faculty;
-    if(state is NewsFeedLoaded) {
-      for(Faculty f in state.faculties) {
-        if(event.categories.contains("Fakultät " + f.identifier)) {
+    if (state is NewsFeedLoaded) {
+      for (Faculty f in state.faculties) {
+        if (event.categories.contains("Fakultät " + f.identifier)) {
           faculty = f;
           break;
         }
-        if(f.identifier == "ARC") {
-          if(event.categories.contains("Fakultät A")) {
+        if (f.identifier == "ARC") {
+          if (event.categories.contains("Fakultät A")) {
             faculty = f;
             break;
           }
@@ -37,48 +37,59 @@ class EventTile extends StatelessWidget {
       }
     }
     return InkWell(
-      onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName, arguments: event),
-    child: Padding(padding: EdgeInsets.only(right: 5), child: Container(
-        decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(roundedCorners ? 8.0 : 0.0),
-              bottomRight: Radius.circular(roundedCorners ? 8.0 : 0.0),
-            )
-        ),
-        height: _listTileHeight,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 6.0, bottom: 4.0),
-              child: Container(
-                width: 5,
-                height: _listTileHeight,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4.0),
-                    color: faculty != null ? faculty.color : Colors.transparent
+        onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
+            arguments: event),
+        child: Padding(
+          padding: EdgeInsets.only(right: 5),
+          child: Container(
+            decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(roundedCorners ? 8.0 : 0.0),
+                  bottomRight: Radius.circular(roundedCorners ? 8.0 : 0.0),
+                )),
+            height: _listTileHeight,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 6.0, bottom: 4.0),
+                  child: Container(
+                    width: 5,
+                    height: _listTileHeight,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4.0),
+                        color: faculty != null
+                            ? faculty.color
+                            : Colors.transparent),
+                  ),
                 ),
-              ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 42.0, right: 8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          event.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.subtitle1,
+                        ),
+                        Text(
+                          DateHelper.getFormattedHourString(event),
+                          style: Theme.of(context).textTheme.bodyText2.copyWith(
+                              color: Theme.of(context).textTheme.caption.color),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              ],
             ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(left: 42.0, right: 8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(event.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.subtitle1,),
-                    Text(DateHelper.getFormattedHourString(event), style: Theme.of(context).textTheme.bodyText2.copyWith(color: Theme.of(context).textTheme.caption.color),),
-                  ],
-                ),
-              ),
-            )
-          ],
-        ),
-      ),
-    )
-    );
+          ),
+        ));
   }
 }

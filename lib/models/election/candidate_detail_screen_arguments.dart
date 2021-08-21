@@ -4,5 +4,6 @@ class CandidateDetailScreenArguments {
   final int candidateId;
   final bool isFavorite;
 
-  CandidateDetailScreenArguments({@required this.candidateId, @required this.isFavorite});
+  CandidateDetailScreenArguments(
+      {@required this.candidateId, @required this.isFavorite});
 }

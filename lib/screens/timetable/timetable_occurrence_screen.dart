@@ -19,16 +19,15 @@ import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
 import 'package:add_2_calendar/add_2_calendar.dart' as add2calendarsimple;
 import 'package:add_to_calendar/add_to_calendar.dart' as add2calendar;
 
-
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';
 
   @override
-  _TimetableOccurrenceScreenState createState() => _TimetableOccurrenceScreenState();
+  _TimetableOccurrenceScreenState createState() =>
+      _TimetableOccurrenceScreenState();
 }
 
 class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
-
   static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
   static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
@@ -52,20 +51,24 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   DateTime _newEndDate;
 
   void _getRouteArguments(BuildContext context) {
-    TimetableOccurrenceScreenArguments arguments = ModalRoute.of(context).settings.arguments;
+    TimetableOccurrenceScreenArguments arguments =
+        ModalRoute.of(context).settings.arguments;
     _timetableOccurrence = arguments.timetableOccurrence;
     _subject = arguments.subject;
-    _occurrence = _subject.occurrences.firstWhere((occ) =>
-        occ.timetableOccurrences.any((ttOcc) => ttOcc.id==_timetableOccurrence.id));
+    _occurrence = _subject.occurrences.firstWhere((occ) => occ
+        .timetableOccurrences
+        .any((ttOcc) => ttOcc.id == _timetableOccurrence.id));
     _professorController.text = _timetableOccurrence.professor;
-    _dateController.text = DateHelper.getFormattedDateSpan(_timetableOccurrence.startTime, _timetableOccurrence.endTime);
+    _dateController.text = DateHelper.getFormattedDateSpan(
+        _timetableOccurrence.startTime, _timetableOccurrence.endTime);
     _roomController.text = _timetableOccurrence.room;
     _eventNoteController.text = _timetableOccurrence.eventNote ?? "";
     _generalNoteController.text = _subject.generalNote ?? "";
   }
 
   String _getTitleText() {
-    return _timetableOccurrence.name + (_timetableOccurrence.exercise ? " Übung" : " Vorlesung");
+    return _timetableOccurrence.name +
+        (_timetableOccurrence.exercise ? " Übung" : " Vorlesung");
   }
 
   InputDecoration _getInputDecoration({bool multiline = false}) {
@@ -73,7 +76,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       errorMaxLines: 1,
       errorText: "Null",
       errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: multiline ? const EdgeInsets.only(left: 5.0, top: 0.0, bottom: 8.0) : const EdgeInsets.only(left: 5.0, top: 0.0),
+      contentPadding: multiline
+          ? const EdgeInsets.only(left: 5.0, top: 0.0, bottom: 8.0)
+          : const EdgeInsets.only(left: 5.0, top: 0.0),
       border: InputBorder.none,
       hintStyle: TextStyle(color: TEXT_COLOR),
     );
@@ -82,8 +87,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   BoxDecoration _getBoxDecoration() {
     return BoxDecoration(
         color: Colors.white,
-        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS))
-    );
+        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)));
   }
 
   void _deleteTimetableOccurrence() async {
@@ -94,31 +98,35 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             title: "Serienelement löschen",
             contentText: "Willst du das Serienelement wirklich löschen?",
             onDelete: () async {
-              if(_occurrence.reminder)
-                await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
-              _occurrence.timetableOccurrences.removeWhere((element) => element.id == _timetableOccurrence.id);
+              if (_occurrence.reminder)
+                await flutterLocalNotificationsPlugin
+                    .cancel(_timetableOccurrence.id.hashCode);
+              _occurrence.timetableOccurrences.removeWhere(
+                  (element) => element.id == _timetableOccurrence.id);
 
               await TimetableStore.instance.update(_subject);
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-              Navigator.of(context).popUntil(ModalRoute.withName(TimetableScreen.routeName));
+              Navigator.of(context)
+                  .popUntil(ModalRoute.withName(TimetableScreen.routeName));
             },
           );
-        }
-    );
+        });
   }
 
   void _editTimetableOccurrence() async {
     final result = await showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return EditOccurrenceDialog(subject: _subject,);
-        }
-    );
+          return EditOccurrenceDialog(
+            subject: _subject,
+          );
+        });
 
-    if(result != null) {
+    if (result != null) {
       setState(() {
         _professorController.text = _timetableOccurrence.professor;
-        _dateController.text = DateHelper.getFormattedDateSpan(_timetableOccurrence.startTime, _timetableOccurrence.endTime);
+        _dateController.text = DateHelper.getFormattedDateSpan(
+            _timetableOccurrence.startTime, _timetableOccurrence.endTime);
         _roomController.text = _timetableOccurrence.room;
         _eventNoteController.text = _timetableOccurrence.eventNote ?? "";
         _generalNoteController.text = _subject.generalNote ?? "";
@@ -131,25 +139,34 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     final result = await showDialog<List<DateTime>>(
         context: context,
         builder: (BuildContext ctx) {
-          return EditOccurrenceDateDialog(_timetableOccurrence.startTime, _timetableOccurrence.endTime);
-        }
-    );
+          return EditOccurrenceDateDialog(
+              _timetableOccurrence.startTime, _timetableOccurrence.endTime);
+        });
 
-    if(result != null) {
-      if(result.length >= 2) {
+    if (result != null) {
+      if (result.length >= 2) {
         _newStartDate = result[0];
         _newEndDate = result[1];
-        _dateController.text = DateHelper.getFormattedDateSpan(_newStartDate, _newEndDate);
+        _dateController.text =
+            DateHelper.getFormattedDateSpan(_newStartDate, _newEndDate);
       }
     }
   }
 
   void _exportTimetableOccurrence() {
     String exerciseOrLecture;
-    _timetableOccurrence.exercise ? exerciseOrLecture = "Übung" : exerciseOrLecture = "Vorlesung";
+    _timetableOccurrence.exercise
+        ? exerciseOrLecture = "Übung"
+        : exerciseOrLecture = "Vorlesung";
     add2calendarsimple.Add2Calendar.addEvent2Cal(add2calendarsimple.Event(
       title: _timetableOccurrence.shortName,
-      description: _timetableOccurrence.name + "\n\n" + exerciseOrLecture + "\n\n" + _timetableOccurrence.eventNote + "\n\n" + _subject.generalNote,
+      description: _timetableOccurrence.name +
+          "\n\n" +
+          exerciseOrLecture +
+          "\n\n" +
+          _timetableOccurrence.eventNote +
+          "\n\n" +
+          _subject.generalNote,
       location: _timetableOccurrence.room,
       startDate: _timetableOccurrence.startTime,
       endDate: _timetableOccurrence.endTime,
@@ -162,19 +179,19 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     int frequency;
     add2calendar.FrequencyType type;
     String exerciseOrLecture;
-    _timetableOccurrence.exercise ? exerciseOrLecture = "Übung" : exerciseOrLecture = "Vorlesung";
+    _timetableOccurrence.exercise
+        ? exerciseOrLecture = "Übung"
+        : exerciseOrLecture = "Vorlesung";
 
     _subject.occurrences.forEach((element) {
       rep = element.repetition;
       if ("Repetition.weekly" == rep.toString()) {
         type = add2calendar.FrequencyType.WEEKLY;
         frequency = 1;
-      }
-      else if ("Repetition.twoWeekly" == rep.toString()) {
+      } else if ("Repetition.twoWeekly" == rep.toString()) {
         type = add2calendar.FrequencyType.WEEKLY;
         frequency = 2;
-      }
-      else if ("Repetition.monthly" == rep.toString()) {
+      } else if ("Repetition.monthly" == rep.toString()) {
         type = add2calendar.FrequencyType.MONTHLY;
         frequency = 1;
       }
@@ -184,7 +201,13 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         startTime: _timetableOccurrence.startTime,
         endTime: _timetableOccurrence.endTime,
         location: _timetableOccurrence.room,
-        description: _timetableOccurrence.name + "\n\n" + exerciseOrLecture + "\n\n" + _timetableOccurrence.eventNote + "\n\n" + _subject.generalNote,
+        description: _timetableOccurrence.name +
+            "\n\n" +
+            exerciseOrLecture +
+            "\n\n" +
+            _timetableOccurrence.eventNote +
+            "\n\n" +
+            _subject.generalNote,
         isAllDay: false,
         frequency: frequency,
         frequencyType: type,
@@ -195,7 +218,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   void _saveTimetableOccurrence() async {
     setState(() {
       _timetableOccurrence.professor = _professorController.text;
-      if(_newStartDate != null && _newEndDate != null) {
+      if (_newStartDate != null && _newEndDate != null) {
         _timetableOccurrence.startTime = _newStartDate;
         _timetableOccurrence.endTime = _newEndDate;
       }
@@ -205,9 +228,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       _editMode = false;
     });
     await TimetableStore.instance.update(_subject);
-    if(_occurrence.reminder){
-      await flutterLocalNotificationsPlugin.cancel(_timetableOccurrence.id.hashCode);
-      await scheduleTimetableOccurrenceNotification(_subject, _timetableOccurrence);
+    if (_occurrence.reminder) {
+      await flutterLocalNotificationsPlugin
+          .cancel(_timetableOccurrence.id.hashCode);
+      await scheduleTimetableOccurrenceNotification(
+          _subject, _timetableOccurrence);
     }
     BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
   }
@@ -219,7 +244,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   Future<bool> _onPopped() async {
-    if(_editMode) {
+    if (_editMode) {
       setState(() {
         _editMode = false;
       });
@@ -231,7 +256,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if(_timetableOccurrence == null && _subject == null)
+    if (_timetableOccurrence == null && _subject == null)
       _getRouteArguments(context);
 
     return Scaffold(
@@ -277,8 +302,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                   blurRadius: 2,
                   spreadRadius: 2,
                 )
-              ]
-          ),
+              ]),
           child: Padding(
             padding: const EdgeInsets.only(top: 44.0),
             child: Column(
@@ -288,13 +312,20 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                   height: 6.0,
                   color: DARKER_COLOR,
                 ),
-                _getBasicInfoTile(Icons.person, _timetableOccurrence.professor, DARKER_COLOR, _professorController),
+                _getBasicInfoTile(Icons.person, _timetableOccurrence.professor,
+                    DARKER_COLOR, _professorController),
                 InkWell(
                     onTap: _editMode ? _editTimetableOccurrenceDate : null,
                     child: IgnorePointer(
-                        child: _getBasicInfoTile(Icons.access_time, DateHelper.getFormattedDateSpan(_timetableOccurrence.startTime, _timetableOccurrence.endTime), LIGHTER_COLOR, _dateController))
-                ),
-                _getBasicInfoTile(Icons.location_on, _timetableOccurrence.room, DARKER_COLOR, _roomController),
+                        child: _getBasicInfoTile(
+                            Icons.access_time,
+                            DateHelper.getFormattedDateSpan(
+                                _timetableOccurrence.startTime,
+                                _timetableOccurrence.endTime),
+                            LIGHTER_COLOR,
+                            _dateController))),
+                _getBasicInfoTile(Icons.location_on, _timetableOccurrence.room,
+                    DARKER_COLOR, _roomController),
                 _getTimetableOccurrenceNote(),
                 _getGeneralNote(),
               ],
@@ -311,8 +342,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       height: 50,
       decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
-          borderRadius: const BorderRadius.all(Radius.circular(8))
-      ),
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -328,35 +358,30 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       width: COLOR_CONTAINER_WIDTH,
       decoration: BoxDecoration(
           border: Border.all(
-              color: _subject.color,
-              width: 5.0,
-              style: BorderStyle.solid
-          ),
+              color: _subject.color, width: 5.0, style: BorderStyle.solid),
           borderRadius: BorderRadius.horizontal(
             left: Radius.circular(8.0),
           ),
-          color: _subject.color
-      ),
+          color: _subject.color),
     );
   }
 
   Widget _getTitle() {
     return Expanded(
         child: AutoSizeText(
-          _getTitleText(),
-          style: TextStyle(
-              color: Colors.white,
-              fontSize: 18.0,
-              letterSpacing: 1.2,
-              fontWeight: FontWeight.w500
-          ),
-          maxLines: 2,
-          textAlign: TextAlign.center,
-        )
-    );
+      _getTitleText(),
+      style: TextStyle(
+          color: Colors.white,
+          fontSize: 18.0,
+          letterSpacing: 1.2,
+          fontWeight: FontWeight.w500),
+      maxLines: 2,
+      textAlign: TextAlign.center,
+    ));
   }
 
-  Widget _getBasicInfoTile(IconData icon, String text, Color color, TextEditingController controller) {
+  Widget _getBasicInfoTile(IconData icon, String text, Color color,
+      TextEditingController controller) {
     return Container(
       height: BASIC_INFO_TILE_HEIGHT,
       color: color,
@@ -369,13 +394,18 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           ),
           _editMode
               ? _getEditMode(controller: controller)
-              : Expanded(child: Text(text, style: TextStyle(fontSize: FONT_SIZE),))
+              : Expanded(
+                  child: Text(
+                  text,
+                  style: TextStyle(fontSize: FONT_SIZE),
+                ))
         ],
       ),
     );
   }
 
-  Widget _getEditMode({bool multiline = false, TextEditingController controller}) {
+  Widget _getEditMode(
+      {bool multiline = false, TextEditingController controller}) {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.only(right: 8.0),
@@ -385,14 +415,14 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           children: [
             Container(
               constraints: BoxConstraints(
-                minHeight: TEXT_FIELD_HEIGHT,
-                maxHeight: multiline ? double.infinity : TEXT_FIELD_HEIGHT
-              ),
+                  minHeight: TEXT_FIELD_HEIGHT,
+                  maxHeight: multiline ? double.infinity : TEXT_FIELD_HEIGHT),
               decoration: _getBoxDecoration(),
               child: TextFormField(
                 maxLengthEnforced: multiline ? true : false,
                 maxLines: multiline ? null : 1,
-                keyboardType: multiline ? TextInputType.multiline : TextInputType.text,
+                keyboardType:
+                    multiline ? TextInputType.multiline : TextInputType.text,
                 controller: controller,
                 decoration: _getInputDecoration(multiline: multiline),
               ),
@@ -405,40 +435,48 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   Widget _getTimetableOccurrenceNote() {
     String text = _timetableOccurrence.eventNote;
-    if(_timetableOccurrence.eventNote == "" || _timetableOccurrence.eventNote == null)
-      text = "Hier kannst du eine Einzelnotiz für diese Veranstaltung hinzufügen.";
-    bool subjectHasNote = _subject.generalNote != null && _subject.generalNote != "";
+    if (_timetableOccurrence.eventNote == "" ||
+        _timetableOccurrence.eventNote == null)
+      text =
+          "Hier kannst du eine Einzelnotiz für diese Veranstaltung hinzufügen.";
+    bool subjectHasNote =
+        _subject.generalNote != null && _subject.generalNote != "";
     return Container(
       decoration: BoxDecoration(
-        borderRadius: subjectHasNote ? BorderRadius.circular(0.0) : const BorderRadius.vertical(bottom: Radius.circular(8.0)),
+        borderRadius: subjectHasNote
+            ? BorderRadius.circular(0.0)
+            : const BorderRadius.vertical(bottom: Radius.circular(8.0)),
         color: LIGHTER_COLOR,
       ),
-      constraints: BoxConstraints(
-          minHeight: BASIC_INFO_TILE_HEIGHT
-      ),
+      constraints: BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.only(left: 8.0, right: _editMode ? 4.0 : 8.0, top: _editMode ? 6.0 : 0.0),
+              padding: EdgeInsets.only(
+                  left: 8.0,
+                  right: _editMode ? 4.0 : 8.0,
+                  top: _editMode ? 6.0 : 0.0),
               child: Icon(Icons.info, color: Theme.of(context).primaryColor),
             ),
             _editMode
-                ? _getEditMode(controller: _eventNoteController, multiline: true)
+                ? _getEditMode(
+                    controller: _eventNoteController, multiline: true)
                 : Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6.0, top: 2.0),
-                    child: Text(text, style: TextStyle(fontSize: FONT_SIZE)),
-                  ),
-                ],
-              ),
-            )
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(right: 6.0, top: 2.0),
+                          child:
+                              Text(text, style: TextStyle(fontSize: FONT_SIZE)),
+                        ),
+                      ],
+                    ),
+                  )
           ],
         ),
       ),
@@ -446,38 +484,44 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   Widget _getGeneralNote() {
-    if(_subject.generalNote != null && _subject.generalNote != "")
+    if (_subject.generalNote != null && _subject.generalNote != "")
       return Container(
         decoration: BoxDecoration(
-          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8.0)),
+          borderRadius:
+              const BorderRadius.vertical(bottom: Radius.circular(8.0)),
           color: DARKER_COLOR,
         ),
-        constraints: BoxConstraints(
-          minHeight: BASIC_INFO_TILE_HEIGHT
-        ),
+        constraints: BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: EdgeInsets.only(left: 8.0, right: _editMode ? 4.0 : 8.0, top: _editMode ? 6.0 : 0.0),
-                child: Icon(Icons.comment, color: Theme.of(context).primaryColor),
+                padding: EdgeInsets.only(
+                    left: 8.0,
+                    right: _editMode ? 4.0 : 8.0,
+                    top: _editMode ? 6.0 : 0.0),
+                child:
+                    Icon(Icons.comment, color: Theme.of(context).primaryColor),
               ),
               _editMode
-                  ? _getEditMode(controller: _generalNoteController, multiline: true)
+                  ? _getEditMode(
+                      controller: _generalNoteController, multiline: true)
                   : Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6.0, top: 2.0),
-                      child: Text(_subject.generalNote, style: TextStyle(fontSize: FONT_SIZE)),
-                    ),
-                  ],
-                ),
-              )
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding:
+                                const EdgeInsets.only(right: 6.0, top: 2.0),
+                            child: Text(_subject.generalNote,
+                                style: TextStyle(fontSize: FONT_SIZE)),
+                          ),
+                        ],
+                      ),
+                    )
             ],
           ),
         ),
@@ -506,12 +550,15 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         width: BUTTON_DIAMETER,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
-            color: LIGHTER_COLOR
-        ),
+            color: LIGHTER_COLOR),
         child: IconButton(
-          onPressed: ("Repetition.once" ==_subject.occurrences[0].repetition.toString()) ? _exportTimetableOccurrence : _exportRecurringTimetableOccurrence,
+          onPressed: ("Repetition.once" ==
+                  _subject.occurrences[0].repetition.toString())
+              ? _exportTimetableOccurrence
+              : _exportRecurringTimetableOccurrence,
           color: LIGHTER_COLOR,
-          icon: Icon(Icons.download_rounded, color: Theme.of(context).primaryColor),
+          icon: Icon(Icons.download_rounded,
+              color: Theme.of(context).primaryColor),
           tooltip: "Ereignis exportieren",
         ),
       ),
@@ -526,12 +573,15 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         width: BUTTON_DIAMETER,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
-            color: LIGHTER_COLOR
-        ),
+            color: LIGHTER_COLOR),
         child: IconButton(
-          onPressed: _editMode ? _saveTimetableOccurrence : _deleteTimetableOccurrence,
+          onPressed:
+              _editMode ? _saveTimetableOccurrence : _deleteTimetableOccurrence,
           color: LIGHTER_COLOR,
-          icon: Icon(_editMode ? Icons.check : Icons.delete, color: Theme.of(context).primaryColor,),
+          icon: Icon(
+            _editMode ? Icons.check : Icons.delete,
+            color: Theme.of(context).primaryColor,
+          ),
           tooltip: "Serienelement löschen",
         ),
       ),
@@ -544,12 +594,12 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       width: BUTTON_DIAMETER,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
-          color: LIGHTER_COLOR
-      ),
+          color: LIGHTER_COLOR),
       child: IconButton(
         onPressed: _editMode ? _cancelEditation : _editTimetableOccurrence,
         color: LIGHTER_COLOR,
-        icon: Icon(_editMode ? Icons.clear : Icons.edit, color: Theme.of(context).primaryColor),
+        icon: Icon(_editMode ? Icons.clear : Icons.edit,
+            color: Theme.of(context).primaryColor),
         tooltip: "Fach bearbeiten",
       ),
     );

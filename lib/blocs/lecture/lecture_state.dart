@@ -16,8 +16,7 @@ class LectureLoaded extends LectureState {
   LectureLoaded(this.lectures);
 
   @override
-  String toString() =>
-      'LectureLoaded { Lectures: ${lectures.toString()}} ';
+  String toString() => 'LectureLoaded { Lectures: ${lectures.toString()}} ';
 }
 
 class LectureLoading extends LectureState {

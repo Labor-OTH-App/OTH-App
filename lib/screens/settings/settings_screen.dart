@@ -5,11 +5,11 @@ import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
 import 'package:provider/provider.dart';
 
-
 class SettingsScreen extends StatelessWidget {
   static const routeName = "/settings-screen";
 
-  Widget _buildSettingsEntry(String title, Color textColor, Color backgroundColor, Function onPressed) {
+  Widget _buildSettingsEntry(String title, Color textColor,
+      Color backgroundColor, Function onPressed) {
     return Container(
       child: Semantics(
         label: title,
@@ -48,14 +48,30 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                SizedBox(height: 5,),
-                _buildSettingsEntry("Fakultätsauswahl", textColor, boxColor,  () => showDialog(context: context, builder: (context) { return FacultySelectionDialog(); })),
-                SizedBox(height: 10,),
-                _buildSettingsEntry("Benachrichtigungen", textColor, boxColor, () => Navigator.of(context).pushNamed(NotificationsScreen.routeName)),
+                SizedBox(
+                  height: 5,
+                ),
+                _buildSettingsEntry(
+                    "Fakultätsauswahl",
+                    textColor,
+                    boxColor,
+                    () => showDialog(
+                        context: context,
+                        builder: (context) {
+                          return FacultySelectionDialog();
+                        })),
+                SizedBox(
+                  height: 10,
+                ),
+                _buildSettingsEntry(
+                    "Benachrichtigungen",
+                    textColor,
+                    boxColor,
+                    () => Navigator.of(context)
+                        .pushNamed(NotificationsScreen.routeName)),
               ],
             ),
           ),
-        )
-    );
+        ));
   }
 }

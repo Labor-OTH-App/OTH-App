@@ -1,12 +1,12 @@
 class APIConfig {
-
   ///
   /// Base API Url and Version Path
   ///
   static const ApiMode API_MODE = ApiMode.Stg;
 
   static const String PROD_API_URL = "https://im-vm-031.oth-regensburg.de";
-  static const String STG_API_URL = "https://im-vm-031-staging.hs-regensburg.de";
+  static const String STG_API_URL =
+      "https://im-vm-031-staging.hs-regensburg.de";
 
   static const String API_VERSION_PATH = "/v1";
 
@@ -54,15 +54,13 @@ class APIConfig {
   ///
   /// URL for bus connection plan
   ///
-  static const String BUS_CONNECTION_API = "https://www.bayern-fahrplan.de/xhr_departures_monitor?limit=40&zope_command=dm_next&nameInfo_dm=";
-
+  static const String BUS_CONNECTION_API = "https://www.bayern-fahrplan.de/xhr_departures_monitor?limit=50&zope_command=dm_next&nameInfo_dm=";
+  static const String BUS_CONNECTION_LINE_API = "https://www.bayern-fahrplan.de/xhr_stopseq_leg?";
   ///
   /// URL for election
   ///
   static const String ELECTION_INFO_API = "/election";
   static const String ELECTION_CANDIDATES_API = "/candidates";
-
-
 }
 
 enum ApiMode {

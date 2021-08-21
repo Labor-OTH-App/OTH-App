@@ -6,15 +6,31 @@ class Calendar extends StatefulWidget {
   final ScrollToOffsetCallback scrollToOffset;
   final Function(DateTime) selectedDateCallback;
 
-  Calendar({Key key, @required this.scrollToOffset, @required this.selectedDateCallback}) : super(key: key);
+  Calendar(
+      {Key key,
+      @required this.scrollToOffset,
+      @required this.selectedDateCallback})
+      : super(key: key);
 
   @override
   _CalendarState createState() => _CalendarState();
 }
 
 class _CalendarState extends State<Calendar> {
-
-  final _months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  final _months = [
+    'Januar',
+    'Februar',
+    'März',
+    'April',
+    'Mai',
+    'Juni',
+    'Juli',
+    'August',
+    'September',
+    'Oktober',
+    'November',
+    'Dezember'
+  ];
   final _calendarDayColor = Color.fromRGBO(196, 196, 196, 1);
   final _calendarTodaySelectedDayColor = Color.fromRGBO(80, 80, 80, 1);
 
@@ -60,7 +76,7 @@ class _CalendarState extends State<Calendar> {
   Future<void> _loadCalendarVisibleState() async {
     final prefs = await SharedPreferences.getInstance();
     bool loadedState = prefs.getBool('calendarExpanded');
-    if(loadedState != null && await _checkCalendarDemoDisabled())
+    if (loadedState != null && await _checkCalendarDemoDisabled())
       setState(() {
         _calendarVisible = loadedState;
       });
@@ -81,18 +97,30 @@ class _CalendarState extends State<Calendar> {
 
   Widget _buildCalendarTitleArrow(IconData arrow, String tooltip) {
     return IconButton(
-      icon: Icon(arrow, color: Colors.white,),
+      icon: Icon(
+        arrow,
+        color: Colors.white,
+      ),
       iconSize: 18.0,
       tooltip: tooltip,
       color: Theme.of(context).primaryColor,
       onPressed: () {
         // get new date depending on the direction
-        DateTime newDate =
-        arrow == Icons.arrow_back_ios ?
-        DateTime(_selectedDate.month == 1 ? _selectedDate.year - 1 : _selectedDate.year,
-            _selectedDate.month == 1 ? 12 : _selectedDate.month - 1, 1, 12) :
-        DateTime(_selectedDate.month == 12 ? _selectedDate.year + 1 : _selectedDate.year,
-            _selectedDate.month == 12 ? 1 : _selectedDate.month + 1, 1, 12);
+        DateTime newDate = arrow == Icons.arrow_back_ios
+            ? DateTime(
+                _selectedDate.month == 1
+                    ? _selectedDate.year - 1
+                    : _selectedDate.year,
+                _selectedDate.month == 1 ? 12 : _selectedDate.month - 1,
+                1,
+                12)
+            : DateTime(
+                _selectedDate.month == 12
+                    ? _selectedDate.year + 1
+                    : _selectedDate.year,
+                _selectedDate.month == 12 ? 1 : _selectedDate.month + 1,
+                1,
+                12);
 
         _calendarController.setSelectedDay(newDate);
         widget.selectedDateCallback(newDate);
@@ -109,8 +137,7 @@ class _CalendarState extends State<Calendar> {
               color: Colors.white,
               letterSpacing: 1.5,
               fontSize: 16,
-              fontWeight: FontWeight.normal
-          ),
+              fontWeight: FontWeight.normal),
         ),
         onPressed: () {
           setState(() {
@@ -129,21 +156,23 @@ class _CalendarState extends State<Calendar> {
         height: 48,
         decoration: BoxDecoration(
             color: Theme.of(context).primaryColor,
-            borderRadius: const BorderRadius.all(Radius.circular(8))
-        ),
+            borderRadius: const BorderRadius.all(Radius.circular(8))),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            _buildCalendarTitleArrow(Icons.arrow_back_ios, "Einen Monat zurück"),
+            _buildCalendarTitleArrow(
+                Icons.arrow_back_ios, "Einen Monat zurück"),
             _buildCalendarTitleText(),
-            _buildCalendarTitleArrow(Icons.arrow_forward_ios, "Einen Monat vorwärts"),
+            _buildCalendarTitleArrow(
+                Icons.arrow_forward_ios, "Einen Monat vorwärts"),
           ],
         ),
       ),
     );
   }
 
-  void _handleHorizontalSwipeInCalendar(DateTime first, DateTime last, CalendarFormat format) {
+  void _handleHorizontalSwipeInCalendar(
+      DateTime first, DateTime last, CalendarFormat format) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
     widget.selectedDateCallback(_selectedDate);
     // update selected day of calendar to the first of the month
@@ -156,30 +185,36 @@ class _CalendarState extends State<Calendar> {
     widget.scrollToOffset(0.0);
   }
 
-  Widget _buildCalendarWeekdayText(BuildContext context, String day, Color color) {
+  Widget _buildCalendarWeekdayText(
+      BuildContext context, String day, Color color) {
     return Center(
-        child: Text(day, style: TextStyle(color: color, fontWeight: FontWeight.w500),)
-    );
+        child: Text(
+      day,
+      style: TextStyle(color: color, fontWeight: FontWeight.w500),
+    ));
   }
 
-  Widget _buildCalendarDayCircle(int day, Color color, bool border){
+  Widget _buildCalendarDayCircle(int day, Color color, bool border) {
     return Padding(
       padding: EdgeInsets.all(border ? 3.5 : 4.0),
       child: Container(
         decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.circular(30),
-            border: border ? Border.all(
-                color: _calendarTodaySelectedDayColor,
-                width: 2.0
-            ) : const Border()
-        ),
+            border: border
+                ? Border.all(color: _calendarTodaySelectedDayColor, width: 2.0)
+                : const Border()),
         child: Align(
             alignment: Alignment.center,
-            child: Text(day.toString(),
+            child: Text(
+              day.toString(),
               semanticsLabel: "Tag " + day.toString(),
-              style: TextStyle(fontSize: 14, color: color == _calendarTodaySelectedDayColor ? Colors.white : Colors.black),)
-        ),
+              style: TextStyle(
+                  fontSize: 14,
+                  color: color == _calendarTodaySelectedDayColor
+                      ? Colors.white
+                      : Colors.black),
+            )),
       ),
     );
   }
@@ -194,7 +229,9 @@ class _CalendarState extends State<Calendar> {
 
   Widget _buildCalendar() {
     return AnimatedCrossFade(
-      crossFadeState: _calendarVisible ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+      crossFadeState: _calendarVisible
+          ? CrossFadeState.showSecond
+          : CrossFadeState.showFirst,
       duration: Duration(milliseconds: 300),
       firstChild: Container(),
       secondChild: Card(
@@ -215,13 +252,20 @@ class _CalendarState extends State<Calendar> {
             onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
             calendarController: _calendarController,
             initialSelectedDay: _selectedDate,
-            onDaySelected: (DateTime date, List<dynamic> list, List<dynamic> list2) => _onDaySelected(date),
+            onDaySelected:
+                (DateTime date, List<dynamic> list, List<dynamic> list2) =>
+                    _onDaySelected(date),
             builders: CalendarBuilders(
-              dayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarDayColor, false),
-              selectedDayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarTodaySelectedDayColor, true),
-              todayDayBuilder: (context, date, _) => _buildCalendarDayCircle(date.day, _calendarDayColor, true),
-              dowWeekendBuilder: (context, day) => _buildCalendarWeekdayText(context, day, _calendarTodaySelectedDayColor),
-              dowWeekdayBuilder: (context, day) => _buildCalendarWeekdayText(context, day, Theme.of(context).primaryColor),
+              dayBuilder: (context, date, _) =>
+                  _buildCalendarDayCircle(date.day, _calendarDayColor, false),
+              selectedDayBuilder: (context, date, _) => _buildCalendarDayCircle(
+                  date.day, _calendarTodaySelectedDayColor, true),
+              todayDayBuilder: (context, date, _) =>
+                  _buildCalendarDayCircle(date.day, _calendarDayColor, true),
+              dowWeekendBuilder: (context, day) => _buildCalendarWeekdayText(
+                  context, day, _calendarTodaySelectedDayColor),
+              dowWeekdayBuilder: (context, day) => _buildCalendarWeekdayText(
+                  context, day, Theme.of(context).primaryColor),
               markersBuilder: (context, date, events, holidays) {
                 return [];
               },

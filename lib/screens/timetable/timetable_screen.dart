@@ -7,6 +7,7 @@ import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
+import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 import 'package:oth_app/models/meta/holiday.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
@@ -28,11 +29,39 @@ class TimetableScreen extends StatefulWidget {
 }
 
 class _TimetableScreenState extends State<TimetableScreen> {
-
   static const DAYS = ["M", "D", "M", "D", "F", "S"];
-  static const MONTHS = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
-  static const START_TIMES = ["8:15", "10:00", "11:45", "13:45", "15:30", "17:15", "19:00"];
-  static const END_TIMES = ["9:45", "11:30","13:30", "15:15", "17:00", "18:45", "20:30"];
+  static const MONTHS = [
+    'JANUAR',
+    'FEBRUAR',
+    'MÄRZ',
+    'APRIL',
+    'MAI',
+    'JUNI',
+    'JULI',
+    'AUGUST',
+    'SEPTEMBER',
+    'OKTOBER',
+    'NOVEMBER',
+    'DEZEMBER'
+  ];
+  static const START_TIMES = [
+    "8:15",
+    "10:00",
+    "11:45",
+    "13:45",
+    "15:30",
+    "17:15",
+    "19:00"
+  ];
+  static const END_TIMES = [
+    "9:45",
+    "11:30",
+    "13:30",
+    "15:15",
+    "17:00",
+    "18:45",
+    "20:30"
+  ];
   static const LECTURE_DURATION = Duration(hours: 1, minutes: 30);
   static const LONG_LECTURE_DURATION = Duration(hours: 1, minutes: 45);
   static const TIME_SLOT_HEIGHT = 80.0;
@@ -78,28 +107,48 @@ class _TimetableScreenState extends State<TimetableScreen> {
     DateTime now = DateTime.now();
     _today = DateTime(now.year, now.month, now.day, 0, 0);
     int weekday = _today.weekday;
-    if(weekday == 1) {
+    if (weekday == 1) {
       _startDateOfWeek = _today;
-    } else if(weekday == 7) {
+    } else if (weekday == 7) {
       _startDateOfWeek = _today.add(Duration(days: 1));
     } else {
       _startDateOfWeek = _today.subtract(Duration(days: weekday - 1));
     }
-    _lectureStartDates = List.generate(7, (index) => DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 8, 15).add(Duration(hours: index * 1, minutes: index * 45)));
-    _lectureEndDates = List.generate(7, (index) => DateTime(_startDateOfWeek.year, _startDateOfWeek.month, _startDateOfWeek.day, 9, 45).add(Duration(hours: index * 1, minutes: index * 45)));
+    _lectureStartDates = List.generate(
+        7,
+        (index) => DateTime(_startDateOfWeek.year, _startDateOfWeek.month,
+                _startDateOfWeek.day, 8, 15)
+            .add(Duration(hours: index * 1, minutes: index * 45)));
+    _lectureEndDates = List.generate(
+        7,
+        (index) => DateTime(_startDateOfWeek.year, _startDateOfWeek.month,
+                _startDateOfWeek.day, 9, 45)
+            .add(Duration(hours: index * 1, minutes: index * 45)));
     // In order to account for the long time slot at starting time 11:45, 15 minutes need to be added to all subsequent date times
-    _lectureStartDates = _lectureStartDates.asMap().map((index, value) => index >= 3 ? MapEntry(index, value.add(Duration(minutes: 15))) : MapEntry(index, value)).values.toList();
-    _lectureEndDates = _lectureEndDates.asMap().map((index, value) => index >= 2 ? MapEntry(index, value.add(Duration(minutes: 15))) : MapEntry(index, value)).values.toList();
+    _lectureStartDates = _lectureStartDates
+        .asMap()
+        .map((index, value) => index >= 3
+            ? MapEntry(index, value.add(Duration(minutes: 15)))
+            : MapEntry(index, value))
+        .values
+        .toList();
+    _lectureEndDates = _lectureEndDates
+        .asMap()
+        .map((index, value) => index >= 2
+            ? MapEntry(index, value.add(Duration(minutes: 15)))
+            : MapEntry(index, value))
+        .values
+        .toList();
   }
 
   void _setHolidays() {
     MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
-    if(state is MetaDataLoaded) {
-      for(Holiday holiday in state.metaData.holidays) {
+    if (state is MetaDataLoaded) {
+      for (Holiday holiday in state.metaData.holidays) {
         if (state.metaData.holidays.any((h) {
           return holiday.start.compareTo(h.start) >= 0 &&
-              holiday.end.compareTo(h.end) <= 0
-              && !(holiday.start.isAtSameMomentAs(h.start) &&
+              holiday.end.compareTo(h.end) <= 0 &&
+              !(holiday.start.isAtSameMomentAs(h.start) &&
                   holiday.end.isAtSameMomentAs(h.end));
         }))
           continue;
@@ -109,34 +158,35 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
   }
 
-  DateTime _calculateTimeSlotStart(int weekday, int timeSlot){
+  DateTime _calculateTimeSlotStart(int weekday, int timeSlot) {
     int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(":").first));
     int timeSlotStartMinute = int.parse((START_TIMES[timeSlot].split(":").last));
-    return _startDateOfWeek.add(Duration(days: weekday))
+    return changeDaysSecure(_startDateOfWeek,weekday)
         .add(Duration(hours: timeSlotStartHour))
         .add(Duration(minutes: timeSlotStartMinute));
   }
 
   void _openAddingSubjectScreen({DateTime timeSlotStartDate}) {
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
-        arguments: AddSubjectScreenArguments(timeSlotStartDate: timeSlotStartDate));
+        arguments:
+            AddSubjectScreenArguments(timeSlotStartDate: timeSlotStartDate));
   }
 
-  void _openSubjectOverviewScreen(){
+  void _openSubjectOverviewScreen() {
     Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
   }
 
   // When using arrow buttons to change page, set variable state because
   // _pageViewController.previousPage triggers the _onPageChanged function
   // so the page jumps 2 weeks
-  void setUsedPrevNextCalenderButton(bool used){
+  void setUsedPrevNextCalenderButton(bool used) {
     setState(() {
       _usedPrevNextButton = used;
     });
   }
 
   void _setCurrentMonthText() {
-    if(_currentMonth != MONTHS[_startDateOfWeek.month - 1]) {
+    if (_currentMonth != MONTHS[_startDateOfWeek.month - 1]) {
       setState(() {
         _currentMonth = MONTHS[_startDateOfWeek.month - 1];
       });
@@ -145,13 +195,13 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _setNextStartWeek() {
     setState(() {
-      _startDateOfWeek = _startDateOfWeek.add(Duration(days: 7));
+      _startDateOfWeek = changeDaysSecure(_startDateOfWeek, 7);
     });
   }
 
   void _setPreviousStartWeek() {
     setState(() {
-      _startDateOfWeek = _startDateOfWeek.subtract(Duration(days: 7));
+      _startDateOfWeek = changeDaysSecure(_startDateOfWeek, -7);
     });
   }
 
@@ -192,14 +242,18 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return index % 2 == 0 ? DARKER_COLOR : LIGHTER_COLOR;
   }
 
-  void _openTimetableOccurrenceScreen(Subject subject, TimetableOccurrence timetableOccurrence) async {
+  void _openTimetableOccurrenceScreen(
+      Subject subject, TimetableOccurrence timetableOccurrence) async {
     Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
-        arguments: TimetableOccurrenceScreenArguments(subject, timetableOccurrence));
+        arguments:
+            TimetableOccurrenceScreenArguments(subject, timetableOccurrence));
   }
 
   bool _isLongSlot(int currentLectureIndex) {
-    int startHour = int.parse((START_TIMES[currentLectureIndex].split(":").first));
-    int startMinute = int.parse((START_TIMES[currentLectureIndex].split(":").last));
+    int startHour =
+        int.parse((START_TIMES[currentLectureIndex].split(":").first));
+    int startMinute =
+        int.parse((START_TIMES[currentLectureIndex].split(":").last));
 
     if (startHour == 11 && startMinute == 45) {
       return true;
@@ -207,32 +261,52 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return false;
   }
 
-  List<double> _calculateHeights(int currentLectureIndex, TimetableOccurrence timetableOccurrence ) {
-    int startHour = int.parse((START_TIMES[currentLectureIndex].split(":").first));
-    int startMinute = int.parse((START_TIMES[currentLectureIndex].split(":").last));
+  List<double> _calculateHeights(
+      int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
+    int startHour =
+        int.parse((START_TIMES[currentLectureIndex].split(":").first));
+    int startMinute =
+        int.parse((START_TIMES[currentLectureIndex].split(":").last));
 
     if (_isLongSlot(currentLectureIndex)) {
-      return _calculateHeightsForLongSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
+      return _calculateHeightsForLongSlot(
+          currentLectureIndex, timetableOccurrence, startHour, startMinute);
     }
-    return _calculateHeightsForNormalSlot(currentLectureIndex, timetableOccurrence, startHour, startMinute);
+    return _calculateHeightsForNormalSlot(
+        currentLectureIndex, timetableOccurrence, startHour, startMinute);
   }
 
-  List<double> _calculateHeightsForNormalSlot(int currentLectureIndex, TimetableOccurrence timetableOccurrence, int startHour, int startMinute ) {
+  List<double> _calculateHeightsForNormalSlot(int currentLectureIndex,
+      TimetableOccurrence timetableOccurrence, int startHour, int startMinute) {
     DateTime occurrenceStart = timetableOccurrence.startTime;
     DateTime occurrenceEnd = timetableOccurrence.endTime;
-    DateTime lectureStartTime = DateTime(occurrenceStart.year, occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
+    DateTime lectureStartTime = DateTime(occurrenceStart.year,
+        occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
     DateTime lectureEndTime = lectureStartTime.add(LECTURE_DURATION);
 
     List<double> heights;
-    if(occurrenceStart.isAfter(lectureStartTime) && occurrenceEnd.isBefore(lectureEndTime)) {
-      double containerHeightBefore = (occurrenceStart.difference(lectureStartTime).inMinutes / 90) * TIME_SLOT_HEIGHT;
-      double containerHeightAfter = (lectureEndTime.difference(occurrenceEnd).inMinutes / 90) * TIME_SLOT_HEIGHT;
-      heights = [containerHeightBefore, TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter, containerHeightAfter];
-    } else if(occurrenceStart.isAfter(lectureStartTime)) {
-      double lectureHeight = (lectureEndTime.difference(occurrenceStart).inMinutes / 90) * TIME_SLOT_HEIGHT;
+    if (occurrenceStart.isAfter(lectureStartTime) &&
+        occurrenceEnd.isBefore(lectureEndTime)) {
+      double containerHeightBefore =
+          (occurrenceStart.difference(lectureStartTime).inMinutes / 90) *
+              TIME_SLOT_HEIGHT;
+      double containerHeightAfter =
+          (lectureEndTime.difference(occurrenceEnd).inMinutes / 90) *
+              TIME_SLOT_HEIGHT;
+      heights = [
+        containerHeightBefore,
+        TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter,
+        containerHeightAfter
+      ];
+    } else if (occurrenceStart.isAfter(lectureStartTime)) {
+      double lectureHeight =
+          (lectureEndTime.difference(occurrenceStart).inMinutes / 90) *
+              TIME_SLOT_HEIGHT;
       heights = [TIME_SLOT_HEIGHT - lectureHeight, lectureHeight, 0.0];
-    } else if(occurrenceEnd.isBefore(lectureEndTime)) {
-      double lectureHeight = (occurrenceEnd.difference(lectureStartTime).inMinutes / 90) * TIME_SLOT_HEIGHT;
+    } else if (occurrenceEnd.isBefore(lectureEndTime)) {
+      double lectureHeight =
+          (occurrenceEnd.difference(lectureStartTime).inMinutes / 90) *
+              TIME_SLOT_HEIGHT;
       heights = [0.0, lectureHeight, TIME_SLOT_HEIGHT - lectureHeight];
     } else {
       heights = [0.0, TIME_SLOT_HEIGHT, 0.0];
@@ -242,22 +316,37 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return heights;
   }
 
-  List<double> _calculateHeightsForLongSlot(int currentLectureIndex, TimetableOccurrence timetableOccurrence, int startHour, int startMinute ) {
+  List<double> _calculateHeightsForLongSlot(int currentLectureIndex,
+      TimetableOccurrence timetableOccurrence, int startHour, int startMinute) {
     DateTime occurrenceStart = timetableOccurrence.startTime;
     DateTime occurrenceEnd = timetableOccurrence.endTime;
-    DateTime lectureStartTime = DateTime(occurrenceStart.year, occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
+    DateTime lectureStartTime = DateTime(occurrenceStart.year,
+        occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
     DateTime lectureEndTime = lectureStartTime.add(LONG_LECTURE_DURATION);
 
     List<double> heights;
-    if(occurrenceStart.isAfter(lectureStartTime) && occurrenceEnd.isBefore(lectureEndTime)) {
-      double containerHeightBefore = (occurrenceStart.difference(lectureStartTime).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
-      double containerHeightAfter = (lectureEndTime.difference(occurrenceEnd).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
-      heights = [containerHeightBefore, LONG_TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter, containerHeightAfter];
-    } else if(occurrenceStart.isAfter(lectureStartTime)) {
-      double lectureHeight = (lectureEndTime.difference(occurrenceStart).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+    if (occurrenceStart.isAfter(lectureStartTime) &&
+        occurrenceEnd.isBefore(lectureEndTime)) {
+      double containerHeightBefore =
+          (occurrenceStart.difference(lectureStartTime).inMinutes / 105) *
+              LONG_TIME_SLOT_HEIGHT;
+      double containerHeightAfter =
+          (lectureEndTime.difference(occurrenceEnd).inMinutes / 105) *
+              LONG_TIME_SLOT_HEIGHT;
+      heights = [
+        containerHeightBefore,
+        LONG_TIME_SLOT_HEIGHT - containerHeightBefore - containerHeightAfter,
+        containerHeightAfter
+      ];
+    } else if (occurrenceStart.isAfter(lectureStartTime)) {
+      double lectureHeight =
+          (lectureEndTime.difference(occurrenceStart).inMinutes / 105) *
+              LONG_TIME_SLOT_HEIGHT;
       heights = [LONG_TIME_SLOT_HEIGHT - lectureHeight, lectureHeight, 0.0];
-    } else if(occurrenceEnd.isBefore(lectureEndTime)) {
-      double lectureHeight = (occurrenceEnd.difference(lectureStartTime).inMinutes / 105) * LONG_TIME_SLOT_HEIGHT;
+    } else if (occurrenceEnd.isBefore(lectureEndTime)) {
+      double lectureHeight =
+          (occurrenceEnd.difference(lectureStartTime).inMinutes / 105) *
+              LONG_TIME_SLOT_HEIGHT;
       heights = [0.0, lectureHeight, LONG_TIME_SLOT_HEIGHT - lectureHeight];
     } else {
       heights = [0.0, LONG_TIME_SLOT_HEIGHT, 0.0];
@@ -269,24 +358,26 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _showHolidayDialog(BuildContext context) {
     showDialog(
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.0)
-        ),
-        title: Text("Vorlesungsfrei"),
-        content: Text("An diesem Tag finden offiziell keine Vorlesungen oder Übungen statt."),
-        actions: [
-          TextButton(
-            child: Text('Okay', style: TextStyle(color: Colors.black,)),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-        ],
-      ), context: context
-    );
+        builder: (context) => AlertDialog(
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.0)),
+              title: Text("Vorlesungsfrei"),
+              content: Text(
+                  "An diesem Tag finden offiziell keine Vorlesungen oder Übungen statt."),
+              actions: [
+                TextButton(
+                  child: Text('Okay',
+                      style: TextStyle(
+                        color: Colors.black,
+                      )),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+        context: context);
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -314,7 +405,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           icon: const Icon(Icons.download_rounded, size: 28),
           tooltip: 'Stundenplan exportieren',
           onPressed: () {
-             showExportDialog();
+            showExportDialog();
           },
         ),
       ],
@@ -326,8 +417,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       height: 48,
       decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
-          borderRadius: const BorderRadius.all(Radius.circular(8))
-      ),
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Row(
@@ -340,14 +430,29 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   List<Widget> _getNextButtonsAndMonth() {
     List<Widget> widgets = [];
-    widgets.add(InkWell(
-        onTap: _openPreviousPage,
-        child: Icon(Icons.navigate_before, size: 32, color: Colors.white, semanticLabel: "Vorherige Woche",)),
+    widgets.add(
+      InkWell(
+          onTap: _openPreviousPage,
+          child: Icon(
+            Icons.navigate_before,
+            size: 32,
+            color: Colors.white,
+            semanticLabel: "Vorherige Woche",
+          )),
     );
-    widgets.add(Text(_currentMonth, style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),));
-    widgets.add(InkWell(
-        onTap: _openNextPage,
-        child: Icon(Icons.navigate_next, size: 32, color: Colors.white, semanticLabel: "Nächste Woche",)),
+    widgets.add(Text(
+      _currentMonth,
+      style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),
+    ));
+    widgets.add(
+      InkWell(
+          onTap: _openNextPage,
+          child: Icon(
+            Icons.navigate_next,
+            size: 32,
+            color: Colors.white,
+            semanticLabel: "Nächste Woche",
+          )),
     );
     return widgets;
   }
@@ -376,9 +481,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return Container(
       height: 64,
       decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor,
-        borderRadius: const BorderRadius.all(Radius.circular(8))
-      ),
+          color: Theme.of(context).primaryColor,
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
       child: Padding(
         padding: EdgeInsets.fromLTRB(_timeSlotWidth, 8.0, 0.0, 8.0),
         child: Row(
@@ -390,7 +494,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   List<Widget> _getTextForDay() {
     return List.generate(6, (index) {
-      DateTime date = _startDateOfWeek.add(Duration(days: index));
+      DateTime date = changeDaysSecure(_startDateOfWeek, index);
       if(date.day == _today.day && date.month == _today.month && date.year == _today.year) {
         return _getDayWidget(index, date);
       } else {
@@ -405,16 +509,18 @@ class _TimetableScreenState extends State<TimetableScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(DAYS[index], style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+          Text(DAYS[index],
+              style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
           Container(
               height: 24,
               width: 24,
               decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12)
-              ),
-              child: Center(child: Text(date.day.toString(), style: TextStyle(color: Theme.of(context).primaryColor, fontSize: TITLE_FONT_SIZE - 4)))
-          )
+                  color: Colors.white, borderRadius: BorderRadius.circular(12)),
+              child: Center(
+                  child: Text(date.day.toString(),
+                      style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontSize: TITLE_FONT_SIZE - 4))))
         ],
       ),
     );
@@ -426,12 +532,13 @@ class _TimetableScreenState extends State<TimetableScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(DAYS[index], style: TextStyle(
-              color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+          Text(DAYS[index],
+              style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
           Padding(
             padding: const EdgeInsets.only(bottom: 4.0),
-            child: Text(date.day.toString(), style: TextStyle(
-                color: Colors.white, fontSize: TITLE_FONT_SIZE - 4)),
+            child: Text(date.day.toString(),
+                style: TextStyle(
+                    color: Colors.white, fontSize: TITLE_FONT_SIZE - 4)),
           )
         ],
       ),
@@ -442,25 +549,24 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return BlocBuilder<TimetableBloc, TimetableState>(
         bloc: BlocProvider.of<TimetableBloc>(context),
         builder: (BuildContext context, TimetableState state) {
-          if(state is TimetableLoading) {
+          if (state is TimetableLoading) {
             return _buildTimetableLoadingState(week);
-          } else if(state is TimetableLoaded) {
+          } else if (state is TimetableLoaded) {
             _subjects = state.subjects;
             return _buildTimetableLoadedState(week);
           }
           return _buildDefaultErrorState();
-        }
-    );
+        });
   }
 
   List<Widget> _getHolidayOverlays() {
     List<Widget> holidayOverlays = [];
 
-    for(int weekday in [0, 1, 2, 3, 4, 5]) {
+    for (int weekday in [0, 1, 2, 3, 4, 5]) {
       for (Holiday holiday in _holidays) {
         DateTime holidayEnd = holiday.end.add(Duration(days: 1)).subtract(
             Duration(seconds: 1));
-        DateTime weekdayDate = _startDateOfWeek.add(Duration(days: weekday));
+        DateTime weekdayDate = changeDaysSecure(_startDateOfWeek, weekday);
         if (weekdayDate.compareTo(holiday.start) >= 0 &&
             weekdayDate.compareTo(holidayEnd) <= 0) {
           holidayOverlays.add(Padding(
@@ -488,21 +594,21 @@ class _TimetableScreenState extends State<TimetableScreen> {
     widgets.add(Container(
       color: Colors.white,
       child: CustomPaint(
-        foregroundPainter: CurrentTimeIndicatorPainter(
-          controller: _scrollController,
-          timeslotWidth: _timeSlotWidth,
-          timeSlotHeight: TIME_SLOT_HEIGHT,
-          breakHeight: BREAK_SLOT_HEIGHT,
-          week: week + 999,
-        ),
-        child: StaggeredGridView.countBuilder(
+          foregroundPainter: CurrentTimeIndicatorPainter(
+            controller: _scrollController,
+            timeslotWidth: _timeSlotWidth,
+            timeSlotHeight: TIME_SLOT_HEIGHT,
+            breakHeight: BREAK_SLOT_HEIGHT,
+            week: week + 999,
+          ),
+          child: StaggeredGridView.countBuilder(
             controller: _scrollController,
             crossAxisCount: 7,
             shrinkWrap: true,
             itemCount: 49,
             mainAxisSpacing: BREAK_SLOT_HEIGHT,
             itemBuilder: (context, index) {
-              if(index % 7 == 0) {
+              if (index % 7 == 0) {
                 timeSlot++;
                 return _getLectureTime(timeSlot);
               }
@@ -515,14 +621,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
               );
             },
             staggeredTileBuilder: (int index) {
-              if(index > 13 && index < 21) {
+              if (index > 13 && index < 21) {
                 return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
               }
               return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
             },
-          )
-
-      ),
+          )),
     ));
 
     widgets.addAll(_getHolidayOverlays());
@@ -544,35 +648,33 @@ class _TimetableScreenState extends State<TimetableScreen> {
     widgets.add(Container(
       color: Colors.white,
       child: CustomPaint(
-        foregroundPainter: CurrentTimeIndicatorPainter(
-          controller: _scrollController,
-          timeslotWidth: _timeSlotWidth,
-          timeSlotHeight: TIME_SLOT_HEIGHT,
-          breakHeight: BREAK_SLOT_HEIGHT,
-          week: week + 999,
-        ),
-        child: StaggeredGridView.countBuilder(
-          controller: _scrollController,
-          crossAxisCount: 7,
-          shrinkWrap: true,
-          itemCount: 49,
-          mainAxisSpacing: BREAK_SLOT_HEIGHT,
-          itemBuilder: (context, index) {
-            if(index % 7 == 0) {
-              timeSlot++;
-              return _getLectureTime(timeSlot);
-            }
-            return _lectureWidgets(timeSlot, index % 7 - 1, week);
-          },
-          staggeredTileBuilder: (int index) {
-            if(index > 13 && index < 21) {
-              return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
-
-            }
-            return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
-          },)
-
-      ),
+          foregroundPainter: CurrentTimeIndicatorPainter(
+            controller: _scrollController,
+            timeslotWidth: _timeSlotWidth,
+            timeSlotHeight: TIME_SLOT_HEIGHT,
+            breakHeight: BREAK_SLOT_HEIGHT,
+            week: week + 999,
+          ),
+          child: StaggeredGridView.countBuilder(
+            controller: _scrollController,
+            crossAxisCount: 7,
+            shrinkWrap: true,
+            itemCount: 49,
+            mainAxisSpacing: BREAK_SLOT_HEIGHT,
+            itemBuilder: (context, index) {
+              if (index % 7 == 0) {
+                timeSlot++;
+                return _getLectureTime(timeSlot);
+              }
+              return _lectureWidgets(timeSlot, index % 7 - 1, week);
+            },
+            staggeredTileBuilder: (int index) {
+              if (index > 13 && index < 21) {
+                return new StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
+              }
+              return new StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
+            },
+          )),
     ));
 
     widgets.addAll(_getHolidayOverlays());
@@ -591,28 +693,48 @@ class _TimetableScreenState extends State<TimetableScreen> {
     List<Widget> lecturesOfTimeSlot = [];
 
     // check how many timetable occurrences are in one timeslot
-    for(Subject subject in _subjects)
-      for(Occurrence occurrence in subject.occurrences)
-        for(TimetableOccurrence timetableOccurrence in occurrence.timetableOccurrences) {
+    for (Subject subject in _subjects)
+      for (Occurrence occurrence in subject.occurrences)
+        for (TimetableOccurrence timetableOccurrence
+            in occurrence.timetableOccurrences) {
+          DateTime timeSlotStart = _lectureStartDates[timeSlot]
+              .add(Duration(days: weekday + week * 7));
+          if (timeSlotStart.hour != _lectureStartDates[timeSlot].hour)
+            timeSlotStart = DateTime(
+                timeSlotStart.year,
+                timeSlotStart.month,
+                timeSlotStart.day,
+                _lectureStartDates[timeSlot].hour,
+                timeSlotStart.minute);
+          DateTime timeSlotEnd = _lectureEndDates[timeSlot]
+              .add(Duration(days: weekday + week * 7));
+          if (timeSlotEnd.hour != _lectureEndDates[timeSlot].hour)
+            timeSlotEnd = DateTime(
+                timeSlotEnd.year,
+                timeSlotEnd.month,
+                timeSlotEnd.day,
+                _lectureEndDates[timeSlot].hour,
+                timeSlotEnd.minute);
 
-          DateTime timeSlotStart = _lectureStartDates[timeSlot].add(Duration(days: weekday + week * 7));
-          if(timeSlotStart.hour != _lectureStartDates[timeSlot].hour)
-            timeSlotStart = DateTime(timeSlotStart.year, timeSlotStart.month, timeSlotStart.day, _lectureStartDates[timeSlot].hour, timeSlotStart.minute);
-          DateTime timeSlotEnd = _lectureEndDates[timeSlot].add(Duration(days: weekday + week * 7));
-          if(timeSlotEnd.hour != _lectureEndDates[timeSlot].hour)
-            timeSlotEnd = DateTime(timeSlotEnd.year, timeSlotEnd.month, timeSlotEnd.day, _lectureEndDates[timeSlot].hour, timeSlotEnd.minute);
+          bool _startIsInTimeslot =
+              timetableOccurrence.startTime.compareTo(timeSlotStart) >= 0 &&
+                  timetableOccurrence.startTime.compareTo(timeSlotEnd) < 0;
+          bool _endIsInTimeslot =
+              timetableOccurrence.endTime.compareTo(timeSlotStart) > 0 &&
+                  timetableOccurrence.endTime.compareTo(timeSlotEnd) <= 0;
+          bool _timeSlotIsInBetween =
+              timetableOccurrence.startTime.compareTo(timeSlotStart) < 0 &&
+                  timetableOccurrence.endTime.compareTo(timeSlotEnd) > 0;
 
-          bool _startIsInTimeslot = timetableOccurrence.startTime.compareTo(timeSlotStart) >= 0 && timetableOccurrence.startTime.compareTo(timeSlotEnd) < 0;
-          bool _endIsInTimeslot = timetableOccurrence.endTime.compareTo(timeSlotStart) > 0 && timetableOccurrence.endTime.compareTo(timeSlotEnd) <= 0;
-          bool _timeSlotIsInBetween = timetableOccurrence.startTime.compareTo(timeSlotStart) < 0 && timetableOccurrence.endTime.compareTo(timeSlotEnd) > 0;
-
-          if(_startIsInTimeslot || _endIsInTimeslot || _timeSlotIsInBetween) {
-            _timeSlotOccurrences.addEntries([MapEntry(subject, timetableOccurrence)]);
+          if (_startIsInTimeslot || _endIsInTimeslot || _timeSlotIsInBetween) {
+            _timeSlotOccurrences
+                .addEntries([MapEntry(subject, timetableOccurrence)]);
           }
         }
 
     // create widget for each timetable occurrence - width is total width / amount of timetable occurrences
-    for(MapEntry<Subject, TimetableOccurrence> entry in _timeSlotOccurrences.entries) {
+    for (MapEntry<Subject, TimetableOccurrence> entry
+        in _timeSlotOccurrences.entries) {
       lecturesOfTimeSlot.add(_getTimetableOccurrenceWidget(
         length: _timeSlotOccurrences.length,
         subject: entry.key,
@@ -623,7 +745,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
 
     // return lectures or empty timeslot
-    if(lecturesOfTimeSlot.length > 0)
+    if (lecturesOfTimeSlot.length > 0)
       return Row(
         children: lecturesOfTimeSlot,
       );
@@ -634,7 +756,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Widget _buildDefaultErrorState() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text("Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+      child: Text(
+          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
     );
   }
 
@@ -656,7 +779,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   // Returns the background color for the timetableOccurrence referring to the given subject
-  Color _getBackgroundColorForSubjectAndOccurrence(Subject subject, TimetableOccurrence timetableOccurrence) {
+  Color _getBackgroundColorForSubjectAndOccurrence(
+      Subject subject, TimetableOccurrence timetableOccurrence) {
     if (timetableOccurrence.exercise) {
       return Colors.white;
     } else {
@@ -664,11 +788,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
   }
 
-  Widget _getTimetableOccurrenceWidget({int length = 1, int weekday, Subject subject, TimetableOccurrence timetableOccurrence, int numberOfClass}) {
-
+  Widget _getTimetableOccurrenceWidget(
+      {int length = 1,
+      int weekday,
+      Subject subject,
+      TimetableOccurrence timetableOccurrence,
+      int numberOfClass}) {
     double width = _timeSlotWidth / length;
-    List<double> heights = _calculateHeights(numberOfClass, timetableOccurrence);
-    double timeSlotHeight = _isLongSlot(numberOfClass) ? LONG_TIME_SLOT_HEIGHT : TIME_SLOT_HEIGHT;
+    List<double> heights =
+        _calculateHeights(numberOfClass, timetableOccurrence);
+    double timeSlotHeight =
+        _isLongSlot(numberOfClass) ? LONG_TIME_SLOT_HEIGHT : TIME_SLOT_HEIGHT;
 
     return Column(
       children: [
@@ -676,61 +806,70 @@ class _TimetableScreenState extends State<TimetableScreen> {
           onTap: _openSubjectOverviewScreen,
           child: Container(
             width: width,
-            height: timeSlotHeight - heights[0] > 13 ? heights[0] : 67 ,
+            height: timeSlotHeight - heights[0] > 13 ? heights[0] : 67,
             color: _getTimeSlotColor(weekday),
           ),
         ),
         InkWell(
-          onTap: () => _openTimetableOccurrenceScreen(subject, timetableOccurrence),
+          onTap: () =>
+              _openTimetableOccurrenceScreen(subject, timetableOccurrence),
           child: Container(
             width: width,
             color: _getTimeSlotColor(weekday),
             child: Padding(
-             padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
-
+              padding: const EdgeInsets.symmetric(horizontal: LECTURE_PADDING),
               child: Container(
                 height: heights[1] > 12 ? heights[1] : 12,
                 decoration: BoxDecoration(
-                    color: _getBackgroundColorForSubjectAndOccurrence(subject, timetableOccurrence),
-                    border: timetableOccurrence.exercise ? Border.all(
-                        color: subject.color,
-                        width: 4.0,
-                        style: BorderStyle.solid
-                    ) : null,
-                    borderRadius: BorderRadius.all(Radius.circular(12))
-                ),
-                child: heights[1] >= 36 ? Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: AutoSizeText(
+                    color: _getBackgroundColorForSubjectAndOccurrence(
+                        subject, timetableOccurrence),
+                    border: timetableOccurrence.exercise
+                        ? Border.all(
+                            color: subject.color,
+                            width: 4.0,
+                            style: BorderStyle.solid)
+                        : null,
+                    borderRadius: BorderRadius.all(Radius.circular(12))),
+                child: heights[1] >= 36
+                    ? Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.bottomCenter,
+                              child: AutoSizeText(
                                 subject.shortName,
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: useWhiteForeground(_getBackgroundColorForSubjectAndOccurrence(subject, timetableOccurrence))
+                                    color: useWhiteForeground(
+                                            _getBackgroundColorForSubjectAndOccurrence(
+                                                subject, timetableOccurrence))
                                         ? const Color(0xffffffff)
                                         : const Color(0xff000000)),
                                 maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          minFontSize: 10,
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: AutoSizeText(timetableOccurrence.room,
-                        style: TextStyle(fontWeight: FontWeight.w500,
-                            color: useWhiteForeground(_getBackgroundColorForSubjectAndOccurrence(subject, timetableOccurrence))
-                                ? const Color(0xffffffff)
-                                : const Color(0xff000000)),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        minFontSize: 10,
-                      ),
-                    ),
-                  ],
-                ) : Container(),
+                                overflow: TextOverflow.ellipsis,
+                                minFontSize: 10,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: AutoSizeText(
+                              timetableOccurrence.room,
+                              style: TextStyle(
+                                  fontWeight: FontWeight.w500,
+                                  color: useWhiteForeground(
+                                          _getBackgroundColorForSubjectAndOccurrence(
+                                              subject, timetableOccurrence))
+                                      ? const Color(0xffffffff)
+                                      : const Color(0xff000000)),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              minFontSize: 10,
+                            ),
+                          ),
+                        ],
+                      )
+                    : Container(),
               ),
             ),
           ),
@@ -761,7 +900,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _getEmptyTimeSlot(DateTime timeSlotStartDate) {
     return InkWell(
-      onTap:() => _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
+      onTap: () =>
+          _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
       child: Container(
         width: _timeSlotWidth,
         // in DateTime Monday == 1, in our implementation Monday == 0
@@ -775,8 +915,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         context: context,
         builder: (BuildContext ctx) {
           return ExportCalendarDialog();
-        }
-    );
+        });
   }
 }
 
@@ -800,28 +939,33 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-  DateTime now = DateTime.now();
-  double height = -1;
+    DateTime now = DateTime.now();
+    double height = -1;
 
-  int breakSlot = _isInBreakSlot(now);
-  if(breakSlot != -1)
-    height = breakSlot * timeSlotHeight + breakSlot * breakHeight + breakHeight / 2 - controller.offset;
+    int breakSlot = _isInBreakSlot(now);
+    if (breakSlot != -1)
+      height = breakSlot * timeSlotHeight +
+          breakSlot * breakHeight +
+          breakHeight / 2 -
+          controller.offset;
 
-  double timeSlotOffset = _getTimeSlotOffset(now);
-  if(timeSlotOffset != -1)
-    height = timeSlotOffset - controller.offset;
+    double timeSlotOffset = _getTimeSlotOffset(now);
+    if (timeSlotOffset != -1) height = timeSlotOffset - controller.offset;
 
-  if(week != 999 || now.weekday == DateTime.sunday || now.isBefore(DateTime(now.year, now.month, now.day, 8, 14))
-  || now.isAfter(DateTime(now.year, now.month, now.day, 20, 15)) || height < 0) {
-    return;
-  }
+    if (week != 999 ||
+        now.weekday == DateTime.sunday ||
+        now.isBefore(DateTime(now.year, now.month, now.day, 8, 14)) ||
+        now.isAfter(DateTime(now.year, now.month, now.day, 20, 15)) ||
+        height < 0) {
+      return;
+    }
 
     canvas
       ..drawCircle(Offset(timeslotWidth * now.weekday, height), 4, _paint)
       ..drawLine(
-          Offset(timeslotWidth * now.weekday + 4, height),
-          Offset(timeslotWidth * now.weekday + timeslotWidth, height),
-          _paint,
+        Offset(timeslotWidth * now.weekday + 4, height),
+        Offset(timeslotWidth * now.weekday + timeslotWidth, height),
+        _paint,
       );
   }
 
@@ -830,37 +974,84 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
       _paint.color != oldDelegate._paint.color;
 
   int _isInBreakSlot(DateTime time) {
-    if(time.isAfter(DateTime(time.year, time.month, time.day, 9, 45)) && time.isBefore(DateTime(time.year, time.month, time.day, 10, 00)))
+    if (time.isAfter(DateTime(time.year, time.month, time.day, 9, 45)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 10, 00)))
       return 1;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 11, 30)) && time.isBefore(DateTime(time.year, time.month, time.day, 11, 45)))
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 11, 30)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 11, 45)))
       return 2;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 13, 15)) && time.isBefore(DateTime(time.year, time.month, time.day, 13, 30)))
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 13, 15)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 13, 30)))
       return 3;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 15, 00)) && time.isBefore(DateTime(time.year, time.month, time.day, 15, 15)))
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 15, 00)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 15, 15)))
       return 4;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 16, 45)) && time.isBefore(DateTime(time.year, time.month, time.day, 17, 00)))
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 16, 45)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 17, 00)))
       return 5;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 18, 30)) && time.isBefore(DateTime(time.year, time.month, time.day, 18, 45)))
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 18, 30)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 18, 45)))
       return 6;
     else
       return -1;
   }
 
   double _getTimeSlotOffset(DateTime time) {
-    if(time.isAfter(DateTime(time.year, time.month, time.day, 8, 14)) && time.isBefore(DateTime(time.year, time.month, time.day, 9, 46)))
-      return time.difference(DateTime(time.year, time.month, time.day, 8, 15)).inMinutes* (timeSlotHeight / 90) + breakHeight;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 9, 59)) && time.isBefore(DateTime(time.year, time.month, time.day, 11, 31)))
-      return time.difference(DateTime(time.year, time.month, time.day, 10, 00)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight + breakHeight * 2;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 11, 44)) && time.isBefore(DateTime(time.year, time.month, time.day, 13, 16)))
-      return time.difference(DateTime(time.year, time.month, time.day, 11, 45)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 2 + breakHeight * 3;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 13, 29)) && time.isBefore(DateTime(time.year, time.month, time.day, 15, 01)))
-      return time.difference(DateTime(time.year, time.month, time.day, 13, 30)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 3 + breakHeight * 4;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 15, 14)) && time.isBefore(DateTime(time.year, time.month, time.day, 16, 46)))
-      return time.difference(DateTime(time.year, time.month, time.day, 15, 15)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 4 + breakHeight * 5;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 16, 59)) && time.isBefore(DateTime(time.year, time.month, time.day, 18, 31)))
-      return time.difference(DateTime(time.year, time.month, time.day, 17, 00)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 5 + breakHeight * 6;
-    else if(time.isAfter(DateTime(time.year, time.month, time.day, 18, 44)) && time.isBefore(DateTime(time.year, time.month, time.day, 20, 16)))
-      return time.difference(DateTime(time.year, time.month, time.day, 18, 45)).inMinutes * (timeSlotHeight / 90) + timeSlotHeight * 6 + breakHeight * 7;
+    if (time.isAfter(DateTime(time.year, time.month, time.day, 8, 14)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 9, 46)))
+      return time
+                  .difference(DateTime(time.year, time.month, time.day, 8, 15))
+                  .inMinutes *
+              (timeSlotHeight / 90) +
+          breakHeight;
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 9, 59)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 11, 31)))
+      return time
+                  .difference(DateTime(time.year, time.month, time.day, 10, 00))
+                  .inMinutes *
+              (timeSlotHeight / 90) +
+          timeSlotHeight +
+          breakHeight * 2;
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 11, 44)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 13, 16)))
+      return time
+                  .difference(DateTime(time.year, time.month, time.day, 11, 45))
+                  .inMinutes *
+              (timeSlotHeight / 90) +
+          timeSlotHeight * 2 +
+          breakHeight * 3;
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 13, 29)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 15, 01)))
+      return time
+                  .difference(DateTime(time.year, time.month, time.day, 13, 30))
+                  .inMinutes *
+              (timeSlotHeight / 90) +
+          timeSlotHeight * 3 +
+          breakHeight * 4;
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 15, 14)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 16, 46)))
+      return time
+                  .difference(DateTime(time.year, time.month, time.day, 15, 15))
+                  .inMinutes *
+              (timeSlotHeight / 90) +
+          timeSlotHeight * 4 +
+          breakHeight * 5;
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 16, 59)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 18, 31)))
+      return time
+                  .difference(DateTime(time.year, time.month, time.day, 17, 00))
+                  .inMinutes *
+              (timeSlotHeight / 90) +
+          timeSlotHeight * 5 +
+          breakHeight * 6;
+    else if (time.isAfter(DateTime(time.year, time.month, time.day, 18, 44)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 20, 16)))
+      return time
+                  .difference(DateTime(time.year, time.month, time.day, 18, 45))
+                  .inMinutes *
+              (timeSlotHeight / 90) +
+          timeSlotHeight * 6 +
+          breakHeight * 7;
     else
       return -1;
   }

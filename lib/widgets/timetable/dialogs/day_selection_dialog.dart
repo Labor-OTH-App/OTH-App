@@ -10,8 +10,14 @@ class DaySelectionDialog extends StatefulWidget {
 }
 
 class _DaySelectionDialogState extends State<DaySelectionDialog> {
-
-  static const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  static const DAYS = [
+    "Montag",
+    "Dienstag",
+    "Mittwoch",
+    "Donnerstag",
+    "Freitag",
+    "Samstag"
+  ];
   int _selectedDay;
 
   @override
@@ -32,9 +38,7 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
           itemCount: DAYS.length,
           itemBuilder: (context, index) {
             return RadioListTile(
-              activeColor: Theme
-                  .of(context)
-                  .primaryColor,
+              activeColor: Theme.of(context).primaryColor,
               groupValue: _selectedDay,
               value: index,
               title: Text(DAYS[index]),
@@ -49,13 +53,19 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         TextButton(
-          child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Ok',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
             Navigator.of(context).pop(_selectedDay);
           },

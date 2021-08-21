@@ -6,6 +6,7 @@ class Professor {
   String title;
 
   Professor({this.id, this.name, this.foreName, this.longName, this.title});
+
   Professor.fromJson(Map<String, dynamic> data) {
     this.id = data["id"].toString();
     this.name = data["name"];
@@ -15,10 +16,10 @@ class Professor {
   }
 
   Map<String, dynamic> toMap() => {
-    "id" : id,
-    "name" : name,
-    "foreName" : foreName,
-    "longName" : longName,
-    "title" : title,
-  };
+        "id": id,
+        "name": name,
+        "foreName": foreName,
+        "longName": longName,
+        "title": title,
+      };
 }

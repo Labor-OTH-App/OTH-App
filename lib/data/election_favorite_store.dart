@@ -4,7 +4,6 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:sembast/sembast.dart';
 
 class ElectionFavoriteStore {
-
   static final instance = ElectionFavoriteStore._();
 
   static const NAME = "election_favorite_store";
@@ -36,7 +35,8 @@ class ElectionFavoriteStore {
   }
 
   Future delete(Candidate favoriteCandidate) async {
-    final finder = Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
+    final finder =
+        Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
     await _favoriteCandidateStore.delete(await _db, finder: finder);
   }
 
@@ -51,14 +51,12 @@ class ElectionFavoriteStore {
       final candidate = Candidate.fromJson(snapshot.value);
       return candidate;
     }).toList();
-
   }
 
   Future updateFavoriteCandidate(Candidate favoriteCandidate) async {
     final finder =
-    Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
+        Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
     await _favoriteCandidateStore.update(await _db, favoriteCandidate.toMap(),
         finder: finder);
   }
-
 }

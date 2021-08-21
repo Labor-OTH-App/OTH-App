@@ -5,13 +5,13 @@ import 'package:oth_app/services/base_service.dart';
 class FacultyService {
   BaseService _baseService = BaseService();
 
-  Future<List<Faculty>> getAllFaculties({int requestCount : 0}) async {
+  Future<List<Faculty>> getAllFaculties({int requestCount: 0}) async {
     try {
-      final res = await _baseService.get(APIConfig.FACULTY_PATH, requestCount: requestCount);
+      final res = await _baseService.get(APIConfig.FACULTY_PATH,
+          requestCount: requestCount);
       final data = res.data;
 
       assert(data is List);
-
 
       List<Faculty> faculties = [];
       for (var v in res.data) {
@@ -25,7 +25,7 @@ class FacultyService {
     }
   }
 
-  Future<Faculty> getFacultyById(String id, {int requestCount : 0}) async {
+  Future<Faculty> getFacultyById(String id, {int requestCount: 0}) async {
     try {
       String path = APIConfig.FACULTY_PATH + "/" + id;
       final res = await _baseService.get(path, requestCount: requestCount);
@@ -36,5 +36,4 @@ class FacultyService {
       return Future.error(error);
     }
   }
-
 }
