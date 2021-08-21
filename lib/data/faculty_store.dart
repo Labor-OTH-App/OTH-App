@@ -7,14 +7,15 @@ class FacultyStore {
   static const NAME = "faculties_store";
 
   static final instance = FacultyStore._();
+
   FacultyStore._();
 
   final _facultyStore = intMapStoreFactory.store(NAME);
+
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   factory FacultyStore() => _singleton;
   static final _singleton = FacultyStore._();
-
 
   Future insert(List<Faculty> faculties) async {
     for (Faculty faculty in faculties) {
@@ -23,16 +24,15 @@ class FacultyStore {
   }
 
   Future update(List<Faculty> faculties, {bool saveFeedSelection}) async {
-    if(saveFeedSelection) {
+    if (saveFeedSelection) {
       List<Faculty> savedFaculties = await getAll();
       for (Faculty faculty in savedFaculties) {
-        int index = faculties.indexWhere((f) =>
-        f.identifier == faculty.identifier);
-        if (faculty.selectedInFeed)
-          faculties[index].selectedInFeed = true;
-        if(faculties[index].professors == null && faculty.professors != null)
+        int index =
+            faculties.indexWhere((f) => f.identifier == faculty.identifier);
+        if (faculty.selectedInFeed) faculties[index].selectedInFeed = true;
+        if (faculties[index].professors == null && faculty.professors != null)
           faculties[index].professors = faculty.professors;
-        if(faculties[index].semesters == null && faculty.semesters != null)
+        if (faculties[index].semesters == null && faculty.semesters != null)
           faculties[index].semesters = faculty.semesters;
       }
     }
@@ -40,18 +40,16 @@ class FacultyStore {
     await db.transaction((txn) async {
       await _facultyStore.delete(txn);
 
-      for (Faculty faculty in faculties){
+      for (Faculty faculty in faculties) {
         await _facultyStore.add(txn, faculty.toMap());
       }
     });
   }
 
   Future delete(Faculty faculty) async {
-    final finder = Finder(filter: Filter.matches('identifier', faculty.identifier));
-    await _facultyStore.delete(
-        await _db,
-        finder: finder
-    );
+    final finder =
+        Finder(filter: Filter.matches('identifier', faculty.identifier));
+    await _facultyStore.delete(await _db, finder: finder);
   }
 
   Future deleteAll() async {

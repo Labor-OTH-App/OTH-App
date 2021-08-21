@@ -12,6 +12,8 @@ import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_event.dart';
 import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/election/election_event.dart';
+import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
+import 'package:oth_app/blocs/feature_button_order/feature_button_order_event.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
@@ -45,6 +47,7 @@ class DataHelper {
     _initBusConnectionPlan(context);
     _initCandidateBloc(context);
     _initElection(context);
+    _initFeatureButtonOrderBloc(context);
     loadSelectedFacultyDetails(context);
   }
 
@@ -85,7 +88,8 @@ class DataHelper {
   }
 
   static void _initBusConnectionPlan(BuildContext context) {
-    BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
+    BlocProvider.of<BusConnectionPlanBloc>(context)
+        .add(InitBusConnectionPlan());
   }
 
   static void _initCandidateBloc(BuildContext context) {
@@ -96,12 +100,17 @@ class DataHelper {
     BlocProvider.of<ElectionBloc>(context).add(InitElection());
   }
 
+  static void _initFeatureButtonOrderBloc(BuildContext context) {
+    BlocProvider.of<FeatureButtonOrderBloc>(context).add(InitFeatureButtonOrder());
+  }
+
   static void loadSelectedFacultyDetails(BuildContext context) async {
     List<Faculty> faculties = await FacultyStore.instance.getAll();
     List<Faculty> detailedFaculties = [];
-    for(Faculty f in faculties) {
-      if(f.selectedInFeed) {
-        Faculty faculty = await FacultyRepository.instance.getFacultyById(f.identifier);
+    for (Faculty f in faculties) {
+      if (f.selectedInFeed) {
+        Faculty faculty =
+            await FacultyRepository.instance.getFacultyById(f.identifier);
         faculty.selectedInFeed = true;
         detailedFaculties.add(faculty);
       } else {
@@ -110,6 +119,7 @@ class DataHelper {
         detailedFaculties.add(f);
       }
     }
-    await FacultyStore.instance.update(detailedFaculties, saveFeedSelection: false);
+    await FacultyStore.instance
+        .update(detailedFaculties, saveFeedSelection: false);
   }
 }

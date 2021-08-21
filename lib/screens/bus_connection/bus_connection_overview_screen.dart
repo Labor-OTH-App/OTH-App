@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +8,8 @@ import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_state.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
+import 'package:oth_app/models/bus_connection/bus_line_info.dart';
+import 'package:oth_app/services/bus_connection_service.dart';
 import 'package:oth_app/widgets/bus_connection/bus_start_location_selection.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
@@ -136,6 +137,98 @@ class _BusConnectionOverviewScreenState
     return widgetList;
   }
 
+  Widget setupAlertDialogContainer(context, List<BusLineInfo> busLineInfo) {
+    return SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: FittedBox(
+            child: DataTable(
+          columnSpacing: 10,
+          horizontalMargin: 5,
+          columns: [
+            DataColumn(
+                label: Text('Haltestelle',
+                    style: TextStyle(fontWeight: FontWeight.bold))),
+            DataColumn(
+                label: Text('Ankunft',
+                    style: TextStyle(fontWeight: FontWeight.bold))),
+            DataColumn(
+                label: Text('Abfahrt',
+                    style: TextStyle(fontWeight: FontWeight.bold))),
+          ],
+          rows: busLineInfo
+              .map(
+                (element) => DataRow(cells: [
+                  DataCell(
+                    Text(element.station),
+                  ),
+                  DataCell(
+                    Text(element.arrival, textAlign: TextAlign.right),
+                  ),
+                  DataCell(
+                    Text('${element.departure}', textAlign: TextAlign.right),
+                  ),
+                ]),
+              )
+              .toList(),
+        )));
+  }
+
+  Future<Widget> _buildPopupDialog(
+      BuildContext context, BusLine busLine) async {
+    List<BusLineInfo> busLineInfo =
+        await BusConnectionService.fetchBusLineInfo(busLine.data);
+    if (busLineInfo != null && busLineInfo.length > 0) {
+      return showDialog(
+          context: context,
+          builder: (context) => new AlertDialog(
+                title: Text(
+                    'Fahrtauskunft - ${busLine.line} (${dateFormat.format(busLine.departure)})',
+                    style: TextStyle(
+                        color: Theme.of(context).primaryColor,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold),
+                    textAlign: TextAlign.center),
+                insetPadding:
+                    EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                content: Container(
+                    child: setupAlertDialogContainer(context, busLineInfo)),
+                actions: <Widget>[
+                  new TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Schließen'),
+                  ),
+                ],
+              ));
+    } else {
+      return showDialog(
+          context: context,
+          builder: (context) => new AlertDialog(
+                title: Text(
+                    'Fahrtauskunft - ${busLine.line} (${dateFormat.format(busLine.departure)})',
+                    style: TextStyle(
+                        color: Theme.of(context).primaryColor,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold),
+                    textAlign: TextAlign.center),
+                insetPadding:
+                    EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                content: Container(
+                    child: Text(
+                        'Es sind keine Fahrtauskunft Informationen zu dieser Linie verfügbar')),
+                actions: <Widget>[
+                  new TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Schließen'),
+                  ),
+                ],
+              ));
+    }
+  }
+
   List<Widget> _buildBusLineGroup(List<BusLine> busLineList) {
     var widgetList = <Widget>[];
     widgetList.add(Stack(
@@ -163,6 +256,12 @@ class _BusConnectionOverviewScreenState
             decoration: new BoxDecoration(color: Colors.white),
             child: ListTile(
               dense: true,
+              trailing: IconButton(
+                icon: Icon(Icons.info_outline),
+                onPressed: () => _buildPopupDialog(context, busLine),
+                alignment: Alignment.centerRight,
+                padding: EdgeInsets.only(right: 0),
+              ),
               title: Text(
                   dateFormat.format(busLine.departure) + "     " + busLine.line,
                   style: TextStyle(
@@ -189,17 +288,21 @@ class _BusConnectionOverviewScreenState
                         padding: EdgeInsets.only(left: 0),
                       ),
                       Flexible(
-                        child: Padding(
-                          child: Row(children: <Widget>[
-                            Icon(
-                              Icons.arrow_right_alt,
-                              color: Colors.black38,
-                            ),
-                            Text(' ' + busLine.to,
-                                style: TextStyle(fontSize: 15),
-                                overflow: TextOverflow.ellipsis),
-                          ]),
+                        child: new Container(
+                          child: Icon(
+                            Icons.arrow_right_alt,
+                            color: Colors.black38,
+                          ),
                           padding: EdgeInsets.only(left: 46),
+                        ),
+                      ),
+                      Flexible(
+                        child: new Container(
+                          child: Text(' ${busLine.to} ',
+                              style: TextStyle(fontSize: 15),
+                              overflow: TextOverflow.visible,
+                              softWrap: false),
+                          padding: EdgeInsets.only(left: 0),
                         ),
                       )
                     ],

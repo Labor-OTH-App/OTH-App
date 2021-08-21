@@ -7,18 +7,19 @@ class CalendarStore {
   static const NAME = "calendar_store";
 
   final _calendarStore = intMapStoreFactory.store(NAME);
+
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   static final instance = CalendarStore._();
-  CalendarStore._();
 
+  CalendarStore._();
 
   Future insert(List<Event> events) async {
     for (Event event in events) {
-      if(event.eventType == 'seriesMaster'){
+      if (event.eventType == 'seriesMaster') {
         // delete all events of master
         await delete(event.eventId);
-      } else if(event.eventType == 'update') {
+      } else if (event.eventType == 'update') {
         await delete(event.eventId);
         await _calendarStore.add(await _db, event.toMap());
       } else {
@@ -33,7 +34,7 @@ class CalendarStore {
     await db.transaction((txn) async {
       await _calendarStore.delete(txn);
 
-      for (Event event in events){
+      for (Event event in events) {
         await _calendarStore.add(txn, event.toMap());
       }
     });
@@ -42,15 +43,9 @@ class CalendarStore {
 
   Future delete(String eventId) async {
     final finder = Finder(filter: Filter.matches('eventId', eventId));
-    await _calendarStore.delete(
-        await _db,
-        finder: finder
-    );
+    await _calendarStore.delete(await _db, finder: finder);
     final masterFinder = Finder(filter: Filter.matches('masterId', eventId));
-    await _calendarStore.delete(
-        await _db,
-        finder: masterFinder
-    );
+    await _calendarStore.delete(await _db, finder: masterFinder);
   }
 
   Future deleteAll() async {
@@ -68,12 +63,13 @@ class CalendarStore {
 
   Future<List<Event>> getSearchedEvents(String searchTerm) async {
     final finder = Finder(filter: Filter.custom((snapshot) {
-      return Event.fromJson(snapshot.value).name.toLowerCase().contains(searchTerm.toLowerCase());
+      return Event.fromJson(snapshot.value)
+          .name
+          .toLowerCase()
+          .contains(searchTerm.toLowerCase());
     }));
-    final recordSnapshots = await _calendarStore.find(
-        await _db,
-        finder: finder
-    );
+    final recordSnapshots =
+        await _calendarStore.find(await _db, finder: finder);
 
     return _sortEvents(recordSnapshots.map((snapshot) {
       final event = Event.fromJson(snapshot.value);

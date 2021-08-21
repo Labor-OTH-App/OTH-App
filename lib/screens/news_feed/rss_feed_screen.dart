@@ -15,7 +15,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
-
   @override
   _RssFeedScreenState createState() {
     _saveLastVisitedDate();
@@ -121,29 +120,26 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     return new RefreshIndicator(
       child: SingleChildScrollView(
         physics: AlwaysScrollableScrollPhysics(),
-        child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
-                child: Center(
-                  child: Text(
-                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                    textAlign: TextAlign.center,
-                  ),
-                ),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+            child: Center(
+              child: Text(
+                'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                textAlign: TextAlign.center,
               ),
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: Color(int.parse("0xffcfd1d1")),
-                child:IconButton(
-                  icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-                  tooltip: 'Refresh',
-                  onPressed: _refresh,
-                ),
-              )
-            ]
-        ),
+            ),
+          ),
+          CircleAvatar(
+            radius: 28,
+            backgroundColor: Color(int.parse("0xffcfd1d1")),
+            child: IconButton(
+              icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+              tooltip: 'Refresh',
+              onPressed: _refresh,
+            ),
+          )
+        ]),
       ),
       onRefresh: _refresh,
     );

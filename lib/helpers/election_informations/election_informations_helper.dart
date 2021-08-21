@@ -7,47 +7,41 @@ import 'package:oth_app/models/election_info.dart';
 import 'dart:async';
 
 class ElectionInformationsHelper {
-
   BaseService _baseService = BaseService();
   static ElectionInfo electionInfo;
 
   static Future<String> getTextFor(String electionUnit) async {
-
     try {
       Map<String, dynamic> payload = {};
 
       final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
-      final response =
-          await http.Client().get(apiUrl + APIConfig.ELECTION_INFO_API,
-          headers: <String, String>{
-            'Content-Type': 'application/json'
-          });
-          //body: json.encode(payload));
-      if(response.statusCode == 200) {
-        electionInfo = ElectionInfo.fromJson(json.decode(utf8.decode(response.bodyBytes)));
+      final response = await http.Client().get(
+          apiUrl + APIConfig.ELECTION_INFO_API,
+          headers: <String, String>{'Content-Type': 'application/json'});
+      //body: json.encode(payload));
+      if (response.statusCode == 200) {
+        electionInfo =
+            ElectionInfo.fromJson(json.decode(utf8.decode(response.bodyBytes)));
         //success - do nothing
-      }
-      else{
+      } else {
         //print(response.body);
         throw Exception('ConnectionFailed');
       }
 
-    switch (electionUnit) {
-      case "Senat":
-        return electionInfo.whatToVoteSenat;
-      case "Konvent":
-        return electionInfo.whatToVoteKonvent;
-      case "Fakultätsrat":
-        return electionInfo.whatToVoteFaculty;
-
-    }
-
+      switch (electionUnit) {
+        case "Senat":
+          return electionInfo.whatToVoteSenat;
+        case "Konvent":
+          return electionInfo.whatToVoteKonvent;
+        case "Fakultätsrat":
+          return electionInfo.whatToVoteFaculty;
+      }
     } catch (error) {
       print(error.toString());
       return Future.error(error);
     }
   }
 
-  //static W
+//static W
 
 }

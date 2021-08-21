@@ -12,9 +12,26 @@ class TimeSelectionDialog extends StatefulWidget {
 }
 
 class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
-
-  static const START_TIMES = ["08:15", "10:00", "11:45", "12:00", "13:45", "15:30", "17:15", "19:00"];
-  static const END_TIMES = ["09:45", "11:30", "13:15", "13:30", "15:15", "17:00", "18:45", "20:30"];
+  static const START_TIMES = [
+    "08:15",
+    "10:00",
+    "11:45",
+    "12:00",
+    "13:45",
+    "15:30",
+    "17:15",
+    "19:00"
+  ];
+  static const END_TIMES = [
+    "09:45",
+    "11:30",
+    "13:15",
+    "13:30",
+    "15:15",
+    "17:00",
+    "18:45",
+    "20:30"
+  ];
   int _selectedValue;
   bool _startTime;
   DateTime _selectedTime;
@@ -23,14 +40,16 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
   void initState() {
     super.initState();
     _startTime = widget.startTime;
-    _selectedValue = _startTime ? START_TIMES.indexOf(widget.selectedTime) : END_TIMES.indexOf(widget.selectedTime);
-    if(_selectedValue == -1)
-      _selectedValue = 7;
+    _selectedValue = _startTime
+        ? START_TIMES.indexOf(widget.selectedTime)
+        : END_TIMES.indexOf(widget.selectedTime);
+    if (_selectedValue == -1) _selectedValue = 7;
   }
 
   DateTime _getDateTimeFromString(String time) {
     DateTime now = DateTime.now();
-    return DateTime(now.year, now.month, now.day, int.parse(time.split(":").first), int.parse(time.split(":").last));
+    return DateTime(now.year, now.month, now.day,
+        int.parse(time.split(":").first), int.parse(time.split(":").last));
   }
 
   @override
@@ -44,11 +63,9 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
           primary: true,
           itemCount: START_TIMES.length + 1,
           itemBuilder: (context, index) {
-            if(index != START_TIMES.length) {
+            if (index != START_TIMES.length) {
               return RadioListTile(
-                activeColor: Theme
-                    .of(context)
-                    .primaryColor,
+                activeColor: Theme.of(context).primaryColor,
                 groupValue: _selectedValue,
                 value: index,
                 title: Text(_startTime ? START_TIMES[index] : END_TIMES[index]),
@@ -60,24 +77,20 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
               );
             } else {
               return RadioListTile(
-                activeColor: Theme
-                    .of(context)
-                    .primaryColor,
+                activeColor: Theme.of(context).primaryColor,
                 groupValue: _selectedValue,
                 value: index,
                 title: Text("manuelle Eingabe"),
                 toggleable: true,
                 onChanged: (newVal) async {
-                  DatePicker.showTimePicker(
-                      context,
-                      currentTime: DateTime.now(),
-                      onConfirm: (date) {
-                        _selectedTime = date;
-                        setState(() {
-                          _selectedValue = newVal;
-                        });
-                        Navigator.of(context).pop(_selectedTime);
-                      },
+                  DatePicker.showTimePicker(context,
+                      currentTime: DateTime.now(), onConfirm: (date) {
+                    _selectedTime = date;
+                    setState(() {
+                      _selectedValue = newVal;
+                    });
+                    Navigator.of(context).pop(_selectedTime);
+                  },
                       showSecondsColumn: false,
                       showTitleActions: true,
                       locale: LocaleType.de);
@@ -89,16 +102,24 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text('Abbrechen', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         TextButton(
-          child: Text('Ok', style: TextStyle(color: Theme.of(context).primaryColor),),
+          child: Text(
+            'Ok',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
           onPressed: () {
-            if(_selectedValue != 8)
-              _selectedTime = _startTime ? _getDateTimeFromString(START_TIMES[_selectedValue]) : _getDateTimeFromString(END_TIMES[_selectedValue]);
+            if (_selectedValue != 8)
+              _selectedTime = _startTime
+                  ? _getDateTimeFromString(START_TIMES[_selectedValue])
+                  : _getDateTimeFromString(END_TIMES[_selectedValue]);
             Navigator.of(context).pop(_selectedTime);
           },
         )

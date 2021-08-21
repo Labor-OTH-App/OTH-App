@@ -91,14 +91,13 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
 
   Widget _getErrorContent() {
     return Center(
-      child:Padding(
+        child: Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
-          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
-          textAlign: TextAlign.center,
+        "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+        textAlign: TextAlign.center,
       ),
-    )
-    );
+    ));
   }
 
   Future _asyncConfirmDialog(BuildContext context) async {

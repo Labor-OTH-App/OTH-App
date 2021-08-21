@@ -7,7 +7,6 @@ import 'package:oth_app/helpers/api_config_helper.dart';
 enum ResponseError { Other, Timeout }
 
 class BaseService {
-
   factory BaseService() => _singleton;
   static final BaseService _singleton = BaseService._();
 
@@ -26,14 +25,14 @@ class BaseService {
 
     dio.httpClientAdapter = Http2Adapter(
       ConnectionManager(
-        // currently uses default settings, 'The main responsibility of ConnectionManager is to implement a connection reuse strategy for http2.'
-       ),
+          // currently uses default settings, 'The main responsibility of ConnectionManager is to implement a connection reuse strategy for http2.'
+          ),
     );
 
     return dio;
   }
 
-  Future<Response> get(String path, {Map query, int requestCount : 0}) async {
+  Future<Response> get(String path, {Map query, int requestCount: 0}) async {
     try {
       return await _getDio().get(
         path,
@@ -56,12 +55,10 @@ class BaseService {
     }
   }
 
-  Future<Response> post(String path, Map<String, dynamic> data, {int requestCount : 0}) async {
+  Future<Response> post(String path, Map<String, dynamic> data,
+      {int requestCount: 0}) async {
     try {
-      return await _getDio().post(
-        path,
-        data: data
-      );
+      return await _getDio().post(path, data: data);
     } catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);
       if (error is ResponseError) {
@@ -75,7 +72,6 @@ class BaseService {
       return Future.error(parsedError);
     }
   }
-
 
   dynamic _parseError(error, stacktrace) {
     if (error is DioError) {

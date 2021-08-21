@@ -370,9 +370,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         payload["contactAddress"] = _contactAddressController.text;
 
       if (selectedImages.length > 0) {
-        var imgArray = new List.filled(selectedImages.length, "", growable: false);
+        var imgArray =
+            new List.filled(selectedImages.length, "", growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
-          imgArray[iImg] = "data:image/png;base64," + base64Encode(selectedImages.elementAt(iImg));
+          imgArray[iImg] = "data:image/png;base64," +
+              base64Encode(selectedImages.elementAt(iImg));
         }
         payload["images"] = imgArray;
       }
@@ -384,10 +386,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 'Content-Type': 'application/json',
               },
               body: json.encode(payload));
-      if(response.statusCode >= 200 && response.statusCode <= 299) {
+      if (response.statusCode >= 200 && response.statusCode <= 299) {
         //success - do nothing
-      }
-      else{
+      } else {
         //print(response.body);
         throw Exception('FeedbackFailed');
       }

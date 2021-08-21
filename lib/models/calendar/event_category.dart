@@ -6,6 +6,7 @@ class EventCategory {
   Color color;
 
   EventCategory({this.name, this.isSelected, this.color});
+
   EventCategory.fromJson(Map<String, dynamic> data) {
     this.name = data["name"];
     this.isSelected = data["isSelected"] ?? true;

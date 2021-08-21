@@ -35,7 +35,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   final _filterCountryController = TextEditingController();
   List<MultiSelectDialogItem<int>> multiItem = List.empty(growable: true);
   Set<int> multiSelectedJobIndustryKey = Set();
-  List<JobIndustry> multiSelectedJobIndustriesValues = new List.empty(growable: true);
+  List<JobIndustry> multiSelectedJobIndustriesValues =
+      new List.empty(growable: true);
   List<String> filteredCountries = List.empty(growable: true);
 
   JobFilterOptions jobFilterOptions;
@@ -300,9 +301,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             height: TEXT_FIELD_HEIGHT,
                             width: 115,
                             child: TextButton(
-                              style: TextButton.styleFrom(backgroundColor: Colors.black,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8.0))),
+                              style: TextButton.styleFrom(
+                                  backgroundColor: Colors.black,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(8.0))),
                               //color: Colors.black,
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -1009,6 +1012,4 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     matches.retainWhere((s) => s.toLowerCase().startsWith(query.toLowerCase()));
     return matches;
   }
-
-
 }

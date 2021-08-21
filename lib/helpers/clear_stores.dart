@@ -8,33 +8,30 @@ import 'package:package_info/package_info.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ClearStores {
-
   static const ALWAYS_CLEAR_STORES = false;
   static const BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES = 0;
 
-  static Future clearData(
-      {
-        bool calendarCategories = false,
-        bool calendarEvents = false,
-        bool faculties = false,
-        bool newsFeed = false,
-        SharedPreferences prefs,
-      }) async {
-    if(calendarCategories) {
+  static Future clearData({
+    bool calendarCategories = false,
+    bool calendarEvents = false,
+    bool faculties = false,
+    bool newsFeed = false,
+    SharedPreferences prefs,
+  }) async {
+    if (calendarCategories) {
       await CalendarCategoriesStore.instance.deleteAll();
     }
-    if(calendarEvents) {
+    if (calendarEvents) {
       await CalendarStore.instance.deleteAll();
       await prefs.remove("deltaToken");
     }
-    if(faculties) {
+    if (faculties) {
       await FacultyStore.instance.deleteAll();
     }
-    if(newsFeed) {
+    if (newsFeed) {
       await NewsFeedStore.instance.deleteAll();
     }
   }
-
 
   static Future resetStoresAfterNewVersion() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
@@ -43,7 +40,9 @@ class ClearStores {
     int buildNr = int.tryParse(packageInfo.buildNumber) ?? 1;
     int lastBuildNr = prefs.getInt("lastBuildNr") ?? 0;
 
-    if (ALWAYS_CLEAR_STORES || (buildNr >= BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES && buildNr != lastBuildNr)) {
+    if (ALWAYS_CLEAR_STORES ||
+        (buildNr >= BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES &&
+            buildNr != lastBuildNr)) {
       await clearData(calendarEvents: true, prefs: prefs);
       print("cleared events and deltaToken");
     }
