@@ -1,6 +1,5 @@
 import 'dart:math';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/election_informations/election_informations_helper.dart';
 
@@ -14,6 +13,7 @@ class ElectionInformationScreen extends StatefulWidget {
 class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   String _type = "Senat";
   String _whatTo = "";
+  int _count = 0;
 
   _ElectionInformationScreenState() {
     //
@@ -25,9 +25,14 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   }
 
   Widget build(BuildContext context) {
-    ElectionInformationsHelper.getTextFor(_type).then((val) => setState(() {
-          _whatTo = val;
-        }));
+    if(this.mounted && _count == 0) {
+      ElectionInformationsHelper.getTextFor(_type).then((val) =>
+          setState(() {
+            _whatTo = val;
+            _count = 1;
+          }));
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text('WAS KÖNNT IHR WÄHLEN?'),
@@ -76,6 +81,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                   type = "Senat";
                   setState(() {
                     this._type = type;
+                    this._count = 0;
                   });
                 },
                 child: Text('Senat'),
@@ -99,6 +105,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                   type = "Konvent";
                   setState(() {
                     this._type = type;
+                    this._count = 0;
                   });
                 },
                 child: Text('Konvent'),
@@ -122,6 +129,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                   type = "Fakultätsrat";
                   setState(() {
                     this._type = type;
+                    this._count = 0;
                   });
                 },
                 child: Text('Fakultätsrat'),
