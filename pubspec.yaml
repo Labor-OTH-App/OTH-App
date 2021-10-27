@@ -12,6 +12,7 @@ description: A new Flutter application.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 
+# Version vor jedem Release anpassen
 version: 2.1.3
 
 environment:
