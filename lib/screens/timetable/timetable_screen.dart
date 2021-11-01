@@ -402,10 +402,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
       centerTitle: true,
       actions: <Widget>[
         IconButton(
-          icon: const Icon(Icons.download_rounded, size: 28),
-          tooltip: 'Stundenplan exportieren',
+        icon: const Icon(Icons.download_rounded, size: 28),
+        tooltip: 'Stundenplan exportieren',
+        onPressed: () {
+          showExportDialog();
+        },
+      ),
+        IconButton(
+          icon: const Icon(Icons.menu, size: 28),
+          tooltip: 'Fächerübersicht',
           onPressed: () {
-            showExportDialog();
+            //todo
           },
         ),
       ],
