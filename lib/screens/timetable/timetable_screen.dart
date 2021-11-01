@@ -412,7 +412,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           icon: const Icon(Icons.menu, size: 28),
           tooltip: 'Fächerübersicht',
           onPressed: () {
-            //todo
+            _openSubjectOverviewScreen();
           },
         ),
       ],
