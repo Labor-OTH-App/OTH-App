@@ -37,7 +37,7 @@ class UsefulLinksScreen extends StatelessWidget {
           buildListTile(
               'Akademisches Auslandsamt',
               'https://www.oth-regensburg.de/international.html',
-              Icons.airplane_ticket_outlined),
+              Icons.local_airport_sharp),
           buildListTile(
               'Allgemeine Studienberatung',
               'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung.html',
