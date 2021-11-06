@@ -1,25 +1,26 @@
 import 'package:intl/intl.dart';
 
 class CanteenHelper {
-  static const nonAllergens = [
-    "Geflügel",
-    "Schweinefleisch",
-    "Rindfleisch",
-    "Lamm",
-    "Wild",
-    "Fisch",
-    "Alkohol",
-    "Mensa Vital",
-    "Aktionsgericht",
-    "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
-    "vegetarisch",
-    "vegan",
-  ];
+  static const nonAllergens = {
+    "Schweinefleisch": "Schwein",
+    "Rindfleisch": "Rind",
+    "Geflügel": "Geflügel",
+    "Lamm": "Lamm",
+    "Wild": "Wild",
+    "Fisch": "Meerestier",
+    "Alkohol": "Alkohol",
+    "Mensa Vital": "Mensa Vital",
+    "Aktionsgericht": "Aktionsgericht",
+    "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen":
+        "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
+    "vegetarisch": "Vegetarisch",
+    "vegan": "Vegan",
+  };
 
   static final dateFormat = DateFormat.EEEE("de").add_MMMd();
 
   // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
-  static bool isAllergen(String allergen) => !nonAllergens.contains(allergen);
+  static bool isAllergen(String allergen) => !nonAllergens.containsKey(allergen);
 
   static String getIconPathFor(String name) {
     switch (name) {

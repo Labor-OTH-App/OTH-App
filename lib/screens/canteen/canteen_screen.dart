@@ -64,25 +64,20 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     return PopupMenuButton(
         icon: const Icon(Icons.info_outline),
         tooltip: 'Inhaltsstoffe',
-        itemBuilder: (BuildContext context) => <PopupMenuEntry>[
-              _buildIngredientPopupMenuButton("Schwein", "Schweinefleisch"),
-              _buildIngredientPopupMenuButton("Rind", "Rindfleisch"),
-              _buildIngredientPopupMenuButton("Geflügel", "Geflügel"),
-              _buildIngredientPopupMenuButton("Lamm", "Lamm"),
-              _buildIngredientPopupMenuButton("Wild", "Wild"),
-              _buildIngredientPopupMenuButton("Meerestier", "Fisch"),
-              _buildIngredientPopupMenuButton("Alkohol", "Alkohol"),
-              _buildIngredientPopupMenuButton("Mensa Vital", "Mensa Vital"),
-              _buildIngredientPopupMenuButton(
-                  "Aktionsgericht", "Aktionsgericht"),
-              _buildIngredientPopupMenuButton(
-                  "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
-                  "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen"),
-              _buildIngredientPopupMenuButton("Vegetarisch", "vegetarisch"),
-              _buildIngredientPopupMenuButton("Vegan", "vegan"),
-              PopupMenuDivider(),
-              PopupMenuItem(value: "ok", child: Text("Ok"))
-            ]);
+        itemBuilder: (BuildContext context) => _buildPopupMenuItems());
+  }
+
+  List<PopupMenuEntry> _buildPopupMenuItems() {
+    List<PopupMenuEntry> popupMenuEntries = [];
+
+    CanteenHelper.nonAllergens.forEach((key, value) {
+      popupMenuEntries.add(_buildIngredientPopupMenuButton(value, key));
+    });
+
+    popupMenuEntries.addAll(
+        [PopupMenuDivider(), PopupMenuItem(value: "ok", child: Text("Ok"))]);
+
+    return popupMenuEntries;
   }
 
   Widget _buildIngredientPopupMenuButton(
