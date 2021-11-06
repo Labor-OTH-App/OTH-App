@@ -17,6 +17,26 @@ class CanteenHelper {
     "vegan": "Vegan",
   };
 
+  static const labelingIngredients = {
+    "mit Farbstoff": "1",
+    "mit Konservierungsstoff": "2",
+    "mit Antioxidationsmittel": "3",
+    "mit Geschmacksverstärker": "4",
+    "geschwefelt": "5",
+    "geschwärzt": "6",
+    "gewachst": "7",
+    "mit Phosphat": "8",
+    "mit Süssungsmittel Saccharin": "9",
+    "mit Süssungsmittel Aspartam, enth. Phenylalaninquelle": "10",
+    "mit Süssungsmittel Cyclamat": "11",
+    "mit Süssungsmittel Acesulfam": "12",
+    "chininhaltig": "13",
+    "coffeinhaltig": "14",
+    "gentechnisch verändert": "15",
+    "enthält Sulfite": "16",
+    "enthält Phenylalanin": "17"
+  };
+
   static final dateFormat = DateFormat.EEEE("de").add_MMMd();
 
   // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
