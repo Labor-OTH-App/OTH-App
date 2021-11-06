@@ -20,6 +20,7 @@ import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
 import 'package:provider/provider.dart';
 
@@ -41,7 +42,8 @@ enum Feature {
   news_feed,
   roomfinder,
   timetable,
-  useful_links
+  useful_links,
+  ur_walking
 }
 
 class _RearrangeableFeaturePageviewState
@@ -378,6 +380,13 @@ class _RearrangeableFeaturePageviewState
             "NÜTZLICHE LINKS",
             () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
             Feature.useful_links));
+    featureButtonMap.putIfAbsent(
+        Feature.ur_walking,
+            () => _buildDraggableFeatureNavButton(
+            "assets/icons/nav_menu/walking.png",
+            "CAMPUS NAVIGATION",
+                () => Navigator.pushNamed(context, UrWalkingScreen.routeName),
+            Feature.ur_walking));
     return featureButtonMap;
   }
 
