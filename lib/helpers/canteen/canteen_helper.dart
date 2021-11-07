@@ -37,6 +37,38 @@ class CanteenHelper {
     "enthält Phenylalanin": "17"
   };
 
+  static const labelingAllergens = {
+    "Weizengluten": "AA",
+    "Roggengluten": "AB",
+    "Gerstengluten": "AC",
+    "Hafergluten": "AD",
+    "Dinkelgluten": "AE",
+    "Kamutgluten": "AF",
+    "Krebstiere": "B",
+    "Eier": "C",
+    "Fisch": "D",
+    "Erdnüsse": "E",
+    "Soja": "F",
+    "Milch und Milchprodukte": "G",
+    "Mandel": "HA",
+    "Haselnuss": "HB",
+    "Walnuss": "HC",
+    "Cashew": "HD",
+    "Pecannuss": "HE",
+    "Paranuss": "HF",
+    "Pistazie": "HG",
+    "Macadamianuss": "HH",
+    "Queenslandnuss": "HI",
+    "Sellerie": "I",
+    "Senf": "J",
+    "Sesamsamen": "K",
+    "Schwefeldioxid und Sulfite": "L",
+    "Lupinen": "M",
+    "Weichtiere": "N",
+    "Nitrat": "O",
+    "Nitritpökelsalz": "P"
+  };
+
   static final dateFormat = DateFormat.EEEE("de").add_MMMd();
 
   // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
