@@ -64,36 +64,56 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     return PopupMenuButton(
         icon: const Icon(Icons.info_outline),
         tooltip: 'Inhaltsstoffe',
-        itemBuilder: (BuildContext context) => _buildPopupMenuItems());
+        itemBuilder: (BuildContext context) {
+          List<PopupMenuEntry> popupMenuEntries = [];
+
+          // Add nonAllergens to PopupMenu
+          CanteenHelper.nonAllergens.forEach((key, value) {
+            popupMenuEntries
+                .add(_buildIngredientPopupMenuItem(value, key, true));
+          });
+          popupMenuEntries.add(PopupMenuDivider());
+
+          // Add labelingIngredients to PopupMenu
+          CanteenHelper.labelingIngredients.forEach((key, value) {
+            popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
+          });
+          popupMenuEntries.add(PopupMenuDivider());
+
+          // Add labelingAllergens to PopupMenu
+          CanteenHelper.labelingAllergens.forEach((key, value) {
+            popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
+          });
+
+          popupMenuEntries.addAll([
+            PopupMenuDivider(),
+            PopupMenuItem(value: "ok", child: Text("Ok"))
+          ]);
+
+          return popupMenuEntries;
+        });
   }
 
-  List<PopupMenuEntry> _buildPopupMenuItems() {
-    List<PopupMenuEntry> popupMenuEntries = [];
-
-    CanteenHelper.nonAllergens.forEach((key, value) {
-      popupMenuEntries.add(_buildIngredientPopupMenuButton(value, key));
-    });
-
-    popupMenuEntries.addAll(
-        [PopupMenuDivider(), PopupMenuItem(value: "ok", child: Text("Ok"))]);
-
-    return popupMenuEntries;
-  }
-
-  Widget _buildIngredientPopupMenuButton(
-      String ingredientName, String ingredientIconName) {
+  Widget _buildIngredientPopupMenuItem(
+      String ingredientName, String ingredientLabel,
+      [isNonAllergen = false]) {
     var primaryColorOfTheme = Theme.of(context).primaryColor;
 
     return PopupMenuItem(
       value: ingredientName,
       child: Row(children: <Widget>[
         Container(
-            margin: EdgeInsets.only(right: 8),
-            child: IconTheme(
-              data: IconThemeData(color: primaryColorOfTheme),
-              child: ImageIcon(
-                  AssetImage(CanteenHelper.getIconPathFor(ingredientIconName))),
-            )),
+          margin: EdgeInsets.only(right: 8),
+          child: isNonAllergen
+              ? IconTheme(
+                  data: IconThemeData(color: primaryColorOfTheme),
+                  child: ImageIcon(AssetImage(
+                      CanteenHelper.getIconPathFor(ingredientLabel))),
+                )
+              : Text(ingredientLabel,
+                  style: TextStyle(
+                      color: primaryColorOfTheme, fontWeight: FontWeight.bold)),
+        ),
         Expanded(
             child: Text(ingredientName,
                 style: TextStyle(color: primaryColorOfTheme)))
