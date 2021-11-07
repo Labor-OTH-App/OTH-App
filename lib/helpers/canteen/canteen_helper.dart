@@ -108,17 +108,20 @@ class CanteenHelper {
     }
   }
 
-  static String formatAllergens(Set<String> allergens) {
-    var formattedAllergens = "";
-    for (var allergen in allergens) {
-      if (isAllergen(allergen)) {
-        if (formattedAllergens.isNotEmpty) {
-          formattedAllergens = formattedAllergens + ", ";
-        }
-        formattedAllergens = formattedAllergens + allergen;
+  static String formatIngredients(List<String> ingredients) {
+    var ingredientLabelList = [];
+    for (var ingredient in ingredients) {
+      String ingredientLabel =
+          labelingIngredients[ingredient] ?? labelingAllergens[ingredient];
+      if (ingredientLabel != null) {
+        ingredientLabelList.add(ingredientLabel);
       }
     }
-    return formattedAllergens;
+    ingredientLabelList.sort();
+
+    if (ingredientLabelList.isNotEmpty) {
+      return "(" + ingredientLabelList.join(",") + ")";
+    } else return "";
   }
 
   static String formatFoodPrice(double studentPrice) {
