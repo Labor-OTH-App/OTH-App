@@ -111,18 +111,18 @@ class CanteenHelper {
   }
 
   static String formatIngredients(List<String> ingredients) {
-    var ingredientLabelList = [];
+    var  ingredientLabels = Set<String>();
     for (var ingredient in ingredients) {
       String ingredientLabel =
           labelingIngredients[ingredient] ?? labelingAllergens[ingredient];
       if (ingredientLabel != null) {
-        ingredientLabelList.add(ingredientLabel);
+        ingredientLabels.add(ingredientLabel);
       }
     }
-    ingredientLabelList.sort();
+    ingredientLabels.toList().sort(); // sort alphabetically
 
-    if (ingredientLabelList.isNotEmpty) {
-      return "(" + ingredientLabelList.join(",") + ")";
+    if (ingredientLabels.isNotEmpty) {
+      return "(" + ingredientLabels.join(",") + ")";
     } else return "";
   }
 
