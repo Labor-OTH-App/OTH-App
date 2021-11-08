@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:oth_app/services/base_service.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:http/http.dart' as http;
+import 'package:photo_view/photo_view.dart';
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -216,13 +217,44 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Widget _buildSelectedImageButton(
       {@required ImageProvider img, @required int iImg}) {
     return GestureDetector(
-      onTap: null,
       onLongPress: () => [_showImageDeleteDialog(context, iImg)],
+      onTap: () => [_showImage(context, img, iImg)],
       child: Container(
           width: 48,
           height: 48,
           child: CircleAvatar(radius: 48, backgroundImage: img)),
     );
+  }
+
+  Widget _showImage(BuildContext context, ImageProvider imageProvider,
+      int iImg) {
+    showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          if (selectedImages.length <= iImg) {
+            return AlertDialog(title: Text("Hier noch kein Bild hochgeladen!"),
+                //content: Text(message),
+                actions: <Widget>[
+                  TextButton(
+                    child: Text(
+                      'Ok',
+                      style: TextStyle(color: Theme
+                          .of(context)
+                          .primaryColor),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                    },
+                  )
+                ]);
+          } else {
+            return PhotoView(
+              imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
+              minScale: PhotoViewComputedScale.contained,
+              maxScale: 5.0,
+            );
+          }
+        });
   }
 
   Widget _buildSendButton({@required String text, @required Function onTap}) {
