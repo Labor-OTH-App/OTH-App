@@ -30,6 +30,10 @@ class SubjectTile extends StatelessWidget {
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
         arguments: AddSubjectScreenArguments(subject: subject));
   }
+  // todo: funktion implementieren
+  void _exportSubject(Subject subject, BuildContext context) async {
+
+  }
 
   void _deleteSubject(Subject subject, BuildContext context) async {
     showDialog(
@@ -123,8 +127,7 @@ class SubjectTile extends StatelessWidget {
                 ],
               ),
               InkWell(
-                //todo: change action to export
-                onTap: () => _deleteSubject(_subject, context),
+                onTap: () => _exportSubject(_subject, context),
                 child: Container(
                   width: BUTTON_CONTAINER_WIDTH,
                   child: Center(
