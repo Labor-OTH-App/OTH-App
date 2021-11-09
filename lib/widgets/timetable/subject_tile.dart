@@ -21,8 +21,8 @@ class SubjectTile extends StatelessWidget {
   static const NAME_FONT_SIZE = 18.0;
   static const PROF_FONT_SIZE = 15.0;
   static const COLOR_CONTAINER_WIDTH = 14.0;
-  static const DELETE_BUTTON_CONTAINER_WIDTH = 60.0;
-  static const DELETE_BUTTON_WIDTH = DELETE_BUTTON_CONTAINER_WIDTH - 12;
+  static const BUTTON_CONTAINER_WIDTH = 60.0;
+  static const BUTTON_WIDTH = BUTTON_CONTAINER_WIDTH - 12;
 
   SubjectTile(this._subject);
 
@@ -97,7 +97,8 @@ class SubjectTile extends StatelessWidget {
                     child: Container(
                       width: MediaQuery.of(context).size.width -
                           COLOR_CONTAINER_WIDTH -
-                          DELETE_BUTTON_CONTAINER_WIDTH -
+                          BUTTON_CONTAINER_WIDTH -
+                          BUTTON_CONTAINER_WIDTH -
                           48.0,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -110,7 +111,8 @@ class SubjectTile extends StatelessWidget {
                             minFontSize: 16,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          AutoSizeText(_subject.professor,
+                          AutoSizeText(
+                              _subject.professor,
                               style: TextStyle(fontSize: PROF_FONT_SIZE),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
@@ -121,16 +123,38 @@ class SubjectTile extends StatelessWidget {
                 ],
               ),
               InkWell(
+                //todo: change action to export
                 onTap: () => _deleteSubject(_subject, context),
                 child: Container(
-                  width: DELETE_BUTTON_CONTAINER_WIDTH,
+                  width: BUTTON_CONTAINER_WIDTH,
                   child: Center(
                     child: Container(
-                        height: DELETE_BUTTON_WIDTH,
-                        width: DELETE_BUTTON_WIDTH,
+                        height: BUTTON_WIDTH,
+                        width: BUTTON_WIDTH,
                         decoration: BoxDecoration(
                             borderRadius: const BorderRadius.all(
-                                Radius.circular(DELETE_BUTTON_WIDTH / 2)),
+                                Radius.circular(BUTTON_WIDTH / 2)),
+                            color: Colors.white),
+                        child: Center(
+                            child: Icon(
+                              Icons.download_rounded,
+                              color: Theme.of(context).primaryColor,
+                              semanticLabel: "Fach exportieren",
+                            ))),
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () => _deleteSubject(_subject, context),
+                child: Container(
+                  width: BUTTON_CONTAINER_WIDTH,
+                  child: Center(
+                    child: Container(
+                        height: BUTTON_WIDTH,
+                        width: BUTTON_WIDTH,
+                        decoration: BoxDecoration(
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(BUTTON_WIDTH / 2)),
                             color: Colors.white),
                         child: Center(
                             child: Icon(
