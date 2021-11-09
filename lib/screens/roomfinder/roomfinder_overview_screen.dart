@@ -44,8 +44,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance
-        .addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
+    //SchedulerBinding.instance
+    //    .addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
     _refreshCompleter = Completer<void>();
   }
 
