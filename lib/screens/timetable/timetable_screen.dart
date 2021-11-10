@@ -176,6 +176,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
     Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
   }
 
+  void _addSubject() {
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
+  }
+
   // When using arrow buttons to change page, set variable state because
   // _pageViewController.previousPage triggers the _onPageChanged function
   // so the page jumps 2 weeks
@@ -402,10 +406,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
       centerTitle: true,
       actions: <Widget>[
         IconButton(
-          icon: const Icon(Icons.download_rounded, size: 28),
-          tooltip: 'Stundenplan exportieren',
+        icon: const Icon(Icons.download_rounded, size: 28),
+        tooltip: 'Stundenplan exportieren',
+        onPressed: () {
+          showExportDialog();
+        },
+      ),
+        IconButton(
+          icon: const Icon(Icons.menu, size: 28),
+          tooltip: 'Fächerübersicht',
           onPressed: () {
-            showExportDialog();
+            _openSubjectOverviewScreen();
           },
         ),
       ],
@@ -888,7 +899,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _addSubjectFab() {
     return FloatingActionButton(
-      onPressed: _openSubjectOverviewScreen,
+      onPressed: _addSubject,
       child: Icon(
         Icons.add,
         color: Colors.white,
