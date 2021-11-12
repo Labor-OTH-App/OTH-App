@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -9,13 +10,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 class CalendarService {
   BaseService _baseService = BaseService();
 
+  static const int _fetchMaxMonthBack = 1;
+  static const int _fetchMaxMonthForward = 4;
+
   Future<List<Event>> getEvents(
       {String deltaToken: '', int requestCount: 0}) async {
     try {
-      var queryParameters = {
-        'minStartDate': '2020-01-01',
-        'maxStartDate': '2030-01-01',
-      };
+      var queryParameters = _getQueryParameters();
 
       if (deltaToken != '')
         queryParameters.addAll({
@@ -102,5 +103,20 @@ class CalendarService {
     } catch (error) {
       return Future.error(error);
     }
+  }
+
+  Map<String, String> _getQueryParameters() {
+    var dateFormat = DateFormat("yyyy-MM-dd");
+
+    var currentDate = DateTime.now();
+    var formattedMinStartDate = dateFormat.format(
+        DateTime(currentDate.year, currentDate.month - _fetchMaxMonthBack));
+    var formattedMaxStartDate = dateFormat.format(
+        DateTime(currentDate.year, currentDate.month + _fetchMaxMonthForward));
+
+    return {
+      'minStartDate': formattedMinStartDate,
+      'maxStartDate': formattedMaxStartDate,
+    };
   }
 }
