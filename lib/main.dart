@@ -64,6 +64,7 @@ import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'blocs/bus_connection/bus_connection_bloc.dart';
+import 'helpers/colors_helper.dart';
 import 'helpers/notifications_helper.dart';
 import 'models/election/election_info.dart';
 
@@ -168,7 +169,7 @@ class OthApp extends StatelessWidget {
           title: "OTH APP",
           showSemanticsDebugger: false,
           theme: ThemeData(
-            primaryColor: Colors.black,
+            primarySwatch: ColorsHelper.PRIMARY_SWATCH,
             accentColor: Color(0xffF2F2F2),
             canvasColor: Color(0xffE0E0E0),
             focusColor: Color(0xffA1CD08),
