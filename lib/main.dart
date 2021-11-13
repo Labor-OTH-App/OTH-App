@@ -170,9 +170,9 @@ class OthApp extends StatelessWidget {
           showSemanticsDebugger: false,
           theme: ThemeData(
             primarySwatch: ColorsHelper.PRIMARY_SWATCH,
-            accentColor: Color(0xffF2F2F2),
-            canvasColor: Color(0xffE0E0E0),
-            focusColor: Color(0xffA1CD08),
+            accentColor: ColorsHelper.ACCENT_COLOR,
+            canvasColor: ColorsHelper.CANVAS_COLOR,
+            focusColor: ColorsHelper.FOCUS_COLOR,
             fontFamily: 'ABeeZee',
           ),
           home: HomeScreen(),
