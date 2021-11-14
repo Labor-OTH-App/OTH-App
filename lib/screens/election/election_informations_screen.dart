@@ -13,7 +13,7 @@ class ElectionInformationScreen extends StatefulWidget {
 class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   String _type = "Senat";
   String _whatTo = "";
-  int _count = 0;
+  bool _bool = false;
 
   _ElectionInformationScreenState() {
     //
@@ -25,11 +25,11 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   }
 
   Widget build(BuildContext context) {
-    if(this.mounted && _count == 0) {
+    if (this.mounted && _bool == false) {
       ElectionInformationsHelper.getTextFor(_type).then((val) =>
           setState(() {
             _whatTo = val;
-            _count = 1;
+            _bool = true;
           }));
     }
 
@@ -81,7 +81,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                   type = "Senat";
                   setState(() {
                     this._type = type;
-                    this._count = 0;
+                    this._bool = false;
                   });
                 },
                 child: Text('Senat'),
@@ -105,7 +105,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                   type = "Konvent";
                   setState(() {
                     this._type = type;
-                    this._count = 0;
+                    this._bool = false;
                   });
                 },
                 child: Text('Konvent'),
@@ -129,7 +129,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                   type = "Fakultätsrat";
                   setState(() {
                     this._type = type;
-                    this._count = 0;
+                    this._bool = false;
                   });
                 },
                 child: Text('Fakultätsrat'),
