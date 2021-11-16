@@ -11,6 +11,7 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
+import 'package:add_to_calendar/add_to_calendar.dart' as add2calendar;
 
 class SubjectTile extends StatelessWidget {
   final Subject _subject;
@@ -30,9 +31,50 @@ class SubjectTile extends StatelessWidget {
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
         arguments: AddSubjectScreenArguments(subject: subject));
   }
-  // todo: funktion implementieren
-  void _exportSubject(Subject subject, BuildContext context) async {
 
+  void _exportSubject(Subject subject, BuildContext context) async {
+    for (Occurrence o in _subject.occurrences) {
+      Repetition rep;
+      int frequency;
+      add2calendar.FrequencyType type;
+      String exerciseOrLecture;
+      o.exercise
+          ? exerciseOrLecture = "Übung"
+          : exerciseOrLecture = "Vorlesung";
+
+      _subject.occurrences.forEach((element) {
+        rep = element.repetition;
+        if ("Repetition.weekly" == rep.toString()) {
+          type = add2calendar.FrequencyType.WEEKLY;
+          frequency = 1;
+        } else if ("Repetition.twoWeekly" == rep.toString()) {
+          type = add2calendar.FrequencyType.WEEKLY;
+          frequency = 2;
+        } else if ("Repetition.monthly" == rep.toString()) {
+          type = add2calendar.FrequencyType.MONTHLY;
+          frequency = 1;
+        }
+
+        o.timetableOccurrences.forEach((element) {
+          add2calendar.AddToCalendar.addToCalendar(
+            title: element.shortName,
+            startTime: element.startTime,
+            endTime: element.endTime,
+            location: element.room,
+            description: element.name +
+                "\n\n" +
+                exerciseOrLecture +
+                "\n\n" +
+                element.eventNote +
+                "\n\n" +
+                _subject.generalNote,
+            isAllDay: false,
+            frequency: frequency,
+            frequencyType: type,
+          );
+        });
+      });
+    }
   }
 
   void _deleteSubject(Subject subject, BuildContext context) async {
@@ -115,8 +157,7 @@ class SubjectTile extends StatelessWidget {
                             minFontSize: 16,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          AutoSizeText(
-                              _subject.professor,
+                          AutoSizeText(_subject.professor,
                               style: TextStyle(fontSize: PROF_FONT_SIZE),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
