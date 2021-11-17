@@ -35,6 +35,10 @@ class UsefulLinksScreen extends StatelessWidget {
       body: ListView(
         children: [
           buildListTile(
+              'Akademisches Auslandsamt',
+              'https://www.oth-regensburg.de/international.html',
+              Icons.local_airport_sharp),
+          buildListTile(
               'Allgemeine Studienberatung',
               'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung.html',
               Icons.question_answer_outlined),
@@ -78,6 +82,9 @@ class UsefulLinksScreen extends StatelessWidget {
               'Hochschulführer für Studierende mit Behinderung/psychischer und chronischer Erkrankung',
               'https://www.oth-regensburg.de/fileadmin/media/studium/service_und_beratung/chancengleichheit/pdf/2020_10_HS-Fuehrer_Handicap_Langfassung.pdf',
               Icons.accessible),
+          buildListTile('Informationen und Hilfe für pflegende Angehörige',
+              'https://www.oth-regensburg.de/de/studium/service-und-beratung/familienbuero/pflegende-angehoerige.html#panel-57034-3',
+              Icons.medical_services),
           buildListTileForModuleHandBooks(context),
           buildListTile(
               'OTH Portal (HisInOne)',
