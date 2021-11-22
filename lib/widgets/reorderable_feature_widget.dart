@@ -218,13 +218,25 @@ class _RearrangeableFeaturePageviewState
   Widget _buildDraggableFeatureNavButton(
       String iconPath, String text, Function onPressed, Feature feature,
       [String tooltip]) {
-    double homeScreenButtonSize = ((MediaQuery.of(context).size.height -
-            MediaQuery.of(context).padding.top) /
+    double homeScreenButtonSize = ((MediaQuery
+        .of(context)
+        .size
+        .height -
+        MediaQuery
+            .of(context)
+            .padding
+            .top) /
         7);
 
     double homeScreenButtonMargin = (0.088 *
-            (MediaQuery.of(context).size.height -
-                MediaQuery.of(context).padding.top)) -
+        (MediaQuery
+            .of(context)
+            .size
+            .height -
+            MediaQuery
+                .of(context)
+                .padding
+                .top)) -
         40.023;
 
     double homeScreenButtonIconSize = homeScreenButtonSize * 0.65;
@@ -250,15 +262,23 @@ class _RearrangeableFeaturePageviewState
           // Aligns the buttons with each other because the text had different lengths
           Container(
             constraints: BoxConstraints(
-              minWidth: (MediaQuery.of(context).size.width / 2) -
-                  (MediaQuery.of(context).size.width / 12),
+              minWidth: (MediaQuery
+                  .of(context)
+                  .size
+                  .width / 2) -
+                  (MediaQuery
+                      .of(context)
+                      .size
+                      .width / 12),
             ),
           ),
           Semantics(
             excludeSemantics: true,
             child: Card(
               elevation: 4,
-              color: Theme.of(context).accentColor,
+              color: Theme
+                  .of(context)
+                  .accentColor,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25)),
               child: Padding(
@@ -275,31 +295,60 @@ class _RearrangeableFeaturePageviewState
       ),
     );
 
-    Widget draggableFeatureButton = Expanded(
-        child: DragTarget(builder: (context, accepted, rejected) {
-      return Draggable(
-          onDragUpdate: onDragUpdate,
-          data: feature,
-          child: featureButton,
-          feedback: Material(
-              child: _getFeatureButtonContainer(
-                  homeScreenButtonSize,
-                  homeScreenButtonIconSize,
-                  ImageIcon(AssetImage(iconPath)),
-                  onPressed,
-                  tooltip),
-              borderRadius: BorderRadius.circular(homeScreenButtonSize)),
-          childWhenDragging: Material(
-            child: _getFeatureButtonContainer(homeScreenButtonSize,
-                homeScreenButtonIconSize, Icon(null), onPressed, tooltip),
-            borderRadius: BorderRadius.all(Radius.circular(10)),
-          ));
-    }, onWillAccept: (data) {
-      return true;
-    }, onAccept: (data) {
-      _reorderFeatureList(data, feature);
-    }));
-    return draggableFeatureButton;
+    if(featureOrder.indexOf(feature) == 8) {
+      Widget draggableFeatureButton = Flexible(
+          child: DragTarget(builder: (context, accepted, rejected) {
+            return Draggable(
+                onDragUpdate: onDragUpdate,
+                data: feature,
+                child: featureButton,
+                feedback: Material(
+                    child: _getFeatureButtonContainer(
+                        homeScreenButtonSize,
+                        homeScreenButtonIconSize,
+                        ImageIcon(AssetImage(iconPath)),
+                        onPressed,
+                        tooltip),
+                    borderRadius: BorderRadius.circular(homeScreenButtonSize)),
+                childWhenDragging: Material(
+                  child: _getFeatureButtonContainer(homeScreenButtonSize,
+                      homeScreenButtonIconSize, Icon(null), onPressed, tooltip),
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                ));
+          }, onWillAccept: (data) {
+            return true;
+          }, onAccept: (data) {
+            _reorderFeatureList(data, feature);
+          }));
+      return draggableFeatureButton;
+    }
+    else {
+      Widget draggableFeatureButton = Expanded(
+          child: DragTarget(builder: (context, accepted, rejected) {
+            return Draggable(
+                onDragUpdate: onDragUpdate,
+                data: feature,
+                child: featureButton,
+                feedback: Material(
+                    child: _getFeatureButtonContainer(
+                        homeScreenButtonSize,
+                        homeScreenButtonIconSize,
+                        ImageIcon(AssetImage(iconPath)),
+                        onPressed,
+                        tooltip),
+                    borderRadius: BorderRadius.circular(homeScreenButtonSize)),
+                childWhenDragging: Material(
+                  child: _getFeatureButtonContainer(homeScreenButtonSize,
+                      homeScreenButtonIconSize, Icon(null), onPressed, tooltip),
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                ));
+          }, onWillAccept: (data) {
+            return true;
+          }, onAccept: (data) {
+            _reorderFeatureList(data, feature);
+          }));
+      return draggableFeatureButton;
+    }
   }
 
   List<Widget> _getNavButtonList() {
