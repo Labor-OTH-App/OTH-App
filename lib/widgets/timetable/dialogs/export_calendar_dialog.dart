@@ -66,6 +66,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
 
   void exportCalendar() async {
     if (_calendars.isNotEmpty) {
+      //TODO: hier muss der nutzer wählen können welchen kalender er will
       setState(() {
         _currentCalendarID = _calendars[0].id;
       });
@@ -110,7 +111,6 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
           return;
         }
       }
-      //TODO: hier wird nach den calendern gesucht und es kommt nichts an
       final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();
       setState(() {
         _calendars = calendarsResult?.data;
