@@ -210,6 +210,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
+  // CURRENTLY UNUSED
+  // ignore: unused_element
   void _showDeactivateMessageDialog(BuildContext context) {
     String message =
         "Auf Grund der aktuellen Corona Situation stehen die Lernräume derzeit nicht zur Verfügung. "

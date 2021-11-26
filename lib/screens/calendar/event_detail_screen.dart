@@ -54,6 +54,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         subject: 'OTH-Veranstaltung: ${widget.event.name}');
   }
 
+  // CURRENTLY UNUSED
+  // ignore: unused_element
   void _setOrganizerDescription() {
     String description = 'keine Beschreibung';
     String name = widget.event.organizer.name;

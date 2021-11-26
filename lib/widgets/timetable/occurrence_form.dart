@@ -234,6 +234,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         savedEndTime.day, _endTime.hour, _endTime.minute);
   }
 
+  // UNUSED
+  // ignore: unused_element
   String _validateRoom(String room) {
     if (room == null || room == "") {
       setState(() {

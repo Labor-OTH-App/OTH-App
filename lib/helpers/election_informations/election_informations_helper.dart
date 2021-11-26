@@ -1,17 +1,14 @@
 import 'package:oth_app/config/api_config.dart';
-import 'package:oth_app/services/base_service.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:oth_app/models/election_info.dart';
 import 'dart:async';
 
 class ElectionInformationsHelper {
-  BaseService _baseService = BaseService();
   static ElectionInfo electionInfo;
 
   static Future<String> getTextFor(String electionUnit) async {
     try {
-      Map<String, dynamic> payload = {};
 
       final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
       final response = await http.Client().get(

@@ -19,7 +19,6 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:device_calendar/device_calendar.dart';
 import 'package:oth_app/widgets/timetable/dialogs/export_calendar_dialog.dart';
 
 class TimetableScreen extends StatefulWidget {
@@ -84,7 +83,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
   ScrollController _scrollController;
   List<Holiday> _holidays = [];
   bool calendarSelected = false;
-  DeviceCalendarPlugin _deviceCalendarPlugin;
   String selectedCalendar = "";
   String calendarSelectionText = 'Kalender für Stundenplan-Export auswählen.';
   int _currentWeekOfYear;

@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
-import 'package:oth_app/services/base_service.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:http/http.dart' as http;
 
@@ -19,8 +18,6 @@ class FeedbackScreen extends StatefulWidget {
 
 class _FeedbackScreenState extends State<FeedbackScreen> {
   MediaQueryData queryData;
-
-  BaseService _baseService = BaseService();
 
   final _contactAddressController = TextEditingController();
   final _messageController = TextEditingController();
