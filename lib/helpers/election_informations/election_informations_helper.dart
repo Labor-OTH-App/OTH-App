@@ -1,4 +1,3 @@
-import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/services/base_service.dart';
 import 'package:http/http.dart' as http;

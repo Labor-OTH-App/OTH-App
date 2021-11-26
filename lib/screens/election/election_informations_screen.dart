@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/election_informations/election_informations_helper.dart';

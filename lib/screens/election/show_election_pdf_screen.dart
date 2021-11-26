@@ -1,12 +1,7 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
-import 'package:esys_flutter_share/esys_flutter_share.dart';
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
-import 'package:oth_app/models/pdf_data_screen_arguments.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 
 class ShowElectionPdfScreen extends StatelessWidget {

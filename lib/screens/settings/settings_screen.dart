@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
-import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
-import 'package:provider/provider.dart';
 
 class SettingsScreen extends StatelessWidget {
   static const routeName = "/settings-screen";

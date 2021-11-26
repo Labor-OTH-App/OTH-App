@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,7 +15,6 @@ import 'package:oth_app/services/meta_service.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
 import 'package:oth_app/widgets/timetable/subject_form.dart';
-import 'package:sembast/sembast.dart';
 import 'package:uuid/uuid.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
