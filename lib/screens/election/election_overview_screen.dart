@@ -60,11 +60,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         centerTitle: true,
       );
 
-  /**
-   * Builds a header widget which is used as both the candidates forwarding button / box
-   * as well as the header for the election information overview. As such, in case of the
-   * candidates header, a function forwarding to the detailed candidates page may be provided
-   */
+  /// Builds a header widget which is used as both the candidates forwarding button / box
+  /// as well as the header for the election information overview. As such, in case of the
+  /// candidates header, a function forwarding to the detailed candidates page may be provided
   Widget _buildHeaderBox(String text, double height, double paddingTop,
       double paddingBottom, Widget leftIcon, Widget rightIcon,
       [Function onPressed]) {
@@ -150,9 +148,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         ));
   }
 
-  /**
-   * Builds and returns the body widget that depends on the provided info coming from the API
-   */
+  /// Builds and returns the body widget that depends on the provided info coming from the API
   Widget _getLoadedContent(ElectionInfo info) {
     return Padding(
         padding: const EdgeInsets.only(top: 126.0, left: 12.0, right: 12.0),
@@ -228,17 +224,13 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         ));
   }
 
-  /**
-   * Returns a formatted string for the given date
-   */
+  /// Returns a formatted string for the given date
   String _dateToString(DateTime date) {
     Locale myLocale = Localizations.localeOf(context);
     return DateFormat("dd. LLLL", myLocale.countryCode).format(date);
   }
 
-  /**
-   * Returns a column containing one row for each widget in the given widgets
-   */
+  /// Returns a column containing one row for each widget in the given widgets
   Widget _buildColumn(Iterable<Widget> widgets) {
     List<Row> rows = <Row>[];
     for (Widget widget in widgets) {
@@ -253,12 +245,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     );
   }
 
-  /**
-   * Returns a map containing the voting information
-   * (keys: university institutions to elect, values: respective amount of votes)
-   * Note: this information may be better suited for the API instead of being provided in a static way
-   * as the amount of votes for certain university institutions may vary from time to time
-   */
+  /// Returns a map containing the voting information
+  /// (keys: university institutions to elect, values: respective amount of votes)
+  /// Note: this information may be better suited for the API instead of being provided in a static way
+  /// as the amount of votes for certain university institutions may vary from time to time
   Map<String, int> _getVotingInformationMap() {
     Map<String, int> votingInfoMap = Map();
     votingInfoMap.putIfAbsent("Senat", () => 2);
@@ -267,9 +257,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     return votingInfoMap;
   }
 
-  /**
-   * Builds the widget displaying the voting information
-   */
+  /// Builds the widget displaying the voting information
   Widget _buildVotingInfoComponent() {
     Map<String, int> votingInfoMap = _getVotingInformationMap();
     return Row(
@@ -313,10 +301,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             color: Colors.grey));
   }
 
-  /**
-   * Returns a padding with a default bottom padding containing the provided text.
-   * In addition, a custom padding may be provided
-   */
+  /// Returns a padding with a default bottom padding containing the provided text.
+  /// In addition, a custom padding may be provided
   Widget _buildText(String text, [EdgeInsetsGeometry padding]) {
     // Text used in Allgemeine Informationen
     return Padding(
@@ -324,10 +310,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         child: Text(text, style: TextStyle(fontSize: 15)));
   }
 
-  /**
-   * Function for building the buttons forwarding to the detailed election information pages.
-   * The forwarding logic is provided via the onPressed argument
-   */
+  /// Function for building the buttons forwarding to the detailed election information pages.
+  /// The forwarding logic is provided via the onPressed argument
   Widget _buildForwardingButton(String buttonText, Function onPressed) {
     return Row(
       children: <Widget>[
@@ -386,9 +370,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     );
   }
 
-  /**
-   * Returns a padding which may wrap an optional icon
-   */
+  /// Returns a padding which may wrap an optional icon
   Widget _getPaddingForIcon(double leftPadding, double rightPadding,
       [StatelessWidget icon]) {
     return Padding(
@@ -396,9 +378,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         child: icon);
   }
 
-  /**
-   * Returns the overarching election overview widget
-   */
+  /// Returns the overarching election overview widget
   Widget _electionOverviewGeneralInfoWidget() {
     Function openCandidateOverviewScreen = () =>
         Navigator.of(context).pushNamed(CandidateOverviewScreen.routeName);
