@@ -104,8 +104,8 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
         ),
       ),
       actions: <Widget>[
-        FlatButton(
-          child: Text("Ok", style: TextStyle(color: Colors.black)),
+        TextButton(
+          child: Text("Ok"),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ],

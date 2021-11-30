@@ -112,7 +112,7 @@ class BusConnectionService {
       print(stacktrace);
 
       if (error.response.statusCode == 404)
-        return List();
+        return [];
       else
         return Future.error(error);
     } catch (error, stacktrace) {
@@ -214,7 +214,7 @@ class BusConnectionService {
       print(stacktrace);
 
       if (error.response.statusCode == 404)
-        return List();
+        return [];
       else
         return Future.error(error);
     } catch (error, stacktrace) {
