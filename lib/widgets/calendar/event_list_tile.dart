@@ -19,8 +19,7 @@ class EventTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    NewsFeedBloc newsFeedBloc = BlocProvider.of<NewsFeedBloc>(context);
-    NewsFeedState state = newsFeedBloc.state;
+    NewsFeedState state = BlocProvider.of<NewsFeedBloc>(context).state;
     Faculty faculty;
     if (state is NewsFeedLoaded) {
       for (Faculty f in state.faculties) {
