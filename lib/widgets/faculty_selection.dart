@@ -34,7 +34,7 @@ class FacultySelection extends StatelessWidget {
                   )
                 : Card(
                     elevation: 2,
-                    color: Theme.of(context).accentColor,
+                    color: Theme.of(context).colorScheme.secondary,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15)),
                     child: Padding(

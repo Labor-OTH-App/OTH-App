@@ -368,7 +368,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             Icons.alarm,
             size: 35,
           ),
-          backgroundColor: Theme.of(context).accentColor,
+          backgroundColor: Theme.of(context).colorScheme.secondary,
         ),
       ),
     );

@@ -32,7 +32,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var boxColor = Theme.of(context).primaryColor;
-    var textColor = Theme.of(context).accentColor;
+    var textColor = Theme.of(context).colorScheme.secondary;
 
     return Scaffold(
         appBar: AppBar(

@@ -169,8 +169,14 @@ class OthApp extends StatelessWidget {
           title: "OTH APP",
           showSemanticsDebugger: false,
           theme: ThemeData(
-            primarySwatch: ColorsHelper.PRIMARY_SWATCH,
-            accentColor: ColorsHelper.ACCENT_COLOR,
+            primaryColor: ColorsHelper.PRIMARY_COLOR,
+            colorScheme: ColorScheme.fromSwatch(
+                primarySwatch: ColorsHelper.PRIMARY_SWATCH)
+                .copyWith(secondary: ColorsHelper.SECONDARY_COLOR),
+            buttonTheme: ButtonThemeData(
+              buttonColor: Theme.of(context).colorScheme.secondary,
+              textTheme: ButtonTextTheme.primary,
+            ),
             canvasColor: ColorsHelper.CANVAS_COLOR,
             focusColor: ColorsHelper.FOCUS_COLOR,
             fontFamily: 'ABeeZee',
@@ -432,7 +438,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         child: MaterialButton(
                           padding: EdgeInsets.all(0),
                           minWidth: double.infinity,
-                          color: Theme.of(context).accentColor,
+                          color: Theme.of(context).colorScheme.secondary,
                           onPressed: () => Navigator.of(context)
                               .pushNamed(ElectionOverviewScreen.routeName),
                           child: Column(
@@ -453,15 +459,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                       AssetImage(
                                           "assets/icons/election/dropping-vote-in-box.png"),
                                       size: 30,
-                                      color: Theme.of(context).accentColor,
+                                      color: Theme.of(context).colorScheme.secondary,
                                     ),
                                     Text(heading,
                                         style: TextStyle(
                                             color:
-                                                Theme.of(context).accentColor,
+                                                Theme.of(context).colorScheme.secondary,
                                             fontSize: 18)),
                                     Icon(Icons.arrow_forward_ios,
-                                        color: Theme.of(context).accentColor,
+                                        color: Theme.of(context).colorScheme.secondary,
                                         size: 24)
                                   ],
                                 ),

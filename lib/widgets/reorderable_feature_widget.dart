@@ -171,7 +171,7 @@ class _RearrangeableFeaturePageviewState
         margin: EdgeInsets.only(bottom: 2),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Theme.of(context).accentColor,
+          color: Theme.of(context).colorScheme.secondary,
           boxShadow: [
             BoxShadow(
               color: Colors.black26,
@@ -256,7 +256,7 @@ class _RearrangeableFeaturePageviewState
             excludeSemantics: true,
             child: Card(
               elevation: 4,
-              color: Theme.of(context).accentColor,
+              color: Theme.of(context).colorScheme.secondary,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25)),
               child: Padding(

@@ -4,8 +4,8 @@ class ColorsHelper {
   static const PRIMARY_COLOR_NUM = 0xFF000000;
   static const PRIMARY_COLOR = Color(PRIMARY_COLOR_NUM);
 
-  static const ACCENT_COLOR_NUM = 0xffF2F2F2;
-  static const ACCENT_COLOR = Color(ACCENT_COLOR_NUM);
+  static const SECONDARY_COLOR_NUM = 0xffF2F2F2;
+  static const SECONDARY_COLOR = Color(SECONDARY_COLOR_NUM);
 
   static const CANVAS_COLOR_NUM = 0xffE0E0E0;
   static const CANVAS_COLOR = Color(CANVAS_COLOR_NUM);
