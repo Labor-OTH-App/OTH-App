@@ -31,13 +31,12 @@ class ElectionInformationsHelper {
           return electionInfo.whatToVoteKonvent;
         case "Fakultätsrat":
           return electionInfo.whatToVoteFaculty;
+        default:
+          throw Exception('Unknown electionUnit: $electionUnit');
       }
     } catch (error) {
       print(error.toString());
       return Future.error(error);
     }
   }
-
-//static W
-
 }

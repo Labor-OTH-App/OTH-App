@@ -16,9 +16,7 @@ class ElectionService {
       print(error);
       print(stacktrace);
 
-      if (error.response.statusCode == 404) {
-        return Future.error(error);
-      }
+      return Future.error(error);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
