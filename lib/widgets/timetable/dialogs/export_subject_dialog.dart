@@ -17,10 +17,11 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
   String exportFailedNoCalendar =
-      'Konnte nicht exportiert werden, kein Kalender auf dem Gerät gefunden.';
+      'Konnte nicht exportiert werden, da kein Kalenderprofil auf dem Gerät gefunden wurde.';
   String exportSuccess = 'Fach erfolgreich exportiert.';
-  String _currentCalendarID = '';
+
   List<Calendar> _calendars;
+  Calendar _selectedCalendar;
 
   _ExportSubjectDialogState() {
     _deviceCalendarPlugin = new DeviceCalendarPlugin();
@@ -35,9 +36,28 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text("Fach exportieren"),
-      content: Text(
-          "Das Fach aus der OTH-App wird in den Systemkalender exportiert."),
+      title: Text("Wähle deinen Kalender zum Exportieren"),
+      content: Container(
+        height: MediaQuery.of(context).size.height * 0.6,
+        width: MediaQuery.of(context).size.height * 0.5,
+        child: ListView.builder(
+          itemCount: _calendars?.length ?? 0,
+          itemBuilder: (BuildContext context, int index) {
+            return RadioListTile<Calendar>(
+              title: Text(_calendars[index].name),
+              activeColor: Color(_calendars[index].color),
+              value: _calendars[index],
+              groupValue: _selectedCalendar,
+              onChanged: (newSelectedCalendar) {
+                setState(() {
+                  _selectedCalendar = newSelectedCalendar;
+                });
+              },
+              controlAffinity: ListTileControlAffinity.trailing,
+            );
+          },
+        ),
+      ),
       actions: <Widget>[
         TextButton(
           child: Text(
@@ -63,14 +83,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   }
 
   void exportCalendar(Subject subject) async {
-    //TODO: hier muss der nutzer wählen können welchen kalender er will
     if (_calendars.isNotEmpty) {
-      setState(() {
-        _currentCalendarID = _calendars[0].id;
-      });
       await _addEventToCalendar(subject);
-      Navigator.of(context).pop();
-      showSuccessOrFailureDialog(exportSuccess);
     } else {
       Navigator.of(context).pop();
       showSuccessOrFailureDialog(exportFailedNoCalendar);
@@ -78,14 +92,16 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   }
 
   Future _addEventToCalendar(Subject subject) async {
-        for (Occurrence occurrence in subject.occurrences) {
-          Event event =
-          ExportHelper.createEvent(subject, occurrence, _currentCalendarID);
-          final createEventResult =
+    for (Occurrence occurrence in subject.occurrences) {
+      Event event =
+          ExportHelper.createEvent(subject, occurrence, _selectedCalendar.id.toString());
+      final createEventResult =
           await _deviceCalendarPlugin.createOrUpdateEvent(event);
-          if (!createEventResult.isSuccess &&
-              (createEventResult.data?.isNotEmpty ?? true)) {}
-        }
+      if (!createEventResult.isSuccess &&
+          (createEventResult.data?.isNotEmpty ?? true)) {}
+    }
+    Navigator.of(context).pop();
+    showSuccessOrFailureDialog(exportSuccess);
   }
 
   void _retrieveCalendars() async {
@@ -99,7 +115,14 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       }
       final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();
       setState(() {
-        _calendars = calendarsResult?.data;
+        _calendars = List.from(calendarsResult?.data);
+        if (_calendars.isNotEmpty) {
+          _selectedCalendar = _calendars[0];
+        }
+        else {
+          Navigator.of(context).pop();
+          showSuccessOrFailureDialog(exportFailedNoCalendar);
+        }
       });
     } catch (e) {
       print(e);

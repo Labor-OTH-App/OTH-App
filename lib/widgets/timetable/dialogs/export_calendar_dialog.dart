@@ -128,7 +128,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         }
       }
       final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();
-       setState(() {
+      setState(() {
         _calendars = List.from(calendarsResult?.data);
         if (_calendars.isNotEmpty) {
           _selectedCalendar = _calendars[0];
