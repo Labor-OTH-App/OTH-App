@@ -56,10 +56,10 @@ class _RearrangeableFeaturePageviewState
   static const FEATURES_PER_ROW = 2;
 
   // The threshold percentage value at which a right screen switch will be initialized if a feature button is dragged to the edge of the screen
-  static const RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.06;
+  static const RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.05;
 
   // The threshold percentage value at which a left screen switch will be initialized if a feature button is dragged to the edge of the screen
-  static const LEFT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.20;
+  static const LEFT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.05;
 
   Widget _buildNotificationIcon(
       int notificationCount, bool visible, String name) {
@@ -166,7 +166,7 @@ class _RearrangeableFeaturePageviewState
   }
 
   Widget _getFeatureButtonContainer(homeScreenButtonSize,
-      homeScreenButtonIconSize, icon, onPressed, tooltip) {
+      homeScreenButtonIconSize, icon, onPressed) {
     return Container(
         margin: EdgeInsets.only(bottom: 2),
         decoration: BoxDecoration(
@@ -185,7 +185,6 @@ class _RearrangeableFeaturePageviewState
         child: IconButton(
             iconSize: homeScreenButtonIconSize,
             color: Theme.of(context).primaryColor,
-            tooltip: tooltip,
             icon: icon,
             onPressed: onPressed));
   }
@@ -214,8 +213,7 @@ class _RearrangeableFeaturePageviewState
   }
 
   Widget _buildDraggableFeatureNavButton(
-      String iconPath, String text, Function onPressed, Feature feature,
-      [String tooltip]) {
+      String iconPath, String text, Function onPressed, Feature feature) {
     double homeScreenButtonSize = ((MediaQuery.of(context).size.height -
             MediaQuery.of(context).padding.top) /
         7);
@@ -227,10 +225,6 @@ class _RearrangeableFeaturePageviewState
 
     double homeScreenButtonIconSize = homeScreenButtonSize * 0.65;
 
-    if (tooltip == null) {
-      tooltip = text;
-    }
-
     Container featureButton = Container(
       constraints: BoxConstraints(minWidth: 100, maxWidth: 200),
       margin: EdgeInsets.symmetric(vertical: homeScreenButtonMargin),
@@ -241,8 +235,7 @@ class _RearrangeableFeaturePageviewState
                 homeScreenButtonSize,
                 homeScreenButtonIconSize,
                 ImageIcon(AssetImage(iconPath)),
-                onPressed,
-                tooltip),
+                onPressed),
             _buildNotificationBadge(text)
           ]),
           // Aligns the buttons with each other because the text had different lengths
@@ -275,7 +268,7 @@ class _RearrangeableFeaturePageviewState
 
     Widget draggableFeatureButton = Expanded(
         child: DragTarget(builder: (context, accepted, rejected) {
-      return Draggable(
+      return LongPressDraggable(
           onDragUpdate: onDragUpdate,
           data: feature,
           child: featureButton,
@@ -284,12 +277,11 @@ class _RearrangeableFeaturePageviewState
                   homeScreenButtonSize,
                   homeScreenButtonIconSize,
                   ImageIcon(AssetImage(iconPath)),
-                  onPressed,
-                  tooltip),
+                  onPressed),
               borderRadius: BorderRadius.circular(homeScreenButtonSize)),
           childWhenDragging: Material(
             child: _getFeatureButtonContainer(homeScreenButtonSize,
-                homeScreenButtonIconSize, Icon(null), onPressed, tooltip),
+                homeScreenButtonIconSize, Icon(null), onPressed),
             borderRadius: BorderRadius.all(Radius.circular(10)),
           ));
     }, onWillAccept: (data) {
