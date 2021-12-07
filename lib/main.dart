@@ -37,6 +37,7 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
@@ -247,7 +248,8 @@ class OthApp extends StatelessWidget {
                 CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) =>
                 CandidateFavoritesScreen(),
-            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen()
+            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen(),
+            UrWalkingScreen.routeName: (ctx) => UrWalkingScreen()
           },
         ),
       ),

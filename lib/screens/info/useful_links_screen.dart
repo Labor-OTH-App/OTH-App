@@ -118,6 +118,9 @@ class UsefulLinksScreen extends StatelessWidget {
               'Stuv Chat',
               'https://stuv.oth-regensburg.de/stud-chat/channel/welcome',
               Icons.chat_outlined),
+          buildListTile('URwalking - Campus Navigation',
+              'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur',
+              Icons.directions_walk),
           buildListTile('Virtual Nanny', 'https://virtualnanny.de/home',
               Icons.child_care),
           buildListTile(

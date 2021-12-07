@@ -146,7 +146,7 @@ class _FoodListState extends State<FoodList> {
                       fontSize: 16,
                       fontWeight: FontWeight.normal)),
               subtitle: Text(
-                  CanteenHelper.formatAllergens(food.ingredients.toSet()),
+                  CanteenHelper.formatIngredients(food.ingredients),
                   style: TextStyle(
                       color: Colors.grey,
                       fontSize: 14,
