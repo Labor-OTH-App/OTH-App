@@ -14,6 +14,8 @@ import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
+  static const int _FILTER_MONTHS_FUTURE = 3;
+
   FacultyRepository _facultyRepository;
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
@@ -151,7 +153,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     }
 
-    feedItems.sort((item1, item2) => item2.date.compareTo(item1.date));
+    feedItems = _filterFeedItemsByDate(feedItems);
     _newsFeedStore.update(feedItems);
     return feedItems;
   }
@@ -173,6 +175,19 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     }
     return additionalFeeds;
+  }
+
+  /// Filters out all feedItems after the _FILTER_MONTHS_FUTURE range
+  List<FeedItem> _filterFeedItemsByDate(List<FeedItem> feedItems) {
+    var currentDate = DateTime.now();
+    var maxFilterDate =
+        DateTime(currentDate.year, currentDate.month + _FILTER_MONTHS_FUTURE);
+    var filteredFeedItems = feedItems
+        .where((feedItem) => feedItem.date.isBefore(maxFilterDate))
+        .toList();
+    filteredFeedItems.sort((item1, item2) => item2.date.compareTo(item1.date));
+
+    return filteredFeedItems;
   }
 
   int _calcNewItemCount(List<FeedItem> feedItems, DateTime lastDate) {
