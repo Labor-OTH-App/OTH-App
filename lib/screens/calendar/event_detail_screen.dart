@@ -447,6 +447,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
         break;
     }
     _date = _event.startTime.subtract(duration);
+    _event.isNotificationSet = true;
     _scheduleNotification();
     Navigator.of(context).pop();
 /*

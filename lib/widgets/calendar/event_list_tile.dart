@@ -14,7 +14,7 @@ class EventTile extends StatelessWidget {
   final bool roundedCorners;
   final double _listTileHeight = 68.0;
 
-  const EventTile({Key key, this.event, this.color, this.roundedCorners})
+  EventTile({Key key, this.event, this.color, this.roundedCorners})
       : super(key: key);
 
   @override
@@ -86,10 +86,30 @@ class EventTile extends StatelessWidget {
                       ],
                     ),
                   ),
-                )
+                ),
+                getNotificationIcon()
               ],
             ),
           ),
         ));
+  }
+
+  Widget getNotificationIcon() {
+    if (event.isNotificationSet == true) {
+      return Container(
+        padding: EdgeInsets.all(3),
+        decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            //borderRadius: BorderRadius.circular(10),
+            color: Colors.deepOrange),
+        constraints: BoxConstraints(
+          minWidth: 13,
+          minHeight: 13,
+        ),
+      );
+    }
+    else {
+      return Container();
+    }
   }
 }
