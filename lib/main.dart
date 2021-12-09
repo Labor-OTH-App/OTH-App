@@ -37,6 +37,7 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/material.dart';
@@ -64,6 +65,7 @@ import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'blocs/bus_connection/bus_connection_bloc.dart';
+import 'helpers/colors_helper.dart';
 import 'helpers/notifications_helper.dart';
 import 'models/election/election_info.dart';
 
@@ -168,10 +170,10 @@ class OthApp extends StatelessWidget {
           title: "OTH APP",
           showSemanticsDebugger: false,
           theme: ThemeData(
-            primaryColor: Colors.black,
-            accentColor: Color(0xffF2F2F2),
-            canvasColor: Color(0xffE0E0E0),
-            focusColor: Color(0xffA1CD08),
+            primarySwatch: ColorsHelper.PRIMARY_SWATCH,
+            accentColor: ColorsHelper.ACCENT_COLOR,
+            canvasColor: ColorsHelper.CANVAS_COLOR,
+            focusColor: ColorsHelper.FOCUS_COLOR,
             fontFamily: 'ABeeZee',
           ),
           home: HomeScreen(),
@@ -240,7 +242,8 @@ class OthApp extends StatelessWidget {
                 CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) =>
                 CandidateFavoritesScreen(),
-            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen()
+            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen(),
+            UrWalkingScreen.routeName: (ctx) => UrWalkingScreen()
           },
         ),
       ),
