@@ -228,11 +228,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     _subject.occurrences =
         _subject.occurrences.where((occ) => !(occ.isDeleted ?? false)).toList();
 
-    // In case of change create/recreate Timetable Occurrences
-    if (_changed) {
-      for (Occurrence occ in _subject.occurrences) {
-        await _createTimetableOccurrences(occ);
-      }
+    // Save Timetable Occurrences
+    for (Occurrence occ in _subject.occurrences) {
+      await _createTimetableOccurrences(occ);
     }
   }
 
