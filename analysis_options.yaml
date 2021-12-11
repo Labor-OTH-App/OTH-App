@@ -36,6 +36,11 @@ linter:
     # "In existing code that uses ALL_CAPS_WITH_UNDERSCORES for constants,
     # you may continue to use all caps to stay consistent"
     constant_identifier_names: false
+    # Disable prefer collection literals
+    # https://dart-lang.github.io/linter/lints/prefer_collection_literals.html
+    # If you do need to support older versions of the SDK,
+    # then replace the set literal with code that creates the set without the use of a literal"
+    prefer_collection_literals : false
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
