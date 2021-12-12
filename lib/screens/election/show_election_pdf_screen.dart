@@ -17,23 +17,24 @@ class ShowElectionPdfScreen extends StatelessWidget {
             return PDFViewer(document: snapshot.data);
           } else {
             return Center(
-              child: Container(
+              child: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.75,
                 child: Text(
                   errorMessage,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 20),
+                  style: const TextStyle(fontSize: 20),
                 ),
               ),
             );
           }
         } else {
-          if (Platform.isAndroid)
+          if (Platform.isAndroid) {
             return Center(
                 child: CircularProgressIndicator(
                     backgroundColor: Theme.of(context).primaryColor));
-          else
-            return Center(child: CupertinoActivityIndicator());
+          } else {
+            return const Center(child: CupertinoActivityIndicator());
+          }
         }
       },
     );
@@ -45,7 +46,7 @@ class ShowElectionPdfScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("STUD. MITBESTIMMUNG"),
+        title: const Text("STUD. MITBESTIMMUNG"),
       ),
       body: _buildPdfContent(context, arguments.pdfUrl, arguments.errorMessage),
     );

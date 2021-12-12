@@ -9,7 +9,7 @@ class UrWalkingScreen extends StatelessWidget {
     return WebviewScaffold(
       url: 'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur',
       appBar: AppBar(
-        title: Text("Campus Navigation"),
+        title: const Text("Campus Navigation"),
       ),
     );
   }

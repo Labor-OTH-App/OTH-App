@@ -13,19 +13,19 @@ class MetaData {
       this.equipments, this.roomTypes);
 
   MetaData.fromJson(Map<String, dynamic> data) {
-    this.holidays = data["holidays"]
+    holidays = data["holidays"]
         .map<Holiday>((holiday) => Holiday.fromJson(holiday))
         .toList();
-    this.semesterPeriods = data["semesterPeriods"]
+    semesterPeriods = data["semesterPeriods"]
         .map<SemesterPeriod>(
             (semesterPeriod) => SemesterPeriod.fromJson(semesterPeriod))
         .toList();
 
     var roomFinderFilterData = data["roomFinderFilter"];
-    this.buildingLetters = roomFinderFilterData["buildings"].cast<String>();
-    this.equipments = roomFinderFilterData["equipment"]
+    buildingLetters = roomFinderFilterData["buildings"].cast<String>();
+    equipments = roomFinderFilterData["equipment"]
         .map<Equipment>((equipment) => Equipment.fromJson(equipment))
         .toList();
-    this.roomTypes = roomFinderFilterData["roomTypes"].cast<String>();
+    roomTypes = roomFinderFilterData["roomTypes"].cast<String>();
   }
 }

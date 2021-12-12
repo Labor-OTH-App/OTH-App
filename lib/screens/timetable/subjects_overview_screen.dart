@@ -33,7 +33,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: Text('Fächer'),
+      title: const Text('Fächer'),
       centerTitle: true,
       actions: <Widget>[
         _getFAB(),
@@ -71,8 +71,8 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   }
 
   Widget _buildDefaultErrorState() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Text(
           "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
     );
@@ -82,7 +82,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     return FloatingActionButton(
       onPressed: _addSubject,
       tooltip: "Fach hinzufügen",
-      child: Icon(
+      child: const Icon(
         Icons.add,
         color: Colors.white,
       ),

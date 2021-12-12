@@ -20,7 +20,7 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
       yield TimetableLoading();
       try {
         List<Subject> subjects = await _timetableStore.getAll();
-        if (subjects.length > 0) {
+        if (subjects.isNotEmpty) {
           yield TimetableLoaded(subjects);
         }
       } catch (error, stacktrace) {

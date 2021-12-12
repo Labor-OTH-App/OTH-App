@@ -57,7 +57,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: new RefreshIndicator(
+      body: RefreshIndicator(
         color: Theme.of(context).primaryColor,
         child: _feedItemsListView(),
         onRefresh: _refresh,
@@ -66,7 +66,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("NEUIGKEITEN"),
+        title: const Text("NEUIGKEITEN"),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -117,11 +117,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _getErrorContent() {
-    return new RefreshIndicator(
+    return RefreshIndicator(
       child: SingleChildScrollView(
-        physics: AlwaysScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Center(
               child: Text(
@@ -134,7 +134,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
             radius: 28,
             backgroundColor: Color(int.parse("0xffcfd1d1")),
             child: IconButton(
-              icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+              icon: const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
               tooltip: 'Refresh',
               onPressed: _refresh,
             ),

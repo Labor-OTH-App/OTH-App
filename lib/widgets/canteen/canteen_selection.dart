@@ -25,11 +25,13 @@ class _CanteenSelectionState extends State<CanteenSelection> {
           if (!snapshot.hasError) {
             _selectedCanteen = snapshot.data;
             return buildLoadedContent(_canteenRepository.getCanteens());
-          } else
-            return Text(
+          } else {
+            return const Text(
                 "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
-        } else
+          }
+        } else {
           return LoadingIndicator(context).get();
+        }
       },
     );
   }
@@ -43,7 +45,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
       child: Container(
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
         ),
         height: 48,
         child: Padding(
@@ -51,7 +53,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
           child: Row(
             children: <Widget>[
               IconButton(
-                icon: Icon(Icons.filter_list),
+                icon: const Icon(Icons.filter_list),
                 color: Colors.transparent,
                 tooltip: "Mensa wählen",
                 onPressed: () {
@@ -66,7 +68,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
                   _selectedCanteen == null ? "" : _selectedCanteen.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                       color: Colors.white,
                       letterSpacing: 1.5,
                       fontSize: 18,
@@ -74,7 +76,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
                 ),
               ),
               IconButton(
-                icon: Icon(Icons.filter_list),
+                icon: const Icon(Icons.filter_list),
                 color: Colors.white,
                 tooltip: "Mensa wählen",
                 onPressed: () {
@@ -93,9 +95,9 @@ class _CanteenSelectionState extends State<CanteenSelection> {
 
   Widget createCanteenSelectionDialog(List<Canteen> canteens) {
     return AlertDialog(
-      title: Text("Wähle deine Mensa"),
+      title: const Text("Wähle deine Mensa"),
       content: SingleChildScrollView(
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.6,
           width: MediaQuery.of(context).size.height * 0.9,
           child: ListView.builder(
@@ -116,7 +118,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text("Ok", style: TextStyle(color: Colors.black)),
+          child: const Text("Ok", style: TextStyle(color: Colors.black)),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ],

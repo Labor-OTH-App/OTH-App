@@ -6,9 +6,9 @@ class JobLocation {
   JobLocation(this.lat, this.lng, this.radius);
 
   JobLocation.fromJson(Map<String, dynamic> data) {
-    this.lat = data["lat"];
-    this.lng = data["lng"];
-    this.radius = data["radius"];
+    lat = data["lat"];
+    lng = data["lng"];
+    radius = data["radius"];
   }
 
   Map<String, dynamic> toMap() => {"lat": lat, "lng": lng, "radius": radius};

@@ -6,7 +6,7 @@ class Calendar extends StatefulWidget {
   final ScrollToOffsetCallback scrollToOffset;
   final Function(DateTime) selectedDateCallback;
 
-  Calendar(
+  const Calendar(
       {Key key,
       @required this.scrollToOffset,
       @required this.selectedDateCallback})
@@ -31,8 +31,8 @@ class _CalendarState extends State<Calendar> {
     'November',
     'Dezember'
   ];
-  final _calendarDayColor = Color.fromRGBO(196, 196, 196, 1);
-  final _calendarTodaySelectedDayColor = Color.fromRGBO(80, 80, 80, 1);
+  final _calendarDayColor = const Color.fromRGBO(196, 196, 196, 1);
+  final _calendarTodaySelectedDayColor = const Color.fromRGBO(80, 80, 80, 1);
 
   var _calendarVisible = false;
   var _selectedMonth;
@@ -59,7 +59,7 @@ class _CalendarState extends State<Calendar> {
   void _startCalendarDemo() async {
     if (!await _checkCalendarDemoDisabled()) {
       // delay
-      await Future.delayed(Duration(milliseconds: 800));
+      await Future.delayed(const Duration(milliseconds: 800));
       // begin slide down animation for calendar
       setState(() {
         _calendarVisible = true;
@@ -76,10 +76,11 @@ class _CalendarState extends State<Calendar> {
   Future<void> _loadCalendarVisibleState() async {
     final prefs = await SharedPreferences.getInstance();
     bool loadedState = prefs.getBool('calendarExpanded');
-    if (loadedState != null && await _checkCalendarDemoDisabled())
+    if (loadedState != null && await _checkCalendarDemoDisabled()) {
       setState(() {
         _calendarVisible = loadedState;
       });
+    }
   }
 
   Future<void> _disableCalendarDemo() async {
@@ -151,7 +152,7 @@ class _CalendarState extends State<Calendar> {
 
   Widget _buildCalendarTitle() {
     return Padding(
-      padding: EdgeInsets.only(left: 4.0, right: 4.0),
+      padding: const EdgeInsets.only(left: 4.0, right: 4.0),
       child: Container(
         height: 48,
         decoration: BoxDecoration(
@@ -232,7 +233,7 @@ class _CalendarState extends State<Calendar> {
       crossFadeState: _calendarVisible
           ? CrossFadeState.showSecond
           : CrossFadeState.showFirst,
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 300),
       firstChild: Container(),
       secondChild: Card(
         elevation: 4,

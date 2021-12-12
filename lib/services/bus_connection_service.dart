@@ -40,7 +40,7 @@ class BusConnectionService {
 
           var jsonLinkData = json.decode(linkData[0]);
 
-          BusLineData busLineData = new BusLineData(
+          BusLineData busLineData = BusLineData(
               jsonLinkData['line'],
               jsonLinkData['stop'],
               jsonLinkData['tripCode'],
@@ -70,7 +70,7 @@ class BusConnectionService {
           int minute =
               int.parse(jsonLinkData['time'].toString().substring(3, 5));
 
-          DateTime departureDateTime = new DateTime(y, m, d, hour, minute);
+          DateTime departureDateTime = DateTime(y, m, d, hour, minute);
 
           var routeData = tdItem[1]
               .getElementsByTagName('a')[0]
@@ -111,10 +111,11 @@ class BusConnectionService {
       print(error);
       print(stacktrace);
 
-      if (error.response.statusCode == 404)
+      if (error.response.statusCode == 404) {
         return [];
-      else
+      } else {
         return Future.error(error);
+      }
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -196,7 +197,7 @@ class BusConnectionService {
             .where((element) => element.className.contains("stops-on"))
             .toList();
 
-        resultTables.forEach((element) {
+        for (var element in resultTables) {
           var busLineInfoData = element.getElementsByTagName('td').toList();
 
           busLineInfoItems.add(BusLineInfo(
@@ -204,7 +205,7 @@ class BusConnectionService {
               trimArrivalDeparture(busLineInfoData[1].text),
               trimArrivalDeparture(busLineInfoData[2].text),
               busLineInfoData[3].text));
-        });
+        }
       } else {
         throw Exception();
       }
@@ -213,10 +214,11 @@ class BusConnectionService {
       print(error);
       print(stacktrace);
 
-      if (error.response.statusCode == 404)
+      if (error.response.statusCode == 404) {
         return [];
-      else
+      } else {
         return Future.error(error);
+      }
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);

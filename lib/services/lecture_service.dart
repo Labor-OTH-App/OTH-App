@@ -3,7 +3,7 @@ import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/services/base_service.dart';
 
 class LectureService {
-  BaseService _baseService = BaseService();
+  final BaseService _baseService = BaseService();
 
   Future<List<Lecture>> getLecturesOfFaculty(String facultyId) async {
     final response = await _baseService

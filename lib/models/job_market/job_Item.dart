@@ -13,14 +13,14 @@ class JobItem {
   JobItem(this.id, this.title, this.logo, this.url, this.company, this.country);
 
   JobItem.fromJson(Map<String, dynamic> data) {
-    this.id = data["id"];
-    this.title = decode(data["title"]);
-    this.logo = data["logo"];
-    this.url = data["url"];
-    this.company = decode(data["company"]);
-    this.country = data["country"];
-    this.isFavorite = data["isFavorite"] == null ? false : data["isFavorite"];
-    this.refreshDate = data["refreshDate"] == null
+    id = data["id"];
+    title = decode(data["title"]);
+    logo = data["logo"];
+    url = data["url"];
+    company = decode(data["company"]);
+    country = data["country"];
+    isFavorite = data["isFavorite"] ?? false;
+    refreshDate = data["refreshDate"] == null
         ? null
         : DateTime.parse(data["refreshDate"]);
   }
@@ -33,7 +33,7 @@ class JobItem {
         "company": company,
         "country": country,
         "refreshDate": refreshDate == null ? null : refreshDate.toString(),
-        "isFavorite": isFavorite == null ? false : isFavorite,
+        "isFavorite": isFavorite ?? false,
       };
 
   String decode(String input) {

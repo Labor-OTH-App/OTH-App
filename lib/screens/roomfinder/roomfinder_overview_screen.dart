@@ -31,10 +31,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
 
   Completer<void> _refreshCompleter;
-  List<Building> _freeRoomsItems = new List<Building>.empty(growable: true);
+  List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
   List<Building>
       _searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
-  bool _searching = false; //true, wenn Eingabe vorhanden
+  final bool _searching = false; //true, wenn Eingabe vorhanden
 
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
@@ -65,7 +65,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Future _refresh() async {
-    BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder());
+    BlocProvider.of<RoomFinderBloc>(context).add(const UpdateRoomFinder());
     return _refreshCompleter.future;
   }
 
@@ -73,10 +73,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("LERNRAUMSUCHE"),
+        title: const Text("LERNRAUMSUCHE"),
         actions: <Widget>[
           IconButton(
-              icon: Icon(Icons.map),
+              icon: const Icon(Icons.map),
               onPressed: () => launch(
                   campusPlanUrl) /*Navigator.pushNamed(
               context,
@@ -90,29 +90,30 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       body: BlocBuilder(
         bloc: BlocProvider.of<MetaDataBloc>(context),
         builder: (BuildContext context, MetaDataState state) {
-          if (state is MetaDataUninitialized)
+          if (state is MetaDataUninitialized) {
             return _getLoadingContent();
-          else if (state is MetaDataLoading)
+          } else if (state is MetaDataLoading) {
             return _getLoadingContent();
-          else if (state is MetaDataLoaded) {
-            this._equipmentFilter = state.metaData.equipments;
-            this._roomTypeFilter = state.metaData.roomTypes;
+          } else if (state is MetaDataLoaded) {
+            _equipmentFilter = state.metaData.equipments;
+            _roomTypeFilter = state.metaData.roomTypes;
             return _getLoadedContent();
-          } else if (state is MetaDataLoadingError)
+          } else if (state is MetaDataLoadingError) {
             return _getErrorContent();
-          else
+          } else {
             return _getErrorContent();
+          }
         },
       ),
     );
   }
 
   Widget _getLoadedContent() {
-    return new RefreshIndicator(
+    return RefreshIndicator(
       color: Theme.of(context).primaryColor,
       child: Column(
         children: <Widget>[
-          FreeRoomsFilter(this._equipmentFilter, this._roomTypeFilter),
+          FreeRoomsFilter(_equipmentFilter, _roomTypeFilter),
           //get from here all filter infos, give filter var
           Expanded(
             child: _freeRoomsItemsListView(),
@@ -128,8 +129,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),
-          SizedBox(height: 8.0),
-          Text(
+          const SizedBox(height: 8.0),
+          const Text(
             "Daten werden geladen..",
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 20),
@@ -138,11 +139,11 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       ));
 
   Widget _getErrorContent() {
-    return new RefreshIndicator(
+    return RefreshIndicator(
         child: SingleChildScrollView(
-          physics: AlwaysScrollableScrollPhysics(),
+          physics: const AlwaysScrollableScrollPhysics(),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Padding(
+            const Padding(
               padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
               child: Center(
                 child: Text(
@@ -155,7 +156,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
               backgroundColor: Color(int.parse("0xffcfd1d1")),
               child: IconButton(
                 icon:
-                    Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                    const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
                 tooltip: 'Refresh',
                 onPressed: _refresh,
               ),
@@ -221,7 +222,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text("Lernraumsuche zurzeit deaktiviert"),
+            title: const Text("Lernraumsuche zurzeit deaktiviert"),
             content: Text(message),
             actions: <Widget>[
               TextButton(

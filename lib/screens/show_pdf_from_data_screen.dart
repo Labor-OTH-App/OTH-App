@@ -26,10 +26,10 @@ class ShowPdfFromDataScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text("Detail PDF"),
+        title: const Text("Detail PDF"),
         actions: [
           IconButton(
-            icon: Icon(Icons.share),
+            icon: const Icon(Icons.share),
             onPressed: () => _sharePdf(arguments.pdfUrl),
           )
         ],

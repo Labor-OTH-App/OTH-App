@@ -7,7 +7,7 @@ class DateSelection extends StatelessWidget {
   final DateTime _selectedDate;
   final PageController _pageController;
 
-  DateSelection(
+  const DateSelection(
       this._selectableDates, this._selectedDate, this._pageController);
 
   @override
@@ -16,7 +16,7 @@ class DateSelection extends StatelessWidget {
       height: 48,
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor,
-        borderRadius: BorderRadius.all(Radius.circular(8)),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,24 +37,25 @@ class DateSelection extends StatelessWidget {
 
   List<Widget> _buildDateNavigationBox() {
     // Check, if the go-one-day-back button should be enabled
-    var yesterday = _selectedDate.add(Duration(days: -1));
+    var yesterday = _selectedDate.add(const Duration(days: -1));
 
-    if (yesterday.weekday == DateTime.sunday)
-      yesterday = yesterday.add(Duration(days: -1));
+    if (yesterday.weekday == DateTime.sunday) {
+      yesterday = yesterday.add(const Duration(days: -1));
+    }
 
     var backwardButton = _buildChangeDateButton(
-        Icon(Icons.arrow_back_ios),
+        const Icon(Icons.arrow_back_ios),
         "Einen Tag zurück",
         _selectableDates.contains(yesterday)
             ? () => _pageController.previousPage(
-                duration: Duration(milliseconds: 250), curve: Curves.ease)
+                duration: const Duration(milliseconds: 250), curve: Curves.ease)
             : null);
 
     var formattedDate = Expanded(
       child: Text(
         _selectedDate == null ? "" : CanteenHelper.formatDate(_selectedDate),
         textAlign: TextAlign.center,
-        style: TextStyle(
+        style: const TextStyle(
             color: Colors.white,
             letterSpacing: 1.5,
             fontSize: 18,
@@ -63,18 +64,19 @@ class DateSelection extends StatelessWidget {
     );
 
     // Check, if the go-one-day-forward button should be enabled
-    var tomorrow = _selectedDate.add(Duration(days: 1));
+    var tomorrow = _selectedDate.add(const Duration(days: 1));
 
     // Skip sundays, since the mensa is always closed on that day
-    if (tomorrow.weekday == DateTime.sunday)
-      tomorrow = tomorrow.add(Duration(days: 1));
+    if (tomorrow.weekday == DateTime.sunday) {
+      tomorrow = tomorrow.add(const Duration(days: 1));
+    }
 
     var forwardButton = _buildChangeDateButton(
-        Icon(Icons.arrow_forward_ios),
+        const Icon(Icons.arrow_forward_ios),
         "Einen Tag vorwärts",
         _selectableDates.contains(tomorrow)
             ? () => _pageController.nextPage(
-                duration: Duration(milliseconds: 250), curve: Curves.ease)
+                duration: const Duration(milliseconds: 250), curve: Curves.ease)
             : null);
     return [backwardButton, formattedDate, forwardButton];
   }

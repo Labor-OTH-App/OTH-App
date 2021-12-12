@@ -65,8 +65,9 @@ class TimetableStore {
     final recordSnapshot =
         await _timetableStore.find(await _db, finder: finder);
 
-    if (recordSnapshot.length > 0)
+    if (recordSnapshot.isNotEmpty) {
       return Subject.fromJson(recordSnapshot.first.value);
+    }
     return null;
   }
 }

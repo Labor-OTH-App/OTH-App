@@ -36,7 +36,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("MARKIERT"),
+        title: const Text("MARKIERT"),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -90,9 +90,9 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   }
 
   Widget _getErrorContent() {
-    return Center(
+    return const Center(
         child: Padding(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       child: Text(
         "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
         textAlign: TextAlign.center,
@@ -106,7 +106,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
       barrierDismissible: false, // user must tap button for close dialog!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Favoriten löschen?'),
+          title: const Text('Favoriten löschen?'),
           content: const Text('Sollen alle Favoriten gelöscht werden?'),
           actions: [
             TextButton(

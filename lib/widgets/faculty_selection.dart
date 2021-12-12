@@ -8,14 +8,14 @@ class FacultySelection extends StatelessWidget {
   final String newFaculty;
   final ValueChanged<String> setNewFaculty;
 
-  FacultySelection({@required this.newFaculty, @required this.setNewFaculty});
+  const FacultySelection({@required this.newFaculty, @required this.setNewFaculty});
 
   @override
   Widget build(BuildContext context) {
     var config = Provider.of<Config>(context, listen: false);
     config.loadFaculties();
 
-    return Container(
+    return SizedBox(
       width: MediaQuery.of(context).size.width * 0.7 > 250
           ? 250
           : MediaQuery.of(context).size.width * 0.7,
@@ -28,8 +28,8 @@ class FacultySelection extends StatelessWidget {
                 ? Column(
                     children: <Widget>[
                       LoadingIndicator(context).get(),
-                      SizedBox(height: 10),
-                      Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))
+                      const SizedBox(height: 10),
+                      const Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))
                     ],
                   )
                 : Card(
@@ -38,10 +38,10 @@ class FacultySelection extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15)),
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: DropdownButton<String>(
                         isExpanded: true,
-                        hint: Text(
+                        hint: const Text(
                           "FAKULTÄTEN",
                         ),
                         items: config.faculties.map((faculty) {
@@ -56,8 +56,8 @@ class FacultySelection extends StatelessWidget {
                         onChanged: (value) {
                           setNewFaculty(value);
                         },
-                        value: this.newFaculty,
-                        style: TextStyle(fontSize: 15, color: Colors.black),
+                        value: newFaculty,
+                        style: const TextStyle(fontSize: 15, color: Colors.black),
                       ),
                     ),
                   ),

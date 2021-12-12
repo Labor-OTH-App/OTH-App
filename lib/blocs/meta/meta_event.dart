@@ -13,5 +13,5 @@ class InitMetaData extends MetaDataEvent {}
 class UpdateSelectedJobFilter extends MetaDataEvent {
   final JobFilter jobFilter;
 
-  UpdateSelectedJobFilter(this.jobFilter);
+  const UpdateSelectedJobFilter(this.jobFilter);
 }

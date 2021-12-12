@@ -19,29 +19,30 @@ class Event {
       this.description, {this.masterId = 'noMaster'});
 
   Event.fromJson(Map<String, dynamic> data) {
-    this.eventId = data['eventId'];
-    this.eventType = data['eventType'];
+    eventId = data['eventId'];
+    eventType = data['eventType'];
     // default category : 'Sonstiges'
-    this.categories = (List.from(data['categories']) == null || List
-        .from(data['categories'])
-        .length == 0) ? ['Sonstiges']
+    categories = (List.from(data['categories']) == null || List
+        .from(data['categories']).isEmpty) ? ['Sonstiges']
     : List.from(data['categories']);
-    this.name = _checkNullOrEmpty(data['name']) ? 'kein Name festgelegt' : data['name'];
-    this.startTime = DateTime.parse(data['startTime']);
-    this.endTime = DateTime.parse(data['endTime']);
-    this.isAllDay = data['isAllDay'].toString().toLowerCase() == 'true';
-    this.location = _checkNullOrEmpty(data['location']) ? 'keine Ortsangabe' : data['location'];
-    this.organizer = data['organizer'] != null ? Organizer.fromJson(data['organizer']) : Organizer.fallback();
-    this.description = _checkNullOrEmpty(data['description']) ? 'keine Beschreibung' : data['description'];
-    this.masterId = data['masterId'] ?? 'noMaster';
+    name = _checkNullOrEmpty(data['name']) ? 'kein Name festgelegt' : data['name'];
+    startTime = DateTime.parse(data['startTime']);
+    endTime = DateTime.parse(data['endTime']);
+    isAllDay = data['isAllDay'].toString().toLowerCase() == 'true';
+    location = _checkNullOrEmpty(data['location']) ? 'keine Ortsangabe' : data['location'];
+    organizer = data['organizer'] != null ? Organizer.fromJson(data['organizer']) : Organizer.fallback();
+    description = _checkNullOrEmpty(data['description']) ? 'keine Beschreibung' : data['description'];
+    masterId = data['masterId'] ?? 'noMaster';
   }
 
   String toJsonString() {
     String jsonCategories = '';
-    this.categories.forEach((category) => jsonCategories += '\"$category\",');
+    for (var category in categories) {
+      jsonCategories += '\"$category\",';
+    }
 
     String jsonDescription = '';
-    this.description.split('\n').forEach((string) =>
+    description.split('\n').forEach((string) =>
     jsonDescription += string.replaceAll('"', '\\"').trim());
     return '{"eventId" : "$eventId", "eventType" : "$eventType", '
         '"categories" : [${jsonCategories.substring(

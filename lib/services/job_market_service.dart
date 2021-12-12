@@ -7,7 +7,7 @@ import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/base_service.dart';
 
 class JobMarketService {
-  BaseService _baseService = BaseService();
+  final BaseService _baseService = BaseService();
 
   final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
 
@@ -31,12 +31,12 @@ class JobMarketService {
   }
 
   Future<List<JobItem>> getJobs(
-      {String faculty: '',
+      {String faculty = '',
       List<int> type,
       List<int> industry,
-      String text: '',
-      String country: '',
-      String company: '',
+      String text = '',
+      String country = '',
+      String company = '',
       JobLocation location,
       DateTime since,
       int max = 20}) async {
@@ -44,9 +44,10 @@ class JobMarketService {
       Map<String, dynamic> payload = {"max": max};
 
       if (faculty.isNotEmpty) payload["faculty"] = faculty;
-      if (type != null && type.length > 0) payload["type"] = type;
-      if (industry != null && industry.length > 0)
+      if (type != null && type.isNotEmpty) payload["type"] = type;
+      if (industry != null && industry.isNotEmpty) {
         payload["industry"] = industry;
+      }
       if (text.isNotEmpty) payload["text"] = text;
       if (country.isNotEmpty) payload["country"] = country;
       if (company.isNotEmpty) payload["company"] = company;

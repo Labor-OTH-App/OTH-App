@@ -42,11 +42,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   Subject _subject;
   Occurrence _occurrence;
   bool _editMode = false;
-  TextEditingController _professorController = TextEditingController();
-  TextEditingController _dateController = TextEditingController();
-  TextEditingController _roomController = TextEditingController();
-  TextEditingController _eventNoteController = TextEditingController();
-  TextEditingController _generalNoteController = TextEditingController();
+  final TextEditingController _professorController = TextEditingController();
+  final TextEditingController _dateController = TextEditingController();
+  final TextEditingController _roomController = TextEditingController();
+  final TextEditingController _eventNoteController = TextEditingController();
+  final TextEditingController _generalNoteController = TextEditingController();
   DateTime _newStartDate;
   DateTime _newEndDate;
 
@@ -75,19 +75,19 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     return InputDecoration(
       errorMaxLines: 1,
       errorText: "Null",
-      errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
+      errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: multiline
           ? const EdgeInsets.only(left: 5.0, top: 0.0, bottom: 8.0)
           : const EdgeInsets.only(left: 5.0, top: 0.0),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: TEXT_COLOR),
+      hintStyle: const TextStyle(color: TEXT_COLOR),
     );
   }
 
   BoxDecoration _getBoxDecoration() {
-    return BoxDecoration(
+    return const BoxDecoration(
         color: Colors.white,
-        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)));
+        borderRadius: BorderRadius.all(Radius.circular(BORDER_RADIUS)));
   }
 
   void _deleteTimetableOccurrence() async {
@@ -98,9 +98,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             title: "Serienelement löschen",
             contentText: "Willst du das Serienelement wirklich löschen?",
             onDelete: () async {
-              if (_occurrence.reminder)
+              if (_occurrence.reminder) {
                 await flutterLocalNotificationsPlugin
                     .cancel(_timetableOccurrence.id.hashCode);
+              }
               _occurrence.timetableOccurrences.removeWhere(
                   (element) => element.id == _timetableOccurrence.id);
 
@@ -183,7 +184,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         ? exerciseOrLecture = "Übung"
         : exerciseOrLecture = "Vorlesung";
 
-    _subject.occurrences.forEach((element) {
+    for (var element in _subject.occurrences) {
       rep = element.repetition;
       if ("Repetition.weekly" == rep.toString()) {
         type = add2calendar.FrequencyType.WEEKLY;
@@ -212,7 +213,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         frequency: frequency,
         frequencyType: type,
       );
-    });
+    }
   }
 
   void _saveTimetableOccurrence() async {
@@ -256,8 +257,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_timetableOccurrence == null && _subject == null)
+    if (_timetableOccurrence == null && _subject == null) {
       _getRouteArguments(context);
+    }
 
     return Scaffold(
       appBar: _buildAppBar(),
@@ -284,7 +286,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       title: Text(_timetableOccurrence.name),
       leading: IconButton(
         onPressed: () => Navigator.of(context).pop(),
-        icon: Icon(Icons.arrow_back),
+        icon: const Icon(Icons.arrow_back),
         tooltip: "Zurück",
       ),
     );
@@ -294,8 +296,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     return Column(
       children: [
         Container(
-          decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+          decoration: const BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(8.0)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black12,
@@ -359,7 +361,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       decoration: BoxDecoration(
           border: Border.all(
               color: _subject.color, width: 5.0, style: BorderStyle.solid),
-          borderRadius: BorderRadius.horizontal(
+          borderRadius: const BorderRadius.horizontal(
             left: Radius.circular(8.0),
           ),
           color: _subject.color),
@@ -370,7 +372,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     return Expanded(
         child: AutoSizeText(
       _getTitleText(),
-      style: TextStyle(
+      style: const TextStyle(
           color: Colors.white,
           fontSize: 18.0,
           letterSpacing: 1.2,
@@ -397,7 +399,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               : Expanded(
                   child: Text(
                   text,
-                  style: TextStyle(fontSize: FONT_SIZE),
+                  style: const TextStyle(fontSize: FONT_SIZE),
                 ))
         ],
       ),
@@ -438,9 +440,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   Widget _getTimetableOccurrenceNote() {
     String text = _timetableOccurrence.eventNote;
     if (_timetableOccurrence.eventNote == "" ||
-        _timetableOccurrence.eventNote == null)
+        _timetableOccurrence.eventNote == null) {
       text =
           "Hier kannst du eine Einzelnotiz für diese Veranstaltung hinzufügen.";
+    }
     bool subjectHasNote =
         _subject.generalNote != null && _subject.generalNote != "";
     return Container(
@@ -450,7 +453,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             : const BorderRadius.vertical(bottom: Radius.circular(8.0)),
         color: LIGHTER_COLOR,
       ),
-      constraints: BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
+      constraints: const BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
         child: Row(
@@ -474,7 +477,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                         Padding(
                           padding: const EdgeInsets.only(right: 6.0, top: 2.0),
                           child:
-                              Text(text, style: TextStyle(fontSize: FONT_SIZE)),
+                              Text(text, style: const TextStyle(fontSize: FONT_SIZE)),
                         ),
                       ],
                     ),
@@ -486,14 +489,14 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   Widget _getGeneralNote() {
-    if (_subject.generalNote != null && _subject.generalNote != "")
+    if (_subject.generalNote != null && _subject.generalNote != "") {
       return Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           borderRadius:
-              const BorderRadius.vertical(bottom: Radius.circular(8.0)),
+              BorderRadius.vertical(bottom: Radius.circular(8.0)),
           color: DARKER_COLOR,
         ),
-        constraints: BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
+        constraints: const BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
           child: Row(
@@ -519,7 +522,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                             padding:
                                 const EdgeInsets.only(right: 6.0, top: 2.0),
                             child: Text(_subject.generalNote,
-                                style: TextStyle(fontSize: FONT_SIZE)),
+                                style: const TextStyle(fontSize: FONT_SIZE)),
                           ),
                         ],
                       ),
@@ -528,6 +531,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           ),
         ),
       );
+    }
     return Container();
   }
 
@@ -537,7 +541,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          _editMode ? SizedBox.shrink() : _getExportButton(),
+          _editMode ? const SizedBox.shrink() : _getExportButton(),
           _getDeleteButton(),
           _getEditButton()
         ],

@@ -25,7 +25,7 @@ class InfoScreen extends StatelessWidget {
             child: Text(
               title,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20),
+              style: const TextStyle(fontSize: 20),
             ),
           ),
         ),
@@ -45,16 +45,16 @@ class InfoScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Infos"),
+        title: const Text("Infos"),
       ),
       body: Center(
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.85,
           width: MediaQuery.of(context).size.width * 0.9,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
@@ -63,7 +63,7 @@ class InfoScreen extends StatelessWidget {
                   boxColor,
                   () => Navigator.of(context)
                       .pushNamed(CopyrightScreen.routeName)),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
@@ -72,7 +72,7 @@ class InfoScreen extends StatelessWidget {
                   boxColor,
                   () => Navigator.of(context)
                       .pushNamed(DsgvoStatementScreen.routeName)),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
@@ -82,7 +82,7 @@ class InfoScreen extends StatelessWidget {
                   () => Navigator.of(context)
                       .pushNamed(AcknowledgementsScreen.routeName)),
               //SizedBox(height: 10,),
-              Divider(
+              const Divider(
                   color: Colors.black54,
                   thickness: 4,
                   indent: 20,
@@ -107,7 +107,7 @@ class InfoScreen extends StatelessWidget {
                             ? 'Version ${snapshot.data}'
                             : "Loading ...",
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           color: Colors.black38,
                         ),

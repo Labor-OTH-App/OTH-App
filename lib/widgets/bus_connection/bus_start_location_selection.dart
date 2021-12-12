@@ -28,11 +28,13 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
             _selectedBusStartLocation = snapshot.data;
             return buildLoadedContent(
                 _busStartLocationRepository.getBusStartLocations());
-          } else
-            return Text(
+          } else {
+            return const Text(
                 "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
-        } else
+          }
+        } else {
           return LoadingIndicator(context).get();
+        }
       },
     );
   }
@@ -41,7 +43,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor,
-        borderRadius: BorderRadius.all(Radius.circular(8)),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
       ),
       height: 48,
       child: InkWell(
@@ -56,14 +58,14 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                       : 'Von: ' + _selectedBusStartLocation.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                       color: Colors.white,
                       letterSpacing: 1.5,
                       fontSize: 18,
                       fontWeight: FontWeight.normal),
                 ),
               ),
-              Icon(
+              const Icon(
                 Icons.filter_list,
                 color: Colors.white,
               )
@@ -82,9 +84,9 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
   Widget createSelectedBusConnectionDialog(
       List<BusStartLocation> busStartLocations) {
     return AlertDialog(
-      title: Text("Wähle deinen Standort"),
+      title: const Text("Wähle deinen Standort"),
       content: SingleChildScrollView(
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.3,
           width: MediaQuery.of(context).size.width * 0.9,
           child: ListView.builder(
@@ -105,7 +107,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text("Ok"),
+          child: const Text("Ok"),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ],

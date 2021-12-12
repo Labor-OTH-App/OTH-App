@@ -8,8 +8,8 @@ class TimetableOccurrenceScreenArguments {
   TimetableOccurrenceScreenArguments(this.subject, this.timetableOccurrence);
 
   TimetableOccurrenceScreenArguments.fromJson(Map<String, dynamic> data) {
-    this.subject = Subject.fromJson(data["subject"]);
-    this.timetableOccurrence =
+    subject = Subject.fromJson(data["subject"]);
+    timetableOccurrence =
         TimetableOccurrence.fromJson(data["timetableOccurrence"]);
   }
 

@@ -113,7 +113,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Android initialization settings of local notifications
-  var initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
+  var initializationSettingsAndroid = const AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
   var initializationSettingsIOS = IOSInitializationSettings(
@@ -184,8 +184,8 @@ class OthApp extends StatelessWidget {
           ),
           home: HomeScreen(),
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          supportedLocales: [
-            const Locale('de', 'DE'),
+          supportedLocales: const [
+            Locale('de', 'DE'),
           ],
           onGenerateRoute: (settings) {
             final arguments = settings.arguments;
@@ -248,7 +248,7 @@ class OthApp extends StatelessWidget {
                 CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) =>
                 CandidateFavoritesScreen(),
-            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen(),
+            CandidateDetailScreen.routeName: (ctx) => const CandidateDetailScreen(),
             UrWalkingScreen.routeName: (ctx) => UrWalkingScreen()
           },
         ),
@@ -289,7 +289,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           actions: [
             CupertinoDialogAction(
               isDefaultAction: true,
-              child: Text('Ok'),
+              child: const Text('Ok'),
               onPressed: () async {
                 Navigator.of(context, rootNavigator: true).pop();
                 goToScreenAfterNotification(receivedNotification.payload);
@@ -379,7 +379,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               androidAllowWhileIdle: true,
               payload: json.encode({"elections": null}));
         }
-        notificationTime = notificationTime.add(Duration(days: 1));
+        notificationTime = notificationTime.add(const Duration(days: 1));
       }
     } catch (error) {
       print("An error occurred while scheduling election notifications:" +
@@ -424,10 +424,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       height: containerHeight * 2,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(5),
-                        boxShadow: [
+                        boxShadow: const [
                           BoxShadow(
                             color: Colors.black26,
-                            offset: new Offset(0.0, 5.0),
+                            offset: Offset(0.0, 5.0),
                             blurRadius: 5.0,
                           ),
                         ],
@@ -438,7 +438,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           left: marginLeftRight, right: marginLeftRight),
                       child: Semantics(
                         child: MaterialButton(
-                          padding: EdgeInsets.all(0),
+                          padding: const EdgeInsets.all(0),
                           minWidth: double.infinity,
                           color: Theme.of(context).colorScheme.secondary,
                           onPressed: () => Navigator.of(context)
@@ -458,7 +458,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     ImageIcon(
-                                      AssetImage(
+                                      const AssetImage(
                                           "assets/icons/election/dropping-vote-in-box.png"),
                                       size: 30,
                                       color: Theme.of(context).colorScheme.secondary,
@@ -474,13 +474,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                   ],
                                 ),
                               ),
-                              Container(
+                              SizedBox(
                                 height: containerHeight,
                                 child: Center(
                                   child: Text(
                                     date,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         fontSize: 16, color: Colors.black),
                                   ),
                                 ),
@@ -510,13 +510,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       future:
       Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
-        if (configResultSnapshot.connectionState == ConnectionState.done)
+        if (configResultSnapshot.connectionState == ConnectionState.done) {
           return !configResultSnapshot.data
               ? FirstConfigScreen()
               : Scaffold(
             appBar: AppBar(
               centerTitle: true,
-              title: Text("OTH APP"),
+              title: const Text("OTH APP"),
               actions: <Widget>[
                 IconButton(
                   icon: const Icon(Icons.settings),
@@ -537,8 +537,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
             body: RearrangeableFeaturePageview(_buildElectionButton())
           );
-        else
-          return Scaffold();
+        } else {
+          return const Scaffold();
+        }
       },
     );
   }

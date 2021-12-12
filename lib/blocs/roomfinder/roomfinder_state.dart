@@ -15,7 +15,7 @@ class RoomFinderLoading extends RoomFinderState {}
 class RoomFinderLoaded extends RoomFinderState {
   final List<Building> _buildings;
 
-  RoomFinderLoaded(this._buildings);
+  const RoomFinderLoaded(this._buildings);
 
   List<Building> get buildings => _buildings;
 

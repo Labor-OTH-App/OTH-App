@@ -7,14 +7,14 @@ class DsgvoStatementScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Datenschutzerklärung"),
+        title: const Text("Datenschutzerklärung"),
       ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
-            children: <Widget>[
+            children: const <Widget>[
               Text(
                 "Datenschutzerklärung\n",
                 style: TextStyle(fontWeight: FontWeight.bold),

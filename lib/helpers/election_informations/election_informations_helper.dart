@@ -10,7 +10,7 @@ class ElectionInformationsHelper {
   static Future<String> getTextFor(String electionUnit) async {
     try {
 
-      final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
+      const apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
       final response = await http.Client().get(
           apiUrl + APIConfig.ELECTION_INFO_API,
           headers: <String, String>{'Content-Type': 'application/json'});

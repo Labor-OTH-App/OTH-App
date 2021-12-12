@@ -23,7 +23,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
       yield RoomLoading();
       try {
         List<UniversityRoom> rooms = await _roomStore.getAll();
-        if (rooms.length > 0) yield RoomLoaded(rooms);
+        if (rooms.isNotEmpty) yield RoomLoaded(rooms);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);

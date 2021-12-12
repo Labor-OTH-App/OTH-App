@@ -33,13 +33,13 @@ class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text("Wähle deine Fakultät"),
+      title: const Text("Wähle deine Fakultät"),
       content: FacultySelection(
           newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
       actions: <Widget>[
         Consumer<Config>(
           builder: (ctx, config, _) => TextButton(
-            child: Text("Ok"),
+            child: const Text("Ok"),
             onPressed: () async {
               await config.storeConfigData(_newFaculty);
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());

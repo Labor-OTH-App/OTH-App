@@ -27,15 +27,15 @@ class ElectionInfo {
       this.whatToVoteFaculty);
 
   ElectionInfo.fromJson(Map<String, dynamic> data) {
-    this.electionStart = DateTime.parse(data["electionStart"]);
-    this.electionEnd = DateTime.parse(data["electionEnd"]);
-    this.startShowElectionInfo = DateTime.parse(data["startShowElectionInfo"]);
-    this.endShowElectionInfo = DateTime.parse(data["endShowElectionInfo"]);
-    this.howToVoteShort = data["howToVoteShort"];
-    this.howToVoteLong = data["howToVoteLong"];
-    this.whatToVoteSenat = data["whatToVoteSenat"];
-    this.whatToVoteKonvent = data["whatToVoteKonvent"];
-    this.whatToVoteFaculty = data["whatToVoteFaculty"];
+    electionStart = DateTime.parse(data["electionStart"]);
+    electionEnd = DateTime.parse(data["electionEnd"]);
+    startShowElectionInfo = DateTime.parse(data["startShowElectionInfo"]);
+    endShowElectionInfo = DateTime.parse(data["endShowElectionInfo"]);
+    howToVoteShort = data["howToVoteShort"];
+    howToVoteLong = data["howToVoteLong"];
+    whatToVoteSenat = data["whatToVoteSenat"];
+    whatToVoteKonvent = data["whatToVoteKonvent"];
+    whatToVoteFaculty = data["whatToVoteFaculty"];
   }
 
   Map<String, dynamic> toMap() => {

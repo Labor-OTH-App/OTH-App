@@ -13,9 +13,9 @@ class ColorsHelper {
   static const FOCUS_COLOR_NUM = 0xffA1CD08;
   static const FOCUS_COLOR = Color(FOCUS_COLOR_NUM);
 
-  static const MaterialColor PRIMARY_SWATCH = const MaterialColor(
+  static const MaterialColor PRIMARY_SWATCH = MaterialColor(
     PRIMARY_COLOR_NUM,
-    const <int, Color>{
+    <int, Color>{
       50: PRIMARY_COLOR,
       100: PRIMARY_COLOR,
       200: PRIMARY_COLOR,

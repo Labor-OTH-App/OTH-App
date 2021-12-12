@@ -8,7 +8,7 @@ import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.d
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
-var androidPlatformChannelSpecifics = AndroidNotificationDetails(
+var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
     'oth_app_channel_id',
     'oth_app',
     'OTH-App lokale Benachrichtigungen bei Events',
@@ -16,7 +16,7 @@ var androidPlatformChannelSpecifics = AndroidNotificationDetails(
     priority: Priority.High,
     ticker: 'ticker',
     icon: 'notification_icon');
-var iOSPlatformChannelSpecifics = IOSNotificationDetails();
+var iOSPlatformChannelSpecifics = const IOSNotificationDetails();
 var platformChannelSpecifics = NotificationDetails(
     androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
 
@@ -26,7 +26,7 @@ Future<void> scheduleTimetableOccurrenceNotification(
       ttOcc.id.hashCode,
       subject.name,
       (ttOcc.exercise ? "Übung" : "Vorlesung") + " beginnt in 15 Minuten.",
-      ttOcc.startTime.subtract(Duration(minutes: 15)),
+      ttOcc.startTime.subtract(const Duration(minutes: 15)),
       platformChannelSpecifics,
       androidAllowWhileIdle: true,
       payload: jsonEncode(

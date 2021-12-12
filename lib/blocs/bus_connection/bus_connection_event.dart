@@ -14,5 +14,5 @@ class InitBusConnectionPlan extends BusConnectionPlanEvent {}
 class UpdateSelectedBusStartLocation extends BusConnectionPlanEvent {
   final BusStartLocation busStartLocation;
 
-  UpdateSelectedBusStartLocation({@required this.busStartLocation});
+  const UpdateSelectedBusStartLocation({@required this.busStartLocation});
 }

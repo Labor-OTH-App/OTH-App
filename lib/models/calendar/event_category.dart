@@ -8,9 +8,9 @@ class EventCategory {
   EventCategory({this.name, this.isSelected, this.color});
 
   EventCategory.fromJson(Map<String, dynamic> data) {
-    this.name = data["name"];
-    this.isSelected = data["isSelected"] ?? true;
-    this.color = data["color"] != null ? Color(int.parse("0xff" + data["color"].toString())) : null;
+    name = data["name"];
+    isSelected = data["isSelected"] ?? true;
+    color = data["color"] != null ? Color(int.parse("0xff" + data["color"].toString())) : null;
   }
 
   Map<String, dynamic> toMap() => {

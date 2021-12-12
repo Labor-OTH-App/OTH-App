@@ -4,7 +4,7 @@ import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 
 abstract class NewsFeedState extends Equatable {
-  NewsFeedState([List props = const []]) : super(props);
+  const NewsFeedState([List props = const []]) : super(props);
 
   List<FeedItem> get myItems => [];
 
@@ -25,16 +25,16 @@ class NewsFeedLoaded extends NewsFeedState {
 
   final newItemCount;
 
-  NewsFeedLoaded(this.faculties, this.additionalFeeds, this.feedItems, this.newItemCount);
+  const NewsFeedLoaded(this.faculties, this.additionalFeeds, this.feedItems, this.newItemCount);
 
   @override
-  List<FeedItem> get myItems => this.feedItems;
+  List<FeedItem> get myItems => feedItems;
 
   @override
-  List<Faculty> get myFaculties => this.faculties;
+  List<Faculty> get myFaculties => faculties;
 
   @override
-  List<Feed> get myAdditionalFeeds => this.additionalFeeds;
+  List<Feed> get myAdditionalFeeds => additionalFeeds;
 
   @override
   String toString() =>

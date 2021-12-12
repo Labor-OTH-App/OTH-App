@@ -29,17 +29,17 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     'Samstag',
     'Sonntag'
   ];
-  final _calendarDayColor = Color.fromRGBO(196, 196, 196, 1);
-  final _secondEventTileColor = Color.fromRGBO(224, 224, 224, 1);
+  final _calendarDayColor = const Color.fromRGBO(196, 196, 196, 1);
+  final _secondEventTileColor = const Color.fromRGBO(224, 224, 224, 1);
 
   Completer<void> _refreshCompleter;
   DateTime _selectedDate;
   ScrollController _scrollController;
   List<Event> _allEvents;
-  List<Event> _eventsOfMonth = [];
+  final List<Event> _eventsOfMonth = [];
   List<String> _filters;
-  Map<int, List<Event>> _eventsMappedToDays = {};
-  Map<int, double> _scrollingOffsets = {};
+  final Map<int, List<Event>> _eventsMappedToDays = {};
+  final Map<int, double> _scrollingOffsets = {};
 
   @override
   void initState() {
@@ -66,7 +66,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   void _setInitialScrollingOffset() {
-    if (_scrollingOffsets.length > 0) {
+    if (_scrollingOffsets.isNotEmpty) {
       for (int i = _selectedDate.day; i <= _scrollingOffsets.keys.last; i++) {
         if (_scrollingOffsets[i] != null) {
           _scrollController =
@@ -97,7 +97,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       // scroll to cached offset of selected day
       double offsetValue;
       // check if there are stored offsets for the current month
-      if (_scrollingOffsets != null && _scrollingOffsets.length > 0) {
+      if (_scrollingOffsets != null && _scrollingOffsets.isNotEmpty) {
         // check if there is an offset stored later then the currently selected day
         if (_selectedDate.day <= _scrollingOffsets.keys.last) {
           for (int i = _selectedDate.day;
@@ -107,11 +107,12 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             offsetValue = _scrollingOffsets[i];
             if (offsetValue != null) {
               // check if offset is too high
-              if (offsetValue < _scrollController.position.maxScrollExtent)
+              if (offsetValue < _scrollController.position.maxScrollExtent) {
                 _scrollController.jumpTo(offsetValue);
-              else
+              } else {
                 _scrollController
                     .jumpTo(_scrollController.position.maxScrollExtent);
+              }
               break;
             }
           }
@@ -123,24 +124,26 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             offsetValue = _scrollingOffsets[i];
             if (offsetValue != null) {
               // check if offset is too high
-              if (offsetValue < _scrollController.position.maxScrollExtent)
+              if (offsetValue < _scrollController.position.maxScrollExtent) {
                 _scrollController.jumpTo(offsetValue);
-              else
+              } else {
                 _scrollController
                     .jumpTo(_scrollController.position.maxScrollExtent);
+              }
               break;
             }
           }
         }
       }
-    } else
+    } else {
       _scrollController.jumpTo(offset);
+    }
   }
 
   void _setEventsOfMonth() {
     // clear current list of events
     _eventsOfMonth.clear();
-    _allEvents.forEach((event) {
+    for (var event in _allEvents) {
       if (event.startTime.year == _selectedDate.year &&
               event.startTime.month == _selectedDate.month ||
           event.endTime.year == _selectedDate.year &&
@@ -154,17 +157,19 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           })) {
             _eventsOfMonth.add(event);
           }
-        } else
+        } else {
           _eventsOfMonth.add(event);
+        }
       }
-    });
+    }
   }
 
   int _getDaysOfMonth() {
-    if (_selectedDate.month == 12)
+    if (_selectedDate.month == 12) {
       return DateTime(_selectedDate.year + 1, 1, 1)
           .difference(DateTime(_selectedDate.year, _selectedDate.month, 1))
           .inDays;
+    }
     return DateTime(_selectedDate.year, _selectedDate.month + 1, 1)
         .difference(DateTime(_selectedDate.year, _selectedDate.month, 1))
         .inDays;
@@ -173,9 +178,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   void _setScrollingOffsetsAndGroupedEvents() {
     _scrollingOffsets.clear();
     _eventsMappedToDays.clear();
-    if (_eventsOfMonth.length > 0) {
+    if (_eventsOfMonth.isNotEmpty) {
       double offset = 0.0;
-      final double listTileHeight = 68.0;
+      const double listTileHeight = 68.0;
       _scrollingOffsets.addAll({1: offset});
 
       for (int i = 1; i <= _getDaysOfMonth(); i++) {
@@ -201,13 +206,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               }
             } else {
               // only specific days of month
-              if (event.endTime.day >= (event.isAllDay ? i + 1 : i))
+              if (event.endTime.day >= (event.isAllDay ? i + 1 : i)) {
                 eventsOfDay.add(event);
+              }
             }
           }
         }
 
-        if (eventsOfDay.length > 0) {
+        if (eventsOfDay.isNotEmpty) {
           offset += eventsOfDay.length * listTileHeight + 42;
           _scrollingOffsets.addAll({i + 1: offset});
           _eventsMappedToDays.addAll({i: eventsOfDay});
@@ -276,7 +282,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   Widget _buildCardWithNameOfDay(int day) {
     return Padding(
       padding: const EdgeInsets.only(top: 5.5, left: 7.0),
-      child: Container(
+      child: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: 42,
         child: Card(
@@ -301,7 +307,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildCircleWithDayNumber(int day) {
-    return Container(
+    return SizedBox(
       height: 50,
       width: 50,
       child: Card(
@@ -318,7 +324,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                   _selectedDate.month.toString() +
                   "." +
                   _selectedDate.year.toString(),
-              style: TextStyle(fontSize: 18),
+              style: const TextStyle(fontSize: 18),
             )),
       ),
     );
@@ -343,10 +349,10 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),
-          SizedBox(
+          const SizedBox(
             height: 10.0,
           ),
-          Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
+          const Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
         ],
       ),
     );
@@ -370,11 +376,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildDefaultErrorState() {
-    return new RefreshIndicator(
+    return RefreshIndicator(
       child: SingleChildScrollView(
-        physics: AlwaysScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Center(
               child: Text(
@@ -386,7 +392,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             radius: 28,
             backgroundColor: Color(int.parse("0xffcfd1d1")),
             child: IconButton(
-              icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+              icon: const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
               tooltip: 'Refresh',
               onPressed: _refresh,
             ),
@@ -429,7 +435,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       appBar: _buildAppBar(),
       body: Padding(
           padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
-          child: new RefreshIndicator(
+          child: RefreshIndicator(
             child: Column(
               children: <Widget>[
                 Calendar(

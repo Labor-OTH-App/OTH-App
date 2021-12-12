@@ -39,7 +39,7 @@ class EventTile extends StatelessWidget {
         onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
             arguments: event),
         child: Padding(
-          padding: EdgeInsets.only(right: 5),
+          padding: const EdgeInsets.only(right: 5),
           child: Container(
             decoration: BoxDecoration(
                 color: color,

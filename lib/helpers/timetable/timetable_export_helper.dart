@@ -23,7 +23,7 @@ class ExportHelper {
         ? exerciseOrLecture = "Übung"
         : exerciseOrLecture = "Vorlesung";
     Repetition rep = occurrence.repetition;
-    final event = new Event(calendarId);
+    final event = Event(calendarId);
     event.title = subject.shortName;
     event.start = occurrence.startTime;
     event.end = occurrence.endTime;

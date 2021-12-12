@@ -15,7 +15,7 @@ class FeatureButtonOrderLoading extends FeatureButtonOrderState {}
 class FeatureButtonOrderLoaded extends FeatureButtonOrderState {
   final List<String> featureStrings;
 
-  FeatureButtonOrderLoaded(this.featureStrings);
+  const FeatureButtonOrderLoaded(this.featureStrings);
 
   @override
   List<Object> get props => [featureStrings];

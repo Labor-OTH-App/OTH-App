@@ -7,7 +7,7 @@ class AcknowledgementsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Danksagung"),
+        title: const Text("Danksagung"),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -18,34 +18,34 @@ class AcknowledgementsScreen extends StatelessWidget {
               Image.asset(
                 "assets/images/studv_logo.png",
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              Text(
+              const Text(
                   "Im Namen aller Studierenden der OTH-Regensburg dankt die Studierendenvertretung allen Helfern und Helferinnen, der Hochschulleitung und vor allem den Entwicklerinnen und Entwicklern selbst für Ihre tatkräftige Unterstützung bei der Realisierung der OTH-App.\n",
                   style: TextStyle(fontSize: 16)),
-              Text(
+              const Text(
                   "Die ursprüngliche, lang überfällige, Idee einer Campus App entstammte der Studierendenvertretung bereits vor längerer Zeit. Im Wintersemester 18/19 nahm dies erste konkretere Züge an, als im Rahmen eines Studienmoduls in der Fakultät IM Studierende erste Klickdummies erstellten. Adrian Hammes und Simon Schwarzmann ebneten somit den Weg, dass im Wintersemester 19/20 endlich mit der konkreten Programmierung einer App gestartet werden konnte.\n",
                   style: TextStyle(fontSize: 16)),
-              Text(
+              const Text(
                   "Wir bedanken uns bei den Professoren Dr. Markus Heckner, Dr. Daniel Jobst und Dr. Jan Dünnweber, welche mit dem Projekt OTH-App einen wichtigen Grundstein legten. Im weiteren Verlauf sorgten sie außerdem für die organisatorischen und rechtlichen Rahmenbedingungen für eine erfolgreiche Fertigstellung.\n",
                   style: TextStyle(fontSize: 16)),
-              Text(
+              const Text(
                   "Des Weiteren gilt unser Dank dem Verein der Freunde der OTH Regensburg e.V., insbesondere dem Vorstandsvorsitzenden Eduard Wagner. Er trug durch sein beständiges Engagement und vor allem durch ein hohes Maß an Lösungsorientierung und Innovation maßgeblich zu einem reibungslosen Ablauf des Entwicklungsprozesses bei.\n",
                   style: TextStyle(fontSize: 16)),
-              Text(
+              const Text(
                   "Der größte Dank geht an unser Entwicklerteam, ohne die das ganze Projekt nicht möglich gewesen wäre. Ihre hervorragende Zusammenarbeit untereinander, sowie mit allen beteiligten Helfer*innen, führte zu dem Erfolg der OTH-APP. Die folgenden Studierenden haben an der organisatorischen und technischen Umsetzung der App gearbeitet:\n\nJonas Schroll, Jonas Lehner, Balin Shakur, Christoph Loy, Jonathan Evenari, Lisa Hofmann, Max Kandzia, Michael Wagner, Philipp Beck, Fabian Vilsmeier, Andreas Rustler, Liam McNeilly, Christian Schütz, Markus Moser, Anna Graml, Sandra Weikl, Johannes Haindl, Dennis Fitzek und Julia Hamburg.\n",
                   style: TextStyle(fontSize: 16)),
-              Text(
+              const Text(
                   "Für die visuelle Umsetzung bedanken wir uns bei Orhan Akbulut, welcher mit großer Fachkompetenz im Bereich Industrie Design maßgeblich die Gestaltung der App beeinflusste.\n",
                   style: TextStyle(fontSize: 16)),
-              Text(
+              const Text(
                   "Außerdem danken wir den Angehörigen der Hochschulleitung, welche die Rahmenbedingungen für die Umsetzung der App schufen. Hier gilt unser Dank besonders unserem Vizekanzler, Herrn Utto Spielbauer, welcher uns bei juristische Fragen stets zur Seite stand.\n",
                   style: TextStyle(fontSize: 16)),
-              Text(
+              const Text(
                   "Zu guter Letzt möchten wir uns noch bei Jule Brischar für die Ausarbeitung der Product Pages und für die Gestaltung der Plakate bedanken, sowie bei Liam McNeilly, Anna Ströb, Paul Koperski und Regina Griesbeck für ihr Engagement und die Richtungsvorgabe des gesamten Projekts.\n",
                   style: TextStyle(fontSize: 16)),
-              Align(
+              const Align(
                   alignment: Alignment.topLeft,
                   child: Text("Im Namen der Studierendenvertretung",
                       style: TextStyle(

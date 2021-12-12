@@ -30,7 +30,7 @@ class _BusConnectionOverviewScreenState
   // Made the BusStartSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget busStartLocationSelection = Container(
     child: BusStartLocationSelection(),
-    margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+    margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
   );
 
   @override
@@ -50,10 +50,10 @@ class _BusConnectionOverviewScreenState
     return Scaffold(
         appBar: AppBar(
           centerTitle: true,
-          title: Text("BUSVERBINDUNGEN"),
+          title: const Text("BUSVERBINDUNGEN"),
         ),
         body: SingleChildScrollView(
-            child: Container(
+            child: SizedBox(
                 height: MediaQuery.of(context).size.height -
                     AppBar().preferredSize.height -
                     MediaQuery.of(context).padding.top,
@@ -62,7 +62,7 @@ class _BusConnectionOverviewScreenState
                   children: <Widget>[
                     busStartLocationSelection,
                     Expanded(
-                      child: new RefreshIndicator(
+                      child: RefreshIndicator(
                         color: Theme.of(context).primaryColor,
                         child: _busConnectionTimetableList(),
                         onRefresh: _refresh,
@@ -80,6 +80,7 @@ class _BusConnectionOverviewScreenState
     );
   }
 
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     BlocProvider.of<BusConnectionPlanBloc>(context)
@@ -109,20 +110,21 @@ class _BusConnectionOverviewScreenState
   }
 
   Widget _buildLoadedContent(List<BusLine> busLine) {
-    if (busLine.isNotEmpty)
+    if (busLine.isNotEmpty) {
       return Container(
-          margin: EdgeInsets.only(left: 10, right: 10),
+          margin: const EdgeInsets.only(left: 10, right: 10),
           child: ListView(
             children: _buildBusLineListWidgets(busLine),
           ));
-    else
-      return Center(child: Text("Busverbindungen nicht verfügbar"));
+    } else {
+      return const Center(child: Text("Busverbindungen nicht verfügbar"));
+    }
   }
 
   Widget _getErrorContent() {
-    return Center(
+    return const Center(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         child: Text(
           "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
           textAlign: TextAlign.center,
@@ -144,7 +146,7 @@ class _BusConnectionOverviewScreenState
             child: DataTable(
           columnSpacing: 10,
           horizontalMargin: 5,
-          columns: [
+          columns: const [
             DataColumn(
                 label: Text('Haltestelle',
                     style: TextStyle(fontWeight: FontWeight.bold))),
@@ -165,7 +167,7 @@ class _BusConnectionOverviewScreenState
                     Text(element.arrival, textAlign: TextAlign.right),
                   ),
                   DataCell(
-                    Text('${element.departure}', textAlign: TextAlign.right),
+                    Text(element.departure, textAlign: TextAlign.right),
                   ),
                 ]),
               )
@@ -177,10 +179,10 @@ class _BusConnectionOverviewScreenState
       BuildContext context, BusLine busLine) async {
     List<BusLineInfo> busLineInfo =
         await BusConnectionService.fetchBusLineInfo(busLine.data);
-    if (busLineInfo != null && busLineInfo.length > 0) {
+    if (busLineInfo != null && busLineInfo.isNotEmpty) {
       return showDialog(
           context: context,
-          builder: (context) => new AlertDialog(
+          builder: (context) => AlertDialog(
                 title: Text(
                     'Fahrtauskunft - ${busLine.line} (${dateFormat.format(busLine.departure)})',
                     style: TextStyle(
@@ -189,11 +191,11 @@ class _BusConnectionOverviewScreenState
                         fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center),
                 insetPadding:
-                    EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                 content: Container(
                     child: setupAlertDialogContainer(context, busLineInfo)),
                 actions: <Widget>[
-                  new TextButton(
+                  TextButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
@@ -204,7 +206,7 @@ class _BusConnectionOverviewScreenState
     } else {
       return showDialog(
           context: context,
-          builder: (context) => new AlertDialog(
+          builder: (context) => AlertDialog(
                 title: Text(
                     'Fahrtauskunft - ${busLine.line} (${dateFormat.format(busLine.departure)})',
                     style: TextStyle(
@@ -213,12 +215,12 @@ class _BusConnectionOverviewScreenState
                         fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center),
                 insetPadding:
-                    EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                 content: Container(
-                    child: Text(
+                    child: const Text(
                         'Es sind keine Fahrtauskunft Informationen zu dieser Linie verfügbar')),
                 actions: <Widget>[
-                  new TextButton(
+                  TextButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
@@ -253,14 +255,14 @@ class _BusConnectionOverviewScreenState
           margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
           elevation: 2.0,
           child: Container(
-            decoration: new BoxDecoration(color: Colors.white),
+            decoration: const BoxDecoration(color: Colors.white),
             child: ListTile(
               dense: true,
               trailing: IconButton(
-                icon: Icon(Icons.info_outline),
+                icon: const Icon(Icons.info_outline),
                 onPressed: () => _buildPopupDialog(context, busLine),
                 alignment: Alignment.centerRight,
-                padding: EdgeInsets.only(right: 0),
+                padding: const EdgeInsets.only(right: 0),
               ),
               title: Text(
                   dateFormat.format(busLine.departure) + "     " + busLine.line,
@@ -269,7 +271,7 @@ class _BusConnectionOverviewScreenState
                       fontSize: 16,
                       fontWeight: FontWeight.normal)),
               subtitle: Padding(
-                  padding: EdgeInsets.only(top: 5),
+                  padding: const EdgeInsets.only(top: 5),
                   child: Row(
                     children: [
                       Padding(
@@ -285,24 +287,24 @@ class _BusConnectionOverviewScreenState
                                     ? Colors.red
                                     : Colors.green)),
                             overflow: TextOverflow.ellipsis),
-                        padding: EdgeInsets.only(left: 0),
+                        padding: const EdgeInsets.only(left: 0),
                       ),
                       Flexible(
-                        child: new Container(
-                          child: Icon(
+                        child: Container(
+                          child: const Icon(
                             Icons.arrow_right_alt,
                             color: Colors.black38,
                           ),
-                          padding: EdgeInsets.only(left: 46),
+                          padding: const EdgeInsets.only(left: 46),
                         ),
                       ),
                       Flexible(
-                        child: new Container(
+                        child: Container(
                           child: Text(' ${busLine.to} ',
-                              style: TextStyle(fontSize: 15),
+                              style: const TextStyle(fontSize: 15),
                               overflow: TextOverflow.visible,
                               softWrap: false),
-                          padding: EdgeInsets.only(left: 0),
+                          padding: const EdgeInsets.only(left: 0),
                         ),
                       )
                     ],

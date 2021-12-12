@@ -32,14 +32,14 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       yield JobMarketLoading();
       if (event is InitJobMarket) {
         // Loading the data stored on the device
-        this._favouriteJobItems = await _loadFavoriteJobItems();
+        _favouriteJobItems = await _loadFavoriteJobItems();
         //this._selectedJobFilter = await _loadSelectedFilter();
 
         // Loading the data from the backend
         var backendJobItems = await _jobMarketRepository.getJobs();
 
         // Set the favourite state for all jobs being loaded from the backend and also being part of the favourites list
-        this._loadedJobItems =
+        _loadedJobItems =
             _markFavoriteJobs(backendJobItems, _favouriteJobItems);
       } else if (event is UpdateJobMarket) {
         // Loading the data from the backend using the search parameters set in the event
@@ -55,17 +55,17 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
           max: event.max,
         );
 
-        this._loadedJobItems =
-            _markFavoriteJobs(jobItems, this._favouriteJobItems);
+        _loadedJobItems =
+            _markFavoriteJobs(jobItems, _favouriteJobItems);
       } else if (event is UpdateFavouriteStatus) {
         _updateFavouritesList(event.jobItem);
       } else if (event is DeleteFavourites) {
         _deleteFavouritesList();
       }
       DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
-      int newItemCount = _calcNewItemCount(this._loadedJobItems, lastDate);
+      int newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
       yield JobMarketLoaded(
-          this._loadedJobItems, this._favouriteJobItems, newItemCount);
+          _loadedJobItems, _favouriteJobItems, newItemCount);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -77,38 +77,38 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       await _jobMarketFavoriteJobsStore.getAll();
 
   void _updateFavouritesList(JobItem jobItem) {
-    var favouritesIndex = this
-        ._favouriteJobItems
+    var favouritesIndex = _favouriteJobItems
         .indexWhere((cJobItem) => cJobItem.id == jobItem.id);
-    var normalIndex = this
-        ._loadedJobItems
+    var normalIndex = _loadedJobItems
         .indexWhere((cJobItem) => cJobItem.id == jobItem.id);
 
-    if (normalIndex != -1)
-      this._loadedJobItems[normalIndex].isFavorite =
-          !this._loadedJobItems[normalIndex].isFavorite;
+    if (normalIndex != -1) {
+      _loadedJobItems[normalIndex].isFavorite =
+          !_loadedJobItems[normalIndex].isFavorite;
+    }
 
-    if (favouritesIndex != -1)
-      this._favouriteJobItems.removeAt(favouritesIndex);
-    else
-      this._favouriteJobItems.add(jobItem);
+    if (favouritesIndex != -1) {
+      _favouriteJobItems.removeAt(favouritesIndex);
+    } else {
+      _favouriteJobItems.add(jobItem);
+    }
 
-    this._jobMarketFavoriteJobsStore.update(this._favouriteJobItems);
+    _jobMarketFavoriteJobsStore.update(_favouriteJobItems);
   }
 
   void _deleteFavouritesList() {
     // Set isFavourite = false for each favourite that is still part of the loadedJobItems
-    this._favouriteJobItems.forEach((favourite) {
-      var jobItemIndex = this
-          ._loadedJobItems
+    for (var favourite in _favouriteJobItems) {
+      var jobItemIndex = _loadedJobItems
           .indexWhere((jobItem) => jobItem.id == favourite.id);
 
-      if (jobItemIndex != -1)
-        this._loadedJobItems[jobItemIndex].isFavorite = false;
-    });
+      if (jobItemIndex != -1) {
+        _loadedJobItems[jobItemIndex].isFavorite = false;
+      }
+    }
 
-    this._favouriteJobItems = [];
-    this._jobMarketFavoriteJobsStore.deleteAll();
+    _favouriteJobItems = [];
+    _jobMarketFavoriteJobsStore.deleteAll();
   }
 
   List<JobItem> _markFavoriteJobs(

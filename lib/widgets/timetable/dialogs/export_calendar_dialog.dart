@@ -25,7 +25,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   List<Calendar> _calendars;
 
   _ExportCalendarDialogState() {
-    _deviceCalendarPlugin = new DeviceCalendarPlugin();
+    _deviceCalendarPlugin = DeviceCalendarPlugin();
   }
 
   @override
@@ -37,8 +37,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text("Stundenplan exportieren"),
-      content: Text(
+      title: const Text("Stundenplan exportieren"),
+      content: const Text(
           "Der Stundenplan aus der OTH-App wird in den Systemkalender exportiert."),
       actions: <Widget>[
         TextButton(
@@ -127,7 +127,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
           title: Text(text),
           actions: <Widget>[
             TextButton(
-                child: Text('OK'),
+                child: const Text('OK'),
                 onPressed: () {
                   Navigator.of(context).pop();
                 }),

@@ -21,7 +21,7 @@ class SettingsScreen extends StatelessWidget {
             child: Text(
               title,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20),
+              style: const TextStyle(fontSize: 20),
             ),
           ),
         ),
@@ -36,16 +36,16 @@ class SettingsScreen extends StatelessWidget {
 
     return Scaffold(
         appBar: AppBar(
-          title: Text("Einstellungen"),
+          title: const Text("Einstellungen"),
         ),
         body: Center(
-          child: Container(
+          child: SizedBox(
             height: MediaQuery.of(context).size.height * 0.85,
             width: MediaQuery.of(context).size.width * 0.9,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                SizedBox(
+                const SizedBox(
                   height: 5,
                 ),
                 _buildSettingsEntry(
@@ -57,7 +57,7 @@ class SettingsScreen extends StatelessWidget {
                         builder: (context) {
                           return FacultySelectionDialog();
                         })),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 _buildSettingsEntry(

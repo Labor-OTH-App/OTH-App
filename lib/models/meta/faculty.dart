@@ -22,18 +22,18 @@ class Faculty {
       this.professors});
 
   Faculty.fromJson(Map<String, dynamic> data) {
-    this.name = data["name"];
-    this.identifier = data["identifier"];
-    this.feeds =
+    name = data["name"];
+    identifier = data["identifier"];
+    feeds =
         data["feeds"].map<Feed>((feed) => Feed.fromJson(feed)).toList();
-    this.selectedInFeed = data["selectedInFeed"] ?? false;
-    this.color = data["color"] != null
+    selectedInFeed = data["selectedInFeed"] ?? false;
+    color = data["color"] != null
         ? Color(int.parse("0xff" + data["color"].toString()))
         : null;
-    this.semesters = data["semesters"]
+    semesters = data["semesters"]
         ?.map<Semester>((semester) => Semester.fromJson(semester))
         ?.toList();
-    this.professors = data["lecturer"]
+    professors = data["lecturer"]
         ?.map<Professor>((professor) => Professor.fromJson(professor))
         ?.toList();
   }

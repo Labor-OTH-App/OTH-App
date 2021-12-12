@@ -28,17 +28,18 @@ class _RoomFinderDetailRoomsScreenState
     return BlocBuilder(
       bloc: BlocProvider.of<MetaDataBloc>(context),
       builder: (BuildContext context, MetaDataState state) {
-        if (state is MetaDataUninitialized)
+        if (state is MetaDataUninitialized) {
           return _getLoadingContent();
-        else if (state is MetaDataLoading)
+        } else if (state is MetaDataLoading) {
           return _getLoadingContent();
-        else if (state is MetaDataLoaded) {
-          this._equipments = state.metaData.equipments;
+        } else if (state is MetaDataLoaded) {
+          _equipments = state.metaData.equipments;
           return _getLoadedContent();
-        } else if (state is MetaDataLoadingError)
+        } else if (state is MetaDataLoadingError) {
           return _getErrorContent();
-        else
+        } else {
           return _getErrorContent();
+        }
       },
     );
   }
@@ -48,8 +49,8 @@ class _RoomFinderDetailRoomsScreenState
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),
-          SizedBox(height: 8.0),
-          Text(
+          const SizedBox(height: 8.0),
+          const Text(
             "Räume werden geladen..",
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 20),
@@ -58,8 +59,8 @@ class _RoomFinderDetailRoomsScreenState
       ));
 
   Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Center(
         child: Text(
           "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
@@ -94,7 +95,7 @@ class _RoomFinderDetailRoomsScreenState
         Room room = buldings.rooms[index];
         var plan = buldings.plans
             .firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
-        var planUrl = plan == null ? null : plan.url;
-        return RoomItemWidget(room, this._equipments, planUrl);
+        var planUrl = plan?.url;
+        return RoomItemWidget(room, _equipments, planUrl);
       });
 }

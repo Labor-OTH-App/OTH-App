@@ -23,7 +23,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
       yield RoomFinderLoading();
       try {
         List<Building> buildings = await _roomFinderStore.getAll();
-        if (buildings.length > 0) {
+        if (buildings.isNotEmpty) {
           yield RoomFinderLoaded(buildings);
         }
       } catch (error, stacktrace) {

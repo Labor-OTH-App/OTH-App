@@ -10,7 +10,7 @@ class RoomItemWidget extends StatefulWidget {
   final Room room;
   final String planUrl;
 
-  RoomItemWidget(this.room, this.equipments, this.planUrl);
+  const RoomItemWidget(this.room, this.equipments, this.planUrl);
 
   @override
   _RoomItemWidgetState createState() => _RoomItemWidgetState();
@@ -31,7 +31,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         // Card with description/content
         Padding(
           padding: const EdgeInsets.only(top: 35.0, left: 10.0, right: 10.0),
-          child: Container(
+          child: SizedBox(
             width: MediaQuery.of(context).size.width,
             child: Card(
               elevation: 5,
@@ -44,11 +44,11 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                   children: <Widget>[
                     Row(
                       children: <Widget>[
-                        Container(
+                        const SizedBox(
                           width: 100,
                           child: Text(
                             "Raumart: ",
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: FONT_SIZE_FILTER,
                               color: Colors.black87,
                             ),
@@ -66,11 +66,11 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: <Widget>[
-                        Container(
+                        const SizedBox(
                           width: 100,
                           child: Text(
                             "Ausstattung:",
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: FONT_SIZE_FILTER,
                               color: Colors.black87,
                             ),
@@ -104,7 +104,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         // show title of feed
         Padding(
           padding: const EdgeInsets.only(top: 5.5, left: 10.0, right: 10.0),
-          child: Container(
+          child: SizedBox(
             width: MediaQuery.of(context).size.width,
             height: 50,
             child: Card(
@@ -144,9 +144,9 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                             errorMessage:
                                                 "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
                                       ),
-                                  child: Icon(Icons.location_on,
+                                  child: const Icon(Icons.location_on,
                                       size: 25, color: Colors.white))
-                              : SizedBox(),
+                              : const SizedBox(),
                         ],
                       ),
                     ],
@@ -161,14 +161,15 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   }
 
   Widget _timesOfRooms() {
-    widget.room.times.forEach((element) =>
-        print(widget.room.longName + ": " + element.start + " " + element.end));
+    for (var element in widget.room.times) {
+      print(widget.room.longName + ": " + element.start + " " + element.end);
+    }
 
     if (widget.room.times[0].start == "start" &&
         widget.room.times[0].end == "end") {
       return Row(
         mainAxisAlignment: MainAxisAlignment.end,
-        children: [
+        children: const [
           Text("FREI BIS 20:00",
               style: TextStyle(fontSize: 17, color: Colors.black)),
         ],
@@ -190,7 +191,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     : " - " + widget.room.times[index].end),
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: const TextStyle(
                 fontSize: 17,
                 color: Colors.black,
                 fontWeight: FontWeight.normal),
@@ -218,6 +219,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         break;
       }
     }
-    return eqItems.length > 0 ? eqItems.join(", ") : "Keine";
+    return eqItems.isNotEmpty ? eqItems.join(", ") : "Keine";
   }
 }

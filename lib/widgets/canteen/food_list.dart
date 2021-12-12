@@ -12,7 +12,7 @@ class FoodList extends StatefulWidget {
   final Function(int) _onPageChanged;
   final PageController _pageController;
 
-  FoodList(this._selectableDates, this._onPageChanged, this._pageController);
+  const FoodList(this._selectableDates, this._onPageChanged, this._pageController);
 
   @override
   _FoodListState createState() => _FoodListState();
@@ -36,16 +36,17 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _buildUiOnState(BuildContext context, CanteenPlanState state) {
-    if (state is CanteenPlanUninitialized)
+    if (state is CanteenPlanUninitialized) {
       return _getLoadingContent();
-    else if (state is CanteenPlanLoading)
+    } else if (state is CanteenPlanLoading) {
       return _getLoadingContent();
-    else if (state is CanteenPlanLoaded)
+    } else if (state is CanteenPlanLoaded) {
       return _buildLoadedContent(state.food);
-    else if (state is CanteenPlanLoadingError)
+    } else if (state is CanteenPlanLoadingError) {
       return _getErrorContent();
-    else
+    } else {
       return _getLoadingContent();
+    }
   }
 
   Widget _getLoadingContent() {
@@ -53,20 +54,21 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _buildLoadedContent(List<Food> food) {
-    if (food.isNotEmpty)
+    if (food.isNotEmpty) {
       return Container(
-          margin: EdgeInsets.only(left: 10, right: 10),
+          margin: const EdgeInsets.only(left: 10, right: 10),
           child: ListView(
             children:
                 _buildFoodListWidgets(groupBy(food, (val) => val.category)),
           ));
-    else
-      return Center(child: Text("Mensaplan (noch) nicht verfügbar"));
+    } else {
+      return const Center(child: Text("Mensaplan (noch) nicht verfügbar"));
+    }
   }
 
   Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Center(
         child: Text(
           "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
@@ -117,7 +119,7 @@ class _FoodListState extends State<FoodList> {
                           color: Theme.of(context).primaryColor,
                           fontSize: 16,
                           fontWeight: FontWeight.normal)),
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Color(0xffe3e3e3),
                   ),
                   padding: const EdgeInsets.symmetric(
@@ -137,7 +139,7 @@ class _FoodListState extends State<FoodList> {
           margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
           elevation: 2.0,
           child: Container(
-            decoration: new BoxDecoration(color: Colors.white),
+            decoration: const BoxDecoration(color: Colors.white),
             child: ListTile(
               dense: true,
               title: Text(food.name,
@@ -147,7 +149,7 @@ class _FoodListState extends State<FoodList> {
                       fontWeight: FontWeight.normal)),
               subtitle: Text(
                   CanteenHelper.formatIngredients(food.ingredients),
-                  style: TextStyle(
+                  style: const TextStyle(
                       color: Colors.grey,
                       fontSize: 14,
                       fontWeight: FontWeight.normal)),

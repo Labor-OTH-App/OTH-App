@@ -5,7 +5,7 @@ import 'package:oth_app/services/base_service.dart';
 import 'package:oth_app/models/election/candidate.dart';
 
 class ElectionService {
-  BaseService _baseService = BaseService();
+  final BaseService _baseService = BaseService();
 
   Future<ElectionInfo> fetchElectionInfo() async {
     try {

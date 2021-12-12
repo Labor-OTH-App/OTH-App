@@ -5,8 +5,8 @@ class Lecture {
   Lecture(this.name, this.shortName);
 
   Lecture.fromJson(Map<String, dynamic> data) {
-    this.name = data["name"];
-    this.shortName = data["shortName"];
+    name = data["name"];
+    shortName = data["shortName"];
   }
 
   Map<String, dynamic> toMap() => {

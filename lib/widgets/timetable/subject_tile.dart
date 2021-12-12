@@ -24,7 +24,7 @@ class SubjectTile extends StatelessWidget {
   static const DELETE_BUTTON_CONTAINER_WIDTH = 60.0;
   static const DELETE_BUTTON_WIDTH = DELETE_BUTTON_CONTAINER_WIDTH - 12;
 
-  SubjectTile(this._subject);
+  const SubjectTile(this._subject);
 
   void _editSubject(Subject subject, BuildContext context) {
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
@@ -64,9 +64,9 @@ class SubjectTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10.0),
         child: Container(
           height: SUBJECT_TILE_HEIGHT,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
               color: SUBJECT_TILE_COLOR,
-              borderRadius: const BorderRadius.all(
+              borderRadius: BorderRadius.all(
                   Radius.circular(SUBJECT_TILE_BORDER_RADIUS)),
               boxShadow: [
                 BoxShadow(
@@ -87,14 +87,14 @@ class SubjectTile extends StatelessWidget {
                           color: _subject.color,
                           width: COLOR_CONTAINER_WIDTH / 2,
                           style: BorderStyle.solid),
-                      borderRadius: BorderRadius.horizontal(
+                      borderRadius: const BorderRadius.horizontal(
                         left: Radius.circular(SUBJECT_TILE_BORDER_RADIUS),
                       ),
                     ),
                   ),
                   Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: Container(
+                    child: SizedBox(
                       width: MediaQuery.of(context).size.width -
                           COLOR_CONTAINER_WIDTH -
                           DELETE_BUTTON_CONTAINER_WIDTH -
@@ -105,13 +105,13 @@ class SubjectTile extends StatelessWidget {
                         children: [
                           AutoSizeText(
                             _subject.name,
-                            style: TextStyle(fontSize: NAME_FONT_SIZE),
+                            style: const TextStyle(fontSize: NAME_FONT_SIZE),
                             maxLines: 2,
                             minFontSize: 16,
                             overflow: TextOverflow.ellipsis,
                           ),
                           AutoSizeText(_subject.professor,
-                              style: TextStyle(fontSize: PROF_FONT_SIZE),
+                              style: const TextStyle(fontSize: PROF_FONT_SIZE),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
                         ],
@@ -122,14 +122,14 @@ class SubjectTile extends StatelessWidget {
               ),
               InkWell(
                 onTap: () => _deleteSubject(_subject, context),
-                child: Container(
+                child: SizedBox(
                   width: DELETE_BUTTON_CONTAINER_WIDTH,
                   child: Center(
                     child: Container(
                         height: DELETE_BUTTON_WIDTH,
                         width: DELETE_BUTTON_WIDTH,
-                        decoration: BoxDecoration(
-                            borderRadius: const BorderRadius.all(
+                        decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(
                                 Radius.circular(DELETE_BUTTON_WIDTH / 2)),
                             color: Colors.white),
                         child: Center(

@@ -29,16 +29,16 @@ class BusConnectionPlanBloc
       if (event is InitBusConnectionPlan) {
         _selectedBusStartLocation =
             await _busConnectionRepository.getStoredBusStartLocation();
-        this._busLine = await _busConnectionRepository
+        _busLine = await _busConnectionRepository
             .fetchBusLinePlan(_selectedBusStartLocation);
       } else if (event is UpdateSelectedBusStartLocation) {
         _selectedBusStartLocation = event.busStartLocation;
         _busConnectionRepository
             .storeSelectedBusStartLocation(_selectedBusStartLocation);
-        this._busLine = await _busConnectionRepository
+        _busLine = await _busConnectionRepository
             .fetchBusLinePlan(_selectedBusStartLocation);
       }
-      yield BusConnectionPlanLoaded(this._busLine);
+      yield BusConnectionPlanLoaded(_busLine);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);

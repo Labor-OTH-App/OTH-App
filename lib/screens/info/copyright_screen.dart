@@ -7,14 +7,14 @@ class CopyrightScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Impressum"),
+        title: const Text("Impressum"),
       ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
-            children: <Widget>[
+            children: const <Widget>[
               Text(
                   "Informationen gemäß § 5 Telemediengesetz und § 55 Rundfunkstaatsvertrag\n\n"),
               Align(
