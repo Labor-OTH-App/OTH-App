@@ -203,22 +203,31 @@ class _CalendarState extends State<Calendar> {
   Widget _buildCalendarDayCircle(int day, Color color, bool border) {
     return Padding(
       padding: EdgeInsets.all(border ? 3.5 : 4.0),
-      child: Container(
-        decoration: _buildNotificationIcon(day, color, border),
-        child: Align(
-            alignment: Alignment.center,
-            child: Text(
-              day.toString(),
-              semanticsLabel: "Tag " + day.toString(),
-              style: TextStyle(
-                  fontSize: 14,
-                  color: color == _calendarTodaySelectedDayColor
-                      ? Colors.white
-                      : Colors.black),
-            )),
-      ),
+        child: Stack(children: <Widget>[
+          Container(
+            decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(30),
+                border: border
+                    ? Border.all(
+                    color: _calendarTodaySelectedDayColor, width: 2.0)
+                    : const Border()),
+            child: Align(
+                alignment: Alignment.center,
+                child: Text(
+                  day.toString(),
+                  semanticsLabel: "Tag " + day.toString(),
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: color == _calendarTodaySelectedDayColor
+                          ? Colors.white
+                          : Colors.black),
+                )),
+          ),
+          _buildNotificationIcon(day, color, border)
+        ]
 
-    );
+        ));
   }
 
   void _onDaySelected(DateTime date) {
@@ -305,29 +314,38 @@ class _CalendarState extends State<Calendar> {
     setState(() {});
   }
 
-  BoxDecoration _buildNotificationIcon(int day, Color color, bool border) {
-    BoxDecoration bd = new BoxDecoration();
+  Widget _buildNotificationIcon(int day, Color color, bool border) {
+    Widget bd = new Positioned();
     bool check = false;
     notificationDate.forEach((element) {
       if (element.month == _getMonthNumber(_selectedMonth) &&
           element.day == day && check == false) {
         check = true;
-        bd = BoxDecoration(
-            color: Colors.deepOrange,
-            borderRadius: BorderRadius.circular(30),
-            border: border
-                ? Border.all(color: _calendarTodaySelectedDayColor, width: 2.0)
-                : const Border());
+        bd = Positioned(
+            right: 0,
+            child: Container(
+              padding: EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  //borderRadius: BorderRadius.circular(10),
+                  color: Colors.deepOrange),
+              constraints: BoxConstraints(
+                minWidth: 15,
+                minHeight: 15,
+              ),
+              child: Align(
+                alignment: Alignment.center,
+              ),
+              // textAlign: TextAlign.center,
+            ));
       }
+      ;
     });
+
     if (check == false) {
-      bd = BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(30),
-          border: border
-              ? Border.all(color: _calendarTodaySelectedDayColor, width: 2.0)
-              : const Border());
+      bd = new Positioned(child: Container());
     }
+
     return bd;
   }
 
