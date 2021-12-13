@@ -61,7 +61,9 @@ class BusConnectionService {
             } else {
               // No delay
             }
-          } catch (error) {}
+          } catch (error) {
+            print(error);
+          }
 
           int y = int.parse(jsonLinkData['date'].toString().substring(0, 4));
           int m = int.parse(jsonLinkData['date'].toString().substring(4, 6));
