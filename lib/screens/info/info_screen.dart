@@ -11,22 +11,20 @@ class InfoScreen extends StatelessWidget {
 
   Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor,
       Function onPressed) {
-    return Container(
-      child: Semantics(
-        label: title,
-        child: Card(
-          elevation: 4,
-          child: MaterialButton(
-            minWidth: double.infinity,
-            height: 48,
-            onPressed: onPressed,
-            color: backgroundColor,
-            textColor: textColor,
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 20),
-            ),
+    return Semantics(
+      label: title,
+      child: Card(
+        elevation: 4,
+        child: MaterialButton(
+          minWidth: double.infinity,
+          height: 48,
+          onPressed: onPressed,
+          color: backgroundColor,
+          textColor: textColor,
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 20),
           ),
         ),
       ),

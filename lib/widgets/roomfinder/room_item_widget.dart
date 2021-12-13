@@ -78,13 +78,11 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                         ),
                         Flexible(
                           flex: 3, //only 3 rows of eq possible
-                          child: Container(
-                            child: Text(
-                              _eqItems(),
-                              style: const TextStyle(
-                                fontSize: FONT_SIZE_FILTER,
-                                color: Colors.black87,
-                              ),
+                          child: Text(
+                            _eqItems(),
+                            style: const TextStyle(
+                              fontSize: FONT_SIZE_FILTER,
+                              color: Colors.black87,
                             ),
                           ),
                         ),

@@ -209,16 +209,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Container(
-                child: const Padding(
-                  padding: EdgeInsets.only(top: 8.0),
-                  child: Align(
-                    alignment: Alignment.center,
-                    child: ImageIcon(
-                      AssetImage(
-                          "assets/icons/job_market/aktentasche-arbeiten.png"),
-                      size: 28,
-                    ),
+              const Padding(
+                padding: EdgeInsets.only(top: 8.0),
+                child: Align(
+                  alignment: Alignment.center,
+                  child: ImageIcon(
+                    AssetImage(
+                        "assets/icons/job_market/aktentasche-arbeiten.png"),
+                    size: 28,
                   ),
                 ),
               ),
@@ -262,16 +260,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Container(
-            child: const Align(
-              alignment: Alignment.topCenter,
-              child: Padding(
-                padding: EdgeInsets.only(top: 10.0),
-                child: ImageIcon(
-                  AssetImage(
-                      "assets/icons/job_market/platzhalter-zuordnen.png"),
-                  size: 28,
-                ),
+          const Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: EdgeInsets.only(top: 10.0),
+              child: ImageIcon(
+                AssetImage(
+                    "assets/icons/job_market/platzhalter-zuordnen.png"),
+                size: 28,
               ),
             ),
           ),
@@ -892,66 +888,64 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         builder: (BuildContext context) {
           return StatefulBuilder(builder: (context, setState) {
             return AlertDialog(
-              title: Container(
-                child: Column(
-                  children: [
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        "Wähle ein Land...",
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.black,
-                            fontWeight: FontWeight.normal),
-                      ),
+              title: Column(
+                children: [
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "Wähle ein Land...",
+                      textAlign: TextAlign.left,
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.black,
+                          fontWeight: FontWeight.normal),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10.0),
-                      child: SizedBox(
-                        height: 50,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                controller: _filterCountryController,
-                                onChanged: (value) {
-                                  setState(() {
-                                    filteredCountries =
-                                        _filterSearchResults(value);
-                                  });
-                                },
-                                decoration: const InputDecoration(
-                                    labelText: "Suche",
-                                    border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(8.0)))),
-                              ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10.0),
+                    child: SizedBox(
+                      height: 50,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _filterCountryController,
+                              onChanged: (value) {
+                                setState(() {
+                                  filteredCountries =
+                                      _filterSearchResults(value);
+                                });
+                              },
+                              decoration: const InputDecoration(
+                                  labelText: "Suche",
+                                  border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(8.0)))),
                             ),
-                            _filterCountryController.text.isNotEmpty
-                                ? IconButton(
-                                    icon: const Icon(
-                                      Icons.clear,
-                                      color: Colors.black,
-                                      size: 24,
-                                    ),
-                                    alignment: Alignment.center,
-                                    padding: const EdgeInsets.only(left: 4.0),
-                                    onPressed: () {
-                                      setState(() {
-                                        _filterCountryController.text = "";
-                                        filteredCountries =
-                                            _filterSearchResults(
-                                                _filterCountryController.text);
-                                      });
-                                    })
-                                : Container()
-                          ],
-                        ),
+                          ),
+                          _filterCountryController.text.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(
+                                    Icons.clear,
+                                    color: Colors.black,
+                                    size: 24,
+                                  ),
+                                  alignment: Alignment.center,
+                                  padding: const EdgeInsets.only(left: 4.0),
+                                  onPressed: () {
+                                    setState(() {
+                                      _filterCountryController.text = "";
+                                      filteredCountries =
+                                          _filterSearchResults(
+                                              _filterCountryController.text);
+                                    });
+                                  })
+                              : Container()
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
               actions: <Widget>[
                 Padding(

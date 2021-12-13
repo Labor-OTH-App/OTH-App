@@ -551,22 +551,20 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   Widget _getExportButton() {
     return Container(
-      child: Container(
-        height: BUTTON_DIAMETER,
-        width: BUTTON_DIAMETER,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
-            color: LIGHTER_COLOR),
-        child: IconButton(
-          onPressed: ("Repetition.once" ==
-                  _subject.occurrences[0].repetition.toString())
-              ? _exportTimetableOccurrence
-              : _exportRecurringTimetableOccurrence,
-          color: LIGHTER_COLOR,
-          icon: Icon(Icons.download_rounded,
-              color: Theme.of(context).primaryColor),
-          tooltip: "Ereignis exportieren",
-        ),
+      height: BUTTON_DIAMETER,
+      width: BUTTON_DIAMETER,
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
+          color: LIGHTER_COLOR),
+      child: IconButton(
+        onPressed: ("Repetition.once" ==
+                _subject.occurrences[0].repetition.toString())
+            ? _exportTimetableOccurrence
+            : _exportRecurringTimetableOccurrence,
+        color: LIGHTER_COLOR,
+        icon: Icon(Icons.download_rounded,
+            color: Theme.of(context).primaryColor),
+        tooltip: "Ereignis exportieren",
       ),
     );
   }

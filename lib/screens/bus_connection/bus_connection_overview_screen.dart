@@ -216,9 +216,8 @@ class _BusConnectionOverviewScreenState
                     textAlign: TextAlign.center),
                 insetPadding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                content: Container(
-                    child: const Text(
-                        'Es sind keine Fahrtauskunft Informationen zu dieser Linie verfügbar')),
+                content: const Text(
+                    'Es sind keine Fahrtauskunft Informationen zu dieser Linie verfügbar'),
                 actions: <Widget>[
                   TextButton(
                     onPressed: () {
