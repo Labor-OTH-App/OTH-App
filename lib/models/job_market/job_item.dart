@@ -32,7 +32,7 @@ class JobItem {
         "url": url,
         "company": company,
         "country": country,
-        "refreshDate": refreshDate == null ? null : refreshDate.toString(),
+        "refreshDate": refreshDate?.toString(),
         "isFavorite": isFavorite ?? false,
       };
 

@@ -43,9 +43,7 @@ class Faculty {
         "identifier": identifier,
         "feeds": feeds.map((feed) => feed.toMap()).toList(),
         "selectedInFeed": selectedInFeed,
-        "color": color != null
-            ? color.toString().substring(10, color.toString().length - 1)
-            : null,
+        "color": color?.toString()?.substring(10, color.toString().length - 1),
         "semesters": semesters?.map((semester) => semester.toMap())?.toList(),
         "lecturer": professors?.map((professor) => professor.toMap())?.toList(),
       };

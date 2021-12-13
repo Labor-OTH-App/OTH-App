@@ -46,6 +46,6 @@ class JobFilter {
         "industries": List<dynamic>.from(industries.map((x) => x.toJson())),
         "jobtypes": List<dynamic>.from(jobTypes.map((x) => x.toJson())),
         "country": country,
-        "faculty": faculty == null ? null : faculty.toMap(),
+        "faculty": faculty?.toMap(),
       };
 }

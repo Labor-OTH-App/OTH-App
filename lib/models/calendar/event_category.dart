@@ -16,6 +16,6 @@ class EventCategory {
   Map<String, dynamic> toMap() => {
     "name" : name,
     "isSelected" : isSelected,
-    "color" : color != null ? color.toString().substring(10, color.toString().length - 1) : null,
+    "color" : color?.toString()?.substring(10, color.toString().length - 1),
   };
 }

@@ -28,8 +28,6 @@ class FeedItem {
         "link": link,
         "date": date.toIso8601String(),
         "content": content,
-        "color": color != null
-            ? color.toString().substring(10, color.toString().length - 1)
-            : null,
+        "color": color?.toString()?.substring(10, color.toString().length - 1),
       };
 }
