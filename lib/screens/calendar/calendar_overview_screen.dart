@@ -264,6 +264,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               color: _secondEventTileColor,
               event: eventsOfDay[i],
               roundedCorners: roundedCorners,
+            activeNotifications: activeNotifications
         ));
       }
       else if (activeNotifications != null) {
@@ -273,7 +274,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         eventTiles.add(EventTile(
             color: Colors.white,
             event: eventsOfDay[i],
-            roundedCorners: roundedCorners));
+            roundedCorners: roundedCorners,
+            activeNotifications: activeNotifications));
       }
     }
     return Padding(
