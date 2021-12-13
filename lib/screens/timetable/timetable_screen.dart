@@ -774,7 +774,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     List<Widget> lecturesOfTimeSlot = [];
 
     // check how many timetable occurrences are in one timeslot
-    for (Subject subject in _subjects)
+    for (Subject subject in _subjects) {
       for (Occurrence occurrence in subject.occurrences) {
         for (TimetableOccurrence timetableOccurrence
             in occurrence.timetableOccurrences) {
@@ -815,7 +815,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           }
         }
       }
-
+    }
     // create widget for each timetable occurrence - width is total width / amount of timetable occurrences
     for (MapEntry<Subject, TimetableOccurrence> entry
         in _timeSlotOccurrences.entries) {

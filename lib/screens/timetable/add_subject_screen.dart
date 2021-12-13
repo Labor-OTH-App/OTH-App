@@ -217,11 +217,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       for (Occurrence occ in _subject.occurrences) {
         Occurrence origOcc = originalSubject.occurrences
             .firstWhere((origOcc) => origOcc.id == occ.id);
-        if (origOcc != null && origOcc.reminder) if (occ.reminder ||
-            _changed ||
-            occ.isDeleted) {
-          for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
-            await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+        if (origOcc != null && origOcc.reminder) {
+          if (occ.reminder || _changed || occ.isDeleted) {
+            for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
+              await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+            }
           }
         }
       }
