@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 
 abstract class JobMarketEvent extends Equatable {

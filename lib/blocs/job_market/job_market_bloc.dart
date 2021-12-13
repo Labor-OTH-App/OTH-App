@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'job_market_event.dart';
 import 'job_market_state.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 
 abstract class JobMarketState extends Equatable {
   const JobMarketState();
