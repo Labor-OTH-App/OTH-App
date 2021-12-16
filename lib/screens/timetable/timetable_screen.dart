@@ -700,13 +700,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                 timeSlot++;
                 return _getLectureTime(timeSlot);
               }
-              return InkWell(
-                onTap: _openSubjectOverviewScreen,
-                child: Container(
-                  width: _timeSlotWidth,
-                  color: _getTimeSlotColor(index % 7 - 1),
-                ),
-              );
+              return _getEmptyTimeSlot(_calculateTimeSlotStart(index % 7 - 1, timeSlot));
             },
             staggeredTileBuilder: (int index) {
               if (index > 13 && index < 21) {
