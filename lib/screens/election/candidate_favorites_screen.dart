@@ -113,7 +113,9 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       shrinkWrap: true,
       itemCount: favoriteCandidates.length,
       itemBuilder: (BuildContext context, int index) => CandidateWidget(
-          candidate: favoriteCandidates[index], showDeleteDialog: true),
+          candidate: favoriteCandidates[index],
+          isFavorite: favoriteCandidates[index].isFavorite,
+          showDeleteDialog: true),
     );
   }
 

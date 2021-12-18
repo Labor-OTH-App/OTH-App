@@ -17,14 +17,7 @@ class RssFeedScreen extends StatefulWidget {
 
   @override
   _RssFeedScreenState createState() {
-    _saveLastVisitedDate();
     return _RssFeedScreenState();
-  }
-
-  static Future<void> _saveLastVisitedDate() async {
-    int timestamp = DateTime.now().millisecondsSinceEpoch;
-    final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited_news_feed', timestamp);
   }
 
   static Future<DateTime> getLastVisitedDate() async {
@@ -45,6 +38,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   @override
   void initState() {
     super.initState();
+    _saveLastVisitedDate();
     _refreshCompleter = Completer<void>();
   }
 
@@ -151,5 +145,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       itemBuilder: (BuildContext context, int index) =>
           FeedItemWidget(feedItems[index]),
     );
+  }
+
+  static Future<void> _saveLastVisitedDate() async {
+    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt('last_visited_news_feed', timestamp);
   }
 }

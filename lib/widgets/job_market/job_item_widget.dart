@@ -10,13 +10,18 @@ import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
   final JobItem jobItem;
+  final bool isFavorite;
   final bool showDeleteDialog;
 
-  const JobItemWidget(this.jobItem, this.showDeleteDialog);
+  const JobItemWidget(
+      {Key key,
+      @required this.jobItem,
+      @required this.isFavorite,
+      @required this.showDeleteDialog})
+      : super(key: key);
 
   @override
-  _JobItemWidgetState createState() =>
-      _JobItemWidgetState(jobItem, jobItem.isFavorite, showDeleteDialog);
+  _JobItemWidgetState createState() => _JobItemWidgetState();
 }
 
 enum ConfirmAction { CANCEL, ACCEPT }
@@ -26,7 +31,13 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   bool _isFavourite;
   bool showDeleteDialog;
 
-  _JobItemWidgetState(this.jobItem, this._isFavourite, this.showDeleteDialog);
+  @override
+  void initState() {
+    jobItem = widget.jobItem;
+    _isFavourite = widget.isFavorite;
+    showDeleteDialog = widget.showDeleteDialog;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

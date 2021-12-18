@@ -20,13 +20,12 @@ class JobMarketSearchWidget extends StatefulWidget {
   final JobFilter selectedFilter;
 
   const JobMarketSearchWidget(
-      {JobFilterOptions filterOptions, JobFilter selectedFilter})
-      : filterOptions = filterOptions,
-        selectedFilter = selectedFilter;
+      {Key key, @required this.filterOptions, @required this.selectedFilter})
+      : super(key: key);
 
   @override
   _JobMarketSearchWidgetState createState() =>
-      _JobMarketSearchWidgetState(filterOptions, selectedFilter);
+      _JobMarketSearchWidgetState();
 }
 
 class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
@@ -52,10 +51,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   static const DROPDOWN_ICON_SIZE = 32.0;
   static const FONT_SIZE_FILTER = 16.0;
 
-  _JobMarketSearchWidgetState(this.jobFilterOptions, this.savedFilter);
 
   @override
   void initState() {
+    jobFilterOptions = widget.filterOptions;
+    savedFilter = widget.selectedFilter;
     jobFilterOptions.countries.sort();
     setSelectedFilterToSavedFilter(savedFilter, jobFilterOptions);
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(

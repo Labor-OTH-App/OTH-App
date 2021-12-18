@@ -22,14 +22,7 @@ class JobMarketScreen extends StatefulWidget {
 
   @override
   _JobMarketScreenState createState() {
-    _saveLastVisitedDate();
     return _JobMarketScreenState();
-  }
-
-  static Future<void> _saveLastVisitedDate() async {
-    int timestamp = DateTime.now().millisecondsSinceEpoch;
-    final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited_job_market', timestamp);
   }
 
   static Future<DateTime> getLastVisitedDate() async {
@@ -61,7 +54,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   @override
   void initState() {
     _refreshCompleter = Completer<void>();
-
+    _saveLastVisitedDate();
     super.initState();
   }
 
@@ -207,8 +200,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return ListView.builder(
       shrinkWrap: true,
       itemCount: jobItems.length,
-      itemBuilder: (BuildContext context, int index) =>
-          JobItemWidget(jobItems[index], false),
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(
+          jobItem: jobItems[index],
+          isFavorite: jobItems[index].isFavorite,
+          showDeleteDialog: false),
     );
   }
 
@@ -239,5 +234,11 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       JobFilterOptions filterOptions, JobFilter selectedFilter) {
     return JobMarketSearchWidget(
         filterOptions: filterOptions, selectedFilter: selectedFilter);
+  }
+
+  static Future<void> _saveLastVisitedDate() async {
+    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt('last_visited_job_market', timestamp);
   }
 }

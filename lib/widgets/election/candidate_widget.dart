@@ -13,15 +13,18 @@ import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 
 class CandidateWidget extends StatefulWidget {
   final Candidate candidate;
+  final bool isFavorite;
   final bool showDeleteDialog;
 
-  const CandidateWidget({Candidate candidate, bool showDeleteDialog})
-      : candidate = candidate,
-        showDeleteDialog = showDeleteDialog;
+  const CandidateWidget(
+      {Key key,
+      @required this.candidate,
+      @required this.isFavorite,
+      @required this.showDeleteDialog})
+      : super(key: key);
 
   @override
-  _CandidateWidgetState createState() =>
-      _CandidateWidgetState(candidate, candidate.isFavorite, showDeleteDialog);
+  _CandidateWidgetState createState() => _CandidateWidgetState();
 }
 
 class _CandidateWidgetState extends State<CandidateWidget> {
@@ -29,6 +32,8 @@ class _CandidateWidgetState extends State<CandidateWidget> {
 
   @override
   void initState() {
+    candidate = widget.candidate;
+    showDeleteDialog = widget.showDeleteDialog;
     super.initState();
   }
 
@@ -41,9 +46,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   bool _isFavorite;
   bool showDeleteDialog;
 
-  _CandidateWidgetState(
-      this.candidate, this._isFavorite, this.showDeleteDialog);
-
   @override
   Widget build(BuildContext context) {
     return BlocConsumer(
@@ -51,7 +53,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
         listener: (BuildContext context, CandidateState state) {
           if (state is CandidateLoaded) {
             setState(() {
-              candidate = widget.candidate;
               candidate.isFavorite = state.candidates
                   .firstWhere((itCandidate) => itCandidate.id == candidate.id)
                   .isFavorite;
