@@ -381,7 +381,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Returns the overarching election overview widget
   Widget _electionOverviewGeneralInfoWidget() {
-    Function openCandidateOverviewScreen = () =>
+    openCandidateOverviewScreen () =>
         Navigator.of(context).pushNamed(CandidateOverviewScreen.routeName);
     return Stack(
       children: <Widget>[
