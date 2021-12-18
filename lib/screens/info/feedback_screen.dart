@@ -379,7 +379,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         payload["images"] = imgArray;
       }
 
-      final apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
+      const apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
       final response =
           await http.Client().post(apiUrl + APIConfig.FEEDBACK_PATH,
               headers: <String, String>{
