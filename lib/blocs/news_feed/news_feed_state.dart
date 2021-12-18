@@ -23,7 +23,7 @@ class NewsFeedLoaded extends NewsFeedState {
   final List<FeedItem> feedItems;
   final List<Feed> additionalFeeds;
 
-  final newItemCount;
+  final int newItemCount;
 
   const NewsFeedLoaded(this.faculties, this.additionalFeeds, this.feedItems, this.newItemCount);
 

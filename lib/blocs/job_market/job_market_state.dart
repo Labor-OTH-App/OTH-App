@@ -17,7 +17,7 @@ class JobMarketLoaded extends JobMarketState {
   final List<JobItem> jobItems;
   final List<JobItem> favoriteJobItems;
 
-  final newItemCount;
+  final int newItemCount;
 
   const JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.newItemCount);
 

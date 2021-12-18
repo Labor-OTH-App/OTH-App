@@ -35,7 +35,7 @@ class _CalendarState extends State<Calendar> {
   final _calendarTodaySelectedDayColor = const Color.fromRGBO(80, 80, 80, 1);
 
   var _calendarVisible = false;
-  var _selectedMonth;
+  String _selectedMonth;
   DateTime _selectedDate;
   CalendarController _calendarController;
 

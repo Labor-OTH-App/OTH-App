@@ -112,7 +112,7 @@ class Config with ChangeNotifier {
       );
 
       await for (var message in stream.incomingMessages) {
-        var statusCode;
+        String statusCode;
         if (message is HeadersStreamMessage) {
           for (var header in message.headers) {
             var name = utf8.decode(header.name);
@@ -124,7 +124,7 @@ class Config with ChangeNotifier {
           // Use [message.bytes] (but respect 'content-encoding' header)
           String content = utf8.decode(message.bytes);
 
-          if (statusCode == 200) {
+          if (statusCode == "200") {
             final responseData =
                 List<Map<dynamic, dynamic>>.from(json.decode(content));
 
