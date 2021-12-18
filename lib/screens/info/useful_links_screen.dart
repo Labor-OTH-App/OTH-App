@@ -26,6 +26,8 @@ class UsefulLinksScreen extends StatelessWidget {
     'EXT': ''
   };
 
+  const UsefulLinksScreen({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

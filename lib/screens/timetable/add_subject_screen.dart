@@ -22,6 +22,8 @@ import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
 
+  const AddSubjectScreen({Key key}) : super(key: key);
+
   @override
   _AddSubjectScreenState createState() => _AddSubjectScreenState();
 }

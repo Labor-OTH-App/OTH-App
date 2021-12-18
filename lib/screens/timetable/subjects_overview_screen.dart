@@ -9,6 +9,8 @@ import 'package:oth_app/widgets/timetable/subject_tile.dart';
 class SubjectsOverviewScreen extends StatefulWidget {
   static const routeName = '/subjects-overview-screen';
 
+  const SubjectsOverviewScreen({Key key}) : super(key: key);
+
   @override
   _SubjectsOverviewScreenState createState() => _SubjectsOverviewScreenState();
 }
@@ -66,7 +68,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     return ListView.builder(
         itemCount: _subjects.length,
         itemBuilder: (context, index) {
-          return SubjectTile(_subjects[index]);
+          return SubjectTile(subject: _subjects[index]);
         });
   }
 

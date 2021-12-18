@@ -13,6 +13,8 @@ import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
 class JobItemDetailScreen extends StatefulWidget {
   static const routeName = "/job_item_detail_screen";
 
+  const JobItemDetailScreen({Key key}) : super(key: key);
+
   @override
   _JobItemDetailScreenState createState() => _JobItemDetailScreenState();
 }

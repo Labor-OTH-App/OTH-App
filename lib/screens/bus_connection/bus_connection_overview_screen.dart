@@ -16,6 +16,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 class BusConnectionOverviewScreen extends StatefulWidget {
   static const routeName = "/bus-connection-overview-screen";
 
+  const BusConnectionOverviewScreen({Key key}) : super(key: key);
+
   @override
   _BusConnectionOverviewScreenState createState() {
     return _BusConnectionOverviewScreenState();
@@ -29,7 +31,7 @@ class _BusConnectionOverviewScreenState
 
   // Made the BusStartSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget busStartLocationSelection = Container(
-    child: BusStartLocationSelection(),
+    child: const BusStartLocationSelection(),
     margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
   );
 

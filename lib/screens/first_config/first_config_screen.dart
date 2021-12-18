@@ -12,6 +12,8 @@ import 'package:oth_app/main.dart';
 class FirstConfigScreen extends StatefulWidget {
   static const routeName = "/first-config-screen";
 
+  const FirstConfigScreen({Key key}) : super(key: key);
+
   @override
   _FirstConfigScreenState createState() => _FirstConfigScreenState();
 }

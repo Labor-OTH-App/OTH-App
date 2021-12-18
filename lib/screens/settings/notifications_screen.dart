@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 class NotificationsScreen extends StatefulWidget {
   static const routeName = "/notifications-screen";
 
+  const NotificationsScreen({Key key}) : super(key: key);
+
   @override
   NotificationsState createState() => NotificationsState();
 }

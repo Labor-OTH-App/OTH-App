@@ -135,10 +135,12 @@ void main() async {
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
-  ]).then((_) => runApp(OthApp()));
+  ]).then((_) => runApp(const OthApp()));
 }
 
 class OthApp extends StatelessWidget {
+  const OthApp({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -182,7 +184,7 @@ class OthApp extends StatelessWidget {
             focusColor: ColorsHelper.FOCUS_COLOR,
             fontFamily: 'ABeeZee',
           ),
-          home: HomeScreen(),
+          home: const HomeScreen(),
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           supportedLocales: const [
             Locale('de', 'DE'),
@@ -209,47 +211,58 @@ class OthApp extends StatelessWidget {
             }
           },
           routes: {
-            HomeScreen.routeName: (ctx) => HomeScreen(),
-            CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+            HomeScreen.routeName: (ctx) => const HomeScreen(),
+            CalendarOverviewScreen.routeName: (ctx) =>
+                const CalendarOverviewScreen(),
             BusConnectionOverviewScreen.routeName: (ctx) =>
-                BusConnectionOverviewScreen(),
-            CanteenOverviewScreen.routeName: (ctx) => CanteenOverviewScreen(),
-            FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
-            CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
-            DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
-            AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
-            NotificationsScreen.routeName: (ctx) => NotificationsScreen(),
-            FeedbackScreen.routeName: (ctx) => FeedbackScreen(),
-            SettingsScreen.routeName: (ctx) => SettingsScreen(),
-            RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
-            FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
+                const BusConnectionOverviewScreen(),
+            CanteenOverviewScreen.routeName: (ctx) =>
+                const CanteenOverviewScreen(),
+            FirstConfigScreen.routeName: (ctx) => const FirstConfigScreen(),
+            CopyrightScreen.routeName: (ctx) => const CopyrightScreen(),
+            DsgvoStatementScreen.routeName: (ctx) =>
+                const DsgvoStatementScreen(),
+            AcknowledgementsScreen.routeName: (ctx) =>
+                const AcknowledgementsScreen(),
+            NotificationsScreen.routeName: (ctx) => const NotificationsScreen(),
+            FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
+            SettingsScreen.routeName: (ctx) => const SettingsScreen(),
+            RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
+            FeedItemWebviewScreen.routeName: (ctx) =>
+                const FeedItemWebviewScreen(),
             RoomFinderOverviewScreen.routeName: (ctx) =>
-                RoomFinderOverviewScreen(),
+                const RoomFinderOverviewScreen(),
             RoomFinderDetailRoomsScreen.routeName: (ctx) =>
-                RoomFinderDetailRoomsScreen(),
-            JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
+                const RoomFinderDetailRoomsScreen(),
+            JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
             JobMarketFavoritesScreen.routeName: (ctx) =>
-                JobMarketFavoritesScreen(),
-            JobItemDetailScreen.routeName: (ctx) => JobItemDetailScreen(),
-            ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
-            ShowPdfFromDataScreen.routeName: (ctx) => ShowPdfFromDataScreen(),
-            TimetableScreen.routeName: (ctx) => TimetableScreen(),
-            SubjectsOverviewScreen.routeName: (ctx) => SubjectsOverviewScreen(),
-            AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
+                const JobMarketFavoritesScreen(),
+            JobItemDetailScreen.routeName: (ctx) => const JobItemDetailScreen(),
+            ShowPdfFromUrlScreen.routeName: (ctx) =>
+                const ShowPdfFromUrlScreen(),
+            ShowPdfFromDataScreen.routeName: (ctx) =>
+                const ShowPdfFromDataScreen(),
+            TimetableScreen.routeName: (ctx) => const TimetableScreen(),
+            SubjectsOverviewScreen.routeName: (ctx) =>
+                const SubjectsOverviewScreen(),
+            AddSubjectScreen.routeName: (ctx) => const AddSubjectScreen(),
             TimetableOccurrenceScreen.routeName: (ctx) =>
-                TimetableOccurrenceScreen(),
-            InfoScreen.routeName: (ctx) => InfoScreen(),
-            UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
-            ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen(),
+                const TimetableOccurrenceScreen(),
+            InfoScreen.routeName: (ctx) => const InfoScreen(),
+            UsefulLinksScreen.routeName: (ctx) => const UsefulLinksScreen(),
+            ElectionOverviewScreen.routeName: (ctx) =>
+                const ElectionOverviewScreen(),
             ElectionInformationScreen.routeName: (ctx) =>
-                ElectionInformationScreen(),
-            ShowElectionPdfScreen.routeName: (ctx) => ShowElectionPdfScreen(),
+                const ElectionInformationScreen(),
+            ShowElectionPdfScreen.routeName: (ctx) =>
+                const ShowElectionPdfScreen(),
             CandidateOverviewScreen.routeName: (ctx) =>
-                CandidateOverviewScreen(),
+                const CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) =>
-                CandidateFavoritesScreen(),
-            CandidateDetailScreen.routeName: (ctx) => const CandidateDetailScreen(),
-            UrWalkingScreen.routeName: (ctx) => UrWalkingScreen()
+                const CandidateFavoritesScreen(),
+            CandidateDetailScreen.routeName: (ctx) =>
+                const CandidateDetailScreen(),
+            UrWalkingScreen.routeName: (ctx) => const UrWalkingScreen()
           },
         ),
       ),
@@ -259,6 +272,8 @@ class OthApp extends StatelessWidget {
 
 class HomeScreen extends StatefulWidget {
   static const routeName = "/home-screen";
+
+  const HomeScreen({Key key}) : super(key: key);
 
   @override
   _HomeScreenState createState() => _HomeScreenState();
@@ -512,7 +527,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done) {
           return !configResultSnapshot.data
-              ? FirstConfigScreen()
+              ? const FirstConfigScreen()
               : Scaffold(
             appBar: AppBar(
               centerTitle: true,
@@ -535,8 +550,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
               ],
             ),
-            body: RearrangeableFeaturePageview(_buildElectionButton())
-          );
+                  body: RearrangeableFeaturePageview(
+                      electionButton: _buildElectionButton()));
         } else {
           return const Scaffold();
         }

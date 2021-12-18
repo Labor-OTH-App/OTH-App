@@ -8,7 +8,7 @@ import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 class OverviewItemWidget extends StatelessWidget {
   final Building buildings;
 
-  const OverviewItemWidget(this.buildings);
+  const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
 
   void _openFacultyFreeRooms(BuildContext context) {
     Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,

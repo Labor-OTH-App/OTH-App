@@ -15,7 +15,7 @@ class SubjectForm extends StatefulWidget {
   final Subject subject;
   final Function(String) onChanged;
 
-  const SubjectForm({this.subject, this.onChanged});
+  const SubjectForm({Key key, this.subject, this.onChanged}) : super(key: key);
 
   @override
   _SubjectFormState createState() => _SubjectFormState();

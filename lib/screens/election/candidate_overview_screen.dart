@@ -14,6 +14,8 @@ import 'package:provider/provider.dart';
 class CandidateOverviewScreen extends StatefulWidget {
   static const routeName = "/candidate_overview_screen";
 
+  const CandidateOverviewScreen({Key key}) : super(key: key);
+
   @override
   _CandidateOverviewScreenState createState() {
     return _CandidateOverviewScreenState();

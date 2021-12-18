@@ -8,6 +8,8 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class ExportCalendarDialog extends StatefulWidget {
+  const ExportCalendarDialog({Key key}) : super(key: key);
+
   @override
   _ExportCalendarDialogState createState() => _ExportCalendarDialogState();
 }

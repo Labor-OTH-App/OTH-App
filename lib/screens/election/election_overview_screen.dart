@@ -18,6 +18,8 @@ import 'candidate_overview_screen.dart';
 class ElectionOverviewScreen extends StatefulWidget {
   static const routeName = "/election_overview_screen";
 
+  const ElectionOverviewScreen({Key key}) : super(key: key);
+
   @override
   State<StatefulWidget> createState() {
     return _ElectionOverviewScreenState();

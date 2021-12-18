@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class DaySelectionDialog extends StatefulWidget {
   final int selectedWeekday;
 
-  const DaySelectionDialog({this.selectedWeekday});
+  const DaySelectionDialog({Key key, this.selectedWeekday}) : super(key: key);
 
   @override
   _DaySelectionDialogState createState() => _DaySelectionDialogState();

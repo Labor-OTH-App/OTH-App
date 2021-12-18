@@ -22,13 +22,15 @@ class OccurrenceForm extends StatefulWidget {
   final DateTime timeSlotStartDate;
 
   const OccurrenceForm(
-      {this.occurrence,
+      {Key key,
+      this.occurrence,
       this.onSaved,
       this.onChanged,
       this.onDeleted,
       this.onAdded,
       this.last,
-      this.timeSlotStartDate});
+      this.timeSlotStartDate})
+      : super(key: key);
 
   @override
   _OccurrenceFormState createState() => _OccurrenceFormState();

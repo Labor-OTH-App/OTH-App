@@ -7,6 +7,8 @@ import 'package:oth_app/models/pdf_screen_arguments.dart';
 class ShowPdfFromUrlScreen extends StatelessWidget {
   static const routeName = "/show_pdf_from_url_screen";
 
+  const ShowPdfFromUrlScreen({Key key}) : super(key: key);
+
   Widget _buildPdfContent(
       BuildContext context, String pdfUrl, String errorMessage) {
     return FutureBuilder(

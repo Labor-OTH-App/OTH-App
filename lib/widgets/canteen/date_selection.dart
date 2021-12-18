@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 
 class DateSelection extends StatelessWidget {
-  final List<DateTime> _selectableDates;
-  final DateTime _selectedDate;
-  final PageController _pageController;
+  final List<DateTime> selectableDates;
+  final DateTime selectedDate;
+  final PageController pageController;
 
   const DateSelection(
-      this._selectableDates, this._selectedDate, this._pageController);
+      {Key key, this.selectableDates, this.selectedDate, this.pageController})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,7 @@ class DateSelection extends StatelessWidget {
 
   List<Widget> _buildDateNavigationBox() {
     // Check, if the go-one-day-back button should be enabled
-    var yesterday = _selectedDate.add(const Duration(days: -1));
+    var yesterday = selectedDate.add(const Duration(days: -1));
 
     if (yesterday.weekday == DateTime.sunday) {
       yesterday = yesterday.add(const Duration(days: -1));
@@ -46,14 +47,14 @@ class DateSelection extends StatelessWidget {
     var backwardButton = _buildChangeDateButton(
         const Icon(Icons.arrow_back_ios),
         "Einen Tag zurück",
-        _selectableDates.contains(yesterday)
-            ? () => _pageController.previousPage(
+        selectableDates.contains(yesterday)
+            ? () => pageController.previousPage(
                 duration: const Duration(milliseconds: 250), curve: Curves.ease)
             : null);
 
     var formattedDate = Expanded(
       child: Text(
-        _selectedDate == null ? "" : CanteenHelper.formatDate(_selectedDate),
+        selectedDate == null ? "" : CanteenHelper.formatDate(selectedDate),
         textAlign: TextAlign.center,
         style: const TextStyle(
             color: Colors.white,
@@ -64,7 +65,7 @@ class DateSelection extends StatelessWidget {
     );
 
     // Check, if the go-one-day-forward button should be enabled
-    var tomorrow = _selectedDate.add(const Duration(days: 1));
+    var tomorrow = selectedDate.add(const Duration(days: 1));
 
     // Skip sundays, since the mensa is always closed on that day
     if (tomorrow.weekday == DateTime.sunday) {
@@ -74,8 +75,8 @@ class DateSelection extends StatelessWidget {
     var forwardButton = _buildChangeDateButton(
         const Icon(Icons.arrow_forward_ios),
         "Einen Tag vorwärts",
-        _selectableDates.contains(tomorrow)
-            ? () => _pageController.nextPage(
+        selectableDates.contains(tomorrow)
+            ? () => pageController.nextPage(
                 duration: const Duration(milliseconds: 250), curve: Curves.ease)
             : null);
     return [backwardButton, formattedDate, forwardButton];

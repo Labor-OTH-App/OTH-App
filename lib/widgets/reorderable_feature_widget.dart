@@ -25,9 +25,10 @@ import 'package:page_indicator/page_indicator.dart';
 import 'package:provider/provider.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
-  final Widget _electionButton;
+  final Widget electionButton;
 
-  const RearrangeableFeaturePageview(this._electionButton);
+  const RearrangeableFeaturePageview({Key key, this.electionButton})
+      : super(key: key);
 
   @override
   _RearrangeableFeaturePageviewState createState() =>
@@ -500,12 +501,12 @@ class _RearrangeableFeaturePageviewState
     for (int i = 0; i < totalPageAmount; i++) {
       List<Widget> rowsToAdd = [];
       // First, the election button is added as the first element of the page / column if it is not null (meaning the election is active)
-      if (widget._electionButton != null) {
+      if (widget.electionButton != null) {
         rowsToAdd = [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: <Widget>[
-              widget._electionButton,
+              widget.electionButton,
               const Padding(padding: EdgeInsets.only(top: 10)),
             ],
           )

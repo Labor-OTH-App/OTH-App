@@ -10,6 +10,8 @@ import 'package:http/http.dart' as http;
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
 
+  const FeedbackScreen({Key key}) : super(key: key);
+
   @override
   _FeedbackScreenState createState() {
     return _FeedbackScreenState();

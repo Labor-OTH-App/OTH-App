@@ -11,6 +11,8 @@ import 'package:oth_app/widgets/canteen/food_list.dart';
 class CanteenOverviewScreen extends StatefulWidget {
   static const routeName = "/canteen";
 
+  const CanteenOverviewScreen({Key key}) : super(key: key);
+
   @override
   State<StatefulWidget> createState() {
     return _CanteenOverviewScreenState();
@@ -25,7 +27,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
   // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget canteenSelection = Container(
-    child: CanteenSelection(),
+    child: const CanteenSelection(),
     margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
   );
 
@@ -48,12 +50,17 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         children: <Widget>[
           canteenSelection,
           Container(
-            child:
-                DateSelection(selectableDates, selectedDate, _pageController),
+            child: DateSelection(
+                selectableDates: selectableDates,
+                selectedDate: selectedDate,
+                pageController: _pageController),
             margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
           ),
           Expanded(
-            child: FoodList(selectableDates, _updateDateFrom, _pageController),
+            child: FoodList(
+                selectableDates: selectableDates,
+                onPageChanged: _updateDateFrom,
+                pageController: _pageController),
           )
         ],
       ),

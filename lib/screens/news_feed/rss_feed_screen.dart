@@ -15,6 +15,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
+  const RssFeedScreen({Key key}) : super(key: key);
+
   @override
   _RssFeedScreenState createState() {
     return _RssFeedScreenState();
@@ -70,7 +72,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
               showDialog(
                   context: context,
                   builder: (BuildContext ctx) {
-                    return FacultyFilterDialog();
+                    return const FacultyFilterDialog();
                   });
             },
           )
@@ -143,7 +145,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     return ListView.builder(
       itemCount: feedItems.length,
       itemBuilder: (BuildContext context, int index) =>
-          FeedItemWidget(feedItems[index]),
+          FeedItemWidget(feedItem: feedItems[index]),
     );
   }
 

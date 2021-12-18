@@ -10,7 +10,8 @@ class RoomItemWidget extends StatefulWidget {
   final Room room;
   final String planUrl;
 
-  const RoomItemWidget(this.room, this.equipments, this.planUrl);
+  const RoomItemWidget({Key key, this.room, this.equipments, this.planUrl})
+      : super(key: key);
 
   @override
   _RoomItemWidgetState createState() => _RoomItemWidgetState();

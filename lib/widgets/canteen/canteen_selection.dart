@@ -7,6 +7,8 @@ import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class CanteenSelection extends StatefulWidget {
+  const CanteenSelection({Key key}) : super(key: key);
+
   @override
   _CanteenSelectionState createState() => _CanteenSelectionState();
 }

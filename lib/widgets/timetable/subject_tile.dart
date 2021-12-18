@@ -13,7 +13,7 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 
 class SubjectTile extends StatelessWidget {
-  final Subject _subject;
+  final Subject subject;
 
   static const SUBJECT_TILE_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const SUBJECT_TILE_HEIGHT = 80.0;
@@ -24,23 +24,23 @@ class SubjectTile extends StatelessWidget {
   static const DELETE_BUTTON_CONTAINER_WIDTH = 60.0;
   static const DELETE_BUTTON_WIDTH = DELETE_BUTTON_CONTAINER_WIDTH - 12;
 
-  const SubjectTile(this._subject);
+  const SubjectTile({Key key, this.subject}) : super(key: key);
 
-  void _editSubject(Subject subject, BuildContext context) {
+  void _editSubject(Subject selectedSubject, BuildContext context) {
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
-        arguments: AddSubjectScreenArguments(subject: subject));
+        arguments: AddSubjectScreenArguments(subject: selectedSubject));
   }
 
-  void _deleteSubject(Subject subject, BuildContext context) async {
+  void _deleteSubject(Subject selectedSubject, BuildContext context) async {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
           return OthDeleteDialog(
             title: "Fach löschen",
             contentText:
-                "Willst du das Fach ${subject.name} wirklich löschen? Es werden dadurch auch alle Vorlesungen/Übungen dieses Faches gelöscht.",
+                "Willst du das Fach ${selectedSubject.name} wirklich löschen? Es werden dadurch auch alle Vorlesungen/Übungen dieses Faches gelöscht.",
             onDelete: () async {
-              for (Occurrence o in _subject.occurrences) {
+              for (Occurrence o in subject.occurrences) {
                 if (o.reminder) {
                   for (TimetableOccurrence ttOcc in o.timetableOccurrences) {
                     await flutterLocalNotificationsPlugin
@@ -48,7 +48,7 @@ class SubjectTile extends StatelessWidget {
                   }
                 }
               }
-              await TimetableStore.instance.delete(subject);
+              await TimetableStore.instance.delete(selectedSubject);
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
               Navigator.of(context).pop();
             },
@@ -59,7 +59,7 @@ class SubjectTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => _editSubject(_subject, context),
+      onTap: () => _editSubject(subject, context),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10.0),
         child: Container(
@@ -84,7 +84,7 @@ class SubjectTile extends StatelessWidget {
                     width: COLOR_CONTAINER_WIDTH,
                     decoration: BoxDecoration(
                       border: Border.all(
-                          color: _subject.color,
+                          color: subject.color,
                           width: COLOR_CONTAINER_WIDTH / 2,
                           style: BorderStyle.solid),
                       borderRadius: const BorderRadius.horizontal(
@@ -104,13 +104,13 @@ class SubjectTile extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           AutoSizeText(
-                            _subject.name,
+                            subject.name,
                             style: const TextStyle(fontSize: NAME_FONT_SIZE),
                             maxLines: 2,
                             minFontSize: 16,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          AutoSizeText(_subject.professor,
+                          AutoSizeText(subject.professor,
                               style: const TextStyle(fontSize: PROF_FONT_SIZE),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
@@ -121,7 +121,7 @@ class SubjectTile extends StatelessWidget {
                 ],
               ),
               InkWell(
-                onTap: () => _deleteSubject(_subject, context),
+                onTap: () => _deleteSubject(subject, context),
                 child: SizedBox(
                   width: DELETE_BUTTON_CONTAINER_WIDTH,
                   child: Center(

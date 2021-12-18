@@ -11,6 +11,8 @@ import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 class RoomFinderDetailRoomsScreen extends StatefulWidget {
   static const routeName = "/roomfinder_free_rooms_screen";
 
+  const RoomFinderDetailRoomsScreen({Key key}) : super(key: key);
+
   @override
   _RoomFinderDetailRoomsScreenState createState() =>
       _RoomFinderDetailRoomsScreenState();
@@ -96,6 +98,7 @@ class _RoomFinderDetailRoomsScreenState
         var plan = buldings.plans
             .firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
         var planUrl = plan?.url;
-        return RoomItemWidget(room, _equipments, planUrl);
+        return RoomItemWidget(
+            room: room, equipments: _equipments, planUrl: planUrl);
       });
 }

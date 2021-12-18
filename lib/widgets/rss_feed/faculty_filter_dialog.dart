@@ -13,6 +13,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
+  const FacultyFilterDialog({Key key}) : super(key: key);
+
   @override
   _FacultyFilterDialogState createState() => _FacultyFilterDialogState();
 }
@@ -132,7 +134,8 @@ class FacultyList extends StatefulWidget {
   final List<Faculty> faculties;
   final List<Feed> additionalFeeds;
 
-  const FacultyList({@required this.faculties, this.additionalFeeds});
+  const FacultyList({Key key, @required this.faculties, this.additionalFeeds})
+      : super(key: key);
 
   @override
   _FacultyListState createState() => _FacultyListState();

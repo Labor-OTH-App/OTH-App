@@ -12,6 +12,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 class CandidateFavoritesScreen extends StatefulWidget {
   static const routeName = "/candidate_favorites_screen";
 
+  const CandidateFavoritesScreen({Key key}) : super(key: key);
+
   @override
   _CandidateFavoritesScreenState createState() {
     return _CandidateFavoritesScreenState();

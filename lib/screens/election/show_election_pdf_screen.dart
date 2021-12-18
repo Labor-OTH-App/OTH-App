@@ -7,6 +7,8 @@ import 'package:oth_app/models/pdf_screen_arguments.dart';
 class ShowElectionPdfScreen extends StatelessWidget {
   static const routeName = "/show_election_pdf_screen";
 
+  const ShowElectionPdfScreen({Key key}) : super(key: key);
+
   Widget _buildPdfContent(
       BuildContext context, String pdfUrl, String errorMessage) {
     return FutureBuilder(

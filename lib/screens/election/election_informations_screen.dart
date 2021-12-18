@@ -5,6 +5,8 @@ import 'package:oth_app/helpers/election_informations/election_informations_help
 class ElectionInformationScreen extends StatefulWidget {
   static const routeName = "/election_information_screen";
 
+  const ElectionInformationScreen({Key key}) : super(key: key);
+
   @override
   State<StatefulWidget> createState() => _ElectionInformationScreenState();
 }

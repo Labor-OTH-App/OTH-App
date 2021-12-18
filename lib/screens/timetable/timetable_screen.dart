@@ -24,6 +24,8 @@ import 'package:oth_app/widgets/timetable/dialogs/export_calendar_dialog.dart';
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
 
+  const TimetableScreen({Key key}) : super(key: key);
+
   @override
   _TimetableScreenState createState() => _TimetableScreenState();
 }
@@ -999,7 +1001,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     await showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return ExportCalendarDialog();
+          return const ExportCalendarDialog();
         });
   }
 }

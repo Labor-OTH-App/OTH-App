@@ -7,6 +7,8 @@ import 'package:oth_app/repositories/bus_connection_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class BusStartLocationSelection extends StatefulWidget {
+  const BusStartLocationSelection({Key key}) : super(key: key);
+
   @override
   _BusStartLocationSelectionState createState() =>
       _BusStartLocationSelectionState();

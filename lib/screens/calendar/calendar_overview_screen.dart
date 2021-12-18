@@ -15,6 +15,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 class CalendarOverviewScreen extends StatefulWidget {
   static const routeName = '/calendar-overview-screen';
 
+  const CalendarOverviewScreen({Key key}) : super(key: key);
+
   @override
   _CalendarOverviewScreenState createState() => _CalendarOverviewScreenState();
 }

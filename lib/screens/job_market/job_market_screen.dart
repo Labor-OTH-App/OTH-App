@@ -20,6 +20,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class JobMarketScreen extends StatefulWidget {
   static const routeName = "/job_market_screen";
 
+  const JobMarketScreen({Key key}) : super(key: key);
+
   @override
   _JobMarketScreenState createState() {
     return _JobMarketScreenState();

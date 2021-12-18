@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class RepetitionSelectionDialog extends StatefulWidget {
   final int selectedRepetition;
 
-  const RepetitionSelectionDialog({this.selectedRepetition});
+  const RepetitionSelectionDialog({Key key, this.selectedRepetition})
+      : super(key: key);
 
   @override
   _RepetitionSelectionDialogState createState() =>

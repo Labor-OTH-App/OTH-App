@@ -22,6 +22,8 @@ import 'package:add_to_calendar/add_to_calendar.dart' as add2calendar;
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';
 
+  const TimetableOccurrenceScreen({Key key}) : super(key: key);
+
   @override
   _TimetableOccurrenceScreenState createState() =>
       _TimetableOccurrenceScreenState();
@@ -141,7 +143,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         context: context,
         builder: (BuildContext ctx) {
           return EditOccurrenceDateDialog(
-              _timetableOccurrence.startTime, _timetableOccurrence.endTime);
+              oldStartDate: _timetableOccurrence.startTime,
+              oldEndDate: _timetableOccurrence.endTime);
         });
 
     if (result != null) {

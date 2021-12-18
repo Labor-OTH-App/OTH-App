@@ -20,6 +20,8 @@ import 'package:oth_app/providers/config.dart';
 class RoomFinderOverviewScreen extends StatefulWidget {
   static const routeName = "/roomfinder_overview_screen";
 
+  const RoomFinderOverviewScreen({Key key}) : super(key: key);
+
   @override
   _RoomFinderOverviewScreenState createState() =>
       _RoomFinderOverviewScreenState();
@@ -113,7 +115,9 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       color: Theme.of(context).primaryColor,
       child: Column(
         children: <Widget>[
-          FreeRoomsFilter(_equipmentFilter, _roomTypeFilter),
+          FreeRoomsFilter(
+              equipmentFilter: _equipmentFilter,
+              roomTypeFilter: _roomTypeFilter),
           //get from here all filter infos, give filter var
           Expanded(
             child: _freeRoomsItemsListView(),
@@ -206,7 +210,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       itemCount:
           _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
       itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
-        _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
+        buildings: (_searching ? _searchedFreeRooms[index] : _freeRoomsItems[index]),
       ),
     );
   }

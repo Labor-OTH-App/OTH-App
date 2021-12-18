@@ -8,7 +8,7 @@ class FeedItemWidget extends StatelessWidget {
   final FeedItem feedItem;
   final double _feedTitleHeight = 62.0;
 
-  const FeedItemWidget(this.feedItem);
+  const FeedItemWidget({Key key, this.feedItem}) : super(key: key);
 
   void _openFeedItem(BuildContext context) {
     Navigator.pushNamed(context, FeedItemWebviewScreen.routeName,

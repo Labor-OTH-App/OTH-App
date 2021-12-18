@@ -8,7 +8,9 @@ class FacultySelection extends StatelessWidget {
   final String newFaculty;
   final ValueChanged<String> setNewFaculty;
 
-  const FacultySelection({@required this.newFaculty, @required this.setNewFaculty});
+  const FacultySelection(
+      {Key key, @required this.newFaculty, @required this.setNewFaculty})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

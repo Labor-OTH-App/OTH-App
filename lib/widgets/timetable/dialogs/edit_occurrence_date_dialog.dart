@@ -6,7 +6,8 @@ class EditOccurrenceDateDialog extends StatefulWidget {
   final DateTime oldStartDate;
   final DateTime oldEndDate;
 
-  const EditOccurrenceDateDialog(this.oldStartDate, this.oldEndDate);
+  const EditOccurrenceDateDialog({Key key, this.oldStartDate, this.oldEndDate})
+      : super(key: key);
 
   @override
   _EditOccurrenceDateDialogState createState() =>

@@ -4,6 +4,8 @@ import 'package:flutter_webview_plugin/flutter_webview_plugin.dart';
 class UrWalkingScreen extends StatelessWidget {
   static const routeName = "/ur-walking-screen";
 
+  const UrWalkingScreen({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return WebviewScaffold(

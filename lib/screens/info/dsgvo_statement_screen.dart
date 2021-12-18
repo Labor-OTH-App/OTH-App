@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 class DsgvoStatementScreen extends StatelessWidget {
   static const routeName = "/dsgvo-statement-screen";
 
+  const DsgvoStatementScreen({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

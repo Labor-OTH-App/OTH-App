@@ -14,6 +14,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 class JobMarketFavoritesScreen extends StatefulWidget {
   static const routeName = "/job_market_favorites_screen";
 
+  const JobMarketFavoritesScreen({Key key}) : super(key: key);
+
   @override
   _JobMarketFavoritesScreenState createState() =>
       _JobMarketFavoritesScreenState();

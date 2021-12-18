@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 class AcknowledgementsScreen extends StatelessWidget {
   static const routeName = "/acknowledgement-screen";
 
+  const AcknowledgementsScreen({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -9,6 +9,8 @@ import 'package:package_info/package_info.dart';
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
 
+  const InfoScreen({Key key}) : super(key: key);
+
   Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor,
       Function onPressed) {
     return Semantics(

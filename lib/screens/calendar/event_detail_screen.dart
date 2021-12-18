@@ -19,7 +19,7 @@ class EventDetailScreen extends StatefulWidget {
 
   final Event event;
 
-  const EventDetailScreen({@required this.event});
+  const EventDetailScreen({Key key, @required this.event}): super(key: key);
 
   @override
   _EventDetailScreenState createState() => _EventDetailScreenState();
@@ -386,7 +386,8 @@ class NotificationDialog extends StatefulWidget {
   final Event event;
   final GlobalKey<ScaffoldState> scaffoldState;
 
-  const NotificationDialog({@required this.event, this.scaffoldState});
+  const NotificationDialog({Key key, @required this.event, this.scaffoldState})
+      : super(key: key);
 
   @override
   _NotificationDialogState createState() => _NotificationDialogState();

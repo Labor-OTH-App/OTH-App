@@ -12,7 +12,8 @@ class FreeRoomsFilter extends StatefulWidget {
   final List<String> roomTypeFilter;
   final List<Equipment> equipmentFilter;
 
-  const FreeRoomsFilter(this.equipmentFilter, this.roomTypeFilter);
+  const FreeRoomsFilter({Key key, this.equipmentFilter, this.roomTypeFilter})
+      : super(key: key);
 
   @override
   _FreeRoomsFilter createState() => _FreeRoomsFilter();

@@ -5,7 +5,8 @@ class TimeSelectionDialog extends StatefulWidget {
   final String selectedTime;
   final bool startTime;
 
-  const TimeSelectionDialog({this.selectedTime, this.startTime});
+  const TimeSelectionDialog({Key key, this.selectedTime, this.startTime})
+      : super(key: key);
 
   @override
   _TimeSelectionDialogState createState() => _TimeSelectionDialogState();

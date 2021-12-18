@@ -8,7 +8,7 @@ class EditOccurrenceDialog extends StatelessWidget {
 
   static const BUTTON_HEIGHT = 48.0;
 
-  const EditOccurrenceDialog({this.subject});
+  const EditOccurrenceDialog({Key key, this.subject}) : super(key: key);
 
   void _editOccurrence(BuildContext context) {
     Navigator.of(context).pop(true);

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 class CopyrightScreen extends StatelessWidget {
   static const routeName = "/copyright-screen";
 
+  const CopyrightScreen({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

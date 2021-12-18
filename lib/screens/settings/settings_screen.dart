@@ -5,6 +5,8 @@ import 'package:oth_app/widgets/faculty_selection_dialog.dart';
 class SettingsScreen extends StatelessWidget {
   static const routeName = "/settings-screen";
 
+  const SettingsScreen({Key key}) : super(key: key);
+
   Widget _buildSettingsEntry(String title, Color textColor,
       Color backgroundColor, Function onPressed) {
     return Semantics(
@@ -53,7 +55,7 @@ class SettingsScreen extends StatelessWidget {
                     () => showDialog(
                         context: context,
                         builder: (context) {
-                          return FacultySelectionDialog();
+                          return const FacultySelectionDialog();
                         })),
                 const SizedBox(
                   height: 10,

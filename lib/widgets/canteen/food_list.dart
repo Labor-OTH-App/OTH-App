@@ -8,11 +8,13 @@ import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class FoodList extends StatefulWidget {
-  final List<DateTime> _selectableDates;
-  final Function(int) _onPageChanged;
-  final PageController _pageController;
+  final List<DateTime> selectableDates;
+  final Function(int) onPageChanged;
+  final PageController pageController;
 
-  const FoodList(this._selectableDates, this._onPageChanged, this._pageController);
+  const FoodList(
+      {Key key, this.selectableDates, this.onPageChanged, this.pageController})
+      : super(key: key);
 
   @override
   _FoodListState createState() => _FoodListState();
@@ -22,8 +24,8 @@ class _FoodListState extends State<FoodList> {
   @override
   Widget build(BuildContext context) {
     return PageView.builder(
-      controller: widget._pageController,
-      onPageChanged: widget._onPageChanged,
+      controller: widget.pageController,
+      onPageChanged: widget.onPageChanged,
       itemBuilder: (context, _) {
         return BlocConsumer(
           bloc: BlocProvider.of<CanteenPlanBloc>(context),
@@ -31,7 +33,7 @@ class _FoodListState extends State<FoodList> {
           builder: _buildUiOnState,
         );
       },
-      itemCount: widget._selectableDates.length,
+      itemCount: widget.selectableDates.length,
     );
   }
 
