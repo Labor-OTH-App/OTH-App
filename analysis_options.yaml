@@ -38,9 +38,13 @@ linter:
     constant_identifier_names: false
     # Disable prefer collection literals
     # https://dart-lang.github.io/linter/lints/prefer_collection_literals.html
-    # If you do need to support older versions of the SDK,
-    # then replace the set literal with code that creates the set without the use of a literal"
+    # "If you do need to support older versions of the SDK,
+    #  then replace the set literal with code that creates the set without the use of a literal"
     prefer_collection_literals : false
+    # Disable prefer elements to map from iterable
+    # "The for, if, and spread elements weren't supported until version 2.3.0,
+    #  but this code is required to be able to run on earlier versions."
+    prefer_for_elements_to_map_fromIterable : false
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
