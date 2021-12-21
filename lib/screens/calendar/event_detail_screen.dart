@@ -388,21 +388,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               ),
             ),
           ),
-          floatingActionButton: Padding(
-            padding: const EdgeInsets.only(bottom: 8.0, right: 8.0),
-            child: FloatingActionButton(
-              onPressed: () {
-                _showNotificationDialog();
-              },
-              child: Icon(
-                Icons.alarm,
-                size: 35,
-              ),
-              backgroundColor: Theme
-                  .of(context)
-                  .accentColor,
-            ),
-          ),
         )
     );
   }
@@ -433,6 +418,25 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
     else {
       return 'keine Benachrichtigung';
+    }
+  }
+
+  Widget _deleteNotificationButton() {
+    Container c = Container();
+    IconButton ib = new IconButton(
+      icon: Icon(
+        Icons.delete,
+        color: Colors.black,
+      ),
+      onPressed: () {
+        _showNotificationDialog();
+      },
+    );
+    if (_getNotification() != "keine Benachrichtigung") {
+      return ib;
+    }
+    else {
+      return c;
     }
   }
 
