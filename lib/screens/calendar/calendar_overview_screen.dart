@@ -9,7 +9,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_state.dart';
-import 'package:oth_app/helpers/notifications_helper.dart';
+import 'package:oth_app/main.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
 import 'package:oth_app/screens/calendar/calendar_search_delegate.dart';
@@ -458,28 +458,36 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     setState(() {});
   }
 
+  Future<bool> _onWillPop() async {
+    Navigator.pushNamed(
+        context, HomeScreen.routeName);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: Padding(
-          padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
-          child: new RefreshIndicator(
-            child: Column(
-              children: <Widget>[
-                Calendar(
-                  scrollToOffset: _scrollToOffset,
-                  selectedDateCallback: _setNewDate,
+    return new WillPopScope(
+        onWillPop: _onWillPop,
+        child: Scaffold(
+          appBar: _buildAppBar(),
+          body: Padding(
+              padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
+              child: new RefreshIndicator(
+                child: Column(
+                  children: <Widget>[
+                    Calendar(
+                      scrollToOffset: _scrollToOffset,
+                      selectedDateCallback: _setNewDate,
+                    ),
+                    BlocConsumer(
+                      bloc: BlocProvider.of<CalendarBloc>(context),
+                      builder: buildUiOnState,
+                      listener: buildUiOnState,
+                    ),
+                  ],
                 ),
-                BlocConsumer(
-                  bloc: BlocProvider.of<CalendarBloc>(context),
-                  builder: buildUiOnState,
-                  listener: buildUiOnState,
-                ),
-              ],
-            ),
-            onRefresh: _refresh,
-          )),
+                onRefresh: _refresh,
+              )),
+        )
     );
   }
 }
