@@ -11,6 +11,7 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
+import 'dialogs/export_subject_dialog.dart';
 
 class SubjectTile extends StatelessWidget {
   final Subject _subject;
@@ -21,8 +22,8 @@ class SubjectTile extends StatelessWidget {
   static const NAME_FONT_SIZE = 18.0;
   static const PROF_FONT_SIZE = 15.0;
   static const COLOR_CONTAINER_WIDTH = 14.0;
-  static const DELETE_BUTTON_CONTAINER_WIDTH = 60.0;
-  static const DELETE_BUTTON_WIDTH = DELETE_BUTTON_CONTAINER_WIDTH - 12;
+  static const BUTTON_CONTAINER_WIDTH = 60.0;
+  static const BUTTON_WIDTH = BUTTON_CONTAINER_WIDTH - 12;
 
   SubjectTile(this._subject);
 
@@ -97,7 +98,8 @@ class SubjectTile extends StatelessWidget {
                     child: Container(
                       width: MediaQuery.of(context).size.width -
                           COLOR_CONTAINER_WIDTH -
-                          DELETE_BUTTON_CONTAINER_WIDTH -
+                          BUTTON_CONTAINER_WIDTH -
+                          BUTTON_CONTAINER_WIDTH -
                           48.0,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -121,16 +123,37 @@ class SubjectTile extends StatelessWidget {
                 ],
               ),
               InkWell(
-                onTap: () => _deleteSubject(_subject, context),
+                onTap: () => showExportDialog(_subject, context),
                 child: Container(
-                  width: DELETE_BUTTON_CONTAINER_WIDTH,
+                  width: BUTTON_CONTAINER_WIDTH,
                   child: Center(
                     child: Container(
-                        height: DELETE_BUTTON_WIDTH,
-                        width: DELETE_BUTTON_WIDTH,
+                        height: BUTTON_WIDTH,
+                        width: BUTTON_WIDTH,
                         decoration: BoxDecoration(
                             borderRadius: const BorderRadius.all(
-                                Radius.circular(DELETE_BUTTON_WIDTH / 2)),
+                                Radius.circular(BUTTON_WIDTH / 2)),
+                            color: Colors.white),
+                        child: Center(
+                            child: Icon(
+                              Icons.download_rounded,
+                              color: Theme.of(context).primaryColor,
+                              semanticLabel: "Fach exportieren",
+                            ))),
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () => _deleteSubject(_subject, context),
+                child: Container(
+                  width: BUTTON_CONTAINER_WIDTH,
+                  child: Center(
+                    child: Container(
+                        height: BUTTON_WIDTH,
+                        width: BUTTON_WIDTH,
+                        decoration: BoxDecoration(
+                            borderRadius: const BorderRadius.all(
+                                Radius.circular(BUTTON_WIDTH / 2)),
                             color: Colors.white),
                         child: Center(
                             child: Icon(
@@ -146,5 +169,13 @@ class SubjectTile extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void showExportDialog(Subject subject, BuildContext context) async {
+    await showDialog(
+        context: context,
+        builder: (BuildContext ctx) {
+          return ExportSubjectDialog(subject: subject);
+        });
   }
 }

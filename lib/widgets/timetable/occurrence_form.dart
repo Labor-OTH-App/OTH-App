@@ -82,7 +82,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
     _repetitionController = TextEditingController(
         text: _newOccurrence()
-            ? null
+            // Weekly repetition as default
+            ? REPETITION[RepetitionEnumMap[Repetition.weekly]]
             : REPETITION[RepetitionEnumMap[_occurrence.repetition]]);
     _repetitionController.addListener(() => widget.onChanged(""));
     if (_repetitionController.value.text == REPETITION[1])

@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -86,6 +87,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   DeviceCalendarPlugin _deviceCalendarPlugin;
   String selectedCalendar = "";
   String calendarSelectionText = 'Kalender für Stundenplan-Export auswählen.';
+  int _currentWeekOfYear;
 
   @override
   void initState() {
@@ -95,12 +97,32 @@ class _TimetableScreenState extends State<TimetableScreen> {
     _pageViewController = PageController(initialPage: 999);
     _setStartDateOfWeekAndLectures();
     _currentMonth = MONTHS[_startDateOfWeek.month - 1];
+    _currentWeekOfYear = calculateWeekNumber(_startDateOfWeek);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _timeSlotWidth = (MediaQuery.of(context).size.width - 16) / 7;
+  }
+
+  /// Calculates number of weeks for a given year as per https://en.wikipedia.org/wiki/ISO_week_date#Weeks_per_year
+  int numOfWeeks(int year) {
+    DateTime dec28 = DateTime(year, 12, 28);
+    int dayOfDec28 = int.parse(DateFormat("D").format(dec28));
+    return ((dayOfDec28 - dec28.weekday + 10) / 7).floor();
+  }
+
+  /// Calculates week number from a date as per https://en.wikipedia.org/wiki/ISO_week_date#Calculation
+  int calculateWeekNumber(DateTime date) {
+    int dayOfYear = int.parse(DateFormat("D").format(date));
+    int woy =  ((dayOfYear - date.weekday + 10) / 7).floor();
+    if (woy < 1) {
+      woy = numOfWeeks(date.year - 1);
+    } else if (woy > numOfWeeks(date.year)) {
+      woy = 1;
+    }
+    return woy;
   }
 
   void _setStartDateOfWeekAndLectures() {
@@ -176,6 +198,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
     Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
   }
 
+  void _addSubject() {
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
+  }
+
   // When using arrow buttons to change page, set variable state because
   // _pageViewController.previousPage triggers the _onPageChanged function
   // so the page jumps 2 weeks
@@ -205,6 +231,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
     });
   }
 
+  void _setWeekOfYear() {
+    setState(() {
+      _currentWeekOfYear = calculateWeekNumber(_startDateOfWeek);
+    });
+  }
+
   void _openPreviousPage() async {
     setUsedPrevNextCalenderButton(true);
     await _pageViewController.previousPage(
@@ -213,6 +245,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
     _setPreviousStartWeek();
     _setCurrentMonthText();
+    _setWeekOfYear();
   }
 
   void _openNextPage() async {
@@ -223,6 +256,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
     _setNextStartWeek();
     _setCurrentMonthText();
+    _setWeekOfYear();
   }
 
   void _onPageChanged(int page) {
@@ -231,8 +265,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
     } else {
       if (page > _pageViewController.page) {
         _setNextStartWeek();
+        _setWeekOfYear();
       } else if (page < _pageViewController.page) {
         _setPreviousStartWeek();
+        _setWeekOfYear();
       }
       _setCurrentMonthText();
     }
@@ -402,10 +438,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
       centerTitle: true,
       actions: <Widget>[
         IconButton(
-          icon: const Icon(Icons.download_rounded, size: 28),
-          tooltip: 'Stundenplan exportieren',
+        icon: const Icon(Icons.download_rounded, size: 28),
+        tooltip: 'Stundenplan exportieren',
+        onPressed: () {
+          showExportDialog();
+        },
+      ),
+        IconButton(
+          icon: const Icon(Icons.menu, size: 28),
+          tooltip: 'Fächerübersicht',
           onPressed: () {
-            showExportDialog();
+            _openSubjectOverviewScreen();
           },
         ),
       ],
@@ -483,11 +526,56 @@ class _TimetableScreenState extends State<TimetableScreen> {
       decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
           borderRadius: const BorderRadius.all(Radius.circular(8))),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(_timeSlotWidth, 8.0, 0.0, 8.0),
-        child: Row(
-          children: _getTextForDay(),
-        ),
+      child: Row(
+        children: [
+          _getCalendarWeek(),
+          const VerticalDivider(
+            color: Colors.grey,
+            thickness: 1,
+            indent: 0,
+            endIndent: 0,
+            width: 0,
+          ),
+          _getDaysOfWeek()
+        ],
+      )
+    );
+  }
+
+  Widget _getDaysOfWeek(){
+    return  Padding(
+      padding: EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
+      child: Row(
+        children: _getTextForDay(),
+      ),
+    );
+  }
+
+  Widget _getCalendarWeek(){
+    return Container(
+      padding: EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
+      width: _timeSlotWidth,
+      child:
+      Column(
+        children: [
+          Text(
+            'KW',
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),
+          ),
+          Container(
+              height: 24,
+              width: 24,
+              padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
+              decoration: BoxDecoration(
+                  color: Colors.black, borderRadius: BorderRadius.circular(12)),
+              child: Center(
+                  child: Text(_currentWeekOfYear.toString(),
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: TITLE_FONT_SIZE - 4)))),
+        ],
       ),
     );
   }
@@ -612,13 +700,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                 timeSlot++;
                 return _getLectureTime(timeSlot);
               }
-              return InkWell(
-                onTap: _openSubjectOverviewScreen,
-                child: Container(
-                  width: _timeSlotWidth,
-                  color: _getTimeSlotColor(index % 7 - 1),
-                ),
-              );
+              return _getEmptyTimeSlot(_calculateTimeSlotStart(index % 7 - 1, timeSlot));
             },
             staggeredTileBuilder: (int index) {
               if (index > 13 && index < 21) {
@@ -888,7 +970,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _addSubjectFab() {
     return FloatingActionButton(
-      onPressed: _openSubjectOverviewScreen,
+      onPressed: _addSubject,
       child: Icon(
         Icons.add,
         color: Colors.white,
