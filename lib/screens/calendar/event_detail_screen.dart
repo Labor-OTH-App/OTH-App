@@ -32,14 +32,20 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   List<PendingNotificationRequest> activeNotifications;
   List<String> notificationTitle = [];
+  bool _isUpdate = false;
 
   void _showNotificationDialog() {
+    if (_getNotification() != "keine Benachrichtigung") {
+      _isUpdate = true;
+    }
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
           return NotificationDialog(
-            event: widget.event,
-            scaffoldState: _scaffoldKey,
+              event: widget.event,
+              scaffoldState: _scaffoldKey,
+              isUpdate: _isUpdate,
+              updateNotification: activeNotifications
           );
         });
   }
@@ -475,8 +481,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 class NotificationDialog extends StatefulWidget {
   final Event event;
   final GlobalKey<ScaffoldState> scaffoldState;
+  final bool isUpdate;
+  List<PendingNotificationRequest> updateNotification;
 
-  NotificationDialog({@required this.event, this.scaffoldState});
+  NotificationDialog(
+      {@required this.event, this.scaffoldState, this.isUpdate, this.updateNotification});
 
   @override
   _NotificationDialogState createState() => _NotificationDialogState();
@@ -521,8 +530,21 @@ class _NotificationDialogState extends State<NotificationDialog> {
         time = duration.inDays.toString() + ' Tag(e) vorher';
         break;
       case 3:
-        time = (duration.inDays / 7).toString() + ' Woche(n) vorher';
+        time = (duration.inDays / 7).toStringAsFixed(0) + ' Woche(n) vorher';
         break;
+    }
+    if (widget.isUpdate == true) {
+      try {
+        List<PendingNotificationRequest> r = widget.updateNotification.where((
+            element) =>
+        (Event
+            .fromJson(jsonDecode(element.payload)["event"])
+            .eventId == widget.event.eventId) && Event
+            .fromJson(jsonDecode(element.payload)["event"])
+            .startTime == widget.event.startTime).toList();
+        await flutterLocalNotificationsPlugin.cancel(r.first.id);
+      }
+      catch (Exception) {}
     }
 
     await flutterLocalNotificationsPlugin.schedule(
@@ -534,8 +556,6 @@ class _NotificationDialogState extends State<NotificationDialog> {
         androidAllowWhileIdle: true,
         payload: jsonEncode({"event": _event.toMap(), "time": time}));
 
-    //Navigator.pushNamed(
-    //    context, CalendarOverviewScreen.routeName);
   }
 
   void _setNotification() {
