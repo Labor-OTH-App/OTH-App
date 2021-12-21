@@ -215,8 +215,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     );
   }
 
-  Widget _buildSelectedImageButton(
-      {@required ImageProvider img, @required int iImg}) {
+  Widget _buildSelectedImageButton({@required ImageProvider img, @required int iImg}) {
     return GestureDetector(
       onLongPress: () => [_showImageDeleteDialog(context, iImg)],
       onTap: () => [_showImage(context, img, iImg)],
@@ -396,6 +395,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     }
     try {
       Map<String, dynamic> payload = {};
+      Map<String, dynamic> ai = {};
 
       payload["category"] = _selectedCat;
       payload["message"] = _messageController.text;
