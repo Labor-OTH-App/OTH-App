@@ -429,7 +429,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         color: Colors.black,
       ),
       onPressed: () {
-        _showNotificationDialog();
+        _deleteNotification();
       },
     );
     if (_getNotification() != "keine Benachrichtigung") {
@@ -437,6 +437,22 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
     else {
       return c;
+    }
+  }
+
+  Future<void> _deleteNotification() async {
+    if (notificationTitle.contains(widget.event.eventId)) {
+      try {
+        List<PendingNotificationRequest> r = activeNotifications.where((
+            element) =>
+        (Event
+            .fromJson(jsonDecode(element.payload)["event"])
+            .eventId == widget.event.eventId) && Event
+            .fromJson(jsonDecode(element.payload)["event"])
+            .startTime == widget.event.startTime).toList();
+        await flutterLocalNotificationsPlugin.cancel(r.first.id);
+      }
+      catch (Exception) {}
     }
   }
 
