@@ -338,9 +338,20 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           ),
                         ),
                         ListTile(
-                          trailing: Icon(
-                            Icons.edit,
-                            color: Colors.black,
+                          trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  icon: Icon(
+                                    Icons.edit,
+                                    color: Colors.black,
+                                  ),
+                                  onPressed: () {
+                                    _showNotificationDialog();
+                                  },
+                                ),
+                                _deleteNotificationButton()
+                              ]
                           ),
                           leading: Icon(
                               Icons.access_alarm, color: Colors.black),
