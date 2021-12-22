@@ -50,19 +50,18 @@ class BusConnectionService {
           int delay = 0;
 
           try {
-            if (tdItem[0]
-                    .getElementsByTagName('span')[0]
-                    .getElementsByTagName("span")[0] !=
-                null) {
-              delay = int.parse(tdItem[0]
-                  .getElementsByTagName('span')[0]
-                  .getElementsByTagName("span")[0]
-                  .text);
-            } else {
-              // No delay
+            var tdItemSpan1 = tdItem
+                ?.elementAt(0)
+                ?.getElementsByTagName('span"')
+                ?.elementAt(0);
+            var tdItemSpan2 =
+                tdItemSpan1?.getElementsByTagName("span")?.elementAt(0);
+
+            if (tdItemSpan2 != null) {
+              delay = int.parse(tdItemSpan2?.text);
             }
           } catch (error) {
-            print(error);
+            delay = 0;
           }
 
           int y = int.parse(jsonLinkData['date'].toString().substring(0, 4));
