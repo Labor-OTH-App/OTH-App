@@ -16,8 +16,6 @@ import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
-import 'package:add_2_calendar/add_2_calendar.dart' as add2calendarsimple;
-import 'package:add_to_calendar/add_to_calendar.dart' as add2calendar;
 
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';
@@ -154,68 +152,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         _dateController.text =
             DateHelper.getFormattedDateSpan(_newStartDate, _newEndDate);
       }
-    }
-  }
-
-  void _exportTimetableOccurrence() {
-    String exerciseOrLecture;
-    _timetableOccurrence.exercise
-        ? exerciseOrLecture = "Übung"
-        : exerciseOrLecture = "Vorlesung";
-    add2calendarsimple.Add2Calendar.addEvent2Cal(add2calendarsimple.Event(
-      title: _timetableOccurrence.shortName,
-      description: _timetableOccurrence.name +
-          "\n\n" +
-          exerciseOrLecture +
-          "\n\n" +
-          _timetableOccurrence.eventNote +
-          "\n\n" +
-          _subject.generalNote,
-      location: _timetableOccurrence.room,
-      startDate: _timetableOccurrence.startTime,
-      endDate: _timetableOccurrence.endTime,
-      allDay: false,
-    ));
-  }
-
-  void _exportRecurringTimetableOccurrence() {
-    Repetition rep;
-    int frequency;
-    add2calendar.FrequencyType type;
-    String exerciseOrLecture;
-    _timetableOccurrence.exercise
-        ? exerciseOrLecture = "Übung"
-        : exerciseOrLecture = "Vorlesung";
-
-    for (var element in _subject.occurrences) {
-      rep = element.repetition;
-      if ("Repetition.weekly" == rep.toString()) {
-        type = add2calendar.FrequencyType.WEEKLY;
-        frequency = 1;
-      } else if ("Repetition.twoWeekly" == rep.toString()) {
-        type = add2calendar.FrequencyType.WEEKLY;
-        frequency = 2;
-      } else if ("Repetition.monthly" == rep.toString()) {
-        type = add2calendar.FrequencyType.MONTHLY;
-        frequency = 1;
-      }
-
-      add2calendar.AddToCalendar.addToCalendar(
-        title: _timetableOccurrence.shortName,
-        startTime: _timetableOccurrence.startTime,
-        endTime: _timetableOccurrence.endTime,
-        location: _timetableOccurrence.room,
-        description: _timetableOccurrence.name +
-            "\n\n" +
-            exerciseOrLecture +
-            "\n\n" +
-            _timetableOccurrence.eventNote +
-            "\n\n" +
-            _subject.generalNote,
-        isAllDay: false,
-        frequency: frequency,
-        frequencyType: type,
-      );
     }
   }
 
@@ -544,30 +480,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          _editMode ? const SizedBox.shrink() : _getExportButton(),
           _getDeleteButton(),
           _getEditButton()
         ],
-      ),
-    );
-  }
-
-  Widget _getExportButton() {
-    return Container(
-      height: BUTTON_DIAMETER,
-      width: BUTTON_DIAMETER,
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
-          color: LIGHTER_COLOR),
-      child: IconButton(
-        onPressed: ("Repetition.once" ==
-                _subject.occurrences[0].repetition.toString())
-            ? _exportTimetableOccurrence
-            : _exportRecurringTimetableOccurrence,
-        color: LIGHTER_COLOR,
-        icon: Icon(Icons.download_rounded,
-            color: Theme.of(context).primaryColor),
-        tooltip: "Ereignis exportieren",
       ),
     );
   }

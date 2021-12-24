@@ -27,6 +27,10 @@ class ExportHelper {
     event.title = subject.shortName;
     event.start = occurrence.startTime;
     event.end = occurrence.endTime;
+    if (occurrence.reminder) {
+      List<Reminder> reminder = [new Reminder(minutes: 15)];
+      event.reminders = reminder;
+    }
     event.location = occurrence.room;
     if (rep != Repetition.once && rep != null) {
       event.recurrenceRule = getRecurrenceRule(occurrence);

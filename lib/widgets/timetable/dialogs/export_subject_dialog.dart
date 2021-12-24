@@ -1,0 +1,149 @@
+import 'package:device_calendar/device_calendar.dart';
+import 'package:flutter/material.dart';
+import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
+import 'package:oth_app/models/timetable/occurrence.dart';
+import 'package:oth_app/models/timetable/subject.dart';
+
+class ExportSubjectDialog extends StatefulWidget {
+  final Subject subject;
+
+  ExportSubjectDialog({Key key, this.subject}) : super(key: key);
+
+  @override
+  _ExportSubjectDialogState createState() => _ExportSubjectDialogState();
+}
+
+class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
+  DeviceCalendarPlugin _deviceCalendarPlugin;
+
+  String exportFailedNoCalendar =
+      'Konnte nicht exportiert werden, da kein Kalenderprofil auf dem Gerät gefunden wurde.';
+  String exportSuccess = 'Fach erfolgreich exportiert.';
+
+  List<Calendar> _calendars;
+  Calendar _selectedCalendar;
+
+  _ExportSubjectDialogState() {
+    _deviceCalendarPlugin = new DeviceCalendarPlugin();
+  }
+
+  @override
+  initState() {
+    super.initState();
+    _retrieveCalendars();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text("Wähle deinen Kalender zum Exportieren"),
+      content: Container(
+        height: MediaQuery.of(context).size.height * 0.6,
+        width: MediaQuery.of(context).size.height * 0.5,
+        child: ListView.builder(
+          itemCount: _calendars?.length ?? 0,
+          itemBuilder: (BuildContext context, int index) {
+            return RadioListTile<Calendar>(
+              title: Text(_calendars[index].name),
+              activeColor: Color(_calendars[index].color),
+              value: _calendars[index],
+              groupValue: _selectedCalendar,
+              onChanged: (newSelectedCalendar) {
+                setState(() {
+                  _selectedCalendar = newSelectedCalendar;
+                });
+              },
+              controlAffinity: ListTileControlAffinity.trailing,
+            );
+          },
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          child: Text(
+            'Abbrechen',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+            semanticsLabel: "Abbrechen",
+          ),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+        TextButton(
+            child: Text(
+              'Exportieren',
+              style: TextStyle(color: Theme.of(context).primaryColor),
+              semanticsLabel: "Exportieren",
+            ),
+            onPressed: () {
+              exportCalendar(widget.subject);
+            })
+      ],
+    );
+  }
+
+  void exportCalendar(Subject subject) async {
+    if (_calendars.isNotEmpty) {
+      await _addEventToCalendar(subject);
+    } else {
+      Navigator.of(context).pop();
+      showSuccessOrFailureDialog(exportFailedNoCalendar);
+    }
+  }
+
+  Future _addEventToCalendar(Subject subject) async {
+    for (Occurrence occurrence in subject.occurrences) {
+      Event event =
+          ExportHelper.createEvent(subject, occurrence, _selectedCalendar.id.toString());
+      final createEventResult =
+          await _deviceCalendarPlugin.createOrUpdateEvent(event);
+      if (!createEventResult.isSuccess &&
+          (createEventResult.data?.isNotEmpty ?? true)) {}
+    }
+    Navigator.of(context).pop();
+    showSuccessOrFailureDialog(exportSuccess);
+  }
+
+  void _retrieveCalendars() async {
+    try {
+      var permissionsGranted = await _deviceCalendarPlugin.hasPermissions();
+      if (permissionsGranted.isSuccess && !permissionsGranted.data) {
+        permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
+        if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
+          return;
+        }
+      }
+      final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();
+      setState(() {
+        _calendars = List.from(calendarsResult?.data);
+        if (_calendars.isNotEmpty) {
+          _selectedCalendar = _calendars[0];
+        }
+        else {
+          Navigator.of(context).pop();
+          showSuccessOrFailureDialog(exportFailedNoCalendar);
+        }
+      });
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  void showSuccessOrFailureDialog(String text) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(text),
+          actions: <Widget>[
+            TextButton(
+                child: Text('OK'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                }),
+          ],
+        );
+      },
+    );
+  }
+}
