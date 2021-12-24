@@ -28,7 +28,7 @@ class ExportHelper {
     event.start = occurrence.startTime;
     event.end = occurrence.endTime;
     if (occurrence.reminder) {
-      List<Reminder> reminder = [new Reminder(minutes: 15)];
+      List<Reminder> reminder = [Reminder(minutes: 15)];
       event.reminders = reminder;
     }
     event.location = occurrence.room;
