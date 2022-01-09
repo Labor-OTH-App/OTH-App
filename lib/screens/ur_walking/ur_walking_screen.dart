@@ -1,0 +1,16 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_webview_plugin/flutter_webview_plugin.dart';
+
+class UrWalkingScreen extends StatelessWidget {
+  static const routeName = "/ur-walking-screen";
+
+  @override
+  Widget build(BuildContext context) {
+    return WebviewScaffold(
+      url: 'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur',
+      appBar: AppBar(
+        title: Text("Campus Navigation"),
+      ),
+    );
+  }
+}
