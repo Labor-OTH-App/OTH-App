@@ -391,8 +391,14 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                             .textTheme
                                             .subtitle1
                                             .merge(
-                                            TextStyle(color: Colors.grey)),
-                                      );
+                                          TextStyle(
+                                              color: (widget.event.faculty !=
+                                                  null &&
+                                                  widget.event.categories[index]
+                                                      .contains("Fakultät") ?
+                                              widget.event.faculty.color
+                                                  : Colors.grey)),
+                                        ));
                                     },
                                   ),
                                 ])

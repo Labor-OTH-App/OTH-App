@@ -1,4 +1,5 @@
 import 'package:oth_app/models/calendar/organizer.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 
 class Event {
   String eventId;
@@ -13,6 +14,7 @@ class Event {
   String description;
   String masterId;
   bool isNotificationSet;
+  Faculty faculty;
 
   Event(this.eventId, this.eventType, this.categories, this.name,
       this.startTime, this.endTime, this.isAllDay, this.location,

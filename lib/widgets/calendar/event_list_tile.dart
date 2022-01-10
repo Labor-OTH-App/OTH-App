@@ -41,6 +41,7 @@ class EventTile extends StatelessWidget {
         }
       }
     }
+    event.faculty = faculty;
     return InkWell(
         onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
             arguments: event),
