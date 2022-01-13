@@ -23,12 +23,12 @@ class ExportHelper {
         ? exerciseOrLecture = "Übung"
         : exerciseOrLecture = "Vorlesung";
     Repetition rep = occurrence.repetition;
-    final event = new Event(calendarId);
+    final event = Event(calendarId);
     event.title = subject.shortName;
     event.start = occurrence.startTime;
     event.end = occurrence.endTime;
     if (occurrence.reminder) {
-      List<Reminder> reminder = [new Reminder(minutes: 15)];
+      List<Reminder> reminder = [Reminder(minutes: 15)];
       event.reminders = reminder;
     }
     event.location = occurrence.room;

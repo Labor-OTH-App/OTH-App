@@ -40,7 +40,7 @@ class BusConnectionService {
 
           var jsonLinkData = json.decode(linkData[0]);
 
-          BusLineData busLineData = new BusLineData(
+          BusLineData busLineData = BusLineData(
               jsonLinkData['line'],
               jsonLinkData['stop'],
               jsonLinkData['tripCode'],
@@ -50,18 +50,19 @@ class BusConnectionService {
           int delay = 0;
 
           try {
-            if (tdItem[0]
-                    .getElementsByTagName('span')[0]
-                    .getElementsByTagName("span")[0] !=
-                null) {
-              delay = int.parse(tdItem[0]
-                  .getElementsByTagName('span')[0]
-                  .getElementsByTagName("span")[0]
-                  .text);
-            } else {
-              // No delay
+            var tdItemSpan1 = tdItem
+                ?.elementAt(0)
+                ?.getElementsByTagName('span"')
+                ?.elementAt(0);
+            var tdItemSpan2 =
+                tdItemSpan1?.getElementsByTagName("span")?.elementAt(0);
+
+            if (tdItemSpan2 != null) {
+              delay = int.parse(tdItemSpan2?.text);
             }
-          } catch (error) {}
+          } catch (error) {
+            delay = 0;
+          }
 
           int y = int.parse(jsonLinkData['date'].toString().substring(0, 4));
           int m = int.parse(jsonLinkData['date'].toString().substring(4, 6));
@@ -70,7 +71,7 @@ class BusConnectionService {
           int minute =
               int.parse(jsonLinkData['time'].toString().substring(3, 5));
 
-          DateTime departureDateTime = new DateTime(y, m, d, hour, minute);
+          DateTime departureDateTime = DateTime(y, m, d, hour, minute);
 
           var routeData = tdItem[1]
               .getElementsByTagName('a')[0]
@@ -111,10 +112,11 @@ class BusConnectionService {
       print(error);
       print(stacktrace);
 
-      if (error.response.statusCode == 404)
-        return List();
-      else
+      if (error.response.statusCode == 404) {
+        return [];
+      } else {
         return Future.error(error);
+      }
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -196,7 +198,7 @@ class BusConnectionService {
             .where((element) => element.className.contains("stops-on"))
             .toList();
 
-        resultTables.forEach((element) {
+        for (var element in resultTables) {
           var busLineInfoData = element.getElementsByTagName('td').toList();
 
           busLineInfoItems.add(BusLineInfo(
@@ -204,7 +206,7 @@ class BusConnectionService {
               trimArrivalDeparture(busLineInfoData[1].text),
               trimArrivalDeparture(busLineInfoData[2].text),
               busLineInfoData[3].text));
-        });
+        }
       } else {
         throw Exception();
       }
@@ -213,10 +215,11 @@ class BusConnectionService {
       print(error);
       print(stacktrace);
 
-      if (error.response.statusCode == 404)
-        return List();
-      else
+      if (error.response.statusCode == 404) {
+        return [];
+      } else {
         return Future.error(error);
+      }
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);

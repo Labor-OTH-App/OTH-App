@@ -4,19 +4,24 @@ import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
   final JobItem jobItem;
+  final bool isFavorite;
   final bool showDeleteDialog;
 
-  JobItemWidget(this.jobItem, this.showDeleteDialog);
+  const JobItemWidget(
+      {Key key,
+      @required this.jobItem,
+      @required this.isFavorite,
+      @required this.showDeleteDialog})
+      : super(key: key);
 
   @override
-  _JobItemWidgetState createState() =>
-      _JobItemWidgetState(jobItem, jobItem.isFavorite, showDeleteDialog);
+  _JobItemWidgetState createState() => _JobItemWidgetState();
 }
 
 enum ConfirmAction { CANCEL, ACCEPT }
@@ -26,7 +31,13 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   bool _isFavourite;
   bool showDeleteDialog;
 
-  _JobItemWidgetState(this.jobItem, this._isFavourite, this.showDeleteDialog);
+  @override
+  void initState() {
+    jobItem = widget.jobItem;
+    _isFavourite = widget.isFavorite;
+    showDeleteDialog = widget.showDeleteDialog;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,14 +61,14 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       padding: const EdgeInsets.all(0.0),
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
-        child: new GestureDetector(
+        child: GestureDetector(
           onTap: () => Navigator.of(context).pushNamed(
               JobItemDetailScreen.routeName,
               arguments: JobDetailScreenArguments(
                   jobId: jobItem.id, pdfUrl: jobItem.url)),
           child: Card(
             elevation: 5,
-            margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
+            margin: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
             shadowColor: Colors.black,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.0),
@@ -72,14 +83,14 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Padding(
-                            padding: EdgeInsets.only(
+                            padding: const EdgeInsets.only(
                                 left: 10.0, top: 7.0, bottom: 3.0),
                             child: Row(
                               children: <Widget>[
                                 Expanded(
                                   child: Text(
                                     jobItem.title,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         fontSize: 16,
                                         color: Colors.black,
                                         fontWeight: FontWeight.normal),
@@ -91,14 +102,14 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       : Icons.bookmark_border),
                                   iconSize: 30,
                                   onPressed: () async {
-                                    if (this._isFavourite && showDeleteDialog) {
+                                    if (_isFavourite && showDeleteDialog) {
                                       final ConfirmAction action =
                                           await _asyncConfirmDialog(context);
 
                                       setState(() {
                                         if (action == ConfirmAction.ACCEPT) {
                                           setState(
-                                              () => this._isFavourite = false);
+                                              () => _isFavourite = false);
                                           BlocProvider.of<JobMarketBloc>(
                                                   context)
                                               .add(UpdateFavouriteStatus(
@@ -107,7 +118,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       });
                                     } else {
                                       setState(() {
-                                        this._isFavourite = !_isFavourite;
+                                        _isFavourite = !_isFavourite;
                                         BlocProvider.of<JobMarketBloc>(context)
                                             .add(
                                                 UpdateFavouriteStatus(jobItem));
@@ -119,7 +130,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.only(left: 9.0),
+                            padding: const EdgeInsets.only(left: 9.0),
                             child: Row(
                               children: <Widget>[
                                 const ImageIcon(
@@ -131,7 +142,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                   child: Wrap(
                                     children: [
                                       Padding(
-                                        padding: EdgeInsets.only(
+                                        padding: const EdgeInsets.only(
                                             left: 9.0, top: 1.0),
                                         child: Text(
                                           jobItem.company,
@@ -144,7 +155,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsets.only(
+                            padding: const EdgeInsets.only(
                                 left: 9.0, top: 0.0, bottom: 0.0),
                             child: Row(
                               children: <Widget>[
@@ -157,7 +168,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                   child: Wrap(
                                     children: [
                                       Padding(
-                                        padding: EdgeInsets.only(
+                                        padding: const EdgeInsets.only(
                                             left: 9.0, top: 6.0, bottom: 8.0),
                                         child: Text(
                                           jobItem.country,
@@ -197,7 +208,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       barrierDismissible: false, // user must tap button for close dialog!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Favorit löschen?'),
+          title: const Text('Favorit löschen?'),
           content: const Text('Soll der Favorit gelöscht werden?'),
           actions: [
             TextButton(

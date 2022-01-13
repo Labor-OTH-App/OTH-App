@@ -6,7 +6,9 @@ class OthDeleteDialog extends StatelessWidget {
   final VoidCallback onCancel;
   final VoidCallback onDelete;
 
-  OthDeleteDialog({this.title, this.contentText, this.onCancel, this.onDelete});
+  const OthDeleteDialog(
+      {Key key, this.title, this.contentText, this.onCancel, this.onDelete})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +22,12 @@ class OthDeleteDialog extends StatelessWidget {
             'Abbrechen',
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: onCancel != null
-              ? onCancel
-              : () {
+          onPressed: onCancel ?? () {
                   Navigator.of(context).pop();
                 },
         ),
         TextButton(
-          child: Text(
+          child: const Text(
             'Löschen',
             style: TextStyle(color: Colors.red),
           ),

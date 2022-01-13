@@ -35,15 +35,15 @@ class RssFeedHelpers {
 
   List<Feed> getAdditionalFeeds() {
     List<Feed> feeds = [];
-    feeds.add(new Feed(rssUrl: RZ_URL, alias: 'Rechenzentrum'));
-    feeds.add(new Feed(rssUrl: BIB_URL, alias: 'Bibliothek'));
-    feeds.add(new Feed(rssUrl: PRESSE_URL, alias: 'Presse'));
-    feeds.add(new Feed(rssUrl: GUT_URL, alias: 'Gebäude und Technik'));
+    feeds.add(Feed(rssUrl: RZ_URL, alias: 'Rechenzentrum'));
+    feeds.add(Feed(rssUrl: BIB_URL, alias: 'Bibliothek'));
+    feeds.add(Feed(rssUrl: PRESSE_URL, alias: 'Presse'));
+    feeds.add(Feed(rssUrl: GUT_URL, alias: 'Gebäude und Technik'));
     return feeds;
   }
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
-    var httpClient = new HttpClient();
+    var httpClient = HttpClient();
     List<FeedItem> result = [];
     String error;
     try {
@@ -91,6 +91,6 @@ class RssFeedHelpers {
     DateTime date = dateFormat.parse("$year-$month-$day $hour:$minute:$second");
     String description = "<p>" + descriptiontext + "</p>";
 
-    return new FeedItem(title, description, link, date, content, color);
+    return FeedItem(title, description, link, date, content, color);
   }
 }

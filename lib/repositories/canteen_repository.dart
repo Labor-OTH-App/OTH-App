@@ -31,13 +31,13 @@ class CanteenRepository {
   }
 
   Future<void> storeSelectedCanteen(Canteen canteen) async {
-    if (_prefs == null) _prefs = await SharedPreferences.getInstance();
+    _prefs ??= await SharedPreferences.getInstance();
 
     _prefs.setInt(recentSelectedCanteen, canteen.id);
   }
 
   Future<Canteen> getStoredCanteen() async {
-    if (_prefs == null) _prefs = await SharedPreferences.getInstance();
+    _prefs ??= await SharedPreferences.getInstance();
 
     var canteens = getCanteens();
 
@@ -46,7 +46,8 @@ class CanteenRepository {
 
       return canteens.firstWhere((canteen) => canteen.id == storedCanteenId,
           orElse: () => canteens.first);
-    } else
+    } else {
       return canteens.first;
+    }
   }
 }

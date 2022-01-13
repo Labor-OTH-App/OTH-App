@@ -4,15 +4,15 @@ import 'dart:typed_data';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:oth_app/main.dart';
 import 'dart:convert';
-import 'package:oth_app/services/base_service.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:http/http.dart' as http;
 import 'package:photo_view/photo_view.dart';
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
+
+  const FeedbackScreen({Key key}) : super(key: key);
 
   @override
   _FeedbackScreenState createState() {
@@ -22,8 +22,6 @@ class FeedbackScreen extends StatefulWidget {
 
 class _FeedbackScreenState extends State<FeedbackScreen> {
   MediaQueryData queryData;
-
-  BaseService _baseService = BaseService();
 
   final _contactAddressController = TextEditingController();
   final _messageController = TextEditingController();
@@ -35,7 +33,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   final categoryTypes = ['Bug', 'Feedback', 'Idee'];
 
   List<Uint8List> selectedImages = [];
-  AssetImage emptyImg = AssetImage("assets/icons/feedback/img_placeholder.png");
+  AssetImage emptyImg = const AssetImage("assets/icons/feedback/img_placeholder.png");
 
   @override
   void dispose() {
@@ -49,40 +47,40 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     queryData = MediaQuery.of(context);
     return Scaffold(
         appBar: AppBar(
-          title: Text("Feedback"),
+          title: const Text("Feedback"),
         ),
-        body: Container(
+        body: SizedBox(
             height: 370,
             child: Padding(
-                padding: EdgeInsets.only(top: 10.0, left: 8.0, right: 8.0),
+                padding: const EdgeInsets.only(top: 10.0, left: 8.0, right: 8.0),
                 child: Card(
                     elevation: 4,
-                    color: Color.fromRGBO(196, 196, 196, 1),
+                    color: const Color.fromRGBO(196, 196, 196, 1),
                     child: Padding(
-                      padding: EdgeInsets.only(
+                      padding: const EdgeInsets.only(
                           top: 10.0, bottom: 10.0, left: 8.0, right: 8.0),
                       child: Column(children: <Widget>[
                         Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
+                          padding: const EdgeInsets.only(bottom: 8.0),
                           child: _categoryDropDownButton(),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
+                          padding: const EdgeInsets.only(bottom: 8.0),
                           child: _textFieldWidget("Kontaktadresse (optional)",
                               _contactAddressController),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(bottom: 8.0),
+                          padding: const EdgeInsets.only(bottom: 8.0),
                           child: _largeTextFieldWidget(
                               "Gib hier deine Nachricht ein...",
                               _messageController),
                         ),
                         Padding(
-                            padding: EdgeInsets.only(top: 6.0),
+                            padding: const EdgeInsets.only(top: 6.0),
                             child: Row(children: <Widget>[
                               _buildImageUploadButton(onTap: _uploadImage),
                               _buildSelectedImageButton(
-                                  img: selectedImages.length >= 1
+                                  img: selectedImages.isNotEmpty
                                       ? MemoryImage(selectedImages.elementAt(0))
                                       : emptyImg,
                                   iImg: 0),
@@ -97,10 +95,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                       : emptyImg,
                                   iImg: 2),
                               Padding(
-                                  padding: EdgeInsets.only(left: 4.0),
+                                  padding: const EdgeInsets.only(left: 4.0),
                                   child: Text('${selectedImages.length}/3',
-                                      style: TextStyle(color: Colors.black54))),
-                              Spacer(),
+                                      style: const TextStyle(color: Colors.black54))),
+                              const Spacer(),
                               _buildSendButton(
                                   text: "Senden", onTap: _sendFeedback),
                             ]))
@@ -112,9 +110,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return Container(
       height: 48,
       width: queryData.size.width,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
           color: Colors.white,
-          borderRadius: const BorderRadius.all(Radius.circular(8))),
+          borderRadius: BorderRadius.all(Radius.circular(8))),
       child: Padding(
         padding: const EdgeInsets.only(left: 8.0, right: 8.0),
         child: DropdownButtonHideUnderline(
@@ -134,9 +132,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 });
               },
               items: categoryTypes.map((String value) {
-                return new DropdownMenuItem<String>(
+                return DropdownMenuItem<String>(
                   value: value,
-                  child: new Text(value),
+                  child: Text(value),
                 );
               }).toList(),
             )),
@@ -145,24 +143,24 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
-    return Container(
+    return SizedBox(
       height: 48,
       child: TextField(
         controller: controller,
         maxLines: 1,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 15.0,
           color: Colors.black,
         ),
         decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+          contentPadding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
           filled: true,
           fillColor: Colors.white,
           hintText: hintText,
-          hintStyle: TextStyle(color: Colors.grey),
-          border: OutlineInputBorder(
-              borderRadius: const BorderRadius.all(
-                const Radius.circular(8.0),
+          hintStyle: const TextStyle(color: Colors.grey),
+          border: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(8.0),
               ),
               borderSide: BorderSide(
                 width: 0,
@@ -175,25 +173,25 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Widget _largeTextFieldWidget(String hintText,
       TextEditingController controller) {
-    return Container(
+    return SizedBox(
       height: 150,
       child: TextField(
         controller: controller,
         maxLines: 8,
         maxLength: 1024,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 15.0,
           color: Colors.black,
         ),
         decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+          contentPadding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
           filled: true,
           fillColor: Colors.white,
           hintText: hintText,
           hintStyle: TextStyle(color: _msgEmpty ? Colors.red : Colors.grey),
-          border: OutlineInputBorder(
-              borderRadius: const BorderRadius.all(
-                const Radius.circular(8.0),
+          border: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(8.0),
               ),
               borderSide: BorderSide(
                 width: 0,
@@ -210,8 +208,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       child: Container(
         width: 48,
         height: 48,
-        decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
-        child: Icon(Icons.upload_file, size: 40, color: Colors.white),
+        decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+        child: const Icon(Icons.upload_file, size: 40, color: Colors.white),
       ),
     );
   }
@@ -220,20 +218,20 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return GestureDetector(
       onLongPress: () => [_showImageDeleteDialog(context, iImg)],
       onTap: () => [_showImage(context, img, iImg)],
-      child: Container(
+      child: SizedBox(
           width: 48,
           height: 48,
           child: CircleAvatar(radius: 48, backgroundImage: img)),
     );
   }
 
-  Widget _showImage(BuildContext context, ImageProvider imageProvider,
+  void _showImage(BuildContext context, ImageProvider imageProvider,
       int iImg) {
     showDialog<bool>(
         context: context,
         builder: (BuildContext context) {
           if (selectedImages.length <= iImg) {
-            return AlertDialog(title: Text("Hier noch kein Bild hochgeladen!"),
+            return AlertDialog(title: const Text("Hier noch kein Bild hochgeladen!"),
                 //content: Text(message),
                 actions: <Widget>[
                   TextButton(
@@ -249,11 +247,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   )
                 ]);
           } else {
-            return PhotoView(
+            return GestureDetector(onTap: () {
+              Navigator.of(context, rootNavigator: true).pop();
+            },
+                child: PhotoView(
               imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
               minScale: PhotoViewComputedScale.contained,
               maxScale: 5.0,
-            );
+                ));
           }
         });
   }
@@ -269,7 +270,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         child: Padding(
           padding: const EdgeInsets.only(left: 6.0, right: 6.0, top: 12.0),
           child: Text(text,
-              style: TextStyle(color: Colors.white, fontSize: 18.0),
+              style: const TextStyle(color: Colors.white, fontSize: 18.0),
               textAlign: TextAlign.center,
               maxLines: 1),
         ),
@@ -295,7 +296,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text("Maximale Anzahl an Bilder bereits erreicht!"),
+            title: const Text("Maximale Anzahl an Bilder bereits erreicht!"),
             //content: Text(message),
             actions: <Widget>[
               TextButton(
@@ -317,7 +318,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         context: context,
         builder: (BuildContext context) {
           if (selectedImages.length <= iImg) {
-            return AlertDialog(title: Text("Hier noch kein Bild hochgeladen!"),
+            return AlertDialog(title: const Text("Hier noch kein Bild hochgeladen!"),
                 //content: Text(message),
                 actions: <Widget>[
                   TextButton(
@@ -332,7 +333,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 ]);
           } else {
             return AlertDialog(
-              title: Text("Dieses Bild wirklich löschen?"),
+              title: const Text("Dieses Bild wirklich löschen?"),
               //content: Text(message),
               actions: <Widget>[
                 TextButton(
@@ -375,7 +376,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
-                  Navigator.of(context).pushNamed(HomeScreen.routeName);
+                  Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
             ],
@@ -408,14 +409,15 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       else if (Platform.isIOS) {
         ai["OS"] = "iOS";
         payload["additionalInfo"] = ai;
-      };
+      }
 
-      if (_contactAddressController.text.isNotEmpty)
+      if (_contactAddressController.text.isNotEmpty) {
         payload["contactAddress"] = _contactAddressController.text;
+      }
 
-      if (selectedImages.length > 0) {
+      if (selectedImages.isNotEmpty) {
         var imgArray =
-        new List.filled(selectedImages.length, "", growable: false);
+          List.filled(selectedImages.length, "", growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
           imgArray[iImg] = "data:image/png;base64," +
               base64Encode(selectedImages.elementAt(iImg));
@@ -423,7 +425,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         payload["images"] = imgArray;
       }
 
-      final apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
+      const apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
       final response =
       await http.Client().post(apiUrl + APIConfig.FEEDBACK_PATH,
           headers: <String, String>{

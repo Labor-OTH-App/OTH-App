@@ -29,7 +29,7 @@ class CalendarRepository {
       events = await _calendarService.getEvents();
     }
 
-    if (events.length > 0) {
+    if (events.isNotEmpty) {
       await _calendarStore.insert(events);
     }
 

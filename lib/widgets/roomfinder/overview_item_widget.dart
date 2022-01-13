@@ -8,7 +8,7 @@ import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 class OverviewItemWidget extends StatelessWidget {
   final Building buildings;
 
-  OverviewItemWidget(this.buildings);
+  const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
 
   void _openFacultyFreeRooms(BuildContext context) {
     Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
@@ -22,7 +22,7 @@ class OverviewItemWidget extends StatelessWidget {
         // Card with description/content
         Padding(
           padding: const EdgeInsets.only(top: 30.0, left: 10.0, right: 10.0),
-          child: Container(
+          child: SizedBox(
             height: 70.0,
             child: Card(
               elevation: 5,
@@ -37,20 +37,20 @@ class OverviewItemWidget extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 30.0, right: 15.0),
                       child: Row(
                         children: <Widget>[
-                          Spacer(),
+                          const Spacer(),
                           Text(
                             //todo
                             buildings.rooms.length.toString() + " freie Räume",
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 17,
                                 color: Colors.black,
                                 fontWeight: FontWeight.normal),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 8.0),
+                          const Padding(
+                            padding: EdgeInsets.only(left: 8.0),
                             child: Icon(Icons.arrow_forward_ios,
                                 color: Colors.black87, size: 20),
                           ),
@@ -66,7 +66,7 @@ class OverviewItemWidget extends StatelessWidget {
         // show title of feed
         Padding(
           padding: const EdgeInsets.only(top: 5.0, left: 10.0, right: 10.0),
-          child: Container(
+          child: SizedBox(
             width: MediaQuery.of(context).size.width,
             child: Card(
               elevation: 5,
@@ -92,15 +92,15 @@ class OverviewItemWidget extends StatelessWidget {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          buildings.plans.length > 0
+                          buildings.plans.isNotEmpty
                               ? GestureDetector(
                                   onTap: () => showDialog(
                                       context: context,
                                       builder: (context) =>
                                           _buildPlanDialog(context)),
-                                  child: Icon(Icons.location_on,
+                                  child: const Icon(Icons.location_on,
                                       size: 25, color: Colors.white))
-                              : SizedBox(),
+                              : const SizedBox(),
                         ])
                   ],
                 ),
@@ -116,15 +116,15 @@ class OverviewItemWidget extends StatelessWidget {
     var size = MediaQuery.of(context).size;
 
     return AlertDialog(
-      title: Text(
+      title: const Text(
         "Gebäudepläne",
         style: TextStyle(fontSize: 20),
       ),
-      content: Container(
+      content: SizedBox(
         height: size.height * 0.21,
         width: size.width * 0.75,
         child: SingleChildScrollView(
-          child: Container(
+          child: SizedBox(
             height: size.height * 0.21,
             width: size.width * 0.75,
             child: ListView.builder(
@@ -140,10 +140,10 @@ class OverviewItemWidget extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       description,
-                      style: TextStyle(fontSize: 18),
+                      style: const TextStyle(fontSize: 18),
                     ),
                     IconButton(
-                      icon: Icon(Icons.picture_as_pdf,
+                      icon: const Icon(Icons.picture_as_pdf,
                           size: 30, color: Colors.black),
                       onPressed: () => Navigator.pushNamed(
                         context,

@@ -8,7 +8,7 @@ import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/helpers/job_market/job_market_helper.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
@@ -20,16 +20,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 class JobMarketScreen extends StatefulWidget {
   static const routeName = "/job_market_screen";
 
+  const JobMarketScreen({Key key}) : super(key: key);
+
   @override
   _JobMarketScreenState createState() {
-    _saveLastVisitedDate();
     return _JobMarketScreenState();
-  }
-
-  static Future<void> _saveLastVisitedDate() async {
-    int timestamp = DateTime.now().millisecondsSinceEpoch;
-    final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited_job_market', timestamp);
   }
 
   static Future<DateTime> getLastVisitedDate() async {
@@ -50,11 +45,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   JobFilter _selectedFilter;
 
   _JobMarketScreenState() {
-    if (_selectedFilter == null)
-      _selectedFilter = new JobFilter(
+    _selectedFilter ??= JobFilter(
           jobTitle: "",
-          industries: new List.empty(growable: true),
-          jobTypes: new List.empty(growable: true),
+          industries: List.empty(growable: true),
+          jobTypes: List.empty(growable: true),
           country: "",
           faculty: null);
   }
@@ -62,14 +56,14 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   @override
   void initState() {
     _refreshCompleter = Completer<void>();
-
+    _saveLastVisitedDate();
     super.initState();
   }
 
   Future _refresh() async {
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(
       jobTitle:
-          _selectedFilter.jobTitle == null ? "" : _selectedFilter.jobTitle,
+          _selectedFilter.jobTitle ?? "",
       type: _selectedFilter.jobTypes == null
           ? null
           : JobMarketHelper.jobTypeListToIdList(_selectedFilter.jobTypes),
@@ -80,7 +74,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
           ? null
           : JobMarketHelper.jobIndustryListToIdList(_selectedFilter.industries),
       //_selectedFilter.industries.toList(),
-      country: _selectedFilter.country == null ? "" : _selectedFilter.country,
+      country: _selectedFilter.country ?? "",
     ));
 
     return _refreshCompleter.future;
@@ -90,12 +84,12 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: new GestureDetector(
+      body: GestureDetector(
         onTap: () {
-          FocusScope.of(context).requestFocus(new FocusNode());
+          FocusScope.of(context).requestFocus(FocusNode());
         },
         child: SingleChildScrollView(
-          child: Container(
+          child: SizedBox(
             // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
             height: MediaQuery.of(context).size.height -
                 AppBar().preferredSize.height -
@@ -107,7 +101,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
                   child: _jobMarketSearchWidget(),
                 ),
                 Expanded(
-                  child: new RefreshIndicator(
+                  child: RefreshIndicator(
                     color: Theme.of(context).primaryColor,
                     child: _jobItemsListView(),
                     onRefresh: _refresh,
@@ -129,7 +123,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     } else if (state is JobMarketLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
-      if (state.jobItems.length == 0) {
+      if (state.jobItems.isEmpty) {
         return _getNoContent();
       }
       return _getLoadedContent(state.jobItems);
@@ -152,7 +146,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("JOBBÖRSE"),
+        title: const Text("JOBBÖRSE"),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -171,9 +165,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Widget _getErrorContent() {
     return SingleChildScrollView(
-      physics: AlwaysScrollableScrollPhysics(),
+      physics: const AlwaysScrollableScrollPhysics(),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Padding(
+        const Padding(
           padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
           child: Center(
             child: Text(
@@ -185,7 +179,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
           radius: 28,
           backgroundColor: Color(int.parse("0xffcfd1d1")),
           child: IconButton(
-            icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+            icon: const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
             tooltip: 'Refresh',
             onPressed: _refresh,
           ),
@@ -195,8 +189,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _getNoContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Text(
         "Es wurden keine Jobs für den ausgewählten Filter gefunden.",
         textAlign: TextAlign.center,
@@ -208,8 +202,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return ListView.builder(
       shrinkWrap: true,
       itemCount: jobItems.length,
-      itemBuilder: (BuildContext context, int index) =>
-          JobItemWidget(jobItems[index], false),
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(
+          jobItem: jobItems[index],
+          isFavorite: jobItems[index].isFavorite,
+          showDeleteDialog: false),
     );
   }
 
@@ -229,10 +225,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       _selectedFilter = state.selectedFilter;
       return _buildSearchWidget(state.jobFilterOptions, state.selectedFilter);
     } else if (state is MetaDataLoadingError) {
-      return SizedBox
+      return const SizedBox
           .shrink(); // return empty text instead of error content because otherwise the error msg will be displayed twice
     }
-    return SizedBox
+    return const SizedBox
         .shrink(); // return empty text instead of error content because otherwise the error msg will be displayed twice
   }
 
@@ -240,5 +236,11 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       JobFilterOptions filterOptions, JobFilter selectedFilter) {
     return JobMarketSearchWidget(
         filterOptions: filterOptions, selectedFilter: selectedFilter);
+  }
+
+  static Future<void> _saveLastVisitedDate() async {
+    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt('last_visited_job_market', timestamp);
   }
 }

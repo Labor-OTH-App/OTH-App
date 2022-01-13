@@ -14,11 +14,11 @@ class InitCanteenPlan extends CanteenPlanEvent {}
 class UpdateSelectedDate extends CanteenPlanEvent {
   final DateTime date;
 
-  UpdateSelectedDate({@required this.date});
+  const UpdateSelectedDate({@required this.date});
 }
 
 class UpdateSelectedCanteen extends CanteenPlanEvent {
   final Canteen canteen;
 
-  UpdateSelectedCanteen({@required this.canteen});
+  const UpdateSelectedCanteen({@required this.canteen});
 }

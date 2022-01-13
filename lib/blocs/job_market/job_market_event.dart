@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 
 abstract class JobMarketEvent extends Equatable {
@@ -23,13 +23,13 @@ class UpdateJobMarket extends JobMarketEvent {
   final int max;
 
   // Make it possible to pass the set filters to the event to fetch them later in the BloC
-  UpdateJobMarket(
-      {this.faculty: '',
+  const UpdateJobMarket(
+      {this.faculty = '',
       this.type,
       this.industries,
-      this.jobTitle: '',
-      this.country: '',
-      this.company: '',
+      this.jobTitle = '',
+      this.country = '',
+      this.company = '',
       this.location,
       this.since,
       this.max = 20});
@@ -38,7 +38,7 @@ class UpdateJobMarket extends JobMarketEvent {
 class UpdateFavouriteStatus extends JobMarketEvent {
   final JobItem jobItem;
 
-  UpdateFavouriteStatus(this.jobItem);
+  const UpdateFavouriteStatus(this.jobItem);
 }
 
 class DeleteFavourites extends JobMarketEvent {}

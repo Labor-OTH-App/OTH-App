@@ -15,16 +15,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
 
+  const RssFeedScreen({Key key}) : super(key: key);
+
   @override
   _RssFeedScreenState createState() {
-    _saveLastVisitedDate();
     return _RssFeedScreenState();
-  }
-
-  static Future<void> _saveLastVisitedDate() async {
-    int timestamp = DateTime.now().millisecondsSinceEpoch;
-    final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited_news_feed', timestamp);
   }
 
   static Future<DateTime> getLastVisitedDate() async {
@@ -45,6 +40,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   @override
   void initState() {
     super.initState();
+    _saveLastVisitedDate();
     _refreshCompleter = Completer<void>();
   }
 
@@ -57,7 +53,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: new RefreshIndicator(
+      body: RefreshIndicator(
         color: Theme.of(context).primaryColor,
         child: _feedItemsListView(),
         onRefresh: _refresh,
@@ -66,7 +62,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("NEUIGKEITEN"),
+        title: const Text("NEUIGKEITEN"),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -76,7 +72,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
               showDialog(
                   context: context,
                   builder: (BuildContext ctx) {
-                    return FacultyFilterDialog();
+                    return const FacultyFilterDialog();
                   });
             },
           )
@@ -117,11 +113,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _getErrorContent() {
-    return new RefreshIndicator(
+    return RefreshIndicator(
       child: SingleChildScrollView(
-        physics: AlwaysScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Center(
               child: Text(
@@ -134,7 +130,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
             radius: 28,
             backgroundColor: Color(int.parse("0xffcfd1d1")),
             child: IconButton(
-              icon: Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+              icon: const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
               tooltip: 'Refresh',
               onPressed: _refresh,
             ),
@@ -149,7 +145,13 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     return ListView.builder(
       itemCount: feedItems.length,
       itemBuilder: (BuildContext context, int index) =>
-          FeedItemWidget(feedItems[index]),
+          FeedItemWidget(feedItem: feedItems[index]),
     );
+  }
+
+  static Future<void> _saveLastVisitedDate() async {
+    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt('last_visited_news_feed', timestamp);
   }
 }

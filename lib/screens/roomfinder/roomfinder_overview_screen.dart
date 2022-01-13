@@ -2,14 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
-import 'package:oth_app/main.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
@@ -22,6 +20,8 @@ import 'package:oth_app/providers/config.dart';
 class RoomFinderOverviewScreen extends StatefulWidget {
   static const routeName = "/roomfinder_overview_screen";
 
+  const RoomFinderOverviewScreen({Key key}) : super(key: key);
+
   @override
   _RoomFinderOverviewScreenState createState() =>
       _RoomFinderOverviewScreenState();
@@ -33,10 +33,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
 
   Completer<void> _refreshCompleter;
-  List<Building> _freeRoomsItems = new List<Building>.empty(growable: true);
+  List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
   List<Building>
       _searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
-  bool _searching = false; //true, wenn Eingabe vorhanden
+  final bool _searching = false; //true, wenn Eingabe vorhanden
 
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
@@ -67,7 +67,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Future _refresh() async {
-    BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder());
+    BlocProvider.of<RoomFinderBloc>(context).add(const UpdateRoomFinder());
     return _refreshCompleter.future;
   }
 
@@ -75,10 +75,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("LERNRAUMSUCHE"),
+        title: const Text("LERNRAUMSUCHE"),
         actions: <Widget>[
           IconButton(
-              icon: Icon(Icons.map),
+              icon: const Icon(Icons.map),
               onPressed: () => launch(
                   campusPlanUrl) /*Navigator.pushNamed(
               context,
@@ -92,29 +92,32 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       body: BlocBuilder(
         bloc: BlocProvider.of<MetaDataBloc>(context),
         builder: (BuildContext context, MetaDataState state) {
-          if (state is MetaDataUninitialized)
+          if (state is MetaDataUninitialized) {
             return _getLoadingContent();
-          else if (state is MetaDataLoading)
+          } else if (state is MetaDataLoading) {
             return _getLoadingContent();
-          else if (state is MetaDataLoaded) {
-            this._equipmentFilter = state.metaData.equipments;
-            this._roomTypeFilter = state.metaData.roomTypes;
+          } else if (state is MetaDataLoaded) {
+            _equipmentFilter = state.metaData.equipments;
+            _roomTypeFilter = state.metaData.roomTypes;
             return _getLoadedContent();
-          } else if (state is MetaDataLoadingError)
+          } else if (state is MetaDataLoadingError) {
             return _getErrorContent();
-          else
+          } else {
             return _getErrorContent();
+          }
         },
       ),
     );
   }
 
   Widget _getLoadedContent() {
-    return new RefreshIndicator(
+    return RefreshIndicator(
       color: Theme.of(context).primaryColor,
       child: Column(
         children: <Widget>[
-          FreeRoomsFilter(this._equipmentFilter, this._roomTypeFilter),
+          FreeRoomsFilter(
+              equipmentFilter: _equipmentFilter,
+              roomTypeFilter: _roomTypeFilter),
           //get from here all filter infos, give filter var
           Expanded(
             child: _freeRoomsItemsListView(),
@@ -130,8 +133,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),
-          SizedBox(height: 8.0),
-          Text(
+          const SizedBox(height: 8.0),
+          const Text(
             "Daten werden geladen..",
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 20),
@@ -140,11 +143,11 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       ));
 
   Widget _getErrorContent() {
-    return new RefreshIndicator(
+    return RefreshIndicator(
         child: SingleChildScrollView(
-          physics: AlwaysScrollableScrollPhysics(),
+          physics: const AlwaysScrollableScrollPhysics(),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Padding(
+            const Padding(
               padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
               child: Center(
                 child: Text(
@@ -157,7 +160,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
               backgroundColor: Color(int.parse("0xffcfd1d1")),
               child: IconButton(
                 icon:
-                    Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
+                    const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
                 tooltip: 'Refresh',
                 onPressed: _refresh,
               ),
@@ -207,11 +210,13 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       itemCount:
           _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
       itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
-        _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
+        buildings: (_searching ? _searchedFreeRooms[index] : _freeRoomsItems[index]),
       ),
     );
   }
 
+  // CURRENTLY UNUSED
+  // ignore: unused_element
   void _showDeactivateMessageDialog(BuildContext context) {
     String message =
         "Auf Grund der aktuellen Corona Situation stehen die Lernräume derzeit nicht zur Verfügung. "
@@ -221,7 +226,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text("Lernraumsuche zurzeit deaktiviert"),
+            title: const Text("Lernraumsuche zurzeit deaktiviert"),
             content: Text(message),
             actions: <Widget>[
               TextButton(

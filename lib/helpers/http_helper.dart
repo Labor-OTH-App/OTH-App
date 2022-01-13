@@ -4,13 +4,14 @@ String buildPathFromQueryParameters(Map<String, dynamic> queryParameters) {
   // Map the query parameters given
   queryParameters.forEach((key, value) {
     print(value);
-    if (value is List)
+    if (value is List) {
       url += "$key=${value.join(",")}";
-    else if (value is String)
+    } else if (value is String) {
       url += "$key=$value";
-    else
+    } else {
       throw Exception(
           "Each 'value' of the map must be one of the following types: 'string', 'list'");
+    }
     url += "&";
   });
 

@@ -10,12 +10,12 @@ class Building {
   Building(this.faculties, this.letter, this.rooms, this.plans);
 
   Building.fromJson(Map<String, dynamic> data) {
-    this.faculties = List.from(data[
+    faculties = List.from(data[
         "faculties"]); // todo == null || List.from(data['categories']).length == 0) ? ['Sonstiges'] : List.from(data['categories']);
-    this.letter = data["letter"];
-    this.rooms =
+    letter = data["letter"];
+    rooms =
         data["rooms"].map<Room>((room) => Room.fromJson(room)).toList();
-    this.plans =
+    plans =
         data["plans"].map<Plan>((plan) => Plan.fromJson(plan)).toList();
   }
 

@@ -113,7 +113,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Android initialization settings of local notifications
-  var initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
+  var initializationSettingsAndroid = const AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
   var initializationSettingsIOS = IOSInitializationSettings(
@@ -135,10 +135,12 @@ void main() async {
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
-  ]).then((_) => runApp(OthApp()));
+  ]).then((_) => runApp(const OthApp()));
 }
 
 class OthApp extends StatelessWidget {
+  const OthApp({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -170,16 +172,22 @@ class OthApp extends StatelessWidget {
           title: "OTH APP",
           showSemanticsDebugger: false,
           theme: ThemeData(
-            primarySwatch: ColorsHelper.PRIMARY_SWATCH,
-            accentColor: ColorsHelper.ACCENT_COLOR,
+            primaryColor: ColorsHelper.PRIMARY_COLOR,
+            colorScheme: ColorScheme.fromSwatch(
+                primarySwatch: ColorsHelper.PRIMARY_SWATCH)
+                .copyWith(secondary: ColorsHelper.SECONDARY_COLOR),
+            buttonTheme: ButtonThemeData(
+              buttonColor: Theme.of(context).colorScheme.secondary,
+              textTheme: ButtonTextTheme.primary,
+            ),
             canvasColor: ColorsHelper.CANVAS_COLOR,
             focusColor: ColorsHelper.FOCUS_COLOR,
             fontFamily: 'ABeeZee',
           ),
-          home: HomeScreen(),
+          home: const HomeScreen(),
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          supportedLocales: [
-            const Locale('de', 'DE'),
+          supportedLocales: const [
+            Locale('de', 'DE'),
           ],
           onGenerateRoute: (settings) {
             final arguments = settings.arguments;
@@ -203,47 +211,58 @@ class OthApp extends StatelessWidget {
             }
           },
           routes: {
-            HomeScreen.routeName: (ctx) => HomeScreen(),
-            CalendarOverviewScreen.routeName: (ctx) => CalendarOverviewScreen(),
+            HomeScreen.routeName: (ctx) => const HomeScreen(),
+            CalendarOverviewScreen.routeName: (ctx) =>
+                const CalendarOverviewScreen(),
             BusConnectionOverviewScreen.routeName: (ctx) =>
-                BusConnectionOverviewScreen(),
-            CanteenOverviewScreen.routeName: (ctx) => CanteenOverviewScreen(),
-            FirstConfigScreen.routeName: (ctx) => FirstConfigScreen(),
-            CopyrightScreen.routeName: (ctx) => CopyrightScreen(),
-            DsgvoStatementScreen.routeName: (ctx) => DsgvoStatementScreen(),
-            AcknowledgementsScreen.routeName: (ctx) => AcknowledgementsScreen(),
-            NotificationsScreen.routeName: (ctx) => NotificationsScreen(),
-            FeedbackScreen.routeName: (ctx) => FeedbackScreen(),
-            SettingsScreen.routeName: (ctx) => SettingsScreen(),
-            RssFeedScreen.routeName: (ctx) => RssFeedScreen(),
-            FeedItemWebviewScreen.routeName: (ctx) => FeedItemWebviewScreen(),
+                const BusConnectionOverviewScreen(),
+            CanteenOverviewScreen.routeName: (ctx) =>
+                const CanteenOverviewScreen(),
+            FirstConfigScreen.routeName: (ctx) => const FirstConfigScreen(),
+            CopyrightScreen.routeName: (ctx) => const CopyrightScreen(),
+            DsgvoStatementScreen.routeName: (ctx) =>
+                const DsgvoStatementScreen(),
+            AcknowledgementsScreen.routeName: (ctx) =>
+                const AcknowledgementsScreen(),
+            NotificationsScreen.routeName: (ctx) => const NotificationsScreen(),
+            FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
+            SettingsScreen.routeName: (ctx) => const SettingsScreen(),
+            RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
+            FeedItemWebviewScreen.routeName: (ctx) =>
+                const FeedItemWebviewScreen(),
             RoomFinderOverviewScreen.routeName: (ctx) =>
-                RoomFinderOverviewScreen(),
+                const RoomFinderOverviewScreen(),
             RoomFinderDetailRoomsScreen.routeName: (ctx) =>
-                RoomFinderDetailRoomsScreen(),
-            JobMarketScreen.routeName: (ctx) => JobMarketScreen(),
+                const RoomFinderDetailRoomsScreen(),
+            JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
             JobMarketFavoritesScreen.routeName: (ctx) =>
-                JobMarketFavoritesScreen(),
-            JobItemDetailScreen.routeName: (ctx) => JobItemDetailScreen(),
-            ShowPdfFromUrlScreen.routeName: (ctx) => ShowPdfFromUrlScreen(),
-            ShowPdfFromDataScreen.routeName: (ctx) => ShowPdfFromDataScreen(),
-            TimetableScreen.routeName: (ctx) => TimetableScreen(),
-            SubjectsOverviewScreen.routeName: (ctx) => SubjectsOverviewScreen(),
-            AddSubjectScreen.routeName: (ctx) => AddSubjectScreen(),
+                const JobMarketFavoritesScreen(),
+            JobItemDetailScreen.routeName: (ctx) => const JobItemDetailScreen(),
+            ShowPdfFromUrlScreen.routeName: (ctx) =>
+                const ShowPdfFromUrlScreen(),
+            ShowPdfFromDataScreen.routeName: (ctx) =>
+                const ShowPdfFromDataScreen(),
+            TimetableScreen.routeName: (ctx) => const TimetableScreen(),
+            SubjectsOverviewScreen.routeName: (ctx) =>
+                const SubjectsOverviewScreen(),
+            AddSubjectScreen.routeName: (ctx) => const AddSubjectScreen(),
             TimetableOccurrenceScreen.routeName: (ctx) =>
-                TimetableOccurrenceScreen(),
-            InfoScreen.routeName: (ctx) => InfoScreen(),
-            UsefulLinksScreen.routeName: (ctx) => UsefulLinksScreen(),
-            ElectionOverviewScreen.routeName: (ctx) => ElectionOverviewScreen(),
+                const TimetableOccurrenceScreen(),
+            InfoScreen.routeName: (ctx) => const InfoScreen(),
+            UsefulLinksScreen.routeName: (ctx) => const UsefulLinksScreen(),
+            ElectionOverviewScreen.routeName: (ctx) =>
+                const ElectionOverviewScreen(),
             ElectionInformationScreen.routeName: (ctx) =>
-                ElectionInformationScreen(),
-            ShowElectionPdfScreen.routeName: (ctx) => ShowElectionPdfScreen(),
+                const ElectionInformationScreen(),
+            ShowElectionPdfScreen.routeName: (ctx) =>
+                const ShowElectionPdfScreen(),
             CandidateOverviewScreen.routeName: (ctx) =>
-                CandidateOverviewScreen(),
+                const CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) =>
-                CandidateFavoritesScreen(),
-            CandidateDetailScreen.routeName: (ctx) => CandidateDetailScreen(),
-            UrWalkingScreen.routeName: (ctx) => UrWalkingScreen()
+                const CandidateFavoritesScreen(),
+            CandidateDetailScreen.routeName: (ctx) =>
+                const CandidateDetailScreen(),
+            UrWalkingScreen.routeName: (ctx) => const UrWalkingScreen()
           },
         ),
       ),
@@ -253,6 +272,8 @@ class OthApp extends StatelessWidget {
 
 class HomeScreen extends StatefulWidget {
   static const routeName = "/home-screen";
+
+  const HomeScreen({Key key}) : super(key: key);
 
   @override
   _HomeScreenState createState() => _HomeScreenState();
@@ -283,7 +304,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           actions: [
             CupertinoDialogAction(
               isDefaultAction: true,
-              child: Text('Ok'),
+              child: const Text('Ok'),
               onPressed: () async {
                 Navigator.of(context, rootNavigator: true).pop();
                 goToScreenAfterNotification(receivedNotification.payload);
@@ -373,7 +394,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               androidAllowWhileIdle: true,
               payload: json.encode({"elections": null}));
         }
-        notificationTime = notificationTime.add(Duration(days: 1));
+        notificationTime = notificationTime.add(const Duration(days: 1));
       }
     } catch (error) {
       print("An error occurred while scheduling election notifications:" +
@@ -418,10 +439,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       height: containerHeight * 2,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(5),
-                        boxShadow: [
+                        boxShadow: const [
                           BoxShadow(
                             color: Colors.black26,
-                            offset: new Offset(0.0, 5.0),
+                            offset: Offset(0.0, 5.0),
                             blurRadius: 5.0,
                           ),
                         ],
@@ -432,9 +453,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           left: marginLeftRight, right: marginLeftRight),
                       child: Semantics(
                         child: MaterialButton(
-                          padding: EdgeInsets.all(0),
+                          padding: const EdgeInsets.all(0),
                           minWidth: double.infinity,
-                          color: Theme.of(context).accentColor,
+                          color: Theme.of(context).colorScheme.secondary,
                           onPressed: () => Navigator.of(context)
                               .pushNamed(ElectionOverviewScreen.routeName),
                           child: Column(
@@ -452,29 +473,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     ImageIcon(
-                                      AssetImage(
+                                      const AssetImage(
                                           "assets/icons/election/dropping-vote-in-box.png"),
                                       size: 30,
-                                      color: Theme.of(context).accentColor,
+                                      color: Theme.of(context).colorScheme.secondary,
                                     ),
                                     Text(heading,
                                         style: TextStyle(
                                             color:
-                                                Theme.of(context).accentColor,
+                                                Theme.of(context).colorScheme.secondary,
                                             fontSize: 18)),
                                     Icon(Icons.arrow_forward_ios,
-                                        color: Theme.of(context).accentColor,
+                                        color: Theme.of(context).colorScheme.secondary,
                                         size: 24)
                                   ],
                                 ),
                               ),
-                              Container(
+                              SizedBox(
                                 height: containerHeight,
                                 child: Center(
                                   child: Text(
                                     date,
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         fontSize: 16, color: Colors.black),
                                   ),
                                 ),
@@ -504,13 +525,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       future:
       Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
-        if (configResultSnapshot.connectionState == ConnectionState.done)
+        if (configResultSnapshot.connectionState == ConnectionState.done) {
           return !configResultSnapshot.data
-              ? FirstConfigScreen()
+              ? const FirstConfigScreen()
               : Scaffold(
             appBar: AppBar(
               centerTitle: true,
-              title: Text("OTH APP"),
+              title: const Text("OTH APP"),
               actions: <Widget>[
                 IconButton(
                   icon: const Icon(Icons.settings),
@@ -529,10 +550,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
               ],
             ),
-            body: RearrangeableFeaturePageview(_buildElectionButton())
-          );
-        else
-          return Scaffold();
+                  body: RearrangeableFeaturePageview(
+                      electionButton: _buildElectionButton()));
+        } else {
+          return const Scaffold();
+        }
       },
     );
   }

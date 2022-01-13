@@ -16,10 +16,10 @@ class BusConnectionPlanUninitialized extends BusConnectionPlanState {
 class BusConnectionPlanLoaded extends BusConnectionPlanState {
   final List<BusLine> busLine;
 
-  BusConnectionPlanLoaded(this.busLine);
+  const BusConnectionPlanLoaded(this.busLine);
 
   @override
-  String toString() => 'BusLineLoaded { Data: ${this.busLine.toString()}} ';
+  String toString() => 'BusLineLoaded { Data: ${busLine.toString()}} ';
 }
 
 class BusConnectionPlanLoading extends BusConnectionPlanState {

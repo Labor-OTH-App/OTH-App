@@ -1,16 +1,13 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
-import 'package:esys_flutter_share/esys_flutter_share.dart';
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
-import 'package:oth_app/models/pdf_data_screen_arguments.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 
 class ShowElectionPdfScreen extends StatelessWidget {
   static const routeName = "/show_election_pdf_screen";
+
+  const ShowElectionPdfScreen({Key key}) : super(key: key);
 
   Widget _buildPdfContent(
       BuildContext context, String pdfUrl, String errorMessage) {
@@ -22,23 +19,24 @@ class ShowElectionPdfScreen extends StatelessWidget {
             return PDFViewer(document: snapshot.data);
           } else {
             return Center(
-              child: Container(
+              child: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.75,
                 child: Text(
                   errorMessage,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 20),
+                  style: const TextStyle(fontSize: 20),
                 ),
               ),
             );
           }
         } else {
-          if (Platform.isAndroid)
+          if (Platform.isAndroid) {
             return Center(
                 child: CircularProgressIndicator(
                     backgroundColor: Theme.of(context).primaryColor));
-          else
-            return Center(child: CupertinoActivityIndicator());
+          } else {
+            return const Center(child: CupertinoActivityIndicator());
+          }
         }
       },
     );
@@ -50,7 +48,7 @@ class ShowElectionPdfScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("STUD. MITBESTIMMUNG"),
+        title: const Text("STUD. MITBESTIMMUNG"),
       ),
       body: _buildPdfContent(context, arguments.pdfUrl, arguments.errorMessage),
     );

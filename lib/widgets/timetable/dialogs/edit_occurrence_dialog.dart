@@ -8,7 +8,7 @@ class EditOccurrenceDialog extends StatelessWidget {
 
   static const BUTTON_HEIGHT = 48.0;
 
-  EditOccurrenceDialog({this.subject});
+  const EditOccurrenceDialog({Key key, this.subject}) : super(key: key);
 
   void _editOccurrence(BuildContext context) {
     Navigator.of(context).pop(true);
@@ -24,10 +24,10 @@ class EditOccurrenceDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text("Was willst du bearbeiten?"),
-      shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(8.0))),
-      content: Container(
+      title: const Text("Was willst du bearbeiten?"),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(8.0))),
+      content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -61,7 +61,7 @@ class EditOccurrenceDialog extends StatelessWidget {
               child: Center(
                   child: Text(
                 text,
-                style: TextStyle(color: Colors.white, fontSize: 16),
+                style: const TextStyle(color: Colors.white, fontSize: 16),
                 textAlign: TextAlign.center,
               )),
             ),

@@ -30,13 +30,13 @@ class BusConnectionRepository {
 
   Future<void> storeSelectedBusStartLocation(
       BusStartLocation busStartLocation) async {
-    if (_prefs == null) _prefs = await SharedPreferences.getInstance();
+    _prefs ??= await SharedPreferences.getInstance();
 
     _prefs.setInt(recentSelectedBusStartLocation, busStartLocation.id);
   }
 
   Future<BusStartLocation> getStoredBusStartLocation() async {
-    if (_prefs == null) _prefs = await SharedPreferences.getInstance();
+    _prefs ??= await SharedPreferences.getInstance();
 
     var busStartLocations = getBusStartLocations();
 
@@ -47,7 +47,8 @@ class BusConnectionRepository {
       return busStartLocations.firstWhere(
           (busStartLocation) => busStartLocation.id == storedBusStartLocationId,
           orElse: () => busStartLocations.first);
-    } else
+    } else {
       return busStartLocations.first;
+    }
   }
 }

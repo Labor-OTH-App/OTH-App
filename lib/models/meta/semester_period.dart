@@ -6,8 +6,8 @@ class SemesterPeriod {
   SemesterPeriod(this.name, this.start, this.end);
 
   SemesterPeriod.fromJson(Map<String, dynamic> data) {
-    this.name = data["name"];
-    this.start = DateTime.parse(data["start"]);
-    this.end = DateTime.parse(data["end"]);
+    name = data["name"];
+    start = DateTime.parse(data["start"]);
+    end = DateTime.parse(data["end"]);
   }
 }

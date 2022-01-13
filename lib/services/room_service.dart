@@ -3,7 +3,7 @@ import 'base_service.dart';
 import 'package:oth_app/config/api_config.dart';
 
 class RoomService {
-  BaseService _baseService = BaseService();
+  final BaseService _baseService = BaseService();
 
   Future<List<UniversityRoom>> getUniversityRooms() async {
     final res = await _baseService.get(APIConfig.ROOMS_PATH);

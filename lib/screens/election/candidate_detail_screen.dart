@@ -14,7 +14,7 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 class CandidateDetailScreen extends StatefulWidget {
   static const routeName = "/candidate_detail_screen";
 
-  CandidateDetailScreen();
+  const CandidateDetailScreen({Key key}): super(key: key);
 
   @override
   _CandidateDetailScreenState createState() {
@@ -31,14 +31,15 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
   Candidate _candidate;
   bool _isFavorite;
 
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     CandidateDetailScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
 
-    this._candidateFuture =
+    _candidateFuture =
         electionRepo.getCandidateById(arguments.candidateId);
-    this._isFavorite = arguments.isFavorite;
+    _isFavorite = arguments.isFavorite;
   }
 
   @override
@@ -64,7 +65,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                           Container(
                             width: 80,
                             height: 80,
-                            margin: EdgeInsets.fromLTRB(8.0, 13.0, 4.0, 2.0),
+                            margin: const EdgeInsets.fromLTRB(8.0, 13.0, 4.0, 2.0),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               image: DecorationImage(
@@ -89,21 +90,21 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                   _candidate.firstName +
                                       " " +
                                       _candidate.lastName,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       fontSize: 16, color: Colors.black)),
                               Text(_candidate.course,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       fontSize: 15, color: Colors.black54)),
                               Text("Semester " + _candidate.term.toString(),
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       fontSize: 15, color: Colors.black54)),
-                              Text(""),
+                              const Text(""),
                               Text(
                                   (_candidate.motto != null &&
                                           _candidate.motto != "")
                                       ? "\"" + _candidate.motto + "\""
                                       : "",
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       fontSize: 17, color: Colors.black54)),
                             ],
                           ),
@@ -127,7 +128,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                       ),
                     ],
                   ),
-                  Divider(
+                  const Divider(
                       color: Colors.grey,
                       thickness: 2,
                       indent: 5,
@@ -135,23 +136,23 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                   Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(""),
-                        Text("  Wahlziele: \n",
+                        const Text(""),
+                        const Text("  Wahlziele: \n",
                             style:
                                 TextStyle(fontSize: 15, color: Colors.black)),
                         ListView.builder(
                             shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
+                            physics: const NeverScrollableScrollPhysics(),
                             itemCount: _candidate.goals != null
                                 ? _candidate.goals.length
                                 : 0,
                             itemBuilder: (BuildContext context, int index) =>
                                 Padding(
-                                  padding: EdgeInsets.only(left: 16),
+                                  padding: const EdgeInsets.only(left: 16),
                                   child: Text(
                                       "\u2022 " +
                                           _candidate.goals[index].toString(),
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           fontSize: 15, color: Colors.black)),
                                 )),
                       ])
@@ -167,19 +168,19 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
     return Scaffold(
       appBar: _appBarView(),
       body: SingleChildScrollView(
-        physics: ScrollPhysics(),
+        physics: const ScrollPhysics(),
         child: FutureBuilder(
-          future: this._candidateFuture,
+          future: _candidateFuture,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.done) {
               if (!snapshot.hasError && snapshot.hasData) {
                 _candidate = snapshot.data;
                 return _buildContent();
-              } else
+              } else {
                 return Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
+                    children: const [
                       Text(
                         "Ups, es ist ein Fehler beim Laden der Kandidat:innen aufgetreten. Bitte versuche es später erneut.",
                         textAlign: TextAlign.center,
@@ -190,6 +191,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                     ],
                   ),
                 );
+              }
             } else {
               return LoadingIndicator(context).get();
             }
@@ -200,8 +202,8 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("KANDIDAT:INNEN"),
+        title: const Text("KANDIDAT:INNEN"),
         centerTitle: true,
-        actions: <Widget>[],
+        actions: const <Widget>[],
       );
 }

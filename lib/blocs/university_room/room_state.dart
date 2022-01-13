@@ -15,7 +15,7 @@ class RoomLoading extends RoomState {}
 class RoomLoaded extends RoomState {
   final List<UniversityRoom> rooms;
 
-  RoomLoaded(this.rooms);
+  const RoomLoaded(this.rooms);
 
   @override
   List<Object> get props => [rooms];

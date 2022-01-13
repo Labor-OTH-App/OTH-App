@@ -12,5 +12,5 @@ class InitFeatureButtonOrder extends FeatureButtonOrderEvent {}
 
 class UpdateFeatureButtonOrder extends FeatureButtonOrderEvent {
   final List<String> featureStrings;
-  UpdateFeatureButtonOrder(this.featureStrings);
+  const UpdateFeatureButtonOrder(this.featureStrings);
 }

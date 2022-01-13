@@ -123,7 +123,9 @@ class CanteenHelper {
 
     if (ingredientLabels.isNotEmpty) {
       return "(" + ingredientLabels.join(",") + ")";
-    } else return "";
+    } else {
+      return "";
+    }
   }
 
   static String formatFoodPrice(double studentPrice) {
@@ -146,20 +148,20 @@ class CanteenHelper {
     if (currentDate.weekday != DateTime.sunday) {
       dateList.add(currentDate);
     }
-    currentDate = currentDate.add(Duration(days: 1));
+    currentDate = currentDate.add(const Duration(days: 1));
 
     // Add days of current week
     while (currentDate.weekday != DateTime.monday) {
       if (currentDate.weekday != DateTime.sunday) {
         dateList.add(currentDate);
       }
-      currentDate = currentDate.add(Duration(days: 1));
+      currentDate = currentDate.add(const Duration(days: 1));
     }
 
     // Add days of next week
     while (currentDate.weekday != DateTime.sunday) {
       dateList.add(currentDate);
-      currentDate = currentDate.add(Duration(days: 1));
+      currentDate = currentDate.add(const Duration(days: 1));
     }
 
     return dateList;
@@ -169,9 +171,10 @@ class CanteenHelper {
     var now = DateTime.now();
     var today = DateTime(now.year, now.month, now.day);
 
-    if (today.weekday == DateTime.sunday)
-      return now.add(Duration(days: 1));
-    else
+    if (today.weekday == DateTime.sunday) {
+      return now.add(const Duration(days: 1));
+    } else {
       return today;
+    }
   }
 }

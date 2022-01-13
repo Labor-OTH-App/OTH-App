@@ -9,6 +9,8 @@ import 'package:oth_app/models/pdf_data_screen_arguments.dart';
 class ShowPdfFromDataScreen extends StatelessWidget {
   static const routeName = "/show_pdf_from_data_screen";
 
+  const ShowPdfFromDataScreen({Key key}) : super(key: key);
+
   void _sharePdf(String pdfUrl) async {
     var url = Uri.parse(pdfUrl);
     var request = await HttpClient().getUrl(url);
@@ -26,10 +28,10 @@ class ShowPdfFromDataScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text("Detail PDF"),
+        title: const Text("Detail PDF"),
         actions: [
           IconButton(
-            icon: Icon(Icons.share),
+            icon: const Icon(Icons.share),
             onPressed: () => _sharePdf(arguments.pdfUrl),
           )
         ],

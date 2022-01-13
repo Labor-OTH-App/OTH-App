@@ -16,7 +16,7 @@ class CalendarLoaded extends CalendarState {
   final List<Event> _events;
   final List<String> _filters;
 
-  CalendarLoaded(this._events, this._filters);
+  const CalendarLoaded(this._events, this._filters);
 
   List<Event> get events => _events;
 

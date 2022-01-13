@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 
 abstract class JobMarketState extends Equatable {
   const JobMarketState();
@@ -17,9 +17,9 @@ class JobMarketLoaded extends JobMarketState {
   final List<JobItem> jobItems;
   final List<JobItem> favoriteJobItems;
 
-  final newItemCount;
+  final int newItemCount;
 
-  JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.newItemCount);
+  const JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.newItemCount);
 
   @override
   String toString() =>

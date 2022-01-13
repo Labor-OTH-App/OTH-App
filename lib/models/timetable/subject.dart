@@ -20,13 +20,13 @@ class Subject {
       this.occurrences});
 
   Subject.fromJson(Map<String, dynamic> data) {
-    this.id = data["id"];
-    this.name = data["name"];
-    this.shortName = data["shortName"];
-    this.professor = data["professor"];
-    this.color = Color(data["color"]);
-    this.generalNote = data["generalNote"] ?? "";
-    this.occurrences = data["occurrences"]
+    id = data["id"];
+    name = data["name"];
+    shortName = data["shortName"];
+    professor = data["professor"];
+    color = Color(data["color"]);
+    generalNote = data["generalNote"] ?? "";
+    occurrences = data["occurrences"]
         .map<Occurrence>((occurrence) => Occurrence.fromJson(occurrence))
         .toList();
   }

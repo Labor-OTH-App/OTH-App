@@ -13,12 +13,14 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
+  const FacultyFilterDialog({Key key}) : super(key: key);
+
   @override
   _FacultyFilterDialogState createState() => _FacultyFilterDialogState();
 }
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
-  List<Faculty> _faculties = [];
+  final List<Faculty> _faculties = [];
   List<Feed> _additionalFeeds = [];
 
   @override
@@ -83,7 +85,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () async {
-            if (_faculties.length > 0) {
+            if (_faculties.isNotEmpty) {
               await FacultyStore.instance
                   .update(_faculties, saveFeedSelection: false);
               List<Feed> feeds = [];
@@ -119,8 +121,8 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   }
 
   Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Text(
           "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
           textAlign: TextAlign.center),
@@ -132,7 +134,8 @@ class FacultyList extends StatefulWidget {
   final List<Faculty> faculties;
   final List<Feed> additionalFeeds;
 
-  FacultyList({@required this.faculties, this.additionalFeeds});
+  const FacultyList({Key key, @required this.faculties, this.additionalFeeds})
+      : super(key: key);
 
   @override
   _FacultyListState createState() => _FacultyListState();
@@ -174,7 +177,7 @@ class _FacultyListState extends State<FacultyList> {
   @override
   Widget build(BuildContext context) {
     List<Feed> additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
-    return Container(
+    return SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         height: MediaQuery.of(context).size.height * 0.9,
         child: Scrollbar(
@@ -209,9 +212,7 @@ class _FacultyListState extends State<FacultyList> {
                 );
               } else if (![""].contains(_faculties[index - 1].identifier)) {
                 return CheckboxListTile(
-                  activeColor: _faculties[index - 1].color != null
-                      ? _faculties[index - 1].color
-                      : Theme.of(context).primaryColor,
+                  activeColor: _faculties[index - 1].color ?? Theme.of(context).primaryColor,
                   value: _faculties[index - 1].selectedInFeed,
                   onChanged: (changedValue) async {
                     setState(() {

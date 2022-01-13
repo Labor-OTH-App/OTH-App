@@ -28,7 +28,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
       yield LectureLoading();
       try {
         List<Lecture> lectures = await _lectureStore.getAll();
-        if (lectures.length > 0) yield LectureLoaded(lectures);
+        if (lectures.isNotEmpty) yield LectureLoaded(lectures);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
@@ -37,12 +37,13 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<Lecture> lectures = [];
         for (Faculty f in faculties) {
-          if (f.selectedInFeed)
+          if (f.selectedInFeed) {
             lectures.addAll(
                 await _lectureService.getLecturesOfFaculty(f.identifier));
+          }
         }
         await _lectureStore.update(lectures);
-        if (lectures.length > 0) {
+        if (lectures.isNotEmpty) {
           yield LectureLoading();
           yield LectureLoaded(lectures);
         }
@@ -55,12 +56,13 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<Lecture> lectures = [];
         for (Faculty f in faculties) {
-          if (f.selectedInFeed)
+          if (f.selectedInFeed) {
             lectures.addAll(
                 await _lectureService.getLecturesOfFaculty(f.identifier));
+          }
         }
         await _lectureStore.update(lectures);
-        if (lectures.length > 0) {
+        if (lectures.isNotEmpty) {
           yield LectureLoading();
           yield LectureLoaded(lectures);
         }

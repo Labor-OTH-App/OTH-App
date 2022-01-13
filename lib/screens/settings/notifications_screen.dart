@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 class NotificationsScreen extends StatefulWidget {
   static const routeName = "/notifications-screen";
 
+  const NotificationsScreen({Key key}) : super(key: key);
+
   @override
   NotificationsState createState() => NotificationsState();
 }
@@ -30,7 +32,7 @@ class NotificationsState extends State {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Benachrichtigungen"),
+        title: const Text("Benachrichtigungen"),
       ),
       body: Center(
         child: Padding(
@@ -41,7 +43,7 @@ class NotificationsState extends State {
               Consumer<Config>(
                   builder: (ctx, config, _) => CheckboxListTile(
                         controlAffinity: ListTileControlAffinity.leading,
-                        title: Text('Neuigkeiten'),
+                        title: const Text('Neuigkeiten'),
                         value: config.isNotificationNews(),
                         activeColor: Colors.grey,
                         checkColor: Colors.white,
@@ -53,7 +55,7 @@ class NotificationsState extends State {
               Consumer<Config>(
                   builder: (ctx, config, _) => CheckboxListTile(
                         controlAffinity: ListTileControlAffinity.leading,
-                        title: Text('Jobbörse'),
+                        title: const Text('Jobbörse'),
                         value: config.isNotificationJobs(),
                         activeColor: Colors.grey,
                         checkColor: Colors.white,

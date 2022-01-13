@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class FeatureButtonOrderBloc extends Bloc<FeatureButtonOrderEvent, FeatureButtonOrderState> {
 
-  FeatureButtonOrderBloc() {}
+  FeatureButtonOrderBloc();
 
   List<String> featureStrings;
 

@@ -49,24 +49,24 @@ class JobItemDetails {
       this.contactEmail);
 
   JobItemDetails.fromJson(Map<String, dynamic> data) {
-    this.id = data["id"];
-    this.title = data["title"];
-    this.text = data["text"];
-    this.logo = data["logo"];
-    this.company = data["company"];
-    this.industries = data["industries"].toList().cast<int>();
-    this.url = data["url"];
-    this.websiteUrl = data["websiteUrl"];
-    this.creationDate = DateTime.parse(data["creationDate"]);
-    this.expiryDate = DateTime.parse(data["expiryDate"]);
-    this.faculties = data["faculties"].toList().cast<String>();
-    this.lat = data["lat"];
-    this.lng = data["lng"];
-    this.country = data["country"];
-    this.contactTitle = data["contactTitle"];
-    this.contactForename = data["contactForname"];
-    this.contactSurname = data["contactSurname"];
-    this.contactEmail = data["contactEmail"];
+    id = data["id"];
+    title = data["title"];
+    text = data["text"];
+    logo = data["logo"];
+    company = data["company"];
+    industries = data["industries"].toList().cast<int>();
+    url = data["url"];
+    websiteUrl = data["websiteUrl"];
+    creationDate = DateTime.parse(data["creationDate"]);
+    expiryDate = DateTime.parse(data["expiryDate"]);
+    faculties = data["faculties"].toList().cast<String>();
+    lat = data["lat"];
+    lng = data["lng"];
+    country = data["country"];
+    contactTitle = data["contactTitle"];
+    contactForename = data["contactForname"];
+    contactSurname = data["contactSurname"];
+    contactEmail = data["contactEmail"];
   }
 
   Map<String, dynamic> toMap() => {

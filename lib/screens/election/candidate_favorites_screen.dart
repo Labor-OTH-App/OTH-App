@@ -12,6 +12,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 class CandidateFavoritesScreen extends StatefulWidget {
   static const routeName = "/candidate_favorites_screen";
 
+  const CandidateFavoritesScreen({Key key}) : super(key: key);
+
   @override
   _CandidateFavoritesScreenState createState() {
     return _CandidateFavoritesScreenState();
@@ -33,12 +35,12 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
     //_refresh();
     return Scaffold(
       appBar: _appBarView(),
-      body: new GestureDetector(
+      body: GestureDetector(
         onTap: () {
-          FocusScope.of(context).requestFocus(new FocusNode());
+          FocusScope.of(context).requestFocus(FocusNode());
         },
         child: SingleChildScrollView(
-          child: Container(
+          child: SizedBox(
             // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
             height: MediaQuery.of(context).size.height -
                 AppBar().preferredSize.height -
@@ -58,7 +60,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("KANDIDAT:INNEN"),
+        title: const Text("KANDIDAT:INNEN"),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -90,7 +92,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       return _getLoadingContent();
     }
     if (state is CandidateLoaded) {
-      if (state.candidates.length == 0) {
+      if (state.candidates.isEmpty) {
         return _getNoContent();
       }
       return _getLoadedContent(state.favoriteCandidates);
@@ -99,8 +101,8 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   }
 
   Widget _getNoContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Text(
         "Keine Kandidat:innen zu Favoriten hinzugefügt.",
         textAlign: TextAlign.center,
@@ -113,7 +115,9 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       shrinkWrap: true,
       itemCount: favoriteCandidates.length,
       itemBuilder: (BuildContext context, int index) => CandidateWidget(
-          candidate: favoriteCandidates[index], showDeleteDialog: true),
+          candidate: favoriteCandidates[index],
+          isFavorite: favoriteCandidates[index].isFavorite,
+          showDeleteDialog: true),
     );
   }
 
@@ -124,8 +128,8 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   }
 
   Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Text(
           "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
           textAlign: TextAlign.center),
@@ -138,7 +142,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       barrierDismissible: false, // user must tap button for close dialog!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Favoriten löschen?'),
+          title: const Text('Favoriten löschen?'),
           content: const Text('Sollen alle Favoriten gelöscht werden?'),
           actions: [
             TextButton(

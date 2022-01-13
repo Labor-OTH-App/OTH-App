@@ -9,24 +9,24 @@ import 'package:package_info/package_info.dart';
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
 
+  const InfoScreen({Key key}) : super(key: key);
+
   Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor,
       Function onPressed) {
-    return Container(
-      child: Semantics(
-        label: title,
-        child: Card(
-          elevation: 4,
-          child: MaterialButton(
-            minWidth: double.infinity,
-            height: 48,
-            onPressed: onPressed,
-            color: backgroundColor,
-            textColor: textColor,
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20),
-            ),
+    return Semantics(
+      label: title,
+      child: Card(
+        elevation: 4,
+        child: MaterialButton(
+          minWidth: double.infinity,
+          height: 48,
+          onPressed: onPressed,
+          color: backgroundColor,
+          textColor: textColor,
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 20),
           ),
         ),
       ),
@@ -36,7 +36,7 @@ class InfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var boxColor = Theme.of(context).primaryColor;
-    var textColor = Theme.of(context).accentColor;
+    var textColor = Theme.of(context).colorScheme.secondary;
 
     Future<String> getVersionNumber() async {
       PackageInfo packageInfo = await PackageInfo.fromPlatform();
@@ -45,16 +45,16 @@ class InfoScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Infos"),
+        title: const Text("Infos"),
       ),
       body: Center(
-        child: Container(
+        child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.85,
           width: MediaQuery.of(context).size.width * 0.9,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
@@ -63,7 +63,7 @@ class InfoScreen extends StatelessWidget {
                   boxColor,
                   () => Navigator.of(context)
                       .pushNamed(CopyrightScreen.routeName)),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
@@ -72,7 +72,7 @@ class InfoScreen extends StatelessWidget {
                   boxColor,
                   () => Navigator.of(context)
                       .pushNamed(DsgvoStatementScreen.routeName)),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
@@ -82,7 +82,7 @@ class InfoScreen extends StatelessWidget {
                   () => Navigator.of(context)
                       .pushNamed(AcknowledgementsScreen.routeName)),
               //SizedBox(height: 10,),
-              Divider(
+              const Divider(
                   color: Colors.black54,
                   thickness: 4,
                   indent: 20,
@@ -107,7 +107,7 @@ class InfoScreen extends StatelessWidget {
                             ? 'Version ${snapshot.data}'
                             : "Loading ...",
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           color: Colors.black38,
                         ),

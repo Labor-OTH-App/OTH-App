@@ -1,31 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
-import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
-import 'package:provider/provider.dart';
 
 class SettingsScreen extends StatelessWidget {
   static const routeName = "/settings-screen";
 
+  const SettingsScreen({Key key}) : super(key: key);
+
   Widget _buildSettingsEntry(String title, Color textColor,
       Color backgroundColor, Function onPressed) {
-    return Container(
-      child: Semantics(
-        label: title,
-        child: Card(
-          elevation: 4,
-          child: MaterialButton(
-            minWidth: double.infinity,
-            height: 48,
-            onPressed: onPressed,
-            color: backgroundColor,
-            textColor: textColor,
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20),
-            ),
+    return Semantics(
+      label: title,
+      child: Card(
+        elevation: 4,
+        child: MaterialButton(
+          minWidth: double.infinity,
+          height: 48,
+          onPressed: onPressed,
+          color: backgroundColor,
+          textColor: textColor,
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 20),
           ),
         ),
       ),
@@ -35,20 +32,20 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var boxColor = Theme.of(context).primaryColor;
-    var textColor = Theme.of(context).accentColor;
+    var textColor = Theme.of(context).colorScheme.secondary;
 
     return Scaffold(
         appBar: AppBar(
-          title: Text("Einstellungen"),
+          title: const Text("Einstellungen"),
         ),
         body: Center(
-          child: Container(
+          child: SizedBox(
             height: MediaQuery.of(context).size.height * 0.85,
             width: MediaQuery.of(context).size.width * 0.9,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                SizedBox(
+                const SizedBox(
                   height: 5,
                 ),
                 _buildSettingsEntry(
@@ -58,9 +55,9 @@ class SettingsScreen extends StatelessWidget {
                     () => showDialog(
                         context: context,
                         builder: (context) {
-                          return FacultySelectionDialog();
+                          return const FacultySelectionDialog();
                         })),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 _buildSettingsEntry(
