@@ -232,7 +232,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         context: context,
         builder: (BuildContext context) {
           if (selectedImages.length <= iImg) {
-            return AlertDialog(title: Text("Hier noch kein Bild hochgeladen!"),
+            return AlertDialog(title: const Text("Hier noch kein Bild hochgeladen!"),
                 //content: Text(message),
                 actions: <Widget>[
                   TextButton(

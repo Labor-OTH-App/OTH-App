@@ -115,12 +115,12 @@ class EventTile extends StatelessWidget {
           .fromJson(jsonDecode(r.first.payload)["event"])
           .startTime == event.startTime) {
         return Container(
-          padding: EdgeInsets.all(3),
-          decoration: BoxDecoration(
+          padding: const EdgeInsets.all(3),
+          decoration: const BoxDecoration(
               shape: BoxShape.circle,
               //borderRadius: BorderRadius.circular(10),
               color: Colors.deepOrange),
-          constraints: BoxConstraints(
+          constraints: const BoxConstraints(
             minWidth: 13,
             minHeight: 13,
           ),

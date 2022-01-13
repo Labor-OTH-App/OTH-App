@@ -317,7 +317,7 @@ class _CalendarState extends State<Calendar> {
   }
 
   Widget _buildNotificationIcon(int day, Color color, bool border) {
-    Widget bd = Positioned();
+    Widget bd = const Positioned();
     bool check = false;
     for (var element in notificationDate) {
       if (element.month == _getMonthNumber(_selectedMonth) &&
