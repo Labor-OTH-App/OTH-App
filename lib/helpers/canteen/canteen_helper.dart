@@ -1,25 +1,80 @@
 import 'package:intl/intl.dart';
 
 class CanteenHelper {
-  static const nonAllergens = [
-    "Geflügel",
-    "Schweinefleisch",
-    "Rindfleisch",
-    "Lamm",
-    "Wild",
-    "Fisch",
-    "Alkohol",
-    "Mensa Vital",
-    "Aktionsgericht",
-    "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
-    "vegetarisch",
-    "vegan",
-  ];
+  static const nonAllergens = {
+    "Schweinefleisch": "Schwein",
+    "Rindfleisch": "Rind",
+    "Geflügel": "Geflügel",
+    "Lamm": "Lamm",
+    "Wild": "Wild",
+    "Fisch": "Meerestier",
+    "Alkohol": "Alkohol",
+    "Mensa Vital": "Mensa Vital",
+    "Aktionsgericht": "Aktionsgericht",
+    "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen":
+        "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
+    "vegetarisch": "Vegetarisch",
+    "vegan": "Vegan",
+  };
+
+  static const labelingIngredients = {
+    "mit Farbstoff": "1",
+    "mit Konservierungsstoff": "2",
+    "mit Antioxidationsmittel": "3",
+    "mit Geschmacksverstärker": "4",
+    "geschwefelt": "5",
+    "geschwärzt": "6",
+    "gewachst": "7",
+    "mit Phosphat": "8",
+    "mit Süssungsmittel Saccharin": "9",
+    "mit Süssungsmittel Aspartam, enth. Phenylalaninquelle": "10",
+    "mit Süssungsmittel Cyclamat": "11",
+    "mit Süssungsmittel Acesulfam": "12",
+    "chininhaltig": "13",
+    "coffeinhaltig": "14",
+    "gentechnisch verändert": "15",
+    "enthält Sulfite": "16",
+    "enthält Phenylalanin": "17"
+  };
+
+  static const labelingAllergens = {
+    "Gluten": "A",
+    "Weizen": "AA",
+    "Roggen": "AB",
+    "Gerste": "AC",
+    "Hafer": "AD",
+    "Dinkel": "AE",
+    "Kamut": "AF",
+    "Krebstiere": "B",
+    "Eier": "C",
+    "Fisch": "D",
+    "Erdnüsse": "E",
+    "Soja": "F",
+    "Milch und Milchprodukte": "G",
+    "Schalenfrüchte": "H",
+    "Mandel": "HA",
+    "Haselnuss": "HB",
+    "Walnuss": "HC",
+    "Cashew": "HD",
+    "Pecannuss": "HE",
+    "Paranuss": "HF",
+    "Pistazie": "HG",
+    "Macadamianuss": "HH",
+    "Queenslandnuss": "HI",
+    "Sellerie": "I",
+    "Senf": "J",
+    "Sesamsamen": "K",
+    "Schwefeldioxid und Sulfite": "L",
+    "Lupinen": "M",
+    "Weichtiere": "N",
+    "Nitrat": "O",
+    "Nitritpökelsalz": "P"
+  };
 
   static final dateFormat = DateFormat.EEEE("de").add_MMMd();
 
   // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
-  static bool isAllergen(String allergen) => !nonAllergens.contains(allergen);
+  static bool isAllergen(String allergen) => !nonAllergens.containsKey(allergen);
 
   static String getIconPathFor(String name) {
     switch (name) {
@@ -55,17 +110,20 @@ class CanteenHelper {
     }
   }
 
-  static String formatAllergens(Set<String> allergens) {
-    var formattedAllergens = "";
-    for (var allergen in allergens) {
-      if (isAllergen(allergen)) {
-        if (formattedAllergens.isNotEmpty) {
-          formattedAllergens = formattedAllergens + ", ";
-        }
-        formattedAllergens = formattedAllergens + allergen;
+  static String formatIngredients(List<String> ingredients) {
+    var  ingredientLabels = Set<String>();
+    for (var ingredient in ingredients) {
+      String ingredientLabel =
+          labelingIngredients[ingredient] ?? labelingAllergens[ingredient];
+      if (ingredientLabel != null) {
+        ingredientLabels.add(ingredientLabel);
       }
     }
-    return formattedAllergens;
+    ingredientLabels.toList().sort(); // sort alphabetically
+
+    if (ingredientLabels.isNotEmpty) {
+      return "(" + ingredientLabels.join(",") + ")";
+    } else return "";
   }
 
   static String formatFoodPrice(double studentPrice) {
