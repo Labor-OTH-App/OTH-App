@@ -4,7 +4,6 @@ import 'dart:typed_data';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:oth_app/main.dart';
 import 'dart:convert';
 import 'package:oth_app/config/api_config.dart';
 import 'package:http/http.dart' as http;

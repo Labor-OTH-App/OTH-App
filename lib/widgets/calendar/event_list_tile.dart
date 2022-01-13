@@ -6,7 +6,6 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
-import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
