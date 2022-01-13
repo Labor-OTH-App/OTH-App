@@ -459,8 +459,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Future<bool> _onWillPop() async {
-    Navigator.pushNamed(
-        context, HomeScreen.routeName);
+    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   @override
