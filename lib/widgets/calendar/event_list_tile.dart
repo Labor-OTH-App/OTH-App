@@ -16,9 +16,9 @@ class EventTile extends StatelessWidget {
   final Color color;
   final bool roundedCorners;
   final double _listTileHeight = 68.0;
-  List<PendingNotificationRequest> activeNotifications;
+  final List<PendingNotificationRequest> activeNotifications;
 
-  EventTile(
+  const EventTile(
       {Key key, this.event, this.color, this.roundedCorners, this.activeNotifications})
       : super(key: key);
 
