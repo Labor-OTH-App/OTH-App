@@ -249,11 +249,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   )
                 ]);
           } else {
-            return PhotoView(
+            return GestureDetector(onTap: () {
+              Navigator.of(context, rootNavigator: true).pop();
+            },
+                child: PhotoView(
               imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
               minScale: PhotoViewComputedScale.contained,
               maxScale: 5.0,
-            );
+                ));
           }
         });
   }
