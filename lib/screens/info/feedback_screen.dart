@@ -1,11 +1,14 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:oth_app/main.dart';
 import 'dart:convert';
 import 'package:oth_app/config/api_config.dart';
 import 'package:http/http.dart' as http;
+import 'package:photo_view/photo_view.dart';
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -115,27 +118,27 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         padding: const EdgeInsets.only(left: 8.0, right: 8.0),
         child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
-          value: _selectedCat,
-          hint: Text(
-            "Bereich",
-            style: TextStyle(
-              fontSize: 15.0,
-              color: _catMissing ? Colors.red : Colors.grey,
-            ),
-            overflow: TextOverflow.ellipsis,
-          ),
-          onChanged: (String newCat) {
-            setState(() {
-              _selectedCat = newCat;
-            });
-          },
-          items: categoryTypes.map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value),
-            );
-          }).toList(),
-        )),
+              value: _selectedCat,
+              hint: Text(
+                "Bereich",
+                style: TextStyle(
+                  fontSize: 15.0,
+                  color: _catMissing ? Colors.red : Colors.grey,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+              onChanged: (String newCat) {
+                setState(() {
+                  _selectedCat = newCat;
+                });
+              },
+              items: categoryTypes.map((String value) {
+                return DropdownMenuItem<String>(
+                  value: value,
+                  child: Text(value),
+                );
+              }).toList(),
+            )),
       ),
     );
   }
@@ -169,8 +172,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     );
   }
 
-  Widget _largeTextFieldWidget(
-      String hintText, TextEditingController controller) {
+  Widget _largeTextFieldWidget(String hintText,
+      TextEditingController controller) {
     return SizedBox(
       height: 150,
       child: TextField(
@@ -212,16 +215,49 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     );
   }
 
-  Widget _buildSelectedImageButton(
-      {@required ImageProvider img, @required int iImg}) {
+  Widget _buildSelectedImageButton({@required ImageProvider img, @required int iImg}) {
     return GestureDetector(
-      onTap: null,
       onLongPress: () => [_showImageDeleteDialog(context, iImg)],
+      onTap: () => [_showImage(context, img, iImg)],
       child: SizedBox(
           width: 48,
           height: 48,
           child: CircleAvatar(radius: 48, backgroundImage: img)),
     );
+  }
+
+  Widget _showImage(BuildContext context, ImageProvider imageProvider,
+      int iImg) {
+    showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          if (selectedImages.length <= iImg) {
+            return AlertDialog(title: Text("Hier noch kein Bild hochgeladen!"),
+                //content: Text(message),
+                actions: <Widget>[
+                  TextButton(
+                    child: Text(
+                      'Ok',
+                      style: TextStyle(color: Theme
+                          .of(context)
+                          .primaryColor),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                    },
+                  )
+                ]);
+          } else {
+            return GestureDetector(onTap: () {
+              Navigator.of(context, rootNavigator: true).pop();
+            },
+                child: PhotoView(
+              imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
+              minScale: PhotoViewComputedScale.contained,
+              maxScale: 5.0,
+                ));
+          }
+        });
   }
 
   Widget _buildSendButton({@required String text, @required Function onTap}) {
@@ -246,7 +282,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
       PickedFile img =
-          await ImagePicker().getImage(source: ImageSource.gallery);
+      await ImagePicker().getImage(source: ImageSource.gallery);
       if (img != null) {
         selectedImages.add(await img.readAsBytes());
         setState(() {});
@@ -341,7 +377,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
-                  Navigator.of(context, rootNavigator: true).pop();
+                  Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
             ],
@@ -362,16 +398,27 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     }
     try {
       Map<String, dynamic> payload = {};
+      Map<String, dynamic> ai = {};
 
       payload["category"] = _selectedCat;
       payload["message"] = _messageController.text;
+
+      if (Platform.isAndroid) {
+        ai["OS"] = "Android";
+        payload["additionalInfo"] = ai;
+      }
+      else if (Platform.isIOS) {
+        ai["OS"] = "iOS";
+        payload["additionalInfo"] = ai;
+      };
+
       if (_contactAddressController.text.isNotEmpty) {
         payload["contactAddress"] = _contactAddressController.text;
       }
 
       if (selectedImages.isNotEmpty) {
         var imgArray =
-            List.filled(selectedImages.length, "", growable: false);
+          List.filled(selectedImages.length, "", growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
           imgArray[iImg] = "data:image/png;base64," +
               base64Encode(selectedImages.elementAt(iImg));
@@ -381,11 +428,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
       const apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
       final response =
-          await http.Client().post(apiUrl + APIConfig.FEEDBACK_PATH,
-              headers: <String, String>{
-                'Content-Type': 'application/json',
-              },
-              body: json.encode(payload));
+      await http.Client().post(apiUrl + APIConfig.FEEDBACK_PATH,
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+          },
+          body: json.encode(payload));
       if (response.statusCode >= 200 && response.statusCode <= 299) {
         //success - do nothing
       } else {

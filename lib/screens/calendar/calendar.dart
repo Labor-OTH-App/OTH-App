@@ -1,4 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
+import 'package:oth_app/models/calendar/event.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -38,9 +43,13 @@ class _CalendarState extends State<Calendar> {
   String _selectedMonth;
   DateTime _selectedDate;
   CalendarController _calendarController;
+  List<PendingNotificationRequest> activeNotifications;
+  List<DateTime> notificationDate;
 
   @override
   void initState() {
+    notificationDate = [];
+    _getNotificationDates();
     super.initState();
     _calendarController = CalendarController();
     DateTime now = DateTime.now();
@@ -109,19 +118,19 @@ class _CalendarState extends State<Calendar> {
         // get new date depending on the direction
         DateTime newDate = arrow == Icons.arrow_back_ios
             ? DateTime(
-                _selectedDate.month == 1
-                    ? _selectedDate.year - 1
-                    : _selectedDate.year,
-                _selectedDate.month == 1 ? 12 : _selectedDate.month - 1,
-                1,
-                12)
+            _selectedDate.month == 1
+                ? _selectedDate.year - 1
+                : _selectedDate.year,
+            _selectedDate.month == 1 ? 12 : _selectedDate.month - 1,
+            1,
+            12)
             : DateTime(
-                _selectedDate.month == 12
-                    ? _selectedDate.year + 1
-                    : _selectedDate.year,
-                _selectedDate.month == 12 ? 1 : _selectedDate.month + 1,
-                1,
-                12);
+            _selectedDate.month == 12
+                ? _selectedDate.year + 1
+                : _selectedDate.year,
+            _selectedDate.month == 12 ? 1 : _selectedDate.month + 1,
+            1,
+            12);
 
         _calendarController.setSelectedDay(newDate);
         widget.selectedDateCallback(newDate);
@@ -172,8 +181,7 @@ class _CalendarState extends State<Calendar> {
     );
   }
 
-  void _handleHorizontalSwipeInCalendar(
-      DateTime first, DateTime last, CalendarFormat format) {
+  void _handleHorizontalSwipeInCalendar(DateTime first, DateTime last, CalendarFormat format) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
     widget.selectedDateCallback(_selectedDate);
     // update selected day of calendar to the first of the month
@@ -186,38 +194,42 @@ class _CalendarState extends State<Calendar> {
     widget.scrollToOffset(0.0);
   }
 
-  Widget _buildCalendarWeekdayText(
-      BuildContext context, String day, Color color) {
+  Widget _buildCalendarWeekdayText(BuildContext context, String day, Color color) {
     return Center(
         child: Text(
-      day,
-      style: TextStyle(color: color, fontWeight: FontWeight.w500),
-    ));
+          day,
+          style: TextStyle(color: color, fontWeight: FontWeight.w500),
+        ));
   }
 
   Widget _buildCalendarDayCircle(int day, Color color, bool border) {
     return Padding(
       padding: EdgeInsets.all(border ? 3.5 : 4.0),
-      child: Container(
-        decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(30),
-            border: border
-                ? Border.all(color: _calendarTodaySelectedDayColor, width: 2.0)
-                : const Border()),
-        child: Align(
-            alignment: Alignment.center,
-            child: Text(
-              day.toString(),
-              semanticsLabel: "Tag " + day.toString(),
-              style: TextStyle(
-                  fontSize: 14,
-                  color: color == _calendarTodaySelectedDayColor
-                      ? Colors.white
-                      : Colors.black),
-            )),
-      ),
-    );
+        child: Stack(children: <Widget>[
+          Container(
+            decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(30),
+                border: border
+                    ? Border.all(
+                    color: _calendarTodaySelectedDayColor, width: 2.0)
+                    : const Border()),
+            child: Align(
+                alignment: Alignment.center,
+                child: Text(
+                  day.toString(),
+                  semanticsLabel: "Tag " + day.toString(),
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: color == _calendarTodaySelectedDayColor
+                          ? Colors.white
+                          : Colors.black),
+                )),
+          ),
+          _buildNotificationIcon(day, color, border)
+        ]
+
+        ));
   }
 
   void _onDaySelected(DateTime date) {
@@ -255,7 +267,7 @@ class _CalendarState extends State<Calendar> {
             initialSelectedDay: _selectedDate,
             onDaySelected:
                 (DateTime date, List<dynamic> list, List<dynamic> list2) =>
-                    _onDaySelected(date),
+                _onDaySelected(date),
             builders: CalendarBuilders(
               dayBuilder: (context, date, _) =>
                   _buildCalendarDayCircle(date.day, _calendarDayColor, false),
@@ -286,6 +298,98 @@ class _CalendarState extends State<Calendar> {
         _buildCalendarTitle(),
       ],
     );
+  }
+
+  Future<void> _getPendingNotifications() async {
+    activeNotifications =
+    await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+    //return;
+  }
+
+  void _getNotificationDates() async {
+    await _getPendingNotifications().whenComplete(() =>
+        activeNotifications.forEach((element) {
+          Map<String, dynamic> jsonPayload = json.decode(element.payload);
+          notificationDate.add(
+              (Event.fromJson(jsonPayload["event"])).startTime);
+        }));
+    setState(() {});
+  }
+
+  Widget _buildNotificationIcon(int day, Color color, bool border) {
+    Widget bd = Positioned();
+    bool check = false;
+    for (var element in notificationDate) {
+      if (element.month == _getMonthNumber(_selectedMonth) &&
+          element.day == day && check == false) {
+        check = true;
+        bd = Positioned(
+            right: 0,
+            child: Container(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  //borderRadius: BorderRadius.circular(10),
+                  color: Colors.deepOrange),
+              constraints: const BoxConstraints(
+                minWidth: 15,
+                minHeight: 15,
+              ),
+              child: const Align(
+                alignment: Alignment.center,
+              ),
+              // textAlign: TextAlign.center,
+            ));
+      }
+      ;
+    }
+
+    if (check == false) {
+      bd = Positioned(child: Container());
+    }
+
+    return bd;
+  }
+
+  int _getMonthNumber(String month) {
+    switch (month) {
+      case 'Januar':
+        return 1;
+        break;
+      case 'Februar':
+        return 2;
+        break;
+      case 'März':
+        return 3;
+        break;
+      case 'April':
+        return 4;
+        break;
+      case 'Mai':
+        return 5;
+        break;
+      case 'Juni':
+        return 6;
+        break;
+      case 'Juli':
+        return 7;
+        break;
+      case 'August':
+        return 8;
+        break;
+      case 'September':
+        return 9;
+        break;
+      case 'Oktober':
+        return 10;
+        break;
+      case 'November':
+        return 11;
+        break;
+      case 'Dezember':
+        return 12;
+        break;
+    }
   }
 
   @override

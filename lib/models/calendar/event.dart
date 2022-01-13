@@ -1,4 +1,5 @@
 import 'package:oth_app/models/calendar/organizer.dart';
+import 'package:oth_app/models/meta/faculty.dart';
 
 class Event {
   String eventId;
@@ -12,11 +13,13 @@ class Event {
   Organizer organizer;
   String description;
   String masterId;
+  bool isNotificationSet;
+  Faculty faculty;
 
   Event(this.eventId, this.eventType, this.categories, this.name,
       this.startTime, this.endTime, this.isAllDay, this.location,
       this.organizer,
-      this.description, {this.masterId = 'noMaster'});
+      this.description, this.isNotificationSet, {this.masterId = 'noMaster'});
 
   Event.fromJson(Map<String, dynamic> data) {
     eventId = data['eventId'];
@@ -70,6 +73,7 @@ class Event {
     map['location'] = location;
     map['organizer'] = organizer.toMap();
     map['description'] = description;
+    map['isNotificationSet'] = isNotificationSet;
     map['masterId'] = masterId;
     return map;
   }

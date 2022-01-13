@@ -276,15 +276,24 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if (state is MetaDataLoaded) {
       periods = state.metaData.semesterPeriods;
     } else {
+      LoadingIndicator loading = LoadingIndicator(context);
+      loading.show(context);
       try {
-        LoadingIndicator loading = LoadingIndicator(context);
-        loading.show(context);
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
-        loading.hide();
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);
-        // TODO: show snack bar with error
+
+        // Display Error SnackBar
+        const errorSnackBar = SnackBar(
+          content: Text(
+              'Ups! Beim Speichern der Daten ist leider ein Fehler aufgetreten. Bist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.'),
+        duration: Duration(seconds: 20),
+        );
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(errorSnackBar);
+      } finally {
+        loading.hide();
       }
     }
 
