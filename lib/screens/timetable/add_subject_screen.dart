@@ -100,6 +100,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                     occ.isDeleted = false;
                   }
                   Navigator.of(context).pop(true);
+                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
                 },
               )
             ],
@@ -288,7 +289,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         const errorSnackBar = SnackBar(
           content: Text(
               'Ups! Beim Speichern der Daten ist leider ein Fehler aufgetreten. Bist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.'),
-        duration: Duration(seconds: 20),
+        duration: Duration(seconds: 10),
         );
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(errorSnackBar);
