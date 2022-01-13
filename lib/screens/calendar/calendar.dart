@@ -307,12 +307,12 @@ class _CalendarState extends State<Calendar> {
   }
 
   void _getNotificationDates() async {
-    await _getPendingNotifications().whenComplete(() =>
-        activeNotifications.forEach((element) {
-          Map<String, dynamic> jsonPayload = json.decode(element.payload);
-          notificationDate.add(
-              (Event.fromJson(jsonPayload["event"])).startTime);
-        }));
+    await _getPendingNotifications().whenComplete(() {
+      for (var element in activeNotifications) {
+        Map<String, dynamic> jsonPayload = json.decode(element.payload);
+        notificationDate.add((Event.fromJson(jsonPayload["event"])).startTime);
+      }
+    });
     setState(() {});
   }
 
