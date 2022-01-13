@@ -245,6 +245,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         builder: (context) => const CalendarOverviewScreen(),
       ),
     );
+    return true;
   }
 
   @override

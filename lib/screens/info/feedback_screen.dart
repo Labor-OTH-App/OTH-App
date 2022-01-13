@@ -226,7 +226,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     );
   }
 
-  Widget _showImage(BuildContext context, ImageProvider imageProvider,
+  void _showImage(BuildContext context, ImageProvider imageProvider,
       int iImg) {
     showDialog<bool>(
         context: context,

@@ -388,6 +388,8 @@ class _CalendarState extends State<Calendar> {
       case 'Dezember':
         return 12;
         break;
+      default:
+        return 0;
     }
   }
 
