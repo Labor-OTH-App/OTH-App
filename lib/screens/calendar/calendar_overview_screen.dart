@@ -1,10 +1,15 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_state.dart';
+import 'package:oth_app/main.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
 import 'package:oth_app/screens/calendar/calendar_search_delegate.dart';
@@ -40,14 +45,18 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   List<String> _filters;
   Map<int, List<Event>> _eventsMappedToDays = {};
   Map<int, double> _scrollingOffsets = {};
+  List<PendingNotificationRequest> activeNotifications;
+  List<String> notificationTitle;
 
   @override
   void initState() {
+    _getNotificationNames();
     _refreshCompleter = Completer<void>();
     super.initState();
     DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
+    notificationTitle = [];
   }
 
   Future _refresh() async {
@@ -247,16 +256,27 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       // Rounded corners for last event tile
       roundedCorners = i + 1 == eventsOfDay.length ? true : false;
       // different color for every 2nd event
-      i % 2 == 1
-          ? eventTiles.add(EventTile(
+      if (i % 2 == 1 && activeNotifications != null) {
+        if (notificationTitle.contains(eventsOfDay[i].eventId)) {
+          eventsOfDay[i].isNotificationSet = true;
+        }
+        eventTiles.add(EventTile(
               color: _secondEventTileColor,
               event: eventsOfDay[i],
               roundedCorners: roundedCorners,
-            ))
-          : eventTiles.add(EventTile(
-              color: Colors.white,
-              event: eventsOfDay[i],
-              roundedCorners: roundedCorners));
+            activeNotifications: activeNotifications
+        ));
+      }
+      else if (activeNotifications != null) {
+        if (notificationTitle.contains(eventsOfDay[i].eventId)) {
+          eventsOfDay[i].isNotificationSet = true;
+        }
+        eventTiles.add(EventTile(
+            color: Colors.white,
+            event: eventsOfDay[i],
+            roundedCorners: roundedCorners,
+            activeNotifications: activeNotifications));
+      }
     }
     return Padding(
       padding: const EdgeInsets.only(top: 8.0, left: 3.0),
@@ -423,28 +443,51 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     }
   }
 
+  Future<void> _getPendingNotifications() async {
+    activeNotifications =
+    await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+    //return;
+  }
+
+  void _getNotificationNames() async {
+    await _getPendingNotifications().whenComplete(() =>
+        activeNotifications.forEach((element) {
+          Map<String, dynamic> jsonPayload = json.decode(element.payload);
+          notificationTitle.add((Event.fromJson(jsonPayload["event"])).eventId);
+        }));
+    setState(() {});
+  }
+
+  Future<bool> _onWillPop() async {
+    Navigator.pushNamed(
+        context, HomeScreen.routeName);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: Padding(
-          padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
-          child: new RefreshIndicator(
-            child: Column(
-              children: <Widget>[
-                Calendar(
-                  scrollToOffset: _scrollToOffset,
-                  selectedDateCallback: _setNewDate,
+    return new WillPopScope(
+        onWillPop: _onWillPop,
+        child: Scaffold(
+          appBar: _buildAppBar(),
+          body: Padding(
+              padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
+              child: new RefreshIndicator(
+                child: Column(
+                  children: <Widget>[
+                    Calendar(
+                      scrollToOffset: _scrollToOffset,
+                      selectedDateCallback: _setNewDate,
+                    ),
+                    BlocConsumer(
+                      bloc: BlocProvider.of<CalendarBloc>(context),
+                      builder: buildUiOnState,
+                      listener: buildUiOnState,
+                    ),
+                  ],
                 ),
-                BlocConsumer(
-                  bloc: BlocProvider.of<CalendarBloc>(context),
-                  builder: buildUiOnState,
-                  listener: buildUiOnState,
-                ),
-              ],
-            ),
-            onRefresh: _refresh,
-          )),
+                onRefresh: _refresh,
+              )),
+        )
     );
   }
 }

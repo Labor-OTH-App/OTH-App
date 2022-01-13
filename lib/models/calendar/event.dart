@@ -12,11 +12,12 @@ class Event {
   Organizer organizer;
   String description;
   String masterId;
+  bool isNotificationSet;
 
   Event(this.eventId, this.eventType, this.categories, this.name,
       this.startTime, this.endTime, this.isAllDay, this.location,
       this.organizer,
-      this.description, {this.masterId = 'noMaster'});
+      this.description, this.isNotificationSet, {this.masterId = 'noMaster'});
 
   Event.fromJson(Map<String, dynamic> data) {
     this.eventId = data['eventId'];
@@ -69,6 +70,7 @@ class Event {
     map['location'] = location;
     map['organizer'] = organizer.toMap();
     map['description'] = description;
+    map['isNotificationSet'] = isNotificationSet;
     map['masterId'] = masterId;
     return map;
   }
