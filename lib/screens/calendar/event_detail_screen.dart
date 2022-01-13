@@ -507,9 +507,9 @@ class NotificationDialog extends StatefulWidget {
   final Event event;
   final GlobalKey<ScaffoldState> scaffoldState;
   final bool isUpdate;
-  List<PendingNotificationRequest> updateNotification;
+  final List<PendingNotificationRequest> updateNotification;
 
-  NotificationDialog(
+  const NotificationDialog(
       {Key key,
       @required this.event,
       this.scaffoldState,
