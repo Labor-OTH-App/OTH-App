@@ -440,7 +440,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             .startTime == widget.event.startTime).toList();
         return jsonDecode(r.first.payload)["time"];
       }
-      catch (Exception) {
+      catch (error) {
         return 'keine Benachrichtigung';
       }
     }
@@ -480,7 +480,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             .startTime == widget.event.startTime).toList();
         await flutterLocalNotificationsPlugin.cancel(r.first.id);
       }
-      catch (Exception) {}
+      catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
     }
   }
 
@@ -571,7 +574,10 @@ class _NotificationDialogState extends State<NotificationDialog> {
             .startTime == widget.event.startTime).toList();
         await flutterLocalNotificationsPlugin.cancel(r.first.id);
       }
-      catch (Exception) {}
+      catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
     }
 
     await flutterLocalNotificationsPlugin.schedule(

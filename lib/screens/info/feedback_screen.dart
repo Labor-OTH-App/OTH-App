@@ -410,7 +410,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       else if (Platform.isIOS) {
         ai["OS"] = "iOS";
         payload["additionalInfo"] = ai;
-      };
+      }
 
       if (_contactAddressController.text.isNotEmpty) {
         payload["contactAddress"] = _contactAddressController.text;

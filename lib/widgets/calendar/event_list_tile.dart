@@ -130,7 +130,9 @@ class EventTile extends StatelessWidget {
         return Container();
       }
     }
-    catch (Exception) {
+    catch (error, stacktrace) {
+      print(error);
+      print(stacktrace);
       return Container();
     }
   }

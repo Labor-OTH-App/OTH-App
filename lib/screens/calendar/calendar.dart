@@ -341,7 +341,6 @@ class _CalendarState extends State<Calendar> {
               // textAlign: TextAlign.center,
             ));
       }
-      ;
     }
 
     if (check == false) {
