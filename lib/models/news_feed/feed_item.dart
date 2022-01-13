@@ -12,12 +12,12 @@ class FeedItem {
       this.color);
 
   FeedItem.fromJson(Map<String, dynamic> data) {
-    this.title = data["title"];
-    this.description = data["description"];
-    this.link = data["link"];
-    this.date = DateTime.parse(data["date"]);
-    this.content = data["content"];
-    this.color = data["color"] != null
+    title = data["title"];
+    description = data["description"];
+    link = data["link"];
+    date = DateTime.parse(data["date"]);
+    content = data["content"];
+    color = data["color"] != null
         ? Color(int.parse("0xff" + data["color"].toString()))
         : null;
   }
@@ -28,8 +28,6 @@ class FeedItem {
         "link": link,
         "date": date.toIso8601String(),
         "content": content,
-        "color": color != null
-            ? color.toString().substring(10, color.toString().length - 1)
-            : null,
+        "color": color?.toString()?.substring(10, color.toString().length - 1),
       };
 }

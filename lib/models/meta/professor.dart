@@ -8,11 +8,11 @@ class Professor {
   Professor({this.id, this.name, this.foreName, this.longName, this.title});
 
   Professor.fromJson(Map<String, dynamic> data) {
-    this.id = data["id"].toString();
-    this.name = data["name"];
-    this.foreName = data["foreName"];
-    this.longName = data["longName"];
-    this.title = data["title"];
+    id = data["id"].toString();
+    name = data["name"];
+    foreName = data["foreName"];
+    longName = data["longName"];
+    title = data["title"];
   }
 
   Map<String, dynamic> toMap() => {

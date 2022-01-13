@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:oth_app/data/app_database.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:sembast/sembast.dart';
 
 class JobMarketStore {

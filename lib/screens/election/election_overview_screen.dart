@@ -18,6 +18,8 @@ import 'candidate_overview_screen.dart';
 class ElectionOverviewScreen extends StatefulWidget {
   static const routeName = "/election_overview_screen";
 
+  const ElectionOverviewScreen({Key key}) : super(key: key);
+
   @override
   State<StatefulWidget> createState() {
     return _ElectionOverviewScreenState();
@@ -27,6 +29,7 @@ class ElectionOverviewScreen extends StatefulWidget {
 class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   Completer<void> _refreshCompleter;
 
+  @override
   void initState() {
     _refreshCompleter = Completer<void>();
     super.initState();
@@ -36,9 +39,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: _appBarView(),
-        body: new RefreshIndicator(
+        body: RefreshIndicator(
             color: Theme.of(context).primaryColor,
-            child: Container(
+            child: SizedBox(
                 // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
                 height: MediaQuery.of(context).size.height -
                     AppBar().preferredSize.height -
@@ -60,11 +63,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         centerTitle: true,
       );
 
-  /**
-   * Builds a header widget which is used as both the candidates forwarding button / box
-   * as well as the header for the election information overview. As such, in case of the
-   * candidates header, a function forwarding to the detailed candidates page may be provided
-   */
+  /// Builds a header widget which is used as both the candidates forwarding button / box
+  /// as well as the header for the election information overview. As such, in case of the
+  /// candidates header, a function forwarding to the detailed candidates page may be provided
   Widget _buildHeaderBox(String text, double height, double paddingTop,
       double paddingBottom, Widget leftIcon, Widget rightIcon,
       [Function onPressed]) {
@@ -73,17 +74,17 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
           top: paddingTop, left: 14.0, right: 14.0, bottom: paddingBottom),
       child: InkWell(
           // Set the onTap property to the optional forwarding function
-          onTap: onPressed == null ? () => {} : onPressed,
+          onTap: onPressed ?? () => {},
           child: IgnorePointer(
               child: Container(
             height: height,
             decoration: BoxDecoration(
               color: Theme.of(context).primaryColor,
               borderRadius: const BorderRadius.all(Radius.circular(8)),
-              boxShadow: [
+              boxShadow: const [
                 BoxShadow(
                   color: Colors.black26,
-                  offset: new Offset(0.0, 5.0),
+                  offset: Offset(0.0, 5.0),
                   blurRadius: 5.0,
                 ),
               ],
@@ -94,10 +95,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 leftIcon,
                 Expanded(
                     child: Padding(
-                  padding: EdgeInsets.only(left: 8.0),
+                  padding: const EdgeInsets.only(left: 8.0),
                   child: Text(text,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontSize: 16,
                           color: Colors.white,
                           fontWeight: FontWeight.normal,
@@ -141,8 +142,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   Widget _getErrorContent() {
-    return Padding(
-        padding: const EdgeInsets.all(16),
+    return const Padding(
+        padding: EdgeInsets.all(16),
         child: Center(
           child: Text(
               "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
@@ -150,25 +151,23 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         ));
   }
 
-  /**
-   * Builds and returns the body widget that depends on the provided info coming from the API
-   */
+  /// Builds and returns the body widget that depends on the provided info coming from the API
   Widget _getLoadedContent(ElectionInfo info) {
     return Padding(
         padding: const EdgeInsets.only(top: 126.0, left: 12.0, right: 12.0),
         child: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             boxShadow: [
               BoxShadow(
                 color: Colors.black26,
-                offset: new Offset(0.0, 5.0),
+                offset: Offset(0.0, 5.0),
                 blurRadius: 5.0,
               ),
             ],
           ),
           child: Card(
             elevation: 4,
-            shape: RoundedRectangleBorder(
+            shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(8)),
             ),
             child: Padding(
@@ -181,7 +180,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         " bis " +
                         _dateToString(info.electionEnd)),
                     _buildText(
-                        info.howToVoteShort == null ? "" : info.howToVoteShort),
+                        info.howToVoteShort ?? ""),
                     // Build divider which separates the area displaying the short general explanation for the election
                     // from the information about the amount of votes
                     _buildDivider(),
@@ -191,7 +190,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         const EdgeInsets.only(
                             top: 8.0, bottom: 8.0, left: 30.0),
                       ),
-                      Expanded(child: Text(""))
+                      const Expanded(child: Text(""))
                     ], mainAxisAlignment: MainAxisAlignment.center),
                     // Next the information about the votes is displayed
                     _buildVotingInfoComponent(),
@@ -216,7 +215,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                                       "https://www.oth-regensburg.de/fileadmin/media/studium/campus-leben/studierendenvertretung/Hochschulwahl/infografik_studentische_mitbestimmung_neu.pdf",
                                   errorMessage: "Fehler"),
                             )),
-                    Divider(
+                    const Divider(
                         height: 15,
                         thickness: 3,
                         indent: 8,
@@ -228,17 +227,13 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         ));
   }
 
-  /**
-   * Returns a formatted string for the given date
-   */
+  /// Returns a formatted string for the given date
   String _dateToString(DateTime date) {
     Locale myLocale = Localizations.localeOf(context);
     return DateFormat("dd. LLLL", myLocale.countryCode).format(date);
   }
 
-  /**
-   * Returns a column containing one row for each widget in the given widgets
-   */
+  /// Returns a column containing one row for each widget in the given widgets
   Widget _buildColumn(Iterable<Widget> widgets) {
     List<Row> rows = <Row>[];
     for (Widget widget in widgets) {
@@ -253,12 +248,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     );
   }
 
-  /**
-   * Returns a map containing the voting information
-   * (keys: university institutions to elect, values: respective amount of votes)
-   * Note: this information may be better suited for the API instead of being provided in a static way
-   * as the amount of votes for certain university institutions may vary from time to time
-   */
+  /// Returns a map containing the voting information
+  /// (keys: university institutions to elect, values: respective amount of votes)
+  /// Note: this information may be better suited for the API instead of being provided in a static way
+  /// as the amount of votes for certain university institutions may vary from time to time
   Map<String, int> _getVotingInformationMap() {
     Map<String, int> votingInfoMap = Map();
     votingInfoMap.putIfAbsent("Senat", () => 2);
@@ -267,9 +260,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     return votingInfoMap;
   }
 
-  /**
-   * Builds the widget displaying the voting information
-   */
+  /// Builds the widget displaying the voting information
   Widget _buildVotingInfoComponent() {
     Map<String, int> votingInfoMap = _getVotingInformationMap();
     return Row(
@@ -288,7 +279,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
           _buildColumn(votingInfoMap.entries.map((e) => Container(
               padding:
                   const EdgeInsets.only(bottom: 5.0, left: 5.0, right: 5.0),
-              child: ImageIcon(
+              child: const ImageIcon(
                   AssetImage("assets/icons/election/vote_checkbox.png"),
                   size: 18.0)))),
           _buildColumn(votingInfoMap.entries
@@ -297,14 +288,14 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               .toList())
         ], mainAxisAlignment: MainAxisAlignment.center)),
         // Add another (empty) expanded text component which fills up the right side of the widget
-        Expanded(child: Text(""))
+        const Expanded(child: Text(""))
       ],
     );
   }
 
   Widget _buildDivider() {
-    return Padding(
-        padding: const EdgeInsets.only(top: 4.0, bottom: 4.0),
+    return const Padding(
+        padding: EdgeInsets.only(top: 4.0, bottom: 4.0),
         child: Divider(
             height: 5,
             thickness: 3,
@@ -313,21 +304,17 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             color: Colors.grey));
   }
 
-  /**
-   * Returns a padding with a default bottom padding containing the provided text.
-   * In addition, a custom padding may be provided
-   */
+  /// Returns a padding with a default bottom padding containing the provided text.
+  /// In addition, a custom padding may be provided
   Widget _buildText(String text, [EdgeInsetsGeometry padding]) {
     // Text used in Allgemeine Informationen
     return Padding(
-        padding: padding != null ? padding : const EdgeInsets.only(bottom: 5.0),
-        child: Text(text, style: TextStyle(fontSize: 15)));
+        padding: padding ?? const EdgeInsets.only(bottom: 5.0),
+        child: Text(text, style: const TextStyle(fontSize: 15)));
   }
 
-  /**
-   * Function for building the buttons forwarding to the detailed election information pages.
-   * The forwarding logic is provided via the onPressed argument
-   */
+  /// Function for building the buttons forwarding to the detailed election information pages.
+  /// The forwarding logic is provided via the onPressed argument
   Widget _buildForwardingButton(String buttonText, Function onPressed) {
     return Row(
       children: <Widget>[
@@ -341,11 +328,11 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                   child: Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).primaryColor,
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                  boxShadow: [
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  boxShadow: const [
                     BoxShadow(
                       color: Colors.black26,
-                      offset: new Offset(0.0, 5.0),
+                      offset: Offset(0.0, 5.0),
                       blurRadius: 5.0,
                     ),
                   ],
@@ -354,7 +341,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 child: Row(
                   children: <Widget>[
                     IconButton(
-                        icon: Icon(Icons.arrow_forward_ios),
+                        icon: const Icon(Icons.arrow_forward_ios),
                         color: Colors.transparent,
                         onPressed: onPressed,
                         tooltip: buttonText),
@@ -363,7 +350,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         buttonText,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                             color: Colors.white,
                             letterSpacing: 1.0,
                             fontSize: 16,
@@ -371,8 +358,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                       ),
                     ),
                     IconButton(
-                        icon: Icon(Icons.arrow_forward_ios),
-                        padding: EdgeInsets.only(left: 20),
+                        icon: const Icon(Icons.arrow_forward_ios),
+                        padding: const EdgeInsets.only(left: 20),
                         color: Colors.white,
                         tooltip: buttonText,
                         onPressed: onPressed)
@@ -386,9 +373,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     );
   }
 
-  /**
-   * Returns a padding which may wrap an optional icon
-   */
+  /// Returns a padding which may wrap an optional icon
   Widget _getPaddingForIcon(double leftPadding, double rightPadding,
       [StatelessWidget icon]) {
     return Padding(
@@ -396,11 +381,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         child: icon);
   }
 
-  /**
-   * Returns the overarching election overview widget
-   */
+  /// Returns the overarching election overview widget
   Widget _electionOverviewGeneralInfoWidget() {
-    Function openCandidateOverviewScreen = () =>
+    openCandidateOverviewScreen () =>
         Navigator.of(context).pushNamed(CandidateOverviewScreen.routeName);
     return Stack(
       children: <Widget>[
@@ -413,14 +396,14 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             _getPaddingForIcon(
                 10,
                 0,
-                ImageIcon(AssetImage("assets/icons/election/candidates.png"),
+                const ImageIcon(AssetImage("assets/icons/election/candidates.png"),
                     size: 27.0, color: Colors.white)),
             _getPaddingForIcon(
                 0,
                 0,
                 IconButton(
-                    icon: Icon(Icons.arrow_forward_ios),
-                    padding: EdgeInsets.only(top: 2, left: 20, bottom: 2),
+                    icon: const Icon(Icons.arrow_forward_ios),
+                    padding: const EdgeInsets.only(top: 2, left: 20, bottom: 2),
                     color: Colors.white,
                     tooltip: "Kandidat:Innen für die Gremien",
                     onPressed: openCandidateOverviewScreen)),
@@ -431,11 +414,11 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             90.0,
             0.0,
             _getPaddingForIcon(
-                10, 0, Icon(Icons.info, size: 30.0, color: Colors.white)),
+                10, 0, const Icon(Icons.info, size: 30.0, color: Colors.white)),
             _getPaddingForIcon(
               0,
               10,
-              Icon(Icons.info, size: 30.0, color: Colors.transparent),
+              const Icon(Icons.info, size: 30.0, color: Colors.transparent),
             ),
             () => {})
       ],

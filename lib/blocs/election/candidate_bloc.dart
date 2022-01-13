@@ -34,11 +34,11 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     try {
       yield CandidateLoading();
       if (event is InitCandidate) {
-        this._favoriteCandidates = await _loadFavoriteCandidates();
+        _favoriteCandidates = await _loadFavoriteCandidates();
 
         // Loading the data from the backend
         var candidatesBackend = await _electionRepository.getCandidates();
-        this._candidates =
+        _candidates =
             _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
       } else if (event is UpdateFavoriteStatus) {
         _updateFavoritesList(event.candidate);
@@ -49,7 +49,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       }
       // this._candidates = filterCandidatesForType(this._candidates, this._type);
       yield CandidateLoaded(
-          this._candidates, this._favoriteCandidates, this._type);
+          _candidates, _favoriteCandidates, _type);
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
@@ -61,25 +61,24 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       await _electionFavoriteStore.getAll();
 
   void _updateFavoritesList(Candidate candidate) {
-    var favoritesIndex = this
-        ._favoriteCandidates
+    var favoritesIndex = _favoriteCandidates
         .indexWhere((itCandidate) => itCandidate.id == candidate.id);
-    var normalIndex = this
-        ._candidates
+    var normalIndex = _candidates
         .indexWhere((itCandidate) => itCandidate.id == candidate.id);
 
-    if (normalIndex != -1)
-      this._candidates[normalIndex].isFavorite =
-          !this._candidates[normalIndex].isFavorite;
-
-    if (favoritesIndex != -1)
-      this._favoriteCandidates.removeAt(favoritesIndex);
-    else {
-      candidate.isFavorite = true;
-      this._favoriteCandidates.add(candidate);
+    if (normalIndex != -1) {
+      _candidates[normalIndex].isFavorite =
+          !_candidates[normalIndex].isFavorite;
     }
 
-    this._electionFavoriteStore.update(this._favoriteCandidates);
+    if (favoritesIndex != -1) {
+      _favoriteCandidates.removeAt(favoritesIndex);
+    } else {
+      candidate.isFavorite = true;
+      _favoriteCandidates.add(candidate);
+    }
+
+    _electionFavoriteStore.update(_favoriteCandidates);
   }
 
   void _updateFiltertype(String type) {
@@ -87,17 +86,17 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   }
 
   void _deleteFavouritesList() {
-    this._favoriteCandidates.forEach((favorite) {
-      var candidateIndex = this
-          ._candidates
+    for (var favorite in _favoriteCandidates) {
+      var candidateIndex = _candidates
           .indexWhere((candidate) => candidate.id == favorite.id);
 
-      if (candidateIndex != -1)
-        this._candidates[candidateIndex].isFavorite = false;
-    });
+      if (candidateIndex != -1) {
+        _candidates[candidateIndex].isFavorite = false;
+      }
+    }
 
-    this._favoriteCandidates = [];
-    this._electionFavoriteStore.deleteAll();
+    _favoriteCandidates = [];
+    _electionFavoriteStore.deleteAll();
   }
 
   List<Candidate> _markFavoriteCandidates(

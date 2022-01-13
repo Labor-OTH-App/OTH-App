@@ -1,4 +1,4 @@
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
@@ -18,12 +18,12 @@ class JobMarketRepository {
   }
 
   Future<List<JobItem>> getJobs(
-      {String faculty: '',
+      {String faculty = '',
       List<int> type,
       List<int> industry,
-      String text: '',
-      String country: '',
-      String company: '',
+      String text = '',
+      String country = '',
+      String company = '',
       JobLocation location,
       DateTime since,
       int max = 20}) async {
@@ -40,10 +40,11 @@ class JobMarketRepository {
   }
 
   Future<JobItemDetails> getJobById(int jobId) async {
-    if (jobId > 0)
+    if (jobId > 0) {
       return await _jobMarketService.getJobById(jobId);
-    else
+    } else {
       return Future.error(Exception("jobId muss > 0 sein"));
+    }
   }
 
   Future<int> getNewJobs(DateTime since) async {

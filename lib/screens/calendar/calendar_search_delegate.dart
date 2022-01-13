@@ -11,7 +11,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
+        children: const <Widget>[
           CircularProgressIndicator(
             backgroundColor: Colors.black,
           ),
@@ -28,7 +28,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
+        children: const <Widget>[
           Icon(
             Icons.error,
             size: 60.0,
@@ -48,28 +48,29 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     List<Event> eventsInPast = [];
     DateTime now = DateTime.now();
     for (Event e in events) {
-      if (e.startTime.difference(now).isNegative)
+      if (e.startTime.difference(now).isNegative) {
         eventsInPast.add(e);
-      else
+      } else {
         eventsInFuture.add(e);
+      }
     }
     eventsInPast.sort((e1, e2) =>
         e2.startTime.difference(now).compareTo(e1.startTime.difference(now)));
     events = eventsInFuture + eventsInPast;
-    if (events.length > 0) {
+    if (events.isNotEmpty) {
       return ListView(
         primary: true,
         children: [
-          eventsInFuture.length > 0
+          eventsInFuture.isNotEmpty
               ? _buildTitle("Bevorstehende Veranstaltungen:")
               : Container(),
-          eventsInFuture.length > 0
+          eventsInFuture.isNotEmpty
               ? _buildEvents(eventsInFuture)
               : Container(),
-          eventsInPast.length > 0
+          eventsInPast.isNotEmpty
               ? _buildTitle("Vergangene Veranstaltungen:")
               : Container(),
-          eventsInPast.length > 0 ? _buildEvents(eventsInPast) : Container(),
+          eventsInPast.isNotEmpty ? _buildEvents(eventsInPast) : Container(),
         ],
       );
     } else {
@@ -77,16 +78,16 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Icon(
+            const Icon(
               Icons.search,
               size: 60.0,
             ),
-            SizedBox(
+            const SizedBox(
               height: 10.0,
             ),
             Text(
               'Leider keine Veranstaltung mit dem Namen \'$query\' gefunden...',
-              style: TextStyle(fontSize: 18),
+              style: const TextStyle(fontSize: 18),
               textAlign: TextAlign.center,
             ),
           ],
@@ -100,7 +101,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
       padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 8.0),
       child: Text(
         text,
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -121,7 +122,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         );
       },
       separatorBuilder: (context, index) {
-        return Divider(
+        return const Divider(
           color: Colors.black,
         );
       },

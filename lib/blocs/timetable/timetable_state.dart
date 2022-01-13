@@ -15,7 +15,7 @@ class TimetableLoading extends TimetableState {}
 class TimetableLoaded extends TimetableState {
   final List<Subject> _subjects;
 
-  TimetableLoaded(this._subjects);
+  const TimetableLoaded(this._subjects);
 
   List<Subject> get subjects => _subjects;
 

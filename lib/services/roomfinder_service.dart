@@ -9,7 +9,7 @@ import 'package:oth_app/services/base_service.dart';
 class RoomFinderService {
   final dateFormat = DateFormat('yyyy-MM-dd');
 
-  BaseService _baseService = BaseService();
+  final BaseService _baseService = BaseService();
 
   Future<List<Building>> getAllBuildings(
       {DateTime date,
@@ -17,20 +17,22 @@ class RoomFinderService {
       String buildingLetter,
       List<Equipment> equipment,
       List<String> roomTypes,
-      int requestCount: 20}) async {
+      int requestCount = 20}) async {
     try {
       // Setting up query parameters
       Map<String, dynamic> queryParameters = {};
       if (date != null) queryParameters["date"] = dateFormat.format(date);
       if (roomTime != null) {
-        if (roomTime.start.isNotEmpty)
+        if (roomTime.start.isNotEmpty) {
           queryParameters["start"] = roomTime.start;
+        }
         if (roomTime.end.isNotEmpty) queryParameters["end"] = roomTime.end;
       }
       if (buildingLetter != null) queryParameters["building"] = buildingLetter;
-      if (equipment != null)
+      if (equipment != null) {
         queryParameters["equipment"] =
             equipment.map((equipment) => equipment.id).toList();
+      }
       if (roomTypes != null) queryParameters["roomType"] = roomTypes;
 
       // Building the URL out of the query parameters (dio package did the encoding wrong, thus it had to be done manually)

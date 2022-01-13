@@ -1,10 +1,11 @@
-import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/election_informations/election_informations_helper.dart';
 
 class ElectionInformationScreen extends StatefulWidget {
   static const routeName = "/election_information_screen";
+
+  const ElectionInformationScreen({Key key}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _ElectionInformationScreenState();
@@ -24,8 +25,9 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
-    if (this.mounted && _bool == false) {
+    if (mounted && _bool == false) {
       ElectionInformationsHelper.getTextFor(_type).then((val) =>
           setState(() {
             _whatTo = val;
@@ -35,14 +37,14 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('WAS KÖNNT IHR WÄHLEN?'),
+        title: const Text('WAS KÖNNT IHR WÄHLEN?'),
       ),
-      body: new GestureDetector(
+      body: GestureDetector(
         onTap: () {
-          FocusScope.of(context).requestFocus(new FocusNode());
+          FocusScope.of(context).requestFocus(FocusNode());
         },
         child: SingleChildScrollView(
-            child: Container(
+            child: SizedBox(
           // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
           height: MediaQuery.of(context).size.height -
               AppBar().preferredSize.height -
@@ -63,7 +65,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           mainAxisSize: MainAxisSize.max,
           children: [
-            Container(
+            SizedBox(
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
@@ -80,14 +82,14 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 onPressed: () {
                   type = "Senat";
                   setState(() {
-                    this._type = type;
-                    this._bool = false;
+                    _type = type;
+                    _bool = false;
                   });
                 },
-                child: Text('Senat'),
+                child: const Text('Senat'),
               ),
             ),
-            Container(
+            SizedBox(
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
@@ -104,14 +106,14 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 onPressed: () {
                   type = "Konvent";
                   setState(() {
-                    this._type = type;
-                    this._bool = false;
+                    _type = type;
+                    _bool = false;
                   });
                 },
-                child: Text('Konvent'),
+                child: const Text('Konvent'),
               ),
             ),
-            Container(
+            SizedBox(
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
@@ -128,18 +130,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 onPressed: () {
                   type = "Fakultätsrat";
                   setState(() {
-                    this._type = type;
-                    this._bool = false;
+                    _type = type;
+                    _bool = false;
                   });
                 },
-                child: Text('Fakultätsrat'),
+                child: const Text('Fakultätsrat'),
               ),
             ),
           ],
         ),
       ),
       Expanded(
-          child: new GestureDetector(
+          child: GestureDetector(
               child: Card(
                   elevation: 5,
                   margin: const EdgeInsets.all(15.0),
@@ -158,7 +160,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Padding(
-                                padding: EdgeInsets.only(
+                                padding: const EdgeInsets.only(
                                     left: 10.0, top: 8.0, bottom: 8.0),
                                 child: Row(
                                   children: <Widget>[

@@ -13,13 +13,13 @@ class InitCandidate extends CandidateEvent {}
 class UpdateFavoriteStatus extends CandidateEvent {
   final Candidate candidate;
 
-  UpdateFavoriteStatus(this.candidate);
+  const UpdateFavoriteStatus(this.candidate);
 }
 
 class UpdateFilterType extends CandidateEvent {
   final String type;
 
-  UpdateFilterType(this.type);
+  const UpdateFilterType(this.type);
 }
 
 class DeleteFavorites extends CandidateEvent {}

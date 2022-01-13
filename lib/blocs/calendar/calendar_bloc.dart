@@ -25,7 +25,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       yield CalendarLoading();
       try {
         List<Event> events = await _calendarStore.getAll();
-        if (events.length > 0) {
+        if (events.isNotEmpty) {
           List<String> filters = await _getFilters();
           yield CalendarLoaded(events, filters);
         }
@@ -63,7 +63,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     List<EventCategory> categories =
         await CalendarCategoriesStore.instance.getAll();
     List<String> filters = [];
-    if (categories.length > 0) {
+    if (categories.isNotEmpty) {
       for (EventCategory category in categories) {
         if (category.isSelected) filters.add(category.name);
       }

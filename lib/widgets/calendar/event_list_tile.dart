@@ -6,7 +6,6 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
-import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
@@ -16,16 +15,15 @@ class EventTile extends StatelessWidget {
   final Color color;
   final bool roundedCorners;
   final double _listTileHeight = 68.0;
-  List<PendingNotificationRequest> activeNotifications;
+  final List<PendingNotificationRequest> activeNotifications;
 
-  EventTile(
+  const EventTile(
       {Key key, this.event, this.color, this.roundedCorners, this.activeNotifications})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    NewsFeedBloc newsFeedBloc = BlocProvider.of<NewsFeedBloc>(context);
-    NewsFeedState state = newsFeedBloc.state;
+    NewsFeedState state = BlocProvider.of<NewsFeedBloc>(context).state;
     Faculty faculty;
     if (state is NewsFeedLoaded) {
       for (Faculty f in state.faculties) {
@@ -46,7 +44,7 @@ class EventTile extends StatelessWidget {
         onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
             arguments: event),
         child: Padding(
-          padding: EdgeInsets.only(right: 5),
+          padding: const EdgeInsets.only(right: 5),
           child: Container(
             decoration: BoxDecoration(
                 color: color,
@@ -116,12 +114,12 @@ class EventTile extends StatelessWidget {
           .fromJson(jsonDecode(r.first.payload)["event"])
           .startTime == event.startTime) {
         return Container(
-          padding: EdgeInsets.all(3),
-          decoration: BoxDecoration(
+          padding: const EdgeInsets.all(3),
+          decoration: const BoxDecoration(
               shape: BoxShape.circle,
               //borderRadius: BorderRadius.circular(10),
               color: Colors.deepOrange),
-          constraints: BoxConstraints(
+          constraints: const BoxConstraints(
             minWidth: 13,
             minHeight: 13,
           ),
@@ -131,7 +129,9 @@ class EventTile extends StatelessWidget {
         return Container();
       }
     }
-    catch (Exception) {
+    catch (error, stacktrace) {
+      print(error);
+      print(stacktrace);
       return Container();
     }
   }

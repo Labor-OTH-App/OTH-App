@@ -15,9 +15,7 @@ class AppDatabase {
   AppDatabase._();
 
   Future<Database> get database async {
-    if (_database == null) {
-      _database = await _initDatabase();
-    }
+    _database ??= await _initDatabase();
     return _database;
   }
 

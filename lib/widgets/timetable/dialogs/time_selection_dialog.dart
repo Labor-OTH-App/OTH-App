@@ -5,7 +5,8 @@ class TimeSelectionDialog extends StatefulWidget {
   final String selectedTime;
   final bool startTime;
 
-  TimeSelectionDialog({this.selectedTime, this.startTime});
+  const TimeSelectionDialog({Key key, this.selectedTime, this.startTime})
+      : super(key: key);
 
   @override
   _TimeSelectionDialogState createState() => _TimeSelectionDialogState();
@@ -56,7 +57,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(_startTime ? "Wähle die Startzeit" : "Wähle die Endzeit"),
-      content: Container(
+      content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         child: ListView.builder(
           shrinkWrap: true,
@@ -80,7 +81,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
                 activeColor: Theme.of(context).primaryColor,
                 groupValue: _selectedValue,
                 value: index,
-                title: Text("manuelle Eingabe"),
+                title: const Text("manuelle Eingabe"),
                 toggleable: true,
                 onChanged: (newVal) async {
                   DatePicker.showTimePicker(context,
@@ -116,10 +117,11 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () {
-            if (_selectedValue != 8)
+            if (_selectedValue != 8) {
               _selectedTime = _startTime
                   ? _getDateTimeFromString(START_TIMES[_selectedValue])
                   : _getDateTimeFromString(END_TIMES[_selectedValue]);
+            }
             Navigator.of(context).pop(_selectedTime);
           },
         )

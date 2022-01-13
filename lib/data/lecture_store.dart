@@ -56,8 +56,9 @@ class LectureStore {
     final finder = Finder(filter: Filter.matches('name', lectureName));
     final recordSnapshot = await _lectureStore.find(await _db, finder: finder);
 
-    if (recordSnapshot.length > 0)
+    if (recordSnapshot.isNotEmpty) {
       return Lecture.fromJson(recordSnapshot.first.value);
+    }
     return null;
   }
 }

@@ -6,7 +6,8 @@ class EditOccurrenceDateDialog extends StatefulWidget {
   final DateTime oldStartDate;
   final DateTime oldEndDate;
 
-  EditOccurrenceDateDialog(this.oldStartDate, this.oldEndDate);
+  const EditOccurrenceDateDialog({Key key, this.oldStartDate, this.oldEndDate})
+      : super(key: key);
 
   @override
   _EditOccurrenceDateDialogState createState() =>
@@ -72,7 +73,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
       if (_newEndDate.isBefore(_newStartDate)) {
         _newEndDate = DateTime(_newEndDate.year, _newEndDate.month,
                 _newEndDate.day, result.hour, result.minute)
-            .add(Duration(hours: 1, minutes: 30));
+            .add(const Duration(hours: 1, minutes: 30));
         _setEndChanged();
       }
     }
@@ -113,7 +114,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
       if (_newStartDate.isAfter(_newEndDate)) {
         _newStartDate = DateTime(_newStartDate.year, _newStartDate.month,
                 _newStartDate.day, result.hour, result.minute)
-            .subtract(Duration(hours: 1, minutes: 30));
+            .subtract(const Duration(hours: 1, minutes: 30));
         _setStartChanged();
       }
     }
@@ -135,10 +136,10 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text("Was willst du ändern?"),
-      shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(8.0))),
-      content: Container(
+      title: const Text("Was willst du ändern?"),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(8.0))),
+      content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -199,7 +200,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
                   Center(
                       child: Text(
                     text,
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
                     textAlign: TextAlign.center,
                   )),
                   _getChangedIcon(changed),

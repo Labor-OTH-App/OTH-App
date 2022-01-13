@@ -7,6 +7,8 @@ import 'package:oth_app/models/pdf_screen_arguments.dart';
 class ShowPdfFromUrlScreen extends StatelessWidget {
   static const routeName = "/show_pdf_from_url_screen";
 
+  const ShowPdfFromUrlScreen({Key key}) : super(key: key);
+
   Widget _buildPdfContent(
       BuildContext context, String pdfUrl, String errorMessage) {
     return FutureBuilder(
@@ -17,23 +19,24 @@ class ShowPdfFromUrlScreen extends StatelessWidget {
             return PDFViewer(document: snapshot.data);
           } else {
             return Center(
-              child: Container(
+              child: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.75,
                 child: Text(
                   errorMessage,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 20),
+                  style: const TextStyle(fontSize: 20),
                 ),
               ),
             );
           }
         } else {
-          if (Platform.isAndroid)
+          if (Platform.isAndroid) {
             return Center(
                 child: CircularProgressIndicator(
                     backgroundColor: Theme.of(context).primaryColor));
-          else
-            return Center(child: CupertinoActivityIndicator());
+          } else {
+            return const Center(child: CupertinoActivityIndicator());
+          }
         }
       },
     );

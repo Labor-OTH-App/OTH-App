@@ -12,6 +12,8 @@ import 'package:oth_app/main.dart';
 class FirstConfigScreen extends StatefulWidget {
   static const routeName = "/first-config-screen";
 
+  const FirstConfigScreen({Key key}) : super(key: key);
+
   @override
   _FirstConfigScreenState createState() => _FirstConfigScreenState();
 }
@@ -37,7 +39,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
             ),
             actions: <Widget>[
               TextButton(
-                child: Text("Ok"),
+                child: const Text("Ok"),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
@@ -50,7 +52,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(seconds: 1), () {
+    Future.delayed(const Duration(seconds: 1), () {
       var title = "Liebe Kommilitonin,\nLieber Kommilitone,";
       var description = ("dies ist unsere OTH-App, von Studierenden für Studierende. "
           "Wir arbeiten kontinuierlich an weiteren Funktionen und Verbesserungen "
@@ -66,7 +68,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        margin: EdgeInsets.only(top: 40),
+        margin: const EdgeInsets.only(top: 40),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -74,7 +76,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                 height: 250, width: 250, semanticLabel: "OTH Logo"),
             FacultySelection(
                 newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
-            SizedBox(height: 45),
+            const SizedBox(height: 45),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -82,11 +84,11 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                   Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Theme.of(context).accentColor,
-                      boxShadow: [
+                      color: Theme.of(context).colorScheme.secondary,
+                      boxShadow: const [
                         BoxShadow(
                           color: Colors.black26,
-                          offset: new Offset(0.0, 5.0),
+                          offset: Offset(0.0, 5.0),
                           blurRadius: 5.0,
                         ),
                       ],

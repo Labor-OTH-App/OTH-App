@@ -11,9 +11,10 @@ class Calendar extends StatefulWidget {
   final ScrollToOffsetCallback scrollToOffset;
   final Function(DateTime) selectedDateCallback;
 
-  Calendar({Key key,
-    @required this.scrollToOffset,
-    @required this.selectedDateCallback})
+  const Calendar(
+      {Key key,
+      @required this.scrollToOffset,
+      @required this.selectedDateCallback})
       : super(key: key);
 
   @override
@@ -35,11 +36,11 @@ class _CalendarState extends State<Calendar> {
     'November',
     'Dezember'
   ];
-  final _calendarDayColor = Color.fromRGBO(196, 196, 196, 1);
-  final _calendarTodaySelectedDayColor = Color.fromRGBO(80, 80, 80, 1);
+  final _calendarDayColor = const Color.fromRGBO(196, 196, 196, 1);
+  final _calendarTodaySelectedDayColor = const Color.fromRGBO(80, 80, 80, 1);
 
   var _calendarVisible = false;
-  var _selectedMonth;
+  String _selectedMonth;
   DateTime _selectedDate;
   CalendarController _calendarController;
   List<PendingNotificationRequest> activeNotifications;
@@ -67,7 +68,7 @@ class _CalendarState extends State<Calendar> {
   void _startCalendarDemo() async {
     if (!await _checkCalendarDemoDisabled()) {
       // delay
-      await Future.delayed(Duration(milliseconds: 800));
+      await Future.delayed(const Duration(milliseconds: 800));
       // begin slide down animation for calendar
       setState(() {
         _calendarVisible = true;
@@ -84,10 +85,11 @@ class _CalendarState extends State<Calendar> {
   Future<void> _loadCalendarVisibleState() async {
     final prefs = await SharedPreferences.getInstance();
     bool loadedState = prefs.getBool('calendarExpanded');
-    if (loadedState != null && await _checkCalendarDemoDisabled())
+    if (loadedState != null && await _checkCalendarDemoDisabled()) {
       setState(() {
         _calendarVisible = loadedState;
       });
+    }
   }
 
   Future<void> _disableCalendarDemo() async {
@@ -159,7 +161,7 @@ class _CalendarState extends State<Calendar> {
 
   Widget _buildCalendarTitle() {
     return Padding(
-      padding: EdgeInsets.only(left: 4.0, right: 4.0),
+      padding: const EdgeInsets.only(left: 4.0, right: 4.0),
       child: Container(
         height: 48,
         decoration: BoxDecoration(
@@ -243,7 +245,7 @@ class _CalendarState extends State<Calendar> {
       crossFadeState: _calendarVisible
           ? CrossFadeState.showSecond
           : CrossFadeState.showFirst,
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 300),
       firstChild: Container(),
       secondChild: Card(
         elevation: 4,
@@ -305,45 +307,44 @@ class _CalendarState extends State<Calendar> {
   }
 
   void _getNotificationDates() async {
-    await _getPendingNotifications().whenComplete(() =>
-        activeNotifications.forEach((element) {
-          Map<String, dynamic> jsonPayload = json.decode(element.payload);
-          notificationDate.add(
-              (Event.fromJson(jsonPayload["event"])).startTime);
-        }));
+    await _getPendingNotifications().whenComplete(() {
+      for (var element in activeNotifications) {
+        Map<String, dynamic> jsonPayload = json.decode(element.payload);
+        notificationDate.add((Event.fromJson(jsonPayload["event"])).startTime);
+      }
+    });
     setState(() {});
   }
 
   Widget _buildNotificationIcon(int day, Color color, bool border) {
-    Widget bd = new Positioned();
+    Widget bd = const Positioned(child: null,);
     bool check = false;
-    notificationDate.forEach((element) {
+    for (var element in notificationDate) {
       if (element.month == _getMonthNumber(_selectedMonth) &&
           element.day == day && check == false) {
         check = true;
         bd = Positioned(
             right: 0,
             child: Container(
-              padding: EdgeInsets.all(3),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   //borderRadius: BorderRadius.circular(10),
                   color: Colors.deepOrange),
-              constraints: BoxConstraints(
+              constraints: const BoxConstraints(
                 minWidth: 15,
                 minHeight: 15,
               ),
-              child: Align(
+              child: const Align(
                 alignment: Alignment.center,
               ),
               // textAlign: TextAlign.center,
             ));
       }
-      ;
-    });
+    }
 
     if (check == false) {
-      bd = new Positioned(child: Container());
+      bd = Positioned(child: Container());
     }
 
     return bd;
@@ -387,6 +388,8 @@ class _CalendarState extends State<Calendar> {
       case 'Dezember':
         return 12;
         break;
+      default:
+        return 0;
     }
   }
 

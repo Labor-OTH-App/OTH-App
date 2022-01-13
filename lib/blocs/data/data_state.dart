@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
 
 abstract class DataState extends Equatable {
-  DataState([List props = const []]) : super(props);
+  const DataState([List props = const []]) : super(props);
 }
 
 class DataUninitialized extends DataState {
@@ -13,7 +13,7 @@ class DataUninitialized extends DataState {
 class DataLoaded extends DataState {
   final List<EventCategory> eventCategories;
 
-  DataLoaded(this.eventCategories);
+  const DataLoaded(this.eventCategories);
 
   @override
   String toString() => 'DataLoaded { Data: ${eventCategories.toString()}} ';

@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,13 +15,14 @@ import 'package:oth_app/services/meta_service.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
 import 'package:oth_app/widgets/timetable/subject_form.dart';
-import 'package:sembast/sembast.dart';
 import 'package:uuid/uuid.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
+
+  const AddSubjectScreen({Key key}) : super(key: key);
 
   @override
   _AddSubjectScreenState createState() => _AddSubjectScreenState();
@@ -44,11 +44,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     AddSubjectScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
     if (arguments != null) {
-      if (_timeSlotStartDate == null)
-        _timeSlotStartDate = arguments.timeSlotStartDate;
-      if (_subject == null) {
-        _subject = arguments.subject;
-      }
+      _timeSlotStartDate ??= arguments.timeSlotStartDate;
+      _subject ??= arguments.subject;
     }
     if (_subject == null) {
       _subject = Subject(
@@ -68,10 +65,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Future<bool> _onWillPop() async {
     if (_changed ||
         (_existingOccurrences != _subject.occurrences.length &&
-            _subject.occurrences.length != 0))
+            _subject.occurrences.isNotEmpty)) {
       return await _showNotSavedDialog();
-    else {
-      for (Occurrence occ in _subject.occurrences) occ.isDeleted = false;
+    } else {
+      for (Occurrence occ in _subject.occurrences) {
+        occ.isDeleted = false;
+      }
       return true;
     }
   }
@@ -82,8 +81,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         barrierDismissible: false,
         builder: (BuildContext ctx) {
           return AlertDialog(
-            title: Text("Nicht gespeichert"),
-            content: Text(
+            title: const Text("Nicht gespeichert"),
+            content: const Text(
                 "Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?"),
             actions: [
               TextButton(
@@ -97,8 +96,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                 child: Text("Verlassen",
                     style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () {
-                  for (Occurrence occ in _subject.occurrences)
+                  for (Occurrence occ in _subject.occurrences) {
                     occ.isDeleted = false;
+                  }
                   Navigator.of(context).pop(true);
                 },
               )
@@ -117,10 +117,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     int index =
         _subject.occurrences.indexWhere((element) => element.id == occ.id);
     if (index != -1) {
-      if (deleted)
+      if (deleted) {
         _subject.occurrences.removeAt(index);
-      else
+      } else {
         _subject.occurrences[index] = occ;
+      }
     } else if (!deleted) {
       _subject.occurrences.add(occ);
     }
@@ -134,20 +135,22 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     int index = _subject.occurrences
         .indexWhere((element) => element.id == occurrence.id);
     if (index != -1) {
-      if (last)
+      if (last) {
         setState(() {
           _existingOccurrences--;
         });
-      else
+      } else {
         _existingOccurrences--;
+      }
       _subject.occurrences[index].isDeleted = true;
     } else if (index == -1) {
-      if (last)
+      if (last) {
         setState(() {
           _hiddenOccurrences++;
         });
-      else
+      } else {
         _hiddenOccurrences++;
+      }
     }
   }
 
@@ -216,11 +219,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       for (Occurrence occ in _subject.occurrences) {
         Occurrence origOcc = originalSubject.occurrences
             .firstWhere((origOcc) => origOcc.id == occ.id);
-        if (origOcc != null && origOcc.reminder) if (occ.reminder ||
-            _changed ||
-            occ.isDeleted) {
-          for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
-            await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+        if (origOcc != null && origOcc.reminder) {
+          if (occ.reminder || _changed || occ.isDeleted) {
+            for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
+              await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
+            }
           }
         }
       }
@@ -316,8 +319,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       );
 
       newOcc.timetableOccurrences.add(newTtOcc);
-      if (newOcc.reminder)
+      if (newOcc.reminder) {
         await scheduleTimetableOccurrenceNotification(_subject, newTtOcc);
+      }
 
       i++;
     } while(changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);
@@ -337,7 +341,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: Text('Fach hinzufügen'),
+      title: const Text('Fach hinzufügen'),
       centerTitle: true,
     );
   }
@@ -384,8 +388,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         last: last,
       ));
     }
-    if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0)
+    if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0) {
       basic.add(_getAddButton());
+    }
     return basic;
   }
 
@@ -397,7 +402,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         child: Container(
           height: 56,
           width: 56,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.all(Radius.circular(28)),
               boxShadow: [
@@ -420,7 +425,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Widget _getFAB() {
     return FloatingActionButton(
-      child: Icon(
+      child: const Icon(
         Icons.save,
         color: Colors.white,
       ),

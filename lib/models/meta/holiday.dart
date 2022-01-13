@@ -7,9 +7,9 @@ class Holiday {
   Holiday(this.name, this.longName, this.start, this.end);
 
   Holiday.fromJson(Map<String, dynamic> data) {
-    this.name = data["name"];
-    this.longName = data["longName"];
-    this.start = DateTime.parse(data["startDate"]);
-    this.end = DateTime.parse(data["endDate"]);
+    name = data["name"];
+    longName = data["longName"];
+    start = DateTime.parse(data["startDate"]);
+    end = DateTime.parse(data["endDate"]);
   }
 }

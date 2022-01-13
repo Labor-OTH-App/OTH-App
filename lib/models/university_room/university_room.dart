@@ -6,9 +6,9 @@ class UniversityRoom {
   UniversityRoom(this.id, this.name, this.longName);
 
   UniversityRoom.fromJson(Map<String, dynamic> data) {
-    this.id = data["id"].toString();
-    this.name = data["name"];
-    this.longName = data["longName"];
+    id = data["id"].toString();
+    name = data["name"];
+    longName = data["longName"];
   }
 
   Map<String, dynamic> toMap() => {

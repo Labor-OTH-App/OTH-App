@@ -25,7 +25,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
       try {
         List<EventCategory> eventCategories =
             await _eventCategoriesStore.getAll();
-        if (eventCategories.length > 0) yield DataLoaded(eventCategories);
+        if (eventCategories.isNotEmpty) yield DataLoaded(eventCategories);
       } catch (error, stacktrace) {
         print(error);
         print(stacktrace);

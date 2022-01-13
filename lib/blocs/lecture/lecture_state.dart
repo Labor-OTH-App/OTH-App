@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
 
 abstract class LectureState extends Equatable {
-  LectureState([List props = const []]) : super(props);
+  const LectureState([List props = const []]) : super(props);
 }
 
 class LectureUninitialized extends LectureState {
@@ -13,7 +13,7 @@ class LectureUninitialized extends LectureState {
 class LectureLoaded extends LectureState {
   final List<Lecture> lectures;
 
-  LectureLoaded(this.lectures);
+  const LectureLoaded(this.lectures);
 
   @override
   String toString() => 'LectureLoaded { Lectures: ${lectures.toString()}} ';

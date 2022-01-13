@@ -7,12 +7,14 @@ import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
-import 'package:oth_app/models/job_market/job_Item.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class JobMarketFavoritesScreen extends StatefulWidget {
   static const routeName = "/job_market_favorites_screen";
+
+  const JobMarketFavoritesScreen({Key key}) : super(key: key);
 
   @override
   _JobMarketFavoritesScreenState createState() =>
@@ -36,7 +38,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("MARKIERT"),
+        title: const Text("MARKIERT"),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -78,8 +80,10 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
     return ListView.builder(
       key: Key(favoriteJobItems.length.toString()),
       itemCount: favoriteJobItems.length,
-      itemBuilder: (BuildContext context, int index) =>
-          JobItemWidget(favoriteJobItems[index], true),
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(
+          jobItem: favoriteJobItems[index],
+          isFavorite: favoriteJobItems[index].isFavorite,
+          showDeleteDialog: true),
     );
   }
 
@@ -90,9 +94,9 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   }
 
   Widget _getErrorContent() {
-    return Center(
+    return const Center(
         child: Padding(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       child: Text(
         "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
         textAlign: TextAlign.center,
@@ -106,7 +110,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
       barrierDismissible: false, // user must tap button for close dialog!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Favoriten löschen?'),
+          title: const Text('Favoriten löschen?'),
           content: const Text('Sollen alle Favoriten gelöscht werden?'),
           actions: [
             TextButton(

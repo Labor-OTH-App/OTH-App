@@ -9,6 +9,8 @@ import 'package:oth_app/widgets/timetable/subject_tile.dart';
 class SubjectsOverviewScreen extends StatefulWidget {
   static const routeName = '/subjects-overview-screen';
 
+  const SubjectsOverviewScreen({Key key}) : super(key: key);
+
   @override
   _SubjectsOverviewScreenState createState() => _SubjectsOverviewScreenState();
 }
@@ -33,7 +35,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: Text('Fächer'),
+      title: const Text('Fächer'),
       centerTitle: true,
       actions: <Widget>[
         _getFAB(),
@@ -66,13 +68,13 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     return ListView.builder(
         itemCount: _subjects.length,
         itemBuilder: (context, index) {
-          return SubjectTile(_subjects[index]);
+          return SubjectTile(subject: _subjects[index]);
         });
   }
 
   Widget _buildDefaultErrorState() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Text(
           "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
     );
@@ -82,7 +84,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     return FloatingActionButton(
       onPressed: _addSubject,
       tooltip: "Fach hinzufügen",
-      child: Icon(
+      child: const Icon(
         Icons.add,
         color: Colors.white,
       ),

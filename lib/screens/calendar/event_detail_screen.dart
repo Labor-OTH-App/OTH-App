@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
 import 'package:flutter/material.dart';
@@ -22,7 +21,7 @@ class EventDetailScreen extends StatefulWidget {
 
   final Event event;
 
-  EventDetailScreen({@required this.event});
+  const EventDetailScreen({Key key, @required this.event}): super(key: key);
 
   @override
   _EventDetailScreenState createState() => _EventDetailScreenState();
@@ -65,6 +64,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         subject: 'OTH-Veranstaltung: ${widget.event.name}');
   }
 
+  // CURRENTLY UNUSED
+  // ignore: unused_element
   void _setOrganizerDescription() {
     String description = 'keine Beschreibung';
     String name = widget.event.organizer.name;
@@ -194,10 +195,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(widget.event.organizer.description),
-                  SizedBox(
+                  const SizedBox(
                     height: 18.0,
                   ),
-                  Text(
+                  const Text(
                     'Kontakt:',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
@@ -205,7 +206,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ? GestureDetector(
                           child: Text(
                             widget.event.organizer.email,
-                            style: TextStyle(
+                            style: const TextStyle(
                                 color: Colors.blue,
                                 decoration: TextDecoration.underline),
                           ),
@@ -241,14 +242,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => CalendarOverviewScreen(),
+        builder: (context) => const CalendarOverviewScreen(),
       ),
     );
+    return true;
   }
 
   @override
   Widget build(BuildContext context) {
-    return new WillPopScope(
+    return WillPopScope(
         onWillPop: _onWillPop,
         child: Scaffold(
           key: _scaffoldKey,
@@ -260,7 +262,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             actions: <Widget>[
               IconButton(
                 onPressed: _share,
-                icon: Icon(
+                icon: const Icon(
                   Icons.share,
                   color: Colors.white,
                 ),
@@ -275,7 +277,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       endDate: widget.event.endTime,
                       allDay: widget.event.isAllDay));
                 },
-                icon: Icon(
+                icon: const Icon(
                   Icons.download_rounded,
                   color: Colors.white,
                   size: 28,
@@ -287,7 +289,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             padding: const EdgeInsets.all(8.0),
             child: Card(
               elevation: 8.0,
-              shape: RoundedRectangleBorder(
+              shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
               child: CustomScrollView(
@@ -296,47 +298,47 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     delegate: SliverChildListDelegate(
                       [
                         ListTile(
-                          leading: Icon(
+                          leading: const Icon(
                               Icons.label_important, color: Colors.black),
                           title: Text(
                             widget.event.name,
-                            style: TextStyle(color: Colors.black),
+                            style: const TextStyle(color: Colors.black),
                           ),
                         ),
                         ListTile(
-                          trailing: Icon(
+                          trailing: const Icon(
                             Icons.more_horiz,
                             color: Colors.black,
                           ),
-                          leading: Icon(Icons.person, color: Colors.black),
+                          leading: const Icon(Icons.person, color: Colors.black),
                           title: Text(
                             widget.event.organizer.name,
-                            style: TextStyle(color: Colors.black),
+                            style: const TextStyle(color: Colors.black),
                           ),
                           onTap: _openOrganizerPopUp,
                         ),
                         ListTile(
-                            leading: Icon(
+                            leading: const Icon(
                                 Icons.access_time, color: Colors.black),
                             title: Text(
                               DateHelper.getFormattedDateString(widget.event),
-                              style: TextStyle(color: Colors.black),
+                              style: const TextStyle(color: Colors.black),
                             ),
                             onTap: _openOrganizerPopUp
                         ),
                         ListTile(
-                          leading: Icon(Icons.location_on, color: Colors.black),
+                          leading: const Icon(Icons.location_on, color: Colors.black),
                           title: Text(
                             widget.event.location,
-                            style: TextStyle(color: Colors.black),
+                            style: const TextStyle(color: Colors.black),
                           ),
                         ),
                         ListTile(
-                          leading: Icon(Icons.info, color: Colors.black),
+                          leading: const Icon(Icons.info, color: Colors.black),
                           title: Padding(
                             padding: const EdgeInsets.only(top: 8.0),
                             child: CustomHtmlWidget(
-                              "${widget.event.description}",
+                              widget.event.description,
                               onTapUrl: _launchURL,
                             ),
                           ),
@@ -346,7 +348,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 IconButton(
-                                  icon: Icon(
+                                  icon: const Icon(
                                     Icons.edit,
                                     color: Colors.black,
                                   ),
@@ -357,31 +359,31 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 _deleteNotificationButton()
                               ]
                           ),
-                          leading: Icon(
+                          leading: const Icon(
                               Icons.access_alarm, color: Colors.black),
                           title: Text(
                             _getNotification(),
-                            style: TextStyle(color: Colors.black),
+                            style: const TextStyle(color: Colors.black),
                           ),
                         ),
                         Container(
-                            margin: EdgeInsets.only(top: 10, bottom: 20),
+                            margin: const EdgeInsets.only(top: 10, bottom: 20),
                             child: Table(
-                              columnWidths: {
+                              columnWidths: const {
                                 0: FixedColumnWidth(100.0),
                                 1: FlexColumnWidth(),
                               },
                               children: [
                                 TableRow(children: [
                                   Padding(
-                                    padding: EdgeInsets.only(left: 15),
+                                    padding: const EdgeInsets.only(left: 15),
                                     child: Text(
                                       'Kategorie:',
                                       style: Theme
                                           .of(context)
                                           .textTheme
                                           .subtitle1
-                                          .merge(TextStyle(color: Colors.grey)),
+                                          .merge(const TextStyle(color: Colors.grey)),
                                     ),
                                   ),
                                   ListView.builder(
@@ -389,7 +391,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                     itemCount: widget.event.categories.length,
                                     itemBuilder: (context, index) {
                                       return Text(
-                                        "${widget.event.categories[index]}",
+                                        widget.event.categories[index],
                                         style: Theme
                                             .of(context)
                                             .textTheme
@@ -439,7 +441,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             .startTime == widget.event.startTime).toList();
         return jsonDecode(r.first.payload)["time"];
       }
-      catch (Exception) {
+      catch (error) {
         return 'keine Benachrichtigung';
       }
     }
@@ -450,8 +452,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Widget _deleteNotificationButton() {
     Container c = Container();
-    IconButton ib = new IconButton(
-      icon: Icon(
+    IconButton ib = IconButton(
+      icon: const Icon(
         Icons.delete,
         color: Colors.black,
       ),
@@ -479,7 +481,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             .startTime == widget.event.startTime).toList();
         await flutterLocalNotificationsPlugin.cancel(r.first.id);
       }
-      catch (Exception) {}
+      catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
     }
   }
 
@@ -490,11 +495,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   void _getNotificationNames() async {
-    await _getPendingNotifications().whenComplete(() =>
-        activeNotifications.forEach((element) {
-          Map<String, dynamic> jsonPayload = json.decode(element.payload);
-          notificationTitle.add((Event.fromJson(jsonPayload["event"])).eventId);
-        }));
+    await _getPendingNotifications().whenComplete(() {
+      for (var element in activeNotifications) {
+        Map<String, dynamic> jsonPayload = json.decode(element.payload);
+        notificationTitle.add((Event.fromJson(jsonPayload["event"])).eventId);
+      }
+    });
     setState(() {});
   }
 }
@@ -503,10 +509,15 @@ class NotificationDialog extends StatefulWidget {
   final Event event;
   final GlobalKey<ScaffoldState> scaffoldState;
   final bool isUpdate;
-  List<PendingNotificationRequest> updateNotification;
+  final List<PendingNotificationRequest> updateNotification;
 
-  NotificationDialog(
-      {@required this.event, this.scaffoldState, this.isUpdate, this.updateNotification});
+  const NotificationDialog(
+      {Key key,
+      @required this.event,
+      this.scaffoldState,
+      this.isUpdate,
+      this.updateNotification})
+      : super(key: key);
 
   @override
   _NotificationDialogState createState() => _NotificationDialogState();
@@ -565,7 +576,10 @@ class _NotificationDialogState extends State<NotificationDialog> {
             .startTime == widget.event.startTime).toList();
         await flutterLocalNotificationsPlugin.cancel(r.first.id);
       }
-      catch (Exception) {}
+      catch (error, stacktrace) {
+        print(error);
+        print(stacktrace);
+      }
     }
 
     await flutterLocalNotificationsPlugin.schedule(
@@ -613,8 +627,8 @@ class _NotificationDialogState extends State<NotificationDialog> {
 
     ScaffoldMessenger.of(widget.scaffoldState.currentState.context)
         .showSnackBar(SnackBar(
-      content: Text('Benachrichtigung gesetzt'),
-      duration: Duration(seconds: 3),
+      content: const Text('Benachrichtigung gesetzt'),
+      duration: const Duration(seconds: 3),
       action: SnackBarAction(
         onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
         label: 'Rückgängig',
@@ -629,9 +643,9 @@ class _NotificationDialogState extends State<NotificationDialog> {
       content: _eventIsInPast
           ? Column(
               mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
+              children: const <Widget>[
                 Text(
-                  'Die Veranstaltung liegt in der Vergangenheit.\n\Du kannst Erinnerungen nur für zukünftige Events setzen.',
+                  'Die Veranstaltung liegt in der Vergangenheit.\nDu kannst Erinnerungen nur für zukünftige Events setzen.',
                 ),
               ],
             )
@@ -646,14 +660,14 @@ class _NotificationDialogState extends State<NotificationDialog> {
                       textInputAction: TextInputAction.done,
                       cursorColor: Theme.of(context).primaryColor,
                       decoration:
-                          InputDecoration(icon: Icon(Icons.access_alarm)),
+                          const InputDecoration(icon: Icon(Icons.access_alarm)),
                       maxLines: 1,
                       onChanged: (text) {
                         _earlier = text;
                         setState(() {
                           _isButtonDisabled =
                               !RegExp(r'^[0-9]*$').hasMatch(_earlier) ||
-                                  _earlier.length == 0;
+                                  _earlier.isEmpty;
                         });
                       },
                       onSubmitted: (text) {
@@ -662,7 +676,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
                       },
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 10.0,
                   ),
                   RadioListTile(
@@ -759,7 +773,7 @@ class CustomHtmlWidget extends HtmlWidget {
           customWidgetBuilder: customWidgetBuilder,
           enableCaching: enableCaching,
           factoryBuilder: factoryBuilder ?? () => CustomWidgetFactory(),
-          hyperlinkColor: hyperlinkColor = Color(0xff0000FF),
+          hyperlinkColor: hyperlinkColor = const Color(0xff0000FF),
           onTapUrl: onTapUrl,
           rebuildTriggers: rebuildTriggers,
           textStyle: textStyle,

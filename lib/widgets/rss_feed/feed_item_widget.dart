@@ -8,7 +8,7 @@ class FeedItemWidget extends StatelessWidget {
   final FeedItem feedItem;
   final double _feedTitleHeight = 62.0;
 
-  FeedItemWidget(this.feedItem);
+  const FeedItemWidget({Key key, this.feedItem}) : super(key: key);
 
   void _openFeedItem(BuildContext context) {
     Navigator.pushNamed(context, FeedItemWebviewScreen.routeName,
@@ -52,7 +52,7 @@ class FeedItemWidget extends StatelessWidget {
                           textAlign: TextAlign.right,
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 14,
                               color: Colors.black54,
                               fontWeight: FontWeight.normal),
@@ -88,9 +88,7 @@ class FeedItemWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                       border: Border(
                           left: BorderSide(
-                              color: (feedItem.color != null
-                                  ? feedItem.color
-                                  : Theme.of(context).primaryColor),
+                              color: (feedItem.color ?? Theme.of(context).primaryColor),
                               width: 5))),
                 ),
                 clipper: ShapeBorderClipper(

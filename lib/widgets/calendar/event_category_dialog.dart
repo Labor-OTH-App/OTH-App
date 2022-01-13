@@ -12,7 +12,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 class EventCategoryDialog extends StatefulWidget {
   final DateTime selectedDate;
 
-  EventCategoryDialog({@required this.selectedDate});
+  const EventCategoryDialog({Key key, @required this.selectedDate})
+      : super(key: key);
 
   @override
   _EventCategoryDialogState createState() => _EventCategoryDialogState();
@@ -20,7 +21,7 @@ class EventCategoryDialog extends StatefulWidget {
 
 class _EventCategoryDialogState extends State<EventCategoryDialog> {
 
-  List<EventCategory> _eventCategories = [];
+  final List<EventCategory> _eventCategories = [];
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +62,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () async {
-            if (_eventCategories.length > 0) {
+            if (_eventCategories.isNotEmpty) {
               await CalendarCategoriesStore.instance
                   .update(_eventCategories, saveSelection: false);
               BlocProvider.of<DataBloc>(context).add(UpdateData());
@@ -81,8 +82,8 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
   }
 
   Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Text(
           "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
           textAlign: TextAlign.center),
@@ -93,7 +94,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
 class FilterList extends StatefulWidget {
   final List<EventCategory> eventCategories;
 
-  FilterList({@required this.eventCategories});
+  const FilterList({Key key, @required this.eventCategories}) : super(key: key);
 
   @override
   _FilterListState createState() => _FilterListState();
@@ -129,7 +130,7 @@ class _FilterListState extends State<FilterList> {
   @override
   Widget build(BuildContext context) {
     _eventCategories.sort((c1, c2) => c1.name.compareTo(c2.name));
-    return Container(
+    return SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         height: MediaQuery.of(context).size.height * 0.9,
         child: Scrollbar(
@@ -150,7 +151,7 @@ class _FilterListState extends State<FilterList> {
                 );
               } else {
                 return CheckboxListTile(
-                  activeColor: _eventCategories[index - 1].color != null ? _eventCategories[index - 1].color : Theme.of(context).primaryColor,
+                  activeColor: _eventCategories[index - 1].color ?? Theme.of(context).primaryColor,
                   value: _eventCategories[index - 1].isSelected,
                   onChanged: (changedValue) {
                     setState(() {

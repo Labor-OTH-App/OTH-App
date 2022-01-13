@@ -23,7 +23,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     _jobMarketRepository = JobMarketRepository.instance;
     _jobMarketSelectedFilterStore = JobMarketSelectedFilterStore.instance;
 
-    _selectedJobFilter = new JobFilter(
+    _selectedJobFilter = JobFilter(
         jobTitle: "",
         jobTypes: List<JobType>.empty(growable: true),
         faculty: null,
@@ -42,10 +42,10 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
         metaData = await _metaDataService.getMetaData();
         jobFilterOptions = await _jobMarketRepository.getJobMarketInformation();
         jobFilterOptions.faculties = await FacultyStore.instance.getAll();
-        this._selectedJobFilter = await _loadSelectedFilter();
+        _selectedJobFilter = await _loadSelectedFilter();
       } else if (event is UpdateSelectedJobFilter) {
         _updateSelectedJobFilter(event.jobFilter);
-        this._selectedJobFilter = event.jobFilter;
+        _selectedJobFilter = event.jobFilter;
       }
       yield MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter);
     } catch (error, stacktrace) {
@@ -58,13 +58,14 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
 
   Future<JobFilter> _loadSelectedFilter() async {
     List<JobFilter> filter = await _jobMarketSelectedFilterStore.getAll();
-    if (filter.length > 0)
+    if (filter.isNotEmpty) {
       return filter[0];
-    else
-      return new JobFilter();
+    } else {
+      return JobFilter();
+    }
   }
 
   _updateSelectedJobFilter(JobFilter jobFilter) {
-    this._jobMarketSelectedFilterStore.update(jobFilter);
+    _jobMarketSelectedFilterStore.update(jobFilter);
   }
 }

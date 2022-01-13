@@ -15,7 +15,7 @@ class SubjectForm extends StatefulWidget {
   final Subject subject;
   final Function(String) onChanged;
 
-  SubjectForm({this.subject, this.onChanged});
+  const SubjectForm({Key key, this.subject, this.onChanged}) : super(key: key);
 
   @override
   _SubjectFormState createState() => _SubjectFormState();
@@ -52,11 +52,11 @@ class _SubjectFormState extends State<SubjectForm> {
   static const BORDER_RADIUS = 8.0;
   static const TEXT_FIELD_HEIGHT = 48.0;
   static const FONT_SIZE_FILTER = 16.0;
-  List<Color> _usedColors = [];
+  final List<Color> _usedColors = [];
   Color _selectedColor;
   bool _error = false;
   Subject _subject;
-  List<Professor> _professors = [];
+  final List<Professor> _professors = [];
   List<Lecture> _lectures = [];
   TextEditingController _professorController;
   TextEditingController _nameController;
@@ -93,11 +93,9 @@ class _SubjectFormState extends State<SubjectForm> {
     for (Subject s in subjects) {
       _usedColors.add(s.color);
     }
-    if (_selectedColor == null) {
-      _selectedColor = defaultColors.firstWhere(
+    _selectedColor ??= defaultColors.firstWhere(
           (element) => !_usedColors.contains(element),
           orElse: () => defaultColors.first);
-    }
 
     setState(() {});
   }
@@ -105,8 +103,9 @@ class _SubjectFormState extends State<SubjectForm> {
   Future _loadProfessors() async {
     List<Faculty> faculties = await FacultyStore.instance.getAll();
     for (Faculty faculty in faculties) {
-      if (faculty.professors != null && faculty.professors.length != 0)
+      if (faculty.professors != null && faculty.professors.isNotEmpty) {
         _professors.addAll(faculty.professors);
+      }
     }
     _professors
         .sort((prof1, prof2) => prof1.longName.compareTo(prof2.longName));
@@ -115,8 +114,9 @@ class _SubjectFormState extends State<SubjectForm> {
   List<String> _getProfSuggestions(String query) {
     List<String> matches = List.empty(growable: true);
     for (Professor prof in _professors) {
-      if ((prof.foreName + prof.longName).length > 8)
+      if ((prof.foreName + prof.longName).length > 8) {
         matches.add("${prof.longName} ${prof.foreName}");
+      }
     }
 
     matches.retainWhere((s) => s.toLowerCase().contains(query.toLowerCase()));
@@ -127,8 +127,9 @@ class _SubjectFormState extends State<SubjectForm> {
     List<Lecture> lectureNames = [];
     for (Lecture l in _lectures) {
       if (l.name.toLowerCase().contains(query.toLowerCase()) ||
-          l.shortName.toLowerCase().contains(query.toLowerCase()))
+          l.shortName.toLowerCase().contains(query.toLowerCase())) {
         lectureNames.add(l);
+      }
     }
     lectureNames
         .sort((lecture1, lecture2) => lecture1.name.compareTo(lecture2.name));
@@ -140,7 +141,7 @@ class _SubjectFormState extends State<SubjectForm> {
       hintText: hintText,
       errorMaxLines: 1,
       errorText: "Null",
-      errorStyle: TextStyle(fontSize: 0, color: Colors.transparent),
+      errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: hintText == "Informationen (optional)"
           ? const EdgeInsets.only(left: 5.0, top: 0, bottom: 6.0)
           : const EdgeInsets.only(left: 5.0, top: 0, right: 4.0),
@@ -155,9 +156,9 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   BoxDecoration _getBoxDecoration() {
-    return BoxDecoration(
+    return const BoxDecoration(
         color: Colors.white,
-        borderRadius: const BorderRadius.all(Radius.circular(BORDER_RADIUS)));
+        borderRadius: BorderRadius.all(Radius.circular(BORDER_RADIUS)));
   }
 
   void _selectColor(Color color) {
@@ -220,10 +221,10 @@ class _SubjectFormState extends State<SubjectForm> {
     return Padding(
       padding: const EdgeInsets.only(right: 16.0),
       child: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
             color: BACKGROUND_COLOR,
             borderRadius:
-                const BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+                BorderRadius.all(Radius.circular(BORDER_RADIUS)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black12,
@@ -243,8 +244,8 @@ class _SubjectFormState extends State<SubjectForm> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+          const Padding(
+            padding: EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
             child: Text(
               "Allgemeine Infos",
               style: TextStyle(
@@ -435,7 +436,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Widget _getColorField() {
-    return Container(
+    return SizedBox(
       width: 75,
       height: TEXT_FIELD_HEIGHT,
       child: TextButton(
@@ -444,7 +445,7 @@ class _SubjectFormState extends State<SubjectForm> {
               context: context,
               builder: (BuildContext context) {
                 return AlertDialog(
-                  title: Text('Farbe auswählen'),
+                  title: const Text('Farbe auswählen'),
                   content: SingleChildScrollView(
                     child: BlockPicker(
                       pickerColor: _selectedColor,

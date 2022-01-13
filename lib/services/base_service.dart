@@ -32,7 +32,7 @@ class BaseService {
     return dio;
   }
 
-  Future<Response> get(String path, {Map query, int requestCount: 0}) async {
+  Future<Response> get(String path, {Map query, int requestCount = 0}) async {
     try {
       return await _getDio().get(
         path,
@@ -46,7 +46,7 @@ class BaseService {
       if (error is ResponseError) {
         if (error == ResponseError.Timeout) {
           if (requestCount > 0) {
-            await Future.delayed(Duration(milliseconds: 50));
+            await Future.delayed(const Duration(milliseconds: 50));
             return get(path, query: query, requestCount: --requestCount);
           }
         }
@@ -56,7 +56,7 @@ class BaseService {
   }
 
   Future<Response> post(String path, Map<String, dynamic> data,
-      {int requestCount: 0}) async {
+      {int requestCount = 0}) async {
     try {
       return await _getDio().post(path, data: data);
     } catch (error, stacktrace) {
@@ -64,7 +64,7 @@ class BaseService {
       if (error is ResponseError) {
         if (error == ResponseError.Timeout) {
           if (requestCount > 0) {
-            await Future.delayed(Duration(milliseconds: 50));
+            await Future.delayed(const Duration(milliseconds: 50));
             return post(path, data, requestCount: --requestCount);
           }
         }

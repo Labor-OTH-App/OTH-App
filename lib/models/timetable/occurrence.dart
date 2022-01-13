@@ -23,18 +23,18 @@ class Occurrence {
       this.reminder});
 
   Occurrence.fromJson(Map<String, dynamic> data) {
-    this.id = data["id"];
-    this.exercise = data["exercise"];
-    this.room = data["room"];
-    this.startTime = DateTime.parse(data["startTime"]);
-    this.endTime = DateTime.parse(data["endTime"]);
-    this.repetition = enumDecode(RepetitionEnumMap, data["repetition"]);
-    this.timetableOccurrences = data["timetableOccurrences"]
+    id = data["id"];
+    exercise = data["exercise"];
+    room = data["room"];
+    startTime = DateTime.parse(data["startTime"]);
+    endTime = DateTime.parse(data["endTime"]);
+    repetition = enumDecode(RepetitionEnumMap, data["repetition"]);
+    timetableOccurrences = data["timetableOccurrences"]
         .map<TimetableOccurrence>(
             (event) => TimetableOccurrence.fromJson(event))
         .toList();
-    this.isDeleted = data["isDeleted"];
-    this.reminder = data["reminder"];
+    isDeleted = data["isDeleted"];
+    reminder = data["reminder"];
   }
 
   Map<String, dynamic> toMap() => {

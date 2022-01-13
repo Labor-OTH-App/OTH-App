@@ -17,10 +17,10 @@ class CandidateLoaded extends CandidateState {
   final List<Candidate> favoriteCandidates;
   final String type;
 
-  CandidateLoaded(this.candidates, this.favoriteCandidates, this.type);
+  const CandidateLoaded(this.candidates, this.favoriteCandidates, this.type);
 
   @override
-  List<Object> get props => [candidates, this.favoriteCandidates, this.type];
+  List<Object> get props => [candidates, favoriteCandidates, type];
 }
 
 class CandidateFailed extends CandidateState {}

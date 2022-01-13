@@ -14,6 +14,8 @@ import 'package:provider/provider.dart';
 class CandidateOverviewScreen extends StatefulWidget {
   static const routeName = "/candidate_overview_screen";
 
+  const CandidateOverviewScreen({Key key}) : super(key: key);
+
   @override
   _CandidateOverviewScreenState createState() {
     return _CandidateOverviewScreenState();
@@ -36,12 +38,12 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBarView(),
-      body: new GestureDetector(
+      body: GestureDetector(
           onTap: () {
-            FocusScope.of(context).requestFocus(new FocusNode());
+            FocusScope.of(context).requestFocus(FocusNode());
           },
           child: SingleChildScrollView(
-            child: Container(
+            child: SizedBox(
               // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
               height: MediaQuery.of(context).size.height -
                   AppBar().preferredSize.height -
@@ -54,7 +56,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("KANDIDAT:INNEN"),
+        title: const Text("KANDIDAT:INNEN"),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -79,7 +81,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
       return _getLoadingContent();
     }
     if (state is CandidateLoaded) {
-      if (state.candidates.length == 0) {
+      if (state.candidates.isEmpty) {
         return _getNoContent();
       }
       String type = state.type;
@@ -90,8 +92,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   }
 
   Widget _getNoContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
+    return const Padding(
+      padding: EdgeInsets.all(16),
       child: Text(
         "Keine Kandidat:innen vorhanden.",
         textAlign: TextAlign.center,
@@ -114,7 +116,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           mainAxisSize: MainAxisSize.max,
           children: [
-            Container(
+            SizedBox(
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
@@ -131,10 +133,10 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                 onPressed: () {
                   setStateForFilterType("Senat");
                 },
-                child: Text('Senat'),
+                child: const Text('Senat'),
               ),
             ),
-            Container(
+            SizedBox(
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
@@ -151,10 +153,10 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                 onPressed: () {
                   setStateForFilterType("Studentischer Konvent");
                 },
-                child: Text('Konvent'),
+                child: const Text('Konvent'),
               ),
             ),
-            Container(
+            SizedBox(
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
@@ -171,7 +173,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                 onPressed: () {
                   setStateForFilterType("Fakultaetsrat");
                 },
-                child: Text('Fakultätsrat'),
+                child: const Text('Fakultätsrat'),
               ),
             ),
           ],
@@ -181,10 +183,12 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         child: ListView.builder(
           shrinkWrap: true,
           // provide the type as key, so the list is updated correctly
-          key: new Key(type),
+          key: Key(type),
           itemCount: candidates != null ? candidates.length : 0,
-          itemBuilder: (BuildContext context, int index) => new CandidateWidget(
-              candidate: candidates[index], showDeleteDialog: false),
+          itemBuilder: (BuildContext context, int index) => CandidateWidget(
+              candidate: candidates[index],
+              isFavorite: candidates[index].isFavorite,
+              showDeleteDialog: false),
         ),
       ),
     ]);
@@ -192,8 +196,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
 
   Widget _getErrorContent() {
     return SingleChildScrollView(
-      physics: AlwaysScrollableScrollPhysics(),
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: const [
         Padding(
             padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Text(
@@ -237,8 +241,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
 
   setStateForFilterType(String type) {
     setState(() {
-      this._type = type;
-      BlocProvider.of<CandidateBloc>(context).add(UpdateFilterType(this._type));
+      _type = type;
+      BlocProvider.of<CandidateBloc>(context).add(UpdateFilterType(_type));
     });
   }
 }

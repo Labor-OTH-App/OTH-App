@@ -51,6 +51,6 @@ class LoadingIndicator {
         ? CircularProgressIndicator(
             backgroundColor: Theme.of(context).primaryColor,
           )
-        : CupertinoActivityIndicator();
+        : const CupertinoActivityIndicator();
   }
 }

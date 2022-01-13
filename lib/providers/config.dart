@@ -58,7 +58,7 @@ class Config with ChangeNotifier {
 
     // Updating selectedInFeed of selected Faculty
     List<Faculty> faculties = await FacultyStore.instance.getAll();
-    if (faculties.length > 0) {
+    if (faculties.isNotEmpty) {
       for (Faculty f in faculties) {
         if (f.identifier == newFaculty || newFaculty == "EXT") {
           f.selectedInFeed = true;
@@ -93,7 +93,7 @@ class Config with ChangeNotifier {
     try {
       var uri = Uri.parse(backendUrl + "v1/faculty");
 
-      var transport = new ClientTransportConnection.viaSocket(
+      var transport = ClientTransportConnection.viaSocket(
         await SecureSocket.connect(
           uri.host,
           uri.port,
@@ -103,16 +103,16 @@ class Config with ChangeNotifier {
 
       var stream = transport.makeRequest(
         [
-          new Header.ascii(':method', 'GET'),
-          new Header.ascii(':path', uri.path),
-          new Header.ascii(':scheme', uri.scheme),
-          new Header.ascii(':authority', uri.host),
+          Header.ascii(':method', 'GET'),
+          Header.ascii(':path', uri.path),
+          Header.ascii(':scheme', uri.scheme),
+          Header.ascii(':authority', uri.host),
         ],
         endStream: true,
       );
 
       await for (var message in stream.incomingMessages) {
-        var statusCode;
+        String statusCode;
         if (message is HeadersStreamMessage) {
           for (var header in message.headers) {
             var name = utf8.decode(header.name);
@@ -124,18 +124,18 @@ class Config with ChangeNotifier {
           // Use [message.bytes] (but respect 'content-encoding' header)
           String content = utf8.decode(message.bytes);
 
-          if (statusCode == 200) {
+          if (statusCode == "200") {
             final responseData =
                 List<Map<dynamic, dynamic>>.from(json.decode(content));
 
             // Manually parsing the response JSON because otherwise the data types were wrong
             List<Map<String, String>> parsedData = [];
-            responseData.forEach((element) {
+            for (var element in responseData) {
               parsedData.add({
                 "id": element["identifier"] as String,
                 "name": element["name"] as String
               });
-            });
+            }
 
             print(parsedData);
 

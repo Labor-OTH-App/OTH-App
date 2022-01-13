@@ -8,20 +8,21 @@ import 'package:oth_app/services/base_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CalendarService {
-  BaseService _baseService = BaseService();
+  final BaseService _baseService = BaseService();
 
   static const int _fetchMaxMonthBack = 1;
   static const int _fetchMaxMonthForward = 4;
 
   Future<List<Event>> getEvents(
-      {String deltaToken: '', int requestCount: 0}) async {
+      {String deltaToken = '', int requestCount = 0}) async {
     try {
       var queryParameters = _getQueryParameters();
 
-      if (deltaToken != '')
+      if (deltaToken != '') {
         queryParameters.addAll({
           'deltaToken': deltaToken,
         });
+      }
 
       final res = await _baseService.get(APIConfig.CALENDAR_EVENT,
           query: queryParameters, requestCount: requestCount);
@@ -36,7 +37,7 @@ class CalendarService {
 
       List<Event> parsedEvents = [];
 
-      if (rawEvents.length > 0) {
+      if (rawEvents.isNotEmpty) {
         for (int i = 0; i < rawEvents.length; i++) {
           var event = rawEvents[i];
           switch (event['eventType']) {
@@ -85,7 +86,7 @@ class CalendarService {
     }
   }
 
-  Future<List<EventCategory>> getAllCategories({int requestCount: 0}) async {
+  Future<List<EventCategory>> getAllCategories({int requestCount = 0}) async {
     try {
       final res = await _baseService.get(APIConfig.CALENDAR_CATEGORY,
           requestCount: requestCount);

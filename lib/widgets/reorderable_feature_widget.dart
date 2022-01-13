@@ -25,9 +25,10 @@ import 'package:page_indicator/page_indicator.dart';
 import 'package:provider/provider.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
-  final Widget _electionButton;
+  final Widget electionButton;
 
-  RearrangeableFeaturePageview(this._electionButton);
+  const RearrangeableFeaturePageview({Key key, this.electionButton})
+      : super(key: key);
 
   @override
   _RearrangeableFeaturePageviewState createState() =>
@@ -50,7 +51,7 @@ class _RearrangeableFeaturePageviewState
     extends State<RearrangeableFeaturePageview> {
   List<Widget> navButtonList;
   List<Feature> featureOrder;
-  HashMap<Feature, Widget> featureButtonMap = new HashMap<Feature, Widget>();
+  HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
   PageController controller = PageController(initialPage: 0);
 
   static const FEATURE_ROWS_PER_PAGE = 3;
@@ -70,12 +71,12 @@ class _RearrangeableFeaturePageviewState
         child: Positioned(
           right: 0,
           child: Container(
-            padding: EdgeInsets.all(3),
-            decoration: BoxDecoration(
+            padding: const EdgeInsets.all(3),
+            decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 //borderRadius: BorderRadius.circular(10),
                 color: Colors.deepOrange),
-            constraints: BoxConstraints(
+            constraints: const BoxConstraints(
               minWidth: 20,
               minHeight: 20,
             ),
@@ -87,7 +88,7 @@ class _RearrangeableFeaturePageviewState
                       name +
                       ": " +
                       '$notificationCount',
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.black,
                     fontSize: 16,
                   ),
@@ -170,14 +171,14 @@ class _RearrangeableFeaturePageviewState
   Widget _getFeatureButtonContainer(homeScreenButtonSize,
       homeScreenButtonIconSize, icon, onPressed) {
     return Container(
-        margin: EdgeInsets.only(bottom: 2),
+        margin: const EdgeInsets.only(bottom: 2),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Theme.of(context).accentColor,
-          boxShadow: [
+          color: Theme.of(context).colorScheme.secondary,
+          boxShadow: const [
             BoxShadow(
               color: Colors.black26,
-              offset: new Offset(0.0, 5.0),
+              offset: Offset(0.0, 5.0),
               blurRadius: 5.0,
             ),
           ],
@@ -206,11 +207,11 @@ class _RearrangeableFeaturePageviewState
     if (controller.page < _getTotalPageAmount() - 1 &&
         maxScreenWidthOffsetRatio >= 1.0 - RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD) {
       controller.animateToPage(controller.page.toInt() + 1,
-          curve: Curves.fastLinearToSlowEaseIn, duration: Duration(milliseconds: 600));
+          curve: Curves.fastLinearToSlowEaseIn, duration: const Duration(milliseconds: 600));
     } else if (controller.page > 0 &&
         maxScreenWidthOffsetRatio <= LEFT_SCREEN_SWITCH_RATIO_THRESHOLD) {
       controller.animateToPage(controller.page.toInt() - 1,
-          curve: Curves.fastLinearToSlowEaseIn, duration: Duration(milliseconds: 600));
+          curve: Curves.fastLinearToSlowEaseIn, duration: const Duration(milliseconds: 600));
     }
   }
 
@@ -234,7 +235,7 @@ class _RearrangeableFeaturePageviewState
     double homeScreenButtonIconSize = homeScreenButtonSize * 0.65;
 
     Container featureButton = Container(
-      constraints: BoxConstraints(minWidth: 100, maxWidth: 200),
+      constraints: const BoxConstraints(minWidth: 100, maxWidth: 200),
       margin: EdgeInsets.symmetric(vertical: homeScreenButtonMargin),
       child: Column(
         children: <Widget>[
@@ -263,17 +264,15 @@ class _RearrangeableFeaturePageviewState
             excludeSemantics: true,
             child: Card(
               elevation: 4,
-              color: Theme
-                  .of(context)
-                  .accentColor,
+              color: Theme.of(context).colorScheme.secondary,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25)),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Text(
                   text,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.black87),
+                  style: const TextStyle(color: Colors.black87),
                 ),
               ),
             ),
@@ -306,8 +305,8 @@ class _RearrangeableFeaturePageviewState
                   borderRadius: BorderRadius.circular(homeScreenButtonSize)),
               childWhenDragging: Material(
                 child: _getFeatureButtonContainer(homeScreenButtonSize,
-                    homeScreenButtonIconSize, Icon(null), onPressed),
-                borderRadius: BorderRadius.all(Radius.circular(10)),
+                    homeScreenButtonIconSize, const Icon(null), onPressed),
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
               ));
         }, onWillAccept: (data) {
           return true;
@@ -333,8 +332,8 @@ class _RearrangeableFeaturePageviewState
               borderRadius: BorderRadius.circular(homeScreenButtonSize)),
           childWhenDragging: Material(
             child: _getFeatureButtonContainer(homeScreenButtonSize,
-                homeScreenButtonIconSize, Icon(null), onPressed),
-            borderRadius: BorderRadius.all(Radius.circular(10)),
+                homeScreenButtonIconSize, const Icon(null), onPressed),
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
           ));
     }, onWillAccept: (data) {
       return true;
@@ -355,7 +354,7 @@ class _RearrangeableFeaturePageviewState
 
   // Builds and returns a map containing a navigation button for each feature
   HashMap<Feature, Widget> _buildNavButtons() {
-    HashMap<Feature, Widget> featureButtonMap = new HashMap<Feature, Widget>();
+    HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
     featureButtonMap.putIfAbsent(
         Feature.news_feed,
         () => _buildDraggableFeatureNavButton(
@@ -478,7 +477,7 @@ class _RearrangeableFeaturePageviewState
 
   // Builds the pages / columns and fills them with the feature navigation buttons
   List<Widget> _buildColumns() {
-    this.navButtonList = _getNavButtonList();
+    navButtonList = _getNavButtonList();
 
     int totalPageAmount = _getTotalPageAmount();
     List<Widget> featureRows = _buildFeatureRows();
@@ -489,13 +488,13 @@ class _RearrangeableFeaturePageviewState
     for (int i = 0; i < totalPageAmount; i++) {
       List<Widget> rowsToAdd = [];
       // First, the election button is added as the first element of the page / column if it is not null (meaning the election is active)
-      if (widget._electionButton != null) {
+      if (widget.electionButton != null) {
         rowsToAdd = [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: <Widget>[
-              widget._electionButton,
-              Padding(padding: EdgeInsets.only(top: 10)),
+              widget.electionButton,
+              const Padding(padding: EdgeInsets.only(top: 10)),
             ],
           )
         ];
@@ -507,7 +506,7 @@ class _RearrangeableFeaturePageviewState
           i * FEATURE_ROWS_PER_PAGE, indexOfLastRowOfPage + 1));
       columns.add(Column(
         children: <Widget>[
-          Padding(padding: EdgeInsets.only(top: 10)),
+          const Padding(padding: EdgeInsets.only(top: 10)),
           Flexible(
             fit: FlexFit.tight,
             child: Column(
@@ -527,9 +526,7 @@ class _RearrangeableFeaturePageviewState
         bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
         builder: (BuildContext context, FeatureButtonOrderState state) {
           if (state is FeatureButtonOrderLoaded) {
-            List<String> featureStrings = state.featureStrings == null
-                ? _buildFeatureStringsFromFeatures(Feature.values)
-                : state.featureStrings;
+            List<String> featureStrings = state.featureStrings ?? _buildFeatureStringsFromFeatures(Feature.values);
             featureOrder = _buildFeatureListFromStrings(featureStrings);
           }
           return _getContent();

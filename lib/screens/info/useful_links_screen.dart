@@ -26,11 +26,13 @@ class UsefulLinksScreen extends StatelessWidget {
     'EXT': ''
   };
 
+  const UsefulLinksScreen({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Nützliche Links"),
+        title: const Text("Nützliche Links"),
       ),
       body: ListView(
         children: [
@@ -151,10 +153,10 @@ class UsefulLinksScreen extends StatelessWidget {
       }
     });
 
-    if (link.length > 0) {
+    if (link.isNotEmpty) {
       return buildListTile(
           "Modulhandbücher ($selectedFaculty)", link, Icons.view_module);
     }
-    return Text('');
+    return const Text('');
   }
 }

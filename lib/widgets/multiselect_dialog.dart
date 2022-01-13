@@ -8,7 +8,7 @@ class MultiSelectDialogItem<V> {
 }
 
 class MultiSelectDialog<V> extends StatefulWidget {
-  MultiSelectDialog(
+  const MultiSelectDialog(
       {Key key, this.items, this.initialSelectedValues, this.title})
       : super(key: key);
 
@@ -23,6 +23,7 @@ class MultiSelectDialog<V> extends StatefulWidget {
 class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
   final _selectedValues = Set<V>();
 
+  @override
   void initState() {
     super.initState();
     if (widget.initialSelectedValues != null) {
@@ -52,10 +53,10 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(widget.title),
-      contentPadding: EdgeInsets.only(top: 12.0),
+      contentPadding: const EdgeInsets.only(top: 12.0),
       content: SingleChildScrollView(
         child: ListTileTheme(
-          contentPadding: EdgeInsets.fromLTRB(14.0, 0.0, 24.0, 0.0),
+          contentPadding: const EdgeInsets.fromLTRB(14.0, 0.0, 24.0, 0.0),
           child: ListBody(
             children: widget.items.map(_buildItem).toList(),
           ),
@@ -63,11 +64,11 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text('ABBRECHEN'),
+          child: const Text('ABBRECHEN'),
           onPressed: _onCancelTap,
         ),
         TextButton(
-          child: Text('OK'),
+          child: const Text('OK'),
           onPressed: _onSubmitTap,
         )
       ],

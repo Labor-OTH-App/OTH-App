@@ -39,7 +39,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         List<FeedItem> feedItems = await _newsFeedStore.getAll();
         List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
         int newItemCount = _calcNewItemCount(feedItems, lastDate);
-        if (faculties.length > 0 || feedItems.length > 0) {
+        if (faculties.isNotEmpty || feedItems.isNotEmpty) {
           yield NewsFeedLoaded(
               faculties, additionalFeeds, feedItems, newItemCount);
         }
@@ -68,9 +68,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
-        if (additionalFeeds == null) {
-          additionalFeeds = List.empty();
-        }
+        additionalFeeds ??= List.empty();
         List<FeedItem> feedItems =
             await _loadFeedItems(faculties, additionalFeeds);
         int newItemCount = _calcNewItemCount(feedItems, lastDate);

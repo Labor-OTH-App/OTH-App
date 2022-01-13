@@ -56,8 +56,9 @@ class RoomStore {
     final finder = Finder(filter: Filter.matches('id', roomId));
     final recordSnapshot = await _roomStore.find(await _db, finder: finder);
 
-    if (recordSnapshot.length > 0)
+    if (recordSnapshot.isNotEmpty) {
       return UniversityRoom.fromJson(recordSnapshot.first.value);
+    }
     return null;
   }
 }

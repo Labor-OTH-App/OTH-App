@@ -11,6 +11,8 @@ import 'package:oth_app/widgets/canteen/food_list.dart';
 class CanteenOverviewScreen extends StatefulWidget {
   static const routeName = "/canteen";
 
+  const CanteenOverviewScreen({Key key}) : super(key: key);
+
   @override
   State<StatefulWidget> createState() {
     return _CanteenOverviewScreenState();
@@ -18,15 +20,15 @@ class CanteenOverviewScreen extends StatefulWidget {
 }
 
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
-  PageController _pageController = PageController();
+  final PageController _pageController = PageController();
   List<DateTime> selectableDates =
       CanteenHelper.getDatesForCurrentAndNextWeek();
   DateTime selectedDate = CanteenHelper.getSelectedDate();
 
   // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget canteenSelection = Container(
-    child: CanteenSelection(),
-    margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+    child: const CanteenSelection(),
+    margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
   );
 
   void _updateDateFrom(int index) {
@@ -41,19 +43,24 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text("MENSAPLAN"),
+        title: const Text("MENSAPLAN"),
         actions: <Widget>[_buildIngredientPopupMenu()],
       ),
       body: Column(
         children: <Widget>[
           canteenSelection,
           Container(
-            child:
-                DateSelection(selectableDates, selectedDate, _pageController),
-            margin: EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+            child: DateSelection(
+                selectableDates: selectableDates,
+                selectedDate: selectedDate,
+                pageController: _pageController),
+            margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
           ),
           Expanded(
-            child: FoodList(selectableDates, _updateDateFrom, _pageController),
+            child: FoodList(
+                selectableDates: selectableDates,
+                onPageChanged: _updateDateFrom,
+                pageController: _pageController),
           )
         ],
       ),
@@ -72,13 +79,13 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
             popupMenuEntries
                 .add(_buildIngredientPopupMenuItem(value, key, true));
           });
-          popupMenuEntries.add(PopupMenuDivider());
+          popupMenuEntries.add(const PopupMenuDivider());
 
           // Add labelingIngredients to PopupMenu
           CanteenHelper.labelingIngredients.forEach((key, value) {
             popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
           });
-          popupMenuEntries.add(PopupMenuDivider());
+          popupMenuEntries.add(const PopupMenuDivider());
 
           // Add labelingAllergens to PopupMenu
           CanteenHelper.labelingAllergens.forEach((key, value) {
@@ -86,8 +93,8 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           });
 
           popupMenuEntries.addAll([
-            PopupMenuDivider(),
-            PopupMenuItem(value: "ok", child: Text("Ok"))
+            const PopupMenuDivider(),
+            const PopupMenuItem(value: "ok", child: Text("Ok"))
           ]);
 
           return popupMenuEntries;
@@ -103,7 +110,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
       value: ingredientName,
       child: Row(children: <Widget>[
         Container(
-          margin: EdgeInsets.only(right: 8),
+          margin: const EdgeInsets.only(right: 8),
           child: isNonAllergen
               ? IconTheme(
                   data: IconThemeData(color: primaryColorOfTheme),

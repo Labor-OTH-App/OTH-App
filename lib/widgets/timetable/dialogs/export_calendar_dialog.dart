@@ -8,6 +8,8 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class ExportCalendarDialog extends StatefulWidget {
+  const ExportCalendarDialog({Key key}) : super(key: key);
+
   @override
   _ExportCalendarDialogState createState() => _ExportCalendarDialogState();
 }
@@ -26,7 +28,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   List<Subject> _subjects;
 
   _ExportCalendarDialogState() {
-    _deviceCalendarPlugin = new DeviceCalendarPlugin();
+    _deviceCalendarPlugin = DeviceCalendarPlugin();
   }
 
   @override
@@ -38,8 +40,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text("Wähle deinen Kalender zum Exportieren"),
-      content: Container(
+      title: const Text("Wähle deinen Kalender zum Exportieren"),
+      content: SizedBox(
         height: MediaQuery.of(context).size.height * 0.6,
         width: MediaQuery.of(context).size.height * 0.5,
         child: ListView.builder(
@@ -151,7 +153,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
           title: Text(text),
           actions: <Widget>[
             TextButton(
-                child: Text('OK'),
+                child: const Text('OK'),
                 onPressed: () {
                   Navigator.of(context).pop();
                 }),

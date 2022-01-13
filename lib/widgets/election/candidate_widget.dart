@@ -13,15 +13,18 @@ import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 
 class CandidateWidget extends StatefulWidget {
   final Candidate candidate;
+  final bool isFavorite;
   final bool showDeleteDialog;
 
-  CandidateWidget({Candidate candidate, bool showDeleteDialog})
-      : this.candidate = candidate,
-        this.showDeleteDialog = showDeleteDialog;
+  const CandidateWidget(
+      {Key key,
+      @required this.candidate,
+      @required this.isFavorite,
+      @required this.showDeleteDialog})
+      : super(key: key);
 
   @override
-  _CandidateWidgetState createState() =>
-      _CandidateWidgetState(candidate, candidate.isFavorite, showDeleteDialog);
+  _CandidateWidgetState createState() => _CandidateWidgetState();
 }
 
 class _CandidateWidgetState extends State<CandidateWidget> {
@@ -29,6 +32,8 @@ class _CandidateWidgetState extends State<CandidateWidget> {
 
   @override
   void initState() {
+    candidate = widget.candidate;
+    showDeleteDialog = widget.showDeleteDialog;
     super.initState();
   }
 
@@ -41,9 +46,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   bool _isFavorite;
   bool showDeleteDialog;
 
-  _CandidateWidgetState(
-      this.candidate, this._isFavorite, this.showDeleteDialog);
-
   @override
   Widget build(BuildContext context) {
     return BlocConsumer(
@@ -51,7 +53,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
         listener: (BuildContext context, CandidateState state) {
           if (state is CandidateLoaded) {
             setState(() {
-              candidate = widget.candidate;
               candidate.isFavorite = state.candidates
                   .firstWhere((itCandidate) => itCandidate.id == candidate.id)
                   .isFavorite;
@@ -67,14 +68,14 @@ class _CandidateWidgetState extends State<CandidateWidget> {
       padding: const EdgeInsets.all(0.0),
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
-        child: new GestureDetector(
+        child: GestureDetector(
           onTap: () => Navigator.of(context).pushNamed(
               CandidateDetailScreen.routeName,
               arguments: CandidateDetailScreenArguments(
                   candidateId: candidate.id, isFavorite: _isFavorite)),
           child: Card(
             elevation: 5,
-            margin: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
+            margin: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
             shadowColor: Colors.black,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.0),
@@ -89,10 +90,10 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                     Container(
                         width: 80.0,
                         height: 80.0,
-                        margin: EdgeInsets.fromLTRB(8.0, 8.0, 4.0, 4.0),
-                        decoration: new BoxDecoration(
+                        margin: const EdgeInsets.fromLTRB(8.0, 8.0, 4.0, 4.0),
+                        decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            image: new DecorationImage(
+                            image: DecorationImage(
                               fit: BoxFit.fill,
                               image: NetworkImage(ApiConfigHelper.getApiUrl() +
                                   APIConfig.ELECTION_CANDIDATES_API +
@@ -105,7 +106,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Padding(
-                            padding: EdgeInsets.only(
+                            padding: const EdgeInsets.only(
                                 left: 10.0, top: 8.0, bottom: 8.0),
                             child: Row(
                               children: <Widget>[
@@ -119,26 +120,26 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                           candidate.firstName +
                                               " " +
                                               candidate.lastName,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                               fontSize: 16,
                                               color: Colors.black)),
                                       Text(candidate.course,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                               fontSize: 14,
                                               color: Colors.black54)),
                                       Text(
                                           "Semester " +
                                               candidate.term.toString(),
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                               fontSize: 14,
                                               color: Colors.black54)),
-                                      Text(""),
+                                      const Text(""),
                                       Text(
                                           (candidate.motto != null &&
                                                   candidate.motto != "")
                                               ? "\"" + candidate.motto + "\""
                                               : "",
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                               fontSize: 17,
                                               color: Colors.black54)),
                                     ],
@@ -164,7 +165,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
 
                           setState(() {
                             if (action == ConfirmAction.ACCEPT) {
-                              setState(() => this._isFavorite = false);
+                              setState(() => _isFavorite = false);
                               BlocProvider.of<CandidateBloc>(context)
                                   .add(UpdateFavoriteStatus(candidate));
                             }
@@ -194,7 +195,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
       barrierDismissible: false, // user must tap button for close dialog!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Favorit löschen?'),
+          title: const Text('Favorit löschen?'),
           semanticLabel: 'Favorit löschen?',
           content: const Text('Kandidat:in aus Favoriten entfernen?'),
           actions: [

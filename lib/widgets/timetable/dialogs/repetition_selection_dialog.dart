@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class RepetitionSelectionDialog extends StatefulWidget {
   final int selectedRepetition;
 
-  RepetitionSelectionDialog({this.selectedRepetition});
+  const RepetitionSelectionDialog({Key key, this.selectedRepetition})
+      : super(key: key);
 
   @override
   _RepetitionSelectionDialogState createState() =>
@@ -29,7 +30,7 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text("Wähle das Zeitintervall"),
-      content: Container(
+      content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         child: ListView.builder(
           shrinkWrap: true,
