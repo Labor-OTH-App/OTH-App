@@ -249,11 +249,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   )
                 ]);
           } else {
-            return PhotoView(
+            return GestureDetector(onTap: () {
+              Navigator.of(context, rootNavigator: true).pop();
+            },
+                child: PhotoView(
               imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
               minScale: PhotoViewComputedScale.contained,
               maxScale: 5.0,
-            );
+                ));
           }
         });
   }
@@ -375,7 +378,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
-                  Navigator.of(context).pushNamed(HomeScreen.routeName);
+                  Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
             ],
