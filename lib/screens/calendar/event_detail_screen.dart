@@ -238,8 +238,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Future<bool> _onWillPop() async {
-    Navigator.pushNamed(
-        context, CalendarOverviewScreen.routeName);
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => CalendarOverviewScreen(),
+      ),
+    );
   }
 
   @override
