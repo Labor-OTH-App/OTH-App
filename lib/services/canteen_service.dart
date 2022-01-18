@@ -6,8 +6,8 @@ import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
 
 class CanteenService {
-  final BaseService _baseService = BaseService();
-  final DateFormat _dateFormat = DateFormat("yyyy-MM-dd");
+  BaseService _baseService = BaseService();
+  DateFormat _dateFormat = DateFormat("yyyy-MM-dd");
 
   Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {
     try {
@@ -22,17 +22,20 @@ class CanteenService {
       List<Food> foodItems =
           rawFood.map((food) => Food.fromJson(food)).toList();
 
+      final String postData = "_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_";
+      final semiStructuredData = await _baseService.postUrlEncoded(APIConfig.OPEN_MENSA_MEAL_PLANS_API, postData);
+      sortFoodInfo(semiStructuredData, foodItems);
+
       return foodItems;
     } on DioError catch (error, stacktrace) {
       print(error);
       print(stacktrace);
 
-      if (error.response.statusCode == 404) {
+      if (error.response.statusCode == 404)
         // Mensa API returns 404, when there is no food plan for the specific day
         return List.empty(growable: true);
-      } else {
+      else
         return Future.error(error);
-      }
     } catch (error, stacktrace) {
       print(error);
       print(stacktrace);
