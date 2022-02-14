@@ -50,6 +50,7 @@ class APIConfig {
   /// URL for canteen plan
   ///
   static const String OPEN_MENSA_API = "https://openmensa.org/api/v2/canteens";
+  static const String OPEN_MENSA_MEAL_PLANS_API = "https://www.stwno.de/infomax/daten-extern/html/speiseplan-render.php";
 
   ///
   /// URL for bus connection plan
