@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:dio_http2_adapter/dio_http2_adapter.dart';
@@ -90,5 +91,43 @@ class BaseService {
       }
     }
     return error;
+  }
+
+  Future<Response> postUrlEncoded(String path, String data, {int requestCount = 0}) async {
+    try {
+      var dio = Dio(BaseOptions(
+        baseUrl: path,
+        connectTimeout: 5000,
+        receiveTimeout: 100000,
+      ));
+
+      Response response;
+      var postData = utf8.encode(data);
+
+      response = await dio.post(
+        '/post',
+        data: Stream.fromIterable([postData]),
+        // Send data with "application/x-www-form-urlencoded" format
+        options: Options(
+            headers: {
+              // Set content-length
+              HttpHeaders.contentLengthHeader: postData.length,
+            },
+            contentType: Headers.formUrlEncodedContentType
+        ),
+      );
+      return response;
+    } catch (error, stacktrace) {
+        final parsedError = _parseError(error, stacktrace);
+        if (error is ResponseError) {
+          if (error == ResponseError.Timeout) {
+            if (requestCount > 0) {
+              await Future.delayed(const Duration(milliseconds: 50));
+              return postUrlEncoded(path, data, requestCount: --requestCount);
+            }
+          }
+        }
+        return Future.error(parsedError);
+    }
   }
 }

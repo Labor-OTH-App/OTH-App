@@ -158,6 +158,15 @@ class _FoodListState extends State<FoodList> {
               trailing: _buildTrailingIcon(food),
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+              leading: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                      minWidth: 72,
+                      minHeight: 44,
+                      maxWidth: 92,
+                      maxHeight: 92,
+                  ),
+                  child: food.url != null ? Image.network('https://${food.url}') : null,
+              ),
             ),
           ),
         ))));

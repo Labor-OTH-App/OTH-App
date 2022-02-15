@@ -1,12 +1,14 @@
 import 'food_price.dart';
+import 'package:dio/dio.dart';
 
 class Food {
   final String name;
   final String category;
   final FoodPrice foodPrice;
   final List<String> ingredients;
+  String url;
 
-  Food(this.name, this.category, this.foodPrice, this.ingredients);
+  Food(this.name, this.category, this.foodPrice, this.ingredients, this.url);
 
   factory Food.fromJson(Map<String, dynamic> json) {
     return Food(
@@ -14,6 +16,46 @@ class Food {
         json['category'],
         FoodPrice(json['prices']['students'], json['prices']['employees'],
             json['prices']['pupils'], json['prices']['other']),
-        List.from(json['notes']));
+        List.from(json['notes']),
+        json['url'],);
   }
+}
+
+void sortFoodInfo(Response rawData, List<Food> foodItems) async {
+  List<String> listFoodInfo = [];
+
+  RegExp regExpSemiStructuredDataToFoodInfo = RegExp(
+    r"artikel'>(.+?)<",
+    caseSensitive: false,
+    multiLine: false,
+  );
+
+  RegExp regExpFoodInfoToSortedUrl = RegExp(
+    r"www(.+?)\.jpg",
+    caseSensitive: false,
+    multiLine: false,
+  );
+
+  var unsortedFoodInfo = regExpSemiStructuredDataToFoodInfo.allMatches(rawData.data.toString());
+  for (var element in unsortedFoodInfo) {
+    if (element[0].contains('www')) {
+      listFoodInfo.add(regExpFoodInfoToSortedUrl.stringMatch(element[0].toString()).toString());
+    } else if (element[0].contains(' <')) {
+      listFoodInfo.add(element[0].toString().substring(9, element[0].toString().indexOf(' <')));
+    } else if (element[0].contains('<')) {
+      listFoodInfo.add(element[0].toString().substring(9, element[0].toString().indexOf('<')));
+    } else {
+      listFoodInfo.add(null);
+    }
+  }
+
+  listFoodInfo.asMap().forEach((i, value) {
+    if (i+1 != listFoodInfo.length && listFoodInfo[i+1].contains('www')) {
+      for (var element in foodItems) {
+        if (element.name == listFoodInfo[i]) {
+          element.url = listFoodInfo[i+1];
+        }
+      }
+    }
+  });
 }
