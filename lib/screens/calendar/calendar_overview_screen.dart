@@ -175,16 +175,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     }
   }
 
-  int _getDaysOfMonth() {
-    if (_selectedDate.month == 12) {
-      return DateTime(_selectedDate.year + 1, 1, 1)
-          .difference(DateTime(_selectedDate.year, _selectedDate.month, 1))
-          .inDays;
-    }
-    return DateTime(_selectedDate.year, _selectedDate.month + 1, 1)
-        .difference(DateTime(_selectedDate.year, _selectedDate.month, 1))
-        .inDays;
-  }
+  int _getDaysOfMonth() =>
+      DateTime(_selectedDate.year, _selectedDate.month + 1, 0).day;
 
   void _setScrollingOffsetsAndGroupedEvents() {
     _scrollingOffsets.clear();
