@@ -11,14 +11,14 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
     'oth_app_channel_id',
     'oth_app',
-    'OTH-App lokale Benachrichtigungen bei Events',
-    importance: Importance.Max,
-    priority: Priority.High,
+    channelDescription: 'OTH-App lokale Benachrichtigungen bei Events',
+    importance: Importance.max,
+    priority: Priority.high,
     ticker: 'ticker',
     icon: 'notification_icon');
 var iOSPlatformChannelSpecifics = const IOSNotificationDetails();
 var platformChannelSpecifics = NotificationDetails(
-    androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
+    android: androidPlatformChannelSpecifics, iOS: iOSPlatformChannelSpecifics);
 
 Future<void> scheduleTimetableOccurrenceNotification(
     Subject subject, TimetableOccurrence ttOcc) async {
