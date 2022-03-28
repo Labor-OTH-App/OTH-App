@@ -1,8 +1,11 @@
 import 'package:device_calendar/device_calendar.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:timezone/standalone.dart';
 
 class ExportHelper {
+  static final Location timezoneLocation = getLocation('Europe/Berlin');
+
   static RecurrenceRule getRecurrenceRule(Occurrence occurrence) {
     Repetition rep = occurrence.repetition;
     if ("Repetition.weekly" == rep.toString()) {
@@ -25,8 +28,8 @@ class ExportHelper {
     Repetition rep = occurrence.repetition;
     final event = Event(calendarId);
     event.title = subject.shortName;
-    event.start = occurrence.startTime;
-    event.end = occurrence.endTime;
+    event.start = TZDateTime.from(occurrence.startTime, timezoneLocation);
+    event.end = TZDateTime.from(occurrence.endTime, timezoneLocation);
     if (occurrence.reminder) {
       List<Reminder> reminder = [Reminder(minutes: 15)];
       event.reminders = reminder;
