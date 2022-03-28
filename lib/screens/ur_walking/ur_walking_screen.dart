@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_webview_plugin/flutter_webview_plugin.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class UrWalkingScreen extends StatelessWidget {
   static const routeName = "/ur-walking-screen";
@@ -8,11 +8,15 @@ class UrWalkingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WebviewScaffold(
-      url: 'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur',
+    return Scaffold(
       appBar: AppBar(
-        title: const Text("Campus Navigation"),
+        title: const Text('Campus Navigation'),
       ),
+      body: const WebView(
+         initialUrl: 'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur',
+        javascriptMode: JavascriptMode.unrestricted,
+       ),
     );
   }
+
 }
