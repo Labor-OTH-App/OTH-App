@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class ShowElectionPdfScreen extends StatelessWidget {
   static const routeName = "/show_election_pdf_screen";
@@ -16,7 +17,10 @@ class ShowElectionPdfScreen extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           if (!snapshot.hasError && snapshot.hasData) {
-            return PDFViewer(document: snapshot.data);
+            return SfPdfViewer.network(
+              pdfUrl,
+              key: GlobalKey(),
+            );
           } else {
             return Center(
               child: SizedBox(

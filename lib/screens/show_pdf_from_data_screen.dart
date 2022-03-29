@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
 import 'package:oth_app/models/pdf_data_screen_arguments.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class ShowPdfFromDataScreen extends StatelessWidget {
   static const routeName = "/show_pdf_from_data_screen";
@@ -31,7 +31,7 @@ class ShowPdfFromDataScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text("Detail PDF"),
+        title: const Text("Job PDF"),
         actions: [
           IconButton(
             icon: const Icon(Icons.share),
@@ -39,7 +39,10 @@ class ShowPdfFromDataScreen extends StatelessWidget {
           )
         ],
       ),
-      body: PDFViewer(document: arguments.pdf),
+      body: SfPdfViewer.network(
+        arguments.pdfUrl,
+        key: GlobalKey(),
+      ),
     );
   }
 }
