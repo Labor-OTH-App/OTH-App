@@ -9,7 +9,7 @@ class ShowPdfFromDataScreen extends StatelessWidget {
 
   const ShowPdfFromDataScreen({Key key}) : super(key: key);
 
-  void _sharePdf(PDFDocument pdfDocument) async {
+  void _sharePdf(BuildContext context, PDFDocument pdfDocument) async {
     try {
       await Share.shareFiles([pdfDocument.filePath], text: "Job Details");
     } catch (ex) {
@@ -20,6 +20,7 @@ class ShowPdfFromDataScreen extends StatelessWidget {
         content: Text(
             'Ups! Beim Teilen ist ein Fehler aufgetreten'),
       );
+      ScaffoldMessenger.of(context).showSnackBar(errorSnackBar);
     }
   }
 
@@ -35,7 +36,7 @@ class ShowPdfFromDataScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.share),
-            onPressed: () => _sharePdf(arguments.pdf),
+            onPressed: () => _sharePdf(context, arguments.pdf),
           )
         ],
       ),
