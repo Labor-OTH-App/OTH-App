@@ -279,8 +279,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
-      PickedFile img =
-      await ImagePicker().getImage(source: ImageSource.gallery);
+      XFile img =
+      await ImagePicker().pickImage(source: ImageSource.gallery);
       if (img != null) {
         selectedImages.add(await img.readAsBytes());
         setState(() {});
