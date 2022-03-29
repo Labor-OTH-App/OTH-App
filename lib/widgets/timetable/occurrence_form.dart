@@ -75,7 +75,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   @override
   void initState() {
     super.initState();
-    _occurrence = widget.occurrence ?? Occurrence(id: Uuid().v1());
+    _occurrence = widget.occurrence ?? Occurrence(id: const Uuid().v1());
     // pre fill values for start and end time if available
     if (widget.timeSlotStartDate != null) {
       _occurrence.startTime = widget.timeSlotStartDate;

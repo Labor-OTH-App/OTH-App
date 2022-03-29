@@ -549,7 +549,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
   }
 
   Future<void> _scheduleNotification(Duration duration) async {
-    uuid = Uuid().hashCode;
+    uuid = const Uuid().hashCode;
     String time = '';
     switch (_radioValue) {
       case 0:
