@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
-import 'package:xml/xml.dart' as xml;
 import 'package:flutter/material.dart';
+import 'package:xml/xml.dart';
 
 class RssFeedHelpers {
   static const String RZ_URL =
@@ -51,7 +51,7 @@ class RssFeedHelpers {
       var response = await request.close();
       if (response.statusCode == HttpStatus.ok) {
         String rawOut = await response.transform(utf8.decoder).join();
-        Iterable xmlOut = xml.parse(rawOut).findAllElements('item');
+        Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
         xmlOut
             .map((node) => parseFeedItem(node, color))
             .forEach((a) => result.add(a));
@@ -67,7 +67,7 @@ class RssFeedHelpers {
     return result;
   }
 
-  FeedItem parseFeedItem(xml.XmlElement xml, Color color) {
+  FeedItem parseFeedItem(XmlElement xml, Color color) {
     String title = xml.findElements('title').single.text;
     String descriptiontext = xml.findElements('description').single.text;
 
