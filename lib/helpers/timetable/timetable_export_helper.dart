@@ -2,10 +2,8 @@ import 'package:device_calendar/device_calendar.dart';
 import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
-import 'package:timezone/standalone.dart';
 
 class ExportHelper {
-  static final Location timezoneLocation = getLocation('Europe/Berlin');
 
   static RecurrenceRule getRecurrenceRule(Occurrence occurrence) {
     Repetition rep = occurrence.repetition;
