@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/physics.dart';
-import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
@@ -15,6 +14,7 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/helpers/data_helper.dart';
+import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/repositories/election_repository.dart';
@@ -125,7 +125,7 @@ void main() async {
 
   // initialize the settings
   var initializationSettings = InitializationSettings(
-      initializationSettingsAndroid, initializationSettingsIOS);
+      android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
     selectNotificationSubject.add(payload);
@@ -385,14 +385,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           DateTime(start.year, start.month, start.day, startTimeInHours);
       while (notificationTime.isBefore(end)) {
         if (now.isBefore(notificationTime)) {
-          flutterLocalNotificationsPlugin.schedule(
+          flutterLocalNotificationsPlugin.zonedSchedule(
               notificationTime.hashCode,
               "Hochschuhlwahlen 2021!",
               "Ab jetzt kannst du wählen!",
-              notificationTime,
+              TimezoneHelper.toTZDateTime(notificationTime),
               platformChannelSpecifics,
               androidAllowWhileIdle: true,
-              payload: json.encode({"elections": null}));
+              payload: json.encode({"elections": null}),
+              uiLocalNotificationDateInterpretation:
+                  UILocalNotificationDateInterpretation.absoluteTime);
         }
         notificationTime = notificationTime.add(const Duration(days: 1));
       }

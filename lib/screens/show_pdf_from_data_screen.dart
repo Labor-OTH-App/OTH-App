@@ -1,23 +1,27 @@
-import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
-import 'package:esys_flutter_share/esys_flutter_share.dart';
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
 import 'package:oth_app/models/pdf_data_screen_arguments.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class ShowPdfFromDataScreen extends StatelessWidget {
   static const routeName = "/show_pdf_from_data_screen";
 
   const ShowPdfFromDataScreen({Key key}) : super(key: key);
 
-  void _sharePdf(String pdfUrl) async {
-    var url = Uri.parse(pdfUrl);
-    var request = await HttpClient().getUrl(url);
-    var response = await request.close();
-    Uint8List bytes = await consolidateHttpClientResponseBytes(response);
-    await Share.file(
-        'Job Details', 'job_details.pdf', bytes, 'application/pdf');
+  void _sharePdf(BuildContext context, PDFDocument pdfDocument) async {
+    try {
+      await Share.shareFiles([pdfDocument.filePath], text: "Job Details");
+    } catch (ex) {
+      print(ex.toString());
+
+      // Display Error SnackBar
+      const errorSnackBar = SnackBar(
+        content: Text(
+            'Ups! Beim Teilen ist ein Fehler aufgetreten'),
+      );
+      ScaffoldMessenger.of(context).showSnackBar(errorSnackBar);
+    }
   }
 
   @override
@@ -28,15 +32,18 @@ class ShowPdfFromDataScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text("Detail PDF"),
+        title: const Text("Job PDF"),
         actions: [
           IconButton(
             icon: const Icon(Icons.share),
-            onPressed: () => _sharePdf(arguments.pdfUrl),
+            onPressed: () => _sharePdf(context, arguments.pdf),
           )
         ],
       ),
-      body: PDFViewer(document: arguments.pdf),
+      body: SfPdfViewer.network(
+        arguments.pdfUrl,
+        key: GlobalKey(),
+      ),
     );
   }
 }

@@ -12,7 +12,7 @@ class ElectionInformationsHelper {
 
       const apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
       final response = await http.Client().get(
-          apiUrl + APIConfig.ELECTION_INFO_API,
+          Uri.parse(apiUrl + APIConfig.ELECTION_INFO_API),
           headers: <String, String>{'Content-Type': 'application/json'});
       //body: json.encode(payload));
       if (response.statusCode == 200) {
