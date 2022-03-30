@@ -2,15 +2,15 @@ import 'dart:convert';
 
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
+import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/calendar/organizer.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 import 'package:html/parser.dart';
@@ -549,7 +549,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
   }
 
   Future<void> _scheduleNotification(Duration duration) async {
-    uuid = Uuid().hashCode;
+    uuid = const Uuid().hashCode;
     String time = '';
     switch (_radioValue) {
       case 0:
@@ -582,15 +582,16 @@ class _NotificationDialogState extends State<NotificationDialog> {
       }
     }
 
-    await flutterLocalNotificationsPlugin.schedule(
+    await flutterLocalNotificationsPlugin.zonedSchedule(
         uuid,
         _event.name,
         'Beginnt am ${DateFormat.yMMMEd("de_DE").format(_event.startTime).toString()} ${_event.isAllDay ? '(ganztägig)' : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
-        _date,
+        TimezoneHelper.toTZDateTime(_date),
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
-        payload: jsonEncode({"event": _event.toMap(), "time": time}));
-
+        payload: jsonEncode({"event": _event.toMap(), "time": time}),
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime);
   }
 
   void _setNotification() {

@@ -49,7 +49,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
     if (_subject == null) {
       _subject = Subject(
-          id: Uuid().v1(),
+          id: const Uuid().v1(),
           name: "",
           shortName: "",
           professor: "",
@@ -309,7 +309,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     int i = 0;
     do {
       TimetableOccurrence newTtOcc = TimetableOccurrence(
-          id: Uuid().v1(),
+          id: const Uuid().v1(),
           room: newOcc.room,
           name: _subject.name,
           shortName: _subject.shortName,

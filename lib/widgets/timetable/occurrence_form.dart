@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
+import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
@@ -75,7 +75,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   @override
   void initState() {
     super.initState();
-    _occurrence = widget.occurrence ?? Occurrence(id: Uuid().v1());
+    _occurrence = widget.occurrence ?? Occurrence(id: const Uuid().v1());
     // pre fill values for start and end time if available
     if (widget.timeSlotStartDate != null) {
       _occurrence.startTime = widget.timeSlotStartDate;

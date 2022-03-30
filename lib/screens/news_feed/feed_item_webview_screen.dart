@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_webview_plugin/flutter_webview_plugin.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class FeedItemWebviewScreen extends StatelessWidget {
   static const routeName = "/feed_item_webview_screen";
@@ -15,10 +15,13 @@ class FeedItemWebviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     FeedItem feedItem = _getFeedItem(context);
 
-    return WebviewScaffold(
-      url: feedItem.link,
+    return Scaffold(
       appBar: AppBar(
         title: Text(feedItem.title),
+      ),
+      body: WebView(
+        initialUrl: feedItem.link,
+        javascriptMode: JavascriptMode.unrestricted,
       ),
     );
   }

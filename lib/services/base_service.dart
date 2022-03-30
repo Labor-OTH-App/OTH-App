@@ -76,13 +76,13 @@ class BaseService {
 
   dynamic _parseError(error, stacktrace) {
     if (error is DioError) {
-      if (error.type == DioErrorType.RESPONSE) {
+      if (error.type == DioErrorType.response) {
         return error;
-      } else if (error.type == DioErrorType.CONNECT_TIMEOUT ||
-          error.type == DioErrorType.SEND_TIMEOUT ||
-          error.type == DioErrorType.RECEIVE_TIMEOUT) {
+      } else if (error.type == DioErrorType.connectTimeout ||
+          error.type == DioErrorType.sendTimeout ||
+          error.type == DioErrorType.receiveTimeout) {
         return ResponseError.Timeout;
-      } else if (error.type == DioErrorType.DEFAULT) {
+      } else if (error.type == DioErrorType.other) {
         if (error.error is SocketException) {
           if (error.error.osError.errorCode == 7) {
             return ResponseError.Timeout;

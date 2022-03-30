@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
@@ -280,8 +279,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
-      PickedFile img =
-      await ImagePicker().getImage(source: ImageSource.gallery);
+      XFile img =
+      await ImagePicker().pickImage(source: ImageSource.gallery);
       if (img != null) {
         selectedImages.add(await img.readAsBytes());
         setState(() {});
@@ -427,7 +426,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
       const apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
       final response =
-      await http.Client().post(apiUrl + APIConfig.FEEDBACK_PATH,
+      await http.Client().post(Uri.parse(apiUrl + APIConfig.FEEDBACK_PATH),
           headers: <String, String>{
             'Content-Type': 'application/json',
           },
