@@ -21,7 +21,7 @@ class FoodList extends StatefulWidget {
 }
 
 class _FoodListState extends State<FoodList> {
-  @override
+    @override
   Widget build(BuildContext context) {
     return PageView.builder(
       controller: widget.pageController,
@@ -184,6 +184,9 @@ class _FoodListState extends State<FoodList> {
               ),
             ),
           ),
+        ))
+    );
+    print(foodList[group].first.url);
         ))
     );
     //print(foodList[group].first.url);
