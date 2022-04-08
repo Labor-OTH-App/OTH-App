@@ -23,7 +23,6 @@ class FoodList extends StatefulWidget {
 class _FoodListState extends State<FoodList> {
     @override
   Widget build(BuildContext context) {
-      print('1_FoodListState -> build');
     return PageView.builder(
       controller: widget.pageController,
       onPageChanged: widget.onPageChanged,
@@ -39,7 +38,6 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _buildUiOnState(BuildContext context, CanteenPlanState state) {
-    print('2_buildUiOnState');
     if (state is CanteenPlanUninitialized) {
       return _getLoadingContent();
     } else if (state is CanteenPlanLoading) {
@@ -54,12 +52,10 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _getLoadingContent() {
-    print('x_getLoadingContent');
     return Center(child: LoadingIndicator(context).get());
   }
 
   Widget _buildLoadedContent(List<Food> food) {
-    print('3_buildLoadedContent');
     if (food.isNotEmpty) {
       return Container(
           margin: const EdgeInsets.only(left: 10, right: 10),
@@ -73,7 +69,6 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _getErrorContent() {
-    print('x_getErrorContent');
     return const Padding(
       padding: EdgeInsets.all(16),
       child: Center(
@@ -86,7 +81,6 @@ class _FoodListState extends State<FoodList> {
   }
 
   List<Widget> _buildFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
-    print('4_buildFoodListWidgets');
     var widgetList = <Widget>[];
     if (groupedFood.containsKey("Suppe")) {
       widgetList.addAll(_buildFoodGroup("Suppe", groupedFood));
@@ -103,12 +97,8 @@ class _FoodListState extends State<FoodList> {
     return widgetList;
   }
 
-  //5+6 erstellt die Gruppe Suppe
-    //7+8 einmal für jedes Gericht
-
   List<Widget> _buildFoodGroup(
       String group, Map<dynamic, List<Food>> foodList) {
-    print('5_buildFoodGroup');
     var widgetList = <Widget>[];
     widgetList.add(Stack(
       children: [
@@ -143,7 +133,7 @@ class _FoodListState extends State<FoodList> {
         ),
       ],
     ));
-    print('6_buildFoodGroup2');
+
     widgetList.addAll(foodList[group].map((food) => InkWell(
         // this enables us to focus the item and make the food list navigable via keyboard/dpad
         onTap: () => {},
@@ -201,7 +191,6 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _buildTrailingIcon(Food food) {
-    print('7_buildTrailingIcon');
     return Column(
       children: <Widget>[
         Text(CanteenHelper.formatFoodPrice(food.foodPrice.student)),
@@ -216,7 +205,6 @@ class _FoodListState extends State<FoodList> {
   }
 
   List<IconTheme> _buildIngredientIconFor(Food food) {
-    print('8_buildIngredientIconFor');
     var ingredients = food.ingredients.toSet();
     if (ingredients.contains('vegetarisch') && ingredients.contains('vegan')) {
       ingredients.remove('vegetarisch');
