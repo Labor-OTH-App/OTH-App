@@ -177,8 +177,10 @@ class _FoodListState extends State<FoodList> {
                   ),
                   //child: food.url != null ? Image.network('https://${food.url}') : null, //Bilder einfügen
                   child: food.url != null ? Image.network('https://${food.url}') :
-                    food.name == 'Curry Kokos Suppe' ? const ImageIcon(AssetImage("assets/icons/election/candidates.png")) :
-                    food.name == 'Gemischter Salat' ? const Image(image: AssetImage('assets/icons/mensa_extra/salat.png')) :
+                    food.name == 'Curry Kokos Suppe' ? const Image(image: AssetImage('assets/icons/mensa_extra/curry-kokos-suppe.jpg')) :
+                    food.name == 'Gemischter Salat' ? const Image(image: AssetImage('assets/icons/mensa_extra/salat.jpg')) :
+                    food.name == 'Pommes frites' ? const Image(image: AssetImage('assets/icons/mensa_extra/pommes.jpg')) :
+                    food.name == 'Mediterran Wedges' ? const Image(image: AssetImage('assets/icons/mensa_extra/wedges.jpg')) :
                     const Image(image: AssetImage('assets/icons/mensa_extra/No_image_available.png')) ,
                     //color: Theme.of(context).colorScheme.secondary,)
 
