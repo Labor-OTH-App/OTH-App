@@ -39,14 +39,14 @@ class AcknowledgementsScreen extends StatelessWidget {
                   "Unser größter Dank gilt unseren Studierenden, welche fakultätsübergreifend ein Team aus Entwickler:innen und Designer gebildet haben und seit dem Wintersemester 19/20 an der OTH App arbeiten. Ihre hervorragende Zusammenarbeit untereinander, sowie mit allen beteiligten Helfer:innen, führte zu dem Erfolg der OTH App. Die folgenden Studierenden haben an der organisatorischen und technischen Umsetzung der App gearbeitet:\n",
                   style: TextStyle(fontSize: 16)),
               const Text(
-                  "Jonas Schroll, Jonas Lehner, Balin Shakur, Christoph Loy, Jonathan Evenari, Lisa Hofmann, Max Kandzia, Michael Wagner, Philipp Beck, Fabian Vilsmeier, Andreas Rustler, Liam McNeilly, Christian Schütz, Markus Moser, Anna Graml, Sandra Weikl, Johannes Haindl, Dennis Fitzek und Julia Hamburg.\n",
+                  "Johanna Bartko, Philipp Beck, Bastian Beier, Giulia von Canal, Constantin Engl, Jonathan Evenari, Robert Fent, Tim Fischer, Dennis Fitzek, Anna Graml, Regina Griesbeck, Johannes Haindl, Julia Hamburg, Haydar Hamed-Jaber, Lisa Hofmann, Song-Hao Huang, Katharina Huber, Max Kandzia, Dominik Kienlein, Jonas Lehner, Adrian Leik, Christoph Loy, Liam McNeilly, Markus Moser, Simon Oppowa, Noah Petermann, Nicolas Rohrmaier, Andreas Rustler, Marc Schaeuffele, Jonas Schimmer, Manuel Schoenberger, Jonas Schroll, Christian Schütz, Balin Shakur, Fabian Vilsmeier, Michael Wagner, Sandra Weikl, Zihan Zhu\n",
                   textAlign: TextAlign.justify,
                   style: TextStyle(fontSize: 14)),
               const Text(
                   "Für die visuelle Umsetzung bedanken wir uns bei Orhan Akbulut, welcher mit großer Fachkompetenz im Bereich Industrie Design maßgeblich die Gestaltung der App beeinflusste.\n",
                   style: TextStyle(fontSize: 16)),
               const Text(
-                  "Besonderer Dank gilt auch einem Teil der Studierendenvertretung, die sich seit Beginn des Projekts an der Richtungsvorgabe und dem Erfolg des Projekts beteiligt haben.\n",
+                  "Besonderer Dank gilt auch dem Teil der Studierendenvertretung, welcher sich seit Beginn des Projekts an der Richtungsvorgabe und dem Erfolg des Projekts beteiligt haben.\n",
                   style: TextStyle(fontSize: 16)),
               const Text(
                   "Außerdem danken wir den Angehörigen der Hochschulleitung, welche die Rahmenbedingungen für die Umsetzung der App schufen. Hier gilt unser Dank besonders unserem Vizekanzler, Herrn Utto Spielbauer, welcher uns bei juristische Fragen stets zur Seite stand.\n",
