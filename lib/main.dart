@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/physics.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
@@ -13,6 +14,7 @@ import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
+import 'package:oth_app/firebase_options.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -130,6 +132,9 @@ void main() async {
       onSelectNotification: (String payload) async {
     selectNotificationSubject.add(payload);
   });
+
+  // initialize firebase app (necessary for push notifications)
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
