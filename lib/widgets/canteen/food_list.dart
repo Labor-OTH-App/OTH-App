@@ -181,6 +181,11 @@ class _FoodListState extends State<FoodList> {
                     food.name == 'Gemischter Salat' ? const Image(image: AssetImage('assets/icons/mensa_extra/salat.jpg')) :
                     food.name == 'Pommes frites' ? const Image(image: AssetImage('assets/icons/mensa_extra/pommes.jpg')) :
                     food.name == 'Mediterran Wedges' ? const Image(image: AssetImage('assets/icons/mensa_extra/wedges.jpg')) :
+                    food.name == 'Tiramisu im Glas' ? const Image(image: AssetImage('assets/icons/mensa_extra/tiramisu.jpg')) :
+                    food.name == 'Heidelbeerquark' ? const Image(image: AssetImage('assets/icons/mensa_extra/heidelbeerquark.jpg')) :
+                    food.name == 'Moccapudding - vegan' ? const Image(image: AssetImage('assets/icons/mensa_extra/pudding_dark.jpg')) :
+                    //food.name == 'Mediterran Wedges' ? const Image(image: AssetImage('assets/icons/mensa_extra/wedges.jpg')) :
+
                     const Image(image: AssetImage('assets/icons/mensa_extra/No_image_available.png')) ,
                     //color: Theme.of(context).colorScheme.secondary,)
 
