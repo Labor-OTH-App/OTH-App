@@ -17,7 +17,6 @@ class PushNotificationService {
   /// Initializes push notifications. This method needs to be called before
   /// any other method in this service can be used.
   Future<void> initialize(BuildContext context) async {
-    print("initializing firebase app ...");
     var fcm = FirebaseMessaging.instance;
     if (Platform.isIOS) {
       var settings = await fcm.requestPermission();
@@ -25,15 +24,6 @@ class PushNotificationService {
     }
     var token = await fcm.getToken();
     print("my token: $token");
-    FirebaseMessaging.onMessage.listen((message) {
-      print("onMessage: $message");
-      RemoteNotification notification = message.notification;
-      print(
-          "notification: title=${notification.title};body=${notification.body}");
-      print("data: ${message.data}");
-    });
-    FirebaseMessaging.onBackgroundMessage(onBackgroundMessage);
-
     FirebaseMessaging.onMessageOpenedApp
         .listen((message) => _handleMessage(context, message));
   }
@@ -48,13 +38,11 @@ class PushNotificationService {
 
   /// Subscribes to the topic with the given name.
   Future<void> subscribeToTopic(String topic) {
-    print("Subscribing to topic $topic");
     return FirebaseMessaging.instance.subscribeToTopic(topic);
   }
 
   /// Unsubscribes from the topic with the given name.
   Future<void> unsubscribeFromTopic(String topic) {
-    print("Unsubscribing from topic $topic");
     return FirebaseMessaging.instance.unsubscribeFromTopic(topic);
   }
 
@@ -62,11 +50,4 @@ class PushNotificationService {
     String route = message.data["route"];
     Navigator.pushNamed(context, route);
   }
-}
-
-Future<void> onBackgroundMessage(RemoteMessage message) async {
-  print("onBackgroundMessage: $message");
-  RemoteNotification notification = message.notification;
-  print("notification: title=${notification.title};body=${notification.body}");
-  print("data: ${message.data}");
 }
