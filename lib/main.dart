@@ -12,6 +12,7 @@ import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/firebase_options.dart';
@@ -167,7 +168,8 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
-        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc())
+        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc()),
+        BlocProvider<PushNotificationBloc>(create: (_) => PushNotificationBloc()),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
