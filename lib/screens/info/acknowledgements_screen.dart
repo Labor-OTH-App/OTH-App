@@ -36,9 +36,10 @@ class AcknowledgementsScreen extends StatelessWidget {
                   "Des Weiteren gilt unser Dank dem Verein der Freunde der OTH Regensburg e.V., insbesondere dem Vorstandsvorsitzenden Eduard Wagner. Er trug durch sein beständiges Engagement und vor allem durch ein hohes Maß an Lösungsorientierung und Innovation maßgeblich zu einem reibungslosen Ablauf des Entwicklungsprozesses bei.\n",
                   style: TextStyle(fontSize: 16)),
               const Text(
-                  "Unser größter Dank gilt unseren Studierenden, welche fakultätsübergreifend ein Team aus Entwickler:innen und Designer gebildet haben und seit dem Wintersemester 19/20 an der OTH App arbeiten. Ihre hervorragende Zusammenarbeit untereinander, sowie mit allen beteiligten Helfer:innen, führte zu dem Erfolg der OTH App. Die folgenden Studierenden haben an der organisatorischen und technischen Umsetzung der App gearbeitet:\n",
+                  "Unser größter Dank gilt unseren Studierenden, welche fakultätsübergreifend ein Team aus Entwickler:innen und Designer:innen gebildet haben und seit dem Wintersemester 19/20 an der OTH App arbeiten. Ihre hervorragende Zusammenarbeit untereinander, sowie mit allen beteiligten Helfer:innen, führte zu dem Erfolg der OTH App. Die folgenden Studierenden haben an der organisatorischen und technischen Umsetzung der App gearbeitet:\n",
                   style: TextStyle(fontSize: 16)),
               const Text(
+                  // NAMES SORTED ALPHABETICALLY
                   "Johanna Bartko, Philipp Beck, Bastian Beier, Giulia von Canal, Constantin Engl, Jonathan Evenari, Robert Fent, Tim Fischer, Dennis Fitzek, Anna Graml, Regina Griesbeck, Johannes Haindl, Julia Hamburg, Haydar Hamed-Jaber, Lisa Hofmann, Song-Hao Huang, Katharina Huber, Max Kandzia, Dominik Kienlein, Jonas Lehner, Adrian Leik, Christoph Loy, Liam McNeilly, Markus Moser, Simon Oppowa, Noah Petermann, Nicolas Rohrmaier, Andreas Rustler, Marc Schaeuffele, Jonas Schimmer, Manuel Schoenberger, Jonas Schroll, Christian Schütz, Balin Shakur, Fabian Vilsmeier, Michael Wagner, Sandra Weikl, Zihan Zhu\n",
                   textAlign: TextAlign.justify,
                   style: TextStyle(fontSize: 14)),
@@ -49,7 +50,7 @@ class AcknowledgementsScreen extends StatelessWidget {
                   "Besonderer Dank gilt auch dem Teil der Studierendenvertretung, welcher sich seit Beginn des Projekts an der Richtungsvorgabe und dem Erfolg des Projekts beteiligt haben.\n",
                   style: TextStyle(fontSize: 16)),
               const Text(
-                  "Außerdem danken wir den Angehörigen der Hochschulleitung, welche die Rahmenbedingungen für die Umsetzung der App schufen. Hier gilt unser Dank besonders unserem Vizekanzler, Herrn Utto Spielbauer, welcher uns bei juristische Fragen stets zur Seite stand.\n",
+                  "Außerdem danken wir den Angehörigen der Hochschulleitung, welche die Rahmenbedingungen für die Umsetzung der App schufen. Hier gilt unser Dank besonders unserem Vizekanzler, Herrn Utto Spielbauer, welcher uns bei juristischen Fragen stets zur Seite stand.\n",
                   style: TextStyle(fontSize: 16)),
               const Text(
                   "Zu guter Letzt möchten wir uns noch bei Jule Brischar für die Ausarbeitung der Product Pages und für die Gestaltung der Plakate bedanken, sowie bei Liam McNeilly, Anna Ströb, Paul Koperski und Regina Griesbeck für ihr Engagement und die Richtungsvorgabe des gesamten Projekts.\n",
