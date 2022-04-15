@@ -10,7 +10,7 @@ import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/models/webview_screen_arguments.dart';
 import 'package:oth_app/screens/election/election_informations_screen.dart';
-import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
@@ -214,11 +214,12 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         "Stud. Mitbestimmung",
                         () => Navigator.pushNamed(
                               context,
-                              ShowElectionPdfScreen.routeName,
+                              PdfFromUrlScreen.routeName,
                               arguments: PdfScreenArguments(
                                   title: "STUD. MITBESTIMMUNG",
-                                  pdfUrl: APIConfig.ELECTION_ORGANISATION_INFO_URL,
-                                  errorMessage: "Fehler"),
+                                  pdfUrl:
+                                      APIConfig.ELECTION_ORGANISATION_INFO_URL,
+                                  errorMessage: "Fehler beim laden"),
                             )),
                     const Divider(
                         height: 15,

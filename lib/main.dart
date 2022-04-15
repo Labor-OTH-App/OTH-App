@@ -29,11 +29,10 @@ import 'package:oth_app/screens/election/election_overview_screen.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
 import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
 import 'package:oth_app/screens/election/candidate_overview_screen.dart';
-import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
+import 'package:oth_app/screens/pdf_from_data_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
 import 'package:oth_app/screens/first_config/first_config_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
@@ -56,7 +55,7 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
@@ -241,10 +240,10 @@ class OthApp extends StatelessWidget {
             JobMarketFavoritesScreen.routeName: (ctx) =>
                 const JobMarketFavoritesScreen(),
             JobItemDetailScreen.routeName: (ctx) => const JobItemDetailScreen(),
-            ShowPdfFromUrlScreen.routeName: (ctx) =>
-                const ShowPdfFromUrlScreen(),
-            ShowPdfFromDataScreen.routeName: (ctx) =>
-                const ShowPdfFromDataScreen(),
+            PdfFromUrlScreen.routeName: (ctx) =>
+                const PdfFromUrlScreen(),
+            PdfFromDataScreen.routeName: (ctx) =>
+                const PdfFromDataScreen(),
             TimetableScreen.routeName: (ctx) => const TimetableScreen(),
             SubjectsOverviewScreen.routeName: (ctx) =>
                 const SubjectsOverviewScreen(),
@@ -257,8 +256,6 @@ class OthApp extends StatelessWidget {
                 const ElectionOverviewScreen(),
             ElectionInformationScreen.routeName: (ctx) =>
                 const ElectionInformationScreen(),
-            ShowElectionPdfScreen.routeName: (ctx) =>
-                const ShowElectionPdfScreen(),
             CandidateOverviewScreen.routeName: (ctx) =>
                 const CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) =>
