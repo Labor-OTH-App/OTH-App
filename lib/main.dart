@@ -61,7 +61,7 @@ import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
-import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
+import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
@@ -231,8 +231,8 @@ class OthApp extends StatelessWidget {
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
-            FeedItemWebviewScreen.routeName: (ctx) =>
-                const FeedItemWebviewScreen(),
+            WebviewScreen.routeName: (ctx) =>
+                const WebviewScreen(),
             RoomFinderOverviewScreen.routeName: (ctx) =>
                 const RoomFinderOverviewScreen(),
             RoomFinderDetailRoomsScreen.routeName: (ctx) =>

@@ -62,6 +62,9 @@ class APIConfig {
   ///
   static const String ELECTION_INFO_API = "/election";
   static const String ELECTION_CANDIDATES_API = "/candidates";
+  // Election SoSe 2022 (Change for upcoming elections)
+  static const String ELECTION_GENERAL_INFO_URL = "https://www.oth-regensburg.de/de/hochschule/organisation/hochschulwahl-2022.html";
+  static const String ELECTION_ORGANISATION_INFO_URL = "https://www.oth-regensburg.de/fileadmin/media/studium/campus-leben/studierendenvertretung/Hochschulwahl/infografik_studentische_mitbestimmung_neu.pdf";
 }
 
 enum ApiMode {
