@@ -1,10 +1,11 @@
 import 'package:oth_app/config/api_config.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'package:oth_app/models/election_info.dart';
 import 'dart:async';
 
-class ElectionInformationsHelper {
+import 'package:oth_app/models/election/election_info.dart';
+
+class ElectionInformationHelper {
   static ElectionInfo electionInfo;
 
   static Future<String> getTextFor(String electionUnit) async {
@@ -39,4 +40,10 @@ class ElectionInformationsHelper {
       return Future.error(error);
     }
   }
+
+  /// Returns true if election in time range to provided date
+  static bool isElectionInTime(ElectionInfo electionInfo, DateTime date) =>
+      electionInfo.startShowElectionInfo.isBefore(date) &&
+      electionInfo.endShowElectionInfo.isAfter(date);
+
 }

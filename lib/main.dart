@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/physics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
@@ -13,7 +14,9 @@ import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
+import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/helpers/data_helper.dart';
+import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
@@ -404,21 +407,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
+  /// Checks whether there are currently elections and displays the election button if data from the backend is provided
+  /// Note: In debug mode you can (de)activate the election button in the debug_config.dart
   Widget _buildElectionButton() {
     ElectionRepository electionRepository = ElectionRepository.instance;
     return FutureBuilder(
         future: electionRepository.fetchElectionInfo(),
         builder: (context, AsyncSnapshot<ElectionInfo> snapshot) {
           if (snapshot.hasData) {
-            // show the election button only when we are in the election time box
+            DateTime dateNow = DateTime.now();
             ElectionInfo electionInfo = snapshot.data;
-            DateTime now = DateTime.now();
 
             scheduleNotifications(
-                electionInfo.electionStart, electionInfo.electionEnd, now);
+                electionInfo.electionStart, electionInfo.electionEnd, dateNow);
 
-            if (electionInfo.startShowElectionInfo.isBefore(now) &&
-                electionInfo.endShowElectionInfo.isAfter(now)) {
+            if (ElectionInformationHelper.isElectionInTime(
+                    electionInfo, dateNow) ||
+                (DebugConfig.activeElectionScreenInDebug(kReleaseMode))) {
               // format text for button
               DateFormat formatter = DateFormat("dd. MMM", "de_DE");
               String date = formatter.format(electionInfo.electionStart) +
@@ -478,15 +483,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                       const AssetImage(
                                           "assets/icons/election/dropping-vote-in-box.png"),
                                       size: 30,
-                                      color: Theme.of(context).colorScheme.secondary,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .secondary,
                                     ),
                                     Text(heading,
                                         style: TextStyle(
-                                            color:
-                                                Theme.of(context).colorScheme.secondary,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .secondary,
                                             fontSize: 18)),
                                     Icon(Icons.arrow_forward_ios,
-                                        color: Theme.of(context).colorScheme.secondary,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .secondary,
                                         size: 24)
                                   ],
                                 ),
@@ -525,33 +535,33 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
       future:
-      Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done) {
           return !configResultSnapshot.data
               ? const FirstConfigScreen()
               : Scaffold(
-            appBar: AppBar(
-              centerTitle: true,
-              title: const Text("OTH APP"),
-              actions: <Widget>[
-                IconButton(
-                  icon: const Icon(Icons.settings),
-                  tooltip: "Einstellungen",
-                  onPressed: () {
-                    Navigator.of(context)
-                        .pushNamed(SettingsScreen.routeName);
-                  },
-                ),
-                IconButton(
-                  icon: const Icon(Icons.info_outline),
-                  tooltip: "Informationen",
-                  onPressed: () {
-                    Navigator.of(context).pushNamed(InfoScreen.routeName);
-                  },
-                ),
-              ],
-            ),
+                  appBar: AppBar(
+                    centerTitle: true,
+                    title: const Text("OTH APP"),
+                    actions: <Widget>[
+                      IconButton(
+                        icon: const Icon(Icons.settings),
+                        tooltip: "Einstellungen",
+                        onPressed: () {
+                          Navigator.of(context)
+                              .pushNamed(SettingsScreen.routeName);
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.info_outline),
+                        tooltip: "Informationen",
+                        onPressed: () {
+                          Navigator.of(context).pushNamed(InfoScreen.routeName);
+                        },
+                      ),
+                    ],
+                  ),
                   body: RearrangeableFeaturePageview(
                       electionButton: _buildElectionButton()));
         } else {
