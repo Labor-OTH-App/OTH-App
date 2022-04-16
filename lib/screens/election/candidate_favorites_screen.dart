@@ -115,8 +115,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       itemCount: favoriteCandidates.length,
       itemBuilder: (BuildContext context, int index) => CandidateWidget(
           candidate: favoriteCandidates[index],
-          isFavorite: favoriteCandidates[index].isFavorite,
-          showDeleteDialog: true),
+          isFavorite: favoriteCandidates[index].isFavorite),
     );
   }
 

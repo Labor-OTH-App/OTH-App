@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
+import 'package:oth_app/models/election/candidate.dart';
 
 class CandidateDetailScreenArguments {
-  final int candidateId;
-  final bool isFavorite;
+  final Candidate candidate;
 
   CandidateDetailScreenArguments(
-      {@required this.candidateId, @required this.isFavorite});
+      {@required this.candidate});
 }
