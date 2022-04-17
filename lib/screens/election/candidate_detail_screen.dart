@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
@@ -72,22 +73,15 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                       children: [
                         Column(
                           children: [
-                            Container(
-                              width: 80,
-                              height: 80,
-                              margin: const EdgeInsets.fromLTRB(
-                                  8.0, 13.0, 4.0, 2.0),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                image: DecorationImage(
-                                    image: NetworkImage(
-                                        ApiConfigHelper.getApiUrl() +
-                                            APIConfig.ELECTION_CANDIDATES_API +
-                                            "/" +
-                                            candidate.id.toString() +
-                                            "/image"),
-                                    fit: BoxFit.fill),
-                              ),
+                            CircleAvatar(
+                              radius: 40,
+                              backgroundColor: Colors.grey,
+                              backgroundImage: CachedNetworkImageProvider(
+                                  ApiConfigHelper.getApiUrl() +
+                                      APIConfig.ELECTION_CANDIDATES_API +
+                                      "/" +
+                                      candidate.id.toString() +
+                                      "/image"),
                             ),
                           ],
                         ),

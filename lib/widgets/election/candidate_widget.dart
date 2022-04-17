@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
@@ -80,21 +81,19 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   verticalDirection: VerticalDirection.down,
                   children: <Widget>[
-                    Container(
-                        width: 80.0,
-                        height: 80.0,
-                        margin: const EdgeInsets.fromLTRB(8.0, 8.0, 4.0, 4.0),
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            image: DecorationImage(
-                              fit: BoxFit.fill,
-                              // TODO catch exception
-                              image: NetworkImage(ApiConfigHelper.getApiUrl() +
-                                  APIConfig.ELECTION_CANDIDATES_API +
-                                  "/" +
-                                  candidate.id.toString() +
-                                  "/image"),
-                            ))),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8.0, 8.0, 4.0, 4.0),
+                      child: CircleAvatar(
+                        radius: 40,
+                        backgroundColor: Colors.grey,
+                        backgroundImage: CachedNetworkImageProvider(
+                            ApiConfigHelper.getApiUrl() +
+                                APIConfig.ELECTION_CANDIDATES_API +
+                                "/" +
+                                candidate.id.toString() +
+                                "/image"),
+                      ),
+                    ),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
