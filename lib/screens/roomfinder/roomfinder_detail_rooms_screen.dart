@@ -85,7 +85,10 @@ class _RoomFinderDetailRoomsScreenState
   }
 
   Widget _appBarView() => AppBar(
-      title: Text(buldings.letter + " GEBÄUDE"),
+      // show title without Gebäude if displaying nearest rooms
+      title: Text(buldings.letter.length > 1
+          ? buldings.letter
+          : buldings.letter + " GEBÄUDE"),
       //freeRooms.faculties.join(',').toString()
       centerTitle: true);
 
