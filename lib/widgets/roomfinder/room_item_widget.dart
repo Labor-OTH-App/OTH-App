@@ -3,7 +3,7 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
-import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
@@ -134,15 +134,15 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           ),
                           widget.planUrl != null
                               ? GestureDetector(
-                                  onTap: () => Navigator.pushNamed(
-                                        context,
-                                        PdfFromUrlScreen.routeName,
-                                        arguments: PdfScreenArguments(
-                                            title: "Raumplan",
-                                            pdfUrl: widget.planUrl,
-                                            errorMessage:
-                                                "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
-                                      ),
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => UrWalkingScreen(
+                                              dest: widget.room.urWalkingName,
+                                              destLabel: widget.room.name)),
+                                    );
+                                  },
                                   child: const Icon(Icons.location_on,
                                       size: 25, color: Colors.white))
                               : const SizedBox(),
