@@ -11,8 +11,13 @@ import 'package:oth_app/widgets/multiselect_dialog.dart';
 class FreeRoomsFilter extends StatefulWidget {
   final List<String> roomTypeFilter;
   final List<Equipment> equipmentFilter;
+  final VoidCallback onSearchClicked;
 
-  const FreeRoomsFilter({Key key, this.equipmentFilter, this.roomTypeFilter})
+  const FreeRoomsFilter(
+      {Key key,
+      this.equipmentFilter,
+      this.roomTypeFilter,
+      this.onSearchClicked})
       : super(key: key);
 
   @override
@@ -74,7 +79,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 children: <Widget>[
                   _buildFilterButton(
                     text: "Suchen",
-                    icon: const Icon(Icons.search, size: 20, color: Colors.white),
+                    icon:
+                        const Icon(Icons.search, size: 20, color: Colors.white),
                     onTap: _getSearchedRooms,
                   ),
                   const Spacer(),
@@ -401,7 +407,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       child: Container(
         width: FIELD_HEIGHT_FILTER,
         height: FIELD_HEIGHT_FILTER,
-        decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+        decoration:
+            const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
         child: const Icon(
           Icons.delete,
           size: 26,
@@ -465,13 +472,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               return AlertDialog(
                 title: Row(children: const [
                   Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
-                  Text('  Fehler',
-                      style: TextStyle(color: Color(0xFFD13D3D)))
+                  Text('  Fehler', style: TextStyle(color: Color(0xFFD13D3D)))
                 ]),
                 content: SizedBox(
                   height: MediaQuery.of(context).size.height * 0.05,
                   width: MediaQuery.of(context).size.width * 0.30,
-                  child: const Text("Bitte wähle eine Zeit zwischen 8 und 20 Uhr!"),
+                  child: const Text(
+                      "Bitte wähle eine Zeit zwischen 8 und 20 Uhr!"),
                 ),
                 actions: [
                   TextButton(
@@ -511,6 +518,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   void _getSearchedRooms() {
+    // callback fct of parent widget to update nearest rooms
+    widget.onSearchClicked();
     BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
         date: _isDateSelected ? selectedDate : null,
         roomTime: RoomTime(
