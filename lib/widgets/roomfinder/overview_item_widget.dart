@@ -39,7 +39,6 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           const Spacer(),
                           Text(
-                            //todo
                             buildings.rooms.length.toString() + " freie Räume",
                             textAlign: TextAlign.right,
                             maxLines: 5,
@@ -98,7 +97,7 @@ class OverviewItemWidget extends StatelessWidget {
                                       context: context,
                                       builder: (context) =>
                                           _buildPlanDialog(context)),
-                                  child: const Icon(Icons.location_on,
+                                  child: const Icon(Icons.map,
                                       size: 25, color: Colors.white))
                               : const SizedBox(),
                         ])
