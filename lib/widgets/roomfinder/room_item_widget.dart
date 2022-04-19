@@ -4,6 +4,7 @@ import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
