@@ -10,10 +10,13 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
+import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/services/location_service.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
+import 'package:oth_app/widgets/roomfinder/nearest_room_item_widget.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:oth_app/providers/config.dart';
@@ -35,6 +38,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   static const String campusPlanUrl =
       "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
 
+  static NearestRoomItemWidget nearestRoomItemWidget = NearestRoomItemWidget();
+
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
   List<Building>
@@ -43,13 +48,14 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
-
+  final LocationService _locationService = LocationService();
   final Campus _campus = Campus();
 
   @override
   void initState() {
     super.initState();
     _refreshCompleter = Completer<void>();
+    _locationService.initLocationService();
   }
 
   // Sorting the Building after your selected Faculty (e.x. first all Faculty 'IM' instead of the Building Letter)
@@ -117,14 +123,21 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
+  // callback fct for updating nearest room card when search button is clicked
+  Future<void> onSearchClicked() async {
+    return nearestRoomItemWidget.updateNearestRooms(_campus);
+  }
+
   Widget _getLoadedContent() {
     return RefreshIndicator(
       color: Theme.of(context).primaryColor,
       child: Column(
         children: <Widget>[
           FreeRoomsFilter(
-              equipmentFilter: _equipmentFilter,
-              roomTypeFilter: _roomTypeFilter),
+            equipmentFilter: _equipmentFilter,
+            roomTypeFilter: _roomTypeFilter,
+            onSearchClicked: onSearchClicked,
+          ),
           //get from here all filter infos, give filter var
           Expanded(
             child: _freeRoomsItemsListView(),
@@ -198,6 +211,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     } else if (state is RoomFinderLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
+      // init campus with retrieved rooms
+      _campus.initCampus(state.buildings);
       // init campus with retrieved rooms
       _campus.initCampus(state.buildings);
       sortSelectedFacultyRoomsFirst(state.buildings);
