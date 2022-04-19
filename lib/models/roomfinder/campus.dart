@@ -12,7 +12,7 @@ class Campus {
   static final _campus = Campus._();
   Campus._();
 
-  void initBuildings(List<Building> buildings) {
+  void initCampus(List<Building> buildings) {
     _buildings = buildings;
   }
 
