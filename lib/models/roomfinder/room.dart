@@ -1,33 +1,92 @@
 import 'package:oth_app/models/roomfinder/time.dart';
 
 class Room {
-  String name;
-  String longName;
-  String type;
-  List<int> equipmentIds;
-  List<RoomTime> times;
-  int floor;
+  String _name;
+  String _longName;
+  String _type;
+  List<int> _equipmentIds;
+  List<RoomTime> _times;
+  int _floor;
+  double _latitude, _longitude, _altitude;
+  String _urWalkingName;
 
-  Room(this.name, this.longName, this.type, this.equipmentIds, this.times,
-      this.floor);
+  Room(
+      this._name,
+      this._longName,
+      this._type,
+      this._equipmentIds,
+      this._times,
+      this._floor,
+      this._latitude,
+      this._longitude,
+      this._altitude,
+      this._urWalkingName);
 
   Room.fromJson(Map<String, dynamic> data) {
-    name = data["name"];
-    longName = data["longName"];
-    type = data["type"];
-    equipmentIds = data["equipment"].toList().cast<int>();
-    times = data["times"]
+    _name = data["name"];
+    _longName = data["longName"];
+    _type = data["type"];
+    _equipmentIds = data["equipment"].toList().cast<int>();
+    _times = data["times"]
         .map<RoomTime>((times) => RoomTime.fromJson(times))
         .toList();
-    floor = data["floor"];
+    _floor = data["floor"];
+    _latitude = data["latitude"];
+    _longitude = data["longitude"];
+    _altitude = data["altitude"];
+    _urWalkingName = data["urWalkingName"];
   }
 
   Map<String, dynamic> toMap() => {
-        "name": name,
-        "longName": longName,
-        "type": type,
-        "equipment": equipmentIds,
-        "times": times.map((times) => times.toMap()).toList(),
-        "floor": floor,
+        "name": _name,
+        "longName": _longName,
+        "type": _type,
+        "equipment": _equipmentIds,
+        "times": _times.map((times) => times.toMap()).toList(),
+        "floor": _floor,
+        "latitude": _latitude,
+        "longitude": _longitude,
+        "altitude": _altitude,
+        "urWalkingName": _urWalkingName
       };
+
+  String get name {
+    return _name;
+  }
+
+  String get longName {
+    return _longName;
+  }
+
+  String get type {
+    return _type;
+  }
+
+  List<int> get equipmentIds {
+    return _equipmentIds;
+  }
+
+  List<RoomTime> get times {
+    return _times;
+  }
+
+  int get floor {
+    return _floor;
+  }
+
+  double get latitude {
+    return _latitude;
+  }
+
+  double get longitude {
+    return _longitude;
+  }
+
+  double get altitude {
+    return _altitude;
+  }
+
+  String get urWalkingName {
+    return _urWalkingName;
+  }
 }

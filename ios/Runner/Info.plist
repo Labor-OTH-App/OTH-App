@@ -33,6 +33,10 @@
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app needs access to location when in use.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Zugriff auf deine Fotos wird benötigt, um Fotos für das Feedback hochzuladen.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
