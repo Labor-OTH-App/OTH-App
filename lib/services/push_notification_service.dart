@@ -26,6 +26,8 @@ class PushNotificationService {
     print("my token: $token");
     FirebaseMessaging.onMessageOpenedApp
         .listen((message) => _handleMessage(context, message));
+    var msg = await FirebaseMessaging.instance.getInitialMessage();
+    if (msg != null) _handleMessage(context, msg);
   }
 
   /// Subscribes to or unsubscribes from this `topic` according to
