@@ -48,12 +48,13 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDQS7phNiVWlXIsMKbEz4tMSJfYdWNxcVYo',
+    apiKey: 'AIzaSyDQS7phNiVWlXIsMKbEz4tMSJfYdWNxcVY',
     appId: '1:86406972121:ios:7978d6b79f084ac9aa74c8',
     messagingSenderId: '86406972121',
     projectId: 'oth-app',
     storageBucket: 'oth-app.appspot.com',
-    iosClientId: '86406972121-d8u8abm1ncv0d3qj5i04fl79lbkof70k.apps.googleusercontent.com',
+    iosClientId:
+        '86406972121-d8u8abm1ncv0d3qj5i04fl79lbkof70k.apps.googleusercontent.com',
     iosBundleId: 'de.oth-regensburg.oth-app',
   );
 }
