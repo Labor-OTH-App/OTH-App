@@ -3,9 +3,13 @@ import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
+import 'package:oth_app/providers/push_notification_route_arguments_provider.dart';
 
 class PushNotificationService {
   static PushNotificationService _instance;
+
+  final PushNotificationRouteArgumentsProvider _argumentsProvider =
+      PushNotificationRouteArgumentsProvider();
 
   factory PushNotificationService() {
     _instance ??= PushNotificationService._();
@@ -21,13 +25,13 @@ class PushNotificationService {
     if (Platform.isIOS) {
       var settings = await fcm.requestPermission();
       print("permissions requested: ${settings.authorizationStatus}");
+      _checkInitialMessage(context);
     }
     var token = await fcm.getToken();
     print("my token: $token");
+
     FirebaseMessaging.onMessageOpenedApp
         .listen((message) => _handleMessage(context, message));
-    var msg = await FirebaseMessaging.instance.getInitialMessage();
-    if (msg != null) _handleMessage(context, msg);
   }
 
   /// Subscribes to or unsubscribes from this `topic` according to
@@ -48,8 +52,20 @@ class PushNotificationService {
     return FirebaseMessaging.instance.unsubscribeFromTopic(topic);
   }
 
+  Future<void> _checkInitialMessage(BuildContext context) async {
+    var msg = await FirebaseMessaging.instance.getInitialMessage();
+    if (msg != null) {
+      _handleMessage(context, msg);
+    }
+  }
+
   void _handleMessage(BuildContext context, RemoteMessage message) {
-    String route = message.data["route"];
-    Navigator.pushNamed(context, route);
+    String completeRoute = message.data["route"];
+    var routes = completeRoute.split("/");
+    for (String route in routes) {
+      var arguments =
+          _argumentsProvider.getRouteArguments("/$route", message.data);
+      Navigator.pushNamed(context, "/$route", arguments: arguments);
+    }
   }
 }
