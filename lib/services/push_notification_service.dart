@@ -61,11 +61,13 @@ class PushNotificationService {
 
   void _handleMessage(BuildContext context, RemoteMessage message) {
     String completeRoute = message.data["route"];
-    var routes = completeRoute.split("/");
-    for (String route in routes) {
-      var arguments =
-          _argumentsProvider.getRouteArguments("/$route", message.data);
-      Navigator.pushNamed(context, "/$route", arguments: arguments);
+    if (completeRoute != null) {
+      var routes = completeRoute.split("/");
+      for (String route in routes) {
+        var arguments =
+            _argumentsProvider.getRouteArguments("/$route", message.data);
+        Navigator.pushNamed(context, "/$route", arguments: arguments);
+      }
     }
   }
 }
