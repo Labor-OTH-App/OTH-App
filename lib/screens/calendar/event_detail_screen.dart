@@ -11,7 +11,7 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/calendar/organizer.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 import 'package:uuid/uuid.dart';
 import 'package:html/parser.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
@@ -231,8 +231,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   _launchURL(String url) async {
-    if (await canLaunch(url)) {
-      await launch(url);
+    if (await canLaunchUrlString(url)) {
+      await launchUrlString(url, mode: LaunchMode.externalApplication);
     } else {
       throw 'Could not launch $url';
     }
