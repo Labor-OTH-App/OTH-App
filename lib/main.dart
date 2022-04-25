@@ -20,6 +20,7 @@ import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dar
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/location/location_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
@@ -170,8 +171,11 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
-        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc()),
-        BlocProvider<PushNotificationBloc>(create: (_) => PushNotificationBloc()),
+        BlocProvider<PushNotificationBloc>(
+            create: (_) => PushNotificationBloc()),
+        BlocProvider<FeatureButtonOrderBloc>(
+            create: (context) => FeatureButtonOrderBloc()),
+        BlocProvider<LocationBloc>(create: ((context) => LocationBloc()))
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
@@ -237,8 +241,7 @@ class OthApp extends StatelessWidget {
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
-            WebviewScreen.routeName: (ctx) =>
-                const WebviewScreen(),
+            WebviewScreen.routeName: (ctx) => const WebviewScreen(),
             RoomFinderOverviewScreen.routeName: (ctx) =>
                 const RoomFinderOverviewScreen(),
             RoomFinderDetailRoomsScreen.routeName: (ctx) =>
@@ -247,10 +250,8 @@ class OthApp extends StatelessWidget {
             JobMarketFavoritesScreen.routeName: (ctx) =>
                 const JobMarketFavoritesScreen(),
             JobItemDetailScreen.routeName: (ctx) => const JobItemDetailScreen(),
-            PdfFromUrlScreen.routeName: (ctx) =>
-                const PdfFromUrlScreen(),
-            PdfFromDataScreen.routeName: (ctx) =>
-                const PdfFromDataScreen(),
+            PdfFromUrlScreen.routeName: (ctx) => const PdfFromUrlScreen(),
+            PdfFromDataScreen.routeName: (ctx) => const PdfFromDataScreen(),
             TimetableScreen.routeName: (ctx) => const TimetableScreen(),
             SubjectsOverviewScreen.routeName: (ctx) =>
                 const SubjectsOverviewScreen(),
