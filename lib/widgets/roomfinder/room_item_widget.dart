@@ -132,20 +132,18 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          widget.planUrl != null
-                              ? GestureDetector(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => UrWalkingScreen(
-                                              dest: widget.room.urWalkingName,
-                                              destLabel: widget.room.name)),
-                                    );
-                                  },
-                                  child: const Icon(Icons.location_on,
-                                      size: 25, color: Colors.white))
-                              : const SizedBox(),
+                          GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UrWalkingScreen(
+                                          dest: widget.room.urWalkingName,
+                                          destLabel: widget.room.name)),
+                                );
+                              },
+                              child: const Icon(Icons.location_on,
+                                  size: 25, color: Colors.white)),
                         ],
                       ),
                     ],
