@@ -1,18 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/location/location_bloc.dart';
+import 'package:oth_app/blocs/location/location_event.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
+import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
-  final Building buildings;
+  final Building building;
+  final Campus campus;
 
-  const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
+  const OverviewItemWidget({Key key, this.building, this.campus})
+      : super(key: key);
 
   void _openFacultyFreeRooms(BuildContext context) {
-    Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
-        arguments: buildings);
+    // if no building is given open nearest room screen
+    if (building == null) {
+      // get current location of user
+      BlocProvider.of<LocationBloc>(context).add(GetLocation());
+      Navigator.pushNamed(context, RoomFinderNearestRoomsScreen.routeName,
+          arguments: campus); //todo: campus
+    } else {
+      Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
+          arguments: building);
+    }
+  }
+
+  String _getTextToDisplay() {
+    StringBuffer textToDisplay = StringBuffer();
+
+    building == null
+        ? textToDisplay.write('näheste')
+        : textToDisplay.write(building.rooms.length.toString());
+
+    textToDisplay.write(' freie Räume');
+
+    return textToDisplay.toString();
   }
 
   @override
@@ -39,7 +66,7 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           const Spacer(),
                           Text(
-                            buildings.rooms.length.toString() + " freie Räume",
+                            _getTextToDisplay(),
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
@@ -83,7 +110,9 @@ class OverviewItemWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
                           Text(
-                            buildings.letter + " Gebäude",
+                            building == null
+                                ? 'näheste Räume'
+                                : building.letter + " Gebäude",
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -91,7 +120,7 @@ class OverviewItemWidget extends StatelessWidget {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          buildings.plans.isNotEmpty
+                          (building != null && building.plans.isNotEmpty)
                               ? GestureDetector(
                                   onTap: () => showDialog(
                                       context: context,
@@ -127,9 +156,9 @@ class OverviewItemWidget extends StatelessWidget {
             height: size.height * 0.21,
             width: size.width * 0.75,
             child: ListView.builder(
-              itemCount: buildings.plans.length,
+              itemCount: building.plans.length,
               itemBuilder: (context, index) {
-                var plan = buildings.plans[index];
+                var plan = building.plans[index];
 
                 var description = getFloorDescription(plan.floor);
 
