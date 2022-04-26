@@ -60,6 +60,10 @@ import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
+import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
+import 'package:oth_app/screens/canteen/canteen_screen.dart';
+import 'package:oth_app/screens/first_config/first_config_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
@@ -246,6 +250,8 @@ class OthApp extends StatelessWidget {
                 const RoomFinderOverviewScreen(),
             RoomFinderDetailRoomsScreen.routeName: (ctx) =>
                 const RoomFinderDetailRoomsScreen(),
+            RoomFinderNearestRoomsScreen.routeName: (ctx) =>
+                const RoomFinderNearestRoomsScreen(),
             JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
             JobMarketFavoritesScreen.routeName: (ctx) =>
                 const JobMarketFavoritesScreen(),
