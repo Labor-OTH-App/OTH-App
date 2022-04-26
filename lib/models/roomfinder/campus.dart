@@ -16,9 +16,12 @@ class Campus {
     _buildings = buildings;
   }
 
+  // todo: remove after debugging
+  List<Building> get buildings => _buildings;
+
   Building getNearestBuilding(double latitude, double longitude) {
     // max value for int
-    double min = pow(2, 53) - 1;
+    double min = (pow(2, 53) - 1).toDouble();
     int index = -1;
 
     // calculate distance to each building from given location
@@ -31,6 +34,9 @@ class Campus {
       }
     }
 
+    // happens when no building has all location params set
+    if (index == -1) return null;
+
     return _buildings[index];
   }
 
@@ -39,6 +45,16 @@ class Campus {
   double _getDistanceScore(
       Building building, double latitude, double longitude) {
     double score = 0;
+
+    if (building.latitude == null ||
+        building.latitude.length < 2 ||
+        building.longitude == null ||
+        building.longitude.length < 2) {
+      print('Building: ' +
+          building.letter +
+          ' is missing some location values. No proper score could be calculated!');
+      return (pow(2, 53) - 1).toDouble();
+    }
 
     // latitude falls below lower end
     if (latitude < building.latitude[0]) {
