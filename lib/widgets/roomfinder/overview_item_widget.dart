@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/location/location_bloc.dart';
+import 'package:oth_app/blocs/location/location_event.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
+import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
   final Building building;
   final Campus campus;
+  final Building building;
+  final Campus campus;
 
+  const OverviewItemWidget({Key key, this.building, this.campus})
+      : super(key: key);
   const OverviewItemWidget({Key key, this.building, this.campus})
       : super(key: key);
 
