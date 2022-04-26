@@ -58,21 +58,22 @@ class Building {
     return _longitude;
   }
 
-  List<Room> getNearestRooms(double lat, double long, double alt) {
+  List<Room> getNearestRooms(
+      double latitude, double longitude, double altitude) {
     List<Room> nearestRooms = [];
     List<double> scores = [];
     int numRooms = 2;
 
     // get distance score of each room
     for (int i = 0; i < _rooms.length; i++) {
-      scores.add(_getDistanceScore(lat, long, alt, _rooms[i].latitude,
-          _rooms[i].longitude, _rooms[i].altitude));
+      scores.add(_getDistanceScore(latitude, longitude, altitude,
+          _rooms[i].latitude, _rooms[i].longitude, _rooms[i].altitude));
     }
 
     // get best i rooms
     for (int i = 0; i < numRooms; i++) {
       // max value for int
-      double min = pow(2, 53) - 1;
+      double min = (pow(2, 53) - 1).toDouble();
       int index = -1;
       // get min score of all scores
       for (int j = 0; j < scores.length; j++) {
