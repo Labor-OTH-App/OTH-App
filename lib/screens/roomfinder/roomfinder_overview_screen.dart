@@ -44,7 +44,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
-  final LocationService _locationService = LocationService();
+
+  // todo: init campus here?
   final Campus _campus = Campus();
 
   @override
@@ -53,7 +54,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     //SchedulerBinding.instance
     //    .addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
     _refreshCompleter = Completer<void>();
-    _locationService.initLocationService();
   }
 
   // Sorting the Building after your selected Faculty (e.x. first all Faculty 'IM' instead of the Building Letter)
@@ -225,16 +225,18 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget _getLoadedBuildingsContent() {
     return ListView(
       children: [
-        nearestRoomItemWidget,
+        // nearestRoomItemWidget,
+        OverviewItemWidget(building: null, campus: _campus),
         ListView.builder(
           primary: false,
           shrinkWrap: true,
           itemCount:
               _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
           itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
-            buildings: (_searching
+            building: (_searching
                 ? _searchedFreeRooms[index]
                 : _freeRoomsItems[index]),
+            campus: _campus,
           ),
         )
       ],
