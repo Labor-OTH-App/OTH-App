@@ -1,14 +1,12 @@
-import 'dart:io';
-
 import 'package:logger/logger.dart';
 
 class AppLogger {
   static final _logger = Logger(
     printer: PrettyPrinter(
-        methodCount: 1,
+        methodCount: 2,
         errorMethodCount: 8,
-        lineLength: stdout.terminalColumns,
-        colors: stdout.supportsAnsiEscapes,
+        lineLength: 90,
+        colors: false,
         printEmojis: true,
         printTime: true),
   );
