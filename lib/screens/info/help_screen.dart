@@ -51,7 +51,7 @@ class HelpScreen extends StatelessWidget {
                   "Neuigkeiten \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               const Text(
-                  "ff \n",
+                  "  \n",
                   style: TextStyle(fontSize: 16)),
               const Text(
                   "Lernraumsuche \n",
