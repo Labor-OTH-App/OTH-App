@@ -62,6 +62,7 @@ import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
+import 'package:oth_app/screens/info/help_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'blocs/bus_connection/bus_connection_bloc.dart';
@@ -224,6 +225,8 @@ class OthApp extends StatelessWidget {
                 const DsgvoStatementScreen(),
             AcknowledgementsScreen.routeName: (ctx) =>
                 const AcknowledgementsScreen(),
+            HelpScreen.routeName: (ctx) =>
+                const HelpScreen(),
             NotificationsScreen.routeName: (ctx) => const NotificationsScreen(),
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
