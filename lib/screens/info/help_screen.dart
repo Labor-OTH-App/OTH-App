@@ -16,6 +16,7 @@ class HelpScreen extends StatelessWidget {
           padding: const EdgeInsets.all(15.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
+<<<<<<< HEAD
             children: const <Widget>[
               Text("Hilfe \n",
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
@@ -68,6 +69,19 @@ class HelpScreen extends StatelessWidget {
               ),
               Text("FAQs \n",
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+=======
+            children: const <Widget> [
+              const Text(
+                  "Hilfe\n",
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              const Text(
+                  "Hier erfährst du wie du die App optimal benutzen kannst und es werden häufig gestellte Fragen beantwortet. \n",
+                  style: TextStyle(fontSize: 16)),
+              const Text(
+                  "Zu guter Letzt möchten wir uns noch bei Jule Brischar für die Ausarbeitung der Product Pages und für die Gestaltung der Plakate bedanken, sowie bei Liam McNeilly, Anna Ströb, Paul Koperski und Regina Griesbeck für ihr Engagement und die Richtungsvorgabe des gesamten Projekts.\n",
+                  style: TextStyle(fontSize: 16)),
+
+>>>>>>> efed40c (Structure for the help page added)
             ],
           ),
         ),
