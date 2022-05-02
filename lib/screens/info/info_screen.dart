@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
@@ -170,7 +171,23 @@ class InfoScreen extends StatelessWidget {
     );
   }
 
-  void onSubmitRating() {
-    // TODO redirect to store
+  /// Shows an iOS / Android system dialog where you can directly rate the app
+  /// in the App Store / Google Play or redirects to the page if not available
+  /// NOTE: - The dialog only appears in RELEASE MODE
+  ///       - On Android the dialog only appears if the time limit has not been
+  ///         exceeded
+  ///         (See Quotas:
+  ///         https://developer.android.com/guide/playcore/in-app-review )
+  void onSubmitRating() async {
+    InAppReview _inAppReview = InAppReview.instance;
+
+    if (await _inAppReview.isAvailable()) {
+      _inAppReview.requestReview();
+    } else {
+      _inAppReview.openStoreListing(
+        appStoreId: '1524480890',
+      );
+    }
   }
+
 }
