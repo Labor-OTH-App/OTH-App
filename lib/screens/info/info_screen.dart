@@ -5,7 +5,6 @@ import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:package_info/package_info.dart';
-import 'package:rating_dialog/rating_dialog.dart';
 
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
@@ -92,7 +91,7 @@ class InfoScreen extends StatelessWidget {
                   "App bewerten",
                   textColor,
                   boxColor,
-                      () => showRatingDialog(context)),
+                      () => showRatingDialogOrRedirect()),
               _buildInfosEntry(
                   "Feedback geben",
                   textColor,
@@ -129,48 +128,6 @@ class InfoScreen extends StatelessWidget {
     );
   }
 
-  void showRatingDialog(BuildContext context) {
-    RatingDialog ratingDialog = RatingDialog(
-      title: const Text(
-        'Bewerte die OTH App',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-      message: const Text(
-        'Wie findest du die App?',
-        textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 15),
-      ),
-      image: Image.asset(
-        "assets/images/othr_logo.png",
-        height: 100,
-        width: 100,
-      ),
-      commentHint: 'Kommentar',
-      submitButtonText: 'Bewerten',
-        onSubmitted: (response) {
-          print('rating: ${response.rating}, comment: ${response.comment}');
-
-          // TODO redirect to feedback screen
-          if (response.rating < 3.0) {
-
-
-          } else {
-            onSubmitRating();
-          }
-        },
-    );
-
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (context) => ratingDialog,
-    );
-  }
-
   /// Shows an iOS / Android system dialog where you can directly rate the app
   /// in the App Store / Google Play or redirects to the page if not available
   /// NOTE: - The dialog only appears in RELEASE MODE
@@ -178,7 +135,7 @@ class InfoScreen extends StatelessWidget {
   ///         exceeded
   ///         (See Quotas:
   ///         https://developer.android.com/guide/playcore/in-app-review )
-  void onSubmitRating() async {
+  void showRatingDialogOrRedirect() async {
     InAppReview _inAppReview = InAppReview.instance;
 
     if (await _inAppReview.isAvailable()) {
