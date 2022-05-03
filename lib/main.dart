@@ -376,32 +376,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  void scheduleNotifications(DateTime start, DateTime end, DateTime now) {
-    try {
-      int startTimeInHours = 8;
-      DateTime notificationTime =
-          DateTime(start.year, start.month, start.day, startTimeInHours);
-      while (notificationTime.isBefore(end)) {
-        if (now.isBefore(notificationTime)) {
-          flutterLocalNotificationsPlugin.zonedSchedule(
-              notificationTime.hashCode,
-              "Hochschuhlwahlen 2021!",
-              "Ab jetzt kannst du wählen!",
-              TimezoneHelper.toTZDateTime(notificationTime),
-              platformChannelSpecifics,
-              androidAllowWhileIdle: true,
-              payload: json.encode({"elections": null}),
-              uiLocalNotificationDateInterpretation:
-                  UILocalNotificationDateInterpretation.absoluteTime);
-        }
-        notificationTime = notificationTime.add(const Duration(days: 1));
-      }
-    } catch (error) {
-      print("An error occurred while scheduling election notifications:" +
-          error.toString());
-    }
-  }
-
   /// Checks whether there are currently elections and displays the election button if data from the backend is provided
   /// Note: In debug mode you can (de)activate the election button in the debug_config.dart
   Widget _buildElectionButton() {
@@ -412,9 +386,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           if (snapshot.hasData) {
             DateTime dateNow = DateTime.now();
             ElectionInfo electionInfo = snapshot.data;
-
-            scheduleNotifications(
-                electionInfo.electionStart, electionInfo.electionEnd, dateNow);
 
             if (ElectionInformationHelper.isElectionInTime(
                     electionInfo, dateNow) ||
