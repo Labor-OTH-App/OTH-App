@@ -17,7 +17,6 @@ import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
-import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/repositories/election_repository.dart';
@@ -67,7 +66,6 @@ import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'blocs/bus_connection/bus_connection_bloc.dart';
 import 'helpers/colors_helper.dart';
-import 'helpers/notifications_helper.dart';
 import 'models/election/election_info.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
