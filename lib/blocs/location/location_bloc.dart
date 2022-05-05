@@ -29,8 +29,13 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
       yield LocationLoading();
       try {
         LocationData locationData = await _locationService.getLocation();
+        // todo: use this when altitude is required
+        /*
         yield LocationLoaded(locationData.latitude, locationData.longitude,
             locationData.altitude);
+        */
+        // todo: remove this when altitude is required
+        yield LocationLoaded(locationData.latitude, locationData.longitude, 0);
       } catch (e) {
         print(e);
         yield LocationLoadingError();

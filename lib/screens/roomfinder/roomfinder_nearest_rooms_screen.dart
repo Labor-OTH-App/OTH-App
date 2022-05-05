@@ -4,9 +4,11 @@ import 'package:oth_app/blocs/location/location_bloc.dart';
 import 'package:oth_app/blocs/location/location_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
 class RoomFinderNearestRoomsScreen extends StatefulWidget {
@@ -24,15 +26,51 @@ class _RoomFinderNearestRoomsScreenState
     extends State<RoomFinderNearestRoomsScreen> {
   Campus campus;
   List<Equipment> _equipments;
+  final List<Room> _rooms = [
+    Room('K001', 'K001', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002326, 12.096792, 0, '_urWalkingName'),
+    Room('K002', 'K002', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002394, 12.096784, 0, '_urWalkingName'),
+    Room('K003', 'K003', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002468, 12.096808, 0, '_urWalkingName'),
+    Room('K004', 'K004', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002497, 12.096686, 0, '_urWalkingName'),
+    Room('K005', 'K005', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002465, 12.097010, 0, '_urWalkingName'),
+    Room('K006', 'K006', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002640, 12.097739, 0, '_urWalkingName'),
+    Room('K007', 'K007', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002625, 12.097787, 0, '_urWalkingName'),
+    Room('K008', 'K008', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002571, 12.097826, 0, '_urWalkingName'),
+    Room('K009', 'K009', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002460, 12.097713, 0, '_urWalkingName'),
+    Room('K010', 'K010', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002440, 12.097668, 0, '_urWalkingName'),
+    Room('K013', 'K013', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002305, 12.097805, 0, '_urWalkingName'),
+    Room('K014', 'K014', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002311, 12.097740, 0, '_urWalkingName'),
+    Room('K015', 'K015', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002323, 12.097368, 0, '_urWalkingName'),
+    Room('K016', 'K016', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002326, 12.097129, 0, '_urWalkingName'),
+    Room('K017', 'K017', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002373, 12.096797, 0, '_urWalkingName'),
+    Room('K018', 'K018', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002367, 12.096804, 0, '_urWalkingName')
+  ];
 
   @override
   Widget build(BuildContext context) {
     campus = ModalRoute.of(context).settings.arguments;
 
-    // todo: error handling
     MetaDataState metaDataState = BlocProvider.of<MetaDataBloc>(context).state;
     if (metaDataState is MetaDataLoaded) {
       _equipments = metaDataState.metaData.equipments;
+    } else {
+      // todo: error handling
+      _equipments = [];
     }
 
     return BlocBuilder(
@@ -71,15 +109,14 @@ class _RoomFinderNearestRoomsScreenState
   Widget _getLocationLoadedContent(
       double latitude, double longitude, double altitude) {
     // todo: mocked until data from backend is retrieved
-    /* List<Room> nearestRooms = campus
-        .getNearestBuilding(latitude, longitude)
-        .getNearestRooms(latitude, longitude, altitude); */
-    List<Room> nearestRooms = [
-      campus.buildings[0].rooms[0],
-      campus.buildings[0].rooms[1],
-      campus.buildings[0].rooms[2],
-      campus.buildings[0].rooms[3]
-    ];
+    // middle of k building
+    //49.002465, 12.097530
+    Building mockK = Building([], 'My_K', _rooms, [], 49.002465, 12.097530);
+    campus.addBuilding(mockK);
+
+    List<Room> nearestRooms =
+        campus.getNearestRooms(latitude, longitude, altitude, 5);
+
     return Scaffold(
       appBar: _appBar(),
       body: ListView(
