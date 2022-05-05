@@ -89,4 +89,15 @@ class Room {
   String get urWalkingName {
     return _urWalkingName;
   }
+
+  // calculates score to room based on given location
+  double getDistanceScoreToRoom(
+      double latitudeUser, double longitudeUser, double altitudeUser) {
+    double score = 0;
+    score += (_latitude - latitudeUser).abs();
+    score += (_longitude - longitudeUser).abs();
+    // alt weights most -> prefer to get rooms on same floor
+    score += (_altitude - altitudeUser).abs();
+    return score;
+  }
 }
