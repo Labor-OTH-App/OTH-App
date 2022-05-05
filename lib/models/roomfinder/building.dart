@@ -9,8 +9,8 @@ class Building {
   List<Room> _rooms;
   List<Plan> _plans;
   //latitude[0]: lower end; latitude[1]: higher end
-  List<double> _latitude;
-  List<double> _longitude;
+  double _latitude;
+  double _longitude;
 
   Building(this._faculties, this._letter, this._rooms, this._plans,
       this._latitude, this._longitude);
@@ -50,24 +50,23 @@ class Building {
     return _plans;
   }
 
-  List<double> get latitude {
+  double get latitude {
     return _latitude;
   }
 
-  List<double> get longitude {
+  double get longitude {
     return _longitude;
   }
 
   List<Room> getNearestRooms(
-      double latitude, double longitude, double altitude) {
+      double latitude, double longitude, double altitude, int numRooms) {
     List<Room> nearestRooms = [];
     List<double> scores = [];
-    int numRooms = 2;
 
     // get distance score of each room
     for (int i = 0; i < _rooms.length; i++) {
-      scores.add(_getDistanceScore(latitude, longitude, altitude,
-          _rooms[i].latitude, _rooms[i].longitude, _rooms[i].altitude));
+      scores
+          .add(_rooms[i].getDistanceScoreToRoom(latitude, longitude, altitude));
     }
 
     // get best i rooms
@@ -84,20 +83,31 @@ class Building {
       }
       // insert lowest room
       nearestRooms.add(_rooms[index]);
+      print('Room ' +
+          nearestRooms.length.toString() +
+          ': ' +
+          _rooms[index].name +
+          '; Score: $min');
       // set score of this room to max value to not get same room as min room again
-      scores[index] = pow(2, 53) - 1;
+      scores[index] = (pow(2, 53) - 1).toDouble();
     }
 
     return nearestRooms;
   }
 
-  double _getDistanceScore(double latLocation, double longLocation,
-      double altLocation, double latRoom, double longRoom, double altRoom) {
+  // calculates score to building based on location
+  double getDistanceScoreToBuilding(double latitudeUser, double longitudeUser) {
     double score = 0;
-    score += (latLocation - latRoom).abs();
-    score += (longLocation - longRoom).abs();
-    // alt weights most -> prefer to get rooms on same floor
-    score += (altLocation - altRoom).abs();
+
+    if (_latitude == null || _longitude == null) {
+      print('Building: ' +
+          _letter +
+          ' is missing some location values. No proper score could be calculated!');
+      return (pow(2, 53) - 1).toDouble();
+    }
+    score += (_latitude - latitudeUser).abs();
+    score += (_longitude - longitudeUser).abs();
+
     return score;
   }
 }
