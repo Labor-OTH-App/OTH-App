@@ -9,6 +9,7 @@ import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
 
+
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
 
@@ -266,10 +267,16 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   Widget _buildSendButton({@required String text, @required Function onTap}) {
-    return GestureDetector(
-      onTap: () => onTap(),
-      child: Container(
-        width: queryData.size.width * 0.21,
+    //return GestureDetector(
+    return FloatingActionButton.extended(
+      //onTap: () => onTap(),
+      onPressed: onTap,
+      label: Text(text),
+      icon: const Icon(Icons.forward_to_inbox),
+      backgroundColor: Colors.black,
+/*      child: Container(
+        //width: queryData.size.width * 0.21,
+        width: 20,
         height: 48,
         decoration: BoxDecoration(
             color: Colors.black, borderRadius: BorderRadius.circular(8)),
@@ -280,7 +287,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               textAlign: TextAlign.center,
               maxLines: 1),
         ),
-      ),
+      ),*/
     );
   }
 
@@ -392,17 +399,23 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   void _sendFeedback() async {
+    _msgEmpty = false;
+    _catMissing = false;
+    print("_sendFeedback");
     if (_selectedCat == null) {
       _catMissing = true;
+      print("_catMissing");
     }
     if (_messageController.text.isEmpty) {
       _msgEmpty = true;
+      print("_msgEmpty");
     }
     if (_msgEmpty || _catMissing) {
       setState(() {});
       return;
     }
     try {
+      print("here");
       Map<String, dynamic> payload = {};
       Map<String, dynamic> ai = {};
 
