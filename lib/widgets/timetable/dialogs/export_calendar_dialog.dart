@@ -17,6 +17,8 @@ class ExportCalendarDialog extends StatefulWidget {
 class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
+  String exportFailedNoPermission =
+      'Berechtigung verweigert. Export nicht möglich';
   String exportFailedNoCalendar =
       'Konnte nicht exportiert werden, da kein Kalenderprofil auf dem Gerät gefunden wurde.';
   String exportFailedNoSubjects =
@@ -126,6 +128,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       if (permissionsGranted.isSuccess && !permissionsGranted.data) {
         permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
+          Navigator.of(context).pop();
+          showSuccessOrFailureDialog(exportFailedNoPermission);
           return;
         }
       }
