@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
@@ -6,6 +7,7 @@ import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
 import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
@@ -46,14 +48,13 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while loading news feed.", error, stacktrace);
       }
       try {
         List<Faculty> faculties = await _facultyRepository.getAll();
         List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
-        List<FeedItem> feedItems = await _loadFeedItems(
-            faculties, additionalFeeds);
+        List<FeedItem> feedItems =
+            await _loadFeedItems(faculties, additionalFeeds);
         int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
@@ -61,8 +62,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while loading news feed.", error, stacktrace);
       }
     } else if (event is UpdateNewsFeed) {
       try {
@@ -100,8 +100,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while updating news feed.", error, stacktrace);
       }
     } else if (event is UpdateDateNewsFeed) {
       try {
@@ -113,10 +112,9 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoaded(
             tmpFaculties, tmpAdditionalFeeds, tmpItems, newItemCount);
       } catch (error, stacktrace) {
+        AppLogger.e("Error while updating news feed.", error, stacktrace);
         yield NewsFeedLoading();
         yield NewsFeedFailed();
-        print(error);
-        print(stacktrace);
       }
     }
   }

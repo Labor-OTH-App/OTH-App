@@ -3,6 +3,7 @@ import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_state.dart';
 import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/data/calendar_store.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
@@ -30,8 +31,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
           yield CalendarLoaded(events, filters);
         }
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while loading calendar.", error, stacktrace);
       }
 
       try {
@@ -40,8 +40,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         yield CalendarLoading();
         yield CalendarLoaded(events, filters);
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while updating calendar filter.", error, stacktrace);
       }
     }
     if (event is UpdateCalendar) {
@@ -51,8 +50,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         yield CalendarLoading();
         yield CalendarLoaded(events, filters);
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while updating calendar.", error, stacktrace);
         yield CalendarLoading();
         yield CalendarLoadingError();
       }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:http2/transport.dart';
 import 'package:oth_app/data/faculty_store.dart';
@@ -136,8 +137,6 @@ class Config with ChangeNotifier {
                 "name": element["name"] as String
               });
             }
-
-            print(parsedData);
 
             _faculties = parsedData;
             _faculties.add({"id": "EXT", "name": "Extern"});

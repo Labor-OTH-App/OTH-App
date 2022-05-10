@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/logger/logger.dart';
+import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/services/base_service.dart';
-import 'package:oth_app/models/election/candidate.dart';
 
 class ElectionService {
   final BaseService _baseService = BaseService();
@@ -13,13 +14,11 @@ class ElectionService {
       ElectionInfo info = ElectionInfo.fromJson(response.data);
       return info;
     } on DioError catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while fetching election info.", error, stacktrace);
 
       return Future.error(error);
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while fetching election info.", error, stacktrace);
       return Future.error(error);
     }
   }
@@ -33,8 +32,7 @@ class ElectionService {
           candidatesRaw.map((job) => Candidate.fromJson(job)).toList();
       return candidates;
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while getting cadidates.", error, stacktrace);
       return Future.error(error);
     }
   }

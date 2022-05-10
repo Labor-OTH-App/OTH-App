@@ -1,11 +1,14 @@
 import 'dart:async';
+
 import 'package:bloc/bloc.dart';
-import 'job_market_event.dart';
-import 'job_market_state.dart';
+import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
-import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
+
+import 'job_market_event.dart';
+import 'job_market_state.dart';
 
 class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   JobMarketRepository _jobMarketRepository;
@@ -55,8 +58,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
           max: event.max,
         );
 
-        _loadedJobItems =
-            _markFavoriteJobs(jobItems, _favouriteJobItems);
+        _loadedJobItems = _markFavoriteJobs(jobItems, _favouriteJobItems);
       } else if (event is UpdateFavouriteStatus) {
         _updateFavouritesList(event.jobItem);
       } else if (event is DeleteFavourites) {
@@ -64,11 +66,9 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       }
       DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
       int newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
-      yield JobMarketLoaded(
-          _loadedJobItems, _favouriteJobItems, newItemCount);
+      yield JobMarketLoaded(_loadedJobItems, _favouriteJobItems, newItemCount);
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while loading job market data.", error, stacktrace);
       yield JobMarketFailed();
     }
   }
@@ -77,10 +77,10 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       await _jobMarketFavoriteJobsStore.getAll();
 
   void _updateFavouritesList(JobItem jobItem) {
-    var favouritesIndex = _favouriteJobItems
-        .indexWhere((cJobItem) => cJobItem.id == jobItem.id);
-    var normalIndex = _loadedJobItems
-        .indexWhere((cJobItem) => cJobItem.id == jobItem.id);
+    var favouritesIndex =
+        _favouriteJobItems.indexWhere((cJobItem) => cJobItem.id == jobItem.id);
+    var normalIndex =
+        _loadedJobItems.indexWhere((cJobItem) => cJobItem.id == jobItem.id);
 
     if (normalIndex != -1) {
       _loadedJobItems[normalIndex].isFavorite =
@@ -99,8 +99,8 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   void _deleteFavouritesList() {
     // Set isFavourite = false for each favourite that is still part of the loadedJobItems
     for (var favourite in _favouriteJobItems) {
-      var jobItemIndex = _loadedJobItems
-          .indexWhere((jobItem) => jobItem.id == favourite.id);
+      var jobItemIndex =
+          _loadedJobItems.indexWhere((jobItem) => jobItem.id == favourite.id);
 
       if (jobItemIndex != -1) {
         _loadedJobItems[jobItemIndex].isFavorite = false;

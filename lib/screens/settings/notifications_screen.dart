@@ -25,7 +25,6 @@ class NotificationsState extends State {
     //checkBoxValueJobs = await getNotificationValueJobs();
     //checkBoxValueNews = await getNotificationValueNews();
     setState(() {});
-    print('notification values loaded');
   }
 
   @override
