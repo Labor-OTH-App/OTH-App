@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/repositories/bus_connection_repository.dart';
+
 import 'bus_connection_event.dart';
 import 'bus_connection_state.dart';
 
@@ -40,8 +42,7 @@ class BusConnectionPlanBloc
       }
       yield BusConnectionPlanLoaded(_busLine);
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while loading bus connection.", error, stacktrace);
       yield BusConnectionPlanLoadingError();
     }
   }

@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:oth_app/blocs/election/candidate_event.dart';
 import 'package:oth_app/data/election_favorite_store.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
@@ -48,11 +50,9 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
         _updateFiltertype(event.type);
       }
       // this._candidates = filterCandidatesForType(this._candidates, this._type);
-      yield CandidateLoaded(
-          _candidates, _favoriteCandidates, _type);
+      yield CandidateLoaded(_candidates, _favoriteCandidates, _type);
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while loading candidates.", error, stacktrace);
       yield CandidateFailed();
     }
   }
@@ -63,8 +63,8 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   void _updateFavoritesList(Candidate candidate) {
     var favoritesIndex = _favoriteCandidates
         .indexWhere((itCandidate) => itCandidate.id == candidate.id);
-    var normalIndex = _candidates
-        .indexWhere((itCandidate) => itCandidate.id == candidate.id);
+    var normalIndex =
+        _candidates.indexWhere((itCandidate) => itCandidate.id == candidate.id);
 
     if (normalIndex != -1) {
       _candidates[normalIndex].isFavorite =
@@ -87,8 +87,8 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
 
   void _deleteFavouritesList() {
     for (var favorite in _favoriteCandidates) {
-      var candidateIndex = _candidates
-          .indexWhere((candidate) => candidate.id == favorite.id);
+      var candidateIndex =
+          _candidates.indexWhere((candidate) => candidate.id == favorite.id);
 
       if (candidateIndex != -1) {
         _candidates[candidateIndex].isFavorite = false;

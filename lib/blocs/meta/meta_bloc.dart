@@ -1,13 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/blocs/meta/meta_event.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
-import 'package:oth_app/models/meta/meta_data.dart';
-import 'package:oth_app/services/meta_service.dart';
-import 'package:oth_app/models/job_market/job_filter.dart';
-import 'package:oth_app/repositories/job_market_repository.dart';
-import 'package:oth_app/models/job_market/job_filter_options.dart';
+import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/job_market/job_market_selected_filter_store.dart';
+import 'package:oth_app/logger/logger.dart';
+import 'package:oth_app/models/job_market/job_filter.dart';
+import 'package:oth_app/models/job_market/job_filter_options.dart';
+import 'package:oth_app/models/meta/meta_data.dart';
+import 'package:oth_app/repositories/job_market_repository.dart';
+import 'package:oth_app/services/meta_service.dart';
 
 class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
   MetaDataService _metaDataService;
@@ -49,8 +50,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
       }
       yield MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter);
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while loading meta data.", error, stacktrace);
       yield MetaDataLoading();
       yield MetaDataLoadingError();
     }

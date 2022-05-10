@@ -1,7 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
-import 'package:oth_app/models/job_market/job_item.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/base_service.dart';
@@ -24,8 +25,8 @@ class JobMarketService {
 
       return filter;
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e(
+          "Error while getting job market information.", error, stacktrace);
       return Future.error(error);
     }
   }
@@ -64,8 +65,7 @@ class JobMarketService {
 
       return jobItems;
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while getting jobs.", error, stacktrace);
       return Future.error(error);
     }
   }
@@ -77,8 +77,7 @@ class JobMarketService {
 
       return JobItemDetails.fromJson(response.data);
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while getting job with id $jobId.", error, stacktrace);
       return Future.error(error);
     }
   }
@@ -92,8 +91,8 @@ class JobMarketService {
 
       return response.data;
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e(
+          "Error while getting new jobs since $since.", error, stacktrace);
       return Future.error(error);
     }
   }

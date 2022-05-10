@@ -4,6 +4,7 @@ import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:package_info/package_info.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -44,7 +45,7 @@ class ClearStores {
         (buildNr >= BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES &&
             buildNr != lastBuildNr)) {
       await clearData(calendarEvents: true, prefs: prefs);
-      print("cleared events and deltaToken");
+      AppLogger.d("cleared events and deltaToken");
     }
 
     prefs.setInt("lastBuildNr", buildNr);
