@@ -23,7 +23,7 @@ class OverviewItemWidget extends StatelessWidget {
       // get current location of user
       BlocProvider.of<LocationBloc>(context).add(GetLocation());
       Navigator.pushNamed(context, RoomFinderNearestRoomsScreen.routeName,
-          arguments: campus); //todo: campus
+          arguments: campus);
     } else {
       Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
           arguments: building);
