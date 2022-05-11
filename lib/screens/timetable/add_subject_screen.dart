@@ -219,7 +219,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if (originalSubject != null) {
       for (Occurrence occ in _subject.occurrences) {
         Occurrence origOcc = originalSubject.occurrences
-            .firstWhere((origOcc) => origOcc.id == occ.id);
+            .firstWhere((origOcc) => origOcc.id == occ.id, orElse: () => null);
         if (origOcc != null && origOcc.reminder) {
           if (occ.reminder || _changed || occ.isDeleted) {
             for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
