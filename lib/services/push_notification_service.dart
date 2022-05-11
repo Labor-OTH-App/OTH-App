@@ -29,7 +29,7 @@ class PushNotificationService {
       _checkInitialMessage(context);
     }
     var token = await fcm.getToken();
-    AppLogger.d("My FCM Token:\n\t$token");
+    AppLogger.d("My FCM Token:\n$token");
 
     FirebaseMessaging.onMessageOpenedApp
         .listen((message) => _handleMessage(context, message));
