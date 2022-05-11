@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 import 'package:oth_app/providers/push_notification_route_arguments_provider.dart';
 
@@ -24,11 +25,11 @@ class PushNotificationService {
     var fcm = FirebaseMessaging.instance;
     if (Platform.isIOS) {
       var settings = await fcm.requestPermission();
-      print("permissions requested: ${settings.authorizationStatus}");
+      AppLogger.d("permissions requested: ${settings.authorizationStatus}");
       _checkInitialMessage(context);
     }
     var token = await fcm.getToken();
-    print("my token: $token");
+    AppLogger.d("My FCM Token:\n\t$token");
 
     FirebaseMessaging.onMessageOpenedApp
         .listen((message) => _handleMessage(context, message));

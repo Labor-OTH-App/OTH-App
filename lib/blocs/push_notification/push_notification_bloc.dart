@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_event.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_state.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 import 'package:oth_app/repositories/push_notification_topics_repository.dart';
 import 'package:oth_app/services/push_notification_service.dart';
@@ -58,8 +59,8 @@ class PushNotificationBloc
         throw "Event not supported $event";
       }
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e(
+          "Error occured while processing event $event", error, stacktrace);
       yield PushNotificationLoadingError(error.toString());
     }
   }
