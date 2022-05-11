@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/blocs/canteen/canteen_state.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
@@ -47,8 +48,7 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
         yield CanteenPlanLoaded(food);
       }
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while loading canteen plan.", error, stacktrace);
       yield CanteenPlanLoadingError();
     }
   }

@@ -122,8 +122,6 @@ class Config with ChangeNotifier {
               });
             }
 
-            print(parsedData);
-
             _faculties = parsedData;
             _faculties.add({"id": "EXT", "name": "Extern"});
           } else {

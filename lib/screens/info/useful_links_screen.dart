@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class UsefulLinksScreen extends StatelessWidget {
   static const routeName = "/useful-links-screen";
@@ -139,7 +139,7 @@ class UsefulLinksScreen extends StatelessWidget {
           size: 35.0,
         ),
         title: Text(name),
-        onTap: () => launch(link));
+        onTap: () => launchUrlString(link, mode: LaunchMode.externalApplication));
   }
 
   Widget buildListTileForModuleHandBooks(BuildContext context) {

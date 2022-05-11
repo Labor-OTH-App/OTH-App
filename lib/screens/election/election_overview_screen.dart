@@ -11,7 +11,7 @@ import 'package:oth_app/screens/election/election_informations_screen.dart';
 import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 import 'candidate_overview_screen.dart';
 
 class ElectionOverviewScreen extends StatefulWidget {
@@ -197,8 +197,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     // Finally, the buttons forwarding to the detailed election pages are added
                     _buildForwardingButton(
                         "Wie könnt ihr wählen?",
-                        () => launch(
-                            "https://www.oth-regensburg.de/de/hochschule/organisation/hochschulwahl-2021.html")),
+                        () => launchUrlString(
+                            "https://www.oth-regensburg.de/de/hochschule/organisation/hochschulwahl-2021.html",
+                            mode: LaunchMode.externalApplication)),
                     _buildForwardingButton(
                         "Was könnt ihr wählen?",
                         () => Navigator.pushNamed(

@@ -27,7 +27,7 @@ linter:
   rules:
     # Enable console printing (for now)
     # https://dart-lang.github.io/linter/lints/avoid_print.html
-    avoid_print: false
+    avoid_print: true
     # Enable double-quote strings (for now)
     # https://dart-lang.github.io/linter/lints/prefer_single_quotes.html
     prefer_single_quotes: false

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/data/calendar_store.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/services/base_service.dart';
@@ -74,8 +75,7 @@ class CalendarService {
 
       return parsedEvents;
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while getting events.", error, stacktrace);
       if (error is DioError) {
         if (error.response.statusCode == 400) {
           await CalendarStore.instance.deleteAll();
