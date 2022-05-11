@@ -1,4 +1,5 @@
 import 'dart:collection';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
@@ -47,7 +48,8 @@ enum Feature {
 }
 
 class _RearrangeableFeaturePageviewState
-    extends State<RearrangeableFeaturePageview> {
+    extends State<RearrangeableFeaturePageview>
+    with SingleTickerProviderStateMixin {
   List<Widget> navButtonList;
   List<Feature> featureOrder;
   HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
@@ -62,6 +64,9 @@ class _RearrangeableFeaturePageviewState
 
   // The threshold percentage value at which a left screen switch will be initialized if a feature button is dragged to the edge of the screen
   static const LEFT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.05;
+
+  AnimationController _animationController;
+  // double startingXPos;
 
   Widget _buildNotificationIcon(
       int notificationCount, bool visible, String name) {
@@ -124,11 +129,23 @@ class _RearrangeableFeaturePageviewState
   }
 
   // Swaps the positions of the given features and persists the change
+  // swapping works like homescreen of ios or android; every affected items postion increases or decreases
   void _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature) {
     int oldIndex = featureOrder.indexOf(draggedFeature);
     int newIndex = featureOrder.indexOf(dragTargetFeature);
-    featureOrder.replaceRange(oldIndex, oldIndex + 1, [dragTargetFeature]);
-    featureOrder.replaceRange(newIndex, newIndex + 1, [draggedFeature]);
+    // lower position of features by 1
+    if (newIndex >= oldIndex) {
+      for (int i = oldIndex; i < newIndex; i++) {
+        featureOrder[i] = featureOrder[i + 1];
+      }
+      // increase position of features by 1
+    } else {
+      for (int i = oldIndex; i > newIndex; i--) {
+        featureOrder[i] = featureOrder[i - 1];
+      }
+    }
+    featureOrder[newIndex] = draggedFeature;
+
     setState(() {
       BlocProvider.of<FeatureButtonOrderBloc>(context).add(
           UpdateFeatureButtonOrder(
@@ -156,8 +173,8 @@ class _RearrangeableFeaturePageviewState
     return orderedFeatureStrings;
   }
 
-  Widget _getFeatureButtonContainer(homeScreenButtonSize,
-      homeScreenButtonIconSize, icon, onPressed) {
+  Widget _getFeatureButtonContainer(
+      homeScreenButtonSize, homeScreenButtonIconSize, icon, onPressed) {
     return Container(
         margin: const EdgeInsets.only(bottom: 2),
         decoration: BoxDecoration(
@@ -182,9 +199,21 @@ class _RearrangeableFeaturePageviewState
 
   // This function is needed for switching the screen once a feature button has been dragged to the edge
   // of the screen and a new page in that direction exists.
-  void onDragUpdate(DragUpdateDetails details) {
+  void _onDragUpdate(DragUpdateDetails details) {
+    // todo: check if button should be switched
+    // _reorderFeatureList(draggedFeature, dragTargetFeature);
     double maxScreenWidth = MediaQuery.of(context).size.width;
     double xPos = details.globalPosition.dx;
+
+    /* startingXPos ??= xPos;
+    bool ogLeft = startingXPos < (maxScreenWidth / 2);
+
+    if (ogLeft && xPos > (maxScreenWidth / 1.15)) {
+      print('swap left to right icon');
+      _reorderFeatureList(featureOrder[0], featureOrder[1]);
+      startingXPos = null;
+    } */
+
     double maxScreenWidthOffsetRatio;
     if (xPos != 0) {
       maxScreenWidthOffsetRatio = xPos / maxScreenWidth;
@@ -193,13 +222,16 @@ class _RearrangeableFeaturePageviewState
     }
     // Check if a switch to the next page is necessary or else if a switch to the previous page is necessary
     if (controller.page < _getTotalPageAmount() - 1 &&
-        maxScreenWidthOffsetRatio >= 1.0 - RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD) {
+        maxScreenWidthOffsetRatio >=
+            1.0 - RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD) {
       controller.animateToPage(controller.page.toInt() + 1,
-          curve: Curves.fastLinearToSlowEaseIn, duration: const Duration(milliseconds: 600));
+          curve: Curves.fastLinearToSlowEaseIn,
+          duration: const Duration(milliseconds: 600));
     } else if (controller.page > 0 &&
         maxScreenWidthOffsetRatio <= LEFT_SCREEN_SWITCH_RATIO_THRESHOLD) {
       controller.animateToPage(controller.page.toInt() - 1,
-          curve: Curves.fastLinearToSlowEaseIn, duration: const Duration(milliseconds: 600));
+          curve: Curves.fastLinearToSlowEaseIn,
+          duration: const Duration(milliseconds: 600));
     }
   }
 
@@ -210,14 +242,8 @@ class _RearrangeableFeaturePageviewState
         7);
 
     double homeScreenButtonMargin = (0.088 *
-        (MediaQuery
-            .of(context)
-            .size
-            .height -
-            MediaQuery
-                .of(context)
-                .padding
-                .top)) -
+            (MediaQuery.of(context).size.height -
+                MediaQuery.of(context).padding.top)) -
         40.023;
 
     double homeScreenButtonIconSize = homeScreenButtonSize * 0.65;
@@ -238,14 +264,8 @@ class _RearrangeableFeaturePageviewState
           // Aligns the buttons with each other because the text had different lengths
           Container(
             constraints: BoxConstraints(
-              minWidth: (MediaQuery
-                  .of(context)
-                  .size
-                  .width / 2) -
-                  (MediaQuery
-                      .of(context)
-                      .size
-                      .width / 12),
+              minWidth: (MediaQuery.of(context).size.width / 2) -
+                  (MediaQuery.of(context).size.width / 12),
             ),
           ),
           Semantics(
@@ -269,46 +289,38 @@ class _RearrangeableFeaturePageviewState
       ),
     );
 
-    if(featureOrder.indexOf(feature) == 8) {
-      return _getDraggableFeatureButtonFlexible(feature, featureButton, homeScreenButtonSize, homeScreenButtonIconSize, iconPath, onPressed);
-    }
-    else {
-      return _getDraggableFeatureButtonExpanded(feature, featureButton, homeScreenButtonSize, homeScreenButtonIconSize, iconPath, onPressed);
+    if (featureOrder.indexOf(feature) == 8) {
+      return _getDraggableFeatureButtonFlexible(feature, featureButton,
+          homeScreenButtonSize, homeScreenButtonIconSize, iconPath, onPressed);
+    } else {
+      return _getDraggableFeatureButtonExpanded(feature, featureButton,
+          homeScreenButtonSize, homeScreenButtonIconSize, iconPath, onPressed);
     }
   }
 
-  Widget _getDraggableFeatureButtonExpanded(Feature feature, Container featureButton, double homeScreenButtonSize, double homeScreenButtonIconSize, String iconPath, Function onPressed) {
-      Widget draggableFeatureButton = Expanded(
-        child: DragTarget(builder: (context, accepted, rejected) {
-          return LongPressDraggable(
-              onDragUpdate: onDragUpdate,
-              data: feature,
-              child: featureButton,
-              feedback: Material(
-                  child: _getFeatureButtonContainer(
-                      homeScreenButtonSize,
-                      homeScreenButtonIconSize,
-                      ImageIcon(AssetImage(iconPath)),
-                      onPressed),
-                  borderRadius: BorderRadius.circular(homeScreenButtonSize)),
-              childWhenDragging: Material(
-                child: _getFeatureButtonContainer(homeScreenButtonSize,
-                    homeScreenButtonIconSize, const Icon(null), onPressed),
-                borderRadius: const BorderRadius.all(Radius.circular(10)),
-              ));
-        }, onWillAccept: (data) {
-          return true;
-        }, onAccept: (data) {
-          _reorderFeatureList(data, feature);
-        }));
-    return draggableFeatureButton;
+  // start animation when drag is started
+  void _onDragStarted() {
+    _animationController.repeat();
   }
 
-  Widget _getDraggableFeatureButtonFlexible(Feature feature, Container featureButton, double homeScreenButtonSize, double homeScreenButtonIconSize, String iconPath, Function onPressed) {
-    Widget draggableFeatureButton = Flexible(
-        child: DragTarget(builder: (context, accepted, rejected) {
-      return LongPressDraggable(
-          onDragUpdate: onDragUpdate,
+  void _onDragEnd(DraggableDetails details) {
+    _animationController.reset();
+    _animationController.stop();
+  }
+
+  AnimatedBuilder _getAnimatedBuilder(
+      Feature feature,
+      Container featureButton,
+      double homeScreenButtonSize,
+      double homeScreenButtonIconSize,
+      String iconPath,
+      Function onPressed) {
+    return AnimatedBuilder(
+        animation: _animationController,
+        child: LongPressDraggable(
+          onDragStarted: _onDragStarted,
+          onDragUpdate: _onDragUpdate,
+          onDragEnd: _onDragEnd,
           data: feature,
           child: featureButton,
           feedback: Material(
@@ -318,11 +330,48 @@ class _RearrangeableFeaturePageviewState
                   ImageIcon(AssetImage(iconPath)),
                   onPressed),
               borderRadius: BorderRadius.circular(homeScreenButtonSize)),
-          childWhenDragging: Material(
-            child: _getFeatureButtonContainer(homeScreenButtonSize,
-                homeScreenButtonIconSize, const Icon(null), onPressed),
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-          ));
+          // leaves blank part on screen when elem is dragged (like on homescreen of iOS/android)
+          childWhenDragging: Container(),
+        ),
+        builder: (BuildContext context, Widget child) {
+          final dx = sin(_animationController.value * 15 * pi);
+          return Transform.translate(
+            offset: Offset(dx, 0),
+            child: child,
+          );
+        });
+  }
+
+  Widget _getDraggableFeatureButtonExpanded(
+      Feature feature,
+      Container featureButton,
+      double homeScreenButtonSize,
+      double homeScreenButtonIconSize,
+      String iconPath,
+      Function onPressed) {
+    Widget draggableFeatureButton = Expanded(
+        child: DragTarget(builder: (context, accepted, rejected) {
+      return _getAnimatedBuilder(feature, featureButton, homeScreenButtonSize,
+          homeScreenButtonIconSize, iconPath, onPressed);
+    }, onWillAccept: (data) {
+      return true;
+    }, onAccept: (data) {
+      _reorderFeatureList(data, feature);
+    }));
+    return draggableFeatureButton;
+  }
+
+  Widget _getDraggableFeatureButtonFlexible(
+      Feature feature,
+      Container featureButton,
+      double homeScreenButtonSize,
+      double homeScreenButtonIconSize,
+      String iconPath,
+      Function onPressed) {
+    Widget draggableFeatureButton = Flexible(
+        child: DragTarget(builder: (context, accepted, rejected) {
+      return _getAnimatedBuilder(feature, featureButton, homeScreenButtonSize,
+          homeScreenButtonIconSize, iconPath, onPressed);
     }, onWillAccept: (data) {
       return true;
     }, onAccept: (data) {
@@ -411,7 +460,7 @@ class _RearrangeableFeaturePageviewState
             Feature.useful_links));
     featureButtonMap.putIfAbsent(
         Feature.ur_walking,
-            () => _buildDraggableFeatureNavButton(
+        () => _buildDraggableFeatureNavButton(
             "assets/icons/nav_menu/walking.png",
             "CAMPUS NAVIGATION",
             () => Navigator.pushNamed(context, WebviewScreen.routeName,
@@ -423,7 +472,16 @@ class _RearrangeableFeaturePageviewState
 
   @override
   void initState() {
+    _animationController =
+        AnimationController(vsync: this, duration: const Duration(seconds: 2));
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    // dispose animation controller to prevent possible leaks
+    _animationController.dispose();
+    super.dispose();
   }
 
   List<Widget> _buildFeatureRows() {
@@ -516,7 +574,8 @@ class _RearrangeableFeaturePageviewState
         bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
         builder: (BuildContext context, FeatureButtonOrderState state) {
           if (state is FeatureButtonOrderLoaded) {
-            List<String> featureStrings = state.featureStrings ?? _buildFeatureStringsFromFeatures(Feature.values);
+            List<String> featureStrings = state.featureStrings ??
+                _buildFeatureStringsFromFeatures(Feature.values);
             featureOrder = _buildFeatureListFromStrings(featureStrings);
           }
           return _getContent();
