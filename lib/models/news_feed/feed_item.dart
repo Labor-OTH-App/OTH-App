@@ -15,7 +15,7 @@ class FeedItem {
     title = data["title"];
     description = data["description"];
     link = data["link"];
-    date = DateTime.parse(data["date"]);
+    date = data["date"] != null ? DateTime.parse(data["date"]) : null;
     content = data["content"];
     color = data["color"] != null
         ? Color(int.parse("0xff" + data["color"].toString()))

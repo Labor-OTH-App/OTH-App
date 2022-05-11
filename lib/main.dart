@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
@@ -19,9 +20,11 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
+import 'package:oth_app/firebase_options.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/logger/logger.dart';
@@ -134,6 +137,9 @@ void main() async {
     selectNotificationSubject.add(payload);
   });
 
+  // initialize firebase app (necessary for push notifications)
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -165,8 +171,8 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
-        BlocProvider<FeatureButtonOrderBloc>(
-            create: (context) => FeatureButtonOrderBloc())
+        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc()),
+        BlocProvider<PushNotificationBloc>(create: (_) => PushNotificationBloc()),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{

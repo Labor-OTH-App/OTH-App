@@ -1,31 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/providers/config.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_event.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_state.dart';
+import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 
-class NotificationsScreen extends StatefulWidget {
+class NotificationsScreen extends StatelessWidget {
   static const routeName = "/notifications-screen";
 
   const NotificationsScreen({Key key}) : super(key: key);
-
-  @override
-  NotificationsState createState() => NotificationsState();
-}
-
-class NotificationsState extends State {
-  bool checkBoxValueNews = true;
-  bool checkBoxValueJobs = true;
-
-  @override
-  void initState() {
-    super.initState();
-    //loadNotificationValues();
-  }
-
-  void loadNotificationValues() async {
-    //checkBoxValueJobs = await getNotificationValueJobs();
-    //checkBoxValueNews = await getNotificationValueNews();
-    setState(() {});
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,40 +16,87 @@ class NotificationsState extends State {
       appBar: AppBar(
         title: const Text("Benachrichtigungen"),
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(30.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: <Widget>[
-              Consumer<Config>(
-                  builder: (ctx, config, _) => CheckboxListTile(
-                        controlAffinity: ListTileControlAffinity.leading,
-                        title: const Text('Neuigkeiten'),
-                        value: config.isNotificationNews(),
-                        activeColor: Colors.grey,
-                        checkColor: Colors.white,
-                        onChanged: (bool value) {
-                          config.setNotificationValueNews(value);
-                          setState(() {});
-                        },
-                      )),
-              Consumer<Config>(
-                  builder: (ctx, config, _) => CheckboxListTile(
-                        controlAffinity: ListTileControlAffinity.leading,
-                        title: const Text('Jobbörse'),
-                        value: config.isNotificationJobs(),
-                        activeColor: Colors.grey,
-                        checkColor: Colors.white,
-                        onChanged: (bool value) {
-                          config.setNotificationValueJobs(value);
-                          setState(() {});
-                        },
-                      ))
-            ],
+      body: BlocBuilder(
+          bloc: BlocProvider.of<PushNotificationBloc>(context),
+          builder: (context, PushNotificationState state) {
+            return Column(
+              children: [
+                Visibility(
+                  maintainSize: true,
+                  maintainAnimation: true,
+                  maintainState: true,
+                  visible: state is PushNotificationLoading,
+                  child: const LinearProgressIndicator(
+                    backgroundColor: Colors.grey,
+                  ),
+                ),
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(30),
+                    child: state is PushNotificationLoadingError
+                        ? _Error(state.message)
+                        : _SelectTopicsWidget(state.topics),
+                  ),
+                )
+              ],
+            );
+          }),
+    );
+  }
+}
+
+class _SelectTopicsWidget extends StatelessWidget {
+  final List<PushNotificationTopic> _topics;
+
+  const _SelectTopicsWidget(this._topics);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: _topics.map((topic) {
+        return CheckboxListTile(
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(topic.name),
+          value: topic.subscribed,
+          activeColor: Colors.grey,
+          checkColor: Colors.white,
+          onChanged: (bool value) {
+            BlocProvider.of<PushNotificationBloc>(context).add(UpdateTopic(
+                PushNotificationTopic.from(topic, subscribed: value)));
+          },
+        );
+      }).toList(),
+    );
+  }
+}
+
+class _Error extends StatelessWidget {
+  final String _text;
+
+  const _Error(this._text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          "Fehler!",
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.error,
+            fontSize: Theme.of(context).textTheme.headlineLarge.fontSize,
+            fontWeight: Theme.of(context).textTheme.headlineLarge.fontWeight,
           ),
+          textAlign: TextAlign.left,
         ),
-      ),
+        Text(
+          _text,
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
+          textAlign: TextAlign.left,
+        ),
+      ],
     );
   }
 }
