@@ -6,7 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
 import 'package:oth_app/config/api_config.dart';
 import 'package:http/http.dart' as http;
-import 'package:photo_view/photo_view.dart';
+//import 'package:photo_view/photo_view.dart';
 
 
 class FeedbackScreen extends StatefulWidget {
@@ -247,14 +247,45 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   )
                 ]);
           } else {
-            return GestureDetector(onTap: () {
-              Navigator.of(context, rootNavigator: true).pop();
-            },
-                child: PhotoView(
-              imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
-              minScale: PhotoViewComputedScale.contained,
-              maxScale: 5.0,
-                ));
+            //return selectedImages.clear();
+            return AlertDialog(title: const Text("Wollen Sie das Bild löschen?"),
+                //content: Text(message),
+                actions: <Widget>[
+                  TextButton(
+                    child: Text(
+                      'yes',
+                      style: TextStyle(color: Theme
+                          .of(context)
+                          .primaryColor),
+                    ),
+                    onPressed: () {
+                      selectedImages.clear();
+                      setState(() {});
+                      Navigator.of(context, rootNavigator: true).pop();
+
+                      //(context as Element).reassemble();
+                    },
+                  ),
+                  TextButton(
+                    child: Text(
+                      'no',
+                      style: TextStyle(color: Theme
+                          .of(context)
+                          .primaryColor),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                    },
+                  )
+                ]);
+            // return GestureDetector(onTap: () {
+            //   Navigator.of(context, rootNavigator: true).pop();
+            // },
+            //     child: PhotoView(
+            //   imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
+            //   minScale: PhotoViewComputedScale.contained,
+            //   maxScale: 5.0,
+            //     ));
           }
         });
   }
