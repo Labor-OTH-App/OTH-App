@@ -92,11 +92,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                       ? MemoryImage(selectedImages.elementAt(1))
                                       : emptyImg,
                                   iImg: 1),
-                              _buildSelectedImageButton(
-                                  img: selectedImages.length == 3
-                                      ? MemoryImage(selectedImages.elementAt(2))
-                                      : emptyImg,
-                                  iImg: 2),
+                              // _buildSelectedImageButton(
+                              //     img: selectedImages.length == 3
+                              //         ? MemoryImage(selectedImages.elementAt(2))
+                              //         : emptyImg,
+                              //     iImg: 2),
                               Padding(
                                   padding: const EdgeInsets.only(left: 4.0),
                                   child: Text('${selectedImages.length}/3',
@@ -259,7 +259,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 actions: <Widget>[
                   TextButton(
                     child: Text(
-                      'yes',
+                      'Ja',
                       style: TextStyle(color: Theme
                           .of(context)
                           .primaryColor),
@@ -274,7 +274,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   ),
                   TextButton(
                     child: Text(
-                      'no',
+                      'Nein',
                       style: TextStyle(color: Theme
                           .of(context)
                           .primaryColor),
