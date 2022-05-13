@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_event.dart';
 import 'package:oth_app/blocs/university_room/room_state.dart';
 import 'package:oth_app/data/room_store.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/university_room/university_room.dart';
 import 'package:oth_app/services/room_service.dart';
 
@@ -25,8 +26,8 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
         List<UniversityRoom> rooms = await _roomStore.getAll();
         if (rooms.isNotEmpty) yield RoomLoaded(rooms);
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while loading university rooms from store.", error,
+            stacktrace);
       }
       try {
         List<UniversityRoom> rooms = await _roomService.getUniversityRooms();
@@ -34,8 +35,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
         yield RoomLoading();
         yield RoomLoaded(rooms);
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while loading university rooms.", error, stacktrace);
       }
     } else if (event is UpdateRooms) {
       try {
@@ -44,8 +44,8 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
         yield RoomLoading();
         yield RoomLoaded(rooms);
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e(
+            "Error while updating university rooms.", error, stacktrace);
       }
     }
   }

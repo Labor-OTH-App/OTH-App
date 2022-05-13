@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
@@ -160,7 +161,8 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
 
   Widget _timesOfRooms() {
     for (var element in widget.room.times) {
-      print(widget.room.longName + ": " + element.start + " " + element.end);
+      AppLogger.d(
+          widget.room.longName + ": " + element.start + " " + element.end);
     }
 
     if (widget.room.times[0].start == "start" &&

@@ -3,7 +3,6 @@ String buildPathFromQueryParameters(Map<String, dynamic> queryParameters) {
 
   // Map the query parameters given
   queryParameters.forEach((key, value) {
-    print(value);
     if (value is List) {
       url += "$key=${value.join(",")}";
     } else if (value is String) {

@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:oth_app/data/app_database.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:sembast/sembast.dart';
 
@@ -26,7 +28,7 @@ class CalendarStore {
         await _calendarStore.add(await _db, event.toMap());
       }
     }
-    print('inserted ${events.length} events into db');
+    AppLogger.d("inserted ${events.length} events into db");
   }
 
   Future update(List<Event> events) async {
@@ -38,7 +40,6 @@ class CalendarStore {
         await _calendarStore.add(txn, event.toMap());
       }
     });
-    print('updated db');
   }
 
   Future delete(String eventId) async {

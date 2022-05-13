@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
@@ -6,6 +5,9 @@ import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
+import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/meta/semester_period.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
@@ -16,8 +18,6 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
 import 'package:oth_app/widgets/timetable/subject_form.dart';
 import 'package:uuid/uuid.dart';
-import 'package:oth_app/helpers/notifications_helper.dart';
-import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
@@ -219,7 +219,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if (originalSubject != null) {
       for (Occurrence occ in _subject.occurrences) {
         Occurrence origOcc = originalSubject.occurrences
-            .firstWhere((origOcc) => origOcc.id == occ.id);
+            .firstWhere((origOcc) => origOcc.id == occ.id, orElse: () => null);
         if (origOcc != null && origOcc.reminder) {
           if (occ.reminder || _changed || occ.isDeleted) {
             for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
@@ -252,11 +252,16 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       case Repetition.weekly:
         // Repetition starts at the beginning of the semester
-        int weeksFromSemStartInDays = (-1) * ((newOcc.startTime.difference(currentPeriod.start).inDays~/7)*7);
-        newOcc.startTime = changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
-        newOcc.endTime = changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
+        int weeksFromSemStartInDays = (-1) *
+            ((newOcc.startTime.difference(currentPeriod.start).inDays ~/ 7) *
+                7);
+        newOcc.startTime =
+            changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
+        newOcc.endTime =
+            changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
 
-        repeatingDays = 7; break;
+        repeatingDays = 7;
+        break;
         break;
 
       case Repetition.twoWeekly:
@@ -282,14 +287,13 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       try {
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while getting current period.", error, stacktrace);
 
         // Display Error SnackBar
         const errorSnackBar = SnackBar(
           content: Text(
               'Ups! Beim Speichern der Daten ist leider ein Fehler aufgetreten. Bist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.'),
-        duration: Duration(seconds: 10),
+          duration: Duration(seconds: 10),
         );
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(errorSnackBar);
@@ -316,8 +320,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
           exercise: newOcc.exercise,
           professor: _subject.professor,
           startTime: changeDaysSecure(newOcc.startTime, i * repeatingDays),
-          endTime: changeDaysSecure(newOcc.endTime, i * repeatingDays)
-      );
+          endTime: changeDaysSecure(newOcc.endTime, i * repeatingDays));
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if (newOcc.reminder) {
@@ -325,7 +328,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       }
 
       i++;
-    } while(changeDaysSecure(newOcc.endTime, i * repeatingDays).isBefore(currentPeriod.end) && repeatingDays > 0);
+    } while (changeDaysSecure(newOcc.endTime, i * repeatingDays)
+            .isBefore(currentPeriod.end) &&
+        repeatingDays > 0);
   }
 
   @override
