@@ -12,7 +12,6 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/webview_screen_arguments.dart';
-import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
