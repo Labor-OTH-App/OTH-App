@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
@@ -17,6 +18,8 @@ class ExportCalendarDialog extends StatefulWidget {
 class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
+  String exportFailedNoPermission =
+      'Berechtigung verweigert. Export nicht möglich';
   String exportFailedNoCalendar =
       'Konnte nicht exportiert werden, da kein Kalenderprofil auf dem Gerät gefunden wurde.';
   String exportFailedNoSubjects =
@@ -104,8 +107,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     if (_subjects != null && _subjects.isNotEmpty) {
       for (Subject subject in _subjects) {
         for (Occurrence occurrence in subject.occurrences) {
-          Event event =
-              ExportHelper.createEvent(subject, occurrence, _selectedCalendar.id.toString());
+          Event event = ExportHelper.createEvent(
+              subject, occurrence, _selectedCalendar.id.toString());
           final createEventResult =
               await _deviceCalendarPlugin.createOrUpdateEvent(event);
           if (!createEventResult.isSuccess &&
@@ -126,6 +129,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       if (permissionsGranted.isSuccess && !permissionsGranted.data) {
         permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
+          Navigator.of(context).pop();
+          showSuccessOrFailureDialog(exportFailedNoPermission);
           return;
         }
       }
@@ -134,14 +139,13 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         _calendars = List.from(calendarsResult?.data);
         if (_calendars.isNotEmpty) {
           _selectedCalendar = _calendars[0];
-        }
-        else {
+        } else {
           Navigator.of(context).pop();
           showSuccessOrFailureDialog(exportFailedNoCalendar);
         }
       });
-    } catch (e) {
-      print(e);
+    } catch (error, stacktrace) {
+      AppLogger.e("Error while retrieving calendars.", error, stacktrace);
     }
   }
 

@@ -1,8 +1,10 @@
-import 'package:oth_app/config/api_config.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import 'dart:async';
+import 'dart:convert';
 
+
+import 'package:http/http.dart' as http;
+import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/election/election_info.dart';
 
 class ElectionInformationHelper {
@@ -10,7 +12,6 @@ class ElectionInformationHelper {
 
   static Future<String> getTextFor(String electionUnit) async {
     try {
-
       const apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
       final response = await http.Client().get(
           Uri.parse(apiUrl + APIConfig.ELECTION_INFO_API),
@@ -35,8 +36,9 @@ class ElectionInformationHelper {
         default:
           throw Exception('Unknown electionUnit: $electionUnit');
       }
-    } catch (error) {
-      print(error.toString());
+    } catch (error, stacktrace) {
+      AppLogger.e(
+          "Error while getting text for election unit.", error, stacktrace);
       return Future.error(error);
     }
   }

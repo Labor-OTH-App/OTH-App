@@ -23,7 +23,6 @@ import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
-import 'package:provider/provider.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
   final Widget electionButton;
@@ -100,17 +99,6 @@ class _RearrangeableFeaturePageviewState
   }
 
   Widget _buildNotificationBadge(String name) {
-    bool visible;
-    if (name == 'NEUIGKEITEN' &&
-        Provider.of<Config>(context, listen: true).isNotificationNews()) {
-      visible = true;
-    } else if (name == 'JOBBÖRSE' &&
-        Provider.of<Config>(context, listen: true).isNotificationJobs()) {
-      visible = true;
-    } else {
-      visible = false;
-    }
-
     if (name == 'JOBBÖRSE') {
       return BlocBuilder<JobMarketBloc, JobMarketState>(
           bloc: BlocProvider.of<JobMarketBloc>(context),
@@ -119,7 +107,7 @@ class _RearrangeableFeaturePageviewState
             if (state is JobMarketLoaded) {
               notificationCount = state.newItemCount;
             }
-            return _buildNotificationIcon(notificationCount, visible, name);
+            return _buildNotificationIcon(notificationCount, true, name);
           });
     } else if (name == 'NEUIGKEITEN') {
       return BlocBuilder<NewsFeedBloc, NewsFeedState>(
@@ -129,7 +117,7 @@ class _RearrangeableFeaturePageviewState
             if (state is NewsFeedLoaded) {
               notificationCount = state.newItemCount;
             }
-            return _buildNotificationIcon(notificationCount, visible, name);
+            return _buildNotificationIcon(notificationCount, true, name);
           });
     } else {
       return Visibility(visible: false, child: Container());

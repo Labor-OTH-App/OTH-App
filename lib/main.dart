@@ -1,47 +1,71 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
-import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
+import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
+import 'package:oth_app/firebase_options.dart';
 import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/helpers/data_helper.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/repositories/election_repository.dart';
-import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
+import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:oth_app/screens/election/election_informations_screen.dart';
-import 'package:oth_app/screens/election/election_overview_screen.dart';
+import 'package:oth_app/screens/canteen/canteen_screen.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
 import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
 import 'package:oth_app/screens/election/candidate_overview_screen.dart';
+import 'package:oth_app/screens/election/election_informations_screen.dart';
+import 'package:oth_app/screens/election/election_overview_screen.dart';
+import 'package:oth_app/screens/first_config/first_config_screen.dart';
+import 'package:oth_app/screens/info/acknowledgements_screen.dart';
+import 'package:oth_app/screens/info/copyright_screen.dart';
+import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 import 'package:oth_app/screens/pdf_from_data_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
 import 'package:oth_app/screens/first_config/first_config_screen.dart';
+import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
+import 'package:oth_app/screens/job_market/job_market_screen.dart';
+import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
+import 'package:oth_app/screens/settings/notifications_screen.dart';
+import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
-import 'package:rxdart/rxdart.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -64,6 +88,8 @@ import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
+import 'package:rxdart/rxdart.dart';
+
 import 'blocs/bus_connection/bus_connection_bloc.dart';
 import 'helpers/colors_helper.dart';
 import 'models/election/election_info.dart';
@@ -112,7 +138,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Android initialization settings of local notifications
-  var initializationSettingsAndroid = const AndroidInitializationSettings('app_icon');
+  var initializationSettingsAndroid =
+      const AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
   var initializationSettingsIOS = IOSInitializationSettings(
@@ -129,6 +156,9 @@ void main() async {
       onSelectNotification: (String payload) async {
     selectNotificationSubject.add(payload);
   });
+
+  // initialize firebase app (necessary for push notifications)
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
@@ -161,7 +191,8 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
-        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc())
+        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc()),
+        BlocProvider<PushNotificationBloc>(create: (_) => PushNotificationBloc()),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
@@ -173,7 +204,7 @@ class OthApp extends StatelessWidget {
           theme: ThemeData(
             primaryColor: ColorsHelper.PRIMARY_COLOR,
             colorScheme: ColorScheme.fromSwatch(
-                primarySwatch: ColorsHelper.PRIMARY_SWATCH)
+                    primarySwatch: ColorsHelper.PRIMARY_SWATCH)
                 .copyWith(secondary: ColorsHelper.SECONDARY_COLOR),
             buttonTheme: ButtonThemeData(
               buttonColor: Theme.of(context).colorScheme.secondary,
@@ -344,25 +375,25 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       Navigator.of(context).popUntil((route) => route.isFirst);
 
       if (jsonPayload.containsKey("event")) {
-        print("Received Event Payload.");
+        AppLogger.d("Received Event Payload.");
         Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
         Navigator.pushNamed(context, EventDetailScreen.routeName,
             arguments: Event.fromJson(jsonPayload["event"]));
       } else if (jsonPayload.containsKey("timetableOccurrence") &&
           jsonPayload.containsKey("subject")) {
-        print("Received TimetableOccurrence Payload.");
+        AppLogger.d("Received TimetableOccurrence Payload.");
         Navigator.pushNamed(context, TimetableScreen.routeName);
         Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
             arguments:
                 TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
       } else if (jsonPayload.containsKey("elections")) {
-        print("Received Election Payload.");
+        AppLogger.d("Received Election Payload.");
         Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
       } else {
-        print("Unknown payload received:" + payload);
+        AppLogger.d("Unknown payload received:" + payload);
       }
     } else {
-      print("No notification payload received.");
+      AppLogger.d("No notification payload received.");
     }
   }
 
