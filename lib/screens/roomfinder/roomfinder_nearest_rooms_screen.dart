@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/location/location_bloc.dart';
+import 'package:oth_app/blocs/location/location_event.dart';
 import 'package:oth_app/blocs/location/location_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
@@ -9,6 +10,7 @@ import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
+import 'package:oth_app/services/location_service.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
 class RoomFinderNearestRoomsScreen extends StatefulWidget {
@@ -21,45 +23,95 @@ class RoomFinderNearestRoomsScreen extends StatefulWidget {
       _RoomFinderNearestRoomsScreenState();
 }
 
-// todo pass campus
 class _RoomFinderNearestRoomsScreenState
     extends State<RoomFinderNearestRoomsScreen> {
   Campus campus;
   List<Equipment> _equipments;
+  double latitude, longitude, altitude;
+  // todo: get altitude of buildings
   final List<Room> _rooms = [
     Room('K001', 'K001', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002326, 12.096792, 0, '_urWalkingName'),
+        49.00228, 12.096973, 0, '%5B50,1,othInformatikMathematik%5D'),
     Room('K002', 'K002', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002394, 12.096784, 0, '_urWalkingName'),
+        49.00258, 12.09695, 0, '%5B51,1,othInformatikMathematik%5D'),
     Room('K003', 'K003', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002468, 12.096808, 0, '_urWalkingName'),
+        49.00258, 12.09715, 0, '%5B52,1,othInformatikMathematik%5D'),
     Room('K004', 'K004', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002497, 12.096686, 0, '_urWalkingName'),
+        49.00259, 12.09735, 0, '%5B61,1,othInformatikMathematik%5D'),
     Room('K005', 'K005', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002465, 12.097010, 0, '_urWalkingName'),
+        49.00259, 12.09750, 0, '%5B53,1,othInformatikMathematik%5D'),
     Room('K006', 'K006', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002640, 12.097739, 0, '_urWalkingName'),
+        49.00261, 12.09769, 0, '%5B62,1,othInformatikMathematik%5D'),
     Room('K007', 'K007', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002625, 12.097787, 0, '_urWalkingName'),
+        49.00261, 12.09787, 0, '%5B63,1,othInformatikMathematik%5D'),
     Room('K008', 'K008', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002571, 12.097826, 0, '_urWalkingName'),
+        49.00261, 12.09805, 0, '%5B54,1,othInformatikMathematik%5D'),
     Room('K009', 'K009', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002460, 12.097713, 0, '_urWalkingName'),
+        49.00258, 12.09807, 0, '%5B64,1,othInformatikMathematik%5D'),
     Room('K010', 'K010', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002440, 12.097668, 0, '_urWalkingName'),
+        49.00243, 12.09907, 0, '%5B65,1,othInformatikMathematik%5D'),
     Room('K013', 'K013', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002305, 12.097805, 0, '_urWalkingName'),
+        49.00225, 12.09807, 0, '%5B55,1,othInformatikMathematik%5D'),
     Room('K014', 'K014', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002311, 12.097740, 0, '_urWalkingName'),
+        49.00225, 12.09795, 0, '%5B56,1,othInformatikMathematik%5D'),
     Room('K015', 'K015', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002323, 12.097368, 0, '_urWalkingName'),
+        49.002245, 12.09767, 0, '%5B57,1,othInformatikMathematik%5D'),
     Room('K016', 'K016', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002326, 12.097129, 0, '_urWalkingName'),
+        49.002245, 12.09755, 0, '%5B58,1,othInformatikMathematik%5D'),
     Room('K017', 'K017', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002373, 12.096797, 0, '_urWalkingName'),
+        49.00225, 12.09735, 0, '%5B59,1,othInformatikMathematik%5D'),
     Room('K018', 'K018', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
-        49.002367, 12.096804, 0, '_urWalkingName')
+        49.002245, 12.0971, 0, '%5B60,1,othInformatikMathematik%5D'),
+    Room('K101', 'K101', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00224, 12.097695, 0, '%5B60,1,othInformatikMathematik%5D'),
+    Room('K104', 'K104', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00243, 12.09695, 0, '%5B60,1,othInformatikMathematik%5D'),
+    Room('K116', 'K116', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00263, 12.09777, 0, '%5B60,1,othInformatikMathematik%5D'),
+    Room('K117', 'K117', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00263, 12.09783, 0, '%5B60,1,othInformatikMathematik%5D'),
+    Room('K118', 'K118', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00263, 12.0979, 0, '%5B60,1,othInformatikMathematik%5D'),
+    Room('K120', 'K120', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00263, 12.09805, 0, '%5B27,2,othInformatikMathematik%5D'),
+    Room('K139', 'K139', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00234, 12.09755, 0, '%5B39,2,othInformatikMathematik%5D'),
+    Room('K140', 'K140', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002245, 12.09755, 0, '%5B38,2,othInformatikMathematik%5D'),
+    Room('K142', 'K142', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002245, 12.09725, 0, '%5B36,2,othInformatikMathematik%5D'),
+    Room('K143', 'K143', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002245, 12.09713, 0, '%5B34,2,othInformatikMathematik%5D'),
+    Room('K201', 'K201', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002245, 12.09696, 0, '%5B44,3,othInformatikMathematik%5D'),
+    Room('K203', 'K203', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002365, 12.096945, 0, '%5B46,3,othInformatikMathematik%5D'),
+    Room('K218', 'K218', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002505, 12.09750, 0, '%5B33,3,othInformatikMathematik%5D'),
+    Room('K220', 'K220', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00261, 12.09775, 0, '%5B31,3,othInformatikMathematik%5D'),
+    Room('K221', 'K221', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00262, 12.09783, 0, '%5B30,3,othInformatikMathematik%5D'),
+    Room('K222', 'K222', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00262, 12.09790, 0, '%5B29,3,othInformatikMathematik%5D'),
+    Room('K223', 'K223', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00262, 12.09805, 0, '%5B28,3,othInformatikMathematik%5D'),
+    Room('K238', 'K238', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002245, 12.09756, 0, '%5B39,3,othInformatikMathematik%5D'),
+    Room('K239', 'K239', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002245, 12.09750, 0, ''),
+    Room('K240', 'K240', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.002245, 12.09729, 0, '%5B42,3,othInformatikMathematik%5D'),
+    // Room('K240a', 'K240a', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+    //     0, 0000AAa, 0, '%5B42,3,othInformatikMathematik%5D'),
+    Room('K241', 'K241', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
+        49.00225, 12.09717, 0, '%5B43,3,othInformatikMathematik%5D'),
   ];
+/* 
+  void updateLocation() {
+    BlocProvider.of<LocationBloc>(context).add(GetLocation());
+    setState(() {});
+  } */
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +121,7 @@ class _RoomFinderNearestRoomsScreenState
     if (metaDataState is MetaDataLoaded) {
       _equipments = metaDataState.metaData.equipments;
     } else {
-      // todo: error handling
+      // this screen is not accessable without internet connection
       _equipments = [];
     }
 
@@ -81,10 +133,13 @@ class _RoomFinderNearestRoomsScreenState
           } else if (state is LocationLoading) {
             return _getLocationLoadingContent();
           } else if (state is LocationLoaded) {
-            double latitude = state.latitude;
-            double longitude = state.longitude;
-            double altitude = state.altitude;
+            //LocationService().initListener(context);
+            latitude = state.latitude;
+            longitude = state.longitude;
+            altitude = state.altitude;
             return _getLocationLoadedContent(latitude, longitude, altitude);
+          } else if (state is LocationUpdated) {
+            return _getLocationLoadedContent(0, 0, 0);
           } else {
             return _getLocationLoadingErrorContent();
           }
