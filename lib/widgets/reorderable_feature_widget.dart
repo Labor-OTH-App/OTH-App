@@ -541,10 +541,10 @@ class _RearrangeableFeaturePageviewState
           () => [
                 // x-axis
                 AnimationController(
-                    vsync: this, duration: const Duration(milliseconds: 300)),
+                    vsync: this, duration: const Duration(milliseconds: 150)),
                 // y-axis
                 AnimationController(
-                    vsync: this, duration: const Duration(milliseconds: 200))
+                    vsync: this, duration: const Duration(milliseconds: 150))
               ]);
       // set moving direction of each features x and y axis
       _animationDirectionsMap.putIfAbsent(feature, () => [1, 1]);
