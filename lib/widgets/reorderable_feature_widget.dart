@@ -48,8 +48,7 @@ enum Feature {
 }
 
 class _RearrangeableFeaturePageviewState
-    extends State<RearrangeableFeaturePageview>
-    with SingleTickerProviderStateMixin {
+    extends State<RearrangeableFeaturePageview> with TickerProviderStateMixin {
   List<Widget> navButtonList;
   List<Feature> featureOrder;
   HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
@@ -65,8 +64,14 @@ class _RearrangeableFeaturePageviewState
   // The threshold percentage value at which a left screen switch will be initialized if a feature button is dragged to the edge of the screen
   static const LEFT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.05;
 
-  AnimationController _animationController;
-  // double startingXPos;
+  AnimationController _shakeAnimationController;
+
+  // [0]: x-axis [1]: y-axis and x-axis
+  final HashMap<Feature, List<AnimationController>>
+      _swapAnimationControllersMap = HashMap();
+
+  // [0]: x-axis direction [1]: y-axis direction (both can either be -1 or 1)
+  final HashMap<Feature, List<int>> _animationDirectionsMap = HashMap();
 
   Widget _buildNotificationIcon(
       int notificationCount, bool visible, String name) {
@@ -130,18 +135,47 @@ class _RearrangeableFeaturePageviewState
 
   // Swaps the positions of the given features and persists the change
   // swapping works like homescreen of ios or android; every affected items postion increases or decreases
-  void _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature) {
+  void _reorderFeatureList(
+      Feature draggedFeature, Feature dragTargetFeature) async {
     int oldIndex = featureOrder.indexOf(draggedFeature);
     int newIndex = featureOrder.indexOf(dragTargetFeature);
+
+    // swap every item between these indices
     // lower position of features by 1
     if (newIndex >= oldIndex) {
       for (int i = oldIndex; i < newIndex; i++) {
-        featureOrder[i] = featureOrder[i + 1];
+        Feature nextFeature = featureOrder[i + 1];
+        featureOrder[i] = nextFeature;
+        // swap one right
+        if (i % 2 == 0) {
+          _animationDirectionsMap[nextFeature][0] = -1;
+          await _swapAnimationControllersMap[nextFeature][0].forward();
+          _swapAnimationControllersMap[nextFeature][0].reset();
+          // swap top left
+        } else {
+          _animationDirectionsMap[nextFeature][0] = 1;
+          _animationDirectionsMap[nextFeature][1] = -1;
+          await _swapAnimationControllersMap[nextFeature][1].forward();
+          _swapAnimationControllersMap[nextFeature][1].reset();
+        }
       }
       // increase position of features by 1
     } else {
       for (int i = oldIndex; i > newIndex; i--) {
-        featureOrder[i] = featureOrder[i - 1];
+        Feature previousFeature = featureOrder[i - 1];
+        featureOrder[i] = previousFeature;
+        // swap one left
+        if (i % 2 == 1) {
+          _animationDirectionsMap[previousFeature][0] = 1;
+          await _swapAnimationControllersMap[previousFeature][0].forward();
+          _swapAnimationControllersMap[previousFeature][0].reset();
+          // swap bottom right
+        } else {
+          _animationDirectionsMap[previousFeature][0] = -1;
+          _animationDirectionsMap[previousFeature][1] = 1;
+          await _swapAnimationControllersMap[previousFeature][1].forward();
+          _swapAnimationControllersMap[previousFeature][1].reset();
+        }
       }
     }
     featureOrder[newIndex] = draggedFeature;
@@ -200,19 +234,8 @@ class _RearrangeableFeaturePageviewState
   // This function is needed for switching the screen once a feature button has been dragged to the edge
   // of the screen and a new page in that direction exists.
   void _onDragUpdate(DragUpdateDetails details) {
-    // todo: check if button should be switched
-    // _reorderFeatureList(draggedFeature, dragTargetFeature);
     double maxScreenWidth = MediaQuery.of(context).size.width;
     double xPos = details.globalPosition.dx;
-
-    /* startingXPos ??= xPos;
-    bool ogLeft = startingXPos < (maxScreenWidth / 2);
-
-    if (ogLeft && xPos > (maxScreenWidth / 1.15)) {
-      print('swap left to right icon');
-      _reorderFeatureList(featureOrder[0], featureOrder[1]);
-      startingXPos = null;
-    } */
 
     double maxScreenWidthOffsetRatio;
     if (xPos != 0) {
@@ -298,14 +321,15 @@ class _RearrangeableFeaturePageviewState
     }
   }
 
-  // start animation when drag is started
+  // start shaking animation when drag is started
   void _onDragStarted() {
-    _animationController.repeat();
+    _shakeAnimationController.repeat();
   }
 
+  // stop shaking animation when drag is stopped
   void _onDragEnd(DraggableDetails details) {
-    _animationController.reset();
-    _animationController.stop();
+    _shakeAnimationController.reset();
+    _shakeAnimationController.stop();
   }
 
   AnimatedBuilder _getAnimatedBuilder(
@@ -315,28 +339,63 @@ class _RearrangeableFeaturePageviewState
       double homeScreenButtonIconSize,
       String iconPath,
       Function onPressed) {
+    // get screen values
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return AnimatedBuilder(
-        animation: _animationController,
-        child: LongPressDraggable(
-          onDragStarted: _onDragStarted,
-          onDragUpdate: _onDragUpdate,
-          onDragEnd: _onDragEnd,
-          data: feature,
-          child: featureButton,
-          feedback: Material(
-              child: _getFeatureButtonContainer(
-                  homeScreenButtonSize,
-                  homeScreenButtonIconSize,
-                  ImageIcon(AssetImage(iconPath)),
-                  onPressed),
-              borderRadius: BorderRadius.circular(homeScreenButtonSize)),
-          // leaves blank part on screen when elem is dragged (like on homescreen of iOS/android)
-          childWhenDragging: Container(),
-        ),
+        animation: _swapAnimationControllersMap[feature][1],
+        child: AnimatedBuilder(
+            animation: _swapAnimationControllersMap[feature][0],
+            child: AnimatedBuilder(
+                animation: _shakeAnimationController,
+                child: LongPressDraggable(
+                  onDragStarted: _onDragStarted,
+                  onDragUpdate: _onDragUpdate,
+                  onDragEnd: _onDragEnd,
+                  data: feature,
+                  child: featureButton,
+                  feedback: Material(
+                      child: _getFeatureButtonContainer(
+                          homeScreenButtonSize,
+                          homeScreenButtonIconSize,
+                          ImageIcon(AssetImage(iconPath)),
+                          onPressed),
+                      borderRadius:
+                          BorderRadius.circular(homeScreenButtonSize)),
+                  // leaves blank part on screen when elem is dragged (like on homescreen of iOS/android)
+                  childWhenDragging: Container(),
+                ),
+                builder: (BuildContext context, Widget child) {
+                  // shaking animation
+                  final dx = sin(_shakeAnimationController.value * 15 * pi);
+                  return Transform.translate(
+                    offset: Offset(dx, 0),
+                    child: child,
+                  );
+                }),
+            builder: (BuildContext context, Widget child) {
+              // move on x axis animation to the right side
+              final dx = _swapAnimationControllersMap[feature][0].value *
+                  screenWidth /
+                  2 *
+                  _animationDirectionsMap[feature][0];
+              return Transform.translate(
+                offset: Offset(dx, 0),
+                child: child,
+              );
+            }),
         builder: (BuildContext context, Widget child) {
-          final dx = sin(_animationController.value * 15 * pi);
+          // move on y axis and x axis animation
+          final dx = _swapAnimationControllersMap[feature][1].value *
+              screenWidth /
+              2 *
+              _animationDirectionsMap[feature][0];
+          final dy = _swapAnimationControllersMap[feature][1].value *
+              screenHeight /
+              4.3 *
+              _animationDirectionsMap[feature][1];
           return Transform.translate(
-            offset: Offset(dx, 0),
+            offset: Offset(dx, dy),
             child: child,
           );
         });
@@ -472,15 +531,37 @@ class _RearrangeableFeaturePageviewState
 
   @override
   void initState() {
-    _animationController =
+    _shakeAnimationController =
         AnimationController(vsync: this, duration: const Duration(seconds: 2));
+
+    for (Feature feature in Feature.values) {
+      // map animations to features
+      _swapAnimationControllersMap.putIfAbsent(
+          feature,
+          () => [
+                // x-axis
+                AnimationController(
+                    vsync: this, duration: const Duration(milliseconds: 300)),
+                // y-axis
+                AnimationController(
+                    vsync: this, duration: const Duration(milliseconds: 200))
+              ]);
+      // set moving direction of each features x and y axis
+      _animationDirectionsMap.putIfAbsent(feature, () => [1, 1]);
+    }
     super.initState();
   }
 
   @override
   void dispose() {
     // dispose animation controller to prevent possible leaks
-    _animationController.dispose();
+    _shakeAnimationController.dispose();
+    for (List<AnimationController> controllers
+        in _swapAnimationControllersMap.values) {
+      for (AnimationController controller in controllers) {
+        controller.dispose();
+      }
+    }
     super.dispose();
   }
 
