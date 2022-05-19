@@ -10,7 +10,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
@@ -81,7 +81,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
               icon: const Icon(Icons.map),
               onPressed: () => Navigator.pushNamed(
                     context,
-                    ShowPdfFromUrlScreen.routeName,
+                    PdfFromUrlScreen.routeName,
                     arguments: PdfScreenArguments(
                         title: "Campus Plan",
                         pdfUrl: campusPlanUrl,

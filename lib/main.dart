@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
@@ -25,9 +26,10 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/firebase_options.dart';
+import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/helpers/data_helper.dart';
-import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/logger/logger.dart';
+import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/providers/config.dart';
@@ -41,7 +43,6 @@ import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
 import 'package:oth_app/screens/election/candidate_overview_screen.dart';
 import 'package:oth_app/screens/election/election_informations_screen.dart';
 import 'package:oth_app/screens/election/election_overview_screen.dart';
-import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
 import 'package:oth_app/screens/first_config/first_config_screen.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
@@ -50,28 +51,26 @@ import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
+import 'package:oth_app/screens/pdf_from_data_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
-import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
-import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:provider/provider.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/screens/webview_screen.dart';
 import 'package:rxdart/rxdart.dart';
 
 import 'blocs/bus_connection/bus_connection_bloc.dart';
 import 'helpers/colors_helper.dart';
-import 'helpers/notifications_helper.dart';
 import 'models/election/election_info.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -238,8 +237,8 @@ class OthApp extends StatelessWidget {
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
-            FeedItemWebviewScreen.routeName: (ctx) =>
-                const FeedItemWebviewScreen(),
+            WebviewScreen.routeName: (ctx) =>
+                const WebviewScreen(),
             RoomFinderOverviewScreen.routeName: (ctx) =>
                 const RoomFinderOverviewScreen(),
             RoomFinderDetailRoomsScreen.routeName: (ctx) =>
@@ -248,10 +247,10 @@ class OthApp extends StatelessWidget {
             JobMarketFavoritesScreen.routeName: (ctx) =>
                 const JobMarketFavoritesScreen(),
             JobItemDetailScreen.routeName: (ctx) => const JobItemDetailScreen(),
-            ShowPdfFromUrlScreen.routeName: (ctx) =>
-                const ShowPdfFromUrlScreen(),
-            ShowPdfFromDataScreen.routeName: (ctx) =>
-                const ShowPdfFromDataScreen(),
+            PdfFromUrlScreen.routeName: (ctx) =>
+                const PdfFromUrlScreen(),
+            PdfFromDataScreen.routeName: (ctx) =>
+                const PdfFromDataScreen(),
             TimetableScreen.routeName: (ctx) => const TimetableScreen(),
             SubjectsOverviewScreen.routeName: (ctx) =>
                 const SubjectsOverviewScreen(),
@@ -264,15 +263,12 @@ class OthApp extends StatelessWidget {
                 const ElectionOverviewScreen(),
             ElectionInformationScreen.routeName: (ctx) =>
                 const ElectionInformationScreen(),
-            ShowElectionPdfScreen.routeName: (ctx) =>
-                const ShowElectionPdfScreen(),
             CandidateOverviewScreen.routeName: (ctx) =>
                 const CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) =>
                 const CandidateFavoritesScreen(),
             CandidateDetailScreen.routeName: (ctx) =>
                 const CandidateDetailScreen(),
-            UrWalkingScreen.routeName: (ctx) => const UrWalkingScreen()
           },
         ),
       ),
@@ -388,47 +384,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  void scheduleNotifications(DateTime start, DateTime end, DateTime now) {
-    try {
-      int startTimeInHours = 8;
-      DateTime notificationTime =
-          DateTime(start.year, start.month, start.day, startTimeInHours);
-      while (notificationTime.isBefore(end)) {
-        if (now.isBefore(notificationTime)) {
-          flutterLocalNotificationsPlugin.zonedSchedule(
-              notificationTime.hashCode,
-              "Hochschuhlwahlen 2021!",
-              "Ab jetzt kannst du wählen!",
-              TimezoneHelper.toTZDateTime(notificationTime),
-              platformChannelSpecifics,
-              androidAllowWhileIdle: true,
-              payload: json.encode({"elections": null}),
-              uiLocalNotificationDateInterpretation:
-                  UILocalNotificationDateInterpretation.absoluteTime);
-        }
-        notificationTime = notificationTime.add(const Duration(days: 1));
-      }
-    } catch (error, stacktrace) {
-      AppLogger.e("An error occurred while scheduling election notifications.",
-          error, stacktrace);
-    }
-  }
-
+  /// Checks whether there are currently elections and displays the election button if data from the backend is provided
+  /// Note: In debug mode you can (de)activate the election button in the debug_config.dart
   Widget _buildElectionButton() {
     ElectionRepository electionRepository = ElectionRepository.instance;
     return FutureBuilder(
         future: electionRepository.fetchElectionInfo(),
         builder: (context, AsyncSnapshot<ElectionInfo> snapshot) {
           if (snapshot.hasData) {
-            // show the election button only when we are in the election time box
+            DateTime dateNow = DateTime.now();
             ElectionInfo electionInfo = snapshot.data;
-            DateTime now = DateTime.now();
 
-            scheduleNotifications(
-                electionInfo.electionStart, electionInfo.electionEnd, now);
-
-            if (electionInfo.startShowElectionInfo.isBefore(now) &&
-                electionInfo.endShowElectionInfo.isAfter(now)) {
+            if (ElectionInformationHelper.isElectionInTime(
+                    electionInfo, dateNow) ||
+                (DebugConfig.activeElectionScreenInDebug(kReleaseMode))) {
               // format text for button
               DateFormat formatter = DateFormat("dd. MMM", "de_DE");
               String date = formatter.format(electionInfo.electionStart) +

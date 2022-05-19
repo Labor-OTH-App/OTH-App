@@ -3,7 +3,7 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
@@ -136,7 +136,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                               ? GestureDetector(
                                   onTap: () => Navigator.pushNamed(
                                         context,
-                                        ShowPdfFromUrlScreen.routeName,
+                                        PdfFromUrlScreen.routeName,
                                         arguments: PdfScreenArguments(
                                             title: "Raumplan",
                                             pdfUrl: widget.planUrl,
