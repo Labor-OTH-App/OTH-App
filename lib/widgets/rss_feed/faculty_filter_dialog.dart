@@ -181,7 +181,7 @@ class _FacultyListState extends State<FacultyList> {
         width: MediaQuery.of(context).size.width * 0.9,
         height: MediaQuery.of(context).size.height * 0.9,
         child: Scrollbar(
-          thumbVisibility: true,
+          isAlwaysShown: true,
           child: ListView.builder(
             shrinkWrap: true,
             primary: true,
