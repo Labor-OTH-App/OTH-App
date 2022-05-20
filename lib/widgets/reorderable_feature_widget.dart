@@ -73,6 +73,12 @@ class _RearrangeableFeaturePageviewState
   // [0]: x-axis direction [1]: y-axis direction (both can either be -1 or 1)
   final HashMap<Feature, List<int>> _animationDirectionsMap = HashMap();
 
+  // opacity 1: visible, 0: invisible
+  // not using Visible widget to not screw with the order of widgets
+  final HashMap<Feature, double> _opacityMap = HashMap();
+
+  bool _isUpdatingBeforeAnimation = false;
+
   Widget _buildNotificationIcon(
       int notificationCount, bool visible, String name) {
     return Visibility(
@@ -137,6 +143,16 @@ class _RearrangeableFeaturePageviewState
   // swapping works like homescreen of ios or android; every affected items postion increases or decreases
   void _reorderFeatureList(
       Feature draggedFeature, Feature dragTargetFeature) async {
+    setState(() {
+      // make dragged feature invisible so it is not seen on previous position before animations are run
+      _opacityMap[draggedFeature] = 0.0;
+      // set to true to not update feature list again
+      _isUpdatingBeforeAnimation = true;
+    });
+
+    // wait very short time to make animation look smoother at the beginning
+    await Future.delayed(const Duration(milliseconds: 10));
+
     int oldIndex = featureOrder.indexOf(draggedFeature);
     int newIndex = featureOrder.indexOf(dragTargetFeature);
 
@@ -181,6 +197,8 @@ class _RearrangeableFeaturePageviewState
     featureOrder[newIndex] = draggedFeature;
 
     setState(() {
+      _opacityMap[draggedFeature] = 1.0;
+      _isUpdatingBeforeAnimation = false;
       BlocProvider.of<FeatureButtonOrderBloc>(context).add(
           UpdateFeatureButtonOrder(
               _buildFeatureStringsFromFeatures(featureOrder)));
@@ -409,14 +427,21 @@ class _RearrangeableFeaturePageviewState
       String iconPath,
       Function onPressed) {
     Widget draggableFeatureButton = Expanded(
-        child: DragTarget(builder: (context, accepted, rejected) {
-      return _getAnimatedBuilder(feature, featureButton, homeScreenButtonSize,
-          homeScreenButtonIconSize, iconPath, onPressed);
-    }, onWillAccept: (data) {
-      return true;
-    }, onAccept: (data) {
-      _reorderFeatureList(data, feature);
-    }));
+        child: Opacity(
+            opacity: _opacityMap[feature],
+            child: DragTarget(builder: (context, accepted, rejected) {
+              return _getAnimatedBuilder(
+                  feature,
+                  featureButton,
+                  homeScreenButtonSize,
+                  homeScreenButtonIconSize,
+                  iconPath,
+                  onPressed);
+            }, onWillAccept: (data) {
+              return true;
+            }, onAccept: (data) {
+              _reorderFeatureList(data, feature);
+            })));
     return draggableFeatureButton;
   }
 
@@ -428,14 +453,21 @@ class _RearrangeableFeaturePageviewState
       String iconPath,
       Function onPressed) {
     Widget draggableFeatureButton = Flexible(
-        child: DragTarget(builder: (context, accepted, rejected) {
-      return _getAnimatedBuilder(feature, featureButton, homeScreenButtonSize,
-          homeScreenButtonIconSize, iconPath, onPressed);
-    }, onWillAccept: (data) {
-      return true;
-    }, onAccept: (data) {
-      _reorderFeatureList(data, feature);
-    }));
+        child: Opacity(
+            opacity: _opacityMap[feature],
+            child: DragTarget(builder: (context, accepted, rejected) {
+              return _getAnimatedBuilder(
+                  feature,
+                  featureButton,
+                  homeScreenButtonSize,
+                  homeScreenButtonIconSize,
+                  iconPath,
+                  onPressed);
+            }, onWillAccept: (data) {
+              return true;
+            }, onAccept: (data) {
+              _reorderFeatureList(data, feature);
+            })));
     return draggableFeatureButton;
   }
 
@@ -548,8 +580,12 @@ class _RearrangeableFeaturePageviewState
               ]);
       // set moving direction of each features x and y axis
       _animationDirectionsMap.putIfAbsent(feature, () => [1, 1]);
+
+      // initially each widget is visible
+      _opacityMap.putIfAbsent(feature, () => 1.0);
     }
     super.initState();
+    print('init state');
   }
 
   @override
@@ -651,13 +687,20 @@ class _RearrangeableFeaturePageviewState
 
   @override
   Widget build(BuildContext context) {
+    print('-----------------------');
+    for (var item in _opacityMap.keys) {
+      print(item.name + ': ' + _opacityMap[item].toString());
+    }
+    print('-----------------------');
     return BlocBuilder(
         bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
         builder: (BuildContext context, FeatureButtonOrderState state) {
-          if (state is FeatureButtonOrderLoaded) {
-            List<String> featureStrings = state.featureStrings ??
-                _buildFeatureStringsFromFeatures(Feature.values);
-            featureOrder = _buildFeatureListFromStrings(featureStrings);
+          if (!_isUpdatingBeforeAnimation) {
+            if (state is FeatureButtonOrderLoaded) {
+              List<String> featureStrings = state.featureStrings ??
+                  _buildFeatureStringsFromFeatures(Feature.values);
+              featureOrder = _buildFeatureListFromStrings(featureStrings);
+            }
           }
           return _getContent();
         });
