@@ -57,11 +57,20 @@ class APIConfig {
   ///
   static const String BUS_CONNECTION_API = "https://www.bayern-fahrplan.de/xhr_departures_monitor?limit=50&zope_command=dm_next&nameInfo_dm=";
   static const String BUS_CONNECTION_LINE_API = "https://www.bayern-fahrplan.de/xhr_stopseq_leg?";
+
   ///
   /// URL for election
   ///
   static const String ELECTION_INFO_API = "/election";
   static const String ELECTION_CANDIDATES_API = "/candidates";
+  // Election SoSe 2022 (Change for upcoming elections)
+  static const String ELECTION_GENERAL_INFO_URL = "https://www.oth-regensburg.de/de/hochschule/organisation/hochschulwahl-2022.html";
+  static const String ELECTION_ORGANISATION_INFO_URL = "https://www.oth-regensburg.de/fileadmin/media/studium/campus-leben/studierendenvertretung/Hochschulwahl/infografik_studentische_mitbestimmung_neu.pdf";
+
+  ///
+  /// URL for UR Walking
+  ///
+  static const String UR_WALKING_URL = "https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur";
 }
 
 enum ApiMode {
