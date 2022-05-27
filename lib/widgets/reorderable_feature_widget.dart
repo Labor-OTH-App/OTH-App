@@ -64,6 +64,9 @@ class _RearrangeableFeaturePageviewState
   // The threshold percentage value at which a left screen switch will be initialized if a feature button is dragged to the edge of the screen
   static const LEFT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.05;
 
+  // false; direct swap without animation; true: swap of every element in between with animation
+  static const SWAP_ANIMATION = false;
+
   AnimationController _shakeAnimationController;
 
   // [0]: x-axis [1]: y-axis and x-axis
@@ -139,10 +142,12 @@ class _RearrangeableFeaturePageviewState
     }
   }
 
-  // Swaps the positions of the given features and persists the change
+  // may swap the positions of the given features and persist the change
   // swapping works like homescreen of ios or android; every affected items postion increases or decreases
-  void _reorderFeatureList(
-      Feature draggedFeature, Feature dragTargetFeature) async {
+  // if no animation is wanted, the widgets are swapped instantaniously
+  // todo?: use https://pub.dev/packages/reorderables to make animation look more smooth (currently no support for 2 pages)
+  void _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature,
+      bool swapAnimation) async {
     setState(() {
       // make dragged feature invisible so it is not seen on previous position before animations are run
       _opacityMap[draggedFeature] = 0.0;
@@ -158,46 +163,55 @@ class _RearrangeableFeaturePageviewState
 
     // swap every item between these indices
     // lower position of features by 1
-    if (newIndex >= oldIndex) {
-      for (int i = oldIndex; i < newIndex; i++) {
-        Feature nextFeature = featureOrder[i + 1];
-        featureOrder[i] = nextFeature;
-        // swap one right
-        if (i % 2 == 0) {
-          _animationDirectionsMap[nextFeature][0] = -1;
-          await _swapAnimationControllersMap[nextFeature][0].forward();
-          _swapAnimationControllersMap[nextFeature][0].reset();
-          // swap top left
-        } else {
-          _animationDirectionsMap[nextFeature][0] = 1;
-          _animationDirectionsMap[nextFeature][1] = -1;
-          await _swapAnimationControllersMap[nextFeature][1].forward();
-          _swapAnimationControllersMap[nextFeature][1].reset();
+    if (swapAnimation) {
+      if (newIndex >= oldIndex) {
+        for (int i = oldIndex; i < newIndex; i++) {
+          Feature nextFeature = featureOrder[i + 1];
+          featureOrder[i] = nextFeature;
+          // swap one right
+          if (i % 2 == 0) {
+            _animationDirectionsMap[nextFeature][0] = -1;
+            await _swapAnimationControllersMap[nextFeature][0].forward();
+            _swapAnimationControllersMap[nextFeature][0].reset();
+            // swap top left
+          } else {
+            _animationDirectionsMap[nextFeature][0] = 1;
+            _animationDirectionsMap[nextFeature][1] = -1;
+            await _swapAnimationControllersMap[nextFeature][1].forward();
+            _swapAnimationControllersMap[nextFeature][1].reset();
+          }
+        }
+        // increase position of features by 1
+      } else {
+        for (int i = oldIndex; i > newIndex; i--) {
+          Feature previousFeature = featureOrder[i - 1];
+          featureOrder[i] = previousFeature;
+          // swap one left
+          if (i % 2 == 1) {
+            _animationDirectionsMap[previousFeature][0] = 1;
+            await _swapAnimationControllersMap[previousFeature][0].forward();
+            _swapAnimationControllersMap[previousFeature][0].reset();
+            // swap bottom right
+          } else {
+            _animationDirectionsMap[previousFeature][0] = -1;
+            _animationDirectionsMap[previousFeature][1] = 1;
+            await _swapAnimationControllersMap[previousFeature][1].forward();
+            _swapAnimationControllersMap[previousFeature][1].reset();
+          }
         }
       }
-      // increase position of features by 1
     } else {
-      for (int i = oldIndex; i > newIndex; i--) {
-        Feature previousFeature = featureOrder[i - 1];
-        featureOrder[i] = previousFeature;
-        // swap one left
-        if (i % 2 == 1) {
-          _animationDirectionsMap[previousFeature][0] = 1;
-          await _swapAnimationControllersMap[previousFeature][0].forward();
-          _swapAnimationControllersMap[previousFeature][0].reset();
-          // swap bottom right
-        } else {
-          _animationDirectionsMap[previousFeature][0] = -1;
-          _animationDirectionsMap[previousFeature][1] = 1;
-          await _swapAnimationControllersMap[previousFeature][1].forward();
-          _swapAnimationControllersMap[previousFeature][1].reset();
-        }
-      }
+      // swap direct without previous iteration of widgets in between
+      featureOrder[oldIndex] = dragTargetFeature;
     }
+
+    // final swap
     featureOrder[newIndex] = draggedFeature;
 
     setState(() {
+      // make dragged feature visible again
       _opacityMap[draggedFeature] = 1.0;
+      // set to false to update feature list before building again
       _isUpdatingBeforeAnimation = false;
       BlocProvider.of<FeatureButtonOrderBloc>(context).add(
           UpdateFeatureButtonOrder(
@@ -440,7 +454,7 @@ class _RearrangeableFeaturePageviewState
             }, onWillAccept: (data) {
               return true;
             }, onAccept: (data) {
-              _reorderFeatureList(data, feature);
+              _reorderFeatureList(data, feature, SWAP_ANIMATION);
             })));
     return draggableFeatureButton;
   }
@@ -466,7 +480,7 @@ class _RearrangeableFeaturePageviewState
             }, onWillAccept: (data) {
               return true;
             }, onAccept: (data) {
-              _reorderFeatureList(data, feature);
+              _reorderFeatureList(data, feature, SWAP_ANIMATION);
             })));
     return draggableFeatureButton;
   }
@@ -687,11 +701,6 @@ class _RearrangeableFeaturePageviewState
 
   @override
   Widget build(BuildContext context) {
-    print('-----------------------');
-    for (var item in _opacityMap.keys) {
-      print(item.name + ': ' + _opacityMap[item].toString());
-    }
-    print('-----------------------');
     return BlocBuilder(
         bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
         builder: (BuildContext context, FeatureButtonOrderState state) {
