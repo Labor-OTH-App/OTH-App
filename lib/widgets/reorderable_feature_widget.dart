@@ -599,7 +599,6 @@ class _RearrangeableFeaturePageviewState
       _opacityMap.putIfAbsent(feature, () => 1.0);
     }
     super.initState();
-    print('init state');
   }
 
   @override
