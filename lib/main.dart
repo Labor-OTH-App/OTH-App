@@ -57,6 +57,7 @@ import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
+import 'package:oth_app/screens/settings/languages_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
@@ -234,6 +235,7 @@ class OthApp extends StatelessWidget {
             AcknowledgementsScreen.routeName: (ctx) =>
                 const AcknowledgementsScreen(),
             NotificationsScreen.routeName: (ctx) => const NotificationsScreen(),
+            LanguagesScreen.routeName: (ctx) => const LanguagesScreen(),
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),

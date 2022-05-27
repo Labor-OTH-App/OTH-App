@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/settings/languages_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
 
@@ -65,7 +66,15 @@ class SettingsScreen extends StatelessWidget {
                     textColor,
                     boxColor,
                     () => Navigator.of(context)
-                        .pushNamed(NotificationsScreen.routeName)),
+                        .pushNamed(NotificationsScreen.routeName)),const SizedBox(
+                  height: 10,
+                ),
+                _buildSettingsEntry(
+                    "Sprachen",
+                    textColor,
+                    boxColor,
+                        () => Navigator.of(context)
+                        .pushNamed(LanguagesScreen.routeName)),
               ],
             ),
           ),
