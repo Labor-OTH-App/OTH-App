@@ -64,6 +64,7 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/services/languages_service.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
@@ -157,6 +158,8 @@ class OthApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => Config(),
         ),
+        ChangeNotifierProvider(create: (_) => LanguagesService()),
+
         BlocProvider<DataBloc>(create: (context) => DataBloc()),
         BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
