@@ -67,7 +67,14 @@ class _RearrangeableFeaturePageviewState
   // false; direct swap without animation; true: swap of every element in between with animation
   static const SWAP_ANIMATION = false;
 
-  AnimationController _shakeAnimationController;
+  final HashMap<Feature, AnimationController> _shakeAnimationControllersMap =
+      HashMap();
+
+  // boolean used for stoping shake animation
+  bool _allShaking = false;
+
+  // in ms
+  static const SHAKE_ANIMATION_OFFSET = 20;
 
   // [0]: x-axis [1]: y-axis and x-axis
   final HashMap<Feature, List<AnimationController>>
@@ -354,14 +361,30 @@ class _RearrangeableFeaturePageviewState
   }
 
   // start shaking animation when drag is started
-  void _onDragStarted() {
-    _shakeAnimationController.repeat();
+  void _onDragStarted() async {
+    // start every shaking widget with a little delay
+    for (Feature feature in _shakeAnimationControllersMap.keys) {
+      _shakeAnimationControllersMap[feature].repeat();
+      await Future.delayed(
+          const Duration(milliseconds: SHAKE_ANIMATION_OFFSET));
+    }
+    // true when all futures are awaited -> every widget shaking
+    _allShaking = true;
   }
 
   // stop shaking animation when drag is stopped
-  void _onDragEnd(DraggableDetails details) {
-    _shakeAnimationController.reset();
-    _shakeAnimationController.stop();
+  void _onDragEnd(DraggableDetails details) async {
+    // only reset shaking if every widget is shaking to prevent race conditions
+    while (!_allShaking) {
+      // wait until all widgets are set to shaking from _onDragStarted()
+      await Future.delayed(const Duration(milliseconds: 50));
+    }
+    for (Feature feature in _shakeAnimationControllersMap.keys) {
+      _shakeAnimationControllersMap[feature].reset();
+      _shakeAnimationControllersMap[feature].stop();
+    }
+
+    _allShaking = false;
   }
 
   AnimatedBuilder _getAnimatedBuilder(
@@ -379,7 +402,7 @@ class _RearrangeableFeaturePageviewState
         child: AnimatedBuilder(
             animation: _swapAnimationControllersMap[feature][0],
             child: AnimatedBuilder(
-                animation: _shakeAnimationController,
+                animation: _shakeAnimationControllersMap[feature],
                 child: LongPressDraggable(
                   onDragStarted: _onDragStarted,
                   onDragUpdate: _onDragUpdate,
@@ -399,7 +422,8 @@ class _RearrangeableFeaturePageviewState
                 ),
                 builder: (BuildContext context, Widget child) {
                   // shaking animation
-                  final dx = sin(_shakeAnimationController.value * 15 * pi);
+                  final dx = sin(
+                      _shakeAnimationControllersMap[feature].value * 15 * pi);
                   return Transform.translate(
                     offset: Offset(dx, 0),
                     child: child,
@@ -577,11 +601,13 @@ class _RearrangeableFeaturePageviewState
 
   @override
   void initState() {
-    _shakeAnimationController =
-        AnimationController(vsync: this, duration: const Duration(seconds: 2));
-
     for (Feature feature in Feature.values) {
       // map animations to features
+      _shakeAnimationControllersMap.putIfAbsent(
+          feature,
+          () => AnimationController(
+              vsync: this, duration: const Duration(seconds: 2)));
+
       _swapAnimationControllersMap.putIfAbsent(
           feature,
           () => [
@@ -604,7 +630,11 @@ class _RearrangeableFeaturePageviewState
   @override
   void dispose() {
     // dispose animation controller to prevent possible leaks
-    _shakeAnimationController.dispose();
+    // _shakeAnimationController.dispose();
+    for (AnimationController controller
+        in _shakeAnimationControllersMap.values) {
+      controller.dispose();
+    }
     for (List<AnimationController> controllers
         in _swapAnimationControllersMap.values) {
       for (AnimationController controller in controllers) {
