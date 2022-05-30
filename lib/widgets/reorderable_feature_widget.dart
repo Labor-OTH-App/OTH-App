@@ -74,7 +74,7 @@ class _RearrangeableFeaturePageviewState
   bool _allShaking = false;
 
   // in ms
-  static const SHAKE_ANIMATION_OFFSET = 20;
+  static const SHAKE_ANIMATION_OFFSET = 10;
 
   // [0]: x-axis [1]: y-axis and x-axis
   final HashMap<Feature, List<AnimationController>>
