@@ -8,7 +8,6 @@ class Building {
   List<String> _faculties;
   List<Room> _rooms;
   List<Plan> _plans;
-  //latitude[0]: lower end; latitude[1]: higher end
   double _latitude;
   double _longitude;
 
@@ -59,14 +58,13 @@ class Building {
   }
 
   List<Room> getNearestRooms(
-      double latitude, double longitude, double altitude, int numRooms) {
+      double latitude, double longitude, int floor, int numRooms) {
     List<Room> nearestRooms = [];
     List<double> scores = [];
 
     // get distance score of each room
     for (int i = 0; i < _rooms.length; i++) {
-      scores
-          .add(_rooms[i].getDistanceScoreToRoom(latitude, longitude, altitude));
+      scores.add(_rooms[i].getDistanceScoreToRoom(latitude, longitude, floor));
     }
 
     // get best i rooms

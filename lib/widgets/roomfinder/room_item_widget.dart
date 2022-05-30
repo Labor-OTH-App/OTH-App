@@ -30,14 +30,13 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     queryData = MediaQuery.of(context);
     double latitude = widget.room.latitude;
     double longitude = widget.room.longitude;
-    double altitude = widget.room.altitude;
     double score = 0;
 
     // todo: remove debug hack
     LocationState locationState = BlocProvider.of<LocationBloc>(context).state;
     if (locationState is LocationLoaded) {
-      score = widget.room.getDistanceScoreToRoom(locationState.latitude,
-          locationState.longitude, locationState.altitude);
+      score = widget.room.getDistanceScoreToRoom(
+          locationState.latitude, locationState.longitude, 0);
     }
 
     return Stack(
@@ -104,8 +103,8 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     ),
                     Container(
                         alignment: Alignment.centerLeft,
-                        child: Text(
-                            'latitude: $latitude, longitude: $longitude, altitude: $altitude')),
+                        child:
+                            Text('latitude: $latitude, longitude: $longitude')),
                     Container(
                         alignment: Alignment.centerLeft,
                         child: Text('score: $score')),

@@ -24,10 +24,10 @@ class Campus {
   // returns n nearest rooms in nearest building
   // only return rooms in same building
   List<Room> getNearestRooms(
-      double latitude, double longitude, double altitude, int numRooms) {
+      double latitude, double longitude, int floor, int numRooms) {
     try {
       return _getNearestBuilding(latitude, longitude)
-          .getNearestRooms(latitude, longitude, altitude, numRooms);
+          .getNearestRooms(latitude, longitude, floor, numRooms);
     } catch (e) {
       print('No nearest room could be calculated!');
       return [];

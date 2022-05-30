@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:oth_app/models/roomfinder/time.dart';
 
 class Room {
@@ -7,20 +9,11 @@ class Room {
   List<int> _equipmentIds;
   List<RoomTime> _times;
   int _floor;
-  double _latitude, _longitude, _altitude;
+  double _latitude, _longitude;
   String _urWalkingName;
 
-  Room(
-      this._name,
-      this._longName,
-      this._type,
-      this._equipmentIds,
-      this._times,
-      this._floor,
-      this._latitude,
-      this._longitude,
-      this._altitude,
-      this._urWalkingName);
+  Room(this._name, this._longName, this._type, this._equipmentIds, this._times,
+      this._floor, this._latitude, this._longitude, this._urWalkingName);
 
   Room.fromJson(Map<String, dynamic> data) {
     _name = data["name"];
@@ -33,7 +26,6 @@ class Room {
     _floor = data["floor"];
     _latitude = data["latitude"];
     _longitude = data["longitude"];
-    _altitude = data["altitude"];
     _urWalkingName = data["urWalkingName"];
   }
 
@@ -46,7 +38,6 @@ class Room {
         "floor": _floor,
         "latitude": _latitude,
         "longitude": _longitude,
-        "altitude": _altitude,
         "urWalkingName": _urWalkingName
       };
 
@@ -82,22 +73,19 @@ class Room {
     return _longitude;
   }
 
-  double get altitude {
-    return _altitude;
-  }
-
   String get urWalkingName {
     return _urWalkingName;
   }
 
   // calculates score to room based on given location
   double getDistanceScoreToRoom(
-      double latitudeUser, double longitudeUser, double altitudeUser) {
+      double latitudeUser, double longitudeUser, int floorUser) {
     double score = 0;
+    // returns smallest possible value if room is not on same floor
+    if (floorUser != _floor) return (pow(2, 53) - 1).toDouble();
+    // returns proper score if room is on same floor
     score += (_latitude - latitudeUser).abs();
     score += (_longitude - longitudeUser).abs();
-    // alt weights most -> prefer to get rooms on same floor
-    score += (_altitude - altitudeUser).abs();
     return score;
   }
 }
