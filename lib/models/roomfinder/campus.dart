@@ -26,7 +26,7 @@ class Campus {
   List<Room> getNearestRooms(
       double latitude, double longitude, int floor, int numRooms) {
     try {
-      return _getNearestBuilding(latitude, longitude)
+      return getNearestBuilding(latitude, longitude)
           .getNearestRooms(latitude, longitude, floor, numRooms);
     } catch (e) {
       print('No nearest room could be calculated!');
@@ -34,7 +34,7 @@ class Campus {
     }
   }
 
-  Building _getNearestBuilding(double latitude, double longitude) {
+  Building getNearestBuilding(double latitude, double longitude) {
     // max value for int
     double min = (pow(2, 53) - 1).toDouble();
     int index = -1;
