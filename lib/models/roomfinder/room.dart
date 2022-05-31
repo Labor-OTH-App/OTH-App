@@ -84,7 +84,7 @@ class Room {
     // returns smallest possible value if room is not on same floor
     if (floorUser != _floor) return (pow(2, 53) - 1).toDouble();
     // returns proper score if room is on same floor
-    score += (_latitude - latitudeUser).abs();
+    if (_latitude != null) score += (_latitude - latitudeUser).abs();
     score += (_longitude - longitudeUser).abs();
     return score;
   }

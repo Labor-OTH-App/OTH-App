@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/plan.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 
@@ -88,7 +89,7 @@ class Building {
       }
       // insert lowest room
       nearestRooms.add(_rooms[index]);
-      print('Room ' +
+      AppLogger.d('Room ' +
           nearestRooms.length.toString() +
           ': ' +
           _rooms[index].name +
@@ -105,7 +106,7 @@ class Building {
     double score = 0;
 
     if (_latitude == null || _longitude == null) {
-      print('Building: ' +
+      AppLogger.d('Building: ' +
           _letter +
           ' is missing some location values. No proper score could be calculated!');
       return (pow(2, 53) - 1).toDouble();

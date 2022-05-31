@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 
@@ -29,7 +30,7 @@ class Campus {
       return getNearestBuilding(latitude, longitude)
           .getNearestRooms(latitude, longitude, floor, numRooms);
     } catch (e) {
-      print('No nearest room could be calculated!');
+      AppLogger.e('No nearest room could be calculated!');
       return [];
     }
   }
