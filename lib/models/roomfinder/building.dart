@@ -8,11 +8,12 @@ class Building {
   List<String> _faculties;
   List<Room> _rooms;
   List<Plan> _plans;
+  List<int> _floors;
   double _latitude;
   double _longitude;
 
   Building(this._faculties, this._letter, this._rooms, this._plans,
-      this._latitude, this._longitude);
+      this._floors, this._latitude, this._longitude);
 
   Building.fromJson(Map<String, dynamic> data) {
     _faculties = List.from(data[
@@ -20,6 +21,7 @@ class Building {
     _letter = data["letter"];
     _rooms = data["rooms"].map<Room>((room) => Room.fromJson(room)).toList();
     _plans = data["plans"].map<Plan>((plan) => Plan.fromJson(plan)).toList();
+    _floors = data["floors"];
     _latitude = data["latitude"];
     _longitude = data["longitude"];
   }
@@ -29,6 +31,7 @@ class Building {
         "letter": _letter,
         "plans": _plans.map((plan) => plan.toMap()).toList(),
         "rooms": _rooms.map((room) => room.toMap()).toList(),
+        "floors": _floors,
         "latitude": _latitude,
         "longitude": _longitude
       };
@@ -47,6 +50,10 @@ class Building {
 
   List<Plan> get plans {
     return _plans;
+  }
+
+  List<int> get floors {
+    return _floors;
   }
 
   double get latitude {
