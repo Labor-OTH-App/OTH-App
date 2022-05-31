@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/location/location_bloc.dart';
-import 'package:oth_app/blocs/location/location_event.dart';
 import 'package:oth_app/blocs/location/location_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
@@ -10,7 +9,6 @@ import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
-import 'package:oth_app/services/location_service.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
 class RoomFinderNearestRoomsScreen extends StatefulWidget {

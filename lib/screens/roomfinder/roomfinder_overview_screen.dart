@@ -12,7 +12,6 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
-import 'package:oth_app/services/location_service.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
