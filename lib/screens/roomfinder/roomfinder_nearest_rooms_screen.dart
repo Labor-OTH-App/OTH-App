@@ -28,6 +28,8 @@ class _RoomFinderNearestRoomsScreenState
   Campus campus;
   List<Equipment> _equipments;
   double latitude, longitude;
+  // start at floor zero
+  int currentFloor = 0;
   final List<Room> _rooms = [
     Room('K001', 'K001', 'Hoersaal', [], [RoomTime('start', 'end')], 0,
         49.00228, 12.096973, '%5B50,1,othInformatikMathematik%5D'),
@@ -158,28 +160,89 @@ class _RoomFinderNearestRoomsScreenState
     // todo: mocked until data from backend is retrieved
     // middle of k building
     //49.002465, 12.097530
-    Building mockK = Building([], 'removeMe', _rooms, [], 49.002465, 12.097530);
+    Building mockK =
+        Building([], 'removeMe', _rooms, [], [0, 1, 2], 49.002465, 12.097530);
     campus.addBuilding(mockK);
 
-    //todo: get floor based on slide button or something like that
-    int floor = 0;
+    // get number of needed buttons
+    List<int> floors = campus.getNearestBuilding(latitude, longitude).floors;
 
     List<Room> nearestRooms =
-        campus.getNearestRooms(latitude, longitude, floor, 5);
+        campus.getNearestRooms(latitude, longitude, currentFloor, 5);
 
     return Scaffold(
       appBar: _appBar(),
       body: ListView(
         primary: true,
         children: [
-          Container(
-              padding: const EdgeInsets.only(top: 10),
-              alignment: Alignment.center,
-              child: Text('latitude: $latitude, longitude: $longitude')),
+          SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: 10, right: 10, top: 0, bottom: 0),
+                  child: Card(
+                      elevation: 5,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(8)),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.only(left: 10),
+                            child: Text('Stockwerk: ',
+                                style: TextStyle(fontSize: 20)),
+                          ),
+                          _buildSlider(
+                              floors, (MediaQuery.of(context).size.width * 0.6))
+                        ],
+                      )))),
           _nearestRoomItemListView(nearestRooms)
         ],
       ),
     );
+  }
+
+  Widget _buildSlider(List<int> floors, double sliderWidth) {
+    return SizedBox(
+        width: sliderWidth,
+        child: Slider(
+          min: floors[0].toDouble(),
+          max: floors[floors.length - 1].toDouble(),
+          value: currentFloor.toDouble(),
+          divisions: floors.length - 1,
+          label: floorLabel(),
+          onChanged: (value) {
+            setState(() {
+              currentFloor = value.toInt();
+            });
+          },
+        ));
+  }
+
+  String floorLabel() {
+    switch (currentFloor) {
+      case -2:
+        return 'UG 2';
+        break;
+      case -1:
+        return 'UG 1';
+        break;
+      case 0:
+        return 'EG';
+        break;
+      case 1:
+        return 'OG 1';
+        break;
+      case 2:
+        return 'OG 2';
+        break;
+      case 3:
+        return 'OG 3';
+        break;
+      default:
+        return '';
+    }
   }
 
   Widget _getLocationLoadingErrorContent() => Scaffold(
@@ -202,7 +265,10 @@ class _RoomFinderNearestRoomsScreenState
           Room room = nearestRooms[index];
           var planUrl = 'Test123';
           return RoomItemWidget(
-              room: room, equipments: _equipments, planUrl: planUrl);
+              room: room,
+              equipments: _equipments,
+              planUrl: planUrl,
+              floor: currentFloor);
         },
       );
 }
