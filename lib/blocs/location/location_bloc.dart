@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:location/location.dart';
 import 'package:oth_app/blocs/location/location_event.dart';
 import 'package:oth_app/blocs/location/location_state.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/services/location_service.dart';
 
 class LocationBloc extends Bloc<LocationEvent, LocationState> {
@@ -31,7 +32,7 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
         LocationData locationData = await _locationService.getLocation();
         yield LocationLoaded(locationData.latitude, locationData.longitude);
       } catch (e) {
-        print(e);
+        AppLogger.e(e);
         yield LocationLoadingError();
       }
     }
