@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/screens/settings/languages_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class SettingsScreen extends StatelessWidget {
   static const routeName = "/settings-screen";
@@ -37,7 +40,7 @@ class SettingsScreen extends StatelessWidget {
 
     return Scaffold(
         appBar: AppBar(
-          title: const Text("Einstellungen"),
+          title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Einstellungen"): const Text("Settings"),
         ),
         body: Center(
           child: SizedBox(
@@ -50,7 +53,7 @@ class SettingsScreen extends StatelessWidget {
                   height: 5,
                 ),
                 _buildSettingsEntry(
-                    "Fakultätsauswahl",
+                    Provider.of<LanguagesService>(context).isGermanOn ? "Fakultätsauswahl": "Faculty Selection",
                     textColor,
                     boxColor,
                     () => showDialog(
@@ -62,7 +65,7 @@ class SettingsScreen extends StatelessWidget {
                   height: 10,
                 ),
                 _buildSettingsEntry(
-                    "Benachrichtigungen",
+                    Provider.of<LanguagesService>(context).isGermanOn ? "Benachrichtigungen": "Notifications",
                     textColor,
                     boxColor,
                     () => Navigator.of(context)
@@ -70,7 +73,7 @@ class SettingsScreen extends StatelessWidget {
                   height: 10,
                 ),
                 _buildSettingsEntry(
-                    "Sprachen",
+                    Provider.of<LanguagesService>(context).isGermanOn ? "Spracheinstellungen": "Language settings",
                     textColor,
                     boxColor,
                         () => Navigator.of(context)
