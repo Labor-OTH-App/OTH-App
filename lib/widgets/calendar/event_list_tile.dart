@@ -1,10 +1,12 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
@@ -17,7 +19,11 @@ class EventTile extends StatelessWidget {
   final List<PendingNotificationRequest> activeNotifications;
 
   const EventTile(
-      {Key key, this.event, this.color, this.roundedCorners, this.activeNotifications})
+      {Key key,
+      this.event,
+      this.color,
+      this.roundedCorners,
+      this.activeNotifications})
       : super(key: key);
 
   @override
@@ -97,21 +103,20 @@ class EventTile extends StatelessWidget {
         ));
   }
 
-
   Widget getNotificationIcon() {
     try {
-      List<PendingNotificationRequest> r = activeNotifications.where((
-          element) =>
-      (Event
-          .fromJson(jsonDecode(element.payload)["event"])
-          .eventId == event.eventId) && Event
-          .fromJson(jsonDecode(element.payload)["event"])
-          .startTime == event.startTime).toList();
-      if (r != null && Event
-          .fromJson(jsonDecode(r.first.payload)["event"])
-          .eventId == event.eventId && Event
-          .fromJson(jsonDecode(r.first.payload)["event"])
-          .startTime == event.startTime) {
+      List<PendingNotificationRequest> r = activeNotifications
+          .where((element) =>
+              (Event.fromJson(jsonDecode(element.payload)["event"]).eventId ==
+                  event.eventId) &&
+              Event.fromJson(jsonDecode(element.payload)["event"]).startTime ==
+                  event.startTime)
+          .toList();
+      if (r != null &&
+          Event.fromJson(jsonDecode(r.first.payload)["event"]).eventId ==
+              event.eventId &&
+          Event.fromJson(jsonDecode(r.first.payload)["event"]).startTime ==
+              event.startTime) {
         return Container(
           padding: const EdgeInsets.all(3),
           decoration: const BoxDecoration(
@@ -123,14 +128,11 @@ class EventTile extends StatelessWidget {
             minHeight: 13,
           ),
         );
-      }
-      else {
+      } else {
         return Container();
       }
-    }
-    catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+    } catch (error, stacktrace) {
+      AppLogger.e("Error while getting notification icon.", error, stacktrace);
       return Container();
     }
   }

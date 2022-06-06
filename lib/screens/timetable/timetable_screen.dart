@@ -638,7 +638,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         bloc: BlocProvider.of<TimetableBloc>(context),
         builder: (BuildContext context, TimetableState state) {
           if (state is TimetableLoading) {
-            return _buildTimetableLoadingState(week);
+            return _buildTimetableLoadingState();
           } else if (state is TimetableLoaded) {
             _subjects = state.subjects;
             return _buildTimetableLoadedState(week);
@@ -674,50 +674,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return holidayOverlays;
   }
 
-  Widget _buildTimetableLoadingState(int week) {
-    List<Widget> widgets = [];
-    int timeSlot = -1;
-    _scrollController = ScrollController();
-
-    widgets.add(Container(
-      color: Colors.white,
-      child: CustomPaint(
-          foregroundPainter: CurrentTimeIndicatorPainter(
-            controller: _scrollController,
-            timeslotWidth: _timeSlotWidth,
-            timeSlotHeight: TIME_SLOT_HEIGHT,
-            breakHeight: BREAK_SLOT_HEIGHT,
-            week: week + 999,
-          ),
-          child: StaggeredGridView.countBuilder(
-            controller: _scrollController,
-            crossAxisCount: 7,
-            shrinkWrap: true,
-            itemCount: 49,
-            mainAxisSpacing: BREAK_SLOT_HEIGHT,
-            itemBuilder: (context, index) {
-              if (index % 7 == 0) {
-                timeSlot++;
-                return _getLectureTime(timeSlot);
-              }
-              return _getEmptyTimeSlot(_calculateTimeSlotStart(index % 7 - 1, timeSlot));
-            },
-            staggeredTileBuilder: (int index) {
-              if (index > 13 && index < 21) {
-                return const StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
-              }
-              return const StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
-            },
-          )),
-    ));
-
-    widgets.addAll(_getHolidayOverlays());
-
-    return Expanded(
-      child: SingleChildScrollView(
-        child: Stack(
-          children: widgets,
-        ),
+  Widget _buildTimetableLoadingState() {
+    return const Padding(
+      padding: EdgeInsets.all(8.0),
+      child: Center(
+        child: CircularProgressIndicator(),
       ),
     );
   }
@@ -737,24 +698,23 @@ class _TimetableScreenState extends State<TimetableScreen> {
             breakHeight: BREAK_SLOT_HEIGHT,
             week: week + 999,
           ),
-          child: StaggeredGridView.countBuilder(
+          child: AlignedGridView.count(
             controller: _scrollController,
             crossAxisCount: 7,
             shrinkWrap: true,
             itemCount: 49,
             mainAxisSpacing: BREAK_SLOT_HEIGHT,
             itemBuilder: (context, index) {
+              // Make 11:45 - 13:30 time slot a big tile
+              double height = (index > 13 && index < 21)
+                  ? LONG_TIME_SLOT_HEIGHT
+                  : TIME_SLOT_HEIGHT;
+
               if (index % 7 == 0) {
                 timeSlot++;
-                return _getLectureTime(timeSlot);
+                return _getLectureTime(timeSlot, height);
               }
               return _lectureWidgets(timeSlot, index % 7 - 1, week);
-            },
-            staggeredTileBuilder: (int index) {
-              if (index > 13 && index < 21) {
-                return const StaggeredTile.extent(1, LONG_TIME_SLOT_HEIGHT);
-              }
-              return const StaggeredTile.extent(1, TIME_SLOT_HEIGHT);
             },
           )),
     ));
@@ -847,9 +807,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _getLectureTime(int index) {
+  Widget _getLectureTime(int index, height) {
     return Container(
       width: _timeSlotWidth,
+      height: height,
       color: LIGHTER_COLOR,
       child: Padding(
         padding: const EdgeInsets.all(4.0),

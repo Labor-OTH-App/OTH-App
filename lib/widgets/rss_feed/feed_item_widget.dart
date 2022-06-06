@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
-import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
+import 'package:oth_app/models/webview_screen_arguments.dart';
+import 'package:oth_app/screens/webview_screen.dart';
 
 class FeedItemWidget extends StatelessWidget {
   final FeedItem feedItem;
@@ -11,8 +12,9 @@ class FeedItemWidget extends StatelessWidget {
   const FeedItemWidget({Key key, this.feedItem}) : super(key: key);
 
   void _openFeedItem(BuildContext context) {
-    Navigator.pushNamed(context, FeedItemWebviewScreen.routeName,
-        arguments: feedItem);
+    Navigator.pushNamed(context, WebviewScreen.routeName,
+        arguments:
+            WebViewScreenArguments(title: feedItem.title, url: feedItem.link));
   }
 
   @override

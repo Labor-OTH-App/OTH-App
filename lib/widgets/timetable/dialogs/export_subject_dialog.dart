@@ -1,6 +1,7 @@
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
@@ -93,8 +94,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
 
   Future _addEventToCalendar(Subject subject) async {
     for (Occurrence occurrence in subject.occurrences) {
-      Event event =
-          ExportHelper.createEvent(subject, occurrence, _selectedCalendar.id.toString());
+      Event event = ExportHelper.createEvent(
+          subject, occurrence, _selectedCalendar.id.toString());
       final createEventResult =
           await _deviceCalendarPlugin.createOrUpdateEvent(event);
       if (!createEventResult.isSuccess &&
@@ -118,14 +119,13 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
         _calendars = List.from(calendarsResult?.data);
         if (_calendars.isNotEmpty) {
           _selectedCalendar = _calendars[0];
-        }
-        else {
+        } else {
           Navigator.of(context).pop();
           showSuccessOrFailureDialog(exportFailedNoCalendar);
         }
       });
-    } catch (e) {
-      print(e);
+    } catch (error, stacktrace) {
+      AppLogger.e("Error while retrieving calendars.", error, stacktrace);
     }
   }
 
