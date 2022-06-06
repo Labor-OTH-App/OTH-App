@@ -1,9 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
-import 'base_service.dart';
-import 'package:oth_app/models/canteen/food.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
+import 'package:oth_app/models/canteen/food.dart';
+
+import 'base_service.dart';
 
 class CanteenService {
   final BaseService _baseService = BaseService();
@@ -22,14 +24,15 @@ class CanteenService {
       List<Food> foodItems =
           rawFood.map((food) => Food.fromJson(food)).toList();
 
-      final String postData = "_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_";
-      final semiStructuredData = await _baseService.postUrlEncoded(APIConfig.OPEN_MENSA_MEAL_PLANS_API, postData);
+      final String postData =
+          "_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_";
+      final semiStructuredData = await _baseService.postUrlEncoded(
+          APIConfig.OPEN_MENSA_MEAL_PLANS_API, postData);
       sortFoodInfo(semiStructuredData, foodItems);
 
       return foodItems;
     } on DioError catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while fetching food.", error, stacktrace);
 
       if (error.response.statusCode == 404) {
         return List.empty(growable: true);
@@ -37,8 +40,7 @@ class CanteenService {
         return Future.error(error);
       }
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while fetching food.", error, stacktrace);
       return Future.error(error);
     }
   }

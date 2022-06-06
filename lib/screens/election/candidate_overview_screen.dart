@@ -185,9 +185,9 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
           key: Key(type),
           itemCount: candidates != null ? candidates.length : 0,
           itemBuilder: (BuildContext context, int index) => CandidateWidget(
+              key: Key(candidates[index].id.toString()),
               candidate: candidates[index],
-              isFavorite: candidates[index].isFavorite,
-              showDeleteDialog: false),
+              isFavorite: candidates[index].isFavorite),
         ),
       ),
     ]);

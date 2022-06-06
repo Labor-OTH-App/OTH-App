@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:http2/transport.dart';
 import 'package:oth_app/data/faculty_store.dart';
@@ -23,8 +24,6 @@ class Config with ChangeNotifier {
   ];
 
   var _selectedFaculty = "";
-  bool _isNotificationNews = true;
-  bool _isNotificationJobs = true;
 
   final backendUrl = "https://im-vm-031.oth-regensburg.de/";
 
@@ -35,12 +34,6 @@ class Config with ChangeNotifier {
       final extractedConfigData = json.decode(prefs.getString("configData"));
 
       _selectedFaculty = extractedConfigData["selectedFaculty"];
-
-      if (prefs.containsKey("notificationValueNews") &&
-          prefs.containsKey("notificationValueJobs")) {
-        _isNotificationNews = prefs.getBool("notificationValueNews");
-        _isNotificationJobs = prefs.getBool("notificationValueJobs");
-      }
 
       return true;
     }
@@ -75,14 +68,6 @@ class Config with ChangeNotifier {
 
   String getSelectedFaculty() {
     return _selectedFaculty == "" ? null : _selectedFaculty;
-  }
-
-  bool isNotificationNews() {
-    return _isNotificationNews;
-  }
-
-  bool isNotificationJobs() {
-    return _isNotificationJobs;
   }
 
   List<Map<String, String>> get faculties {
@@ -137,8 +122,6 @@ class Config with ChangeNotifier {
               });
             }
 
-            print(parsedData);
-
             _faculties = parsedData;
             _faculties.add({"id": "EXT", "name": "Extern"});
           } else {
@@ -154,19 +137,5 @@ class Config with ChangeNotifier {
     } finally {
       notifyListeners();
     }
-  }
-
-  Future<void> setNotificationValueJobs(bool value) async {
-    final prefs = await SharedPreferences.getInstance();
-    prefs.setBool("notificationValueJobs", value);
-    _isNotificationJobs = value;
-    notifyListeners();
-  }
-
-  Future<void> setNotificationValueNews(bool value) async {
-    final prefs = await SharedPreferences.getInstance();
-    prefs.setBool("notificationValueNews", value);
-    _isNotificationNews = value;
-    notifyListeners();
   }
 }
