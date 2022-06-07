@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
@@ -9,18 +10,15 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/models/election/candidate_detail_screen_arguments.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
-import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 
 class CandidateWidget extends StatefulWidget {
   final Candidate candidate;
   final bool isFavorite;
-  final bool showDeleteDialog;
 
   const CandidateWidget(
       {Key key,
       @required this.candidate,
-      @required this.isFavorite,
-      @required this.showDeleteDialog})
+      @required this.isFavorite})
       : super(key: key);
 
   @override
@@ -33,7 +31,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   @override
   void initState() {
     candidate = widget.candidate;
-    showDeleteDialog = widget.showDeleteDialog;
     super.initState();
   }
 
@@ -43,7 +40,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   }
 
   Candidate candidate;
-  bool _isFavorite;
   bool showDeleteDialog;
 
   @override
@@ -56,7 +52,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
               candidate.isFavorite = state.candidates
                   .firstWhere((itCandidate) => itCandidate.id == candidate.id)
                   .isFavorite;
-              _isFavorite = candidate.isFavorite;
             });
           }
         },
@@ -71,8 +66,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
         child: GestureDetector(
           onTap: () => Navigator.of(context).pushNamed(
               CandidateDetailScreen.routeName,
-              arguments: CandidateDetailScreenArguments(
-                  candidateId: candidate.id, isFavorite: _isFavorite)),
+              arguments: CandidateDetailScreenArguments(candidate: candidate)),
           child: Card(
             elevation: 5,
             margin: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
@@ -87,20 +81,19 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   verticalDirection: VerticalDirection.down,
                   children: <Widget>[
-                    Container(
-                        width: 80.0,
-                        height: 80.0,
-                        margin: const EdgeInsets.fromLTRB(8.0, 8.0, 4.0, 4.0),
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            image: DecorationImage(
-                              fit: BoxFit.fill,
-                              image: NetworkImage(ApiConfigHelper.getApiUrl() +
-                                  APIConfig.ELECTION_CANDIDATES_API +
-                                  "/" +
-                                  candidate.id.toString() +
-                                  "/image"),
-                            ))),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8.0, 8.0, 4.0, 4.0),
+                      child: CircleAvatar(
+                        radius: 40,
+                        backgroundColor: Colors.grey,
+                        backgroundImage: CachedNetworkImageProvider(
+                            ApiConfigHelper.getApiUrl() +
+                                APIConfig.ELECTION_CANDIDATES_API +
+                                "/" +
+                                candidate.id.toString() +
+                                "/image"),
+                      ),
+                    ),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,31 +145,16 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                       ),
                     ),
                     IconButton(
-                      icon: Icon(
-                          _isFavorite ? Icons.bookmark : Icons.bookmark_border),
+                      icon: Icon(candidate.isFavorite
+                          ? Icons.bookmark
+                          : Icons.bookmark_border),
                       iconSize: 30,
-                      tooltip: _isFavorite
+                      tooltip: candidate.isFavorite
                           ? "Von Favoriten entfernen"
                           : "Zu Favoriten hinzufügen",
                       onPressed: () async {
-                        if (_isFavorite && showDeleteDialog) {
-                          final ConfirmAction action =
-                              await _asyncConfirmDialog(context);
-
-                          setState(() {
-                            if (action == ConfirmAction.ACCEPT) {
-                              setState(() => _isFavorite = false);
-                              BlocProvider.of<CandidateBloc>(context)
-                                  .add(UpdateFavoriteStatus(candidate));
-                            }
-                          });
-                        } else {
-                          setState(() {
-                            _isFavorite = !_isFavorite;
-                            BlocProvider.of<CandidateBloc>(context)
-                                .add(UpdateFavoriteStatus(candidate));
-                          });
-                        }
+                        BlocProvider.of<CandidateBloc>(context)
+                            .add(UpdateFavoriteStatus(candidate));
                       },
                     ),
                   ],
@@ -186,34 +164,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
           ),
         ),
       ),
-    );
-  }
-
-  Future _asyncConfirmDialog(BuildContext context) async {
-    return showDialog(
-      context: context,
-      barrierDismissible: false, // user must tap button for close dialog!
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Favorit löschen?'),
-          semanticLabel: 'Favorit löschen?',
-          content: const Text('Kandidat:in aus Favoriten entfernen?'),
-          actions: [
-            TextButton(
-              child: const Text('ABBRECHEN'),
-              onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.CANCEL);
-              },
-            ),
-            TextButton(
-              child: const Text('OK'),
-              onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.ACCEPT);
-              },
-            )
-          ],
-        );
-      },
     );
   }
 }

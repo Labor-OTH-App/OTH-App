@@ -20,14 +20,7 @@ class CandidateFavoritesScreen extends StatefulWidget {
 }
 
 class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
-  _CandidateFavoritesScreenState() {
-    //
-  }
-
-  @override
-  void initState() {
-    super.initState();
-  }
+  _CandidateFavoritesScreenState();
 
   @override
   Widget build(BuildContext context) {
@@ -114,9 +107,9 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       shrinkWrap: true,
       itemCount: favoriteCandidates.length,
       itemBuilder: (BuildContext context, int index) => CandidateWidget(
+          key: Key(favoriteCandidates[index].id.toString()),
           candidate: favoriteCandidates[index],
-          isFavorite: favoriteCandidates[index].isFavorite,
-          showDeleteDialog: true),
+          isFavorite: favoriteCandidates[index].isFavorite),
     );
   }
 

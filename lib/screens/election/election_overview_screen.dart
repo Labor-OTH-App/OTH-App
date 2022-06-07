@@ -6,12 +6,14 @@ import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/election/election_event.dart';
 import 'package:oth_app/blocs/election/election_state.dart';
+import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/election/election_info.dart';
+import 'package:oth_app/models/webview_screen_arguments.dart';
 import 'package:oth_app/screens/election/election_informations_screen.dart';
-import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'candidate_overview_screen.dart';
 
 class ElectionOverviewScreen extends StatefulWidget {
@@ -197,8 +199,13 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     // Finally, the buttons forwarding to the detailed election pages are added
                     _buildForwardingButton(
                         "Wie könnt ihr wählen?",
-                        () => launch(
-                            "https://www.oth-regensburg.de/de/hochschule/organisation/hochschulwahl-2021.html")),
+                        () => Navigator.pushNamed(
+                              context,
+                              WebviewScreen.routeName,
+                              arguments: WebViewScreenArguments(
+                                  title: "Informationen zu Hochschulwahl",
+                                  url: APIConfig.ELECTION_GENERAL_INFO_URL),
+                            )),
                     _buildForwardingButton(
                         "Was könnt ihr wählen?",
                         () => Navigator.pushNamed(
@@ -207,12 +214,12 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         "Stud. Mitbestimmung",
                         () => Navigator.pushNamed(
                               context,
-                              ShowElectionPdfScreen.routeName,
+                              PdfFromUrlScreen.routeName,
                               arguments: PdfScreenArguments(
                                   title: "STUD. MITBESTIMMUNG",
                                   pdfUrl:
-                                      "https://www.oth-regensburg.de/fileadmin/media/studium/campus-leben/studierendenvertretung/Hochschulwahl/infografik_studentische_mitbestimmung_neu.pdf",
-                                  errorMessage: "Fehler"),
+                                      APIConfig.ELECTION_ORGANISATION_INFO_URL,
+                                  errorMessage: "Fehler beim laden"),
                             )),
                     const Divider(
                         height: 15,

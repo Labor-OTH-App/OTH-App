@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:html/parser.dart' show parse;
 import 'package:http/http.dart' as http;
 import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
 import 'package:oth_app/models/bus_connection/bus_line_info.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
@@ -109,8 +110,7 @@ class BusConnectionService {
 
       return busLineItems;
     } on DioError catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while loading bus connections.", error, stacktrace);
 
       if (error.response.statusCode == 404) {
         return [];
@@ -118,8 +118,7 @@ class BusConnectionService {
         return Future.error(error);
       }
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while loading bus connections.", error, stacktrace);
       return Future.error(error);
     }
   }
@@ -212,8 +211,7 @@ class BusConnectionService {
       }
       return busLineInfoItems;
     } on DioError catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while fetching bus line info.", error, stacktrace);
 
       if (error.response.statusCode == 404) {
         return [];
@@ -221,8 +219,7 @@ class BusConnectionService {
         return Future.error(error);
       }
     } catch (error, stacktrace) {
-      print(error);
-      print(stacktrace);
+      AppLogger.e("Error while fetching bus line info.", error, stacktrace);
       return Future.error(error);
     }
   }

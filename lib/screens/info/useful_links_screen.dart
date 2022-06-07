@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class UsefulLinksScreen extends StatelessWidget {
   static const routeName = "/useful-links-screen";
@@ -84,7 +84,8 @@ class UsefulLinksScreen extends StatelessWidget {
               'Hochschulführer für Studierende mit Behinderung/psychischer und chronischer Erkrankung',
               'https://www.oth-regensburg.de/fileadmin/media/studium/service_und_beratung/chancengleichheit/pdf/2020_10_HS-Fuehrer_Handicap_Langfassung.pdf',
               Icons.accessible),
-          buildListTile('Informationen und Hilfe für pflegende Angehörige',
+          buildListTile(
+              'Informationen und Hilfe für pflegende Angehörige',
               'https://www.oth-regensburg.de/de/studium/service-und-beratung/familienbuero/pflegende-angehoerige.html#panel-57034-3',
               Icons.medical_services),
           buildListTileForModuleHandBooks(context),
@@ -100,7 +101,7 @@ class UsefulLinksScreen extends StatelessWidget {
               Icons.verified_rounded),
           buildListTile(
               'Prüfungsplan',
-              'https://java.fh-regensburg.de/ptp/view/login/login.jsf',
+              'https://java.fh-regensburg.de/ptp/index.xhtml',
               Icons.today_rounded),
           buildListTile(
               'Psychosoziale Beratung',
@@ -120,7 +121,8 @@ class UsefulLinksScreen extends StatelessWidget {
               'Stuv Chat',
               'https://stuv.oth-regensburg.de/stud-chat/channel/welcome',
               Icons.chat_outlined),
-          buildListTile('URwalking - Campus Navigation',
+          buildListTile(
+              'URwalking - Campus Navigation',
               'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur',
               Icons.directions_walk),
           buildListTile('Virtual Nanny', 'https://virtualnanny.de/home',
@@ -139,7 +141,7 @@ class UsefulLinksScreen extends StatelessWidget {
           size: 35.0,
         ),
         title: Text(name),
-        onTap: () => launch(link));
+        onTap: () => launchUrlString(link, mode: LaunchMode.externalApplication));
   }
 
   Widget buildListTileForModuleHandBooks(BuildContext context) {

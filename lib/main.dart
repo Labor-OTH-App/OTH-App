@@ -1,72 +1,76 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
-import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
+import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
+import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
+import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
+import 'package:oth_app/firebase_options.dart';
+import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/helpers/data_helper.dart';
-import 'package:oth_app/helpers/timezone_helper.dart';
+import 'package:oth_app/logger/logger.dart';
+import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/repositories/election_repository.dart';
-import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
+import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:oth_app/screens/election/election_informations_screen.dart';
-import 'package:oth_app/screens/election/election_overview_screen.dart';
+import 'package:oth_app/screens/canteen/canteen_screen.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
 import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
 import 'package:oth_app/screens/election/candidate_overview_screen.dart';
-import 'package:oth_app/screens/election/show_election_pdf_screen.dart';
+import 'package:oth_app/screens/election/election_informations_screen.dart';
+import 'package:oth_app/screens/election/election_overview_screen.dart';
+import 'package:oth_app/screens/first_config/first_config_screen.dart';
+import 'package:oth_app/screens/info/acknowledgements_screen.dart';
+import 'package:oth_app/screens/info/copyright_screen.dart';
+import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
+import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_data_screen.dart';
-import 'package:oth_app/screens/canteen/canteen_screen.dart';
-import 'package:oth_app/screens/first_config/first_config_screen.dart';
+import 'package:oth_app/screens/pdf_from_data_screen.dart';
+import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
+import 'package:oth_app/screens/job_market/job_market_screen.dart';
+import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
+import 'package:oth_app/screens/settings/notifications_screen.dart';
+import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
-import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
-import 'package:rxdart/rxdart.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
-import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
-import 'package:oth_app/providers/config.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
-import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
-import 'package:oth_app/screens/job_market/job_market_screen.dart';
-import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
-import 'package:oth_app/screens/info/feedback_screen.dart';
-import 'package:oth_app/screens/news_feed/feed_item_webview_screen.dart';
-import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
-import 'package:oth_app/screens/info/copyright_screen.dart';
-import 'package:oth_app/screens/info/acknowledgements_screen.dart';
-import 'package:oth_app/screens/settings/notifications_screen.dart';
-import 'package:oth_app/screens/settings/settings_screen.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/screens/webview_screen.dart';
+import 'package:rxdart/rxdart.dart';
+
 import 'blocs/bus_connection/bus_connection_bloc.dart';
 import 'helpers/colors_helper.dart';
-import 'helpers/notifications_helper.dart';
 import 'models/election/election_info.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -113,7 +117,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Android initialization settings of local notifications
-  var initializationSettingsAndroid = const AndroidInitializationSettings('app_icon');
+  var initializationSettingsAndroid =
+      const AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
   var initializationSettingsIOS = IOSInitializationSettings(
@@ -130,6 +135,9 @@ void main() async {
       onSelectNotification: (String payload) async {
     selectNotificationSubject.add(payload);
   });
+
+  // initialize firebase app (necessary for push notifications)
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
@@ -162,7 +170,8 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
-        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc())
+        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc()),
+        BlocProvider<PushNotificationBloc>(create: (_) => PushNotificationBloc()),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
@@ -174,7 +183,7 @@ class OthApp extends StatelessWidget {
           theme: ThemeData(
             primaryColor: ColorsHelper.PRIMARY_COLOR,
             colorScheme: ColorScheme.fromSwatch(
-                primarySwatch: ColorsHelper.PRIMARY_SWATCH)
+                    primarySwatch: ColorsHelper.PRIMARY_SWATCH)
                 .copyWith(secondary: ColorsHelper.SECONDARY_COLOR),
             buttonTheme: ButtonThemeData(
               buttonColor: Theme.of(context).colorScheme.secondary,
@@ -228,8 +237,8 @@ class OthApp extends StatelessWidget {
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
-            FeedItemWebviewScreen.routeName: (ctx) =>
-                const FeedItemWebviewScreen(),
+            WebviewScreen.routeName: (ctx) =>
+                const WebviewScreen(),
             RoomFinderOverviewScreen.routeName: (ctx) =>
                 const RoomFinderOverviewScreen(),
             RoomFinderDetailRoomsScreen.routeName: (ctx) =>
@@ -238,10 +247,10 @@ class OthApp extends StatelessWidget {
             JobMarketFavoritesScreen.routeName: (ctx) =>
                 const JobMarketFavoritesScreen(),
             JobItemDetailScreen.routeName: (ctx) => const JobItemDetailScreen(),
-            ShowPdfFromUrlScreen.routeName: (ctx) =>
-                const ShowPdfFromUrlScreen(),
-            ShowPdfFromDataScreen.routeName: (ctx) =>
-                const ShowPdfFromDataScreen(),
+            PdfFromUrlScreen.routeName: (ctx) =>
+                const PdfFromUrlScreen(),
+            PdfFromDataScreen.routeName: (ctx) =>
+                const PdfFromDataScreen(),
             TimetableScreen.routeName: (ctx) => const TimetableScreen(),
             SubjectsOverviewScreen.routeName: (ctx) =>
                 const SubjectsOverviewScreen(),
@@ -254,15 +263,12 @@ class OthApp extends StatelessWidget {
                 const ElectionOverviewScreen(),
             ElectionInformationScreen.routeName: (ctx) =>
                 const ElectionInformationScreen(),
-            ShowElectionPdfScreen.routeName: (ctx) =>
-                const ShowElectionPdfScreen(),
             CandidateOverviewScreen.routeName: (ctx) =>
                 const CandidateOverviewScreen(),
             CandidateFavoritesScreen.routeName: (ctx) =>
                 const CandidateFavoritesScreen(),
             CandidateDetailScreen.routeName: (ctx) =>
                 const CandidateDetailScreen(),
-            UrWalkingScreen.routeName: (ctx) => const UrWalkingScreen()
           },
         ),
       ),
@@ -348,25 +354,25 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       Navigator.of(context).popUntil((route) => route.isFirst);
 
       if (jsonPayload.containsKey("event")) {
-        print("Received Event Payload.");
+        AppLogger.d("Received Event Payload.");
         Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
         Navigator.pushNamed(context, EventDetailScreen.routeName,
             arguments: Event.fromJson(jsonPayload["event"]));
       } else if (jsonPayload.containsKey("timetableOccurrence") &&
           jsonPayload.containsKey("subject")) {
-        print("Received TimetableOccurrence Payload.");
+        AppLogger.d("Received TimetableOccurrence Payload.");
         Navigator.pushNamed(context, TimetableScreen.routeName);
         Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
             arguments:
                 TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
       } else if (jsonPayload.containsKey("elections")) {
-        print("Received Election Payload.");
+        AppLogger.d("Received Election Payload.");
         Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
       } else {
-        print("Unknown payload received:" + payload);
+        AppLogger.d("Unknown payload received:" + payload);
       }
     } else {
-      print("No notification payload received.");
+      AppLogger.d("No notification payload received.");
     }
   }
 
@@ -378,47 +384,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  void scheduleNotifications(DateTime start, DateTime end, DateTime now) {
-    try {
-      int startTimeInHours = 8;
-      DateTime notificationTime =
-          DateTime(start.year, start.month, start.day, startTimeInHours);
-      while (notificationTime.isBefore(end)) {
-        if (now.isBefore(notificationTime)) {
-          flutterLocalNotificationsPlugin.zonedSchedule(
-              notificationTime.hashCode,
-              "Hochschuhlwahlen 2021!",
-              "Ab jetzt kannst du wählen!",
-              TimezoneHelper.toTZDateTime(notificationTime),
-              platformChannelSpecifics,
-              androidAllowWhileIdle: true,
-              payload: json.encode({"elections": null}),
-              uiLocalNotificationDateInterpretation:
-                  UILocalNotificationDateInterpretation.absoluteTime);
-        }
-        notificationTime = notificationTime.add(const Duration(days: 1));
-      }
-    } catch (error) {
-      print("An error occurred while scheduling election notifications:" +
-          error.toString());
-    }
-  }
-
+  /// Checks whether there are currently elections and displays the election button if data from the backend is provided
+  /// Note: In debug mode you can (de)activate the election button in the debug_config.dart
   Widget _buildElectionButton() {
     ElectionRepository electionRepository = ElectionRepository.instance;
     return FutureBuilder(
         future: electionRepository.fetchElectionInfo(),
         builder: (context, AsyncSnapshot<ElectionInfo> snapshot) {
           if (snapshot.hasData) {
-            // show the election button only when we are in the election time box
+            DateTime dateNow = DateTime.now();
             ElectionInfo electionInfo = snapshot.data;
-            DateTime now = DateTime.now();
 
-            scheduleNotifications(
-                electionInfo.electionStart, electionInfo.electionEnd, now);
-
-            if (electionInfo.startShowElectionInfo.isBefore(now) &&
-                electionInfo.endShowElectionInfo.isAfter(now)) {
+            if (ElectionInformationHelper.isElectionInTime(
+                    electionInfo, dateNow) ||
+                (DebugConfig.activeElectionScreenInDebug(kReleaseMode))) {
               // format text for button
               DateFormat formatter = DateFormat("dd. MMM", "de_DE");
               String date = formatter.format(electionInfo.electionStart) +
@@ -478,15 +457,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                       const AssetImage(
                                           "assets/icons/election/dropping-vote-in-box.png"),
                                       size: 30,
-                                      color: Theme.of(context).colorScheme.secondary,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .secondary,
                                     ),
                                     Text(heading,
                                         style: TextStyle(
-                                            color:
-                                                Theme.of(context).colorScheme.secondary,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .secondary,
                                             fontSize: 18)),
                                     Icon(Icons.arrow_forward_ios,
-                                        color: Theme.of(context).colorScheme.secondary,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .secondary,
                                         size: 24)
                                   ],
                                 ),
@@ -525,33 +509,33 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
       future:
-      Provider.of<Config>(context, listen: false).checkForStoredConfig(),
+          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done) {
           return !configResultSnapshot.data
               ? const FirstConfigScreen()
               : Scaffold(
-            appBar: AppBar(
-              centerTitle: true,
-              title: const Text("OTH APP"),
-              actions: <Widget>[
-                IconButton(
-                  icon: const Icon(Icons.settings),
-                  tooltip: "Einstellungen",
-                  onPressed: () {
-                    Navigator.of(context)
-                        .pushNamed(SettingsScreen.routeName);
-                  },
-                ),
-                IconButton(
-                  icon: const Icon(Icons.info_outline),
-                  tooltip: "Informationen",
-                  onPressed: () {
-                    Navigator.of(context).pushNamed(InfoScreen.routeName);
-                  },
-                ),
-              ],
-            ),
+                  appBar: AppBar(
+                    centerTitle: true,
+                    title: const Text("OTH APP"),
+                    actions: <Widget>[
+                      IconButton(
+                        icon: const Icon(Icons.settings),
+                        tooltip: "Einstellungen",
+                        onPressed: () {
+                          Navigator.of(context)
+                              .pushNamed(SettingsScreen.routeName);
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.info_outline),
+                        tooltip: "Informationen",
+                        onPressed: () {
+                          Navigator.of(context).pushNamed(InfoScreen.routeName);
+                        },
+                      ),
+                    ],
+                  ),
                   body: RearrangeableFeaturePageview(
                       electionButton: _buildElectionButton()));
         } else {

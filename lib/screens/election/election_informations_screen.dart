@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/helpers/election_informations/election_informations_helper.dart';
+import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 
 class ElectionInformationScreen extends StatefulWidget {
   static const routeName = "/election_information_screen";
@@ -27,7 +27,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   @override
   Widget build(BuildContext context) {
     if (mounted && _bool == false) {
-      ElectionInformationsHelper.getTextFor(_type).then((val) =>
+      ElectionInformationHelper.getTextFor(_type).then((val) =>
           setState(() {
             _whatTo = val;
             _bool = true;
