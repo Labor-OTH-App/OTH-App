@@ -81,10 +81,12 @@ class Room {
   double getDistanceScoreToRoom(
       double latitudeUser, double longitudeUser, int floorUser) {
     double score = 0;
-    // returns smallest possible value if room is not on same floor
-    if (floorUser != _floor) return (pow(2, 53) - 1).toDouble();
-    // returns proper score if room is on same floor
-    if (_latitude != null) score += (_latitude - latitudeUser).abs();
+    // returns smallest possible value if room is not on same floor or coordinates are missing
+    if (floorUser != _floor || _latitude == null || _longitude == null) {
+      return (pow(2, 53) - 1).toDouble();
+    }
+    // returns score based on absolute difference of longitude/latitude from user to room
+    score += (_latitude - latitudeUser).abs();
     score += (_longitude - longitudeUser).abs();
     return score;
   }
