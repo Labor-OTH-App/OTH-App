@@ -4,6 +4,9 @@ import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_event.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_state.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class NotificationsScreen extends StatelessWidget {
   static const routeName = "/notifications-screen";
@@ -14,7 +17,7 @@ class NotificationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Benachrichtigungen"),
+        title: Provider.of<LanguagesService>(context).isGermanOn ? const Text ("Benachrichtigungen") : const Text("Notifications"),
       ),
       body: BlocBuilder(
           bloc: BlocProvider.of<PushNotificationBloc>(context),
@@ -83,7 +86,7 @@ class _Error extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          "Fehler!",
+          Provider.of<LanguagesService>(context).isGermanOn ? "Fehler!" : "Error",
           style: TextStyle(
             color: Theme.of(context).colorScheme.error,
             fontSize: Theme.of(context).textTheme.headlineLarge.fontSize,

@@ -8,6 +8,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -30,7 +33,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   static bool _msgEmpty = false;
 
   static String _selectedCat;
-  final categoryTypes = ['Bug', 'Feedback', 'Idee'];
+  final categoryTypes = ['Bug', 'Feedback', 'Idea'];
 
   List<Uint8List> selectedImages = [];
   AssetImage emptyImg =
@@ -68,13 +71,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
-                          child: _textFieldWidget("Kontaktadresse (optional)",
+                          child: _textFieldWidget(Provider.of<LanguagesService>(context).isGermanOn ? "Kontaktadresse (optional)" : "Contact address (optional)",
                               _contactAddressController),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
-                          child: _largeTextFieldWidget(
-                              "Gib hier deine Nachricht ein...",
+                          child: _largeTextFieldWidget(Provider.of<LanguagesService>(context).isGermanOn ?
+                              "Gib hier deine Nachricht ein..." : "Enter your message here...",
                               _messageController),
                         ),
                         Padding(
@@ -103,7 +106,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                           color: Colors.black54))),
                               const Spacer(),
                               _buildSendButton(
-                                  text: "Senden", onTap: _sendFeedback),
+                                  text: Provider.of<LanguagesService>(context).isGermanOn ? "Senden" : "Send", onTap: _sendFeedback),
                             ]))
                       ]),
                     )))));
@@ -121,8 +124,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
           value: _selectedCat,
-          hint: Text(
-            "Bereich",
+          hint: Text(Provider.of<LanguagesService>(context).isGermanOn ?
+            "Bereich": "Sector",
             style: TextStyle(
               fontSize: 15.0,
               color: _catMissing ? Colors.red : Colors.grey,

@@ -4,6 +4,9 @@ import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:package_info/package_info.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
@@ -44,7 +47,7 @@ class InfoScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Infos"),
+        title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Informationen") : const Text("Information"),
       ),
       body: Center(
         child: SizedBox(
@@ -66,7 +69,7 @@ class InfoScreen extends StatelessWidget {
                 height: 10,
               ),
               _buildInfosEntry(
-                  "Datenschutzerklärung",
+                  Provider.of<LanguagesService>(context).isGermanOn ?"Datenschutzerklärung" : "Privacy policy",
                   textColor,
                   boxColor,
                   () => Navigator.of(context)
@@ -75,7 +78,7 @@ class InfoScreen extends StatelessWidget {
                 height: 10,
               ),
               _buildInfosEntry(
-                  "Danksagungen",
+                  Provider.of<LanguagesService>(context).isGermanOn ? "Danksagungen" : "Acknowledgements",
                   textColor,
                   boxColor,
                   () => Navigator.of(context)
@@ -87,7 +90,7 @@ class InfoScreen extends StatelessWidget {
                   indent: 20,
                   endIndent: 20),
               _buildInfosEntry(
-                  "Feedback geben",
+                  Provider.of<LanguagesService>(context).isGermanOn ? "Feedback geben" : "Give feedback",
                   textColor,
                   boxColor,
                   () => Navigator.of(context)

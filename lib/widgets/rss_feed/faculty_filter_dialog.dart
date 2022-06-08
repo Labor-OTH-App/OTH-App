@@ -10,7 +10,10 @@ import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../services/languages_service.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
   const FacultyFilterDialog({Key key}) : super(key: key);
@@ -26,7 +29,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text("Auswahl der Neuigkeiten"),
+      title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Auswahl der Neuigkeiten"): const Text("News selection"),
       content: BlocBuilder(
         bloc: BlocProvider.of<NewsFeedBloc>(context),
         builder: (BuildContext context, NewsFeedState state) {
@@ -72,7 +75,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       actions: <Widget>[
         TextButton(
           child: Text(
-            'Abbrechen',
+            Provider.of<LanguagesService>(context).isGermanOn ? 'Abbrechen': 'Cancel',
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () {
@@ -121,10 +124,10 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   }
 
   Widget _getErrorContent() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+          Provider.of<LanguagesService>(context).isGermanOn ? "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal." : "Oops! Sorry, an error has occurred.\nTry again later",
           textAlign: TextAlign.center),
     );
   }

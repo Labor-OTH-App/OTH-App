@@ -9,6 +9,8 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../services/languages_service.dart';
+
 class FacultySelectionDialog extends StatefulWidget {
   const FacultySelectionDialog({Key key}) : super(key: key);
 
@@ -35,7 +37,7 @@ class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text("Wähle deine Fakultät"),
+      title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Wähle deine Fakultät") : const Text("Choose your faculty"),
       content: FacultySelection(
           newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
       actions: <Widget>[

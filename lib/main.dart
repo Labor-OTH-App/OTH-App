@@ -409,7 +409,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   " - " +
                   formatter.format(electionInfo.electionEnd);
               // get year for heading
-              String heading = "Hochschulwahlen " +
+              String heading = Provider.of<LanguagesService>(context).isGermanOn ? "Hochschulwahlen ": "University Elections "  +
                   DateFormat("yyyy").format(electionInfo.electionStart);
 
               // scaling

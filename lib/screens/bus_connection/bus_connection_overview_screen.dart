@@ -11,6 +11,9 @@ import 'package:oth_app/models/bus_connection/bus_line_info.dart';
 import 'package:oth_app/services/bus_connection_service.dart';
 import 'package:oth_app/widgets/bus_connection/bus_start_location_selection.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class BusConnectionOverviewScreen extends StatefulWidget {
   static const routeName = "/bus-connection-overview-screen";
@@ -51,7 +54,7 @@ class _BusConnectionOverviewScreenState
     return Scaffold(
         appBar: AppBar(
           centerTitle: true,
-          title: const Text("BUSVERBINDUNGEN"),
+          title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("BUSVERBINDUNGEN") : const Text("BUS CONNECTIONS"),
         ),
         body: SingleChildScrollView(
             child: SizedBox(
@@ -118,19 +121,21 @@ class _BusConnectionOverviewScreenState
             children: _buildBusLineListWidgets(busLine),
           ));
     } else {
-      return const Center(child: Text("Busverbindungen nicht verfügbar"));
+      return Center(child: Provider.of<LanguagesService>(context).isGermanOn ?  const Text("Busverbindungen nicht verfügbar"): const Text("Bus connections not available"));
     }
   }
 
   Widget _getErrorContent() {
-    return const Center(
+    return Center(
       child: Padding(
         padding: EdgeInsets.all(16),
-        child: Text(
+        child: Provider.of<LanguagesService>(context).isGermanOn ?  const Text(
           "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
           textAlign: TextAlign.center,
-        ),
-      ),
+        ) : const Text(
+    "Ups! Unfortunately, an error occurred while loading the data. \nAre you connected to the Internet?\nOtherwise please try again later.",
+    textAlign: TextAlign.center,
+      ),),
     );
   }
 
@@ -147,15 +152,18 @@ class _BusConnectionOverviewScreenState
             child: DataTable(
           columnSpacing: 10,
           horizontalMargin: 5,
-          columns: const [
+          columns: [
             DataColumn(
-                label: Text('Haltestelle',
+                label: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Haltestelle',
+                    style: TextStyle(fontWeight: FontWeight.bold)) : const Text('Station',
                     style: TextStyle(fontWeight: FontWeight.bold))),
             DataColumn(
-                label: Text('Ankunft',
+                label: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Ankunft',
+                    style: TextStyle(fontWeight: FontWeight.bold)): const Text('Arrival',
                     style: TextStyle(fontWeight: FontWeight.bold))),
             DataColumn(
-                label: Text('Abfahrt',
+                label: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Abfahrt',
+                    style: TextStyle(fontWeight: FontWeight.bold)): const Text('Departure',
                     style: TextStyle(fontWeight: FontWeight.bold))),
           ],
           rows: busLineInfo
@@ -185,7 +193,7 @@ class _BusConnectionOverviewScreenState
           context: context,
           builder: (context) => AlertDialog(
                 title: Text(
-                    'Fahrtauskunft - ${busLine.line} (${dateFormat.format(busLine.departure)})',
+                    Provider.of<LanguagesService>(context).isGermanOn ? 'Fahrtauskunft - ${busLine.line} (${dateFormat.format(busLine.departure)})' : 'Travel information - ${busLine.line} (${dateFormat.format(busLine.departure)})',
                     style: TextStyle(
                         color: Theme.of(context).primaryColor,
                         fontSize: 20,
@@ -200,7 +208,7 @@ class _BusConnectionOverviewScreenState
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    child: const Text('Schließen'),
+                    child: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Schließen'): const Text('Close'),
                   ),
                 ],
               ));
@@ -209,7 +217,7 @@ class _BusConnectionOverviewScreenState
           context: context,
           builder: (context) => AlertDialog(
                 title: Text(
-                    'Fahrtauskunft - ${busLine.line} (${dateFormat.format(busLine.departure)})',
+                    Provider.of<LanguagesService>(context).isGermanOn ? 'Fahrtauskunft - ${busLine.line} (${dateFormat.format(busLine.departure)})' : 'Travel information - ${busLine.line} (${dateFormat.format(busLine.departure)})',
                     style: TextStyle(
                         color: Theme.of(context).primaryColor,
                         fontSize: 20,
@@ -217,14 +225,14 @@ class _BusConnectionOverviewScreenState
                     textAlign: TextAlign.center),
                 insetPadding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                content: const Text(
-                    'Es sind keine Fahrtauskunft Informationen zu dieser Linie verfügbar'),
+                content: Provider.of<LanguagesService>(context).isGermanOn ? const Text(
+                    'Es sind keine Fahrtauskunft Informationen zu dieser Linie verfügbar') : const Text('There is no travel information available for this line'),
                 actions: <Widget>[
                   TextButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    child: const Text('Schließen'),
+                    child: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Schließen'): const Text('Close'),
                   ),
                 ],
               ));
