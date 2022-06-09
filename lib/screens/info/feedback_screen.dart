@@ -9,6 +9,7 @@ import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
 
+
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
 
@@ -91,11 +92,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                       ? MemoryImage(selectedImages.elementAt(1))
                                       : emptyImg,
                                   iImg: 1),
-                              _buildSelectedImageButton(
-                                  img: selectedImages.length == 3
-                                      ? MemoryImage(selectedImages.elementAt(2))
-                                      : emptyImg,
-                                  iImg: 2),
+                              // _buildSelectedImageButton(
+                              //     img: selectedImages.length == 3
+                              //         ? MemoryImage(selectedImages.elementAt(2))
+                              //         : emptyImg,
+                              //     iImg: 2),
                               Padding(
                                   padding: const EdgeInsets.only(left: 4.0),
                                   child: Text('${selectedImages.length}/3',
@@ -266,10 +267,16 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   Widget _buildSendButton({@required String text, @required Function onTap}) {
-    return GestureDetector(
-      onTap: () => onTap(),
-      child: Container(
-        width: queryData.size.width * 0.21,
+    //return GestureDetector(
+    return FloatingActionButton.extended(
+      //onTap: () => onTap(),
+      onPressed: onTap,
+      label: Text(text),
+      icon: const Icon(Icons.forward_to_inbox),
+      backgroundColor: Colors.black,
+/*      child: Container(
+        //width: queryData.size.width * 0.21,
+        width: 20,
         height: 48,
         decoration: BoxDecoration(
             color: Colors.black, borderRadius: BorderRadius.circular(8)),
@@ -280,7 +287,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               textAlign: TextAlign.center,
               maxLines: 1),
         ),
-      ),
+      ),*/
     );
   }
 
@@ -382,6 +389,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
+                  FocusManager.instance.primaryFocus?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
                   Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
@@ -391,6 +399,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   void _sendFeedback() async {
+    _msgEmpty = false;
+    _catMissing = false;
     if (_selectedCat == null) {
       _catMissing = true;
     }
@@ -439,7 +449,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       if (response.statusCode >= 200 && response.statusCode <= 299) {
         //success - do nothing
       } else {
-        //print(response.body);
         throw Exception('FeedbackFailed');
       }
       _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
