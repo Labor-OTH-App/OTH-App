@@ -139,7 +139,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               items: categoryTypes.map((String value) {
                 return DropdownMenuItem<String>(
                   value: value,
-                  child: Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  child: Text(value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 );
               }).toList(),
             )),
@@ -149,7 +149,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             child: Text(
                 //_selectedCat.toString(),
                 giveTextback(_selectedCat),
-                style: TextStyle(fontSize: 12)),
+                style: const TextStyle(fontSize: 12)),
           )
         ]));
   }
