@@ -58,6 +58,11 @@ class HelpScreen extends StatelessWidget {
               Text("Nützliche Links \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               Text(
+                  "Empfehlungen von anderen Studierenden, die sich empfehlt haben! \n",
+                  style: TextStyle(fontSize: 16)),
+              Text("Campus Navigation \n",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              Text("Übersicht über den Campus \n",
                   "Hier findest du nützliche Links rund um die Organisation deines Studiums. \n",
                   style: TextStyle(fontSize: 16)),
               Text("Campus Navigation \n",
