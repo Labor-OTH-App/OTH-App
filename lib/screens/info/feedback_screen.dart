@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:oth_app/config/api_config.dart';
-import 'package:oth_app/logger/logger.dart';
+import 'package:http/http.dart' as http;
 //import 'package:photo_view/photo_view.dart';
 
 
@@ -249,6 +249,27 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                     ),
                     onPressed: () {
                       Navigator.of(context, rootNavigator: true).pop();
+                    },
+                  )
+                ]);
+          } else {
+            //return selectedImages.clear();
+            return AlertDialog(title: const Text("Wollen Sie das Bild löschen?"),
+                //content: Text(message),
+                actions: <Widget>[
+                  TextButton(
+                    child: Text(
+                      'Ja',
+                      style: TextStyle(color: Theme
+                          .of(context)
+                          .primaryColor),
+                    ),
+                    onPressed: () {
+                      selectedImages.clear();
+                      setState(() {});
+                      Navigator.of(context, rootNavigator: true).pop();
+
+                      //(context as Element).reassemble();
                     },
                   )
                 ]);
