@@ -9,10 +9,6 @@ import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
 
-import 'package:http/http.dart' as http;
-
-
-
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
 
@@ -248,9 +244,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   TextButton(
                     child: Text(
                       'Ok',
-                      style: TextStyle(color: Theme
-                          .of(context)
-                          .primaryColor),
+                      style: TextStyle(color: Theme.of(context).primaryColor),
                     ),
                     onPressed: () {
                       Navigator.of(context, rootNavigator: true).pop();
@@ -258,13 +252,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   )
                 ]);
           } else {
-            return GestureDetector(onTap: () {
-              Navigator.of(context, rootNavigator: true).pop();
-            },
+            return GestureDetector(
+                onTap: () {
+                  Navigator.of(context, rootNavigator: true).pop();
+                },
                 child: PhotoView(
-              imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
-              minScale: PhotoViewComputedScale.contained,
-              maxScale: 5.0,
+                  imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
+                  minScale: PhotoViewComputedScale.contained,
+                  maxScale: 5.0,
                 ));
           }
         });
@@ -393,7 +388,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
-                  FocusManager.instance.primaryFocus?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
+                  FocusManager.instance.primaryFocus
+                      ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
                   Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
@@ -405,21 +401,17 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   void _sendFeedback() async {
     _msgEmpty = false;
     _catMissing = false;
-    print("_sendFeedback");
     if (_selectedCat == null) {
       _catMissing = true;
-      print("_catMissing");
     }
     if (_messageController.text.isEmpty) {
       _msgEmpty = true;
-      print("_msgEmpty");
     }
     if (_msgEmpty || _catMissing) {
       setState(() {});
       return;
     }
     try {
-      print("here");
       Map<String, dynamic> payload = {};
       Map<String, dynamic> ai = {};
 
@@ -457,7 +449,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       if (response.statusCode >= 200 && response.statusCode <= 299) {
         //success - do nothing
       } else {
-        //print(response.body);
         throw Exception('FeedbackFailed');
       }
       _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
