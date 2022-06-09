@@ -21,7 +21,7 @@ class FoodList extends StatefulWidget {
 }
 
 class _FoodListState extends State<FoodList> {
-  @override
+    @override
   Widget build(BuildContext context) {
     return PageView.builder(
       controller: widget.pageController,
@@ -97,6 +97,9 @@ class _FoodListState extends State<FoodList> {
     return widgetList;
   }
 
+  //5+6 erstellt die Gruppe Suppe
+    //7+8 einmal für jedes Gericht
+
   List<Widget> _buildFoodGroup(
       String group, Map<dynamic, List<Food>> foodList) {
     var widgetList = <Widget>[];
@@ -133,7 +136,6 @@ class _FoodListState extends State<FoodList> {
         ),
       ],
     ));
-
     widgetList.addAll(foodList[group].map((food) => InkWell(
         // this enables us to focus the item and make the food list navigable via keyboard/dpad
         onTap: () => {},
@@ -165,12 +167,28 @@ class _FoodListState extends State<FoodList> {
                       maxWidth: 92,
                       maxHeight: 92,
                   ),
-                  child: food.url != null ? Image.network('https://${food.url}') : null,
+                  //child: food.url != null ? Image.network('https://${food.url}') : null, //Bilder einfügen
+                  child: food.url != null ? Image.network('https://${food.url}') :
+                    food.name == 'Curry Kokos Suppe' ? const Image(image: AssetImage('assets/icons/mensa_extra/curry-kokos-suppe.jpg')) :
+                    food.name == 'Gemischter Salat' ? const Image(image: AssetImage('assets/icons/mensa_extra/salat.jpg')) :
+                    food.name == 'Pommes frites' ? const Image(image: AssetImage('assets/icons/mensa_extra/pommes.jpg')) :
+                    food.name == 'Mediterran Wedges' ? const Image(image: AssetImage('assets/icons/mensa_extra/wedges.jpg')) :
+                    food.name == 'Tiramisu im Glas' ? const Image(image: AssetImage('assets/icons/mensa_extra/tiramisu.jpg')) :
+                    food.name == 'Heidelbeerquark' ? const Image(image: AssetImage('assets/icons/mensa_extra/heidelbeerquark.jpg')) :
+                    food.name == 'Moccapudding - vegan' ? const Image(image: AssetImage('assets/icons/mensa_extra/pudding_dark.jpg')) :
+                    //food.name == 'Mediterran Wedges' ? const Image(image: AssetImage('assets/icons/mensa_extra/wedges.jpg')) :
+
+                    const Image(image: AssetImage('assets/icons/mensa_extra/No_image_available.png')) ,
+                    //color: Theme.of(context).colorScheme.secondary,)
+
+              ), //Bilder einfügen
+
               ),
             ),
           ),
-        ))));
-
+        ))
+    );
+    //print(foodList[group].first.url);
     return widgetList;
   }
 
