@@ -9,6 +9,7 @@ import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
 
+
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
 
@@ -388,8 +389,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
-                  FocusManager.instance.primaryFocus
-                      ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
+                  FocusManager.instance.primaryFocus?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
                   Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
