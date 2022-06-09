@@ -9,7 +9,6 @@ import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
 
-
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
 
@@ -52,7 +51,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           title: const Text("Feedback"),
         ),
         body: SizedBox(
-            height: 370,
+            //height: 370,
+            height: 440,
             child: Padding(
                 padding:
                     const EdgeInsets.only(top: 10.0, left: 8.0, right: 8.0),
@@ -112,38 +112,57 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Widget _categoryDropDownButton() {
     return Container(
-      height: 48,
-      width: queryData.size.width,
-      decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.all(Radius.circular(8))),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-        child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-          value: _selectedCat,
-          hint: Text(
-            "Bereich",
-            style: TextStyle(
-              fontSize: 15.0,
-              color: _catMissing ? Colors.red : Colors.grey,
-            ),
-            overflow: TextOverflow.ellipsis,
+        //height: 48,
+        width: queryData.size.width,
+        decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(8))),
+        child: Column(children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+            child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+              value: _selectedCat,
+              hint: Text(
+                "Bereich",
+                style: TextStyle(
+                  fontSize: 15.0,
+                  color: _catMissing ? Colors.red : Colors.grey,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+              onChanged: (String newCat) {
+                setState(() {
+                  _selectedCat = newCat;
+                });
+              },
+              items: categoryTypes.map((String value) {
+                return DropdownMenuItem<String>(
+                  value: value,
+                  child: Text(value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                );
+              }).toList(),
+            )),
           ),
-          onChanged: (String newCat) {
-            setState(() {
-              _selectedCat = newCat;
-            });
-          },
-          items: categoryTypes.map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value),
-            );
-          }).toList(),
-        )),
-      ),
-    );
+          Padding(
+            padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8, bottom: 8),
+            child: Text(
+                //_selectedCat.toString(),
+                giveTextback(_selectedCat),
+                style: const TextStyle(fontSize: 12)),
+          )
+        ]));
+  }
+
+  String giveTextback(String selectedCat) {
+    if (selectedCat == "Bug") {
+      return "Gib eine möglichst genaue Beschreibung des Fehlers an, lade einen Screenshot oder Video mit hoch. Wir geben unser bestes jeden Bug so schnell wie möglich zu beheben.";
+    } else if (selectedCat == "Feedback") {
+      return "Was hast du uns zu sagen? Gerne her mit Kritik und Anmerkungen";
+    } else if (selectedCat == "Idee") {
+      return "Beschreibe möglichst genau was du dir vorstellst, wenn du dich mit uns austauschen möchtest gib auf jeden fall deine Kontaktadresse an!";
+    }
+    return "Tipp";
   }
 
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
@@ -389,7 +408,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
-                  FocusManager.instance.primaryFocus?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
+                  FocusManager.instance.primaryFocus
+                      ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
                   Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
