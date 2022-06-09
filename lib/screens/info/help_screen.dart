@@ -30,12 +30,12 @@ class HelpScreen extends StatelessWidget {
               Text("Kalender \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               Text(
-                  "Alle öffentlichen Termine. Dieses Widget ist nicht für für deinen eigenen Termine etc. gedacht. \n",
+                  "Hier findest du alle öffentlichen Termine der OTH Regensburg. \n",
                   style: TextStyle(fontSize: 16)),
               Text("Mensaplan \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               Text(
-                  "Hier kannst du deinen Stadtort auswählen und den Tag bestimmen. \n",
+                  "Hier findest du die aktuellen Gerichte in der Mensa/ Cafeteria der OTH Regensburg und der Universität Regensburg. \n",
                   style: TextStyle(fontSize: 16)),
               Text("Jobbörse \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
@@ -43,11 +43,12 @@ class HelpScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 16)),
               Text("Neuigkeiten \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              Text("  \n", style: TextStyle(fontSize: 16)),
+              Text("Hier siehst du Neuigkeiten von deiner Fakultät. \n",
+                  style: TextStyle(fontSize: 16)),
               Text("Lernraumsuche \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               Text(
-                  "Du bist spät dran? Hier wird dir der schnellste Weg zu deinem Hörsaal gezeigt. \n",
+                  "Hier findest du eine Übersicht über aktuell (freie) Räume der OTH Regensburg \n",
                   style: TextStyle(fontSize: 16)),
               Text("Stundenplan \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
@@ -57,11 +58,12 @@ class HelpScreen extends StatelessWidget {
               Text("Nützliche Links \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               Text(
-                  "Empfehlungen von anderen Studierenden, die sich empfehlt haben! \n",
+                  "Hier findest du nützliche Links rund um die Organisation deines Studiums. \n",
                   style: TextStyle(fontSize: 16)),
               Text("Campus Navigation \n",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              Text("Übersicht über den Campus \n",
+              Text(
+                  "Hier kannst du zwischen den Räumen der Universität Regensburg oder OTH Regensburg navigieren \n",
                   style: TextStyle(fontSize: 16)),
               SizedBox(
                 height: 40,
