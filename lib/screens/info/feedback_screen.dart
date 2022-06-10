@@ -279,6 +279,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   )
                 ]);
           } else {
+
             return GestureDetector(
                 onTap: () {
                   Navigator.of(context, rootNavigator: true).pop();
@@ -287,9 +288,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
                   minScale: PhotoViewComputedScale.contained,
                   maxScale: 5.0,
-                ));
+                )
+            );
+
           }
-        });
+        }
+        );
   }
 
   Widget _buildSendButton({@required String text, @required Function onTap}) {
