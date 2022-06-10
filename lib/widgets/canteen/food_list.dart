@@ -8,7 +8,7 @@ import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'food_backup_images.dart';
-//import 'package:oth_app/screens/canteen/canteen_screen.dart';
+// import 'package:oth_app/screens/canteen/canteen_screen.dart';
 import 'dart:typed_data';
 import 'package:photo_view/photo_view.dart';
 
