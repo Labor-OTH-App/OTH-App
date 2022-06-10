@@ -8,6 +8,9 @@ import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'food_backup_images.dart';
+import 'package:oth_app/screens/canteen/canteen_screen.dart';
+import 'dart:typed_data';
+import 'package:photo_view/photo_view.dart';
 
 class FoodList extends StatefulWidget {
   final List<DateTime> selectableDates;
@@ -24,6 +27,7 @@ class FoodList extends StatefulWidget {
 
 class _FoodListState extends State<FoodList> {
   AppLocalizations _loc;
+  List<Uint8List> selectedImages = [];
 
   @override
   Widget build(BuildContext context) {
@@ -168,29 +172,56 @@ class _FoodListState extends State<FoodList> {
                 trailing: _buildTrailingIcon(food),
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
-                leading: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                      minWidth: 72,
-                      minHeight: 44,
-                      maxWidth: 92,
-                      maxHeight: 92,
-                  ),
-                  //child: food.url != null ? Image.network('https://${food.url}') : null, //Bilder einfügen
-                  child: food.url != null
-                      ? Image.network('https://${food.url}')
-                      : FoodBackupPictures.containsKey(food.name)
-                          ? Image(
-                              image: AssetImage(FoodBackupPictures[food.name]))
-                          : const Image(
-                              image: AssetImage(
-                                  'assets/icons/mensa_extra/No_image_available.png')),
+                leading: GestureDetector(
+                  onTap: () => _showImage(
+                      context, _giveImage(food)), //_giveImage(food)),
+                  child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: 72,
+                        minHeight: 44,
+                        maxWidth: 92,
+                        maxHeight: 92,
+                      ),
+                      child: _giveImage(food)),
                 ),
               ),
             ),
           ),
-        ))));
-
+        )));
+    //_showImage();
     return widgetList;
+  }
+
+  Widget _giveImage(Food food) {
+    return food.url != null
+        ? Image.network('https://${food.url}')
+        : FoodBackupPictures.containsKey(food.name)
+            ? Image(image: AssetImage(FoodBackupPictures[food.name]))
+            : const Image(
+                image: AssetImage(
+                    'assets/icons/mensa_extra/No_image_available.png'));
+  }
+
+  void _showImage(BuildContext context, Image img) {
+    showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          if (img != null) {
+            return GestureDetector(
+                onTap: () {
+                  //Navigator.of(context, rootNavigator: true).pop();
+                  Navigator.of(context)
+                      .pushNamed(CanteenOverviewScreen.routeName);
+                },
+                child: PhotoView(
+                  imageProvider: img.image,
+                  minScale: PhotoViewComputedScale.contained,
+                  maxScale: 5.0,
+                ));
+          } else {
+            return null;
+          }
+        });
   }
 
   Widget _buildTrailingIcon(Food food) {
