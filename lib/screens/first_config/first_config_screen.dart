@@ -57,7 +57,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
       var description = ("dies ist unsere OTH-App, von Studierenden für Studierende. "
           "Wir arbeiten kontinuierlich an weiteren Funktionen und Verbesserungen "
           "damit du deinen Studienalltag bestmöglichst meistern und genießen kannst. "
-          "Unser unendlicher Dank gilt außerdem allen EntwicklerInnen und UnterstützerInnen!\n\n"
+          "Unser unendlicher Dank gilt außerdem allen Entwickler:innen und Unterstützer:innen!\n\n"
           "Viel Spaß mit der App wünscht dir,\n"
           "deine Studierendenvertretung");
       _showAlertDialog(context, title, description);

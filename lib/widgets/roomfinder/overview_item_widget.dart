@@ -3,7 +3,7 @@ import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
-import 'package:oth_app/screens/show_pdf_from_url_screen.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
   final Building buildings;
@@ -147,7 +147,7 @@ class OverviewItemWidget extends StatelessWidget {
                           size: 30, color: Colors.black),
                       onPressed: () => Navigator.pushNamed(
                         context,
-                        ShowPdfFromUrlScreen.routeName,
+                        PdfFromUrlScreen.routeName,
                         arguments: PdfScreenArguments(
                             title: description,
                             pdfUrl: plan.url,

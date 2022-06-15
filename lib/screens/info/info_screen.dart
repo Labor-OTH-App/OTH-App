@@ -4,6 +4,7 @@ import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
+import 'package:oth_app/screens/info/help_screen.dart';
 import 'package:package_info/package_info.dart';
 
 class InfoScreen extends StatelessWidget {
@@ -81,6 +82,12 @@ class InfoScreen extends StatelessWidget {
                   boxColor,
                   () => Navigator.of(context)
                       .pushNamed(AcknowledgementsScreen.routeName)),
+              _buildInfosEntry(
+                  "Hilfe",
+                  textColor,
+                  boxColor,
+                  () => Navigator.of(context)
+                      .pushNamed(HelpScreen.routeName)),
               //SizedBox(height: 10,),
               const Divider(
                   color: Colors.black54,

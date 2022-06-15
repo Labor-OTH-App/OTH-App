@@ -18,6 +18,8 @@ import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
@@ -48,6 +50,7 @@ class DataHelper {
     _initCandidateBloc(context);
     _initElection(context);
     _initFeatureButtonOrderBloc(context);
+    _initPushNotificationBloc(context);
     loadSelectedFacultyDetails(context);
   }
 
@@ -101,7 +104,13 @@ class DataHelper {
   }
 
   static void _initFeatureButtonOrderBloc(BuildContext context) {
-    BlocProvider.of<FeatureButtonOrderBloc>(context).add(InitFeatureButtonOrder());
+    BlocProvider.of<FeatureButtonOrderBloc>(context)
+        .add(InitFeatureButtonOrder());
+  }
+
+  static void _initPushNotificationBloc(BuildContext context) {
+    BlocProvider.of<PushNotificationBloc>(context)
+        .add(InitPushNotification(context));
   }
 
   static void loadSelectedFacultyDetails(BuildContext context) async {

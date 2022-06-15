@@ -1,15 +1,17 @@
-import 'package:oth_app/config/api_config.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
-import 'package:oth_app/models/election_info.dart';
 import 'dart:async';
+import 'dart:convert';
 
-class ElectionInformationsHelper {
+
+import 'package:http/http.dart' as http;
+import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/logger/logger.dart';
+import 'package:oth_app/models/election/election_info.dart';
+
+class ElectionInformationHelper {
   static ElectionInfo electionInfo;
 
   static Future<String> getTextFor(String electionUnit) async {
     try {
-
       const apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
       final response = await http.Client().get(
           Uri.parse(apiUrl + APIConfig.ELECTION_INFO_API),
@@ -34,9 +36,16 @@ class ElectionInformationsHelper {
         default:
           throw Exception('Unknown electionUnit: $electionUnit');
       }
-    } catch (error) {
-      print(error.toString());
+    } catch (error, stacktrace) {
+      AppLogger.e(
+          "Error while getting text for election unit.", error, stacktrace);
       return Future.error(error);
     }
   }
+
+  /// Returns true if election in time range to provided date
+  static bool isElectionInTime(ElectionInfo electionInfo, DateTime date) =>
+      electionInfo.startShowElectionInfo.isBefore(date) &&
+      electionInfo.endShowElectionInfo.isAfter(date);
+
 }

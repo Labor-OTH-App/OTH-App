@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/data/roomfinder_store.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/repositories/roomfinder_repository.dart';
 
@@ -27,8 +28,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
           yield RoomFinderLoaded(buildings);
         }
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while loading buildings.", error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }
@@ -37,8 +37,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
         yield RoomFinderLoading();
         yield RoomFinderLoaded(buildings);
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while loading buildings.", error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }
@@ -57,8 +56,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
         yield RoomFinderLoading();
         yield RoomFinderLoaded(buildings);
       } catch (error, stacktrace) {
-        print(error);
-        print(stacktrace);
+        AppLogger.e("Error while updating rooms.", error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }
