@@ -128,14 +128,11 @@ class _BusConnectionOverviewScreenState
   Widget _getErrorContent() {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Provider.of<LanguagesService>(context).isGermanOn ?  const Text(
-          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+        padding: const EdgeInsets.all(16),
+        child: Text( Provider.of<LanguagesService>(context).isGermanOn ?
+          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal." : "Ups! Unfortunately, an error occurred while loading the data. \nAre you connected to the Internet?\nOtherwise please try again later.",
           textAlign: TextAlign.center,
-        ) : const Text(
-    "Ups! Unfortunately, an error occurred while loading the data. \nAre you connected to the Internet?\nOtherwise please try again later.",
-    textAlign: TextAlign.center,
-      ),),
+        ) ),
     );
   }
 
@@ -154,17 +151,14 @@ class _BusConnectionOverviewScreenState
           horizontalMargin: 5,
           columns: [
             DataColumn(
-                label: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Haltestelle',
-                    style: TextStyle(fontWeight: FontWeight.bold)) : const Text('Station',
-                    style: TextStyle(fontWeight: FontWeight.bold))),
+                label:  Text(Provider.of<LanguagesService>(context).isGermanOn ? 'Haltestelle' :'Station',
+                    style: const TextStyle(fontWeight: FontWeight.bold))),
             DataColumn(
-                label: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Ankunft',
-                    style: TextStyle(fontWeight: FontWeight.bold)): const Text('Arrival',
-                    style: TextStyle(fontWeight: FontWeight.bold))),
+                label:  Text(Provider.of<LanguagesService>(context).isGermanOn ? 'Ankunft' : 'Arrival',
+                    style: const TextStyle(fontWeight: FontWeight.bold))),
             DataColumn(
-                label: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Abfahrt',
-                    style: TextStyle(fontWeight: FontWeight.bold)): const Text('Departure',
-                    style: TextStyle(fontWeight: FontWeight.bold))),
+                label: Text(Provider.of<LanguagesService>(context).isGermanOn ? 'Abfahrt' :'Departure',
+                    style: const TextStyle(fontWeight: FontWeight.bold))),
           ],
           rows: busLineInfo
               .map(
@@ -208,7 +202,7 @@ class _BusConnectionOverviewScreenState
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    child: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Schließen'): const Text('Close'),
+                    child: Text(Provider.of<LanguagesService>(context).isGermanOn ? 'Schließen' : 'Close'),
                   ),
                 ],
               ));
@@ -225,14 +219,14 @@ class _BusConnectionOverviewScreenState
                     textAlign: TextAlign.center),
                 insetPadding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                content: Provider.of<LanguagesService>(context).isGermanOn ? const Text(
-                    'Es sind keine Fahrtauskunft Informationen zu dieser Linie verfügbar') : const Text('There is no travel information available for this line'),
+                content: Text(
+                    Provider.of<LanguagesService>(context).isGermanOn ? 'Es sind keine Fahrtauskunft Informationen zu dieser Linie verfügbar' : 'There is no travel information available for this line'),
                 actions: <Widget>[
                   TextButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    child: Provider.of<LanguagesService>(context).isGermanOn ? const Text('Schließen'): const Text('Close'),
+                    child:  Text(Provider.of<LanguagesService>(context).isGermanOn ? 'Schließen': 'Close'),
                   ),
                 ],
               ));

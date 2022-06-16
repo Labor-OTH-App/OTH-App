@@ -54,7 +54,7 @@ class LanguagesSwitcher extends StatelessWidget {
                       child: Center(
                         child: Text(
                           values[1],
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontFamily: "Open Sans",
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -89,7 +89,7 @@ class LanguagesSwitcher extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Text(
                   !languagesPorvider.isGermanOn ? values[0] : values[1],
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontFamily: "Open Sans",
                     fontSize: 16,
                     fontWeight: FontWeight.w600,

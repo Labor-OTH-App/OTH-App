@@ -5,7 +5,7 @@ class LanguagesService extends ChangeNotifier{
   bool isGermanOn = true;
 
   void changeLanguages(){
-    this.isGermanOn = !this.isGermanOn;
+    isGermanOn = !isGermanOn;
     notifyListeners();
   }
 }
