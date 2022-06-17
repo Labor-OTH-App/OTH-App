@@ -8,6 +8,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -30,7 +33,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   static bool _msgEmpty = false;
 
   static String _selectedCat;
-  final categoryTypes = ['Bug', 'Feedback', 'Idee'];
+  final categoryTypes = ['Bug', 'Feedback', 'Idea'];
 
   List<Uint8List> selectedImages = [];
   AssetImage emptyImg =
@@ -51,7 +54,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           title: const Text("Feedback"),
         ),
         body: SizedBox(
-            height: 370,
+            //height: 370,
+            height: 440,
             child: Padding(
                 padding:
                     const EdgeInsets.only(top: 10.0, left: 8.0, right: 8.0),
@@ -68,13 +72,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
-                          child: _textFieldWidget("Kontaktadresse (optional)",
+                          child: _textFieldWidget(Provider.of<LanguagesService>(context).isGermanOn ? "Kontaktadresse (optional)" : "Contact address (optional)",
                               _contactAddressController),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
-                          child: _largeTextFieldWidget(
-                              "Gib hier deine Nachricht ein...",
+                          child: _largeTextFieldWidget(Provider.of<LanguagesService>(context).isGermanOn ?
+                              "Gib hier deine Nachricht ein..." : "Enter your message here...",
                               _messageController),
                         ),
                         Padding(
@@ -91,11 +95,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                       ? MemoryImage(selectedImages.elementAt(1))
                                       : emptyImg,
                                   iImg: 1),
-                              _buildSelectedImageButton(
-                                  img: selectedImages.length == 3
-                                      ? MemoryImage(selectedImages.elementAt(2))
-                                      : emptyImg,
-                                  iImg: 2),
+                              // _buildSelectedImageButton(
+                              //     img: selectedImages.length == 3
+                              //         ? MemoryImage(selectedImages.elementAt(2))
+                              //         : emptyImg,
+                              //     iImg: 2),
                               Padding(
                                   padding: const EdgeInsets.only(left: 4.0),
                                   child: Text('${selectedImages.length}/3',
@@ -103,7 +107,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                           color: Colors.black54))),
                               const Spacer(),
                               _buildSendButton(
-                                  text: "Senden", onTap: _sendFeedback),
+                                  text: Provider.of<LanguagesService>(context).isGermanOn ? "Senden" : "Send", onTap: _sendFeedback),
                             ]))
                       ]),
                     )))));
@@ -111,38 +115,57 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Widget _categoryDropDownButton() {
     return Container(
-      height: 48,
-      width: queryData.size.width,
-      decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.all(Radius.circular(8))),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-        child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-          value: _selectedCat,
-          hint: Text(
-            "Bereich",
-            style: TextStyle(
-              fontSize: 15.0,
-              color: _catMissing ? Colors.red : Colors.grey,
-            ),
-            overflow: TextOverflow.ellipsis,
+        //height: 48,
+        width: queryData.size.width,
+        decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(8))),
+        child: Column(children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+            child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+              value: _selectedCat,
+              hint: Text(
+                "Bereich",
+                style: TextStyle(
+                  fontSize: 15.0,
+                  color: _catMissing ? Colors.red : Colors.grey,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+              onChanged: (String newCat) {
+                setState(() {
+                  _selectedCat = newCat;
+                });
+              },
+              items: categoryTypes.map((String value) {
+                return DropdownMenuItem<String>(
+                  value: value,
+                  child: Text(value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                );
+              }).toList(),
+            )),
           ),
-          onChanged: (String newCat) {
-            setState(() {
-              _selectedCat = newCat;
-            });
-          },
-          items: categoryTypes.map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value),
-            );
-          }).toList(),
-        )),
-      ),
-    );
+          Padding(
+            padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8, bottom: 8),
+            child: Text(
+                //_selectedCat.toString(),
+                giveTextback(_selectedCat),
+                style: const TextStyle(fontSize: 12)),
+          )
+        ]));
+  }
+
+  String giveTextback(String selectedCat) {
+    if (selectedCat == "Bug") {
+      return "Gib eine möglichst genaue Beschreibung des Fehlers an, lade einen Screenshot oder Video mit hoch. Wir geben unser bestes jeden Bug so schnell wie möglich zu beheben.";
+    } else if (selectedCat == "Feedback") {
+      return "Was hast du uns zu sagen? Gerne her mit Kritik und Anmerkungen";
+    } else if (selectedCat == "Idee") {
+      return "Beschreibe möglichst genau was du dir vorstellst, wenn du dich mit uns austauschen möchtest gib auf jeden fall deine Kontaktadresse an!";
+    }
+    return "Tipp";
   }
 
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
@@ -266,10 +289,16 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   Widget _buildSendButton({@required String text, @required Function onTap}) {
-    return GestureDetector(
-      onTap: () => onTap(),
-      child: Container(
-        width: queryData.size.width * 0.21,
+    //return GestureDetector(
+    return FloatingActionButton.extended(
+      //onTap: () => onTap(),
+      onPressed: onTap,
+      label: Text(text),
+      icon: const Icon(Icons.forward_to_inbox),
+      backgroundColor: Colors.black,
+/*      child: Container(
+        //width: queryData.size.width * 0.21,
+        width: 20,
         height: 48,
         decoration: BoxDecoration(
             color: Colors.black, borderRadius: BorderRadius.circular(8)),
@@ -280,7 +309,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               textAlign: TextAlign.center,
               maxLines: 1),
         ),
-      ),
+      ),*/
     );
   }
 
@@ -382,6 +411,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
+                  FocusManager.instance.primaryFocus
+                      ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
                   Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
@@ -391,6 +422,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   void _sendFeedback() async {
+    _msgEmpty = false;
+    _catMissing = false;
     if (_selectedCat == null) {
       _catMissing = true;
     }
@@ -439,7 +472,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       if (response.statusCode >= 200 && response.statusCode <= 299) {
         //success - do nothing
       } else {
-        //print(response.body);
         throw Exception('FeedbackFailed');
       }
       _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
