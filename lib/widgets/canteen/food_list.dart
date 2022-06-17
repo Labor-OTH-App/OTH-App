@@ -6,6 +6,9 @@ import 'package:oth_app/blocs/canteen/canteen_state.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class FoodList extends StatefulWidget {
   final List<DateTime> selectableDates;
@@ -64,18 +67,18 @@ class _FoodListState extends State<FoodList> {
                 _buildFoodListWidgets(groupBy(food, (val) => val.category)),
           ));
     } else {
-      return const Center(child: Text("Mensaplan (noch) nicht verfügbar"));
+      return Center(child: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Mensaplan (noch) nicht verfügbar"): const Text("Mensaplan not (yet) available"));
     }
   }
 
   Widget _getErrorContent() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Center(
-        child: Text(
+        child: Provider.of<LanguagesService>(context).isGermanOn ? const Text(
           "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
           textAlign: TextAlign.center,
-        ),
+        ) : const Text("Ups! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise please try again later.", textAlign: TextAlign.center,),
       ),
     );
   }

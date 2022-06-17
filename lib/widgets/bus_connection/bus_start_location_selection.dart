@@ -5,6 +5,9 @@ import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/repositories/bus_connection_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class BusStartLocationSelection extends StatefulWidget {
   const BusStartLocationSelection({Key key}) : super(key: key);
@@ -31,8 +34,8 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
             return buildLoadedContent(
                 _busStartLocationRepository.getBusStartLocations());
           } else {
-            return const Text(
-                "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
+            return Provider.of<LanguagesService>(context).isGermanOn ? const Text(
+                "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.") : const Text("An error has occurred. Please try again later.");
           }
         } else {
           return LoadingIndicator(context).get();
@@ -57,7 +60,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                 child: Text(
                   _selectedBusStartLocation == null
                       ? ''
-                      : 'Von: ' + _selectedBusStartLocation.name,
+                      : Provider.of<LanguagesService>(context).isGermanOn ? 'Von: ' : 'From: ' + _selectedBusStartLocation.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
@@ -86,7 +89,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
   Widget createSelectedBusConnectionDialog(
       List<BusStartLocation> busStartLocations) {
     return AlertDialog(
-      title: const Text("Wähle deinen Standort"),
+      title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Wähle deinen Standort"): const Text("Choose your location"),
       content: SingleChildScrollView(
         child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.3,

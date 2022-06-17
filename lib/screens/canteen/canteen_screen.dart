@@ -6,6 +6,9 @@ import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/widgets/canteen/canteen_selection.dart';
 import 'package:oth_app/widgets/canteen/date_selection.dart';
 import 'package:oth_app/widgets/canteen/food_list.dart';
+import 'package:provider/provider.dart';
+
+import '../../services/languages_service.dart';
 
 class CanteenOverviewScreen extends StatefulWidget {
   static const routeName = "/canteen";
@@ -48,7 +51,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text("MENSAPLAN"),
+        title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("MENSAPLAN") : const Text("CANTEEN PLAN"),
         actions: <Widget>[_buildIngredientPopupMenu()],
       ),
       body: Column(

@@ -23,6 +23,9 @@ import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
+import 'package:provider/provider.dart';
+
+import '../services/languages_service.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
   final Widget electionButton;
@@ -525,7 +528,7 @@ class _RearrangeableFeaturePageviewState
         Feature.news_feed,
         () => _buildDraggableFeatureNavButton(
               "assets/icons/nav_menu/news.png",
-              "NEUIGKEITEN",
+          Provider.of<LanguagesService>(context).isGermanOn ? "NEUIGKEITEN" : "News",
               () => Navigator.pushNamed(context, RssFeedScreen.routeName),
               Feature.news_feed,
             ));
@@ -533,7 +536,7 @@ class _RearrangeableFeaturePageviewState
         Feature.timetable,
         () => _buildDraggableFeatureNavButton(
               "assets/icons/nav_menu/graduate_cap.png",
-              "STUNDENPLAN",
+          Provider.of<LanguagesService>(context).isGermanOn ? "STUNDENPLAN" : "Timetable",
               () => Navigator.pushNamed(context, TimetableScreen.routeName),
               Feature.timetable,
             ));
@@ -541,7 +544,7 @@ class _RearrangeableFeaturePageviewState
         Feature.calendar,
         () => _buildDraggableFeatureNavButton(
               "assets/icons/nav_menu/calendar.png",
-              "KALENDER",
+          Provider.of<LanguagesService>(context).isGermanOn ? "KALENDER" : "Calendar",
               () => Navigator.pushNamed(
                   context, CalendarOverviewScreen.routeName),
               Feature.calendar,
@@ -550,7 +553,7 @@ class _RearrangeableFeaturePageviewState
         Feature.roomfinder,
         () => _buildDraggableFeatureNavButton(
               "assets/icons/nav_menu/office_desk.png",
-              "LERNRAUMSUCHE",
+          Provider.of<LanguagesService>(context).isGermanOn ? "LERNRAUMSUCHE" : "Search learning space",
               () => Navigator.pushNamed(
                   context, RoomFinderOverviewScreen.routeName),
               Feature.roomfinder,
@@ -559,7 +562,7 @@ class _RearrangeableFeaturePageviewState
         Feature.canteen,
         () => _buildDraggableFeatureNavButton(
               "assets/icons/nav_menu/mensa.png",
-              "MENSAPLAN",
+          Provider.of<LanguagesService>(context).isGermanOn ? "MENSAPLAN" : "Canteen plan",
               () =>
                   Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
               Feature.canteen,
@@ -568,7 +571,7 @@ class _RearrangeableFeaturePageviewState
         Feature.job_market,
         () => _buildDraggableFeatureNavButton(
               "assets/icons/nav_menu/work_briefcase.png",
-              "JOBBÖRSE",
+          Provider.of<LanguagesService>(context).isGermanOn ? "JOBBÖRSE" : "Job market",
               () => Navigator.pushNamed(context, JobMarketScreen.routeName),
               Feature.job_market,
             ));
@@ -576,7 +579,7 @@ class _RearrangeableFeaturePageviewState
         Feature.busplans,
         () => _buildDraggableFeatureNavButton(
             "assets/icons/nav_menu/bus.png",
-            "FAHRPLÄNE",
+            Provider.of<LanguagesService>(context).isGermanOn ? "FAHRPLÄNE" : "Bus schedule",
             () => Navigator.pushNamed(
                 context, BusConnectionOverviewScreen.routeName),
             Feature.busplans));
@@ -584,14 +587,14 @@ class _RearrangeableFeaturePageviewState
         Feature.useful_links,
         () => _buildDraggableFeatureNavButton(
             "assets/icons/nav_menu/link.png",
-            "NÜTZLICHE LINKS",
+            Provider.of<LanguagesService>(context).isGermanOn ? "NÜTZLICHE LINKS" : "Useful links",
             () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
             Feature.useful_links));
     featureButtonMap.putIfAbsent(
         Feature.ur_walking,
         () => _buildDraggableFeatureNavButton(
             "assets/icons/nav_menu/walking.png",
-            "CAMPUS NAVIGATION",
+                Provider.of<LanguagesService>(context).isGermanOn ? "CAMPUS NAVIGATION": "Campus navigation",
             () => Navigator.pushNamed(context, WebviewScreen.routeName,
                 arguments: WebViewScreenArguments(
                     title: "Campus Navigation", url: APIConfig.UR_WALKING_URL)),
