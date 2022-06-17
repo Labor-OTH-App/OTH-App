@@ -50,6 +50,7 @@ import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
+import 'package:oth_app/screens/info/help_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 import 'package:oth_app/screens/pdf_from_data_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
@@ -236,6 +237,8 @@ class OthApp extends StatelessWidget {
                 const DsgvoStatementScreen(),
             AcknowledgementsScreen.routeName: (ctx) =>
                 const AcknowledgementsScreen(),
+            HelpScreen.routeName: (ctx) =>
+                const HelpScreen(),
             NotificationsScreen.routeName: (ctx) => const NotificationsScreen(),
             LanguagesScreen.routeName: (ctx) => const LanguagesScreen(),
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),

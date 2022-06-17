@@ -41,6 +41,12 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   }
 
   @override
+  void initState() {
+    BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(

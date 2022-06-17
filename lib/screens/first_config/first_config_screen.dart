@@ -60,7 +60,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
       var description = (Provider.of<LanguagesService>(context).isGermanOn ? "dies ist unsere OTH-App, von Studierenden für Studierende. "
           "Wir arbeiten kontinuierlich an weiteren Funktionen und Verbesserungen "
           "damit du deinen Studienalltag bestmöglichst meistern und genießen kannst. "
-          "Unser unendlicher Dank gilt außerdem allen EntwicklerInnen und UnterstützerInnen!\n\n"
+          "Unser unendlicher Dank gilt außerdem allen Entwickler:innen und Unterstützer:innen!\n\n"
           "Viel Spaß mit der App wünscht dir,\n"
           "deine Studierendenvertretung" :"this is our OTH app, by students for students. We are continuously working on further functions and improvements so that you can master and enjoy your everyday study life in the best possible way. We would also like to thank all developers and supporters!\nHave fun with the app,\nyour student council");
       _showAlertDialog(context, title, description);
