@@ -117,7 +117,6 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   // Android initialization settings of local notifications
   var initializationSettingsAndroid =
       const AndroidInitializationSettings('app_icon');
@@ -136,11 +135,11 @@ void main() async {
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
     selectNotificationSubject.add(payload);
+    await LanguagesStore.init();
   });
 
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -329,6 +328,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         selectNotificationSubject.stream.listen((String payload) async {
       goToScreenAfterNotification(payload);
     });
+    //WidgetsBinding.instance.addPostFrameCallback((_) => Provider.of<LanguagesService>(context, listen: false).loadLanguages());
   }
 
   /*

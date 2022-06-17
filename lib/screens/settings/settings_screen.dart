@@ -78,6 +78,7 @@ class SettingsScreen extends StatelessWidget {
                     boxColor,
                         () => Navigator.of(context)
                         .pushNamed(LanguagesScreen.routeName)),
+
               ],
             ),
           ),

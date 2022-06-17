@@ -8,7 +8,7 @@ class LanguagesSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languagesPorvider = Provider.of<LanguagesService>(context);
+    final languagesProvider = Provider.of<LanguagesService>(context);
 
 
     const Color backgroundColor = Colors.white70;
@@ -74,7 +74,7 @@ class LanguagesSwitcher extends StatelessWidget {
             child: AnimatedAlign(
               duration: const Duration(milliseconds: 200),
               curve: Curves.decelerate,
-              alignment: !languagesPorvider.isGermanOn
+              alignment: !languagesProvider.isGermanOn
                   ? Alignment.centerLeft
                   : Alignment.centerRight,
               child: Container(
@@ -88,7 +88,7 @@ class LanguagesSwitcher extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 child: Text(
-                  !languagesPorvider.isGermanOn ? values[0] : values[1],
+                  !languagesProvider.isGermanOn ? values[0] : values[1],
                   style: const TextStyle(
                     fontFamily: "Open Sans",
                     fontSize: 16,
