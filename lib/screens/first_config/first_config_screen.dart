@@ -9,9 +9,6 @@ import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/main.dart';
 
-import '../../services/languages_service.dart';
-import '../../widgets/languages_button.dart';
-
 class FirstConfigScreen extends StatefulWidget {
   static const routeName = "/first-config-screen";
 
@@ -56,13 +53,13 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 1), () {
-      var title = Provider.of<LanguagesService>(context).isGermanOn ? "Liebe Kommilitonin,\nLieber Kommilitone," : "Dear fellow student,";
-      var description = (Provider.of<LanguagesService>(context).isGermanOn ? "dies ist unsere OTH-App, von Studierenden für Studierende. "
+      var title = "Liebe Kommilitonin,\nLieber Kommilitone,";
+      var description = ("dies ist unsere OTH-App, von Studierenden für Studierende. "
           "Wir arbeiten kontinuierlich an weiteren Funktionen und Verbesserungen "
           "damit du deinen Studienalltag bestmöglichst meistern und genießen kannst. "
-          "Unser unendlicher Dank gilt außerdem allen Entwickler:innen und Unterstützer:innen!\n\n"
+          "Unser unendlicher Dank gilt außerdem allen EntwicklerInnen und UnterstützerInnen!\n\n"
           "Viel Spaß mit der App wünscht dir,\n"
-          "deine Studierendenvertretung" :"this is our OTH app, by students for students. We are continuously working on further functions and improvements so that you can master and enjoy your everyday study life in the best possible way. We would also like to thank all developers and supporters!\nHave fun with the app,\nyour student council");
+          "deine Studierendenvertretung");
       _showAlertDialog(context, title, description);
     });
   }
@@ -79,8 +76,6 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                 height: 250, width: 250, semanticLabel: "OTH Logo"),
             FacultySelection(
                 newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
-            const SizedBox(height: 45),
-            const LanguagesSwitcher(),
             const SizedBox(height: 45),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(
@@ -106,8 +101,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                       tooltip: "Weiter",
                       onPressed: () async {
                         if (_newFaculty == null) {
-                          var title = Provider.of<LanguagesService>(context).isGermanOn ? "Fehler" : "Error";
-                          var description = Provider.of<LanguagesService>(context).isGermanOn ? "Bitte wähle eine Fakultät!" : "Please select a faculty!";
+                          var title = "Fehler";
+                          var description = "Bitte wähle eine Fakultät!";
                           _showAlertDialog(context, title, description);
                         } else {
                           await config.storeConfigData(_newFaculty);
