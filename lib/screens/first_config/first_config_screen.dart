@@ -80,8 +80,6 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
             FacultySelection(
                 newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
             const SizedBox(height: 45),
-            const LanguagesSwitcher(),
-            const SizedBox(height: 45),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(
                 mainAxisAlignment: MainAxisAlignment.center,

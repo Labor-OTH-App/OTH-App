@@ -170,7 +170,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 child: Text(
                   _loc.job_market_search_search.toUpperCase(),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 20,
                       color: Colors.white,
                       fontWeight: FontWeight.normal),
@@ -313,7 +313,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                       style: const TextStyle(
                                           fontSize: FONT_SIZE_FILTER,
                                           color: Colors.white)),
-                                  const Padding(
+                                  Padding(
                                     padding: EdgeInsets.only(left: 6.0),
                                     child: ImageIcon(
                                         AssetImage(
