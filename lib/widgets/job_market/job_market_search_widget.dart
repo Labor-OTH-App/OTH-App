@@ -13,8 +13,6 @@ import 'package:oth_app/widgets/multiselect_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../services/languages_service.dart';
-
 class JobMarketSearchWidget extends StatefulWidget {
   final JobFilterOptions filterOptions;
   final JobFilter selectedFilter;
@@ -166,11 +164,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   });
                 },
               ),
-               Expanded(
+              const Expanded(
                 child: Text(
-                  Provider.of<LanguagesService>(context).isGermanOn ? "SUCHE" : "SEARCH",
+                  "SUCHE",
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 20,
                       color: Colors.white,
                       fontWeight: FontWeight.normal),
@@ -229,7 +227,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8.0),
                         child: _textFieldWidget(
-                            Provider.of<LanguagesService>(context).isGermanOn ? "Stichwort/Jobtitel": "Keyword/Job title", _jobTitleController),
+                            "Stichwort/Jobtitel", _jobTitleController),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8.0),
@@ -305,12 +303,12 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                               //color: Colors.black,
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(Provider.of<LanguagesService>(context).isGermanOn ?"FINDEN" : "FIND",
-                                      style:const TextStyle(
+                                children: const [
+                                  Text("FINDEN",
+                                      style: TextStyle(
                                           fontSize: FONT_SIZE_FILTER,
                                           color: Colors.white)),
-                                  const Padding(
+                                  Padding(
                                     padding: EdgeInsets.only(left: 6.0),
                                     child: ImageIcon(
                                         AssetImage(
@@ -424,9 +422,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   padding: const EdgeInsets.only(left: 8.0),
                   child: selectedFilter.country == null ||
                           selectedFilter.country.isEmpty
-                      ? Text(
-                    Provider.of<LanguagesService>(context).isGermanOn ? "Land" : "Country",
-                          style: const TextStyle(
+                      ? const Text(
+                          "Land",
+                          style: TextStyle(
                             color: Colors.black54,
                             fontSize: FONT_SIZE_FILTER,
                           ),
@@ -488,9 +486,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     selectedFilter.faculty = value;
                   });
                 },
-                hint:  Text(
-                  Provider.of<LanguagesService>(context).isGermanOn ? "Fakultät" : "Faculty",
-                  style: const TextStyle(
+                hint: const Text(
+                  "Fakultät",
+                  style: TextStyle(
                     fontSize: FONT_SIZE_FILTER,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -569,9 +567,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 color: Colors.black),
                             overflow: TextOverflow.ellipsis,
                           )
-                        :  Text(
-                      Provider.of<LanguagesService>(context).isGermanOn ? "Branche" : "Branch",
-                            style: const TextStyle(
+                        : const Text(
+                            "Branche",
+                            style: TextStyle(
                               color: Colors.black54,
                               fontSize: FONT_SIZE_FILTER,
                             ),
@@ -637,9 +635,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             ),
                             overflow: TextOverflow.ellipsis,
                           )
-                        : Text(
-                      Provider.of<LanguagesService>(context).isGermanOn ?  "Anstellungsart" : "Type of employment",
-                            style: const TextStyle(
+                        : const Text(
+                            "Anstellungsart",
+                            style: TextStyle(
                               color: Colors.black54,
                               fontSize: FONT_SIZE_FILTER,
                             ),

@@ -3,8 +3,6 @@ import 'package:oth_app/providers/config.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../services/languages_service.dart';
-
 class UsefulLinksScreen extends StatelessWidget {
   static const routeName = "/useful-links-screen";
   static const Map<String, String> linksToModuleHandBooks = {
@@ -34,20 +32,20 @@ class UsefulLinksScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Nützliche Links") : const Text("Useful links"),
+        title: const Text("Nützliche Links"),
       ),
       body: ListView(
         children: [
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Akademisches Auslandsamt' : 'International Office',
+              'Akademisches Auslandsamt',
               'https://www.oth-regensburg.de/international.html',
               Icons.local_airport_sharp),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Allgemeine Studienberatung' : 'General study counseling',
+              'Allgemeine Studienberatung',
               'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung.html',
               Icons.question_answer_outlined),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Allgemeine Umfragen an Studierende' : 'General surveys to students',
+              'Allgemeine Umfragen an Studierende',
               'https://elearning.uni-regensburg.de/enrol/index.php?id=32438',
               Icons.poll_outlined),
           buildListTile(
@@ -55,27 +53,27 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://his.othr.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
               Icons.school),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Beratung bei sexueller Belästigung und Diskriminierung' : 'Sexual harassment and discrimination counseling',
+              'Beratung bei sexueller Belästigung und Diskriminierung',
               'https://www.oth-regensburg.de/studium/service-und-beratung/gender-und-diversity/sexuelle-belaestigung-und-diskriminierung.html#panel-19429-0',
               Icons.group_outlined),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Bibliothek' : 'Library',
+              'Bibliothek',
               'https://www.oth-regensburg.de/hochschule/einrichtungen/hochschulbibliothek.html',
               Icons.library_books),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Bibliothek Katalog' : 'Library catalog',
+              'Bibliothek Katalog',
               'https://www.regensburger-katalog.de/TouchPoint/start.do?Language=de&View=ubr&Branch=0',
               Icons.menu_book),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Ersti Guide' : 'First semester Guid',
+              'Ersti Guide',
               'https://www.oth-regensburg.de/fileadmin/user_upload/Studienf___hrer_Regensburg_WS_2019.pdf',
               Icons.info_outline),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Familienbüro' : 'Family Office',
+              'Familienbüro',
               'https://www.oth-regensburg.de/studium/service-und-beratung/familienbuero.html',
               Icons.family_restroom),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Gesunde Hochschule' : 'Healthy university',
+              'Gesunde Hochschule',
               'https://www.oth-regensburg.de/en/our-university/organisation/verwaltung/gesunde-hochschule/gesund-studieren.html#c3509',
               Icons.local_hospital),
           buildListTile(
@@ -83,11 +81,11 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://elearning.uni-regensburg.de/course/index.php?categoryid=892',
               Icons.view_list),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Hochschulführer für Studierende mit Behinderung/psychischer und chronischer Erkrankung' : 'University Guide for Students with Disabilities/Mental and Chronic Illness.',
+              'Hochschulführer für Studierende mit Behinderung/psychischer und chronischer Erkrankung',
               'https://www.oth-regensburg.de/fileadmin/media/studium/service_und_beratung/chancengleichheit/pdf/2020_10_HS-Fuehrer_Handicap_Langfassung.pdf',
               Icons.accessible),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Informationen und Hilfe für pflegende Angehörige' : 'Information and help for family caregivers',
+              'Informationen und Hilfe für pflegende Angehörige',
               'https://www.oth-regensburg.de/de/studium/service-und-beratung/familienbuero/pflegende-angehoerige.html#panel-57034-3',
               Icons.medical_services),
           buildListTileForModuleHandBooks(context),
@@ -98,26 +96,25 @@ class UsefulLinksScreen extends StatelessWidget {
           buildListTile(
               'OTH Shop', 'https://oth-shop.de/', Icons.shopping_cart_sharp),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Prüfungsanmeldung - Noten (QIS)': 'Exam registration - Grades (QIS)',
+              'Prüfungsanmeldung - Noten (QIS)',
               'https://qis.oth-regensburg.de/qisserver/rds?state=user&type=0&topitem=&breadCrumbSource=&topitem=functions',
               Icons.verified_rounded),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Prüfungsplan': 'Examination schedule',
+              'Prüfungsplan',
               'https://java.fh-regensburg.de/ptp/index.xhtml',
               Icons.today_rounded),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Psychosoziale Beratung': 'Psychosocial counseling',
+              'Psychosoziale Beratung',
               'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung/psychosoziale-beratung.html',
               Icons.group_outlined),
           buildListTile(
               'Software - Office - Windows',
               'https://www.oth-regensburg.de/rechenzentrum/services-und-support/software/software-fuer-studierende.html',
               Icons.settings_system_daydream_sharp),
-          buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Studierendenvertretung (Stuv)': 'Student Council (Stuv)',
+          buildListTile('Studierendenvertretung (Stuv)',
               'https://stuv.othr.de/', Icons.group_rounded),
           buildListTile(
-              Provider.of<LanguagesService>(context).isGermanOn ? 'Stundenplan (Web Untis)' : 'Timetable (Web Untis',
+              'Stundenplan (Web Untis)',
               'https://kephiso.webuntis.com/WebUntis/?school=OTH-Regensburg#/basic/login',
               Icons.schedule),
           buildListTile(

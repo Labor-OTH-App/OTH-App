@@ -1,15 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:in_app_review/in_app_review.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
-import 'package:oth_app/screens/info/help_screen.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-
-import 'package:provider/provider.dart';
-
-import '../../services/languages_service.dart';
+import 'package:package_info/package_info.dart';
 
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
@@ -50,7 +44,7 @@ class InfoScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Informationen") : const Text("Information"),
+        title: const Text("Infos"),
       ),
       body: Center(
         child: SizedBox(
@@ -72,7 +66,7 @@ class InfoScreen extends StatelessWidget {
                 height: 10,
               ),
               _buildInfosEntry(
-                  Provider.of<LanguagesService>(context).isGermanOn ?"Datenschutzerklärung" : "Privacy policy",
+                  "Datenschutzerklärung",
                   textColor,
                   boxColor,
                   () => Navigator.of(context)
@@ -81,28 +75,17 @@ class InfoScreen extends StatelessWidget {
                 height: 10,
               ),
               _buildInfosEntry(
-                  Provider.of<LanguagesService>(context).isGermanOn ? "Danksagungen" : "Acknowledgements",
+                  "Danksagungen",
                   textColor,
                   boxColor,
                   () => Navigator.of(context)
                       .pushNamed(AcknowledgementsScreen.routeName)),
-              _buildInfosEntry(
-                  "Hilfe",
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(HelpScreen.routeName)),
               //SizedBox(height: 10,),
               const Divider(
                   color: Colors.black54,
                   thickness: 4,
                   indent: 20,
                   endIndent: 20),
-              _buildInfosEntry(
-                  "App bewerten",
-                  textColor,
-                  boxColor,
-                      () => showRatingDialogOrRedirect()),
               _buildInfosEntry(
                   "Feedback geben",
                   textColor,
@@ -138,24 +121,4 @@ class InfoScreen extends StatelessWidget {
       ),
     );
   }
-
-  /// Shows an iOS / Android system dialog where you can directly rate the app
-  /// in the App Store / Google Play or redirects to the page if not available
-  /// NOTE: - The dialog only appears in RELEASE MODE
-  ///       - On Android the dialog only appears if the time limit has not been
-  ///         exceeded
-  ///         (See Quotas:
-  ///         https://developer.android.com/guide/playcore/in-app-review )
-  void showRatingDialogOrRedirect() async {
-    InAppReview _inAppReview = InAppReview.instance;
-
-    if (await _inAppReview.isAvailable()) {
-      _inAppReview.requestReview();
-    } else {
-      _inAppReview.openStoreListing(
-        appStoreId: '1524480890',
-      );
-    }
-  }
-
 }

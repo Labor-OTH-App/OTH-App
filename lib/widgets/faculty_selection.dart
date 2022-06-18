@@ -3,7 +3,6 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/config.dart';
-import '../services/languages_service.dart';
 
 class FacultySelection extends StatelessWidget {
   final String newFaculty;
@@ -44,8 +43,8 @@ class FacultySelection extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: DropdownButton<String>(
                         isExpanded: true,
-                        hint:  Text(
-                          Provider.of<LanguagesService>(context).isGermanOn ?"FAKULTÄTEN": "FACULTIES",
+                        hint: const Text(
+                          "FAKULTÄTEN",
                         ),
                         items: config.faculties.map((faculty) {
                           return DropdownMenuItem<String>(

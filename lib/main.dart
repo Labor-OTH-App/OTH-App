@@ -50,7 +50,6 @@ import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
-import 'package:oth_app/screens/info/help_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 import 'package:oth_app/screens/pdf_from_data_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
@@ -58,14 +57,12 @@ import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
-import 'package:oth_app/screens/settings/languages_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
-import 'package:oth_app/services/languages_service.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
@@ -118,6 +115,7 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   // Android initialization settings of local notifications
   var initializationSettingsAndroid =
       const AndroidInitializationSettings('app_icon');
@@ -136,11 +134,11 @@ void main() async {
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
     selectNotificationSubject.add(payload);
-    await LanguagesStore.init();
   });
 
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   // restrict the app orientation to portrait
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -158,8 +156,6 @@ class OthApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => Config(),
         ),
-        ChangeNotifierProvider(create: (_) => LanguagesService()),
-
         BlocProvider<DataBloc>(create: (context) => DataBloc()),
         BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
@@ -237,10 +233,7 @@ class OthApp extends StatelessWidget {
                 const DsgvoStatementScreen(),
             AcknowledgementsScreen.routeName: (ctx) =>
                 const AcknowledgementsScreen(),
-            HelpScreen.routeName: (ctx) =>
-                const HelpScreen(),
             NotificationsScreen.routeName: (ctx) => const NotificationsScreen(),
-            LanguagesScreen.routeName: (ctx) => const LanguagesScreen(),
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
@@ -331,7 +324,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         selectNotificationSubject.stream.listen((String payload) async {
       goToScreenAfterNotification(payload);
     });
-    //WidgetsBinding.instance.addPostFrameCallback((_) => Provider.of<LanguagesService>(context, listen: false).loadLanguages());
   }
 
   /*
@@ -412,7 +404,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   " - " +
                   formatter.format(electionInfo.electionEnd);
               // get year for heading
-              String heading = Provider.of<LanguagesService>(context).isGermanOn ? "Hochschulwahlen ": "University Elections "  +
+              String heading = "Hochschulwahlen " +
                   DateFormat("yyyy").format(electionInfo.electionStart);
 
               // scaling

@@ -9,10 +9,7 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../services/languages_service.dart';
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
@@ -64,7 +61,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("NEUIGKEITEN") : const Text("NEWS"),
+        title: const Text("NEUIGKEITEN"),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -119,14 +116,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-           Padding(
-            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Center(
-              child: Provider.of<LanguagesService>(context).isGermanOn ? const Text(
+              child: Text(
                 'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                textAlign: TextAlign.center,
-              ) : const Text(
-                'Ups! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise please try again later.',
                 textAlign: TextAlign.center,
               ),
             ),
