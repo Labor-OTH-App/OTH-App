@@ -1,2 +1,1 @@
 -keep class com.dexterous.** { *; }
--keep class com.builttoroam.devicecalendar.** { *; }
