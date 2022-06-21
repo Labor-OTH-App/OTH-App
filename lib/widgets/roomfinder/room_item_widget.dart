@@ -11,11 +11,8 @@ class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
   final Room room;
   final String planUrl;
-  final int floor;
 
-  // todo: remove floor
-  const RoomItemWidget(
-      {Key key, this.room, this.equipments, this.planUrl, this.floor = 0})
+  const RoomItemWidget({Key key, this.room, this.equipments, this.planUrl})
       : super(key: key);
 
   @override
@@ -33,15 +30,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     queryData = MediaQuery.of(context);
     double latitude = widget.room.latitude;
     double longitude = widget.room.longitude;
-    int floor = widget.floor;
     double score = 0;
-
-    // todo: remove debug hack
-    LocationState locationState = BlocProvider.of<LocationBloc>(context).state;
-    if (locationState is LocationLoaded) {
-      score = widget.room.getDistanceScoreToRoom(
-          locationState.latitude, locationState.longitude, floor);
-    }
 
     return Stack(
       children: <Widget>[
