@@ -41,7 +41,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
 
-  // todo: init campus here?
   final Campus _campus = Campus();
 
   @override
