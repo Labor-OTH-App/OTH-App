@@ -4,7 +4,6 @@ import 'package:oth_app/blocs/location/location_bloc.dart';
 import 'package:oth_app/blocs/location/location_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
-import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
