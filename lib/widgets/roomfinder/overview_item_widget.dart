@@ -118,7 +118,7 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             building == null
-                                ? 'nahestgelegene Räume'
+                                ? 'nahestgelegende Räume'
                                 : building.letter + ' ${loc.overview_item_house}',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
