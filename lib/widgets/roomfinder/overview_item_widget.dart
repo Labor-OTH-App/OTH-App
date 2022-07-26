@@ -34,7 +34,7 @@ class OverviewItemWidget extends StatelessWidget {
     StringBuffer textToDisplay = StringBuffer();
 
     building == null
-        ? textToDisplay.write('näheste')
+        ? textToDisplay.write('nahestgelegene')
         : textToDisplay.write(building.rooms.length.toString());
 
     textToDisplay.write(' freie Räume');
@@ -111,7 +111,7 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             building == null
-                                ? 'näheste Räume'
+                                ? 'nahestgelegene Räume'
                                 : building.letter + " Gebäude",
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
