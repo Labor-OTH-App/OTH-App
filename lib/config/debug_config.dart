@@ -5,7 +5,7 @@ class DebugConfig {
   /// even when there are no elections at the moment.
   /// Note: The Hochschulwahl button in the main menu is only displayed if the
   /// backend provides data for it
-  static const bool _ACTIVATE_ELECTION_SCREEN = true;  // Change to (de)activate
+  static const bool _ACTIVATE_ELECTION_SCREEN = false;  // Change to (de)activate
 
 
   /// Returns true if app is not is release mode and election screen is activated in DebugConfig
