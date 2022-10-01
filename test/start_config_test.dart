@@ -1,4 +1,4 @@
-//import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart';
 //import 'package:oth_app/providers/config.dart';
 
 /// Removed until server works again
@@ -24,4 +24,9 @@ void main() {
   //
   //   expect(config.faculties, faculties);
   // });
+
+  /// Simple flutter test function
+  test("addition should match value", () {
+    expect(1 + 1, 2);
+  });
 }
