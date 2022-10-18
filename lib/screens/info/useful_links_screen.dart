@@ -141,7 +141,8 @@ class UsefulLinksScreen extends StatelessWidget {
           size: 35.0,
         ),
         title: Text(name),
-        onTap: () => launchUrlString(link, mode: LaunchMode.externalApplication));
+        onTap: () =>
+            launchUrlString(link, mode: LaunchMode.externalApplication));
   }
 
   Widget buildListTileForModuleHandBooks(BuildContext context) {
