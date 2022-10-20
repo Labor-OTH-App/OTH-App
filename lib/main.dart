@@ -186,10 +186,10 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
+        BlocProvider<FeatureButtonOrderBloc>(
+            create: (context) => FeatureButtonOrderBloc()),
         BlocProvider<PushNotificationBloc>(
             create: (_) => PushNotificationBloc()),
-        BlocProvider<FeatureButtonOrderBloc>(
-            create: (context) => FeatureButtonOrderBloc())
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
