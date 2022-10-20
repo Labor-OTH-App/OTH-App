@@ -158,6 +158,7 @@ class OthApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => Config(),
         ),
+        ChangeNotifierProvider(create: (_) => LanguagesService()),
         BlocProvider<DataBloc>(create: (context) => DataBloc()),
         BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
@@ -174,10 +175,10 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
+        BlocProvider<FeatureButtonOrderBloc>(
+            create: (context) => FeatureButtonOrderBloc()),
         BlocProvider<PushNotificationBloc>(
             create: (_) => PushNotificationBloc()),
-        BlocProvider<FeatureButtonOrderBloc>(
-            create: (context) => FeatureButtonOrderBloc())
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
@@ -239,6 +240,7 @@ class OthApp extends StatelessWidget {
                 const DsgvoStatementScreen(),
             AcknowledgementsScreen.routeName: (ctx) =>
                 const AcknowledgementsScreen(),
+            HelpScreen.routeName: (ctx) => const HelpScreen(),
             NotificationsScreen.routeName: (ctx) => const NotificationsScreen(),
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
