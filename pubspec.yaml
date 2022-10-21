@@ -141,6 +141,7 @@ flutter:
     - assets/icons/job_market/pdf.png
     - assets/fonts/
     - assets/icons/election/dropping-vote-in-box.png
+    - assets/icons/mensa_extra/
     - assets/ca/
 
   fonts:
