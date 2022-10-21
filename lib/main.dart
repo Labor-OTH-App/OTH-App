@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
@@ -117,6 +118,12 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Trust OTH-API with public certificate
+  ByteData data =
+      await PlatformAssetBundle().load('assets/ca/oth_app_server.crt');
+  SecurityContext.defaultContext
+      .setTrustedCertificatesBytes(data.buffer.asUint8List());
 
   // Android initialization settings of local notifications
   var initializationSettingsAndroid =
@@ -411,8 +418,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   " - " +
                   formatter.format(electionInfo.electionEnd);
               // get year for heading
-              String heading = "Hochschulwahlen " +
-                  DateFormat("yyyy").format(electionInfo.electionStart);
+              String heading = Provider.of<LanguagesService>(context).isGermanOn
+                  ? "Hochschulwahlen "
+                  : "University Elections " +
+                      DateFormat("yyyy").format(electionInfo.electionStart);
 
               // scaling
               double maxHeight = MediaQuery.of(context).size.height / 8;
