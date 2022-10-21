@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
@@ -117,6 +118,13 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Trust OTH-API with public certificate
+  ByteData data =
+      await PlatformAssetBundle().load('assets/ca/oth_app_server.crt');
+  SecurityContext.defaultContext
+      .setTrustedCertificatesBytes(data.buffer.asUint8List());
+
   // Android initialization settings of local notifications
   var initializationSettingsAndroid =
       const AndroidInitializationSettings('app_icon');
@@ -158,7 +166,6 @@ class OthApp extends StatelessWidget {
           create: (_) => Config(),
         ),
         ChangeNotifierProvider(create: (_) => LanguagesService()),
-
         BlocProvider<DataBloc>(create: (context) => DataBloc()),
         BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
@@ -173,8 +180,10 @@ class OthApp extends StatelessWidget {
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
-        BlocProvider<FeatureButtonOrderBloc>(create: (context) => FeatureButtonOrderBloc()),
-        BlocProvider<PushNotificationBloc>(create: (_) => PushNotificationBloc()),
+        BlocProvider<FeatureButtonOrderBloc>(
+            create: (context) => FeatureButtonOrderBloc()),
+        BlocProvider<PushNotificationBloc>(
+            create: (_) => PushNotificationBloc()),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
@@ -236,15 +245,13 @@ class OthApp extends StatelessWidget {
                 const DsgvoStatementScreen(),
             AcknowledgementsScreen.routeName: (ctx) =>
                 const AcknowledgementsScreen(),
-            HelpScreen.routeName: (ctx) =>
-                const HelpScreen(),
+            HelpScreen.routeName: (ctx) => const HelpScreen(),
             NotificationsScreen.routeName: (ctx) => const NotificationsScreen(),
             LanguagesScreen.routeName: (ctx) => const LanguagesScreen(),
             FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
             SettingsScreen.routeName: (ctx) => const SettingsScreen(),
             RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
-            WebviewScreen.routeName: (ctx) =>
-                const WebviewScreen(),
+            WebviewScreen.routeName: (ctx) => const WebviewScreen(),
             RoomFinderOverviewScreen.routeName: (ctx) =>
                 const RoomFinderOverviewScreen(),
             RoomFinderDetailRoomsScreen.routeName: (ctx) =>
@@ -253,10 +260,8 @@ class OthApp extends StatelessWidget {
             JobMarketFavoritesScreen.routeName: (ctx) =>
                 const JobMarketFavoritesScreen(),
             JobItemDetailScreen.routeName: (ctx) => const JobItemDetailScreen(),
-            PdfFromUrlScreen.routeName: (ctx) =>
-                const PdfFromUrlScreen(),
-            PdfFromDataScreen.routeName: (ctx) =>
-                const PdfFromDataScreen(),
+            PdfFromUrlScreen.routeName: (ctx) => const PdfFromUrlScreen(),
+            PdfFromDataScreen.routeName: (ctx) => const PdfFromDataScreen(),
             TimetableScreen.routeName: (ctx) => const TimetableScreen(),
             SubjectsOverviewScreen.routeName: (ctx) =>
                 const SubjectsOverviewScreen(),
@@ -411,8 +416,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   " - " +
                   formatter.format(electionInfo.electionEnd);
               // get year for heading
-              String heading = Provider.of<LanguagesService>(context).isGermanOn ? "Hochschulwahlen ": "University Elections "  +
-                  DateFormat("yyyy").format(electionInfo.electionStart);
+              String heading = Provider.of<LanguagesService>(context).isGermanOn
+                  ? "Hochschulwahlen "
+                  : "University Elections " +
+                      DateFormat("yyyy").format(electionInfo.electionStart);
 
               // scaling
               double maxHeight = MediaQuery.of(context).size.height / 8;

@@ -136,7 +136,7 @@ flutter:
     - assets/fonts/
     - assets/icons/election/dropping-vote-in-box.png
     - assets/icons/mensa_extra/
-
+    - assets/ca/
 
   fonts:
     - family: ABeeZee
