@@ -32,6 +32,16 @@ class DefaultFirebaseOptions {
           'DefaultFirebaseOptions have not been configured for macos - '
           'you can reconfigure this by running the FlutterFire CLI again.',
         );
+      case TargetPlatform.windows:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      case TargetPlatform.linux:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for linux - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       default:
         throw UnsupportedError(
           'DefaultFirebaseOptions are not supported for this platform.',
@@ -53,8 +63,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '86406972121',
     projectId: 'oth-app',
     storageBucket: 'oth-app.appspot.com',
-    iosClientId:
-        '86406972121-d8u8abm1ncv0d3qj5i04fl79lbkof70k.apps.googleusercontent.com',
+    iosClientId: '86406972121-d8u8abm1ncv0d3qj5i04fl79lbkof70k.apps.googleusercontent.com',
     iosBundleId: 'de.oth-regensburg.oth-app',
   );
 }

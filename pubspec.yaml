@@ -63,8 +63,9 @@ dependencies:
   timezone: ^0.8.0 # Used by device_calendar
   photo_view: ^0.13.0
   share_plus: ^4.0.3
-  firebase_messaging: ^11.2.11
-  firebase_core: ^1.14.0
+  firebase_core: ^2.0.0
+  firebase_messaging: ^14.0.1
+  firebase_in_app_messaging: ^0.7.0+1
   logger: ^1.1.0
   cached_network_image: ^3.2.0
   in_app_review: ^2.0.4
@@ -136,7 +137,7 @@ flutter:
     - assets/fonts/
     - assets/icons/election/dropping-vote-in-box.png
     - assets/icons/mensa_extra/
-
+    - assets/ca/
 
   fonts:
     - family: ABeeZee
