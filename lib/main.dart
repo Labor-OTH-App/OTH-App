@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
@@ -117,6 +118,13 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Trust OTH-API with public certificate
+  ByteData data =
+      await PlatformAssetBundle().load('assets/ca/oth_app_server.crt');
+  SecurityContext.defaultContext
+      .setTrustedCertificatesBytes(data.buffer.asUint8List());
+
   // Android initialization settings of local notifications
   var initializationSettingsAndroid =
       const AndroidInitializationSettings('app_icon');
