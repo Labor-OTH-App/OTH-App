@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
@@ -71,6 +70,7 @@ import 'package:provider/provider.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'blocs/bus_connection/bus_connection_bloc.dart';
 import 'helpers/colors_helper.dart';
@@ -207,11 +207,9 @@ class OthApp extends StatelessWidget {
             focusColor: ColorsHelper.FOCUS_COLOR,
             fontFamily: 'ABeeZee',
           ),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: const HomeScreen(),
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          supportedLocales: const [
-            Locale('de', 'DE'),
-          ],
           onGenerateRoute: (settings) {
             final arguments = settings.arguments;
             switch (settings.name) {

@@ -8,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FeedbackScreen extends StatefulWidget {
   static const routeName = "/feedback-screen";
@@ -21,6 +22,7 @@ class FeedbackScreen extends StatefulWidget {
 }
 
 class _FeedbackScreenState extends State<FeedbackScreen> {
+  AppLocalizations _loc;
   MediaQueryData queryData;
 
   final _contactAddressController = TextEditingController();
@@ -45,10 +47,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     queryData = MediaQuery.of(context);
     return Scaffold(
         appBar: AppBar(
-          title: const Text("Feedback"),
+          title: Text(_loc.feedback_title),
         ),
         body: SizedBox(
             height: 370,
@@ -68,14 +72,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
-                          child: _textFieldWidget("Kontaktadresse (optional)",
+                          child: _textFieldWidget(
+                              _loc.feedback_input_contact_mail,
                               _contactAddressController),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
                           child: _largeTextFieldWidget(
-                              "Gib hier deine Nachricht ein...",
-                              _messageController),
+                              _loc.feedback_input_message, _messageController),
                         ),
                         Padding(
                             padding: const EdgeInsets.only(top: 6.0),
@@ -103,7 +107,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                           color: Colors.black54))),
                               const Spacer(),
                               _buildSendButton(
-                                  text: "Senden", onTap: _sendFeedback),
+                                  text: _loc.feedback_btn_send,
+                                  onTap: _sendFeedback),
                             ]))
                       ]),
                     )))));
@@ -111,38 +116,59 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Widget _categoryDropDownButton() {
     return Container(
-      height: 48,
-      width: queryData.size.width,
-      decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.all(Radius.circular(8))),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-        child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-          value: _selectedCat,
-          hint: Text(
-            "Bereich",
-            style: TextStyle(
-              fontSize: 15.0,
-              color: _catMissing ? Colors.red : Colors.grey,
-            ),
-            overflow: TextOverflow.ellipsis,
+        //height: 48,
+        width: queryData.size.width,
+        decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(8))),
+        child: Column(children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+            child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+              value: _selectedCat,
+              hint: Text(
+                _loc.feedback_dropdown_area,
+                style: TextStyle(
+                  fontSize: 15.0,
+                  color: _catMissing ? Colors.red : Colors.grey,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+              onChanged: (String newCat) {
+                setState(() => _selectedCat = newCat);
+              },
+              items: categoryTypes.map((String value) {
+                return DropdownMenuItem<String>(
+                  value: value,
+                  child: Text(value,
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold)),
+                );
+              }).toList(),
+            )),
           ),
-          onChanged: (String newCat) {
-            setState(() {
-              _selectedCat = newCat;
-            });
-          },
-          items: categoryTypes.map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value),
-            );
-          }).toList(),
-        )),
-      ),
-    );
+          Padding(
+            padding:
+                const EdgeInsets.only(left: 8.0, right: 8.0, top: 8, bottom: 8),
+            child: Text(
+                //_selectedCat.toString(),
+                giveTextback(_selectedCat),
+                style: const TextStyle(fontSize: 12)),
+          )
+        ]));
+  }
+
+  String giveTextback(String selectedCat) {
+    if (selectedCat == "Bug") {
+      return _loc.feedback_form_hint_type_bug;
+    } else if (selectedCat == "Feedback") {
+      return _loc.feedback_form_hint_type_feedback;
+    } else if (selectedCat == "Idee") {
+      return _loc.feedback_form_hint_type_idea;
+    }
+
+    return "Tipp";
   }
 
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
@@ -238,12 +264,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         builder: (BuildContext context) {
           if (selectedImages.length <= iImg) {
             return AlertDialog(
-                title: const Text("Hier noch kein Bild hochgeladen!"),
+                title: Text(_loc.feedback_alert_show_image_title),
                 //content: Text(message),
                 actions: <Widget>[
                   TextButton(
                     child: Text(
-                      'Ok',
+                      _loc.feedback_dialog_show_image_maximum_action_ok,
                       style: TextStyle(color: Theme.of(context).primaryColor),
                     ),
                     onPressed: () {
@@ -301,7 +327,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: const Text("Maximale Anzahl an Bilder bereits erreicht!"),
+            title: Text(_loc.feedback_dialog_show_image_maximum_title),
             //content: Text(message),
             actions: <Widget>[
               TextButton(
@@ -324,12 +350,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         builder: (BuildContext context) {
           if (selectedImages.length <= iImg) {
             return AlertDialog(
-                title: const Text("Hier noch kein Bild hochgeladen!"),
+                title:
+                    Text(_loc.feedback_dialog_show_image_delete_title_no_image),
                 //content: Text(message),
                 actions: <Widget>[
                   TextButton(
                     child: Text(
-                      'Ok',
+                      _loc.feedback_dialog_show_image_delete_action_ok,
                       style: TextStyle(color: Theme.of(context).primaryColor),
                     ),
                     onPressed: () {
@@ -339,12 +366,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 ]);
           } else {
             return AlertDialog(
-              title: const Text("Dieses Bild wirklich löschen?"),
+              title: Text(_loc.feedback_dialog_show_image_delete_title),
               //content: Text(message),
               actions: <Widget>[
                 TextButton(
                   child: Text(
-                    'Ok',
+                    _loc.feedback_dialog_show_image_delete_action_ok,
                     style: TextStyle(color: Theme.of(context).primaryColor),
                   ),
                   onPressed: () {
@@ -355,7 +382,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 ),
                 TextButton(
                   child: Text(
-                    'Cancel',
+                    _loc.feedback_dialog_show_image_delete_action_cancel,
                     style: TextStyle(color: Theme.of(context).primaryColor),
                   ),
                   onPressed: () {
@@ -378,7 +405,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             actions: <Widget>[
               TextButton(
                 child: Text(
-                  'Ok',
+                  _loc.feedback_dialog_sending_response_ok,
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
@@ -442,7 +469,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         //print(response.body);
         throw Exception('FeedbackFailed');
       }
-      _showSendingResponseDialog(context, "Feedback erfolgreich gesendet!");
+      _showSendingResponseDialog(
+          context, _loc.feedback_dialog_sending_response_success);
       //reset screen
       selectedImages.clear();
       _catMissing = false;
@@ -452,8 +480,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       _messageController.clear();
       setState(() {});
     } catch (error, stacktrace) {
-      _showSendingResponseDialog(context,
-          "Fehler beim Senden des Feedbacks! Bitte später noch einmal versuchen.");
+      _showSendingResponseDialog(
+          context, _loc.feedback_dialog_sending_response_error);
       AppLogger.e("Error while sending feedback.", error, stacktrace);
       return Future.error(error);
     }

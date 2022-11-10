@@ -3,7 +3,9 @@ import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
-import 'package:package_info/package_info.dart';
+import 'package:oth_app/screens/info/help_screen.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class InfoScreen extends StatelessWidget {
   static const routeName = "/info-screen";
@@ -34,6 +36,7 @@ class InfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
     var boxColor = Theme.of(context).primaryColor;
     var textColor = Theme.of(context).colorScheme.secondary;
 
@@ -43,9 +46,7 @@ class InfoScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Infos"),
-      ),
+      appBar: AppBar(title: Text(loc.info_title)),
       body: Center(
         child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.85,
@@ -57,7 +58,7 @@ class InfoScreen extends StatelessWidget {
                 height: 10,
               ),
               _buildInfosEntry(
-                  "Impressum",
+                  loc.info_btn_imprint,
                   textColor,
                   boxColor,
                   () => Navigator.of(context)
@@ -66,7 +67,7 @@ class InfoScreen extends StatelessWidget {
                 height: 10,
               ),
               _buildInfosEntry(
-                  "Datenschutzerklärung",
+                  loc.info_btn_privacy_policy,
                   textColor,
                   boxColor,
                   () => Navigator.of(context)
@@ -75,19 +76,26 @@ class InfoScreen extends StatelessWidget {
                 height: 10,
               ),
               _buildInfosEntry(
-                  "Danksagungen",
+                  loc.info_btn_acknowledgements,
                   textColor,
                   boxColor,
                   () => Navigator.of(context)
                       .pushNamed(AcknowledgementsScreen.routeName)),
-              //SizedBox(height: 10,),
+              _buildInfosEntry(loc.info_btn_help, textColor, boxColor,
+                  () => Navigator.of(context).pushNamed(HelpScreen.routeName)),
               const Divider(
                   color: Colors.black54,
                   thickness: 4,
                   indent: 20,
                   endIndent: 20),
               _buildInfosEntry(
-                  "Feedback geben",
+                loc.info_btn_rate_app,
+                textColor,
+                boxColor,
+                () => showRatingDialogOrRedirect(),
+              ),
+              _buildInfosEntry(
+                  loc.info_btn_feedback,
                   textColor,
                   boxColor,
                   () => Navigator.of(context)
@@ -103,8 +111,8 @@ class InfoScreen extends StatelessWidget {
                       onPressed: () => {},
                       child: Text(
                         snapshot.hasData
-                            ? 'Version ${snapshot.data}'
-                            : "Loading ...",
+                            ? '${loc.info_app_version} ${snapshot.data}'
+                            : loc.info_app_version_loading,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 16,
@@ -120,5 +128,24 @@ class InfoScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Shows an iOS / Android system dialog where you can directly rate the app
+  /// in the App Store / Google Play or redirects to the page if not available
+  /// NOTE: - The dialog only appears in RELEASE MODE
+  ///       - On Android the dialog only appears if the time limit has not been
+  ///         exceeded
+  ///         (See Quotas:
+  ///         https://developer.android.com/guide/playcore/in-app-review )
+  void showRatingDialogOrRedirect() async {
+    InAppReview _inAppReview = InAppReview.instance;
+
+    if (await _inAppReview.isAvailable()) {
+      _inAppReview.requestReview();
+    } else {
+      _inAppReview.openStoreListing(
+        appStoreId: '1524480890',
+      );
+    }
   }
 }
