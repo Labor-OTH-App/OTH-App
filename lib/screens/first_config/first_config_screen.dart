@@ -10,6 +10,7 @@ import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/main.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../../widgets/languages_button.dart';
 
 class FirstConfigScreen extends StatefulWidget {
   static const routeName = "/first-config-screen";
@@ -78,6 +79,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                 height: 250, width: 250, semanticLabel: "OTH Logo"),
             FacultySelection(
                 newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
+            const SizedBox(height: 45),
+            const LanguagesSwitcher(),
             const SizedBox(height: 45),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(
