@@ -9,7 +9,7 @@ import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:oth_app/main.dart';
 
-import '../../services/languages_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../widgets/languages_button.dart';
 
 class FirstConfigScreen extends StatefulWidget {
@@ -22,6 +22,8 @@ class FirstConfigScreen extends StatefulWidget {
 }
 
 class _FirstConfigScreenState extends State<FirstConfigScreen> {
+  AppLocalizations _loc;
+
   String _newFaculty;
 
   void _setNewFaculty(String newFaculty) {
@@ -42,7 +44,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
             ),
             actions: <Widget>[
               TextButton(
-                child: const Text("Ok"),
+                child: Text(_loc.first_config_dialog_okay),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
@@ -56,19 +58,17 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 1), () {
-      var title = Provider.of<LanguagesService>(context).isGermanOn ? "Liebe Kommilitonin,\nLieber Kommilitone," : "Dear fellow student,";
-      var description = (Provider.of<LanguagesService>(context).isGermanOn ? "dies ist unsere OTH-App, von Studierenden für Studierende. "
-          "Wir arbeiten kontinuierlich an weiteren Funktionen und Verbesserungen "
-          "damit du deinen Studienalltag bestmöglichst meistern und genießen kannst. "
-          "Unser unendlicher Dank gilt außerdem allen Entwickler:innen und Unterstützer:innen!\n\n"
-          "Viel Spaß mit der App wünscht dir,\n"
-          "deine Studierendenvertretung" :"this is our OTH app, by students for students. We are continuously working on further functions and improvements so that you can master and enjoy your everyday study life in the best possible way. We would also like to thank all developers and supporters!\nHave fun with the app,\nyour student council");
+      var title = _loc.first_config_title;
+      var description = _loc.first_config_description;
+
       _showAlertDialog(context, title, description);
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       body: Container(
         margin: const EdgeInsets.only(top: 40),
@@ -106,8 +106,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                       tooltip: "Weiter",
                       onPressed: () async {
                         if (_newFaculty == null) {
-                          var title = Provider.of<LanguagesService>(context).isGermanOn ? "Fehler" : "Error";
-                          var description = Provider.of<LanguagesService>(context).isGermanOn ? "Bitte wähle eine Fakultät!" : "Please select a faculty!";
+                          var title = _loc.first_config_error;
+                          var description = _loc.first_config_dropdown_hint;
                           _showAlertDialog(context, title, description);
                         } else {
                           await config.storeConfigData(_newFaculty);
