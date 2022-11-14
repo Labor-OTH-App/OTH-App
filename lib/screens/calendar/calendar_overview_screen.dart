@@ -144,6 +144,20 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     }
   }
 
+  String _getLocalizedWeekDay(int weekday) {
+    final days = {
+      0: _loc.calendar_overview_monday,
+      1: _loc.calendar_overview_tuesday,
+      2: _loc.calendar_overview_wednesday,
+      3: _loc.calendar_overview_thursday,
+      4: _loc.calendar_overview_friday,
+      5: _loc.calendar_overview_saturday,
+      6: _loc.calendar_overview_sunday
+    };
+
+    return days[weekday] ?? days[0];
+  }
+
   void _setEventsOfMonth() {
     // clear current list of events
     _eventsOfMonth.clear();
