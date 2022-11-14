@@ -3,22 +3,24 @@ import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CalendarSearchDelegate extends SearchDelegate<String> {
+  AppLocalizations _loc;
+
   CalendarSearchDelegate() : super(searchFieldLabel: 'Suche');
 
   Widget _buildCalendarSearchingState() {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: const <Widget>[
-          CircularProgressIndicator(
-            backgroundColor: Colors.black,
+        children: <Widget>[
+          const CircularProgressIndicator(backgroundColor: Colors.black),
+          const SizedBox(height: 10.0),
+          Text(
+            _loc.calendar_search_searching,
+            style: const TextStyle(fontSize: 18),
           ),
-          SizedBox(
-            height: 10.0,
-          ),
-          Text('Suche nach Veranstaltungen...', style: TextStyle(fontSize: 18)),
         ],
       ),
     );
@@ -28,16 +30,13 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: const <Widget>[
-          Icon(
-            Icons.error,
-            size: 60.0,
+        children: <Widget>[
+          const Icon(Icons.error, size: 60.0),
+          const SizedBox(height: 10.0),
+          Text(
+            _loc.calendar_search_searching_error,
+            style: const TextStyle(fontSize: 18),
           ),
-          SizedBox(
-            height: 10.0,
-          ),
-          Text('Fehler beim Laden der Veranstaltungen...',
-              style: TextStyle(fontSize: 18)),
         ],
       ),
     );
@@ -62,13 +61,13 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         primary: true,
         children: [
           eventsInFuture.isNotEmpty
-              ? _buildTitle("Bevorstehende Veranstaltungen:")
+              ? _buildTitle('${_loc.calendar_search_upcoming_events}:')
               : Container(),
           eventsInFuture.isNotEmpty
               ? _buildEvents(eventsInFuture)
               : Container(),
           eventsInPast.isNotEmpty
-              ? _buildTitle("Vergangene Veranstaltungen:")
+              ? _buildTitle('${_loc.calendar_search_past_events}:')
               : Container(),
           eventsInPast.isNotEmpty ? _buildEvents(eventsInPast) : Container(),
         ],
@@ -86,7 +85,8 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
               height: 10.0,
             ),
             Text(
-              'Leider keine Veranstaltung mit dem Namen \'$query\' gefunden...',
+              '${_loc.calendar_search_query_not_found_1} \'$query\''
+              ' ${_loc.calendar_search_query_not_found_2}',
               style: const TextStyle(fontSize: 18),
               textAlign: TextAlign.center,
             ),
@@ -133,7 +133,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   List<Widget> buildActions(BuildContext context) {
     return <Widget>[
       IconButton(
-        tooltip: 'Löschen',
+        tooltip: _loc.calendar_search_delete,
         icon: const Icon((Icons.clear)),
         onPressed: () {
           query = '';
@@ -146,17 +146,17 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   @override
   Widget buildLeading(BuildContext context) {
     return IconButton(
-      tooltip: "Zurück",
+      tooltip: _loc.calendar_search_back,
       icon: AnimatedIcon(
           icon: AnimatedIcons.menu_arrow, progress: transitionAnimation),
-      onPressed: () {
-        close(context, null);
-      },
+      onPressed: () => close(context, null),
     );
   }
 
   @override
   Widget buildResults(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return FutureBuilder(
       future: CalendarStore.instance.getSearchedEvents(query),
       builder: (context, snapshot) {
