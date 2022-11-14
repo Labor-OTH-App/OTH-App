@@ -6,6 +6,7 @@ import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class Calendar extends StatefulWidget {
   final ScrollToOffsetCallback scrollToOffset;
@@ -22,25 +23,12 @@ class Calendar extends StatefulWidget {
 }
 
 class _CalendarState extends State<Calendar> {
-  final _months = [
-    'Januar',
-    'Februar',
-    'März',
-    'April',
-    'Mai',
-    'Juni',
-    'Juli',
-    'August',
-    'September',
-    'Oktober',
-    'November',
-    'Dezember'
-  ];
+  AppLocalizations _loc;
+
   final _calendarDayColor = const Color.fromRGBO(196, 196, 196, 1);
   final _calendarTodaySelectedDayColor = const Color.fromRGBO(80, 80, 80, 1);
 
   var _calendarVisible = false;
-  String _selectedMonth;
   DateTime _selectedDate;
   CalendarController _calendarController;
   List<PendingNotificationRequest> activeNotifications;
@@ -54,7 +42,6 @@ class _CalendarState extends State<Calendar> {
     _calendarController = CalendarController();
     DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
-    _selectedMonth = _months[_selectedDate.month - 1];
     _startCalendarDemo();
     _loadCalendarVisibleState();
   }
@@ -105,6 +92,25 @@ class _CalendarState extends State<Calendar> {
     return false;
   }
 
+  String _getLocalizedMonthName(int month) {
+    final months = {
+      1: _loc.calendar_month_jan,
+      2: _loc.calendar_month_feb,
+      3: _loc.calendar_month_mar,
+      4: _loc.calendar_month_apr,
+      5: _loc.calendar_month_may,
+      6: _loc.calendar_month_jun,
+      7: _loc.calendar_month_jul,
+      8: _loc.calendar_month_aug,
+      9: _loc.calendar_month_sep,
+      10: _loc.calendar_month_oct,
+      11: _loc.calendar_month_nov,
+      12: _loc.calendar_month_dec,
+    };
+
+    return months[month] ?? months[0];
+  }
+
   Widget _buildCalendarTitleArrow(IconData arrow, String tooltip) {
     return IconButton(
       icon: Icon(
@@ -118,19 +124,19 @@ class _CalendarState extends State<Calendar> {
         // get new date depending on the direction
         DateTime newDate = arrow == Icons.arrow_back_ios
             ? DateTime(
-            _selectedDate.month == 1
-                ? _selectedDate.year - 1
-                : _selectedDate.year,
-            _selectedDate.month == 1 ? 12 : _selectedDate.month - 1,
-            1,
-            12)
+                _selectedDate.month == 1
+                    ? _selectedDate.year - 1
+                    : _selectedDate.year,
+                _selectedDate.month == 1 ? 12 : _selectedDate.month - 1,
+                1,
+                12)
             : DateTime(
-            _selectedDate.month == 12
-                ? _selectedDate.year + 1
-                : _selectedDate.year,
-            _selectedDate.month == 12 ? 1 : _selectedDate.month + 1,
-            1,
-            12);
+                _selectedDate.month == 12
+                    ? _selectedDate.year + 1
+                    : _selectedDate.year,
+                _selectedDate.month == 12 ? 1 : _selectedDate.month + 1,
+                1,
+                12);
 
         _calendarController.setSelectedDay(newDate);
         widget.selectedDateCallback(newDate);
@@ -142,7 +148,8 @@ class _CalendarState extends State<Calendar> {
     return Expanded(
       child: TextButton(
         child: Text(
-          _selectedMonth + ' ' + _selectedDate.year.toString(),
+          '${_getLocalizedMonthName(_selectedDate.month)} ' +
+              _selectedDate.year.toString(),
           style: const TextStyle(
               color: Colors.white,
               letterSpacing: 1.5,
@@ -171,40 +178,44 @@ class _CalendarState extends State<Calendar> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             _buildCalendarTitleArrow(
-                Icons.arrow_back_ios, "Einen Monat zurück"),
+              Icons.arrow_back_ios,
+              _loc.calendar_one_month_back,
+            ),
             _buildCalendarTitleText(),
             _buildCalendarTitleArrow(
-                Icons.arrow_forward_ios, "Einen Monat vorwärts"),
+              Icons.arrow_forward_ios,
+              _loc.calendar_one_month_forward,
+            ),
           ],
         ),
       ),
     );
   }
 
-  void _handleHorizontalSwipeInCalendar(DateTime first, DateTime last, CalendarFormat format) {
+  void _handleHorizontalSwipeInCalendar(
+      DateTime first, DateTime last, CalendarFormat format) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
     widget.selectedDateCallback(_selectedDate);
     // update selected day of calendar to the first of the month
     _calendarController.setSelectedDay(_selectedDate);
     // update calendar title to the right month
-    setState(() {
-      _selectedMonth = _months[_selectedDate.month - 1];
-    });
+    setState(() {});
     // scroll to the top of the events list
     widget.scrollToOffset(0.0);
   }
 
-  Widget _buildCalendarWeekdayText(BuildContext context, String day, Color color) {
+  Widget _buildCalendarWeekdayText(
+      BuildContext context, String day, Color color) {
     return Center(
         child: Text(
-          day,
-          style: TextStyle(color: color, fontWeight: FontWeight.w500),
-        ));
+      day,
+      style: TextStyle(color: color, fontWeight: FontWeight.w500),
+    ));
   }
 
   Widget _buildCalendarDayCircle(int day, Color color, bool border) {
     return Padding(
-      padding: EdgeInsets.all(border ? 3.5 : 4.0),
+        padding: EdgeInsets.all(border ? 3.5 : 4.0),
         child: Stack(children: <Widget>[
           Container(
             decoration: BoxDecoration(
@@ -212,13 +223,13 @@ class _CalendarState extends State<Calendar> {
                 borderRadius: BorderRadius.circular(30),
                 border: border
                     ? Border.all(
-                    color: _calendarTodaySelectedDayColor, width: 2.0)
+                        color: _calendarTodaySelectedDayColor, width: 2.0)
                     : const Border()),
             child: Align(
                 alignment: Alignment.center,
                 child: Text(
                   day.toString(),
-                  semanticsLabel: "Tag " + day.toString(),
+                  semanticsLabel: '${_loc.calendar_day} ' + day.toString(),
                   style: TextStyle(
                       fontSize: 14,
                       color: color == _calendarTodaySelectedDayColor
@@ -227,9 +238,7 @@ class _CalendarState extends State<Calendar> {
                 )),
           ),
           _buildNotificationIcon(day, color, border)
-        ]
-
-        ));
+        ]));
   }
 
   void _onDaySelected(DateTime date) {
@@ -267,7 +276,7 @@ class _CalendarState extends State<Calendar> {
             initialSelectedDay: _selectedDate,
             onDaySelected:
                 (DateTime date, List<dynamic> list, List<dynamic> list2) =>
-                _onDaySelected(date),
+                    _onDaySelected(date),
             builders: CalendarBuilders(
               dayBuilder: (context, date, _) =>
                   _buildCalendarDayCircle(date.day, _calendarDayColor, false),
@@ -302,7 +311,7 @@ class _CalendarState extends State<Calendar> {
 
   Future<void> _getPendingNotifications() async {
     activeNotifications =
-    await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+        await flutterLocalNotificationsPlugin.pendingNotificationRequests();
     //return;
   }
 
@@ -317,11 +326,14 @@ class _CalendarState extends State<Calendar> {
   }
 
   Widget _buildNotificationIcon(int day, Color color, bool border) {
-    Widget bd = const Positioned(child: null,);
+    Widget bd = const Positioned(
+      child: null,
+    );
     bool check = false;
     for (var element in notificationDate) {
-      if (element.month == _getMonthNumber(_selectedMonth) &&
-          element.day == day && check == false) {
+      if (element.month == _selectedDate.month &&
+          element.day == day &&
+          check == false) {
         check = true;
         bd = Positioned(
             right: 0,
@@ -348,49 +360,6 @@ class _CalendarState extends State<Calendar> {
     }
 
     return bd;
-  }
-
-  int _getMonthNumber(String month) {
-    switch (month) {
-      case 'Januar':
-        return 1;
-        break;
-      case 'Februar':
-        return 2;
-        break;
-      case 'März':
-        return 3;
-        break;
-      case 'April':
-        return 4;
-        break;
-      case 'Mai':
-        return 5;
-        break;
-      case 'Juni':
-        return 6;
-        break;
-      case 'Juli':
-        return 7;
-        break;
-      case 'August':
-        return 8;
-        break;
-      case 'September':
-        return 9;
-        break;
-      case 'Oktober':
-        return 10;
-        break;
-      case 'November':
-        return 11;
-        break;
-      case 'Dezember':
-        return 12;
-        break;
-      default:
-        return 0;
-    }
   }
 
   @override

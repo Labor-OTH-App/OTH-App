@@ -14,6 +14,7 @@ import 'package:oth_app/screens/calendar/calendar_search_delegate.dart';
 import 'package:oth_app/widgets/calendar/event_list_tile.dart';
 import 'package:oth_app/widgets/calendar/event_category_dialog.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CalendarOverviewScreen extends StatefulWidget {
   static const routeName = '/calendar-overview-screen';
@@ -25,15 +26,8 @@ class CalendarOverviewScreen extends StatefulWidget {
 }
 
 class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
-  final _days = [
-    'Montag',
-    'Dienstag',
-    'Mittwoch',
-    'Donnerstag',
-    'Freitag',
-    'Samstag',
-    'Sonntag'
-  ];
+  AppLocalizations _loc;
+
   final _calendarDayColor = const Color.fromRGBO(196, 196, 196, 1);
   final _secondEventTileColor = const Color.fromRGBO(224, 224, 224, 1);
 
@@ -149,6 +143,20 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     }
   }
 
+  String _getLocalizedWeekDay(int weekday) {
+    final days = {
+      0: _loc.calendar_overview_monday,
+      1: _loc.calendar_overview_tuesday,
+      2: _loc.calendar_overview_wednesday,
+      3: _loc.calendar_overview_thursday,
+      4: _loc.calendar_overview_friday,
+      5: _loc.calendar_overview_saturday,
+      6: _loc.calendar_overview_sunday
+    };
+
+    return days[weekday] ?? days[0];
+  }
+
   void _setEventsOfMonth() {
     // clear current list of events
     _eventsOfMonth.clear();
@@ -228,17 +236,17 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Text('KALENDER'),
+      title: Text(_loc.calendar_overview_title),
       centerTitle: true,
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.search),
-          tooltip: 'Suche für die Veranstaltungen',
+          tooltip: _loc.calendar_overview_tooltip_search,
           onPressed: _openSearchScreen,
         ),
         IconButton(
           icon: const Icon(Icons.filter_list),
-          tooltip: 'Filter für die Veranstaltungen',
+          tooltip: _loc.calendar_overview_tooltip_filter_list,
           onPressed: () {
             _showFilterDialog();
           },
@@ -259,13 +267,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           eventsOfDay[i].isNotificationSet = true;
         }
         eventTiles.add(EventTile(
-              color: _secondEventTileColor,
-              event: eventsOfDay[i],
-              roundedCorners: roundedCorners,
-            activeNotifications: activeNotifications
-        ));
-      }
-      else if (activeNotifications != null) {
+            color: _secondEventTileColor,
+            event: eventsOfDay[i],
+            roundedCorners: roundedCorners,
+            activeNotifications: activeNotifications));
+      } else if (activeNotifications != null) {
         if (notificationTitle.contains(eventsOfDay[i].eventId)) {
           eventsOfDay[i].isNotificationSet = true;
         }
@@ -306,9 +312,10 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 42, vertical: 7),
             child: Text(
-              _days[DateTime(_selectedDate.year, _selectedDate.month, day)
-                      .weekday -
-                  1],
+              _getLocalizedWeekDay(
+                DateTime(_selectedDate.year, _selectedDate.month, day).weekday -
+                    1,
+              ),
               style: const TextStyle(
                   fontSize: 16, letterSpacing: 1.2, color: Colors.white),
             ),
@@ -330,7 +337,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             alignment: Alignment.center,
             child: Text(
               day.toString(),
-              semanticsLabel: "Details zum " +
+              semanticsLabel: "${_loc.calendar_overview_details_of} " +
                   day.toString() +
                   "." +
                   _selectedDate.month.toString() +
@@ -364,7 +371,10 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           const SizedBox(
             height: 10.0,
           ),
-          const Text('Lade Veranstaltungen...', style: TextStyle(fontSize: 18)),
+          Text(
+            _loc.calendar_overview_loading_events,
+            style: const TextStyle(fontSize: 18),
+          ),
         ],
       ),
     );
@@ -392,20 +402,22 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Center(
               child: Text(
-                  'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                  textAlign: TextAlign.center),
+                _loc.calendar_overview_loading_error,
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
           CircleAvatar(
             radius: 28,
             backgroundColor: Color(int.parse("0xffcfd1d1")),
             child: IconButton(
-              icon: const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-              tooltip: 'Refresh',
+              icon: const Icon(Icons.refresh_outlined,
+                  size: 30, color: Colors.black),
+              tooltip: _loc.calendar_overview_loading_error_tooltip_refresh,
               onPressed: _refresh,
             ),
           )
@@ -443,7 +455,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   Future<void> _getPendingNotifications() async {
     activeNotifications =
-    await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+        await flutterLocalNotificationsPlugin.pendingNotificationRequests();
     //return;
   }
 
@@ -464,6 +476,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return WillPopScope(
         onWillPop: _onWillPop,
         child: Scaffold(
@@ -486,7 +500,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                 ),
                 onRefresh: _refresh,
               )),
-        )
-    );
+        ));
   }
 }

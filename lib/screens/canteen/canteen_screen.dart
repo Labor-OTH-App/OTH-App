@@ -6,6 +6,7 @@ import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/widgets/canteen/canteen_selection.dart';
 import 'package:oth_app/widgets/canteen/date_selection.dart';
 import 'package:oth_app/widgets/canteen/food_list.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CanteenOverviewScreen extends StatefulWidget {
   static const routeName = "/canteen";
@@ -19,6 +20,7 @@ class CanteenOverviewScreen extends StatefulWidget {
 }
 
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
+  AppLocalizations _loc;
   final PageController _pageController = PageController();
   List<DateTime> selectableDates =
       CanteenHelper.getDatesForCurrentAndNextWeek();
@@ -42,8 +44,8 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text("MENSAPLAN"),
-        actions: <Widget>[_buildIngredientPopupDialogButton()],
+        title: Text(_loc.canteen_title.toUpperCase()),
+        actions: <Widget>[_buildIngredientPopupMenu()],
       ),
       body: Column(
         children: <Widget>[
@@ -66,38 +68,12 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     );
   }
 
-  Widget _buildIngredientPopupDialogButton() {
-    return IconButton(
-      icon: const Icon(Icons.info),
-      tooltip: "Inhaltsstoffe",
-      onPressed: () => _openIngredientPopupDialog(),
-    );
-  }
-
-  Future<void> _openIngredientPopupDialog() {
-    return showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            title: const Text('Inhaltsstoffe'),
-            content: SingleChildScrollView(
-              child: ListBody(
-                children: _buildIngredientEntries(),
-              ),
-            ),
-            actions: <Widget>[
-              TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: const Text("OK")),
-            ],
-          );
-        });
-  }
-
-  List<Widget> _buildIngredientEntries() {
-    List<PopupMenuEntry> ingredientEntries = [];
+  Widget _buildIngredientPopupMenu() {
+    return PopupMenuButton(
+        icon: const Icon(Icons.info_outline),
+        tooltip: _loc.canteen_ingredients,
+        itemBuilder: (BuildContext context) {
+          List<PopupMenuEntry> popupMenuEntries = [];
 
     // Add nonAllergens to PopupMenu
     CanteenHelper.nonAllergens.forEach((key, value) {
@@ -116,7 +92,13 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
       ingredientEntries.add(_buildIngredientPopupMenuItem(key, value));
     });
 
-    return ingredientEntries;
+          popupMenuEntries.addAll([
+            const PopupMenuDivider(),
+            PopupMenuItem(value: "ok", child: Text(_loc.canteen_okay))
+          ]);
+
+          return popupMenuEntries;
+        });
   }
 
   Widget _buildIngredientPopupMenuItem(
