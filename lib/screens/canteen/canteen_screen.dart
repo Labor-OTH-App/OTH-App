@@ -40,6 +40,12 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   }
 
   @override
+  void initState() {
+    BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
 
@@ -111,29 +117,23 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
     return PopupMenuItem(
       value: ingredientName,
-      child: Row(
-        children: <Widget>[
-          Container(
-            margin: const EdgeInsets.only(right: 8),
-            width: 30,
-            child: isNonAllergen
-                ? IconTheme(
-                    data: IconThemeData(color: primaryColorOfTheme),
-                    child: ImageIcon(AssetImage(
-                        CanteenHelper.getIconPathFor(ingredientLabel))),
-                  )
-                : Center(
-                    child: Text(ingredientLabel,
-                        style: TextStyle(
-                            color: primaryColorOfTheme,
-                            fontWeight: FontWeight.bold)),
-                  ),
-          ),
-          Expanded(
-              child: Text(ingredientName,
-                  style: TextStyle(color: primaryColorOfTheme)))
-        ],
-      ),
+      child: Row(children: <Widget>[
+        Container(
+          margin: const EdgeInsets.only(right: 8),
+          child: isNonAllergen
+              ? IconTheme(
+                  data: IconThemeData(color: primaryColorOfTheme),
+                  child: ImageIcon(AssetImage(
+                      CanteenHelper.getIconPathFor(ingredientLabel))),
+                )
+              : Text(ingredientLabel,
+                  style: TextStyle(
+                      color: primaryColorOfTheme, fontWeight: FontWeight.bold)),
+        ),
+        Expanded(
+            child: Text(ingredientName,
+                style: TextStyle(color: primaryColorOfTheme)))
+      ]),
       enabled: false,
     );
   }
