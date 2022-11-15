@@ -136,5 +136,27 @@
 
     "canteen_title": "Mensaplan",
     "canteen_ingredients": "Inhaltsstoffe",
-    "canteen_okay": "Okay"
+    "canteen_okay": "Okay",
+
+    "job_item_detail_title": "Details",
+    "job_item_detail_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+    "job_item_detail_show_more_details": "Weitere Details anzeigen",
+    "job_item_detail_job_board": "Website Jobbörse",
+
+    "job_market_favorites_title": "Markiert",
+    "job_market_favorites_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+    "job_market_favorites_alert_remove_title": "Favoriten löschen?",
+    "job_market_favorites_alert_remove_content": "Sollen alle Favoriten gelöscht werden?",
+    "job_market_favorites_alert_remove_cancel": "Abbrechen",
+    "job_market_favorites_alert_remove_okay": "Okay",
+
+    "job_market_title": "Jobbörse",
+    "job_market_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+    "job_market_tooltip_refresh": "Aktualisieren",
+    "job_market_filter_no_results": "Es wurden keine Jobs für den ausgewählten Filter gefunden.",
+
+    "rss_feed_title": "Neuigkeiten",
+    "rss_feed_tooltip_filter": "Liste filtern",
+    "rss_feed_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+    "rss_feed_tooltip_refresh": "Aktualisieren"
 }
