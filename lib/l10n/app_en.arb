@@ -136,5 +136,27 @@
 
     "canteen_title": "Canteen",
     "canteen_ingredients": "Ingredients",
-    "canteen_okay": "Okay"
+    "canteen_okay": "Okay",
+
+    "job_item_detail_title": "Details",
+    "job_item_detail_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
+    "job_item_detail_show_more_details": "Show more details",
+    "job_item_detail_job_board": "Website job market",
+
+    "job_market_favorites_title": "Tagged",
+    "job_market_favorites_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
+    "job_market_favorites_alert_remove_title": "Delete favorites?",
+    "job_market_favorites_alert_remove_content": "Should all favorites be deleted?",
+    "job_market_favorites_alert_remove_cancel": "Cancel",
+    "job_market_favorites_alert_remove_okay": "Okay",
+
+    "job_market_title": "Job board",
+    "job_market_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
+    "job_market_tooltip_refresh": "Refresh",
+    "job_market_filter_no_results": "No jobs were found for the selected filter.",
+
+    "rss_feed_title": "News",
+    "rss_feed_tooltip_filter": "Filter list",
+    "rss_feed_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
+    "rss_feed_tooltip_refresh": "Refresh"
 }

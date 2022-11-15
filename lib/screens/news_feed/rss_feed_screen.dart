@@ -10,6 +10,7 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = "/rss_feed_screen";
@@ -34,6 +35,7 @@ class RssFeedScreen extends StatefulWidget {
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
+  AppLocalizations _loc;
   Completer<void> _refreshCompleter;
 
   @override
@@ -61,12 +63,12 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: const Text("NEUIGKEITEN"),
+        title: Text(_loc.rss_feed_title.toUpperCase()),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.filter_list),
-            tooltip: "Liste filtern",
+            tooltip: _loc.rss_feed_tooltip_filter,
             onPressed: () {
               showDialog(
                   context: context,
@@ -116,11 +118,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Center(
               child: Text(
-                'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+                _loc.rss_feed_loading_error,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -129,8 +131,9 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
             radius: 28,
             backgroundColor: Color(int.parse("0xffcfd1d1")),
             child: IconButton(
-              icon: const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-              tooltip: 'Refresh',
+              icon: const Icon(Icons.refresh_outlined,
+                  size: 30, color: Colors.black),
+              tooltip: _loc.rss_feed_tooltip_refresh,
               onPressed: _refresh,
             ),
           )

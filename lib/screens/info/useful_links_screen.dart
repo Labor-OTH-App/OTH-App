@@ -4,8 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../services/languages_service.dart';
-
 class UsefulLinksScreen extends StatelessWidget {
   static const routeName = "/useful-links-screen";
   static const Map<String, String> linksToModuleHandBooks = {
