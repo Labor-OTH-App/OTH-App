@@ -348,9 +348,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) async {
     switch (state) {
       case AppLifecycleState.resumed:
-        int currentPage = controller.page.toInt();
-        controller = PageController(initialPage: currentPage);
-        setState(() {});
+        int currentPage;
+        controller.addListener(() {
+          controller = PageController(initialPage: currentPage);
+          setState(() {
+            currentPage = controller.page.toInt();
+          });
+        });
         break;
       case AppLifecycleState.detached:
         break;
