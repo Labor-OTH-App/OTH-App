@@ -5,6 +5,7 @@ import 'package:oth_app/blocs/location/location_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
+import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
@@ -72,16 +73,95 @@ class _RoomFinderNearestRoomsScreenState
       );
 
   Widget _getLocationLoadedContent(double latitude, double longitude) {
+    // get nearest 5 rooms
+    Building nearestBuilding =
+        //campus.getNearestFreeRooms(latitude, longitude, currentFloor, 5);
+        Building.fromJson({
+      "letter": "K",
+      "faculties": ["IM"],
+      "rooms": [
+        {
+          "name": "K005",
+          "longName": "K005 (Hörsaal - 73(20) - IM)",
+          "type": "Hoersaal",
+          "equipment": [],
+          "times": [
+            {"start": "start", "end": "10:00"},
+            {"start": "13:15", "end": "13:45"}
+          ],
+          "floor": 0
+        },
+        {
+          "name": "K016",
+          "longName": "K016 (Hörsaal - 75(19) - IM)",
+          "type": "Hoersaal",
+          "equipment": [],
+          "times": [
+            {"start": "start", "end": "10:00"},
+            {"start": "13:15", "end": "13:45"}
+          ],
+          "floor": 0
+        },
+        {
+          "name": "K017",
+          "longName": "K017 (Hörsaal - 77(21) - IM)",
+          "type": "Hoersaal",
+          "equipment": [],
+          "times": [
+            {"start": "start", "end": "10:00"},
+            {"start": "13:15", "end": "13:45"}
+          ],
+          "floor": 0
+        },
+        {
+          "name": "K015",
+          "longName": "K015 (Hörsaal - 72(19) - IM)",
+          "type": "Hoersaal",
+          "equipment": [],
+          "times": [
+            {"start": "start", "end": "08:15"},
+            {"start": "13:15", "end": "13:45"}
+          ],
+          "floor": 0
+        },
+        {
+          "name": "K018",
+          "longName": "K018 (Hörsaal - 75(19) - IM)",
+          "type": "Hoersaal",
+          "equipment": [],
+          "times": [
+            {"start": "start", "end": "08:15"},
+            {"start": "13:15", "end": "14:30"}
+          ],
+          "floor": 0
+        }
+      ],
+      "plans": [
+        {
+          "floor": 2,
+          "plan":
+              "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_OG2.pdf"
+        },
+        {
+          "floor": 1,
+          "plan":
+              "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_OG1.pdf"
+        },
+        {
+          "floor": 0,
+          "plan":
+              "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_EG_.pdf"
+        }
+      ]
+    });
+
     // get number of needed buttons
-    List<int> floors =
-        campus.getNearestBuilding(latitude, longitude)?.getFloors();
+    List<int> floors = nearestBuilding.getFloors();
 
     // prevent app from crashing when no lat/long params from backend are retrieved
     floors ??= [0, 0];
 
-    // get nearest 5 rooms
-    List<Room> nearestRooms =
-        campus.getNearestRooms(latitude, longitude, currentFloor, 5);
+    List<Room> nearestFreeRooms = nearestBuilding.rooms;
 
     return Scaffold(
       appBar: _appBar(),
@@ -110,7 +190,7 @@ class _RoomFinderNearestRoomsScreenState
                               floors, (MediaQuery.of(context).size.width * 0.6))
                         ],
                       )))),
-          _nearestRoomItemListView(nearestRooms)
+          _nearestRoomItemListView(nearestFreeRooms)
         ],
       ),
     );

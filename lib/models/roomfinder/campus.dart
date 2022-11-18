@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/services/nearest_roomfinder_service.dart';
 
 class Campus {
   List<Building> _buildings;
@@ -24,35 +25,24 @@ class Campus {
 
   // returns n nearest rooms in nearest building
   // only return rooms in same building
-  List<Room> getNearestRooms(
-      double latitude, double longitude, int floor, int numRooms) {
+  Future<Building> getNearestFreeRooms(
+      double latitude, double longitude, int floor, int numRooms) async {
     try {
-      return getNearestBuilding(latitude, longitude)
-          .getNearestRooms(latitude, longitude, floor, numRooms);
+      Building nearestFreeRooms =
+          await NearestRoomFinderService().getNearestFreeRooms(
+              //date: date,
+              //roomTime: roomTime,
+              //buildingLetter: buildingLetter,
+              //equipment: equipment,
+              //roomTypes: roomTypes
+              latitude: latitude,
+              longitude: longitude,
+              numberOfRooms: numRooms,
+              floor: floor);
+      return nearestFreeRooms;
     } catch (e) {
       AppLogger.e('No nearest room could be calculated!');
-      return [];
+      return null;
     }
-  }
-
-  Building getNearestBuilding(double latitude, double longitude) {
-    // max value for int
-    double min = (pow(2, 53) - 1).toDouble();
-    int index = -1;
-
-    // calculate distance to each building from given location
-    for (int i = 0; i < _buildings.length; i++) {
-      double _currentDistanceScore =
-          _buildings[i].getDistanceScoreToBuilding(latitude, longitude);
-      if (_currentDistanceScore < min) {
-        min = _currentDistanceScore;
-        index = i;
-      }
-    }
-
-    // happens when no building has all location params set
-    if (index == -1) return null;
-
-    return _buildings[index];
   }
 }
