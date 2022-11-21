@@ -12,6 +12,7 @@ import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'dialogs/export_subject_dialog.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SubjectTile extends StatelessWidget {
   final Subject subject;
@@ -32,14 +33,15 @@ class SubjectTile extends StatelessWidget {
         arguments: AddSubjectScreenArguments(subject: selectedSubject));
   }
 
-  void _deleteSubject(Subject selectedSubject, BuildContext context) async {
+  void _deleteSubject(Subject selectedSubject, BuildContext context,
+      AppLocalizations loc) async {
     showDialog(
         context: context,
         builder: (BuildContext ctx) {
           return OthDeleteDialog(
-            title: "Fach löschen",
-            contentText:
-                "Willst du das Fach ${selectedSubject.name} wirklich löschen? Es werden dadurch auch alle Vorlesungen/Übungen dieses Faches gelöscht.",
+            title: loc.timetable_subject_tile_dialog_title,
+            contentText: '${loc.timetable_subject_tile_dialog_content_1} '
+                '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
             onDelete: () async {
               for (Occurrence o in subject.occurrences) {
                 if (o.reminder) {
@@ -59,6 +61,8 @@ class SubjectTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return InkWell(
       onTap: () => _editSubject(subject, context),
       child: Padding(
@@ -67,8 +71,8 @@ class SubjectTile extends StatelessWidget {
           height: SUBJECT_TILE_HEIGHT,
           decoration: const BoxDecoration(
               color: SUBJECT_TILE_COLOR,
-              borderRadius: BorderRadius.all(
-                  Radius.circular(SUBJECT_TILE_BORDER_RADIUS)),
+              borderRadius:
+                  BorderRadius.all(Radius.circular(SUBJECT_TILE_BORDER_RADIUS)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black12,
@@ -136,15 +140,16 @@ class SubjectTile extends StatelessWidget {
                             color: Colors.white),
                         child: Center(
                             child: Icon(
-                              Icons.download_rounded,
-                              color: Theme.of(context).primaryColor,
-                              semanticLabel: "Fach exportieren",
-                            ))),
+                          Icons.download_rounded,
+                          color: Theme.of(context).primaryColor,
+                          semanticLabel:
+                              loc.timetable_subject_tile_export_subject,
+                        ))),
                   ),
                 ),
               ),
               InkWell(
-                onTap: () => _deleteSubject(subject, context),
+                onTap: () => _deleteSubject(subject, context, loc),
                 child: SizedBox(
                   width: BUTTON_CONTAINER_WIDTH,
                   child: Center(
@@ -159,7 +164,8 @@ class SubjectTile extends StatelessWidget {
                             child: Icon(
                           Icons.delete,
                           color: Theme.of(context).primaryColor,
-                          semanticLabel: "Fach löschen",
+                          semanticLabel:
+                              loc.timetable_subject_tile_delete_subject,
                         ))),
                   ),
                 ),

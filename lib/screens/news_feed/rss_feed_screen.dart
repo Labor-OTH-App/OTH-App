@@ -52,6 +52,8 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _appBarView(),
       body: RefreshIndicator(

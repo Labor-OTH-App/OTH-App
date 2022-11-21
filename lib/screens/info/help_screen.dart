@@ -20,50 +20,45 @@ class HelpScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
-              const Text(
-                'Hier erfährst du wie du die App optimal benutzen kannst und es werden häufig gestellte Fragen beantwortet.',
-                style: TextStyle(fontSize: 16),
+              Text(
+                loc.help_description,
+                style: const TextStyle(fontSize: 16),
               ),
               _buildHelpEntry(
-                'Fahrpläne',
-                'Sobald du deinen Standort ausgewählt hast werden '
-                    'dir die nächsten abgehenden Busse angezeigt. Dabei'
-                    ' ist "OTH-Regensburg" die Haltestelle an der Universitätsstraße'
-                    ' und "Techcampus / OTH" ist an der Galgenbergstraße. "Prüfening"'
-                    ' ist im Westen von Regensburg und "Universität Regensburg" ist'
-                    ' nördlich der OTH an der Universitätsstraße.',
+                loc.help_entry_bus_connection_title,
+                loc.help_entry_bus_connection_description,
               ),
               _buildHelpEntry(
-                'Kalender',
-                'Hier findest du alle öffentlichen Termine der OTH Regensburg.',
+                loc.help_entry_calendar_title,
+                loc.help_entry_calendar_description,
               ),
               _buildHelpEntry(
-                'Mensaplan',
-                'Hier findest du die aktuellen Gerichte in der Mensa/Cafeteria der OTH Regensburg und der Universität Regensburg.',
+                loc.help_entry_canteen_title,
+                loc.help_entry_canteen_description,
               ),
               _buildHelpEntry(
-                'Jobbörse',
-                'Offene Stellen in und außerhalb Regensburgs.',
+                loc.help_entry_job_board_title,
+                loc.help_entry_job_board_description,
               ),
               _buildHelpEntry(
-                'Neuigkeiten',
-                'Hier siehst du Neuigkeiten von deiner Fakultät.',
+                loc.help_entry_news_title,
+                loc.help_entry_news_description,
               ),
               _buildHelpEntry(
-                'Lernraumsuche',
-                'Hier findest du eine Übersicht über aktuell (freie) Räume der OTH Regensburg.',
+                loc.help_entry_learning_space_search_title,
+                loc.help_entry_learning_space_search_description,
               ),
               _buildHelpEntry(
-                'Stundenplan',
-                'Hier kannst du einen eigenen Stundenplan erstellen - die Daten sind jedoch nur lokal in der App gespeichert. Wenn du die OTH-App deinstalliert sind auch die Daten verloren.',
+                loc.help_entry_timetable_title,
+                loc.help_entry_timetable_description,
               ),
               _buildHelpEntry(
-                'Nützliche Links',
-                'Hier findest du nützliche Links rund um die Organisation deines Studiums.',
+                loc.help_entry_useful_links_title,
+                loc.help_entry_useful_links_description,
               ),
               _buildHelpEntry(
-                'Campus Navigation',
-                'Hier kannst du zwischen den Räumen der Universität Regensburg oder OTH Regensburg navigieren.',
+                loc.help_entry_campus_navigation_title,
+                loc.help_entry_campus_navigation_description,
               ),
             ],
           ),

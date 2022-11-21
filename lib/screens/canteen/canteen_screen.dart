@@ -47,6 +47,8 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
