@@ -299,8 +299,6 @@ class HomeScreen extends StatefulWidget {
   _HomeScreenState createState() => _HomeScreenState();
 }
 
-PageController controller = PageController(initialPage: 0);
-
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   StreamSubscription<String> _selectListener;
   StreamSubscription<ReceivedNotification> _didReceiveListener;
@@ -338,31 +336,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         selectNotificationSubject.stream.listen((String payload) async {
       goToScreenAfterNotification(payload);
     });
-  }
-
-  /*
-  Homepage isn't refreshing
-  (needed for election request when error occurred at first time)
-   */
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) async {
-    switch (state) {
-      case AppLifecycleState.resumed:
-        int currentPage;
-        controller.addListener(() {
-          controller = PageController(initialPage: currentPage);
-          setState(() {
-            currentPage = controller.page.toInt();
-          });
-        });
-        break;
-      case AppLifecycleState.detached:
-        break;
-      case AppLifecycleState.inactive:
-        break;
-      case AppLifecycleState.paused:
-        break;
-    }
   }
 
   void goToScreenAfterNotification(String payload) async {
