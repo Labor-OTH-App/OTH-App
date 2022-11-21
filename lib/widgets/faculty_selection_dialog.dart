@@ -7,6 +7,7 @@ import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FacultySelectionDialog extends StatefulWidget {
   const FacultySelectionDialog({Key key}) : super(key: key);
@@ -33,14 +34,16 @@ class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text("Wähle deine Fakultät"),
+      title: Text(loc.faculty_selection_title),
       content: FacultySelection(
           newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
       actions: <Widget>[
         Consumer<Config>(
           builder: (ctx, config, _) => TextButton(
-            child: const Text("Ok"),
+            child: Text(loc.faculty_selection_okay),
             onPressed: () async {
               await config.storeConfigData(_newFaculty);
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());

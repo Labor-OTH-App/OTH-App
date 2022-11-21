@@ -160,6 +160,8 @@ class OthApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(
@@ -192,7 +194,7 @@ class OthApp extends StatelessWidget {
           LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
         },
         child: MaterialApp(
-          title: "OTH APP",
+          title: loc.main_title.toUpperCase(),
           showSemanticsDebugger: false,
           theme: ThemeData(
             primaryColor: ColorsHelper.PRIMARY_COLOR,
@@ -298,6 +300,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
+  AppLocalizations _loc;
   StreamSubscription<String> _selectListener;
   StreamSubscription<ReceivedNotification> _didReceiveListener;
 
@@ -320,7 +323,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           actions: [
             CupertinoDialogAction(
               isDefaultAction: true,
-              child: const Text('Ok'),
+              child: Text(_loc?.home_received_notification_okay ?? ''),
               onPressed: () async {
                 Navigator.of(context, rootNavigator: true).pop();
                 goToScreenAfterNotification(receivedNotification.payload);
@@ -393,10 +396,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   " - " +
                   formatter.format(electionInfo.electionEnd);
               // get year for heading
-              String heading = Provider.of<LanguagesService>(context).isGermanOn
-                  ? "Hochschulwahlen "
-                  : "University Elections " +
-                      DateFormat("yyyy").format(electionInfo.electionStart);
+              String heading =
+                  '${_loc.main_election_heading} ${DateFormat("yyyy").format(electionInfo.electionStart)}';
 
               // scaling
               double maxHeight = MediaQuery.of(context).size.height / 8;
@@ -496,6 +497,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
@@ -508,11 +511,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               : Scaffold(
                   appBar: AppBar(
                     centerTitle: true,
-                    title: const Text("OTH APP"),
+                    title: Text(_loc.main_title),
                     actions: <Widget>[
                       IconButton(
                         icon: const Icon(Icons.settings),
-                        tooltip: "Einstellungen",
+                        tooltip: _loc.main_tooltip_settings,
                         onPressed: () {
                           Navigator.of(context)
                               .pushNamed(SettingsScreen.routeName);
@@ -520,7 +523,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       ),
                       IconButton(
                         icon: const Icon(Icons.info_outline),
-                        tooltip: "Informationen",
+                        tooltip: _loc.main_tooltip_informations,
                         onPressed: () {
                           Navigator.of(context).pushNamed(InfoScreen.routeName);
                         },

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../providers/config.dart';
 
@@ -14,6 +15,8 @@ class FacultySelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     var config = Provider.of<Config>(context, listen: false);
     config.loadFaculties();
 
@@ -31,7 +34,10 @@ class FacultySelection extends StatelessWidget {
                     children: <Widget>[
                       LoadingIndicator(context).get(),
                       const SizedBox(height: 10),
-                      const Text("Lade Fakultäten..", style: TextStyle(fontSize: 18))
+                      Text(
+                        loc.faculty_selection_loading,
+                        style: const TextStyle(fontSize: 18),
+                      )
                     ],
                   )
                 : Card(
@@ -43,9 +49,7 @@ class FacultySelection extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: DropdownButton<String>(
                         isExpanded: true,
-                        hint: const Text(
-                          "FAKULTÄTEN",
-                        ),
+                        hint: Text(loc.faculty_selection_hint),
                         items: config.faculties.map((faculty) {
                           return DropdownMenuItem<String>(
                             value: faculty["id"],
@@ -59,7 +63,8 @@ class FacultySelection extends StatelessWidget {
                           setNewFaculty(value);
                         },
                         value: newFaculty,
-                        style: const TextStyle(fontSize: 15, color: Colors.black),
+                        style:
+                            const TextStyle(fontSize: 15, color: Colors.black),
                       ),
                     ),
                   ),

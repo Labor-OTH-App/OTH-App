@@ -1,6 +1,13 @@
 {
     "dev_info___": "Use 'flutter gen-l10n' to regenerate the language files (if modified)",
 
+    "main_title": "OTH App",
+    "main_tooltip_settings": "Einstellungen",
+    "main_tooltip_informations": "Informationen",
+    "main_election_heading": "Hochschulwahlen",
+    
+    "home_received_notification_okay": "Okay",
+
     "bus_connection_title": "Busverbindungen",
     "bus_connection_bus_connections_not_available": "Busverbindungen nicht verfügbar",
     "bus_connection_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
@@ -158,5 +165,71 @@
     "rss_feed_title": "Neuigkeiten",
     "rss_feed_tooltip_filter": "Liste filtern",
     "rss_feed_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
-    "rss_feed_tooltip_refresh": "Aktualisieren"
+    "rss_feed_tooltip_refresh": "Aktualisieren",
+
+    "reorderable_feature_notification_count": "Benachrichtigungsanzahl für",
+    "reorderable_feature_nav_news": "Neuigkeiten",
+    "reorderable_feature_nav_timetable": "Stundenplan",
+    "reorderable_feature_nav_calendar": "Kalender",
+    "reorderable_feature_nav_search_learning_space": "Lernraumsuche",
+    "reorderable_feature_nav_canteen_plan": "Mensaplan",
+    "reorderable_feature_nav_job_market": "Jobbörse",
+    "reorderable_feature_nav_bus_schedule": "Fahrpläne",
+    "reorderable_feature_nav_useful_links": "Nützliche Links",
+    "reorderable_feature_nav_campus_navigation": "Campus Navigation",
+
+    "dialog_oth_delete_cancel": "Abbrechen",
+    "dialog_oth_delete_delete": "Löschen",
+
+    "dialog_multiselect_cancel": "Abbrechen",
+    "dialog_multiselect_okay": "Okay",
+
+    "faculty_selection_title": "Wähle deine Fakultät",
+    "faculty_selection_okay": "Okay",
+    "faculty_selection_loading": "Lade Fakultäten",
+    "faculty_selection_hint": "Fakultäten",
+
+    "timetable_subject_form_informations": "Informationen (optional)",
+    "timetable_subject_form_validate_name": "Du musst den Namen der Veranstaltung angeben.",
+    "timetable_subject_form_validate_short_name": "Du musst ein Kürzel angeben.",
+    "timetable_subject_form_validate_professor_and_color": "Du musst einen Professor angeben.",
+    "timetable_subject_form_general_infos": "Allgemeine Infos",
+    "timetable_subject_form_name": "Name",
+    "timetable_subject_form_no_recommendations": "Keine Vorschläge gefunden...",
+    "timetable_subject_form_abbreviation": "Kürzel",
+    "timetable_subject_form_professor": "Professor",
+    "timetable_subject_color_select": "Farbe auswählen",
+    "timetable_subject_color": "Farbe",
+
+    "timetable_subject_tile_dialog_title": "Fach löschen",
+    "timetable_subject_tile_dialog_content_1": "Willst du das Fach",
+    "timetable_subject_tile_dialog_content_2": "wirklich löschen? Es werden dadurch auch alle Vorlesungen/Übungen dieses Faches gelöscht.",
+    "timetable_subject_tile_export_subject": "Fach exportieren",
+    "timetable_subject_tile_delete_subject": "Fach löschen",
+
+    "rss_feed_faculty_filter_dialog_title": "Auswahl der Neuigkeiten",
+    "rss_feed_faculty_filter_dialog_cancel": "Abbrechen",
+    "rss_feed_faculty_filter_dialog_okay": "Okay",
+    "rss_feed_faculty_filter_error": "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+    "rss_feed_faculty_filter_select_all": "Alle auswählen",
+    
+    "help_description": "Hier erfährst du wie du die App optimal benutzen kannst und es werden häufig gestellte Fragen beantwortet.",
+    "help_entry_bus_connection_title": "Fahrpläne",
+    "help_entry_bus_connection_description": "Sobald du deinen Standort ausgewählt hast werden dir die nächsten abgehenden Busse angezeigt. Dabei ist \"OTH-Regensburg\" die Haltestelle an der Universitätsstraße und \"Techcampus / OTH\" ist an der Galgenbergstraße. \"Prüfening\"  ist im Westen von Regensburg und \"Universität Regensburg\" ist nördlich der OTH an der Universitätsstraße.",
+    "help_entry_calendar_title": "Kalender",
+    "help_entry_calendar_description": "Hier findest du alle öffentlichen Termine der OTH Regensburg.",
+    "help_entry_canteen_title": "Mensaplan",
+    "help_entry_canteen_description": "Hier findest du die aktuellen Gerichte in der Mensa/Cafeteria der OTH Regensburg und der Universität Regensburg.",
+    "help_entry_job_board_title": "Jobbörse",
+    "help_entry_job_board_description": "Offene Stellen in und außerhalb Regensburgs.",
+    "help_entry_news_title": "Neuigkeiten",
+    "help_entry_news_description": "Hier siehst du Neuigkeiten von deiner Fakultät.",
+    "help_entry_learning_space_search_title": "Lernraumsuche",
+    "help_entry_learning_space_search_description": "Hier findest du eine Übersicht über aktuell (freie) Räume der OTH Regensburg.",
+    "help_entry_timetable_title": "Stundenplan",
+    "help_entry_timetable_description": "Hier kannst du einen eigenen Stundenplan erstellen - die Daten sind jedoch nur lokal in der App gespeichert. Wenn du die OTH-App deinstalliert sind auch die Daten verloren.",
+    "help_entry_useful_links_title": "Nützliche Links",
+    "help_entry_useful_links_description": "Hier findest du nützliche Links rund um die Organisation deines Studiums.",
+    "help_entry_campus_navigation_title": "Campus Navigation",
+    "help_entry_campus_navigation_description": "Hier kannst du zwischen den Räumen der Universität Regensburg oder OTH Regensburg navigieren."
 }

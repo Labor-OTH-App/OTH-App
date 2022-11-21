@@ -1,6 +1,13 @@
 {
     "dev_info___": "Use 'flutter gen-l10n' to regenerate the language files (if modified)",
 
+    "main_title": "OTH App",
+    "main_tooltip_settings": "Settings",
+    "main_tooltip_informations": "Informations",
+    "main_election_heading": "University Elections",
+
+    "home_received_notification_okay": "Okay",
+
     "bus_connection_title": "Bus connections",
     "bus_connection_bus_connections_not_available": "Bus connections not available",
     "bus_connection_loading_error": "Oops! Unfortunately an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise please try again later.",
@@ -158,5 +165,71 @@
     "rss_feed_title": "News",
     "rss_feed_tooltip_filter": "Filter list",
     "rss_feed_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
-    "rss_feed_tooltip_refresh": "Refresh"
+    "rss_feed_tooltip_refresh": "Refresh",
+
+    "reorderable_feature_notification_count": "Notification count for",
+    "reorderable_feature_nav_news": "News",
+    "reorderable_feature_nav_timetable": "Timetable",
+    "reorderable_feature_nav_calendar": "Calendar",
+    "reorderable_feature_nav_search_learning_space": "Search learning space",
+    "reorderable_feature_nav_canteen_plan": "Canteen plan",
+    "reorderable_feature_nav_job_market": "Job market",
+    "reorderable_feature_nav_bus_schedule": "Bus schedule",
+    "reorderable_feature_nav_useful_links": "Useful links",
+    "reorderable_feature_nav_campus_navigation": "Campus navigation",
+    
+    "dialog_oth_delete_cancel": "Cancel",
+    "dialog_oth_delete_delete": "Delete",
+
+    "dialog_multiselect_cancel": "Cancel",
+    "dialog_multiselect_okay": "Okay",
+
+    "faculty_selection_title": "Choose your faculty",
+    "faculty_selection_okay": "Okay",
+    "faculty_selection_loading": "Loading faculties",
+    "faculty_selection_hint": "Faculties",
+
+    "timetable_subject_form_informations": "Informations (optional)",
+    "timetable_subject_form_validate_name": "You must specify the name of the event.",
+    "timetable_subject_form_validate_short_name": "You must specify an abbreviation.",
+    "timetable_subject_form_validate_professor_and_color": "You must specify a professor.",
+    "timetable_subject_form_general_infos": "General info",
+    "timetable_subject_form_name": "Name",
+    "timetable_subject_form_no_recommendations": "No proposals found...",
+    "timetable_subject_form_abbreviation": "Abbreviation",
+    "timetable_subject_form_professor": "Professor",
+    "timetable_subject_color_select": "Select color",
+    "timetable_subject_color": "Color",
+
+    "timetable_subject_tile_dialog_title": "Delete subject",
+    "timetable_subject_tile_dialog_content_1": "Do really you want to delete the subject",
+    "timetable_subject_tile_dialog_content_2": "? This will also delete all lectures/exercises of this subject.",
+    "timetable_subject_tile_export_subject": "Export subject",
+    "timetable_subject_tile_delete_subject": "Delete subject",
+
+    "rss_feed_faculty_filter_dialog_title": "News selection",
+    "rss_feed_faculty_filter_dialog_cancel": "Cancel",
+    "rss_feed_faculty_filter_dialog_okay": "Okay",
+    "rss_feed_faculty_filter_error": "Oops! Sorry, an error has occurred.\nTry again later",
+    "rss_feed_faculty_filter_select_all": "Select all",
+
+    "help_description": "Here you can learn how to use the app optimally and frequently asked questions are answered.",
+    "help_entry_bus_connection_title": "Bus connections",
+    "help_entry_bus_connection_description": "Once you have selected your location, the next outgoing buses will be displayed. \"OTH-Regensburg\" is the bus stop on Universitätsstraße and \"Techcampus / OTH\" is on Galgenbergstraße. \"Prüfening\" is in the west of Regensburg and \"Universität Regensburg\" is north of OTH on Universitätsstraße.",
+    "help_entry_calendar_title": "Calendar",
+    "help_entry_calendar_description": "Here you can find all public dates of the OTH Regensburg.",
+    "help_entry_canteen_title": "Canteen plan",
+    "help_entry_canteen_description": "Here you can find the current dishes in the Mensa/Cafeteria of the OTH Regensburg and the University of Regensburg.",
+    "help_entry_job_board_title": "Job board",
+    "help_entry_job_board_description": "Open positions in and outside Regensburg.",
+    "help_entry_news_title": "News",
+    "help_entry_news_description": "Here you can see news from your faculty.",
+    "help_entry_learning_space_search_title": "Learning space search",
+    "help_entry_learning_space_search_description": "Here you can find an overview of currently (free) rooms at the OTH Regensburg.",
+    "help_entry_timetable_title": "Timetable",
+    "help_entry_timetable_description": "Here you can create your own timetable - but the data is only stored locally in the app. If you uninstall the OTH app, the data is also lost.",
+    "help_entry_useful_links_title": "Useful links",
+    "help_entry_useful_links_description": "Here you will find useful links concerning the organization of your studies.",
+    "help_entry_campus_navigation_title": "Campus navigation",
+    "help_entry_campus_navigation_description": "Here you can navigate between the rooms of the University of Regensburg or OTH Regensburg."
 }
