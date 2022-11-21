@@ -56,6 +56,7 @@ class Building {
     for (Plan plan in plans) {
       numFloors.add(plan.floor);
     }
+    numFloors.sort();
     return numFloors;
   }
 
