@@ -231,5 +231,21 @@
     "help_entry_useful_links_title": "Nützliche Links",
     "help_entry_useful_links_description": "Hier findest du nützliche Links rund um die Organisation deines Studiums.",
     "help_entry_campus_navigation_title": "Campus Navigation",
-    "help_entry_campus_navigation_description": "Hier kannst du zwischen den Räumen der Universität Regensburg oder OTH Regensburg navigieren."
+    "help_entry_campus_navigation_description": "Hier kannst du zwischen den Räumen der Universität Regensburg oder OTH Regensburg navigieren.",
+
+    "bus_start_location_selection_loading_error": "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.",
+    "bus_start_location_selection_from": "Von",
+    "bus_start_location_selection_dialog_title": "Wähle deinen Standort",
+    "bus_start_location_selection_dialog_okay": "Okay",
+
+    "event_category_title": "Kalender Auswahl",
+    "event_category_cancel": "Abbrechen",
+    "event_category_okay": "Okay",
+    "event_category_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+
+    "filter_list_select_all": "Alle auswählen",
+
+    "canteen_selection_loading_error": "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.",
+    "canteen_selection_choose_canteen": "Mensa wählen",
+    "canteen_selection_okay": "Okay"
 }
