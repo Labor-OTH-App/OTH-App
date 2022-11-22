@@ -8,6 +8,7 @@ import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EventCategoryDialog extends StatefulWidget {
   final DateTime selectedDate;
@@ -20,13 +21,15 @@ class EventCategoryDialog extends StatefulWidget {
 }
 
 class _EventCategoryDialogState extends State<EventCategoryDialog> {
-
+  AppLocalizations _loc;
   final List<EventCategory> _eventCategories = [];
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text("Kalender Auswahl"),
+      title: Text(_loc.event_category_title),
       content: BlocBuilder(
         bloc: BlocProvider.of<DataBloc>(context),
         builder: (BuildContext context, DataState state) {
@@ -49,7 +52,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
       actions: <Widget>[
         TextButton(
           child: Text(
-            'Abbrechen',
+            _loc.event_category_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () {
@@ -58,7 +61,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
         ),
         TextButton(
           child: Text(
-            'Ok',
+            _loc.event_category_okay,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () async {
@@ -82,11 +85,10 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
   }
 
   Widget _getErrorContent() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
-      child: Text(
-          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
-          textAlign: TextAlign.center),
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child:
+          Text(_loc.event_category_loading_error, textAlign: TextAlign.center),
     );
   }
 }
@@ -101,9 +103,8 @@ class FilterList extends StatefulWidget {
 }
 
 class _FilterListState extends State<FilterList> {
-
+  AppLocalizations _loc;
   List<EventCategory> _eventCategories;
-
 
   @override
   void initState() {
@@ -129,6 +130,8 @@ class _FilterListState extends State<FilterList> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     _eventCategories.sort((c1, c2) => c1.name.compareTo(c2.name));
     return SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
@@ -147,11 +150,12 @@ class _FilterListState extends State<FilterList> {
                     return value.isSelected == true;
                   }),
                   onChanged: (allSelected) => _handleAllSelected(allSelected),
-                  title: const Text('Alle auswählen'),
+                  title: Text(_loc.filter_list_select_all),
                 );
               } else {
                 return CheckboxListTile(
-                  activeColor: _eventCategories[index - 1].color ?? Theme.of(context).primaryColor,
+                  activeColor: _eventCategories[index - 1].color ??
+                      Theme.of(context).primaryColor,
                   value: _eventCategories[index - 1].isSelected,
                   onChanged: (changedValue) {
                     setState(() {
@@ -166,4 +170,3 @@ class _FilterListState extends State<FilterList> {
         ));
   }
 }
-

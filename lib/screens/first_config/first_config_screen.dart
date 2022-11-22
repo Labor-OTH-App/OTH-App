@@ -103,7 +103,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                     child: IconButton(
                       icon: Image.asset("assets/icons/enter.png"),
                       iconSize: 35,
-                      tooltip: "Weiter",
+                      tooltip: _loc.first_config_btn_tooltip_next,
                       onPressed: () async {
                         if (_newFaculty == null) {
                           var title = _loc.first_config_error;

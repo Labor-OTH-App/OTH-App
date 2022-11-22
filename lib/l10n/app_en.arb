@@ -231,5 +231,21 @@
     "help_entry_useful_links_title": "Useful links",
     "help_entry_useful_links_description": "Here you will find useful links concerning the organization of your studies.",
     "help_entry_campus_navigation_title": "Campus navigation",
-    "help_entry_campus_navigation_description": "Here you can navigate between the rooms of the University of Regensburg or OTH Regensburg."
+    "help_entry_campus_navigation_description": "Here you can navigate between the rooms of the University of Regensburg or OTH Regensburg.",
+
+    "bus_start_location_selection_loading_error": "An error has occurred. Please try again later.",
+    "bus_start_location_selection_from": "From",
+    "bus_start_location_selection_dialog_title": "Choose your location",
+    "bus_start_location_selection_dialog_okay": "Okay",
+
+    "event_category_title": "Calendar selection",
+    "event_category_cancel": "Cancel",
+    "event_category_okay": "Okay",
+    "event_category_loading_error": "Oops! Unfortunately an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise please try again later.",
+
+    "filter_list_select_all": "Select all",
+
+    "canteen_selection_loading_error": "An error has occurred. Please try again later.",
+    "canteen_selection_choose_canteen": "Choose canteen",
+    "canteen_selection_okay": "Okay"
 }
