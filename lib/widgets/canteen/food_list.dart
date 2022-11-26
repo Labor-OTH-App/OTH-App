@@ -7,6 +7,7 @@ import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'food_backup_images.dart';
 
 class FoodList extends StatefulWidget {
   final List<DateTime> selectableDates;
@@ -174,7 +175,16 @@ class _FoodListState extends State<FoodList> {
                       maxWidth: 92,
                       maxHeight: 92,
                   ),
-                  child: food.url != null ? Image.network('https://${food.url}') : null,
+                  //child: food.url != null ? Image.network('https://${food.url}') : null, //Bilder einfügen
+                  child: food.url != null
+                      ? Image.network('https://${food.url}')
+                      : FoodBackupPictures.containsKey(food.name)
+                          ? Image(
+                              image: AssetImage(FoodBackupPictures[food.name]))
+                          : const Image(
+                              image: AssetImage(
+                                  'assets/icons/mensa_extra/No_image_available.png')),
+                ),
               ),
             ),
           ),
