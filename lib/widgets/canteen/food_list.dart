@@ -11,7 +11,6 @@ import 'food_backup_images.dart';
 //import 'package:oth_app/screens/canteen/canteen_screen.dart';
 import 'dart:typed_data';
 import 'package:photo_view/photo_view.dart';
-import 'package:oth_app/main.dart';
 
 class FoodList extends StatefulWidget {
   final List<DateTime> selectableDates;
@@ -204,25 +203,21 @@ class _FoodListState extends State<FoodList> {
   }
 
   void _showImage(BuildContext context, Image img) {
-    showDialog<bool>(
-        context: context,
-        builder: (BuildContext context) {
-          if (img != null) {
+    if (img != null) {
+      showGeneralDialog(
+          context: context,
+          pageBuilder: (dialogContex, animation, secondaryAnimation) {
             return GestureDetector(
                 onTap: () {
-                  //Navigator.of(context, rootNavigator: true).pop();
-                  //Navigator.of(context).pushNamed(CanteenOverviewScreen.routeName);
-                  Navigator.of(context).pushNamed(HomeScreen.routeName);
+                  Navigator.of(context).pop();
                 },
                 child: PhotoView(
                   imageProvider: img.image,
                   minScale: PhotoViewComputedScale.contained,
                   maxScale: 5.0,
                 ));
-          } else {
-            return null;
-          }
-        });
+          });
+    }
   }
 
   Widget _buildTrailingIcon(Food food) {
