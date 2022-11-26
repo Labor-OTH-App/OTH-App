@@ -7,6 +7,7 @@ import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'food_backup_images.dart';
 
 class FoodList extends StatefulWidget {
   final List<DateTime> selectableDates;
@@ -175,43 +176,13 @@ class _FoodListState extends State<FoodList> {
                   //child: food.url != null ? Image.network('https://${food.url}') : null, //Bilder einfügen
                   child: food.url != null
                       ? Image.network('https://${food.url}')
-                      : food.name == 'Curry Kokos Suppe'
-                          ? const Image(
+                      : FoodBackupPictures.containsKey(food.name)
+                          ? Image(
+                              image: AssetImage(FoodBackupPictures[food.name]))
+                          : const Image(
                               image: AssetImage(
-                                  'assets/icons/mensa_extra/curry-kokos-suppe.jpg'))
-                          : food.name == 'Gemischter Salat'
-                              ? const Image(
-                                  image: AssetImage(
-                                      'assets/icons/mensa_extra/salat.jpg'))
-                              : food.name == 'Pommes frites'
-                                  ? const Image(
-                                      image: AssetImage(
-                                          'assets/icons/mensa_extra/pommes.jpg'))
-                                  : food.name == 'Mediterran Wedges'
-                                      ? const Image(
-                                          image: AssetImage(
-                                              'assets/icons/mensa_extra/wedges.jpg'))
-                                      : food.name == 'Tiramisu im Glas'
-                                          ? const Image(
-                                              image: AssetImage(
-                                                  'assets/icons/mensa_extra/tiramisu.jpg'))
-                                          : food.name == 'Heidelbeerquark'
-                                              ? const Image(
-                                                  image: AssetImage(
-                                                      'assets/icons/mensa_extra/heidelbeerquark.jpg'))
-                                              : food.name ==
-                                                      'Moccapudding - vegan'
-                                                  ? const Image(
-                                                      image: AssetImage(
-                                                          'assets/icons/mensa_extra/pudding_dark.jpg'))
-                                                  :
-                                                  //food.name == 'Mediterran Wedges' ? const Image(image: AssetImage('assets/icons/mensa_extra/wedges.jpg')) :
-
-                                                  const Image(
-                                                      image: AssetImage(
-                                                          'assets/icons/mensa_extra/No_image_available.png')),
-                  //color: Theme.of(context).colorScheme.secondary,)
-                ), //Bilder einfügen
+                                  'assets/icons/mensa_extra/No_image_available.png')),
+                ),
               ),
             ),
           ),
