@@ -147,6 +147,7 @@ void main() async {
     selectNotificationSubject.add(payload);
   });
 
+
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 

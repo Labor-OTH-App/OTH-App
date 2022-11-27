@@ -80,7 +80,6 @@ class DateHelper {
     return days[day] ?? days[0];
   }
 
-
   /// Returns repetition map (internal method)
   static Map<int, String> _getRepetitionMap(BuildContext context) {
     AppLocalizations loc = AppLocalizations.of(context);
