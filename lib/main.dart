@@ -147,6 +147,10 @@ void main() async {
     selectNotificationSubject.add(payload);
   });
 
+  // Initialize Languages store
+  // TODO: check wether this is the right place
+  await LanguagesStore.init();
+
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // restrict the app orientation to portrait
