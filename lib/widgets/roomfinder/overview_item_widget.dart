@@ -9,7 +9,6 @@ import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
   final Building building;
@@ -67,8 +66,6 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           const Spacer(),
                           Text(
-                            //building.rooms.length.toString() +
-                                //' ${loc.overview_item_free_rooms}',
                                 _getTextToDisplay(' ${loc.overview_item_free_rooms}'),
                             textAlign: TextAlign.right,
                             maxLines: 5,
@@ -114,7 +111,7 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             building == null
-                                ? 'nahestgelegende Räume'
+                                ? 'nahestgelegene Räume'
                                 : building.letter + ' ${loc.overview_item_house}',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,

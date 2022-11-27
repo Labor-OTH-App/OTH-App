@@ -23,6 +23,7 @@ class LanguagesStore extends ChangeNotifier {
     await _preferences?.setInt(_keyLanguage, language.index);
     notifyListeners();
   }
+}
 
   AppLanguage getLanguage() => AppLanguage.values
       .elementAt(_preferences?.getInt(_keyLanguage) ?? AppLanguage.de.index);
