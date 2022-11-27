@@ -145,6 +145,10 @@ void main() async {
     selectNotificationSubject.add(payload);
   });
 
+  // Initialize Languages store
+  // TODO: check wether this is the right place
+  await LanguagesStore.init();
+
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
@@ -194,7 +198,7 @@ class OthApp extends StatelessWidget {
           LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
         },
         child: MaterialApp(
-          title: loc.main_title.toUpperCase(),
+          title: (loc?.main_title ?? '').toUpperCase(),
           showSemanticsDebugger: false,
           theme: ThemeData(
             primaryColor: ColorsHelper.PRIMARY_COLOR,
@@ -211,6 +215,7 @@ class OthApp extends StatelessWidget {
           ),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          locale: Locale(LanguagesStore.getLanguage().name),
           home: const HomeScreen(),
           onGenerateRoute: (settings) {
             final arguments = settings.arguments;

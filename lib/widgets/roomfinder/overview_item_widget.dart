@@ -5,6 +5,7 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
@@ -39,6 +40,8 @@ class OverviewItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc;
+
     return Stack(
       children: <Widget>[
         // Card with description/content
@@ -107,7 +110,7 @@ class OverviewItemWidget extends StatelessWidget {
                           Text(
                             building == null
                                 ? 'nahestgelegene Räume'
-                                : building.letter + " Gebäude",
+                                : building.letter + ' ${loc.overview_item_house}',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -120,7 +123,7 @@ class OverviewItemWidget extends StatelessWidget {
                                   onTap: () => showDialog(
                                       context: context,
                                       builder: (context) =>
-                                          _buildPlanDialog(context)),
+                                          _buildPlanDialog(context, loc)),
                                   child: const Icon(Icons.map,
                                       size: 25, color: Colors.white))
                               : const SizedBox(),
@@ -135,13 +138,13 @@ class OverviewItemWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildPlanDialog(BuildContext context) {
+  Widget _buildPlanDialog(BuildContext context, AppLocalizations loc) {
     var size = MediaQuery.of(context).size;
 
     return AlertDialog(
-      title: const Text(
-        "Gebäudepläne",
-        style: TextStyle(fontSize: 20),
+      title: Text(
+        loc.overview_item_house_plan,
+        style: const TextStyle(fontSize: 20),
       ),
       content: SizedBox(
         height: size.height * 0.21,
@@ -174,8 +177,7 @@ class OverviewItemWidget extends StatelessWidget {
                         arguments: PdfScreenArguments(
                             title: description,
                             pdfUrl: plan.url,
-                            errorMessage:
-                                "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
+                            errorMessage: loc.overview_item_house_plan_error),
                       ),
                     )
                   ],

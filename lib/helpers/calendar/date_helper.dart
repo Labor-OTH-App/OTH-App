@@ -1,34 +1,91 @@
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:oth_app/models/timetable/occurrence.dart';
 
 class DateHelper {
-  static String getFormattedDateString(Event event) {
+  /// Returns localized weekday bay index (0-6)
+  static String getLocalizedWeekdayByIndex(BuildContext context, int index) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
+    final days = {
+      0: loc.monday,
+      1: loc.tuesday,
+      2: loc.wednesday,
+      3: loc.thursday,
+      4: loc.friday,
+      5: loc.saturday,
+      6: loc.sunday
+    };
+
+    return days[index] ?? days[0];
+  }
+
+  /// Returns localized repetition intervals (0-3)
+  static String getLocalizedRepetitionIntervalsByIndex(
+      BuildContext context, int index) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
+    final repetitions = {
+      0: loc.repetition_one_time,
+      1: loc.repetition_weekly,
+      2: loc.repetition_two_weekly,
+      3: loc.repetition_four_weekly,
+    };
+
+    return repetitions[index] ?? repetitions[1];
+  }
+
+  /// Returns localized repetition intervals (0-3)
+  static String getLocalizedRepetitionIntervalsByRepetition(
+      BuildContext context, Repetition rep) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
+    final repetitions = {
+      Repetition.once: loc.repetition_one_time,
+      Repetition.weekly: loc.repetition_weekly,
+      Repetition.twoWeekly: loc.repetition_two_weekly,
+      Repetition.fourWeekly: loc.repetition_four_weekly,
+    };
+
+    return repetitions[rep] ?? repetitions[1];
+  }
+
+  static String getFormattedDateString(BuildContext context, Event event) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     if (event.endTime.difference(event.startTime).inDays <= 1) {
       return DateFormat.yMMMEd("de_DE").format(event.startTime).toString() +
           '\n' +
           (event.isAllDay
-              ? 'ganztägig'
+              ? loc.all_day
               : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr');
     } else {
       return DateFormat.yMMMEd("de_DE").format(event.startTime).toString() +
           ' - ${DateFormat.yMMMEd("de_DE").format(event.endTime).toString()}' +
           '\n' +
           (event.isAllDay
-              ? 'ganztägig'
+              ? loc.all_day
               : '${DateFormat.jm("de_DE").format(event.startTime).toString()} '
                   '- ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr');
     }
   }
 
-  static String getFormattedHourString(Event event) {
+  static String getFormattedHourString(BuildContext context, Event event) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return event.isAllDay
-        ? 'ganztägig'
-        : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr';
+        ? loc.all_day
+        : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} ${loc.o_clock}';
   }
 
-  static String getFormattedDateSpan(DateTime startTime, DateTime endTime) {
+  static String getFormattedDateSpan(
+      BuildContext context, DateTime startTime, DateTime endTime) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return DateFormat.yMMMEd("de_DE").format(startTime).toString() +
         ', ' +
-        '${DateFormat.jm("de_DE").format(startTime).toString()} - ${DateFormat.jm("de_DE").format(endTime).toString()} Uhr';
+        '${DateFormat.jm("de_DE").format(startTime).toString()} - ${DateFormat.jm("de_DE").format(endTime).toString()} ${loc.o_clock}';
   }
 }

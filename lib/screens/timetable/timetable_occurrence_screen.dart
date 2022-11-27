@@ -59,7 +59,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         .any((ttOcc) => ttOcc.id == _timetableOccurrence.id));
     _professorController.text = _timetableOccurrence.professor;
     _dateController.text = DateHelper.getFormattedDateSpan(
-        _timetableOccurrence.startTime, _timetableOccurrence.endTime);
+      context,
+      _timetableOccurrence.startTime,
+      _timetableOccurrence.endTime,
+    );
     _roomController.text = _timetableOccurrence.room;
     _eventNoteController.text = _timetableOccurrence.eventNote ?? "";
     _generalNoteController.text = _subject.generalNote ?? "";
@@ -126,7 +129,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       setState(() {
         _professorController.text = _timetableOccurrence.professor;
         _dateController.text = DateHelper.getFormattedDateSpan(
-            _timetableOccurrence.startTime, _timetableOccurrence.endTime);
+          context,
+          _timetableOccurrence.startTime,
+          _timetableOccurrence.endTime,
+        );
         _roomController.text = _timetableOccurrence.room;
         _eventNoteController.text = _timetableOccurrence.eventNote ?? "";
         _generalNoteController.text = _subject.generalNote ?? "";
@@ -148,8 +154,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       if (result.length >= 2) {
         _newStartDate = result[0];
         _newEndDate = result[1];
-        _dateController.text =
-            DateHelper.getFormattedDateSpan(_newStartDate, _newEndDate);
+        _dateController.text = DateHelper.getFormattedDateSpan(
+          context,
+          _newStartDate,
+          _newEndDate,
+        );
       }
     }
   }
@@ -260,8 +269,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                         child: _getBasicInfoTile(
                             Icons.access_time,
                             DateHelper.getFormattedDateSpan(
-                                _timetableOccurrence.startTime,
-                                _timetableOccurrence.endTime),
+                              context,
+                              _timetableOccurrence.startTime,
+                              _timetableOccurrence.endTime,
+                            ),
                             LIGHTER_COLOR,
                             _dateController))),
                 _getBasicInfoTile(Icons.location_on, _timetableOccurrence.room,
@@ -414,8 +425,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(right: 6.0, top: 2.0),
-                          child:
-                              Text(text, style: const TextStyle(fontSize: FONT_SIZE)),
+                          child: Text(text,
+                              style: const TextStyle(fontSize: FONT_SIZE)),
                         ),
                       ],
                     ),
@@ -430,8 +441,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     if (_subject.generalNote != null && _subject.generalNote != "") {
       return Container(
         decoration: const BoxDecoration(
-          borderRadius:
-              BorderRadius.vertical(bottom: Radius.circular(8.0)),
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(8.0)),
           color: DARKER_COLOR,
         ),
         constraints: const BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
@@ -478,10 +488,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          _getDeleteButton(),
-          _getEditButton()
-        ],
+        children: [_getDeleteButton(), _getEditButton()],
       ),
     );
   }

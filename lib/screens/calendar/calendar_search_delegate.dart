@@ -116,7 +116,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         return ListTile(
           isThreeLine: true,
           title: Text(event.name),
-          subtitle: Text(DateHelper.getFormattedDateString(event)),
+          subtitle: Text(DateHelper.getFormattedDateString(context, event)),
           onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
               arguments: event),
         );

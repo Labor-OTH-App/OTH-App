@@ -7,6 +7,7 @@ import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ExportCalendarDialog extends StatefulWidget {
   const ExportCalendarDialog({Key key}) : super(key: key);
@@ -16,15 +17,8 @@ class ExportCalendarDialog extends StatefulWidget {
 }
 
 class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
+  AppLocalizations _loc;
   DeviceCalendarPlugin _deviceCalendarPlugin;
-
-  String exportFailedNoPermission =
-      'Berechtigung verweigert. Export nicht möglich';
-  String exportFailedNoCalendar =
-      'Konnte nicht exportiert werden, da kein Kalenderprofil auf dem Gerät gefunden wurde.';
-  String exportFailedNoSubjects =
-      'Konnte nicht exportiert werden, da keine Fächer angelegt wurden.';
-  String exportSuccess = 'Kalender erfolgreich exportiert.';
 
   List<Calendar> _calendars;
   Calendar _selectedCalendar;
@@ -42,8 +36,10 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text("Wähle deinen Kalender zum Exportieren"),
+      title: Text(_loc.timetable_dialogs_export_calendar_title),
       content: SizedBox(
         height: MediaQuery.of(context).size.height * 0.6,
         width: MediaQuery.of(context).size.height * 0.5,
@@ -68,9 +64,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       actions: <Widget>[
         TextButton(
           child: Text(
-            'Abbrechen',
+            _loc.timetable_dialogs_export_calendar_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
-            semanticsLabel: "Abbrechen",
           ),
           onPressed: () {
             Navigator.of(context).pop();
@@ -78,9 +73,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         ),
         TextButton(
             child: Text(
-              'Exportieren',
+              _loc.timetable_dialogs_export_calendar_export,
               style: TextStyle(color: Theme.of(context).primaryColor),
-              semanticsLabel: "Exportieren",
             ),
             onPressed: () {
               exportCalendar();
@@ -94,7 +88,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       await _addEventsToCalendar();
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(exportFailedNoCalendar);
+      showSuccessOrFailureDialog(
+        _loc.timetable_dialogs_export_calendar_error_no_calendar,
+      );
     }
   }
 
@@ -116,10 +112,14 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         }
       }
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(exportSuccess);
+      showSuccessOrFailureDialog(
+        _loc.timetable_dialogs_export_calendar_success,
+      );
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(exportFailedNoSubjects);
+      showSuccessOrFailureDialog(
+        _loc.timetable_dialogs_export_calendar_error_no_subjects,
+      );
     }
   }
 
@@ -130,7 +130,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
           Navigator.of(context).pop();
-          showSuccessOrFailureDialog(exportFailedNoPermission);
+          showSuccessOrFailureDialog(
+            _loc.timetable_dialogs_export_calendar_error_permission,
+          );
           return;
         }
       }
@@ -141,7 +143,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
           _selectedCalendar = _calendars[0];
         } else {
           Navigator.of(context).pop();
-          showSuccessOrFailureDialog(exportFailedNoCalendar);
+          showSuccessOrFailureDialog(
+            _loc.timetable_dialogs_export_calendar_error_no_calendar,
+          );
         }
       });
     } catch (error, stacktrace) {
@@ -157,7 +161,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
           title: Text(text),
           actions: <Widget>[
             TextButton(
-                child: const Text('OK'),
+                child: Text(_loc.timetable_dialogs_export_calendar_dialog_okay),
                 onPressed: () {
                   Navigator.of(context).pop();
                 }),

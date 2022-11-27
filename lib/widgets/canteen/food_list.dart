@@ -6,6 +6,7 @@ import 'package:oth_app/blocs/canteen/canteen_state.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FoodList extends StatefulWidget {
   final List<DateTime> selectableDates;
@@ -21,8 +22,12 @@ class FoodList extends StatefulWidget {
 }
 
 class _FoodListState extends State<FoodList> {
+  AppLocalizations _loc;
+
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return PageView.builder(
       controller: widget.pageController,
       onPageChanged: widget.onPageChanged,
@@ -64,7 +69,7 @@ class _FoodListState extends State<FoodList> {
                 _buildFoodListWidgets(groupBy(food, (val) => val.category)),
           ));
     } else {
-      return const Center(child: Text("Mensaplan (noch) nicht verfügbar"));
+      return Center(child: Text(_loc.canteen_food_list_empty));
     }
   }
 
@@ -73,8 +78,9 @@ class _FoodListState extends State<FoodList> {
       padding: EdgeInsets.all(16),
       child: Center(
         child: Text(
-          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+          _loc.canteen_food_list_error,
           textAlign: TextAlign.center,
+        ),
         ),
       ),
     );
@@ -96,6 +102,9 @@ class _FoodListState extends State<FoodList> {
     }
     return widgetList;
   }
+
+  //5+6 erstellt die Gruppe Suppe
+  //7+8 einmal für jedes Gericht
 
   List<Widget> _buildFoodGroup(
       String group, Map<dynamic, List<Food>> foodList) {
