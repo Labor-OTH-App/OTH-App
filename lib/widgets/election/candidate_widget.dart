@@ -10,15 +10,14 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/models/election/candidate_detail_screen_arguments.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateWidget extends StatefulWidget {
   final Candidate candidate;
   final bool isFavorite;
 
   const CandidateWidget(
-      {Key key,
-      @required this.candidate,
-      @required this.isFavorite})
+      {Key key, @required this.candidate, @required this.isFavorite})
       : super(key: key);
 
   @override
@@ -26,6 +25,7 @@ class CandidateWidget extends StatefulWidget {
 }
 
 class _CandidateWidgetState extends State<CandidateWidget> {
+  AppLocalizations _loc;
   final electionRepo = ElectionRepository.instance;
 
   @override
@@ -44,6 +44,8 @@ class _CandidateWidgetState extends State<CandidateWidget> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return BlocConsumer(
         bloc: BlocProvider.of<CandidateBloc>(context),
         listener: (BuildContext context, CandidateState state) {
@@ -121,7 +123,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                               fontSize: 14,
                                               color: Colors.black54)),
                                       Text(
-                                          "Semester " +
+                                          "${_loc.election_candidate_widget_semester} " +
                                               candidate.term.toString(),
                                           style: const TextStyle(
                                               fontSize: 14,
@@ -150,8 +152,8 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                           : Icons.bookmark_border),
                       iconSize: 30,
                       tooltip: candidate.isFavorite
-                          ? "Von Favoriten entfernen"
-                          : "Zu Favoriten hinzufügen",
+                          ? _loc.election_candidate_widget_favorite_delete
+                          : _loc.election_candidate_widget_favorite_add,
                       onPressed: () async {
                         BlocProvider.of<CandidateBloc>(context)
                             .add(UpdateFavoriteStatus(candidate));

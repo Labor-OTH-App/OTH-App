@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DateSelection extends StatelessWidget {
   final List<DateTime> selectableDates;
@@ -12,6 +13,8 @@ class DateSelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return Container(
       height: 48,
       decoration: BoxDecoration(
@@ -20,7 +23,7 @@ class DateSelection extends StatelessWidget {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: _buildDateNavigationBox(),
+        children: _buildDateNavigationBox(loc),
       ),
     );
   }
@@ -35,7 +38,7 @@ class DateSelection extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildDateNavigationBox() {
+  List<Widget> _buildDateNavigationBox(AppLocalizations loc) {
     // Check, if the go-one-day-back button should be enabled
     var yesterday = selectedDate.add(const Duration(days: -1));
 
@@ -45,7 +48,7 @@ class DateSelection extends StatelessWidget {
 
     var backwardButton = _buildChangeDateButton(
         const Icon(Icons.arrow_back_ios),
-        "Einen Tag zurück",
+        loc.canteen_date_selection_previous,
         selectableDates.contains(yesterday)
             ? () => pageController.previousPage(
                 duration: const Duration(milliseconds: 250), curve: Curves.ease)
@@ -73,7 +76,7 @@ class DateSelection extends StatelessWidget {
 
     var forwardButton = _buildChangeDateButton(
         const Icon(Icons.arrow_forward_ios),
-        "Einen Tag vorwärts",
+        loc.canteen_date_selection_forward,
         selectableDates.contains(tomorrow)
             ? () => pageController.nextPage(
                 duration: const Duration(milliseconds: 250), curve: Curves.ease)

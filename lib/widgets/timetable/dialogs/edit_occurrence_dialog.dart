@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditOccurrenceDialog extends StatelessWidget {
   final Subject subject;
@@ -23,8 +24,10 @@ class EditOccurrenceDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text("Was willst du bearbeiten?"),
+      title: Text(loc.timetable_dialogs_edit_occurrence_dialog_title),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(8.0))),
       content: SizedBox(
@@ -32,12 +35,18 @@ class EditOccurrenceDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _getButton(context, "Serienelement bearbeiten",
-                () => _editOccurrence(context)),
+            _getButton(
+              context,
+              loc.timetable_dialogs_edit_occurrence_dialog_element,
+              () => _editOccurrence(context),
+            ),
             Padding(
               padding: const EdgeInsets.only(top: 16.0),
               child: _getButton(
-                  context, "Serie bearbeiten", () => _editMaster(context)),
+                context,
+                loc.timetable_dialogs_edit_occurrence_dialog_row,
+                () => _editMaster(context),
+              ),
             ),
           ],
         ),

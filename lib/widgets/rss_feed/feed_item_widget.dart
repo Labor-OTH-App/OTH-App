@@ -90,12 +90,15 @@ class FeedItemWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                       border: Border(
                           left: BorderSide(
-                              color: (feedItem.color ?? Theme.of(context).primaryColor),
+                              color: (feedItem.color ??
+                                  Theme.of(context).primaryColor),
                               width: 5))),
                 ),
                 clipper: ShapeBorderClipper(
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(2))),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
               ),
             ),
           ],

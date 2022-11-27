@@ -6,9 +6,7 @@ import 'package:oth_app/blocs/canteen/canteen_state.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:provider/provider.dart';
-
-import '../../services/languages_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FoodList extends StatefulWidget {
   final List<DateTime> selectableDates;
@@ -24,8 +22,12 @@ class FoodList extends StatefulWidget {
 }
 
 class _FoodListState extends State<FoodList> {
+  AppLocalizations _loc;
+
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return PageView.builder(
       controller: widget.pageController,
       onPageChanged: widget.onPageChanged,
@@ -67,7 +69,7 @@ class _FoodListState extends State<FoodList> {
                 _buildFoodListWidgets(groupBy(food, (val) => val.category)),
           ));
     } else {
-      return Center(child: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Mensaplan (noch) nicht verfügbar"): const Text("Mensaplan not (yet) available"));
+      return Center(child: Text(_loc.canteen_food_list_empty));
     }
   }
 
@@ -75,10 +77,10 @@ class _FoodListState extends State<FoodList> {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Center(
-        child: Provider.of<LanguagesService>(context).isGermanOn ? const Text(
-          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+        child: Text(
+          _loc.canteen_food_list_error,
           textAlign: TextAlign.center,
-        ) : const Text("Ups! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise please try again later.", textAlign: TextAlign.center,),
+        ),
       ),
     );
   }
@@ -101,7 +103,7 @@ class _FoodListState extends State<FoodList> {
   }
 
   //5+6 erstellt die Gruppe Suppe
-    //7+8 einmal für jedes Gericht
+  //7+8 einmal für jedes Gericht
 
   List<Widget> _buildFoodGroup(
       String group, Map<dynamic, List<Food>> foodList) {

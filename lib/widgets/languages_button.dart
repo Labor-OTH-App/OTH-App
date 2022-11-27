@@ -1,33 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../services/languages_service.dart';
 
 class LanguagesSwitcher extends StatelessWidget {
   const LanguagesSwitcher({Key key}) : super(key: key);
 
+  final Color backgroundColor = Colors.white70;
+  final Color buttonColor = Colors.blueAccent;
+  final Color textColor = Colors.black;
+
   @override
   Widget build(BuildContext context) {
-    final languagesProvider = Provider.of<LanguagesService>(context);
+    AppLocalizations loc = AppLocalizations.of(context);
 
-
-    const Color backgroundColor = Colors.white70;
-
-    const Color buttonColor = Colors.blueAccent;
-
-    const Color textColor = Colors.black;
-
-    final List<String> values = ["English", "Deutsch"];
     return SizedBox(
       width: 200,
       height: 30,
       child: Stack(
         children: <Widget>[
           InkWell(
-            onHover: (_) {},
-            onTap: () {
-              Provider.of<LanguagesService>(context, listen: false).changeLanguages();
-            },
+            onTap: () async => await LanguagesStore.toggleLanguage(),
             child: Container(
               height: 30,
               decoration: BoxDecoration(
@@ -40,8 +33,8 @@ class LanguagesSwitcher extends StatelessWidget {
                     Expanded(
                       child: Center(
                         child: Text(
-                          values[0],
-                          style: const TextStyle(
+                          loc.languages_button_english,
+                          style: TextStyle(
                             fontFamily: "Open Sans",
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -53,8 +46,8 @@ class LanguagesSwitcher extends StatelessWidget {
                     Expanded(
                       child: Center(
                         child: Text(
-                          values[1],
-                          style: const TextStyle(
+                          loc.languages_button_german,
+                          style: TextStyle(
                             fontFamily: "Open Sans",
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -67,14 +60,11 @@ class LanguagesSwitcher extends StatelessWidget {
             ),
           ),
           InkWell(
-            onHover: (_) {},
-            onTap: () {
-              Provider.of<LanguagesService>(context, listen: false).changeLanguages();
-            },
+            onTap: () async => await LanguagesStore.toggleLanguage(),
             child: AnimatedAlign(
               duration: const Duration(milliseconds: 200),
               curve: Curves.decelerate,
-              alignment: !languagesProvider.isGermanOn
+              alignment: Localizations.localeOf(context).languageCode == 'en'
                   ? Alignment.centerLeft
                   : Alignment.centerRight,
               child: Container(
@@ -88,8 +78,10 @@ class LanguagesSwitcher extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 child: Text(
-                  !languagesProvider.isGermanOn ? values[0] : values[1],
-                  style: const TextStyle(
+                  Localizations.localeOf(context).languageCode == 'en'
+                      ? loc.languages_button_english
+                      : loc.languages_button_german,
+                  style: TextStyle(
                     fontFamily: "Open Sans",
                     fontSize: 16,
                     fontWeight: FontWeight.w600,

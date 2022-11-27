@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart';
 import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditOccurrenceDateDialog extends StatefulWidget {
   final DateTime oldStartDate;
@@ -17,6 +18,7 @@ class EditOccurrenceDateDialog extends StatefulWidget {
 class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   static const BUTTON_HEIGHT = 48.0;
 
+  AppLocalizations _loc;
   DateTime _newStartDate;
   DateTime _newEndDate;
   bool _dateChanged = false;
@@ -135,8 +137,10 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text("Was willst du ändern?"),
+      title: Text(_loc.timetable_dialogs_edit_occurrence_date_dialog_title),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(8.0))),
       content: SizedBox(
@@ -144,16 +148,29 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _getButton(context, "Datum ändern", _editDate, _dateChanged),
-            Padding(
-              padding: const EdgeInsets.only(top: 16.0),
-              child: _getButton(
-                  context, "Start ändern", _editStartTime, _startChanged),
+            _getButton(
+              context,
+              _loc.timetable_dialogs_edit_occurrence_date_dialog_date,
+              _editDate,
+              _dateChanged,
             ),
             Padding(
               padding: const EdgeInsets.only(top: 16.0),
-              child:
-                  _getButton(context, "Ende ändern", _editEndTime, _endChanged),
+              child: _getButton(
+                context,
+                _loc.timetable_dialogs_edit_occurrence_date_dialog_start,
+                _editStartTime,
+                _startChanged,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 16.0),
+              child: _getButton(
+                context,
+                _loc.timetable_dialogs_edit_occurrence_date_dialog_end,
+                _editEndTime,
+                _endChanged,
+              ),
             ),
           ],
         ),
@@ -161,8 +178,10 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
       actions: [
         TextButton(
           child: Text(
-            'Abbrechen',
-            style: TextStyle(color: Theme.of(context).primaryColor),
+            _loc.timetable_dialogs_edit_occurrence_date_dialog_cancel,
+            style: TextStyle(
+              color: Theme.of(context).primaryColor,
+            ),
           ),
           onPressed: () {
             Navigator.of(context).pop();
@@ -170,8 +189,10 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
         ),
         TextButton(
           child: Text(
-            'Okay',
-            style: TextStyle(color: Theme.of(context).primaryColor),
+            _loc.timetable_dialogs_edit_occurrence_date_dialog_okay,
+            style: TextStyle(
+              color: Theme.of(context).primaryColor,
+            ),
           ),
           onPressed: () {
             Navigator.of(context).pop([_newStartDate, _newEndDate]);

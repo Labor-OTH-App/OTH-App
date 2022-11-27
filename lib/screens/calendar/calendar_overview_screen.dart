@@ -7,6 +7,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_state.dart';
+import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/main.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
@@ -141,20 +142,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     } else {
       _scrollController.jumpTo(offset);
     }
-  }
-
-  String _getLocalizedWeekDay(int weekday) {
-    final days = {
-      0: _loc.calendar_overview_monday,
-      1: _loc.calendar_overview_tuesday,
-      2: _loc.calendar_overview_wednesday,
-      3: _loc.calendar_overview_thursday,
-      4: _loc.calendar_overview_friday,
-      5: _loc.calendar_overview_saturday,
-      6: _loc.calendar_overview_sunday
-    };
-
-    return days[weekday] ?? days[0];
   }
 
   void _setEventsOfMonth() {
@@ -312,7 +299,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 42, vertical: 7),
             child: Text(
-              _getLocalizedWeekDay(
+              DateHelper.getLocalizedWeekdayByIndex(
+                context,
                 DateTime(_selectedDate.year, _selectedDate.month, day).weekday -
                     1,
               ),

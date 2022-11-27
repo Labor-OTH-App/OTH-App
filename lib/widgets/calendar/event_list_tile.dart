@@ -88,7 +88,7 @@ class EventTile extends StatelessWidget {
                           style: Theme.of(context).textTheme.subtitle1,
                         ),
                         Text(
-                          DateHelper.getFormattedHourString(event),
+                          DateHelper.getFormattedHourString(context, event),
                           style: Theme.of(context).textTheme.bodyText2.copyWith(
                               color: Theme.of(context).textTheme.caption.color),
                         ),

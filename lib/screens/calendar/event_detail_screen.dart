@@ -54,7 +54,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         ''
         '*Komm vorbei!*\n\n'
         'Was?\n${widget.event.name}\n\n'
-        'Wann?\n${DateHelper.getFormattedDateString(widget.event)}\n\n'
+        'Wann?\n${DateHelper.getFormattedDateString(context, widget.event)}\n\n'
         'Wo?\n${widget.event.location}\n\n'
         'Wer?\n${widget.event.organizer.name}\n\n\n'
         //'Mehr Infos unter _app deep link_\n'
@@ -320,7 +320,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             leading: const Icon(Icons.access_time,
                                 color: Colors.black),
                             title: Text(
-                              DateHelper.getFormattedDateString(widget.event),
+                              DateHelper.getFormattedDateString(
+                                  context, widget.event),
                               style: const TextStyle(color: Colors.black),
                             ),
                             onTap: _openOrganizerPopUp),

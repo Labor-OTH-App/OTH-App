@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimeSelectionDialog extends StatefulWidget {
   final String selectedTime;
@@ -33,6 +34,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
     "18:45",
     "20:30"
   ];
+  AppLocalizations _loc;
   int _selectedValue;
   bool _startTime;
   DateTime _selectedTime;
@@ -55,8 +57,14 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: Text(_startTime ? "Wähle die Startzeit" : "Wähle die Endzeit"),
+      title: Text(
+        _startTime
+            ? _loc.timetable_dialogs_time_selection_title
+            : _loc.timetable_dialogs_time_selection_title_end,
+      ),
       content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         child: ListView.builder(
@@ -81,7 +89,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
                 activeColor: Theme.of(context).primaryColor,
                 groupValue: _selectedValue,
                 value: index,
-                title: const Text("manuelle Eingabe"),
+                title: Text(_loc.timetable_dialogs_time_selection_manual),
                 toggleable: true,
                 onChanged: (newVal) async {
                   DatePicker.showTimePicker(context,
@@ -104,7 +112,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
       actions: <Widget>[
         TextButton(
           child: Text(
-            'Abbrechen',
+            _loc.timetable_dialogs_time_selection_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () {
@@ -113,7 +121,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
         ),
         TextButton(
           child: Text(
-            'Ok',
+            _loc.timetable_dialogs_time_selection_okay,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () {
