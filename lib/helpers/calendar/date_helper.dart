@@ -4,8 +4,10 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 
+enum Day { monday, tuesday, wednesday, thursday, friday, saturday, sunday }
+
 class DateHelper {
-  /// Returns localized weekday bay index (0-6)
+  /// Returns localized weekday by index (0-6)
   static String getLocalizedWeekdayByIndex(BuildContext context, int index) {
     AppLocalizations loc = AppLocalizations.of(context);
 
@@ -20,6 +22,23 @@ class DateHelper {
     };
 
     return days[index] ?? days[0];
+  }
+
+  /// Returns localized weekday by Day (enum)
+  static String getLocalizedWeekdayByDay(BuildContext context, Day day) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
+    final days = {
+      Day.monday: loc.monday,
+      Day.tuesday: loc.tuesday,
+      Day.wednesday: loc.wednesday,
+      Day.thursday: loc.thursday,
+      Day.friday: loc.friday,
+      Day.saturday: loc.saturday,
+      Day.sunday: loc.sunday
+    };
+
+    return days[day] ?? days[0];
   }
 
   /// Returns localized repetition intervals (0-3)
@@ -37,7 +56,7 @@ class DateHelper {
     return repetitions[index] ?? repetitions[1];
   }
 
-  /// Returns localized repetition intervals (0-3)
+  /// Returns localized repetition intervals by Repetition (enum)
   static String getLocalizedRepetitionIntervalsByRepetition(
       BuildContext context, Repetition rep) {
     AppLocalizations loc = AppLocalizations.of(context);

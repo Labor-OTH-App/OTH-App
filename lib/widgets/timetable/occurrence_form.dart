@@ -185,17 +185,24 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   void _saveDay(String day) {
-    int weekday = DAYS.indexWhere((d) => d == day) + 1;
-    DateTime now = DateTime.now();
-    if (now.weekday - weekday < 0) {
-      _occurrence.startTime =
-          now.add(Duration(days: (now.weekday - weekday).abs()));
-      _occurrence.endTime =
-          now.add(Duration(days: (now.weekday - weekday).abs()));
-    } else {
-      _occurrence.startTime =
-          now.subtract(Duration(days: now.weekday - weekday));
-      _occurrence.endTime = now.subtract(Duration(days: now.weekday - weekday));
+    Day d = Day.values
+        .firstWhere((element) => element.name == day, orElse: () => null);
+
+    if (d != null) {
+      int weekday = d.index + 1;
+
+      DateTime now = DateTime.now();
+      if (now.weekday - weekday < 0) {
+        _occurrence.startTime =
+            now.add(Duration(days: (now.weekday - weekday).abs()));
+        _occurrence.endTime =
+            now.add(Duration(days: (now.weekday - weekday).abs()));
+      } else {
+        _occurrence.startTime =
+            now.subtract(Duration(days: now.weekday - weekday));
+        _occurrence.endTime =
+            now.subtract(Duration(days: now.weekday - weekday));
+      }
     }
   }
 
@@ -266,8 +273,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   void _saveRepetition(String repetition) {
-    int rep = REPETITION.indexWhere((r) => r == repetition);
-    _occurrence.repetition = Occurrence.enumDecode(RepetitionEnumMap, rep);
+    _occurrence.repetition =
+        Repetition.values.firstWhere((element) => element.name == repetition);
     _occurrence.exercise = _exerciseValue;
     _occurrence.reminder = _reminderValue;
     widget.onSaved(_occurrence, _occurrenceDeleted);
@@ -284,7 +291,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               selectedWeekday: selectedWeekday,
             );
           });
-      if (result != null) _dayController.text = DAYS[result];
+      if (result != null) {
+        _dayController.text =
+            DateHelper.getLocalizedWeekdayByIndex(context, result);
+      }
     });
   }
 
@@ -345,26 +355,39 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               selectedRepetition: selectedRepetition,
             );
           });
-      if (result != null) _repetitionController.text = REPETITION[result];
+      if (result != null) {
+        _repetitionController.text =
+            DateHelper.getLocalizedRepetitionIntervalsByIndex(context, result);
+      }
       String repetition = _repetitionController.value.text;
-      if (repetition != REPETITION[1] &&
-          DAYS.contains(_dayController.value.text)) {
-        _dayController.clear();
-      } else if (repetition == REPETITION[1] &&
-          !(DAYS.contains(_dayController.value.text))) {
-        // prevents substring on empty string
-        if (_dayController.value.text.length >= 2) {
-          // get day abbreviation e. g. Mo
-          String dayAbbreviation = _dayController.value.text.substring(0, 2);
-          // map day abbreviation to day
-          for (String day in DAYS) {
-            if (day.contains(dayAbbreviation)) {
-              _dayController.text = day;
-              break;
+
+      if (repetition != Repetition.weekly.name) {
+        if (Repetition.values.firstWhere(
+                (e) => e.name == _dayController.value.text,
+                orElse: () => null) !=
+            null) {
+          _dayController.clear();
+        } else {
+          // prevents substring on empty string
+          if (_dayController.value.text.length >= 2) {
+            // get day abbreviation e. g. Mo
+            String dayAbbreviation = _dayController.value.text.substring(0, 2);
+            // map day abbreviation to day
+            for (Day day in Day.values) {
+              if (day.name.contains(dayAbbreviation)) {
+                _dayController.text = day.name;
+                break;
+              }
             }
           }
+
+          if (Repetition.values.firstWhere(
+                  (e) => e.name == _dayController.value.text,
+                  orElse: () => null) ==
+              null) {
+            _dayController.clear();
+          }
         }
-        if (!(DAYS.contains(_dayController.value.text))) _dayController.clear();
       }
     });
   }
@@ -496,7 +519,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   Widget _getDayField() {
     return InkWell(
       onTap: () {
-        if (_repetitionController.value.text == REPETITION[1]) {
+        if (_repetitionController.value.text == Repetition.weekly.name) {
           _openDaySelectionDialog(
               DAYS.indexWhere((day) => day == _dayController.text) == -1
                   ? 0
@@ -513,14 +536,15 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             height: TEXT_FIELD_HEIGHT,
             child: TextFormField(
               decoration: _getInputDecoration(
-                  _repetitionController.value.text == REPETITION[1]
+                  _repetitionController.value.text == Repetition.weekly.name
                       ? _loc.timetable_occurrence_form_day_field_day
                       : _loc.timetable_occurrence_form_day_field_date,
                   dropdown: true),
               controller: _dayController,
               validator: _occurrenceDeleted ? _validateNull : _validateDay,
               onSaved: (_occurrenceDeleted ||
-                      _repetitionController.value.text != REPETITION[1])
+                      _repetitionController.value.text !=
+                          Repetition.weekly.name)
                   ? null
                   : _saveDay,
             ),
@@ -650,12 +674,15 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   Widget _getRepetitionField() {
     return InkWell(
-      onTap: () => _openRepetitionSelectionDialog(REPETITION.indexWhere(
-                  (repetition) => repetition == _repetitionController.text) ==
-              -1
-          ? 1
-          : REPETITION.indexWhere(
-              (repetition) => repetition == _repetitionController.text)),
+      onTap: () => _openRepetitionSelectionDialog(
+          // TODO: continue here
+          // respect localized weekdays - check for old deps
+          REPETITION.indexWhere((repetition) =>
+                      repetition == _repetitionController.text) ==
+                  -1
+              ? 1
+              : REPETITION.indexWhere(
+                  (repetition) => repetition == _repetitionController.text)),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8.0),
         child: IgnorePointer(
