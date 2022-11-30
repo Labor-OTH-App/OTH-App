@@ -15,6 +15,10 @@ import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/delete_occurence_dialog.dart';
+import 'package:oth_app/models/timetable/subject.dart';
+import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
+import 'dart:developer';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
@@ -98,27 +102,74 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   void _deleteTimetableOccurrence() async {
-    await showDialog(
+    final result = await showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return OthDeleteDialog(
-            title: _loc.timetable_occurrence_dialog_oth_delete_title,
-            contentText: _loc.timetable_occurrence_dialog_oth_delete_content,
-            onDelete: () async {
-              if (_occurrence.reminder) {
-                await flutterLocalNotificationsPlugin
-                    .cancel(_timetableOccurrence.id.hashCode);
-              }
-              _occurrence.timetableOccurrences.removeWhere(
-                  (element) => element.id == _timetableOccurrence.id);
-
-              await TimetableStore.instance.update(_subject);
-              BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-              Navigator.of(context)
-                  .popUntil(ModalRoute.withName(TimetableScreen.routeName));
-            },
+          return DeleteOccurrenceDialog(
+            subject: _subject,
           );
         });
+    log('result of timetable: $result');
+    if (result == "Serie") {
+      /* Subject _subject;
+      List<Occurrence> _occurrences;
+      int _existingOccurrences = 0;
+      AddSubjectScreenArguments arguments =
+          ModalRoute.of('/add-subject-screen').settings.arguments;
+      if (arguments != null) {
+        _subject ??= arguments.subject;
+        _occurrences = _subject.occurrences;
+        _existingOccurrences = _occurrences.length;
+        log('Serienelemente von Serie: $_subject');
+        log('Serienelemente von Serie: $_occurrences');
+        log('Serienelemente von Serie: $_existingOccurrences');
+      }
+      await showDialog(
+          context: context,
+          builder: (BuildContext ctx) {
+            return OthDeleteDialog(
+              title: "Serie löschen",
+              contentText: "Willst du die gesamte Serie wirklich löschen?",
+              onDelete: () async {
+                if (_occurrence.reminder) {
+                  await flutterLocalNotificationsPlugin
+                      .cancel(_timetableOccurrence.id.hashCode);
+                }
+                _occurrence.timetableOccurrences.removeWhere(
+                    (element) => element.id == _timetableOccurrence.id);
+
+                await TimetableStore.instance.update(_subject);
+                BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+                Navigator.of(context)
+                    .popUntil(ModalRoute.withName(TimetableScreen.routeName));
+              },
+            );
+          });*/
+    }
+    // if result == "Serienelement"
+    else {
+      await showDialog(
+          context: context,
+          builder: (BuildContext ctx) {
+            return OthDeleteDialog(
+              title: "Serienelement löschen",
+              contentText: "Willst du das Serienelement wirklich löschen?",
+              onDelete: () async {
+                if (_occurrence.reminder) {
+                  await flutterLocalNotificationsPlugin
+                      .cancel(_timetableOccurrence.id.hashCode);
+                }
+                _occurrence.timetableOccurrences.removeWhere(
+                    (element) => element.id == _timetableOccurrence.id);
+
+                await TimetableStore.instance.update(_subject);
+                BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+                Navigator.of(context)
+                    .popUntil(ModalRoute.withName(TimetableScreen.routeName));
+              },
+            );
+          });
+    }
   }
 
   void _editTimetableOccurrence() async {
