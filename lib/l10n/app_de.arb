@@ -466,7 +466,7 @@
     "timetable_occurrence_back_tooltip": "Zurück",
     "timetable_occurrence_dialog_oth_delete_title": "Serienelement löschen",
     "timetable_occurrence_dialog_oth_delete_content": "Willst du das Serienelement wirklich löschen?",
-        "timetable_occurrence_dialog_oth_delete_title_series": "Serie löschen",
+    "timetable_occurrence_dialog_oth_delete_title_series": "Serie löschen",
     "timetable_occurrence_dialog_oth_delete_content_series": "Willst du die Serie wirklich löschen?",
     "timetable_occurrence_title_exercise": "Übung",
     "timetable_occurrence_title_lecture": "Vorlesung",
