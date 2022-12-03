@@ -7,6 +7,7 @@ import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomFinderDetailRoomsScreen extends StatefulWidget {
   static const routeName = "/roomfinder_free_rooms_screen";
@@ -20,11 +21,13 @@ class RoomFinderDetailRoomsScreen extends StatefulWidget {
 
 class _RoomFinderDetailRoomsScreenState
     extends State<RoomFinderDetailRoomsScreen> {
+  AppLocalizations _loc;
   Building buldings;
   List<Equipment> _equipments;
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
     buldings = ModalRoute.of(context).settings.arguments;
 
     return BlocBuilder(
@@ -52,20 +55,20 @@ class _RoomFinderDetailRoomsScreenState
         children: <Widget>[
           LoadingIndicator(context).get(),
           const SizedBox(height: 8.0),
-          const Text(
-            "Räume werden geladen..",
+          Text(
+            _loc.roomfinder_detail_rooms_loading,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20),
+            style: const TextStyle(fontSize: 20),
           ),
         ],
       ));
 
   Widget _getErrorContent() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Center(
         child: Text(
-          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+          _loc.roomfinder_detail_rooms_error,
           textAlign: TextAlign.center,
         ),
       ),
@@ -86,9 +89,10 @@ class _RoomFinderDetailRoomsScreenState
 
   Widget _appBarView() => AppBar(
       // show title without Gebäude if displaying nearest rooms
-      title: Text(buldings.letter.length > 1
+      title:
+          Text(buldings.letter.length > 1
           ? buldings.letter
-          : buldings.letter + " GEBÄUDE"),
+          : buldings.letter + _loc.roomfinder_detail_rooms_building),
       //freeRooms.faculties.join(',').toString()
       centerTitle: true);
 
