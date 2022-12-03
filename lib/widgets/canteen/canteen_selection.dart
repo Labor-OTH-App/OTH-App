@@ -22,6 +22,8 @@ class _CanteenSelectionState extends State<CanteenSelection> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return FutureBuilder<Canteen>(
       future: _canteenRepository.getStoredCanteen(),
       builder: (context, snapshot) {

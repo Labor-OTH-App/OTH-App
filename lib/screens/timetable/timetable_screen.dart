@@ -115,7 +115,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   /// Calculates week number from a date as per https://en.wikipedia.org/wiki/ISO_week_date#Calculation
   int calculateWeekNumber(DateTime date) {
     int dayOfYear = int.parse(DateFormat("D").format(date));
-    int woy =  ((dayOfYear - date.weekday + 10) / 7).floor();
+    int woy = ((dayOfYear - date.weekday + 10) / 7).floor();
     if (woy < 1) {
       woy = numOfWeeks(date.year - 1);
     } else if (woy > numOfWeeks(date.year)) {
@@ -182,8 +182,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   DateTime _calculateTimeSlotStart(int weekday, int timeSlot) {
     int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(":").first));
-    int timeSlotStartMinute = int.parse((START_TIMES[timeSlot].split(":").last));
-    return changeDaysSecure(_startDateOfWeek,weekday)
+    int timeSlotStartMinute =
+        int.parse((START_TIMES[timeSlot].split(":").last));
+    return changeDaysSecure(_startDateOfWeek, weekday)
         .add(Duration(hours: timeSlotStartHour))
         .add(Duration(minutes: timeSlotStartMinute));
   }
@@ -438,12 +439,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
       centerTitle: true,
       actions: <Widget>[
         IconButton(
-        icon: const Icon(Icons.download_rounded, size: 28),
-        tooltip: 'Stundenplan exportieren',
-        onPressed: () {
-          showExportDialog();
-        },
-      ),
+          icon: const Icon(Icons.download_rounded, size: 28),
+          tooltip: 'Stundenplan exportieren',
+          onPressed: () {
+            showExportDialog();
+          },
+        ),
         IconButton(
           icon: const Icon(Icons.menu, size: 28),
           tooltip: 'Fächerübersicht',
@@ -522,28 +523,27 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _getDays() {
     return Container(
-      height: 64,
-      decoration: BoxDecoration(
-          color: Theme.of(context).primaryColor,
-          borderRadius: const BorderRadius.all(Radius.circular(8))),
-      child: Row(
-        children: [
-          _getCalendarWeek(),
-          const VerticalDivider(
-            color: Colors.grey,
-            thickness: 1,
-            indent: 0,
-            endIndent: 0,
-            width: 0,
-          ),
-          _getDaysOfWeek()
-        ],
-      )
-    );
+        height: 64,
+        decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor,
+            borderRadius: const BorderRadius.all(Radius.circular(8))),
+        child: Row(
+          children: [
+            _getCalendarWeek(),
+            const VerticalDivider(
+              color: Colors.grey,
+              thickness: 1,
+              indent: 0,
+              endIndent: 0,
+              width: 0,
+            ),
+            _getDaysOfWeek()
+          ],
+        ));
   }
 
-  Widget _getDaysOfWeek(){
-    return  Padding(
+  Widget _getDaysOfWeek() {
+    return Padding(
       padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
       child: Row(
         children: _getTextForDay(),
@@ -551,12 +551,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _getCalendarWeek(){
+  Widget _getCalendarWeek() {
     return Container(
       padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
       width: _timeSlotWidth,
-      child:
-      Column(
+      child: Column(
         children: [
           const Text(
             'KW',
@@ -583,7 +582,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<Widget> _getTextForDay() {
     return List.generate(6, (index) {
       DateTime date = changeDaysSecure(_startDateOfWeek, index);
-      if(date.day == _today.day && date.month == _today.month && date.year == _today.year) {
+      if (date.day == _today.day &&
+          date.month == _today.month &&
+          date.year == _today.year) {
         return _getDayWidget(index, date);
       } else {
         return _getTodayWidget(index, date);
@@ -598,7 +599,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(DAYS[index],
-              style: const TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: TITLE_FONT_SIZE)),
           Container(
               height: 24,
               width: 24,
@@ -621,7 +623,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(DAYS[index],
-              style: const TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: TITLE_FONT_SIZE)),
           Padding(
             padding: const EdgeInsets.only(bottom: 4.0),
             child: Text(date.day.toString(),
@@ -652,8 +655,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
     for (int weekday in [0, 1, 2, 3, 4, 5]) {
       for (Holiday holiday in _holidays) {
-        DateTime holidayEnd = holiday.end.add(const Duration(days: 1)).subtract(
-            const Duration(seconds: 1));
+        DateTime holidayEnd = holiday.end
+            .add(const Duration(days: 1))
+            .subtract(const Duration(seconds: 1));
         DateTime weekdayDate = changeDaysSecure(_startDateOfWeek, weekday);
         if (weekdayDate.compareTo(holiday.start) >= 0 &&
             weekdayDate.compareTo(holidayEnd) <= 0) {
@@ -1025,19 +1029,24 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
     if (time.isAfter(DateTime(time.year, time.month, time.day, 9, 45)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 10, 00))) {
       return 1;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 11, 30)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 11, 30)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 11, 45))) {
       return 2;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 13, 15)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 13, 15)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 13, 30))) {
       return 3;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 15, 00)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 15, 00)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 15, 15))) {
       return 4;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 16, 45)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 16, 45)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 17, 00))) {
       return 5;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 18, 30)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 18, 30)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 18, 45))) {
       return 6;
     } else {
@@ -1061,7 +1070,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight +
           breakHeight * 2;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 11, 44)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 11, 44)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 13, 16))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 11, 45))
@@ -1069,7 +1079,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight * 2 +
           breakHeight * 3;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 13, 29)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 13, 29)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 15, 01))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 13, 30))
@@ -1077,7 +1088,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight * 3 +
           breakHeight * 4;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 15, 14)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 15, 14)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 16, 46))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 15, 15))
@@ -1085,7 +1097,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight * 4 +
           breakHeight * 5;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 16, 59)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 16, 59)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 18, 31))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 17, 00))
@@ -1093,7 +1106,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight * 5 +
           breakHeight * 6;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 18, 44)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 18, 44)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 20, 16))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 18, 45))

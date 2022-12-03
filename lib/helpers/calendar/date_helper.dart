@@ -7,11 +7,11 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 enum Day { monday, tuesday, wednesday, thursday, friday, saturday, sunday }
 
 class DateHelper {
-  /// Returns localized weekday by index (0-6)
-  static String getLocalizedWeekdayByIndex(BuildContext context, int index) {
+  /// Returns days map (internal method)
+  static Map<int, String> _getDaysMap(BuildContext context) {
     AppLocalizations loc = AppLocalizations.of(context);
 
-    final days = {
+    return {
       0: loc.monday,
       1: loc.tuesday,
       2: loc.wednesday,
@@ -20,6 +20,23 @@ class DateHelper {
       5: loc.saturday,
       6: loc.sunday
     };
+  }
+
+  /// Returns index by localized weekday
+  static int getIndexByLocalizedString(
+    BuildContext context,
+    String localizedDay,
+  ) {
+    final days = _getDaysMap(context);
+
+    return days.keys.firstWhere(
+        (i) => days.entries.elementAt(i).value == localizedDay,
+        orElse: () => 0);
+  }
+
+  /// Returns localized weekday by index (0-6)
+  static String getLocalizedWeekdayByIndex(BuildContext context, int index) {
+    final days = _getDaysMap(context);
 
     return days[index] ?? days[0];
   }
@@ -41,17 +58,34 @@ class DateHelper {
     return days[day] ?? days[0];
   }
 
-  /// Returns localized repetition intervals (0-3)
-  static String getLocalizedRepetitionIntervalsByIndex(
-      BuildContext context, int index) {
+  /// Returns repetition map (internal method)
+  static Map<int, String> _getRepetitionMap(BuildContext context) {
     AppLocalizations loc = AppLocalizations.of(context);
 
-    final repetitions = {
+    return {
       0: loc.repetition_one_time,
       1: loc.repetition_weekly,
       2: loc.repetition_two_weekly,
       3: loc.repetition_four_weekly,
     };
+  }
+
+  /// Returns index by localized repetition
+  static int getIndexByLocalizedRepetition(
+    BuildContext context,
+    String localizedRepetition,
+  ) {
+    final repetition = _getRepetitionMap(context);
+
+    return repetition.keys.firstWhere(
+        (i) => repetition.entries.elementAt(i).value == localizedRepetition,
+        orElse: () => 1);
+  }
+
+  /// Returns localized repetition intervals (0-3)
+  static String getLocalizedRepetitionIntervalsByIndex(
+      BuildContext context, int index) {
+    final repetitions = _getRepetitionMap(context);
 
     return repetitions[index] ?? repetitions[1];
   }

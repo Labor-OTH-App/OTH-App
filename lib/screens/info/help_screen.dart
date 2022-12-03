@@ -21,7 +21,12 @@ class HelpScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
               Text(
-                loc.help_description,
+                '${loc.help_header}\n',
+                style:
+                    const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+              Text(
+                '${loc.help_description}\n',
                 style: const TextStyle(fontSize: 16),
               ),
               _buildHelpEntry(
@@ -71,14 +76,14 @@ class HelpScreen extends StatelessWidget {
     return Column(
       children: [
         Text(
-          title,
+          '$title\n',
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
         ),
         Text(
-          description,
+          '$description\n',
           style: const TextStyle(fontSize: 16),
         )
       ],
