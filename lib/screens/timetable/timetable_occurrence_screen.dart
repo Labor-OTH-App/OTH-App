@@ -15,6 +15,7 @@ import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';
@@ -27,6 +28,8 @@ class TimetableOccurrenceScreen extends StatefulWidget {
 }
 
 class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
+  AppLocalizations _loc;
+
   static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
   static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
@@ -70,7 +73,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   String _getTitleText() {
     return _timetableOccurrence.name +
-        (_timetableOccurrence.exercise ? " Übung" : " Vorlesung");
+        (_timetableOccurrence.exercise
+            ? ' ${_loc.timetable_occurrence_title_exercise}'
+            : ' ${_loc.timetable_occurrence_title_lecture}');
   }
 
   InputDecoration _getInputDecoration({bool multiline = false}) {
@@ -97,8 +102,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         context: context,
         builder: (BuildContext ctx) {
           return OthDeleteDialog(
-            title: "Serienelement löschen",
-            contentText: "Willst du das Serienelement wirklich löschen?",
+            title: _loc.timetable_occurrence_dialog_oth_delete_title,
+            contentText: _loc.timetable_occurrence_dialog_oth_delete_content,
             onDelete: () async {
               if (_occurrence.reminder) {
                 await flutterLocalNotificationsPlugin
@@ -204,6 +209,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     if (_timetableOccurrence == null && _subject == null) {
       _getRouteArguments(context);
     }
@@ -234,7 +241,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       leading: IconButton(
         onPressed: () => Navigator.of(context).pop(),
         icon: const Icon(Icons.arrow_back),
-        tooltip: "Zurück",
+        tooltip: _loc.timetable_occurrence_back_tooltip,
       ),
     );
   }
@@ -388,13 +395,12 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   Widget _getTimetableOccurrenceNote() {
     String text = _timetableOccurrence.eventNote;
-    if (_timetableOccurrence.eventNote == "" ||
+    if (_timetableOccurrence.eventNote == '' ||
         _timetableOccurrence.eventNote == null) {
-      text =
-          "Hier kannst du eine Einzelnotiz für diese Veranstaltung hinzufügen.";
+      text = _loc.timetable_occurrence_note;
     }
     bool subjectHasNote =
-        _subject.generalNote != null && _subject.generalNote != "";
+        _subject.generalNote != null && _subject.generalNote != '';
     return Container(
       decoration: BoxDecoration(
         borderRadius: subjectHasNote
@@ -510,7 +516,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             _editMode ? Icons.check : Icons.delete,
             color: Theme.of(context).primaryColor,
           ),
-          tooltip: "Serienelement löschen",
+          tooltip: _loc.timetable_occurrence_delete_tooltip,
         ),
       ),
     );
@@ -528,7 +534,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         color: LIGHTER_COLOR,
         icon: Icon(_editMode ? Icons.clear : Icons.edit,
             color: Theme.of(context).primaryColor),
-        tooltip: "Fach bearbeiten",
+        tooltip: _loc.timetable_occurrence_edit_tooltip,
       ),
     );
   }
