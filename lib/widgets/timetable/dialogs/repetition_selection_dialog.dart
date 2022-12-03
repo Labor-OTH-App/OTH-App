@@ -34,7 +34,7 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
         child: ListView.builder(
           shrinkWrap: true,
           primary: true,
-          itemCount: 3,
+          itemCount: 4,
           itemBuilder: (context, index) {
             return RadioListTile(
               activeColor: Theme.of(context).primaryColor,

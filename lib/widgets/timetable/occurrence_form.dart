@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
@@ -14,6 +15,7 @@ import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+// TODO: Check localization! Changed many stuff in addition to date_helper.dart
 class OccurrenceForm extends StatefulWidget {
   final Occurrence occurrence;
   final Function(Occurrence, bool) onSaved;
@@ -69,55 +71,58 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     // pre fill values for start and end time if available
     if (widget.timeSlotStartDate != null) {
       _occurrence.startTime = widget.timeSlotStartDate;
-      _occurrence.endTime =
-          widget.timeSlotStartDate.add(const Duration(minutes: 90));
+      _occurrence.endTime = widget.timeSlotStartDate.add(
+        const Duration(minutes: 90),
+      );
     }
 
-    _repetitionController = TextEditingController(
-      text: _newOccurrence()
-          // Weekly repetition as default
-          ? DateHelper.getLocalizedRepetitionIntervalsByRepetition(
-              context,
-              Repetition.weekly,
-            )
-          : DateHelper.getLocalizedRepetitionIntervalsByRepetition(
-              context,
-              _occurrence.repetition,
-            ),
-    );
-
-    _repetitionController.addListener(() => widget.onChanged(""));
-    if (_repetitionController.value.text ==
-        DateHelper.getLocalizedRepetitionIntervalsByIndex(context, 1)) {
-      _dayController = TextEditingController(
-        text: _occurrence.startTime == null
-            ? null
-            : DateHelper.getLocalizedWeekdayByIndex(
-                context, _occurrence.startTime.weekday - 1),
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _repetitionController = TextEditingController(
+        text: _newOccurrence()
+            // Weekly repetition as default
+            ? DateHelper.getLocalizedRepetitionIntervalsByRepetition(
+                context,
+                Repetition.weekly,
+              )
+            : DateHelper.getLocalizedRepetitionIntervalsByRepetition(
+                context,
+                _occurrence.repetition,
+              ),
       );
-    } else {
-      _dayController = TextEditingController(
+
+      _repetitionController.addListener(() => widget.onChanged(""));
+      if (_repetitionController.value.text ==
+          DateHelper.getLocalizedRepetitionIntervalsByIndex(context, 1)) {
+        _dayController = TextEditingController(
           text: _occurrence.startTime == null
               ? null
-              : DateFormat.MMMEd("de_DE").format(_occurrence.startTime));
-    }
-    _dayController.addListener(() => widget.onChanged(""));
-    _startTime = _occurrence.startTime;
-    _endTime = _occurrence.endTime;
-    _startTimeController = TextEditingController(
-        text: _occurrence.startTime == null
-            ? null
-            : DateFormat("HH:mm").format(_startTime));
-    _startTimeController.addListener(() => widget.onChanged(""));
-    _endTimeController = TextEditingController(
-        text: _occurrence.endTime == null
-            ? null
-            : DateFormat("HH:mm").format(_endTime));
-    _endTimeController.addListener(() => widget.onChanged(""));
-    _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
-    _reminderValue = _newOccurrence() ? false : _occurrence.reminder ?? false;
-    _roomController =
-        TextEditingController(text: _newOccurrence() ? null : _occurrence.room);
+              : DateHelper.getLocalizedWeekdayByIndex(
+                  context, _occurrence.startTime.weekday - 1),
+        );
+      } else {
+        _dayController = TextEditingController(
+            text: _occurrence.startTime == null
+                ? null
+                : DateFormat.MMMEd("de_DE").format(_occurrence.startTime));
+      }
+      _dayController.addListener(() => widget.onChanged(''));
+      _startTime = _occurrence.startTime;
+      _endTime = _occurrence.endTime;
+      _startTimeController = TextEditingController(
+          text: _occurrence.startTime == null
+              ? null
+              : DateFormat("HH:mm").format(_startTime));
+      _startTimeController.addListener(() => widget.onChanged(""));
+      _endTimeController = TextEditingController(
+          text: _occurrence.endTime == null
+              ? null
+              : DateFormat("HH:mm").format(_endTime));
+      _endTimeController.addListener(() => widget.onChanged(""));
+      _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
+      _reminderValue = _newOccurrence() ? false : _occurrence.reminder ?? false;
+      _roomController = TextEditingController(
+          text: _newOccurrence() ? null : _occurrence.room);
+    });
   }
 
   List<UniversityRoom> _getRoomSuggestions(String query) {
@@ -175,10 +180,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   String _validateDay(String day) {
-    if (day == null || day == "") {
-      setState(() {
-        _error = true;
-      });
+    if (day == null || day == '') {
+      _error = true;
+
+      setState(() {});
       return _loc.timetable_occurrence_form_validate_day;
     }
     return null;
@@ -273,8 +278,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   void _saveRepetition(String repetition) {
-    _occurrence.repetition =
-        Repetition.values.firstWhere((element) => element.name == repetition);
+    int index = DateHelper.getIndexByLocalizedRepetition(context, repetition);
+    _occurrence.repetition = RepetitionEnumMap.entries.elementAt(index).key;
+
     _occurrence.exercise = _exerciseValue;
     _occurrence.reminder = _reminderValue;
     widget.onSaved(_occurrence, _occurrenceDeleted);
@@ -305,7 +311,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       _occurrence.startTime = date;
       _occurrence.endTime = date;
       _dayController.text =
-          DateFormat.MMMEd("de_DE").format(_occurrence.startTime);
+          DateFormat.MMMEd('de_DE').format(_occurrence.startTime);
     }, showTitleActions: true, locale: LocaleType.de);
   }
 
@@ -324,20 +330,20 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       if (result != null) {
         if (startTime) {
           _startTime = result;
-          _startTimeController.text = DateFormat("HH:mm").format(_startTime);
+          _startTimeController.text = DateFormat('HH:mm').format(_startTime);
           if (_endTime != null && _startTime.isAfter(_endTime) ||
-              _endTimeController.text == "") {
+              _endTimeController.text == '') {
             _endTime = _startTime.add(const Duration(hours: 1, minutes: 30));
-            _endTimeController.text = DateFormat("HH:mm").format(_endTime);
+            _endTimeController.text = DateFormat('HH:mm').format(_endTime);
           }
         } else {
           _endTime = result;
-          _endTimeController.text = DateFormat("HH:mm").format(_endTime);
+          _endTimeController.text = DateFormat('HH:mm').format(_endTime);
           if (_startTime != null && _endTime.isBefore(_startTime) ||
-              _startTimeController.text == "") {
+              _startTimeController.text == '') {
             _startTime =
                 _endTime.subtract(const Duration(hours: 1, minutes: 30));
-            _startTimeController.text = DateFormat("HH:mm").format(_startTime);
+            _startTimeController.text = DateFormat('HH:mm').format(_startTime);
           }
         }
       }
@@ -349,16 +355,19 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
       final result = await showDialog(
-          context: context,
-          builder: (BuildContext ctx) {
-            return RepetitionSelectionDialog(
-              selectedRepetition: selectedRepetition,
-            );
-          });
+        context: context,
+        builder: (BuildContext ctx) {
+          return RepetitionSelectionDialog(
+            selectedRepetition: selectedRepetition,
+          );
+        },
+      );
+
       if (result != null) {
         _repetitionController.text =
             DateHelper.getLocalizedRepetitionIntervalsByIndex(context, result);
       }
+
       String repetition = _repetitionController.value.text;
 
       if (repetition != Repetition.weekly.name) {
@@ -521,9 +530,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       onTap: () {
         if (_repetitionController.value.text == Repetition.weekly.name) {
           _openDaySelectionDialog(
-              DAYS.indexWhere((day) => day == _dayController.text) == -1
-                  ? 0
-                  : DAYS.indexWhere((day) => day == _dayController.text));
+            DateHelper.getIndexByLocalizedString(context, _dayController.text),
+          );
         } else {
           _openDateSelection();
         }
@@ -536,14 +544,14 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             height: TEXT_FIELD_HEIGHT,
             child: TextFormField(
               decoration: _getInputDecoration(
-                  _repetitionController.value.text == Repetition.weekly.name
+                  _repetitionController?.value?.text == Repetition.weekly.name
                       ? _loc.timetable_occurrence_form_day_field_day
                       : _loc.timetable_occurrence_form_day_field_date,
                   dropdown: true),
               controller: _dayController,
               validator: _occurrenceDeleted ? _validateNull : _validateDay,
               onSaved: (_occurrenceDeleted ||
-                      _repetitionController.value.text !=
+                      _repetitionController?.value?.text !=
                           Repetition.weekly.name)
                   ? null
                   : _saveDay,
@@ -564,7 +572,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           Text(
             option1,
             style: TextStyle(
-                fontWeight: value ? FontWeight.normal : FontWeight.bold),
+              fontWeight: (value != null && value)
+                  ? FontWeight.normal
+                  : FontWeight.bold,
+            ),
           ),
           Transform.scale(
             scale: 1.2,
@@ -585,7 +596,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           Text(
             option2,
             style: TextStyle(
-                fontWeight: value ? FontWeight.bold : FontWeight.normal),
+              fontWeight: (value != null && value)
+                  ? FontWeight.bold
+                  : FontWeight.normal,
+            ),
           ),
         ],
       ),
@@ -675,14 +689,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   Widget _getRepetitionField() {
     return InkWell(
       onTap: () => _openRepetitionSelectionDialog(
-          // TODO: continue here
-          // respect localized weekdays - check for old deps
-          REPETITION.indexWhere((repetition) =>
-                      repetition == _repetitionController.text) ==
-                  -1
-              ? 1
-              : REPETITION.indexWhere(
-                  (repetition) => repetition == _repetitionController.text)),
+        DateHelper.getIndexByLocalizedRepetition(
+          context,
+          _repetitionController.text,
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8.0),
         child: IgnorePointer(

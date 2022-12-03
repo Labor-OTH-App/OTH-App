@@ -293,6 +293,7 @@
     "rss_feed_faculty_filter_error": "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
     "rss_feed_faculty_filter_select_all": "Alle auswählen",
     
+    "help_header": "Hilfe",
     "help_description": "Hier erfährst du wie du die App optimal benutzen kannst und es werden häufig gestellte Fragen beantwortet.",
     "help_entry_bus_connection_title": "Fahrpläne",
     "help_entry_bus_connection_description": "Sobald du deinen Standort ausgewählt hast werden dir die nächsten abgehenden Busse angezeigt. Dabei ist \"OTH-Regensburg\" die Haltestelle an der Universitätsstraße und \"Techcampus / OTH\" ist an der Galgenbergstraße. \"Prüfening\"  ist im Westen von Regensburg und \"Universität Regensburg\" ist nördlich der OTH an der Universitätsstraße.",

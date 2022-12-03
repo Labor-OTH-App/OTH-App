@@ -50,10 +50,10 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if (_subject == null) {
       _subject = Subject(
           id: const Uuid().v1(),
-          name: "",
-          shortName: "",
-          professor: "",
-          generalNote: "",
+          name: '',
+          shortName: '',
+          professor: '',
+          generalNote: '',
           occurrences: []);
       _newOccurrences = 1;
     } else {
@@ -81,19 +81,19 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         barrierDismissible: false,
         builder: (BuildContext ctx) {
           return AlertDialog(
-            title: const Text("Nicht gespeichert"),
+            title: const Text("Nicht gespeichert"), // TODO: Translate
             content: const Text(
-                "Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?"),
+                "Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?"), // TODO: Translate
             actions: [
               TextButton(
                 child: Text(
-                  "Abbrechen",
+                  "Abbrechen", // TODO: Translate
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () => Navigator.of(context).pop(false),
               ),
               TextButton(
-                child: Text("Verlassen",
+                child: Text("Verlassen", // TODO: Translate
                     style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () {
                   for (Occurrence occ in _subject.occurrences) {
@@ -186,12 +186,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   void _showMissingOccurrenceDialog() {
     _showMissingDialog("Vorkommen fehlt",
-        "Du musst mindestens eine Vorlesung oder Übung hinzufügen.");
+        "Du musst mindestens eine Vorlesung oder Übung hinzufügen."); // TODO: Translate
   }
 
   void _showMissingInformationDialog() {
-    _showMissingDialog(
-        "Fehlende Informationen", "Du musst alle markierten Felder ausfüllen.");
+    _showMissingDialog("Fehlende Informationen",
+        "Du musst alle markierten Felder ausfüllen."); // TODO: Translate
   }
 
   void _showMissingDialog(String title, String content) {
@@ -203,7 +203,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             content: Text(content),
             actions: [
               TextButton(
-                child: Text("Ok",
+                child: Text("Ok", // TODO: Translate
                     style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () => Navigator.of(context).pop(),
               )
@@ -291,7 +291,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
         // Display Error SnackBar
         const errorSnackBar = SnackBar(
-          content: Text(
+          content: Text(// TODO: Translate
               'Ups! Beim Speichern der Daten ist leider ein Fehler aufgetreten. Bist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.'),
           duration: Duration(seconds: 10),
         );
@@ -347,7 +347,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Text('Fach hinzufügen'),
+      title: const Text('Fach hinzufügen'), // TODO: Translate
       centerTitle: true,
     );
   }
@@ -366,14 +366,20 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   List<Widget> _getListView() {
     List<Widget> basic = [];
+
     basic.add(SubjectForm(
       subject: _subject,
       onChanged: _onChanged,
     ));
+
     bool last = false;
+
     for (int i = 0; i < _subject.occurrences.length; i++) {
       if (_newOccurrences == _hiddenOccurrences &&
-          (i + 1) == _existingOccurrences) last = true;
+          (i + 1) == _existingOccurrences) {
+        last = true;
+      }
+
       basic.add(OccurrenceForm(
         occurrence: _subject.occurrences[i],
         onSaved: _saveOccurrences,
@@ -383,6 +389,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         last: last,
       ));
     }
+
     for (int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
       if (i + 1 == (_newOccurrences - _hiddenOccurrences)) last = true;
       basic.add(OccurrenceForm(
@@ -394,9 +401,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         last: last,
       ));
     }
+
     if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0) {
       basic.add(_getAddButton());
     }
+
     return basic;
   }
 
@@ -435,7 +444,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         Icons.save,
         color: Colors.white,
       ),
-      tooltip: "Fach speichern",
+      tooltip: "Fach speichern", // TODO: Translate
       onPressed: _saveSubject,
       backgroundColor: Theme.of(context).primaryColor,
     );

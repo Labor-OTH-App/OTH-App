@@ -293,6 +293,7 @@
     "rss_feed_faculty_filter_error": "Oops! Sorry, an error has occurred.\nTry again later",
     "rss_feed_faculty_filter_select_all": "Select all",
 
+    "help_header": "Help",
     "help_description": "Here you can learn how to use the app optimally and frequently asked questions are answered.",
     "help_entry_bus_connection_title": "Bus connections",
     "help_entry_bus_connection_description": "Once you have selected your location, the next outgoing buses will be displayed. \"OTH-Regensburg\" is the bus stop on Universitätsstraße and \"Techcampus / OTH\" is on Galgenbergstraße. \"Prüfening\" is in the west of Regensburg and \"Universität Regensburg\" is north of OTH on Universitätsstraße.",
