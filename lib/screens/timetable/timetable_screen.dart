@@ -84,7 +84,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   ScrollController _scrollController;
   final List<Holiday> _holidays = [];
   bool calendarSelected = false;
-  String selectedCalendar = "";
+  String selectedCalendar = '';
   String calendarSelectionText = 'Kalender für Stundenplan-Export auswählen.';
   int _currentWeekOfYear;
 
@@ -181,9 +181,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   DateTime _calculateTimeSlotStart(int weekday, int timeSlot) {
-    int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(":").first));
+    int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(':').first));
     int timeSlotStartMinute =
-        int.parse((START_TIMES[timeSlot].split(":").last));
+        int.parse((START_TIMES[timeSlot].split(':').last));
     return changeDaysSecure(_startDateOfWeek, weekday)
         .add(Duration(hours: timeSlotStartHour))
         .add(Duration(minutes: timeSlotStartMinute));
@@ -288,9 +288,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   bool _isLongSlot(int currentLectureIndex) {
     int startHour =
-        int.parse((START_TIMES[currentLectureIndex].split(":").first));
+        int.parse((START_TIMES[currentLectureIndex].split(':').first));
     int startMinute =
-        int.parse((START_TIMES[currentLectureIndex].split(":").last));
+        int.parse((START_TIMES[currentLectureIndex].split(':').last));
 
     if (startHour == 11 && startMinute == 45) {
       return true;
@@ -301,9 +301,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<double> _calculateHeights(
       int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
     int startHour =
-        int.parse((START_TIMES[currentLectureIndex].split(":").first));
+        int.parse((START_TIMES[currentLectureIndex].split(':').first));
     int startMinute =
-        int.parse((START_TIMES[currentLectureIndex].split(":").last));
+        int.parse((START_TIMES[currentLectureIndex].split(':').last));
 
     if (_isLongSlot(currentLectureIndex)) {
       return _calculateHeightsForLongSlot(
@@ -435,7 +435,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Text('STUNDENPLAN'),
+      title: Text('STUNDENPLAN'.toUpperCase()),
       centerTitle: true,
       actions: <Widget>[
         IconButton(

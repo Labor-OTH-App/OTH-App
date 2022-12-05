@@ -215,6 +215,30 @@
     "roomfinder_overview_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
     "roomfinder_overview_refresh": "Aktualisieren",
 
+    "languages_title": "Sprachen",
+    "languages_select": "Sprache wählen",
+
+    "notifications_title": "Benachrichtigungen",
+    "notifications_error": "Fehler",
+
+    "settings_title": "Einstellungen",
+    "settings_faculty_selection": "Fakultätswahl",
+    "settings_notifications": "Benachrichtigungen",
+    "settings_language_settings": "Spracheinstellungen",
+
+    "timetable_title": "Stundenplan",
+    "timetable_app_bar_export": "Stundenplan exportieren",
+    "timetable_app_bar_subject_overview": "Fächerübersicht",
+    "timetable_previous_week": "Vorherige Woche",
+    "timetable_next_week": "Nächste Woche",
+    "timetable_cw_abbr": "KW",
+    "timetable_error": "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+    "timetable_add_subject": "Neues Fach anlegen",
+    "timetable_calendar_selection": "Kalender für Stundenplan-Export auswählen.",
+    "timetable_alert_dialog_title": "Vorlesungsfrei",
+    "timetable_alert_dialog_content": "An diesem Tag finden offiziell keine Vorlesungn oder Übungen statt.",
+    "timetable_alert_dialog_okay": "Okay",
+
     "timetable_dialogs_day_selection_title": "Wähle den Tag",
     "timetable_dialogs_day_selection_cancel": "Abbrechen",
     "timetable_dialogs_day_selection_okay": "Okay",
@@ -323,6 +347,9 @@
     "timetable_occurrence_dialog_oth_delete_content": "Willst du das Serienelement wirklich löschen?",
     "timetable_occurrence_title_exercise": "Übung",
     "timetable_occurrence_title_lecture": "Vorlesung",
+
+    "pdf_from_data_title": "Job PDF",
+    "pdf_from_data_error": "Ups! Beim Teilen ist ein Fehler aufgetreten.",
 
     "rss_feed_faculty_filter_dialog_title": "Auswahl der Neuigkeiten",
     "rss_feed_faculty_filter_dialog_cancel": "Abbrechen",
