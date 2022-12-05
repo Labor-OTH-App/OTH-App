@@ -341,6 +341,7 @@
     "timetable_cw_abbr": "CW",
     "timetable_error": "Oops! Sorry, an error has occurred.\n Try again later.",
     "timetable_add_subject": "Add new subject",
+    "timetable_calendar_selection": "Select calendar for timetable export.",
     "timetable_alert_dialog_title": "Lecture-free",
     "timetable_alert_dialog_content": "On this day there are officially no lectures or exercises.",
     "timetable_alert_dialog_okay": "Okay",
