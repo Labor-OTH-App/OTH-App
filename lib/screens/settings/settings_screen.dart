@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SettingsScreen extends StatelessWidget {
   static const routeName = "/settings-screen";
@@ -31,12 +32,13 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
     var boxColor = Theme.of(context).primaryColor;
     var textColor = Theme.of(context).colorScheme.secondary;
 
     return Scaffold(
         appBar: AppBar(
-          title: const Text("Einstellungen"),
+          title: Text(loc.settings_title),
         ),
         body: Center(
           child: SizedBox(
@@ -45,11 +47,9 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                const SizedBox(
-                  height: 5,
-                ),
+                const SizedBox(height: 5),
                 _buildSettingsEntry(
-                    "Fakultätsauswahl",
+                    loc.settings_faculty_selection,
                     textColor,
                     boxColor,
                     () => showDialog(
@@ -61,11 +61,20 @@ class SettingsScreen extends StatelessWidget {
                   height: 10,
                 ),
                 _buildSettingsEntry(
-                    "Benachrichtigungen",
+                    loc.settings_notifications,
                     textColor,
                     boxColor,
                     () => Navigator.of(context)
                         .pushNamed(NotificationsScreen.routeName)),
+                const SizedBox(
+                  height: 10,
+                ),
+                _buildSettingsEntry(
+                    loc.settings_language_settings,
+                    textColor,
+                    boxColor,
+                    () => Navigator.of(context)
+                        .pushNamed(LanguagesScreen.routeName)),
               ],
             ),
           ),

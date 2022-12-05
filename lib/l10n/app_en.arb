@@ -215,6 +215,30 @@
     "roomfinder_overview_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
     "roomfinder_overview_refresh": "Refresh",
 
+    "languages_title": "Languages",
+    "languages_select": "Select language",
+
+    "notifications_title": "Notifications",
+    "notifications_error": "Error",
+
+    "settings_title": "Settings",
+    "settings_faculty_selection": "Faculty selection",
+    "settings_notifications": "Notifications",
+    "settings_language_settings": "Language settings",
+
+    "timetable_title": "Timetable",
+    "timetable_app_bar_export": "Export timetable",
+    "timetable_app_bar_subject_overview": "Subject overview",
+    "timetable_previous_week": "Previous week",
+    "timetable_next_week": "Next week",
+    "timetable_cw_abbr": "CW",
+    "timetable_error": "Oops! Sorry, an error has occurred.\n Try again later.",
+    "timetable_add_subject": "Add new subject",
+    "timetable_calendar_selection": "Select calendar for timetable export.",
+    "timetable_alert_dialog_title": "Lecture-free",
+    "timetable_alert_dialog_content": "On this day there are officially no lectures or exercises.",
+    "timetable_alert_dialog_okay": "Okay",
+
     "timetable_dialogs_day_selection_title": "Choose the day",
     "timetable_dialogs_day_selection_cancel": "Cancel",
     "timetable_dialogs_day_selection_okay": "Okay",
@@ -323,6 +347,9 @@
     "timetable_occurrence_dialog_oth_delete_content": "Are you sure you want to delete this item?",
     "timetable_occurrence_title_exercise": "Exercise",
     "timetable_occurrence_title_lecture": "Lecture",
+
+    "pdf_from_data_title": "Job PDF",
+    "pdf_from_data_error": "Oops! An error occurred while sharing.",
 
     "rss_feed_faculty_filter_dialog_title": "News selection",
     "rss_feed_faculty_filter_dialog_cancel": "Cancel",

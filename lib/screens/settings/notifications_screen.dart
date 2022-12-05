@@ -4,6 +4,7 @@ import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_event.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_state.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NotificationsScreen extends StatelessWidget {
   static const routeName = "/notifications-screen";
@@ -12,9 +13,11 @@ class NotificationsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Benachrichtigungen"),
+        title: Text(loc.notifications_title),
       ),
       body: BlocBuilder(
           bloc: BlocProvider.of<PushNotificationBloc>(context),
@@ -78,12 +81,14 @@ class _Error extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          "Fehler!",
+          loc.notifications_error,
           style: TextStyle(
             color: Theme.of(context).colorScheme.error,
             fontSize: Theme.of(context).textTheme.headlineLarge.fontSize,
