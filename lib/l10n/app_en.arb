@@ -151,6 +151,21 @@
     "calendar_one_month_forward": "One month forward",
     "calendar_day": "Day",
 
+    "calendar_event_detail_organizer_contact": "Contact",
+    "calendar_event_detail_organizer_sent": "Sent via OTH-App",
+    "calendar_event_detail_category": "Category",
+    "calendar_event_detail_faculty": "Faculty",
+    "calendar_event_detail_okay": "Okay",
+
+    "calendar_event_detail_notification_dialog_title": "Set notifications",
+    "calendar_event_detail_notification_dialog_past": "The event is in the past.\nYou can set reminders only for future events.",
+    "calendar_event_detail_notification_dialog_minutes_before": "Minutes before",
+    "calendar_event_detail_notification_dialog_hours": "Hours",
+    "calendar_event_detail_notification_dialog_days": "Days",
+    "calendar_event_detail_notification_dialog_weeks": "Weeks",
+    "calendar_event_detail_notification_dialog_cancel": "Cancel",
+    "calendar_event_detail_notification_dialog_okay": "Okay",
+
     "canteen_title": "Canteen",
     "canteen_ingredients": "Ingredients",
     "canteen_okay": "Okay",
