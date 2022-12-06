@@ -341,7 +341,6 @@
     "timetable_cw_abbr": "KW",
     "timetable_error": "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
     "timetable_add_subject": "Neues Fach anlegen",
-    "timetable_calendar_selection": "Kalender für Stundenplan-Export auswählen.",
     "timetable_alert_dialog_title": "Vorlesungsfrei",
     "timetable_alert_dialog_content": "An diesem Tag finden offiziell keine Vorlesungn oder Übungen statt.",
     "timetable_alert_dialog_okay": "Okay",
