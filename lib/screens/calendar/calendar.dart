@@ -364,6 +364,8 @@ class _CalendarState extends State<Calendar> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return WillPopScope(
       onWillPop: _saveCalendarVisibleState,
       child: _buildCalendarWidget(),

@@ -12,7 +12,7 @@ class HelpScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc.help_title),
+        title: Text(loc.help_title.toUpperCase()),
       ),
       body: SingleChildScrollView(
         child: Padding(

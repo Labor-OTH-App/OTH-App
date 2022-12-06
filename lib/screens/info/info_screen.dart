@@ -47,7 +47,7 @@ class InfoScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.info_title)),
+      appBar: AppBar(title: Text(loc.info_title.toUpperCase())),
       body: Center(
         child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.85,
