@@ -7,6 +7,28 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 enum Day { monday, tuesday, wednesday, thursday, friday, saturday, sunday }
 
 class DateHelper {
+  /// Returns localized month name by index (0-11)
+  static String getLocalizedMonthName(BuildContext context, int index) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
+    final months = {
+      0: loc.january,
+      1: loc.february,
+      2: loc.march,
+      3: loc.april,
+      4: loc.may,
+      5: loc.june,
+      6: loc.july,
+      7: loc.august,
+      8: loc.september,
+      9: loc.october,
+      10: loc.november,
+      11: loc.december,
+    };
+
+    return months[index] ?? months[0];
+  }
+
   /// Returns days map (internal method)
   static Map<int, String> _getDaysMap(BuildContext context) {
     AppLocalizations loc = AppLocalizations.of(context);
