@@ -15,7 +15,6 @@ import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-// TODO: Check localization! Changed many stuff in addition to date_helper.dart
 class OccurrenceForm extends StatefulWidget {
   final Occurrence occurrence;
   final Function(Occurrence, bool) onSaved;
