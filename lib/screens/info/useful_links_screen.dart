@@ -35,7 +35,7 @@ class UsefulLinksScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc.useful_links_title),
+        title: Text(loc.useful_links_title.toUpperCase()),
       ),
       body: ListView(
         children: [
