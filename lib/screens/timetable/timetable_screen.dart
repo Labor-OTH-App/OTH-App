@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:intl/intl.dart';
@@ -7,6 +8,7 @@ import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
+import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 import 'package:oth_app/models/meta/holiday.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
@@ -19,6 +21,7 @@ import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:oth_app/widgets/timetable/dialogs/export_calendar_dialog.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -30,38 +33,23 @@ class TimetableScreen extends StatefulWidget {
 }
 
 class _TimetableScreenState extends State<TimetableScreen> {
-  static const DAYS = ["M", "D", "M", "D", "F", "S"];
-  static const MONTHS = [
-    'JANUAR',
-    'FEBRUAR',
-    'MÄRZ',
-    'APRIL',
-    'MAI',
-    'JUNI',
-    'JULI',
-    'AUGUST',
-    'SEPTEMBER',
-    'OKTOBER',
-    'NOVEMBER',
-    'DEZEMBER'
-  ];
   static const START_TIMES = [
-    "8:15",
-    "10:00",
-    "11:45",
-    "13:45",
-    "15:30",
-    "17:15",
-    "19:00"
+    '8:15',
+    '10:00',
+    '11:45',
+    '13:45',
+    '15:30',
+    '17:15',
+    '19:00'
   ];
   static const END_TIMES = [
-    "9:45",
-    "11:30",
-    "13:30",
-    "15:15",
-    "17:00",
-    "18:45",
-    "20:30"
+    '9:45',
+    '11:30',
+    '13:30',
+    '15:15',
+    '17:00',
+    '18:45',
+    '20:30'
   ];
   static const LECTURE_DURATION = Duration(hours: 1, minutes: 30);
   static const LONG_LECTURE_DURATION = Duration(hours: 1, minutes: 45);
@@ -72,6 +60,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   static const TITLE_FONT_SIZE = 18.0;
   static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
+
+  AppLocalizations _loc;
+
   double _timeSlotWidth;
   PageController _pageViewController;
   DateTime _today;
@@ -85,18 +76,23 @@ class _TimetableScreenState extends State<TimetableScreen> {
   final List<Holiday> _holidays = [];
   bool calendarSelected = false;
   String selectedCalendar = '';
-  String calendarSelectionText = 'Kalender für Stundenplan-Export auswählen.';
   int _currentWeekOfYear;
 
   @override
   void initState() {
     _setHolidays();
     super.initState();
+
     _usedPrevNextButton = false;
     _pageViewController = PageController(initialPage: 999);
     _setStartDateOfWeekAndLectures();
-    _currentMonth = MONTHS[_startDateOfWeek.month - 1];
-    _currentWeekOfYear = calculateWeekNumber(_startDateOfWeek);
+
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _currentMonth =
+          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month - 1);
+      _currentWeekOfYear = calculateWeekNumber(_startDateOfWeek);
+      setState(() {});
+    });
   }
 
   @override
@@ -213,10 +209,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _setCurrentMonthText() {
-    if (_currentMonth != MONTHS[_startDateOfWeek.month - 1]) {
-      setState(() {
-        _currentMonth = MONTHS[_startDateOfWeek.month - 1];
-      });
+    if (_currentMonth !=
+        DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month - 1)) {
+      _currentMonth =
+          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month - 1);
+      setState(() {});
     }
   }
 
@@ -398,15 +395,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
         builder: (context) => AlertDialog(
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0)),
-              title: const Text("Vorlesungsfrei"),
-              content: const Text(
-                  "An diesem Tag finden offiziell keine Vorlesungen oder Übungen statt."),
+              title: Text(_loc.timetable_alert_dialog_title),
+              content: Text(_loc.timetable_alert_dialog_content),
               actions: [
                 TextButton(
-                  child: const Text('Okay',
-                      style: TextStyle(
-                        color: Colors.black,
-                      )),
+                  child: Text(_loc.timetable_alert_dialog_okay,
+                      style: const TextStyle(color: Colors.black)),
                   onPressed: () {
                     Navigator.of(context).pop();
                   },
@@ -418,6 +412,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
@@ -435,19 +431,19 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: Text('STUNDENPLAN'.toUpperCase()),
+      title: Text(_loc.timetable_title.toUpperCase()),
       centerTitle: true,
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.download_rounded, size: 28),
-          tooltip: 'Stundenplan exportieren',
+          tooltip: _loc.timetable_app_bar_export,
           onPressed: () {
             showExportDialog();
           },
         ),
         IconButton(
           icon: const Icon(Icons.menu, size: 28),
-          tooltip: 'Fächerübersicht',
+          tooltip: _loc.timetable_app_bar_subject_overview,
           onPressed: () {
             _openSubjectOverviewScreen();
           },
@@ -477,25 +473,25 @@ class _TimetableScreenState extends State<TimetableScreen> {
     widgets.add(
       InkWell(
           onTap: _openPreviousPage,
-          child: const Icon(
+          child: Icon(
             Icons.navigate_before,
             size: 32,
             color: Colors.white,
-            semanticLabel: "Vorherige Woche",
+            semanticLabel: _loc.timetable_previous_week,
           )),
     );
     widgets.add(Text(
-      _currentMonth,
+      _currentMonth ?? '',
       style: const TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),
     ));
     widgets.add(
       InkWell(
           onTap: _openNextPage,
-          child: const Icon(
+          child: Icon(
             Icons.navigate_next,
             size: 32,
             color: Colors.white,
-            semanticLabel: "Nächste Woche",
+            semanticLabel: _loc.timetable_next_week,
           )),
     );
     return widgets;
@@ -557,23 +553,29 @@ class _TimetableScreenState extends State<TimetableScreen> {
       width: _timeSlotWidth,
       child: Column(
         children: [
-          const Text(
-            'KW',
+          Text(
+            _loc.timetable_cw_abbr,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: TITLE_FONT_SIZE,
+            ),
           ),
           Container(
-              height: 24,
-              width: 24,
-              padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-              decoration: BoxDecoration(
-                  color: Colors.black, borderRadius: BorderRadius.circular(12)),
-              child: Center(
-                  child: Text(_currentWeekOfYear.toString(),
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: TITLE_FONT_SIZE - 4)))),
+            height: 24,
+            width: 24,
+            padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
+            decoration: BoxDecoration(
+                color: Colors.black, borderRadius: BorderRadius.circular(12)),
+            child: Center(
+              child: Text(
+                _currentWeekOfYear.toString(),
+                style: const TextStyle(
+                    color: Colors.white, fontSize: TITLE_FONT_SIZE - 4),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -598,7 +600,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(DAYS[index],
+          Text(
+              DateHelper.getLocalizedWeekdayByIndex(context, index)[0]
+                  .toUpperCase(),
               style: const TextStyle(
                   color: Colors.white, fontSize: TITLE_FONT_SIZE)),
           Container(
@@ -622,7 +626,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(DAYS[index],
+          Text(
+              DateHelper.getLocalizedWeekdayByIndex(context, index)[0]
+                  .toUpperCase(),
               style: const TextStyle(
                   color: Colors.white, fontSize: TITLE_FONT_SIZE)),
           Padding(
@@ -804,10 +810,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _buildDefaultErrorState() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
-      child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text(_loc.timetable_error),
     );
   }
 
@@ -945,7 +950,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         color: Colors.white,
       ),
       backgroundColor: Theme.of(context).primaryColor,
-      tooltip: "Neues Fach anlegen",
+      tooltip: _loc.timetable_add_subject,
     );
   }
 

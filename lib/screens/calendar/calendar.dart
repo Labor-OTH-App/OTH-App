@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -92,25 +93,6 @@ class _CalendarState extends State<Calendar> {
     return false;
   }
 
-  String _getLocalizedMonthName(int month) {
-    final months = {
-      1: _loc.calendar_month_jan,
-      2: _loc.calendar_month_feb,
-      3: _loc.calendar_month_mar,
-      4: _loc.calendar_month_apr,
-      5: _loc.calendar_month_may,
-      6: _loc.calendar_month_jun,
-      7: _loc.calendar_month_jul,
-      8: _loc.calendar_month_aug,
-      9: _loc.calendar_month_sep,
-      10: _loc.calendar_month_oct,
-      11: _loc.calendar_month_nov,
-      12: _loc.calendar_month_dec,
-    };
-
-    return months[month] ?? months[0];
-  }
-
   Widget _buildCalendarTitleArrow(IconData arrow, String tooltip) {
     return IconButton(
       icon: Icon(
@@ -148,7 +130,7 @@ class _CalendarState extends State<Calendar> {
     return Expanded(
       child: TextButton(
         child: Text(
-          '${_getLocalizedMonthName(_selectedDate.month)} ' +
+          '${DateHelper.getLocalizedMonthName(context, _selectedDate.month + 1)} ' +
               _selectedDate.year.toString(),
           style: const TextStyle(
               color: Colors.white,
