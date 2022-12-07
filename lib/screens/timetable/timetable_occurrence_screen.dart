@@ -16,9 +16,6 @@ import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/delete_occurence_dialog.dart';
-import 'package:oth_app/models/timetable/subject.dart';
-import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
-import 'dart:developer';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';
@@ -101,21 +98,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
             subject: _subject,
           );
         });
-    log('result of timetable: $result');
     if (result == "Serie") {
-      /* Subject _subject;
-      List<Occurrence> _occurrences;
-      int _existingOccurrences = 0;
-      AddSubjectScreenArguments arguments =
-          ModalRoute.of('/add-subject-screen').settings.arguments;
-      if (arguments != null) {
-        _subject ??= arguments.subject;
-        _occurrences = _subject.occurrences;
-        _existingOccurrences = _occurrences.length;
-        log('Serienelemente von Serie: $_subject');
-        log('Serienelemente von Serie: $_occurrences');
-        log('Serienelemente von Serie: $_existingOccurrences');
-      }
       await showDialog(
           context: context,
           builder: (BuildContext ctx) {
@@ -123,20 +106,28 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               title: "Serie löschen",
               contentText: "Willst du die gesamte Serie wirklich löschen?",
               onDelete: () async {
-                if (_occurrence.reminder) {
-                  await flutterLocalNotificationsPlugin
-                      .cancel(_timetableOccurrence.id.hashCode);
+                for (var _occ in _subject.occurrences) {
+                  int index = _subject.occurrences
+                      .indexWhere((element) => element.id == _occ.id);
+                  //set occurrence to deleted
+                  _subject.occurrences[index].isDeleted = true;
+                  //delete reminder if set
+                  if (_subject.occurrences[index].reminder) {
+                    await flutterLocalNotificationsPlugin
+                        .cancel(_subject.occurrences[index].id.hashCode);
+                  }
                 }
-                _occurrence.timetableOccurrences.removeWhere(
-                    (element) => element.id == _timetableOccurrence.id);
-
+                // Remove deleted Occurrences
+                _subject.occurrences = _subject.occurrences
+                    .where((occ) => !(occ.isDeleted ?? false))
+                    .toList();
                 await TimetableStore.instance.update(_subject);
                 BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
                 Navigator.of(context)
                     .popUntil(ModalRoute.withName(TimetableScreen.routeName));
               },
             );
-          });*/
+          });
     }
     // if result == "Serienelement"
     else {
