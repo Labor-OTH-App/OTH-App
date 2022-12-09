@@ -15,6 +15,7 @@ import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/delete_occurrence_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/delete_occurence_dialog.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
@@ -117,22 +118,30 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               title: "Serie löschen",
               contentText: "Willst du die gesamte Serie wirklich löschen?",
               onDelete: () async {
-                for (var _occ in _subject.occurrences) {
-                  int index = _subject.occurrences
-                      .indexWhere((element) => element.id == _occ.id);
-                  //set occurrence to deleted
-                  _subject.occurrences[index].isDeleted = true;
-                  //delete reminder if set
-                  if (_subject.occurrences[index].reminder) {
-                    await flutterLocalNotificationsPlugin
-                        .cancel(_subject.occurrences[index].id.hashCode);
-                  }
+                bool last = false;
+                int index = _subject.occurrences
+                    .indexWhere((element) => element.id == _occurrence.id);
+                //if there is only one occurrence --> subject has to be deleted
+                if (_subject.occurrences.length == 1) {
+                  last = true;
+                }
+                //set occurrence to deleted
+                _subject.occurrences[index].isDeleted = true;
+                //delete reminder if set
+                if (_subject.occurrences[index].reminder) {
+                  await flutterLocalNotificationsPlugin
+                      .cancel(_subject.occurrences[index].id.hashCode);
                 }
                 // Remove deleted Occurrences
                 _subject.occurrences = _subject.occurrences
                     .where((occ) => !(occ.isDeleted ?? false))
                     .toList();
-                await TimetableStore.instance.update(_subject);
+                // delete subject if it's last occurrence
+                if (last) {
+                  await TimetableStore.instance.delete(_subject);
+                } else {
+                  await TimetableStore.instance.update(_subject);
+                }
                 BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
                 Navigator.of(context)
                     .popUntil(ModalRoute.withName(TimetableScreen.routeName));

@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
 import 'package:oth_app/models/timetable/subject.dart';
-import 'package:oth_app/screens/timetable/add_subject_screen.dart';
-import 'package:oth_app/widgets/oth_delete_dialog.dart';
 
 class DeleteOccurrenceDialog extends StatelessWidget {
   final Subject subject;
