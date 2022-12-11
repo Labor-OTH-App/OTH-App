@@ -18,7 +18,7 @@ class FacultySelection extends StatelessWidget {
     AppLocalizations loc = AppLocalizations.of(context);
 
     var config = Provider.of<Config>(context, listen: false);
-    config.loadFaculties();
+    config.loadFaculties(context);
 
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.7 > 250

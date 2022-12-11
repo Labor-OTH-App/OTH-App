@@ -77,22 +77,23 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         itemBuilder: (BuildContext context) {
           List<PopupMenuEntry> popupMenuEntries = [];
 
-    // Add nonAllergens to PopupMenu
-    CanteenHelper.nonAllergens.forEach((key, value) {
-      ingredientEntries.add(_buildIngredientPopupMenuItem(value, key, true));
-    });
-    ingredientEntries.add(const PopupMenuDivider());
+          // Add nonAllergens to PopupMenu
+          CanteenHelper.getNonAllergens(context).forEach((key, value) {
+            popupMenuEntries
+                .add(_buildIngredientPopupMenuItem(value, key, true));
+          });
+          popupMenuEntries.add(const PopupMenuDivider());
 
-    // Add labelingIngredients to PopupMenu
-    CanteenHelper.labelingIngredients.forEach((key, value) {
-      ingredientEntries.add(_buildIngredientPopupMenuItem(key, value));
-    });
-    ingredientEntries.add(const PopupMenuDivider());
+          // Add labelingIngredients to PopupMenu
+          CanteenHelper.getLabelingIngredients(context).forEach((key, value) {
+            popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
+          });
+          popupMenuEntries.add(const PopupMenuDivider());
 
-    // Add labelingAllergens to PopupMenu
-    CanteenHelper.labelingAllergens.forEach((key, value) {
-      ingredientEntries.add(_buildIngredientPopupMenuItem(key, value));
-    });
+          // Add labelingAllergens to PopupMenu
+          CanteenHelper.getLabelingAllergens(context).forEach((key, value) {
+            popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
+          });
 
           popupMenuEntries.addAll([
             const PopupMenuDivider(),

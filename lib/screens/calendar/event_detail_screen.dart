@@ -561,16 +561,20 @@ class _NotificationDialogState extends State<NotificationDialog> {
     String time = '';
     switch (_radioValue) {
       case 0:
-        time = duration.inMinutes.toString() + ' Minute(n) vorher';
+        time = duration.inMinutes.toString() +
+            ' ${_loc.calendar_event_detail_notification_dialog_schedule_minutes}';
         break;
       case 1:
-        time = duration.inHours.toString() + ' Stunde(n) vorher';
+        time = duration.inHours.toString() +
+            ' ${_loc.calendar_event_detail_notification_dialog_schedule_hours}';
         break;
       case 2:
-        time = duration.inDays.toString() + ' Tag(e) vorher';
+        time = duration.inDays.toString() +
+            ' ${_loc.calendar_event_detail_notification_dialog_schedule_days}';
         break;
       case 3:
-        time = (duration.inDays / 7).toStringAsFixed(0) + ' Woche(n) vorher';
+        time = (duration.inDays / 7).toStringAsFixed(0) +
+            ' ${_loc.calendar_event_detail_notification_dialog_schedule_weeks}';
         break;
     }
     if (widget.isUpdate == true) {
@@ -635,11 +639,12 @@ class _NotificationDialogState extends State<NotificationDialog> {
 
     ScaffoldMessenger.of(widget.scaffoldState.currentState.context)
         .showSnackBar(SnackBar(
-      content: const Text('Benachrichtigung gesetzt'),
+      content: Text(
+          _loc.calendar_event_detail_notification_dialog_set_snackbar_content),
       duration: const Duration(seconds: 3),
       action: SnackBarAction(
         onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
-        label: 'Rückgängig',
+        label: _loc.calendar_event_detail_notification_dialog_set_snackbar_undo,
       ),
     ));
   }

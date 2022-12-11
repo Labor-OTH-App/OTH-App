@@ -12,7 +12,7 @@ class AcknowledgementsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc.acknowledgements_title),
+        title: Text(loc.acknowledgements_title.toUpperCase()),
       ),
       body: SingleChildScrollView(
         child: Padding(

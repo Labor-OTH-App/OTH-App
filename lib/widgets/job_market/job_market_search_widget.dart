@@ -200,7 +200,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _buildJobSpecificFilterMask() {
     var config = Provider.of<Config>(context, listen: false);
-    config.loadFaculties();
+    config.loadFaculties(context);
 
     return Padding(
       padding: const EdgeInsets.only(left: 8.0, right: 10.0),

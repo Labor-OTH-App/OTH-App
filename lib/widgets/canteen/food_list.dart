@@ -144,30 +144,30 @@ class _FoodListState extends State<FoodList> {
     ));
 
     widgetList.addAll(foodList[group].map((food) => InkWell(
-        // this enables us to focus the item and make the food list navigable via keyboard/dpad
-        onTap: () => {},
-        child: Card(
-          margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
-          elevation: 2.0,
-          child: Container(
-            decoration: const BoxDecoration(color: Colors.white),
-            child: ListTile(
-              dense: true,
-              title: Text(food.name,
-                  style: TextStyle(
-                      color: Theme.of(context).primaryColor,
-                      fontSize: 16,
-                      fontWeight: FontWeight.normal)),
-              subtitle: Text(
-                  CanteenHelper.formatIngredients(food.ingredients),
-                  style: const TextStyle(
-                      color: Colors.grey,
-                      fontSize: 14,
-                      fontWeight: FontWeight.normal)),
-              trailing: _buildTrailingIcon(food),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
-              leading: ConstrainedBox(
+          // this enables us to focus the item and make the food list navigable via keyboard/dpad
+          onTap: () => {},
+          child: Card(
+            margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
+            elevation: 2.0,
+            child: Container(
+              decoration: const BoxDecoration(color: Colors.white),
+              child: ListTile(
+                dense: true,
+                title: Text(food.name,
+                    style: TextStyle(
+                        color: Theme.of(context).primaryColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.normal)),
+                subtitle: Text(
+                    CanteenHelper.formatIngredients(context, food.ingredients),
+                    style: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
+                        fontWeight: FontWeight.normal)),
+                trailing: _buildTrailingIcon(food),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+                leading: ConstrainedBox(
                   constraints: const BoxConstraints(
                       minWidth: 72,
                       minHeight: 44,
@@ -205,7 +205,7 @@ class _FoodListState extends State<FoodList> {
 
     // Filter allergens, since those are going to be displayed differently
     var filteredIngredients = ingredients
-        .where((ingredient) => !CanteenHelper.isAllergen(ingredient));
+        .where((ingredient) => !CanteenHelper.isAllergen(context, ingredient));
 
     return filteredIngredients
         .map((ingredient) => IconTheme(

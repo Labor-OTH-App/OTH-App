@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CopyrightScreen extends StatelessWidget {
   static const routeName = "/copyright-screen";
@@ -7,9 +8,11 @@ class CopyrightScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Impressum"),
+        title: Text(loc.imprint_title.toUpperCase()),
       ),
       body: SingleChildScrollView(
         child: Padding(

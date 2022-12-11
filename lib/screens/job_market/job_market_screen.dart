@@ -148,7 +148,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text(_loc.job_market_title),
+        title: Text(_loc.job_market_title.toUpperCase()),
         centerTitle: true,
         actions: <Widget>[
           IconButton(

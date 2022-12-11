@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DsgvoStatementScreen extends StatelessWidget {
   static const routeName = "/dsgvo-statement-screen";
@@ -7,9 +8,11 @@ class DsgvoStatementScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Datenschutzerklärung"),
+        title: Text(loc.privacy_policy_title.toUpperCase()),
       ),
       body: SingleChildScrollView(
         child: Padding(
