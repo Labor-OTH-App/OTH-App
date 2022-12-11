@@ -69,15 +69,15 @@ class PushNotificationBloc
     var storedTopics = await _topicsRepository.getTopics();
 
     List<PushNotificationTopic> supportedTopics = PushNotificationTopic
-        .supportedTopics
+            .getSupportedTopics()
         .map((t) => storedTopics.firstWhere((st) => st == t, orElse: () => t))
         .toList();
 
     var updatingSupported = Future.wait(supportedTopics
         .map((t) => _pushNotificationService.updateTopicSubscription(t)));
 
-    var unsupportedTopics = storedTopics
-        .where((st) => !PushNotificationTopic.supportedTopics.contains(st));
+    var unsupportedTopics = storedTopics.where(
+        (st) => !PushNotificationTopic.getSupportedTopics().contains(st));
 
     await Future.wait(unsupportedTopics
         .map((t) => _pushNotificationService.unsubscribeFromTopic(t.key)));
