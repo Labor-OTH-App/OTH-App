@@ -27,6 +27,9 @@
     "november": "November",
     "december": "Dezember",
 
+    "push_notification_topic_job_market": "Jobbörse",
+    "push_notification_topic_news": "Neuigkeiten",
+
     "ingredients_dye": "mit Farbstoff",
     "ingredients_preservative": "mit Konservierungsstoff",
     "ingredients_antioxidant": "mit Antioxidationsmittel",
