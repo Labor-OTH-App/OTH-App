@@ -84,20 +84,20 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           List<PopupMenuEntry> popupMenuEntries = [];
 
           // Add nonAllergens to PopupMenu
-          CanteenHelper.nonAllergens.forEach((key, value) {
+          CanteenHelper.getNonAllergens(context).forEach((key, value) {
             popupMenuEntries
                 .add(_buildIngredientPopupMenuItem(value, key, true));
           });
           popupMenuEntries.add(const PopupMenuDivider());
 
           // Add labelingIngredients to PopupMenu
-          CanteenHelper.labelingIngredients.forEach((key, value) {
+          CanteenHelper.getLabelingIngredients(context).forEach((key, value) {
             popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
           });
           popupMenuEntries.add(const PopupMenuDivider());
 
           // Add labelingAllergens to PopupMenu
-          CanteenHelper.labelingAllergens.forEach((key, value) {
+          CanteenHelper.getLabelingAllergens(context).forEach((key, value) {
             popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
           });
 

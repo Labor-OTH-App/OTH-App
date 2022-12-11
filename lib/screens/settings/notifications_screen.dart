@@ -16,9 +16,7 @@ class NotificationsScreen extends StatelessWidget {
     AppLocalizations loc = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(loc.notifications_title),
-      ),
+      appBar: AppBar(title: Text(loc.notifications_title.toUpperCase())),
       body: BlocBuilder(
           bloc: BlocProvider.of<PushNotificationBloc>(context),
           builder: (context, PushNotificationState state) {

@@ -11,9 +11,7 @@ class LanguagesScreen extends StatelessWidget {
     AppLocalizations loc = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(loc.languages_title),
-      ),
+      appBar: AppBar(title: Text(loc.languages_title.toUpperCase())),
       body: Material(
         child: Padding(
           padding: const EdgeInsets.all(18.0),

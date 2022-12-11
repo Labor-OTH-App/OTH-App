@@ -52,7 +52,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     queryData = MediaQuery.of(context);
     return Scaffold(
         appBar: AppBar(
-          title: Text(_loc.feedback_title),
+          title: Text(_loc.feedback_title.toUpperCase()),
         ),
         body: SizedBox(
             //height: 370,

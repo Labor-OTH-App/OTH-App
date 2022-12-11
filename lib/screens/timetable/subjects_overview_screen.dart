@@ -39,7 +39,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: Text(_loc.timetable_subjects_overview_title),
+      title: Text(_loc.timetable_subjects_overview_title.toUpperCase()),
       centerTitle: true,
       actions: <Widget>[
         _getFAB(),

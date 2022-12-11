@@ -39,7 +39,7 @@ class SettingsScreen extends StatelessWidget {
 
     return Scaffold(
         appBar: AppBar(
-          title: Text(loc.settings_title),
+          title: Text(loc.settings_title.toUpperCase()),
         ),
         body: Center(
           child: SizedBox(

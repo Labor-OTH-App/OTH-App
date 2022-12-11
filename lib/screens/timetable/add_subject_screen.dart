@@ -356,7 +356,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: Text(_loc.timetable_add_subject_title),
+      title: Text(_loc.timetable_add_subject_title.toUpperCase()),
       centerTitle: true,
     );
   }

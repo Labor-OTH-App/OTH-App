@@ -42,7 +42,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text(_loc.job_market_favorites_title),
+        title: Text(_loc.job_market_favorites_title.toUpperCase()),
         centerTitle: true,
         actions: <Widget>[
           IconButton(

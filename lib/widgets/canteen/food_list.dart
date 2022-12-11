@@ -157,7 +157,7 @@ class _FoodListState extends State<FoodList> {
                         fontSize: 16,
                         fontWeight: FontWeight.normal)),
                 subtitle: Text(
-                    CanteenHelper.formatIngredients(food.ingredients),
+                    CanteenHelper.formatIngredients(context, food.ingredients),
                     style: const TextStyle(
                         color: Colors.grey,
                         fontSize: 14,
@@ -241,7 +241,7 @@ class _FoodListState extends State<FoodList> {
 
     // Filter allergens, since those are going to be displayed differently
     var filteredIngredients = ingredients
-        .where((ingredient) => !CanteenHelper.isAllergen(ingredient));
+        .where((ingredient) => !CanteenHelper.isAllergen(context, ingredient));
 
     return filteredIngredients
         .map((ingredient) => IconTheme(
