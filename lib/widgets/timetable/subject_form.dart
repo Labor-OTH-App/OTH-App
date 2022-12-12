@@ -118,7 +118,7 @@ class _SubjectFormState extends State<SubjectForm> {
     List<String> matches = List.empty(growable: true);
     for (Professor prof in _professors) {
       if ((prof.foreName + prof.longName).length > 8) {
-        matches.add("${prof.longName} ${prof.foreName}");
+        matches.add('${prof.longName} ${prof.foreName}');
       }
     }
 
@@ -143,7 +143,7 @@ class _SubjectFormState extends State<SubjectForm> {
     return InputDecoration(
       hintText: hintText,
       errorMaxLines: 1,
-      errorText: "Null",
+      errorText: 'Null',
       errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: hintText == _loc.timetable_subject_form_informations
           ? const EdgeInsets.only(left: 5.0, top: 0, bottom: 6.0)
@@ -165,14 +165,14 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   void _selectColor(Color color) {
-    if (_selectedColor != color) widget.onChanged("_");
+    if (_selectedColor != color) widget.onChanged('_');
     setState(() {
       _selectedColor = color;
     });
   }
 
   String _validateName(String name) {
-    if (name == null || name == "") {
+    if (name == null || name == '') {
       setState(() {
         _error = true;
       });
@@ -186,7 +186,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   String _validateShortName(String shortName) {
-    if (shortName == null || shortName == "") {
+    if (shortName == null || shortName == '') {
       setState(() {
         _error = true;
       });
@@ -200,7 +200,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   String _validateProfessorAndColor(String professor) {
-    if (professor == null || professor == "") {
+    if (professor == null || professor == '') {
       setState(() {
         _error = true;
       });

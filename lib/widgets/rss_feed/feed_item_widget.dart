@@ -48,7 +48,7 @@ class FeedItemWidget extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(right: 8.0, bottom: 8.0),
                         child: Text(
-                          DateFormat.yMMMEd("de_DE")
+                          DateFormat.yMMMEd('de_DE')
                               .format(feedItem.date)
                               .toString(),
                           textAlign: TextAlign.right,

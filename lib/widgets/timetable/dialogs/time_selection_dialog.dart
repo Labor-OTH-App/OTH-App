@@ -15,24 +15,24 @@ class TimeSelectionDialog extends StatefulWidget {
 
 class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
   static const START_TIMES = [
-    "08:15",
-    "10:00",
-    "11:45",
-    "12:00",
-    "13:45",
-    "15:30",
-    "17:15",
-    "19:00"
+    '08:15',
+    '10:00',
+    '11:45',
+    '12:00',
+    '13:45',
+    '15:30',
+    '17:15',
+    '19:00'
   ];
   static const END_TIMES = [
-    "09:45",
-    "11:30",
-    "13:15",
-    "13:30",
-    "15:15",
-    "17:00",
-    "18:45",
-    "20:30"
+    '09:45',
+    '11:30',
+    '13:15',
+    '13:30',
+    '15:15',
+    '17:00',
+    '18:45',
+    '20:30'
   ];
   AppLocalizations _loc;
   int _selectedValue;
@@ -52,7 +52,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
   DateTime _getDateTimeFromString(String time) {
     DateTime now = DateTime.now();
     return DateTime(now.year, now.month, now.day,
-        int.parse(time.split(":").first), int.parse(time.split(":").last));
+        int.parse(time.split(':').first), int.parse(time.split(':').last));
   }
 
   @override

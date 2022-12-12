@@ -492,6 +492,14 @@
 
     "filter_list_select_all": "Alle auswählen",
 
+    "candidate_overview_title": "Kandidat:innen",
+    "candidate_overview_show_favorites": "Favoriten anzeigen",
+    "candidate_overview_no_candidates": "Keine Kandidat:innen vorhanden",
+    "candidate_overview_senate": "Senat",
+    "candidate_overview_convention": "Konvent",
+    "candidate_overview_faculty_council": "Fakultätsrat",
+    "candidate_overview_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+
     "canteen_selection_loading_error": "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.",
     "canteen_selection_choose_canteen": "Mensa wählen",
     "canteen_selection_okay": "Okay",
@@ -499,9 +507,41 @@
     "languages_button_english": "Englisch",
     "languages_button_german": "Deutsch",
 
+    "election_overview_title": "Hochschulwahlen",
+    "election_error": "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
+    "election_period": "Zeitraum",
+    "election_until": "bis",
+    "election_available_votes": "Verfügbare Stimmen",
+    "election_how_can_you_choose": "Wie könnt ihr wählen?",
+    "election_information_university_choose": "Informationen zu Hochschulwahl",
+    "election_what_can_you_choose": "Was könnt ihr wählen?",
+    "election_student_commitment": "Stud. Mitbestimmung",
+    "election_candidates_for_the_committees": "Kandiat:innen für die Gremien",
+    "election_candiates_general_informations": "Allgemeine Informationen",
+
+    "election_informations_title": "Was könnt ihr wählen?",
+    "election_informations_senate": "Senat",
+    "election_informations_convention": "Konvent",
+    "election_informations_faculty_council": "Fakultätsrat",
+
     "election_candidate_widget_semester": "Semester",
     "election_candidate_widget_favorite_add": "Zu Favoriten hinzufügen",
     "election_candidate_widget_favorite_delete": "Von Favoriten entfernen",
+
+    "election_candidate_title": "Kandidat:innen",
+    "election_candidate_semester": "Semester",
+    "election_candidate_favorite_add": "Zu Favoriten hinzufügen",
+    "election_candidate_favorite_delete": "Von Favoriten entfernen",
+    "election_candidate_election_targets": "Wahlziele",
+
+    "election_candidate_favorites_title": "Kandidat:innen",
+    "election_candidate_favorites_delete_all": "Alle Favoriten löschen",
+    "election_candidate_favorites_no_content": "Keine Kandidat:innen zu Favoriten hinzugefügt",
+    "election_candidate_favorites_error": "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
+    "election_candidate_favorites_dialog_title": "Favoriten löschen?",
+    "election_candidate_favorites_dialog_content": "Sollen alle Favoriten gelöscht werden?",
+    "election_candidate_favorites_dialog_cancel": "Abbrechen",
+    "election_candidate_favorites_dialog_okay": "Okay",
 
     "job_market_item_alert_title": "Favorit löschen?",
     "job_market_item_alert_content": "Soll der Favorit gelöscht werden?",

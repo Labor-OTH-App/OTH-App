@@ -15,6 +15,7 @@ import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'candidate_overview_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ElectionOverviewScreen extends StatefulWidget {
   static const routeName = "/election_overview_screen";
@@ -28,6 +29,7 @@ class ElectionOverviewScreen extends StatefulWidget {
 }
 
 class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
+  AppLocalizations _loc;
   Completer<void> _refreshCompleter;
 
   @override
@@ -38,6 +40,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
         appBar: _appBarView(),
         body: RefreshIndicator(
@@ -60,7 +64,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: Text("HOCHSCHULWAHLEN " + _getCurrentYear().toString()),
+        title: Text(
+          '${_loc.election_overview_title} '.toUpperCase() +
+              _getCurrentYear().toString(),
+        ),
         centerTitle: true,
       );
 
@@ -143,12 +150,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   Widget _getErrorContent() {
-    return const Padding(
-        padding: EdgeInsets.all(16),
+    return Padding(
+        padding: const EdgeInsets.all(16),
         child: Center(
-          child: Text(
-              "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
-              textAlign: TextAlign.center),
+          child: Text(_loc.election_error, textAlign: TextAlign.center),
         ));
   }
 
@@ -176,57 +181,60 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 child: Column(
                   children: <Widget>[
                     // Create text components displaying general election information
-                    _buildText("Zeitraum: " +
+                    _buildText('${_loc.election_period}: ' +
                         _dateToString(info.electionStart) +
-                        " bis " +
+                        ' ${_loc.election_until} ' +
                         _dateToString(info.electionEnd)),
-                    _buildText(
-                        info.howToVoteShort ?? ""),
+                    _buildText(info.howToVoteShort ?? ''),
                     // Build divider which separates the area displaying the short general explanation for the election
                     // from the information about the amount of votes
                     _buildDivider(),
                     Row(children: <Widget>[
                       _buildText(
-                        "Verfügbare Stimmen:",
+                        '${_loc.election_available_votes}:',
                         const EdgeInsets.only(
                             top: 8.0, bottom: 8.0, left: 30.0),
                       ),
-                      const Expanded(child: Text(""))
+                      const Expanded(child: Text(''))
                     ], mainAxisAlignment: MainAxisAlignment.center),
                     // Next the information about the votes is displayed
                     _buildVotingInfoComponent(),
                     _buildDivider(),
                     // Finally, the buttons forwarding to the detailed election pages are added
                     _buildForwardingButton(
-                        "Wie könnt ihr wählen?",
+                        _loc.election_how_can_you_choose,
                         () => Navigator.pushNamed(
                               context,
                               WebviewScreen.routeName,
                               arguments: WebViewScreenArguments(
-                                  title: "Informationen zu Hochschulwahl",
-                                  url: APIConfig.ELECTION_GENERAL_INFO_URL),
+                                title:
+                                    _loc.election_information_university_choose,
+                                url: APIConfig.ELECTION_GENERAL_INFO_URL,
+                              ),
                             )),
                     _buildForwardingButton(
-                        "Was könnt ihr wählen?",
+                        _loc.election_what_can_you_choose,
                         () => Navigator.pushNamed(
                             context, ElectionInformationScreen.routeName)),
                     _buildForwardingButton(
-                        "Stud. Mitbestimmung",
-                        () => Navigator.pushNamed(
-                              context,
-                              PdfFromUrlScreen.routeName,
-                              arguments: PdfScreenArguments(
-                                  title: "STUD. MITBESTIMMUNG",
-                                  pdfUrl:
-                                      APIConfig.ELECTION_ORGANISATION_INFO_URL,
-                                  errorMessage: "Fehler beim laden"),
-                            )),
+                      _loc.election_student_commitment,
+                      () => Navigator.pushNamed(
+                        context,
+                        PdfFromUrlScreen.routeName,
+                        arguments: PdfScreenArguments(
+                            title:
+                                _loc.election_student_commitment.toUpperCase(),
+                            pdfUrl: APIConfig.ELECTION_ORGANISATION_INFO_URL,
+                            errorMessage: _loc.election_error.toUpperCase()),
+                      ),
+                    ),
                     const Divider(
-                        height: 15,
-                        thickness: 3,
-                        indent: 8,
-                        endIndent: 8,
-                        color: Colors.transparent),
+                      height: 15,
+                      thickness: 3,
+                      indent: 8,
+                      endIndent: 8,
+                      color: Colors.transparent,
+                    ),
                   ],
                 )),
           ),
@@ -389,21 +397,23 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Returns the overarching election overview widget
   Widget _electionOverviewGeneralInfoWidget() {
-    openCandidateOverviewScreen () =>
+    openCandidateOverviewScreen() =>
         Navigator.of(context).pushNamed(CandidateOverviewScreen.routeName);
     return Stack(
       children: <Widget>[
         _buildBody(),
         _buildHeaderBox(
-            "Kandidat:Innen für die Gremien",
+            _loc.election_candidates_for_the_committees,
             53.0,
             20.0,
             0.0,
             _getPaddingForIcon(
                 10,
                 0,
-                const ImageIcon(AssetImage("assets/icons/election/candidates.png"),
-                    size: 27.0, color: Colors.white)),
+                const ImageIcon(
+                    AssetImage("assets/icons/election/candidates.png"),
+                    size: 27.0,
+                    color: Colors.white)),
             _getPaddingForIcon(
                 0,
                 0,
@@ -411,11 +421,11 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     icon: const Icon(Icons.arrow_forward_ios),
                     padding: const EdgeInsets.only(top: 2, left: 20, bottom: 2),
                     color: Colors.white,
-                    tooltip: "Kandidat:Innen für die Gremien",
+                    tooltip: _loc.election_candidates_for_the_committees,
                     onPressed: openCandidateOverviewScreen)),
             openCandidateOverviewScreen),
         _buildHeaderBox(
-            "Allgemeine Informationen",
+            _loc.election_candiates_general_informations,
             45.0,
             90.0,
             0.0,

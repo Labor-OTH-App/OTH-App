@@ -125,7 +125,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
         }
       });
     } catch (error, stacktrace) {
-      AppLogger.e("Error while retrieving calendars.", error, stacktrace);
+      AppLogger.e('Error while retrieving calendars.', error, stacktrace);
     }
   }
 

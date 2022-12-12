@@ -91,9 +91,9 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                         backgroundImage: CachedNetworkImageProvider(
                             ApiConfigHelper.getApiUrl() +
                                 APIConfig.ELECTION_CANDIDATES_API +
-                                "/" +
+                                '/' +
                                 candidate.id.toString() +
-                                "/image"),
+                                '/image'),
                       ),
                     ),
                     Expanded(
@@ -113,7 +113,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                     children: [
                                       Text(
                                           candidate.firstName +
-                                              " " +
+                                              ' ' +
                                               candidate.lastName,
                                           style: const TextStyle(
                                               fontSize: 16,
@@ -123,17 +123,17 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                               fontSize: 14,
                                               color: Colors.black54)),
                                       Text(
-                                          "${_loc.election_candidate_widget_semester} " +
+                                          '${_loc.election_candidate_widget_semester} ' +
                                               candidate.term.toString(),
                                           style: const TextStyle(
                                               fontSize: 14,
                                               color: Colors.black54)),
-                                      const Text(""),
+                                      const Text(''),
                                       Text(
                                           (candidate.motto != null &&
-                                                  candidate.motto != "")
-                                              ? "\"" + candidate.motto + "\""
-                                              : "",
+                                                  candidate.motto != '')
+                                              ? '\'' + candidate.motto + '\''
+                                              : '',
                                           style: const TextStyle(
                                               fontSize: 17,
                                               color: Colors.black54)),

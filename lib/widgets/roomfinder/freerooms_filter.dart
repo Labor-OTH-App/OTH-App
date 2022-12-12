@@ -84,7 +84,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   ),
                   const Spacer(),
                   _deleteButton(),
-                  //_buildFilterButton(text: "Löschen", icon: Icon(Icons.delete, size: 20, color: Colors.white), onTap: _resetFilter,),
+                  //_buildFilterButton(text: 'Löschen', icon: Icon(Icons.delete, size: 20, color: Colors.white), onTap: _resetFilter,),
                 ],
               ),
             ],
@@ -310,7 +310,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   padding: const EdgeInsets.only(left: 8.0),
                   child: _isDateSelected
                       ? Text(
-                          DateFormat("dd.MM.yyyy")
+                          DateFormat('dd.MM.yyyy')
                               .format(selectedDate)
                               .toString(),
                           textAlign: TextAlign.left)
