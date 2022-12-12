@@ -519,7 +519,7 @@
     "candidate_overview_senate": "Senat",
     "candidate_overview_convention": "Konvent",
     "candidate_overview_faculty_council": "Fakultätsrat",
-    "candidate_overview_error": "Ups! Beim GetLocationLaden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+    "candidate_overview_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
 
     "canteen_selection_loading_error": "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.",
     "canteen_selection_choose_canteen": "Mensa wählen",
