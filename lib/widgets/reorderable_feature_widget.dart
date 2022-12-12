@@ -347,7 +347,7 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.news_feed,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/news.png",
+              'assets/icons/nav_menu/news.png',
               _loc.reorderable_feature_nav_news.toUpperCase(),
               () => Navigator.pushNamed(context, RssFeedScreen.routeName),
               Feature.news_feed,
@@ -355,7 +355,7 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.timetable,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/graduate_cap.png",
+              'assets/icons/nav_menu/graduate_cap.png',
               _loc.reorderable_feature_nav_timetable.toUpperCase(),
               () => Navigator.pushNamed(context, TimetableScreen.routeName),
               Feature.timetable,
@@ -363,7 +363,7 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.calendar,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/calendar.png",
+              'assets/icons/nav_menu/calendar.png',
               _loc.reorderable_feature_nav_calendar.toUpperCase(),
               () => Navigator.pushNamed(
                   context, CalendarOverviewScreen.routeName),
@@ -372,7 +372,7 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.roomfinder,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/office_desk.png",
+              'assets/icons/nav_menu/office_desk.png',
               _loc.reorderable_feature_nav_search_learning_space.toUpperCase(),
               () => Navigator.pushNamed(
                   context, RoomFinderOverviewScreen.routeName),
@@ -381,7 +381,7 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.canteen,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/mensa.png",
+              'assets/icons/nav_menu/mensa.png',
               _loc.reorderable_feature_nav_canteen_plan.toUpperCase(),
               () =>
                   Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
@@ -390,7 +390,7 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.job_market,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/work_briefcase.png",
+              'assets/icons/nav_menu/work_briefcase.png',
               _loc.reorderable_feature_nav_job_market.toUpperCase(),
               () => Navigator.pushNamed(context, JobMarketScreen.routeName),
               Feature.job_market,
@@ -398,7 +398,7 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.busplans,
         () => _buildDraggableFeatureNavButton(
-            "assets/icons/nav_menu/bus.png",
+            'assets/icons/nav_menu/bus.png',
             _loc.reorderable_feature_nav_bus_schedule.toUpperCase(),
             () => Navigator.pushNamed(
                 context, BusConnectionOverviewScreen.routeName),
@@ -406,14 +406,14 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.useful_links,
         () => _buildDraggableFeatureNavButton(
-            "assets/icons/nav_menu/link.png",
+            'assets/icons/nav_menu/link.png',
             _loc.reorderable_feature_nav_useful_links.toUpperCase(),
             () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
             Feature.useful_links));
     featureButtonMap.putIfAbsent(
         Feature.ur_walking,
-            () => _buildDraggableFeatureNavButton(
-            "assets/icons/nav_menu/walking.png",
+        () => _buildDraggableFeatureNavButton(
+            'assets/icons/nav_menu/walking.png',
             _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
             () => Navigator.pushNamed(
                   context,

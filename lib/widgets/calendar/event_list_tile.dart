@@ -30,12 +30,14 @@ class EventTile extends StatelessWidget {
   Widget build(BuildContext context) {
     NewsFeedState state = BlocProvider.of<NewsFeedBloc>(context).state;
     Faculty faculty;
+
     if (state is NewsFeedLoaded) {
       for (Faculty f in state.faculties) {
         if (event.categories.contains("Fakultät " + f.identifier)) {
           faculty = f;
           break;
         }
+
         if (f.identifier == "ARC") {
           if (event.categories.contains("Fakultät A")) {
             faculty = f;
@@ -44,6 +46,7 @@ class EventTile extends StatelessWidget {
         }
       }
     }
+
     event.faculty = faculty;
     return InkWell(
         onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,

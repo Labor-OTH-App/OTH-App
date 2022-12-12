@@ -52,9 +52,9 @@ class FacultySelection extends StatelessWidget {
                         hint: Text(loc.faculty_selection_hint),
                         items: config.faculties.map((faculty) {
                           return DropdownMenuItem<String>(
-                            value: faculty["id"],
+                            value: faculty['id'],
                             child: Text(
-                              faculty["name"],
+                              faculty['name'],
                               overflow: TextOverflow.ellipsis,
                             ),
                           );

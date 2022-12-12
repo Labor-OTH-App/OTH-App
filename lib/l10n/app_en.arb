@@ -492,6 +492,14 @@
 
     "filter_list_select_all": "Select all",
 
+    "candidate_overview_title": "Candidates",
+    "candidate_overview_show_favorites": "Show favorites",
+    "candidate_overview_no_candidates": "No candidates available",
+    "candidate_overview_senate": "Senate",
+    "candidate_overview_convention": "Convention",
+    "candidate_overview_faculty_council": "Faculty Council",
+    "candidate_overview_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
+
     "canteen_selection_loading_error": "An error has occurred. Please try again later.",
     "canteen_selection_choose_canteen": "Choose canteen",
     "canteen_selection_okay": "Okay",
@@ -499,9 +507,41 @@
     "languages_button_english": "English",
     "languages_button_german": "German",
 
+    "election_overview_title": "University Elections",
+    "election_error": "Oops! Sorry, an error has occurred.\nTry again later.",
+    "election_period": "Period",
+    "election_until": "until",
+    "election_available_votes": "Available voices",
+    "election_how_can_you_choose": "How can you choose?",
+    "election_information_university_choose": "Information about university election",
+    "election_what_can_you_choose": "What can you choose?",
+    "election_student_commitment": "Stud. commitment",
+    "election_candidates_for_the_committees": "Candidates for the committees",
+    "election_candiates_general_informations": "General informations",
+
+    "election_informations_title": "What can you choose?",
+    "election_informations_senate": "Senate",
+    "election_informations_convention": "Convention",
+    "election_informations_faculty_council": "Faculty council",
+
     "election_candidate_widget_semester": "Semester",
     "election_candidate_widget_favorite_add": "Add to favorites",
     "election_candidate_widget_favorite_delete": "Remove from favorites",
+
+    "election_candidate_title": "Candidates",
+    "election_candidate_semester": "Semester",
+    "election_candidate_favorite_add": "Add to favorites",
+    "election_candidate_favorite_delete": "Remove from favorites",
+    "election_candidate_election_targets": "Election targets",
+
+    "election_candidate_favorites_title": "Candidates",
+    "election_candidate_favorites_delete_all": "Remove all favorites",
+    "election_candidate_favorites_no_content": "No candidate:s added to favorites",
+    "election_candidate_favorites_error": "Oops! Sorry, an error has occurred.\n Try again later.",
+    "election_candidate_favorites_dialog_title": "Remove favorites?",
+    "election_candidate_favorites_dialog_content": "Should all favorites be deleted?",
+    "election_candidate_favorites_dialog_cancel": "Cancel",
+    "election_candidate_favorites_dialog_okay": "Okay",
 
     "job_market_item_alert_title": "Delete favorit?",
     "job_market_item_alert_content": "Do you want to delete the favorit?",

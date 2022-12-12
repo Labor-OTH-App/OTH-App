@@ -37,7 +37,7 @@ class LanguagesSwitcher extends StatelessWidget {
                           child: Text(
                             loc.languages_button_english,
                             style: TextStyle(
-                              fontFamily: "Open Sans",
+                              fontFamily: 'Open Sans',
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                               color: textColor,
@@ -50,7 +50,7 @@ class LanguagesSwitcher extends StatelessWidget {
                           child: Text(
                             loc.languages_button_german,
                             style: TextStyle(
-                              fontFamily: "Open Sans",
+                              fontFamily: 'Open Sans',
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                               color: textColor,
@@ -84,7 +84,7 @@ class LanguagesSwitcher extends StatelessWidget {
                         ? loc.languages_button_english
                         : loc.languages_button_german,
                     style: TextStyle(
-                      fontFamily: "Open Sans",
+                      fontFamily: 'Open Sans',
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: textColor,

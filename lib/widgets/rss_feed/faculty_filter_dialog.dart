@@ -216,7 +216,7 @@ class _FacultyListState extends State<FacultyList> {
                   title: Text(
                       additionalFeeds[index - _faculties.length - 1].alias),
                 );
-              } else if (![""].contains(_faculties[index - 1].identifier)) {
+              } else if (![''].contains(_faculties[index - 1].identifier)) {
                 return CheckboxListTile(
                   activeColor: _faculties[index - 1].color ??
                       Theme.of(context).primaryColor,

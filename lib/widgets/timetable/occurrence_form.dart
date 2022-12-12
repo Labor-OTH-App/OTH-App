@@ -89,7 +89,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               ),
       );
 
-      _repetitionController.addListener(() => widget.onChanged(""));
+      _repetitionController.addListener(() => widget.onChanged(''));
       if (_repetitionController.value.text ==
           DateHelper.getLocalizedRepetitionIntervalsByIndex(context, 1)) {
         _dayController = TextEditingController(
@@ -102,7 +102,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         _dayController = TextEditingController(
             text: _occurrence.startTime == null
                 ? null
-                : DateFormat.MMMEd("de_DE").format(_occurrence.startTime));
+                : DateFormat.MMMEd('de_DE').format(_occurrence.startTime));
       }
       _dayController.addListener(() => widget.onChanged(''));
       _startTime = _occurrence.startTime;
@@ -110,13 +110,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       _startTimeController = TextEditingController(
           text: _occurrence.startTime == null
               ? null
-              : DateFormat("HH:mm").format(_startTime));
-      _startTimeController.addListener(() => widget.onChanged(""));
+              : DateFormat('HH:mm').format(_startTime));
+      _startTimeController.addListener(() => widget.onChanged(''));
       _endTimeController = TextEditingController(
           text: _occurrence.endTime == null
               ? null
-              : DateFormat("HH:mm").format(_endTime));
-      _endTimeController.addListener(() => widget.onChanged(""));
+              : DateFormat('HH:mm').format(_endTime));
+      _endTimeController.addListener(() => widget.onChanged(''));
       _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
       _reminderValue = _newOccurrence() ? false : _occurrence.reminder ?? false;
       _roomController = TextEditingController(
@@ -143,7 +143,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return InputDecoration(
       hintText: hintText,
       errorMaxLines: 1,
-      errorText: "Null",
+      errorText: 'Null',
       errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: dropdown
           ? const EdgeInsets.only(left: 4.0, top: 23, bottom: 6.0)
@@ -253,7 +253,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   // UNUSED
   // ignore: unused_element
   String _validateRoom(String room) {
-    if (room == null || room == "") {
+    if (room == null || room == '') {
       setState(() {
         _error = true;
       });
@@ -267,7 +267,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   String _validateRepetition(String repetition) {
-    if (repetition == null || repetition == "") {
+    if (repetition == null || repetition == '') {
       setState(() {
         _error = true;
       });
@@ -480,7 +480,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _getDayField(),
-          _getSwitch("VL", "ÜB", _exerciseValue, (nV) => _exerciseValue = nV)
+          _getSwitch('VL', 'ÜB', _exerciseValue, (nV) => _exerciseValue = nV)
         ],
       ),
     );
@@ -720,11 +720,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return InkWell(
       onTap: () => _openTimeSelectionDialog(
           startTime
-              ? (_startTimeController.text == ""
-                  ? "08:15"
+              ? (_startTimeController.text == ''
+                  ? '08:15'
                   : _startTimeController.text)
-              : (_endTimeController.text == ""
-                  ? "09:45"
+              : (_endTimeController.text == ''
+                  ? '09:45'
                   : _endTimeController.text),
           startTime),
       child: IgnorePointer(

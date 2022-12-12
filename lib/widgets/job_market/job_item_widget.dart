@@ -138,7 +138,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                               children: <Widget>[
                                 const ImageIcon(
                                   AssetImage(
-                                      "assets/icons/job_market/hotel-mit-drei-etagen.png"),
+                                      'assets/icons/job_market/hotel-mit-drei-etagen.png'),
                                   size: 16,
                                 ),
                                 Flexible(
@@ -164,7 +164,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                               children: <Widget>[
                                 const ImageIcon(
                                   AssetImage(
-                                      "assets/icons/job_market/platzhalter-zuordnen.png"),
+                                      'assets/icons/job_market/platzhalter-zuordnen.png'),
                                   size: 16,
                                 ),
                                 Flexible(

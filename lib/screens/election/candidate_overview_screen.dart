@@ -9,6 +9,7 @@ import 'package:oth_app/screens/election/candidate_favorites_screen.dart';
 import 'package:oth_app/widgets/election/candidate_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateOverviewScreen extends StatefulWidget {
   static const routeName = "/candidate_overview_screen";
@@ -22,11 +23,10 @@ class CandidateOverviewScreen extends StatefulWidget {
 }
 
 class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
+  AppLocalizations _loc;
   String _type;
 
-  _CandidateOverviewScreenState() {
-    //
-  }
+  _CandidateOverviewScreenState();
 
   @override
   void initState() {
@@ -35,6 +35,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _appBarView(),
       body: GestureDetector(
@@ -55,12 +57,12 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: const Text("KANDIDAT:INNEN"),
+        title: Text(_loc.candidate_overview_title.toUpperCase()),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.bookmark),
-            tooltip: "Favoriten anzeigen",
+            tooltip: _loc.candidate_overview_show_favorites,
             onPressed: () => Navigator.pushNamed(
                 context, CandidateFavoritesScreen.routeName),
           )
@@ -91,10 +93,10 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   }
 
   Widget _getNoContent() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Text(
-        "Keine Kandidat:innen vorhanden.",
+        _loc.candidate_overview_no_candidates,
         textAlign: TextAlign.center,
       ),
     );
@@ -132,7 +134,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                 onPressed: () {
                   setStateForFilterType("Senat");
                 },
-                child: const Text('Senat'),
+                child: Text(_loc.candidate_overview_senate),
               ),
             ),
             SizedBox(
@@ -152,7 +154,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                 onPressed: () {
                   setStateForFilterType("Studentischer Konvent");
                 },
-                child: const Text('Konvent'),
+                child: Text(_loc.candidate_overview_convention),
               ),
             ),
             SizedBox(
@@ -172,7 +174,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                 onPressed: () {
                   setStateForFilterType("Fakultaetsrat");
                 },
-                child: const Text('Fakultätsrat'),
+                child: Text(_loc.candidate_overview_faculty_council),
               ),
             ),
           ],
@@ -196,12 +198,14 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   Widget _getErrorContent() {
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: const [
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Padding(
-            padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
-            child: Text(
-                'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                textAlign: TextAlign.center)),
+          padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+          child: Text(
+            _loc.candidate_overview_error,
+            textAlign: TextAlign.center,
+          ),
+        ),
       ]),
     );
   }
