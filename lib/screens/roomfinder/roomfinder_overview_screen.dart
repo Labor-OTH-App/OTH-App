@@ -23,7 +23,7 @@ class RoomFinderOverviewScreen extends StatefulWidget {
   const RoomFinderOverviewScreen({Key key}) : super(key: key);
 
   @override
-  _RoomFinderOverviewScreenState createState() =>
+  State<RoomFinderOverviewScreen> createState() =>
       _RoomFinderOverviewScreenState();
 }
 
@@ -213,7 +213,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget _getLoadedBuildingsContent() {
     return ListView(
       children: [
-        // nearestRoomItemWidget,
+        // nearestRoomItemWidget
         OverviewItemWidget(building: null, campus: _campus),
         ListView.builder(
           primary: false,

@@ -91,13 +91,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                         ),
                       ],
                     ),
-                    Container(
-                        alignment: Alignment.centerLeft,
-                        child:
-                            Text('latitude: $latitude, longitude: $longitude')),
-                    Container(
-                        alignment: Alignment.centerLeft,
-                        child: Text('score: $score')),
                     Padding(
                       padding: const EdgeInsets.only(
                           top: 5, right: 10.0, bottom: 10.0),

@@ -53,7 +53,9 @@ class NearestRoomFinderService {
       // Making GET request
       final response = await _baseService.get(path, requestCount: requestCount);
 
-      return Building.fromJson(response.data);
+      List nearestBuildings = List.from(response.data);
+
+      return Building.fromJson(nearestBuildings[0]);
     } catch (error) {
       return Future.error(error);
     }

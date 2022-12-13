@@ -11,7 +11,7 @@ class NearestRoomFinderBloc
   NearestRoomFinderStore _nearestRoomFinderStore;
   NearestRoomFinderRepository _nearestRoomFinderRepository;
 
-  RoomFinderBloc() {
+  NearestRoomFinderBloc() {
     _nearestRoomFinderStore = NearestRoomFinderStore.instance;
     _nearestRoomFinderRepository = NearestRoomFinderRepository.instance;
   }
@@ -30,17 +30,7 @@ class NearestRoomFinderBloc
           yield NearestRoomFinderLoaded(building);
         }
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading buildings.", error, stacktrace);
-        yield NearestRoomFinderLoading();
-        yield NearestRoomFinderLoadingError();
-      }
-      try {
-        Building building =
-            await _nearestRoomFinderRepository.getNearestFreeRooms();
-        yield NearestRoomFinderLoading();
-        yield NearestRoomFinderLoaded(building);
-      } catch (error, stacktrace) {
-        AppLogger.e("Error while loading buildings.", error, stacktrace);
+        AppLogger.e("Error while loading buildings. $error, $stacktrace");
         yield NearestRoomFinderLoading();
         yield NearestRoomFinderLoadingError();
       }
@@ -51,16 +41,14 @@ class NearestRoomFinderBloc
       try {
         Building building =
             await _nearestRoomFinderRepository.getNearestFreeRooms(
-          date: event.date,
-          roomTime: event.roomTime,
-          buildingLetter: event.buildingLetter,
-          equipment: event.equipment,
-          roomTypes: event.roomTypes,
-        );
+                latitude: event.latitude,
+                longitude: event.longitude,
+                floor: event.floor,
+                numRooms: event.numberOfRooms);
         yield NearestRoomFinderLoading();
         yield NearestRoomFinderLoaded(building);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while updating rooms.", error, stacktrace);
+        AppLogger.e("Error while updating rooms. $error, $stacktrace");
         yield NearestRoomFinderLoading();
         yield NearestRoomFinderLoadingError();
       }

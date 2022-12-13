@@ -1,18 +1,24 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/location/location_bloc.dart';
 import 'package:oth_app/blocs/location/location_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
-import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
+import '../../blocs/location/location_event.dart';
+import '../../blocs/roomfinder/nearestroomfinder_bloc.dart';
+import '../../blocs/roomfinder/nearestroomfinder_event.dart';
+import '../../blocs/roomfinder/nearestroomfinder_state.dart';
+import '../../widgets/loading_indicator.dart';
+
 class RoomFinderNearestRoomsScreen extends StatefulWidget {
   static const routeName = '/roomfinder_nearest_rooms_screen';
-
   const RoomFinderNearestRoomsScreen({Key key}) : super(key: key);
 
   @override
@@ -22,16 +28,29 @@ class RoomFinderNearestRoomsScreen extends StatefulWidget {
 
 class _RoomFinderNearestRoomsScreenState
     extends State<RoomFinderNearestRoomsScreen> {
-  Campus campus;
+  Completer<void> _refreshCompleter;
+
+  List<Room> _nearestFreeRoomsItems = List<Room>.empty(growable: true);
+  List<int> _floors = List<int>.empty(growable: true);
+  double _latitude, _longitude;
+
   List<Equipment> _equipments;
-  double latitude, longitude;
   // start at floor zero
   int currentFloor = 0;
 
   @override
-  Widget build(BuildContext context) {
-    campus = ModalRoute.of(context).settings.arguments;
+  void initState() {
+    super.initState();
+    _refreshCompleter = Completer<void>();
+  }
 
+  Future _refresh() async {
+    BlocProvider.of<LocationBloc>(context).add(GetLocation());
+    return _refreshCompleter.future;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     MetaDataState metaDataState = BlocProvider.of<MetaDataBloc>(context).state;
     if (metaDataState is MetaDataLoaded) {
       _equipments = metaDataState.metaData.equipments;
@@ -48,9 +67,9 @@ class _RoomFinderNearestRoomsScreenState
           } else if (state is LocationLoading) {
             return _getLocationLoadingContent();
           } else if (state is LocationLoaded) {
-            latitude = state.latitude;
-            longitude = state.longitude;
-            return _getLocationLoadedContent(latitude, longitude);
+            _latitude = state.latitude;
+            _longitude = state.longitude;
+            return _getLocationLoadedContent();
           } else {
             return _getLocationLoadingErrorContent();
           }
@@ -65,133 +84,32 @@ class _RoomFinderNearestRoomsScreenState
         ),
       );
 
-  Widget _getLocationLoadingContent() => Scaffold(
-        appBar: _appBar(),
-        body: const Center(
-          child: Text('Standortdaten werden geladen...'),
-        ),
-      );
+  Widget _getLocationLoadingContent() {
+    return Scaffold(
+      appBar: _appBar(),
+      body: const Center(
+        child: Text('Standortdaten werden geladen...'),
+      ),
+    );
+  }
 
-  Widget _getLocationLoadedContent(double latitude, double longitude) {
-    // get nearest 5 rooms
-    Building nearestBuilding =
-        //campus.getNearestFreeRooms(latitude, longitude, currentFloor, 5);
-        Building.fromJson({
-      "letter": "K",
-      "faculties": ["IM"],
-      "rooms": [
-        {
-          "name": "K005",
-          "longName": "K005 (Hörsaal - 73(20) - IM)",
-          "type": "Hoersaal",
-          "equipment": [],
-          "times": [
-            {"start": "start", "end": "10:00"},
-            {"start": "13:15", "end": "13:45"}
-          ],
-          "floor": 0
-        },
-        {
-          "name": "K016",
-          "longName": "K016 (Hörsaal - 75(19) - IM)",
-          "type": "Hoersaal",
-          "equipment": [],
-          "times": [
-            {"start": "start", "end": "10:00"},
-            {"start": "13:15", "end": "13:45"}
-          ],
-          "floor": 0
-        },
-        {
-          "name": "K017",
-          "longName": "K017 (Hörsaal - 77(21) - IM)",
-          "type": "Hoersaal",
-          "equipment": [],
-          "times": [
-            {"start": "start", "end": "10:00"},
-            {"start": "13:15", "end": "13:45"}
-          ],
-          "floor": 0
-        },
-        {
-          "name": "K015",
-          "longName": "K015 (Hörsaal - 72(19) - IM)",
-          "type": "Hoersaal",
-          "equipment": [],
-          "times": [
-            {"start": "start", "end": "08:15"},
-            {"start": "13:15", "end": "13:45"}
-          ],
-          "floor": 0
-        },
-        {
-          "name": "K018",
-          "longName": "K018 (Hörsaal - 75(19) - IM)",
-          "type": "Hoersaal",
-          "equipment": [],
-          "times": [
-            {"start": "start", "end": "08:15"},
-            {"start": "13:15", "end": "14:30"}
-          ],
-          "floor": 0
-        }
-      ],
-      "plans": [
-        {
-          "floor": 2,
-          "plan":
-              "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_OG2.pdf"
-        },
-        {
-          "floor": 1,
-          "plan":
-              "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_OG1.pdf"
-        },
-        {
-          "floor": 0,
-          "plan":
-              "https://www.oth-regensburg.de/fileadmin/media/lageplaene/Galgenbergstr_32_K_EG_.pdf"
-        }
-      ]
-    });
-
-    // get number of needed buttons
-    List<int> floors = nearestBuilding.getFloors();
-
-    // prevent app from crashing when no lat/long params from backend are retrieved
-    floors ??= [0, 0];
-
-    List<Room> nearestFreeRooms = nearestBuilding.rooms;
+  Widget _getLocationLoadedContent() {
+    BlocProvider.of<NearestRoomFinderBloc>(context).add(UpdateNearestRoomFinder(
+        date: null,
+        latitude: _latitude,
+        longitude: _longitude,
+        floor: currentFloor,
+        numberOfRooms: 5));
 
     return Scaffold(
       appBar: _appBar(),
-      body: ListView(
-        primary: true,
-        children: [
-          SizedBox(
-              width: MediaQuery.of(context).size.width,
-              child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 10, right: 10, top: 0, bottom: 0),
-                  child: Card(
-                      elevation: 5,
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const Padding(
-                            padding: EdgeInsets.only(left: 10),
-                            child: Text('Stockwerk: ',
-                                style: TextStyle(fontSize: 20)),
-                          ),
-                          _buildSlider(
-                              floors, (MediaQuery.of(context).size.width * 0.6))
-                        ],
-                      )))),
-          _nearestRoomItemListView(nearestFreeRooms)
-        ],
+      body: RefreshIndicator(
+        color: Theme.of(context).primaryColor,
+        child: ListView(
+          primary: true,
+          children: [_nearestRoomItemListView()],
+        ),
+        onRefresh: _refresh,
       ),
     );
   }
@@ -208,6 +126,13 @@ class _RoomFinderNearestRoomsScreenState
           onChanged: (value) {
             setState(() {
               currentFloor = value.toInt();
+              BlocProvider.of<NearestRoomFinderBloc>(context).add(
+                  UpdateNearestRoomFinder(
+                      date: null,
+                      latitude: _latitude,
+                      longitude: _longitude,
+                      floor: currentFloor,
+                      numberOfRooms: 5));
             });
           },
         ));
@@ -249,16 +174,129 @@ class _RoomFinderNearestRoomsScreenState
   AppBar _appBar() =>
       AppBar(title: const Text('näheste Räume'), centerTitle: true);
 
-  ListView _nearestRoomItemListView(List<Room> nearestRooms) =>
-      ListView.builder(
-        primary: false,
-        shrinkWrap: true,
-        itemCount: nearestRooms.length,
-        itemBuilder: (BuildContext context, int index) {
-          Room room = nearestRooms[index];
-          var planUrl = 'Test123';
-          return RoomItemWidget(
-              room: room, equipments: _equipments, planUrl: planUrl);
-        },
-      );
+  Widget _nearestRoomItemListView() {
+    return BlocConsumer(
+      bloc: BlocProvider.of<NearestRoomFinderBloc>(context),
+      builder: buildUiOnState,
+      listener: buildUiOnState,
+    );
+  }
+
+  Widget buildUiOnState(BuildContext context, NearestRoomFinderState state) {
+    if (state is NearestRoomFinderUninitialized) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getLoadingContent();
+    } else if (state is NearestRoomFinderLoading) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getLoadingContent();
+    } else if (state is NearestRoomFinderLoaded) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+
+      Building nearestBuilding = state.building;
+      // get number of needed buttons
+      _floors = nearestBuilding.getFloors();
+      // prevent app from crashing
+      _floors ??= [0, 0];
+      _nearestFreeRoomsItems =
+          nearestBuilding.rooms; //locale speicherung der rooms
+      return _getLoadedRoomsContent();
+    } else if (state is NearestRoomFinderLoadingError) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getErrorContent();
+    }
+    _refreshCompleter.complete();
+    _refreshCompleter = Completer();
+    return _getErrorContent();
+  }
+
+  Widget _getLoadingContent() => Center(
+          child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          LoadingIndicator(context).get(),
+          const SizedBox(height: 8.0),
+          const Text(
+            "Daten werden geladen..",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 20),
+          ),
+        ],
+      ));
+
+  Widget _getErrorContent() {
+    return RefreshIndicator(
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+              child: Center(
+                child: Text(
+                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nIst dein Standort zu weit entfernt oder bist du nicht mit dem Internet verbunden?\nProbiere es bitte später nochmal.',
+                    textAlign: TextAlign.center),
+              ),
+            ),
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse("0xffcfd1d1")),
+              child: IconButton(
+                icon: const Icon(Icons.refresh_outlined,
+                    size: 30, color: Colors.black),
+                tooltip: 'Refresh',
+                onPressed: _refresh,
+              ),
+            )
+          ]),
+        ),
+        onRefresh: _refresh);
+  }
+
+  // returns card for nearest rooms followed by cards for all buildings
+  Widget _getLoadedRoomsContent() {
+    return Column(
+      children: [
+        // build slider only if there is more than 1 floor
+        _floors.length > 1
+            ? SizedBox(
+                width: MediaQuery.of(context).size.width,
+                child: Padding(
+                    padding: const EdgeInsets.only(
+                        left: 10, right: 10, top: 0, bottom: 0),
+                    child: Card(
+                        elevation: 5,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.only(left: 10),
+                              child: Text('Stockwerk: ',
+                                  style: TextStyle(fontSize: 20)),
+                            ),
+                            _buildSlider(_floors,
+                                (MediaQuery.of(context).size.width * 0.6))
+                          ],
+                        ))))
+            : const SizedBox(),
+        ListView.builder(
+          primary: false,
+          shrinkWrap: true,
+          itemCount: _nearestFreeRoomsItems.length,
+          itemBuilder: (BuildContext context, int index) {
+            Room room = _nearestFreeRoomsItems[index];
+            //TODO:
+            var planUrl = 'Test123';
+            return RoomItemWidget(
+                room: room, equipments: _equipments, planUrl: planUrl);
+          },
+        )
+      ],
+    );
+  }
 }
