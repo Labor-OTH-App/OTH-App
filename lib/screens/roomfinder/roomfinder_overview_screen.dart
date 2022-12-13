@@ -232,7 +232,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget _getLoadedBuildingsContent() {
     return ListView(
       children: [
-        // nearestRoomItemWidget,
+        // nearestRoomItemWidget
         OverviewItemWidget(building: null, campus: _campus),
         ListView.builder(
           primary: false,

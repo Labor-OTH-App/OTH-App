@@ -88,9 +88,13 @@ class DataHelper {
     BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
   }
 
-  static void _initNearestRoomFinder(BuildContext context) {
+   static void _initNearestRoomFinder(BuildContext context) {
     BlocProvider.of<NearestRoomFinderBloc>(context)
         .add(InitNearestRoomFinder());
+  }
+
+  static void _initLocation(BuildContext context) {
+    BlocProvider.of<LocationBloc>(context).add(InitLocation());
   }
 
   //static void _initLocation(BuildContext context) {
