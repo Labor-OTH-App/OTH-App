@@ -14,6 +14,12 @@ import '../../blocs/roomfinder/nearestroomfinder_state.dart';
 import '../../services/location_service.dart';
 import '../../widgets/loading_indicator.dart';
 
+import '../../blocs/location/location_event.dart';
+import '../../blocs/roomfinder/nearestroomfinder_bloc.dart';
+import '../../blocs/roomfinder/nearestroomfinder_event.dart';
+import '../../blocs/roomfinder/nearestroomfinder_state.dart';
+import '../../widgets/loading_indicator.dart';
+
 class RoomFinderNearestRoomsScreen extends StatefulWidget {
   static const routeName = '/roomfinder_nearest_rooms_screen';
   const RoomFinderNearestRoomsScreen({Key key}) : super(key: key);
