@@ -54,17 +54,21 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Future<void> _share() {
     return Share.share(
-        ''
-        '*Komm vorbei!*\n\n'
-        'Was?\n${widget.event.name}\n\n'
-        'Wann?\n${DateHelper.getFormattedDateString(context, widget.event)}\n\n'
-        'Wo?\n${widget.event.location}\n\n'
-        'Wer?\n${widget.event.organizer.name}\n\n\n'
-        //'Mehr Infos unter _app deep link_\n'
-        'Geteilt über die OTH-App\n'
-        'https://play.google.com/store/apps/details?id=oth.oth_app\n'
-        'https://apps.apple.com/de/app/oth-app/id1524480890?l=de',
-        subject: 'OTH-Veranstaltung: ${widget.event.name}');
+      ''
+      '*${_loc.calendar_event_detail_share_come_by}*\n\n'
+      '${_loc.calendar_event_detail_share_what}\n${widget.event.name}\n\n'
+      '${_loc.calendar_event_detail_share_when}\n'
+      '${DateHelper.getFormattedDateString(context, widget.event)}\n\n'
+      '${_loc.calendar_event_detail_share_where}\n${widget.event.location}\n\n'
+      '${_loc.calendar_event_detail_share_who}\n'
+      '${widget.event.organizer.name}\n\n\n'
+      //'Mehr Infos unter _app deep link_\n'
+      '${_loc.calendar_event_detail_share_via}\n'
+      'https://play.google.com/store/apps/details?id=oth.oth_app\n'
+      'https://apps.apple.com/de/app/oth-app/id1524480890?l=de',
+      subject:
+          '${_loc.calendar_event_detail_share_subject}: ${widget.event.name}',
+    );
   }
 
   // CURRENTLY UNUSED
