@@ -238,6 +238,14 @@
     "calendar_event_detail_faculty": "Fakultät",
     "calendar_event_detail_okay": "Okay",
 
+    "calendar_event_detail_share_come_by": "Komm vorbei!",
+    "calendar_event_detail_share_what": "Was?",
+    "calendar_event_detail_share_when": "Wann?",
+    "calendar_event_detail_share_where": "Wo?",
+    "calendar_event_detail_share_who": "Wer?",
+    "calendar_event_detail_share_via": "Geteilt über die OTH-App",
+    "calendar_event_detail_share_subject": "OTH-Veranstaltung",
+
     "calendar_event_detail_notification_dialog_title": "Benachrichtigungen setzen",
     "calendar_event_detail_notification_dialog_past": "Die Veranstaltung liegt in der Vergangenheit.\nDu kannst Erinnerungen nur für zukünftige Events setzen.",
     "calendar_event_detail_notification_dialog_minutes_before": "Minuten vorher",
