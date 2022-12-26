@@ -89,7 +89,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _currentMonth =
-          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month - 1);
+          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month);
       _currentWeekOfYear = calculateWeekNumber(_startDateOfWeek);
       setState(() {});
     });
@@ -210,9 +210,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _setCurrentMonthText() {
     if (_currentMonth !=
-        DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month - 1)) {
+        DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month)) {
       _currentMonth =
-          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month - 1);
+          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month);
       setState(() {});
     }
   }
