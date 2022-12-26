@@ -12,18 +12,18 @@ class DateHelper {
     AppLocalizations loc = AppLocalizations.of(context);
 
     final months = {
-      0: loc.january,
-      1: loc.february,
-      2: loc.march,
-      3: loc.april,
-      4: loc.may,
-      5: loc.june,
-      6: loc.july,
-      7: loc.august,
-      8: loc.september,
-      9: loc.october,
-      10: loc.november,
-      11: loc.december,
+      1: loc.january,
+      2: loc.february,
+      3: loc.march,
+      4: loc.april,
+      5: loc.may,
+      6: loc.june,
+      7: loc.july,
+      8: loc.august,
+      9: loc.september,
+      10: loc.october,
+      11: loc.november,
+      12: loc.december,
     };
 
     return months[index] ?? months[0];
