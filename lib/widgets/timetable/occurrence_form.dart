@@ -121,6 +121,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       _reminderValue = _newOccurrence() ? false : _occurrence.reminder ?? false;
       _roomController = TextEditingController(
           text: _newOccurrence() ? null : _occurrence.room);
+
+      if (mounted) {
+        setState(() {});
+      }
     });
   }
 
@@ -480,7 +484,12 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _getDayField(),
-          _getSwitch('VL', 'ÜB', _exerciseValue, (nV) => _exerciseValue = nV)
+          _getSwitch(
+            _loc.timetable_occurrence_form_lecture_abbr,
+            _loc.timetable_occurrence_form_exercise_abbr,
+            _exerciseValue,
+            (nV) => _exerciseValue = nV,
+          )
         ],
       ),
     );
