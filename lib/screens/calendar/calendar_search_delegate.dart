@@ -131,6 +131,8 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
 
   @override
   List<Widget> buildActions(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return <Widget>[
       IconButton(
         tooltip: _loc.calendar_search_delete,
@@ -145,6 +147,8 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
 
   @override
   Widget buildLeading(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return IconButton(
       tooltip: _loc.calendar_search_back,
       icon: AnimatedIcon(
