@@ -24,8 +24,8 @@ class LanguagesStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  AppLanguage getLanguage() =>
-      AppLanguage.values.elementAt(_preferences?.getInt(_keyLanguage) ?? 1);
+  AppLanguage getLanguage() => AppLanguage.values
+      .elementAt(_preferences?.getInt(_keyLanguage) ?? AppLanguage.de.index);
 
   Future<void> toggleLanguage() async {
     if (getLanguage() == AppLanguage.de) {
