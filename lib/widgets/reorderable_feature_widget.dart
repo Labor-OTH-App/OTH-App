@@ -597,7 +597,8 @@ class _RearrangeableFeaturePageviewState
                   context,
                   WebviewScreen.routeName,
                   arguments: WebViewScreenArguments(
-                    title: _loc.reorderable_feature_nav_campus_navigation,
+                    title: _loc.reorderable_feature_nav_campus_navigation
+                        .toUpperCase(),
                     url: APIConfig.UR_WALKING_URL,
                   ),
                 ),
