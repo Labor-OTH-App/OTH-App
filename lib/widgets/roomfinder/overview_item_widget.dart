@@ -40,7 +40,7 @@ class OverviewItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc;
+    AppLocalizations loc = AppLocalizations.of(context);
 
     return Stack(
       children: <Widget>[
