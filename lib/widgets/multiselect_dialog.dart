@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MultiSelectDialogItem<V> {
   const MultiSelectDialogItem(this.value, this.label);
@@ -21,6 +22,7 @@ class MultiSelectDialog<V> extends StatefulWidget {
 }
 
 class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
+  AppLocalizations _loc;
   final _selectedValues = Set<V>();
 
   @override
@@ -51,6 +53,8 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return AlertDialog(
       title: Text(widget.title),
       contentPadding: const EdgeInsets.only(top: 12.0),
@@ -64,11 +68,11 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
       ),
       actions: <Widget>[
         TextButton(
-          child: const Text('ABBRECHEN'),
+          child: Text(_loc.dialog_multiselect_cancel),
           onPressed: _onCancelTap,
         ),
         TextButton(
-          child: const Text('OK'),
+          child: Text(_loc.dialog_multiselect_okay),
           onPressed: _onSubmitTap,
         )
       ],

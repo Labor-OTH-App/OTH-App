@@ -9,6 +9,7 @@ import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobMarketFavoritesScreen extends StatefulWidget {
   static const routeName = "/job_market_favorites_screen";
@@ -23,6 +24,8 @@ class JobMarketFavoritesScreen extends StatefulWidget {
 enum ConfirmAction { CANCEL, ACCEPT }
 
 class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
+  AppLocalizations _loc;
+
   @override
   void initState() {
     super.initState();
@@ -30,6 +33,8 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _appBarView(),
       body: _jobItemsListView(),
@@ -37,7 +42,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: const Text("MARKIERT"),
+        title: Text(_loc.job_market_favorites_title.toUpperCase()),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -93,11 +98,11 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   }
 
   Widget _getErrorContent() {
-    return const Center(
+    return Center(
         child: Padding(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Text(
-        "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+        _loc.job_market_favorites_loading_error,
         textAlign: TextAlign.center,
       ),
     ));
@@ -109,17 +114,17 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
       barrierDismissible: false, // user must tap button for close dialog!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Favoriten löschen?'),
-          content: const Text('Sollen alle Favoriten gelöscht werden?'),
+          title: Text(_loc.job_market_favorites_alert_remove_title),
+          content: Text(_loc.job_market_favorites_alert_remove_content),
           actions: [
             TextButton(
-              child: const Text('ABBRECHEN'),
+              child: Text(_loc.job_market_favorites_alert_remove_cancel),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.CANCEL);
               },
             ),
             TextButton(
-              child: const Text('OK'),
+              child: Text(_loc.job_market_favorites_alert_remove_okay),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.ACCEPT);
               },

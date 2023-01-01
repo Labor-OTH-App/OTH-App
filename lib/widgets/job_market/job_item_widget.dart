@@ -7,6 +7,7 @@ import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobItemWidget extends StatefulWidget {
   final JobItem jobItem;
@@ -27,6 +28,7 @@ class JobItemWidget extends StatefulWidget {
 enum ConfirmAction { CANCEL, ACCEPT }
 
 class _JobItemWidgetState extends State<JobItemWidget> {
+  AppLocalizations _loc;
   JobItem jobItem;
   bool _isFavourite;
   bool showDeleteDialog;
@@ -41,6 +43,8 @@ class _JobItemWidgetState extends State<JobItemWidget> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return BlocConsumer(
         bloc: BlocProvider.of<JobMarketBloc>(context),
         listener: (BuildContext context, JobMarketState state) {
@@ -108,8 +112,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
 
                                       setState(() {
                                         if (action == ConfirmAction.ACCEPT) {
-                                          setState(
-                                              () => _isFavourite = false);
+                                          setState(() => _isFavourite = false);
                                           BlocProvider.of<JobMarketBloc>(
                                                   context)
                                               .add(UpdateFavouriteStatus(
@@ -135,7 +138,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                               children: <Widget>[
                                 const ImageIcon(
                                   AssetImage(
-                                      "assets/icons/job_market/hotel-mit-drei-etagen.png"),
+                                      'assets/icons/job_market/hotel-mit-drei-etagen.png'),
                                   size: 16,
                                 ),
                                 Flexible(
@@ -161,7 +164,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                               children: <Widget>[
                                 const ImageIcon(
                                   AssetImage(
-                                      "assets/icons/job_market/platzhalter-zuordnen.png"),
+                                      'assets/icons/job_market/platzhalter-zuordnen.png'),
                                   size: 16,
                                 ),
                                 Flexible(
@@ -208,17 +211,17 @@ class _JobItemWidgetState extends State<JobItemWidget> {
       barrierDismissible: false, // user must tap button for close dialog!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Favorit löschen?'),
-          content: const Text('Soll der Favorit gelöscht werden?'),
+          title: Text(_loc.job_market_item_alert_title),
+          content: Text(_loc.job_market_item_alert_content),
           actions: [
             TextButton(
-              child: const Text('ABBRECHEN'),
+              child: Text(_loc.job_market_item_alert_cancel),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.CANCEL);
               },
             ),
             TextButton(
-              child: const Text('OK'),
+              child: Text(_loc.job_market_item_alert_okay),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.ACCEPT);
               },

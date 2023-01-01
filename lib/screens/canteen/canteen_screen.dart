@@ -6,9 +6,7 @@ import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/widgets/canteen/canteen_selection.dart';
 import 'package:oth_app/widgets/canteen/date_selection.dart';
 import 'package:oth_app/widgets/canteen/food_list.dart';
-import 'package:provider/provider.dart';
-
-import '../../services/languages_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CanteenOverviewScreen extends StatefulWidget {
   static const routeName = "/canteen";
@@ -22,6 +20,7 @@ class CanteenOverviewScreen extends StatefulWidget {
 }
 
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
+  AppLocalizations _loc;
   final PageController _pageController = PageController();
   List<DateTime> selectableDates =
       CanteenHelper.getDatesForCurrentAndNextWeek();
@@ -48,10 +47,12 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("MENSAPLAN") : const Text("CANTEEN PLAN"),
+        title: Text(_loc.canteen_title.toUpperCase()),
         actions: <Widget>[_buildIngredientPopupMenu()],
       ),
       body: Column(
@@ -78,31 +79,31 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   Widget _buildIngredientPopupMenu() {
     return PopupMenuButton(
         icon: const Icon(Icons.info_outline),
-        tooltip: 'Inhaltsstoffe',
+        tooltip: _loc.canteen_ingredients,
         itemBuilder: (BuildContext context) {
           List<PopupMenuEntry> popupMenuEntries = [];
 
           // Add nonAllergens to PopupMenu
-          CanteenHelper.nonAllergens.forEach((key, value) {
+          CanteenHelper.getNonAllergens(context).forEach((key, value) {
             popupMenuEntries
                 .add(_buildIngredientPopupMenuItem(value, key, true));
           });
           popupMenuEntries.add(const PopupMenuDivider());
 
           // Add labelingIngredients to PopupMenu
-          CanteenHelper.labelingIngredients.forEach((key, value) {
+          CanteenHelper.getLabelingIngredients(context).forEach((key, value) {
             popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
           });
           popupMenuEntries.add(const PopupMenuDivider());
 
           // Add labelingAllergens to PopupMenu
-          CanteenHelper.labelingAllergens.forEach((key, value) {
+          CanteenHelper.getLabelingAllergens(context).forEach((key, value) {
             popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
           });
 
           popupMenuEntries.addAll([
             const PopupMenuDivider(),
-            const PopupMenuItem(value: "ok", child: Text("Ok"))
+            PopupMenuItem(value: "ok", child: Text(_loc.canteen_okay))
           ]);
 
           return popupMenuEntries;

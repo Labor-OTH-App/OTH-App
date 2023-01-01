@@ -18,6 +18,7 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
 import 'package:oth_app/widgets/timetable/subject_form.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddSubjectScreen extends StatefulWidget {
   static const routeName = '/add-subject-screen';
@@ -29,6 +30,8 @@ class AddSubjectScreen extends StatefulWidget {
 }
 
 class _AddSubjectScreenState extends State<AddSubjectScreen> {
+  AppLocalizations _loc;
+
   final _formKey = GlobalKey<FormState>();
   Subject _subject;
   int _newOccurrences;
@@ -50,10 +53,10 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if (_subject == null) {
       _subject = Subject(
           id: const Uuid().v1(),
-          name: "",
-          shortName: "",
-          professor: "",
-          generalNote: "",
+          name: '',
+          shortName: '',
+          professor: '',
+          generalNote: '',
           occurrences: []);
       _newOccurrences = 1;
     } else {
@@ -81,19 +84,18 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         barrierDismissible: false,
         builder: (BuildContext ctx) {
           return AlertDialog(
-            title: const Text("Nicht gespeichert"),
-            content: const Text(
-                "Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?"),
+            title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
+            content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
             actions: [
               TextButton(
                 child: Text(
-                  "Abbrechen",
+                  _loc.timetable_add_subject_dialog_not_saved_cancel,
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () => Navigator.of(context).pop(false),
               ),
               TextButton(
-                child: Text("Verlassen",
+                child: Text(_loc.timetable_add_subject_dialog_not_saved_leave,
                     style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () {
                   for (Occurrence occ in _subject.occurrences) {
@@ -185,13 +187,17 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _showMissingOccurrenceDialog() {
-    _showMissingDialog("Vorkommen fehlt",
-        "Du musst mindestens eine Vorlesung oder Übung hinzufügen.");
+    _showMissingDialog(
+      _loc.timetable_add_subject_dialog_missing_occurrence_title,
+      _loc.timetable_add_subject_dialog_missing_occurrence_content,
+    );
   }
 
   void _showMissingInformationDialog() {
     _showMissingDialog(
-        "Fehlende Informationen", "Du musst alle markierten Felder ausfüllen.");
+      _loc.timetable_add_subject_dialog_missing_informations_title,
+      _loc.timetable_add_subject_dialog_missing_informations_content,
+    );
   }
 
   void _showMissingDialog(String title, String content) {
@@ -203,8 +209,10 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             content: Text(content),
             actions: [
               TextButton(
-                child: Text("Ok",
-                    style: TextStyle(color: Theme.of(context).primaryColor)),
+                child: Text(
+                  _loc.timetable_add_subject_dialog_missing_okay,
+                  style: TextStyle(color: Theme.of(context).primaryColor),
+                ),
                 onPressed: () => Navigator.of(context).pop(),
               )
             ],
@@ -290,10 +298,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         AppLogger.e("Error while getting current period.", error, stacktrace);
 
         // Display Error SnackBar
-        const errorSnackBar = SnackBar(
-          content: Text(
-              'Ups! Beim Speichern der Daten ist leider ein Fehler aufgetreten. Bist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.'),
-          duration: Duration(seconds: 10),
+        SnackBar errorSnackBar = SnackBar(
+          content: Text(_loc.timetable_add_subject_error),
+          duration: const Duration(seconds: 10),
         );
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(errorSnackBar);
@@ -335,6 +342,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
@@ -347,7 +356,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Text('Fach hinzufügen'),
+      title: Text(_loc.timetable_add_subject_title.toUpperCase()),
       centerTitle: true,
     );
   }
@@ -366,14 +375,20 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   List<Widget> _getListView() {
     List<Widget> basic = [];
+
     basic.add(SubjectForm(
       subject: _subject,
       onChanged: _onChanged,
     ));
+
     bool last = false;
+
     for (int i = 0; i < _subject.occurrences.length; i++) {
       if (_newOccurrences == _hiddenOccurrences &&
-          (i + 1) == _existingOccurrences) last = true;
+          (i + 1) == _existingOccurrences) {
+        last = true;
+      }
+
       basic.add(OccurrenceForm(
         occurrence: _subject.occurrences[i],
         onSaved: _saveOccurrences,
@@ -383,6 +398,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         last: last,
       ));
     }
+
     for (int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
       if (i + 1 == (_newOccurrences - _hiddenOccurrences)) last = true;
       basic.add(OccurrenceForm(
@@ -394,9 +410,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         last: last,
       ));
     }
+
     if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0) {
       basic.add(_getAddButton());
     }
+
     return basic;
   }
 
@@ -435,7 +453,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         Icons.save,
         color: Colors.white,
       ),
-      tooltip: "Fach speichern",
+      tooltip: _loc.timetable_add_subject_fab_tooltip,
       onPressed: _saveSubject,
       backgroundColor: Theme.of(context).primaryColor,
     );

@@ -5,6 +5,7 @@ import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CanteenSelection extends StatefulWidget {
   const CanteenSelection({Key key}) : super(key: key);
@@ -14,12 +15,15 @@ class CanteenSelection extends StatefulWidget {
 }
 
 class _CanteenSelectionState extends State<CanteenSelection> {
+  AppLocalizations _loc;
   final CanteenRepository _canteenRepository = CanteenRepository.instance;
 
   Canteen _selectedCanteen;
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return FutureBuilder<Canteen>(
       future: _canteenRepository.getStoredCanteen(),
       builder: (context, snapshot) {
@@ -28,8 +32,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
             _selectedCanteen = snapshot.data;
             return buildLoadedContent(_canteenRepository.getCanteens());
           } else {
-            return const Text(
-                "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.");
+            return Text(_loc.canteen_selection_loading_error);
           }
         } else {
           return LoadingIndicator(context).get();
@@ -57,7 +60,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
               IconButton(
                 icon: const Icon(Icons.filter_list),
                 color: Colors.transparent,
-                tooltip: "Mensa wählen",
+                tooltip: _loc.canteen_selection_choose_canteen,
                 onPressed: () {
                   showDialog(
                     context: context,
@@ -67,7 +70,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
               ),
               Expanded(
                 child: Text(
-                  _selectedCanteen == null ? "" : _selectedCanteen.name,
+                  _selectedCanteen == null ? '' : _selectedCanteen.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
@@ -80,7 +83,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
               IconButton(
                 icon: const Icon(Icons.filter_list),
                 color: Colors.white,
-                tooltip: "Mensa wählen",
+                tooltip: _loc.canteen_selection_choose_canteen,
                 onPressed: () {
                   showDialog(
                     context: context,
@@ -97,7 +100,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
 
   Widget createCanteenSelectionDialog(List<Canteen> canteens) {
     return AlertDialog(
-      title: const Text("Wähle deine Mensa"),
+      title: Text(_loc.canteen_selection_choose_canteen),
       content: SingleChildScrollView(
         child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.6,
@@ -120,7 +123,10 @@ class _CanteenSelectionState extends State<CanteenSelection> {
       ),
       actions: <Widget>[
         TextButton(
-          child: const Text("Ok", style: TextStyle(color: Colors.black)),
+          child: Text(
+            _loc.canteen_selection_okay,
+            style: const TextStyle(color: Colors.black),
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ],

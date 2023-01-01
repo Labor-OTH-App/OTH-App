@@ -16,6 +16,7 @@ import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EventDetailScreen extends StatefulWidget {
   static const routeName = '/event-details-screen';
@@ -30,6 +31,8 @@ class EventDetailScreen extends StatefulWidget {
 
 class _EventDetailScreenState extends State<EventDetailScreen> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  AppLocalizations _loc;
   List<PendingNotificationRequest> activeNotifications;
   List<String> notificationTitle = [];
   bool _isUpdate = false;
@@ -51,17 +54,21 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Future<void> _share() {
     return Share.share(
-        ''
-        '*Komm vorbei!*\n\n'
-        'Was?\n${widget.event.name}\n\n'
-        'Wann?\n${DateHelper.getFormattedDateString(widget.event)}\n\n'
-        'Wo?\n${widget.event.location}\n\n'
-        'Wer?\n${widget.event.organizer.name}\n\n\n'
-        //'Mehr Infos unter _app deep link_\n'
-        'Geteilt über die OTH-App\n'
-        'https://play.google.com/store/apps/details?id=oth.oth_app\n'
-        'https://apps.apple.com/de/app/oth-app/id1524480890?l=de',
-        subject: 'OTH-Veranstaltung: ${widget.event.name}');
+      ''
+      '*${_loc.calendar_event_detail_share_come_by}*\n\n'
+      '${_loc.calendar_event_detail_share_what}\n${widget.event.name}\n\n'
+      '${_loc.calendar_event_detail_share_when}\n'
+      '${DateHelper.getFormattedDateString(context, widget.event)}\n\n'
+      '${_loc.calendar_event_detail_share_where}\n${widget.event.location}\n\n'
+      '${_loc.calendar_event_detail_share_who}\n'
+      '${widget.event.organizer.name}\n\n\n'
+      //'Mehr Infos unter _app deep link_\n'
+      '${_loc.calendar_event_detail_share_via}\n'
+      'https://play.google.com/store/apps/details?id=oth.oth_app\n'
+      'https://apps.apple.com/de/app/oth-app/id1524480890?l=de',
+      subject:
+          '${_loc.calendar_event_detail_share_subject}: ${widget.event.name}',
+    );
   }
 
   // CURRENTLY UNUSED
@@ -198,9 +205,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   const SizedBox(
                     height: 18.0,
                   ),
-                  const Text(
-                    'Kontakt:',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  Text(
+                    '${_loc.calendar_event_detail_organizer_contact}: ',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   widget.event.organizer.email != Organizer.EMAIL_NULL_VALUE
                       ? GestureDetector(
@@ -211,7 +218,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 decoration: TextDecoration.underline),
                           ),
                           onTap: () => _launchURL(
-                              "mailto:<${widget.event.organizer.email}>?body=\n\n\n\n\nVersendet über die OTH-App"),
+                              'mailto:<${widget.event.organizer.email}>?body=\n'
+                              '\n\n\n\n'
+                              '${_loc.calendar_event_detail_organizer_sent}'),
                         )
                       : Text(widget.event.organizer.email),
                 ],
@@ -220,7 +229,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             actions: <Widget>[
               TextButton(
                 child: Text(
-                  'Ok',
+                  _loc.calendar_event_detail_okay,
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () => Navigator.of(context).pop(),
@@ -250,6 +259,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return WillPopScope(
         onWillPop: _onWillPop,
         child: Scaffold(
@@ -320,7 +331,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             leading: const Icon(Icons.access_time,
                                 color: Colors.black),
                             title: Text(
-                              DateHelper.getFormattedDateString(widget.event),
+                              DateHelper.getFormattedDateString(
+                                  context, widget.event),
                               style: const TextStyle(color: Colors.black),
                             ),
                             onTap: _openOrganizerPopUp),
@@ -375,7 +387,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(left: 15),
                                     child: Text(
-                                      'Kategorie:',
+                                      '${_loc.calendar_event_detail_category}:',
                                       style: Theme.of(context)
                                           .textTheme
                                           .subtitle1
@@ -394,18 +406,18 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                               .subtitle1
                                               .merge(
                                                 TextStyle(
-                                                    color: (widget.event
-                                                                    .faculty !=
-                                                                null &&
-                                                            widget
-                                                                .event
-                                                                .categories[
-                                                                    index]
-                                                                .contains(
-                                                                    "Fakultät")
-                                                        ? widget
-                                                            .event.faculty.color
-                                                        : Colors.grey)),
+                                                  color: (widget.event
+                                                                  .faculty !=
+                                                              null &&
+                                                          widget.event
+                                                              .categories[index]
+                                                              .contains(
+                                                            _loc.calendar_event_detail_faculty,
+                                                          )
+                                                      ? widget
+                                                          .event.faculty.color
+                                                      : Colors.grey),
+                                                ),
                                               ));
                                     },
                                   ),
@@ -522,6 +534,8 @@ class NotificationDialog extends StatefulWidget {
 }
 
 class _NotificationDialogState extends State<NotificationDialog> {
+  AppLocalizations _loc;
+
   TextEditingController _controller;
   int _radioValue = 1;
   String _earlier = '1';
@@ -551,16 +565,20 @@ class _NotificationDialogState extends State<NotificationDialog> {
     String time = '';
     switch (_radioValue) {
       case 0:
-        time = duration.inMinutes.toString() + ' Minute(n) vorher';
+        time = duration.inMinutes.toString() +
+            ' ${_loc.calendar_event_detail_notification_dialog_schedule_minutes}';
         break;
       case 1:
-        time = duration.inHours.toString() + ' Stunde(n) vorher';
+        time = duration.inHours.toString() +
+            ' ${_loc.calendar_event_detail_notification_dialog_schedule_hours}';
         break;
       case 2:
-        time = duration.inDays.toString() + ' Tag(e) vorher';
+        time = duration.inDays.toString() +
+            ' ${_loc.calendar_event_detail_notification_dialog_schedule_days}';
         break;
       case 3:
-        time = (duration.inDays / 7).toStringAsFixed(0) + ' Woche(n) vorher';
+        time = (duration.inDays / 7).toStringAsFixed(0) +
+            ' ${_loc.calendar_event_detail_notification_dialog_schedule_weeks}';
         break;
     }
     if (widget.isUpdate == true) {
@@ -625,26 +643,27 @@ class _NotificationDialogState extends State<NotificationDialog> {
 
     ScaffoldMessenger.of(widget.scaffoldState.currentState.context)
         .showSnackBar(SnackBar(
-      content: const Text('Benachrichtigung gesetzt'),
+      content: Text(
+          _loc.calendar_event_detail_notification_dialog_set_snackbar_content),
       duration: const Duration(seconds: 3),
       action: SnackBarAction(
         onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
-        label: 'Rückgängig',
+        label: _loc.calendar_event_detail_notification_dialog_set_snackbar_undo,
       ),
     ));
   }
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text('Benachrichtigung setzen'),
+      title: Text(_loc.calendar_event_detail_notification_dialog_title),
       content: _eventIsInPast
           ? Column(
               mainAxisSize: MainAxisSize.min,
-              children: const <Widget>[
-                Text(
-                  'Die Veranstaltung liegt in der Vergangenheit.\nDu kannst Erinnerungen nur für zukünftige Events setzen.',
-                ),
+              children: <Widget>[
+                Text(_loc.calendar_event_detail_notification_dialog_past),
               ],
             )
           : SingleChildScrollView(
@@ -682,28 +701,32 @@ class _NotificationDialogState extends State<NotificationDialog> {
                     groupValue: _radioValue,
                     value: 0,
                     onChanged: _handleRadioValueChange,
-                    title: const Text('Minuten vorher'),
+                    title: Text(_loc
+                        .calendar_event_detail_notification_dialog_minutes_before),
                   ),
                   RadioListTile(
                     activeColor: Theme.of(context).primaryColor,
                     groupValue: _radioValue,
                     value: 1,
                     onChanged: _handleRadioValueChange,
-                    title: const Text('Stunden'),
+                    title: Text(
+                        _loc.calendar_event_detail_notification_dialog_hours),
                   ),
                   RadioListTile(
                     activeColor: Theme.of(context).primaryColor,
                     groupValue: _radioValue,
                     value: 2,
                     onChanged: _handleRadioValueChange,
-                    title: const Text('Tage'),
+                    title: Text(
+                        _loc.calendar_event_detail_notification_dialog_days),
                   ),
                   RadioListTile(
                     activeColor: Theme.of(context).primaryColor,
                     groupValue: _radioValue,
                     value: 3,
                     onChanged: _handleRadioValueChange,
-                    title: const Text('Wochen'),
+                    title: Text(
+                        _loc.calendar_event_detail_notification_dialog_weeks),
                   ),
                 ],
               ),
@@ -711,14 +734,14 @@ class _NotificationDialogState extends State<NotificationDialog> {
       actions: <Widget>[
         TextButton(
           child: Text(
-            'Abbrechen',
+            _loc.calendar_event_detail_notification_dialog_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         TextButton(
           child: Text(
-            'Ok',
+            _loc.calendar_event_detail_notification_dialog_okay,
             style: TextStyle(
                 color: _isButtonDisabled
                     ? Colors.grey

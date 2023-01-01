@@ -4,6 +4,7 @@ import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
@@ -18,6 +19,7 @@ class RoomItemWidget extends StatefulWidget {
 }
 
 class _RoomItemWidgetState extends State<RoomItemWidget> {
+  AppLocalizations _loc;
   List<String> eqItems = List<String>.empty(growable: true);
   MediaQueryData queryData;
 
@@ -25,6 +27,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
     queryData = MediaQuery.of(context);
 
     return Stack(
@@ -45,11 +48,11 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                   children: <Widget>[
                     Row(
                       children: <Widget>[
-                        const SizedBox(
+                        SizedBox(
                           width: 100,
                           child: Text(
-                            "Raumart: ",
-                            style: TextStyle(
+                            '${_loc.room_item_type}:',
+                            style: const TextStyle(
                               fontSize: FONT_SIZE_FILTER,
                               color: Colors.black87,
                             ),
@@ -67,11 +70,11 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: <Widget>[
-                        const SizedBox(
+                        SizedBox(
                           width: 100,
                           child: Text(
-                            "Ausstattung:",
-                            style: TextStyle(
+                            '${_loc.room_item_equipment}:',
+                            style: const TextStyle(
                               fontSize: FONT_SIZE_FILTER,
                               color: Colors.black87,
                             ),
@@ -138,10 +141,9 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                         context,
                                         PdfFromUrlScreen.routeName,
                                         arguments: PdfScreenArguments(
-                                            title: "Raumplan",
+                                            title: _loc.room_item_plan,
                                             pdfUrl: widget.planUrl,
-                                            errorMessage:
-                                                "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
+                                            errorMessage: _loc.room_item_error),
                                       ),
                                   child: const Icon(Icons.location_on,
                                       size: 25, color: Colors.white))
@@ -162,16 +164,18 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   Widget _timesOfRooms() {
     for (var element in widget.room.times) {
       AppLogger.d(
-          widget.room.longName + ": " + element.start + " " + element.end);
+          widget.room.longName + ': ' + element.start + ' ' + element.end);
     }
 
-    if (widget.room.times[0].start == "start" &&
-        widget.room.times[0].end == "end") {
+    if (widget.room.times[0].start == 'start' &&
+        widget.room.times[0].end == 'end') {
       return Row(
         mainAxisAlignment: MainAxisAlignment.end,
-        children: const [
-          Text("FREI BIS 20:00",
-              style: TextStyle(fontSize: 17, color: Colors.black)),
+        children: [
+          Text(
+            _loc.room_item_free_until_8pm.toUpperCase(),
+            style: const TextStyle(fontSize: 17, color: Colors.black),
+          ),
         ],
       );
     } else {
@@ -182,13 +186,13 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         itemCount: widget.room.times.length,
         itemBuilder: (BuildContext context, int index) {
           return Text(
-            "FREI AB " +
-                (widget.room.times[index].start == "start"
-                    ? "JETZT"
+            '${_loc.room_item_free_from.toUpperCase()} ' +
+                (widget.room.times[index].start == 'start'
+                    ? _loc.room_item_free_from_now.toUpperCase()
                     : widget.room.times[index].start) +
-                (widget.room.times[index].end == "end"
-                    ? " - 20:00"
-                    : " - " + widget.room.times[index].end),
+                (widget.room.times[index].end == 'end'
+                    ? ' - 20:00'
+                    : ' - ' + widget.room.times[index].end),
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
@@ -219,6 +223,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         break;
       }
     }
-    return eqItems.isNotEmpty ? eqItems.join(", ") : "Keine";
+    return eqItems.isNotEmpty ? eqItems.join(', ') : _loc.room_item_none;
   }
 }
