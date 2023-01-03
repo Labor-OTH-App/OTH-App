@@ -97,10 +97,6 @@ class UsefulLinksScreen extends StatelessWidget {
           buildListTile(loc.useful_links_btn_shop, 'https://oth-shop.de/',
               Icons.shopping_cart_sharp),
           buildListTile(
-              loc.useful_links_btn_exam_registration,
-              'https://qis.oth-regensburg.de/qisserver/rds?state=user&type=0&topitem=&breadCrumbSource=&topitem=functions',
-              Icons.verified_rounded),
-          buildListTile(
               loc.useful_links_btn_examination_schedule,
               'https://java.fh-regensburg.de/ptp/index.xhtml',
               Icons.today_rounded),
