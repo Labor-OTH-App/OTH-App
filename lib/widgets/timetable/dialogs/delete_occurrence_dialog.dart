@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DeleteOccurrenceDialog extends StatelessWidget {
   final Subject subject;
@@ -10,18 +11,22 @@ class DeleteOccurrenceDialog extends StatelessWidget {
 
   //after clicked on Serienelement löschen
   void _deleteOccurrence(BuildContext context) async {
-    Navigator.of(context).pop("Serienelement");
+    //"Serienelement"
+    Navigator.of(context).pop(true);
   }
 
   //after clicked on Serie löschen
   void _deleteMaster(BuildContext context) {
-    Navigator.of(context).pop("Serie");
+    //"Serie"
+    Navigator.of(context).pop(false);
   }
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text("Was möchtest du löschen?"),
+      title: Text(loc.timetable_dialogs_delete_occurrence_dialog_title),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(8.0))),
       content: SizedBox(
@@ -29,12 +34,16 @@ class DeleteOccurrenceDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _getButton(context, "Serienelement löschen",
+            _getButton(
+                context,
+                loc.timetable_dialogs_delete_occurrence_dialog_element,
                 () => _deleteOccurrence(context)),
             Padding(
               padding: const EdgeInsets.only(top: 16.0),
               child: _getButton(
-                  context, "Serie löschen", () => _deleteMaster(context)),
+                  context,
+                  loc.timetable_dialogs_delete_occurrence_dialog_row,
+                  () => _deleteMaster(context)),
             ),
           ],
         ),

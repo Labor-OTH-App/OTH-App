@@ -360,6 +360,10 @@
     "timetable_dialogs_edit_occurrence_dialog_element": "Edit series element",
     "timetable_dialogs_edit_occurrence_dialog_row": "Edit series",
 
+    "timetable_dialogs_delete_occurrence_dialog_title": "What do you want to delete?",
+    "timetable_dialogs_delete_occurrence_dialog_element": "Delete series element",
+    "timetable_dialogs_delete_occurrence_dialog_row": "Delete series",
+
     "timetable_dialogs_export_calendar_title": "Choose your calendar to export",
     "timetable_dialogs_export_calendar_cancel": "Cancel",
     "timetable_dialogs_export_calendar_export": "Export",
@@ -451,6 +455,8 @@
     "timetable_occurrence_back_tooltip": "Back",
     "timetable_occurrence_dialog_oth_delete_title": "Delete series item",
     "timetable_occurrence_dialog_oth_delete_content": "Are you sure you want to delete this item?",
+    "timetable_occurrence_dialog_oth_delete_title_series": "Delete series",
+    "timetable_occurrence_dialog_oth_delete_content_series": "Are you sure you want to delete this series?",
     "timetable_occurrence_title_exercise": "Exercise",
     "timetable_occurrence_title_lecture": "Lecture",
 

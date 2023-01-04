@@ -359,6 +359,9 @@
     "timetable_dialogs_edit_occurrence_dialog_title": "Was willst du bearbeiten?",
     "timetable_dialogs_edit_occurrence_dialog_element": "Serienelement bearbeiten",
     "timetable_dialogs_edit_occurrence_dialog_row": "Serie bearbeiten",
+    "timetable_dialogs_delete_occurrence_dialog_title": "Was willst du löschen?",
+    "timetable_dialogs_delete_occurrence_dialog_element": "Serienelement löschen",
+    "timetable_dialogs_delete_occurrence_dialog_row": "Serie löschen",
 
     "timetable_dialogs_export_calendar_title": "Wähle deinen Kalender zum Exportieren",
     "timetable_dialogs_export_calendar_cancel": "Abbrechen",
@@ -451,6 +454,8 @@
     "timetable_occurrence_back_tooltip": "Zurück",
     "timetable_occurrence_dialog_oth_delete_title": "Serienelement löschen",
     "timetable_occurrence_dialog_oth_delete_content": "Willst du das Serienelement wirklich löschen?",
+        "timetable_occurrence_dialog_oth_delete_title_series": "Serie löschen",
+    "timetable_occurrence_dialog_oth_delete_content_series": "Willst du die Serie wirklich löschen?",
     "timetable_occurrence_title_exercise": "Übung",
     "timetable_occurrence_title_lecture": "Vorlesung",
 
