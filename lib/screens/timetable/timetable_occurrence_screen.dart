@@ -16,10 +16,6 @@ import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/delete_occurrence_dialog.dart';
-import 'package:oth_app/widgets/timetable/dialogs/delete_occurence_dialog.dart';
-import 'package:oth_app/models/timetable/subject.dart';
-import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
-import 'dart:developer';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
