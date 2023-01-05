@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+enum Type {
+  Senat,
+  Konvent,
+  Fakultaetsrat,
+}
+
 class ElectionInformationScreen extends StatefulWidget {
   static const routeName = "/election_information_screen";
 
@@ -13,7 +19,7 @@ class ElectionInformationScreen extends StatefulWidget {
 
 class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   AppLocalizations _loc;
-  String _type = 'Senat';
+  Type _type = Type.Senat;
   String _whatTo = '';
   bool _bool = false;
 
@@ -29,10 +35,11 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     _loc = AppLocalizations.of(context);
 
     if (mounted && _bool == false) {
-      ElectionInformationHelper.getTextFor(_type).then((val) => setState(() {
-            _whatTo = val;
-            _bool = true;
-          }));
+      ElectionInformationHelper.getTextFor(_type.toString())
+          .then((val) => setState(() {
+                _whatTo = val;
+                _bool = true;
+              }));
     }
 
     return Scaffold(
@@ -56,7 +63,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     );
   }
 
-  Widget _getLoadedContent(String type) {
+  Widget _getLoadedContent(Type type) {
     return Column(
       children: [
         Padding(
@@ -70,18 +77,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Senat"
+                    foregroundColor: type == Type.Senat
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Senat"
+                    backgroundColor: type == Type.Senat
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Senat"
+                    overlayColor: type == Type.Senat
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Senat";
+                    type = Type.Senat;
                     setState(() {
                       _type = type;
                       _bool = false;
@@ -94,18 +101,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Konvent"
+                    foregroundColor: type == Type.Konvent
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Konvent"
+                    backgroundColor: type == Type.Konvent
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Konvent"
+                    overlayColor: type == Type.Konvent
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Konvent";
+                    type = Type.Konvent;
                     setState(() {
                       _type = type;
                       _bool = false;
@@ -118,18 +125,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Fakultätsrat"
+                    foregroundColor: type == Type.Fakultaetsrat
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Fakultätsrat"
+                    backgroundColor: type == Type.Fakultaetsrat
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Fakultätsrat"
+                    overlayColor: type == Type.Fakultaetsrat
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Fakultätsrat";
+                    type = Type.Fakultaetsrat;
                     setState(() {
                       _type = type;
                       _bool = false;
