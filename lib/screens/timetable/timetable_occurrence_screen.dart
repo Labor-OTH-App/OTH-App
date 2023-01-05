@@ -15,6 +15,7 @@ import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/delete_occurrence_dialog.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
@@ -98,27 +99,78 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   void _deleteTimetableOccurrence() async {
-    await showDialog(
+    final result = await showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return OthDeleteDialog(
-            title: _loc.timetable_occurrence_dialog_oth_delete_title,
-            contentText: _loc.timetable_occurrence_dialog_oth_delete_content,
-            onDelete: () async {
-              if (_occurrence.reminder) {
-                await flutterLocalNotificationsPlugin
-                    .cancel(_timetableOccurrence.id.hashCode);
-              }
-              _occurrence.timetableOccurrences.removeWhere(
-                  (element) => element.id == _timetableOccurrence.id);
-
-              await TimetableStore.instance.update(_subject);
-              BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-              Navigator.of(context)
-                  .popUntil(ModalRoute.withName(TimetableScreen.routeName));
-            },
+          return DeleteOccurrenceDialog(
+            subject: _subject,
           );
         });
+    //"Serie" = true
+    if (result == true) {
+      await showDialog(
+          context: context,
+          builder: (BuildContext ctx) {
+            return OthDeleteDialog(
+              title: _loc.timetable_occurrence_dialog_oth_delete_title,
+              contentText: _loc.timetable_occurrence_dialog_oth_delete_content,
+              onDelete: () async {
+                if (_occurrence.reminder) {
+                  await flutterLocalNotificationsPlugin
+                      .cancel(_timetableOccurrence.id.hashCode);
+                }
+                _occurrence.timetableOccurrences.removeWhere(
+                    (element) => element.id == _timetableOccurrence.id);
+
+                await TimetableStore.instance.update(_subject);
+                BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+                Navigator.of(context)
+                    .popUntil(ModalRoute.withName(TimetableScreen.routeName));
+              },
+            );
+          });
+    }
+    // Serienelement = false
+    else if (result == false) {
+      await showDialog(
+          context: context,
+          builder: (BuildContext ctx) {
+            return OthDeleteDialog(
+              title: _loc.timetable_occurrence_dialog_oth_delete_title_series,
+              contentText:
+                  _loc.timetable_occurrence_dialog_oth_delete_content_series,
+              onDelete: () async {
+                bool last = false;
+                int index = _subject.occurrences
+                    .indexWhere((element) => element.id == _occurrence.id);
+                //if there is only one occurrence --> subject has to be deleted
+                if (_subject.occurrences.length == 1) {
+                  last = true;
+                }
+                //set occurrence to deleted
+                _subject.occurrences[index].isDeleted = true;
+                //delete reminder if set
+                if (_subject.occurrences[index].reminder) {
+                  await flutterLocalNotificationsPlugin
+                      .cancel(_subject.occurrences[index].id.hashCode);
+                }
+                // Remove deleted Occurrences
+                _subject.occurrences = _subject.occurrences
+                    .where((occ) => !(occ.isDeleted ?? false))
+                    .toList();
+                // delete subject if it's last occurrence
+                if (last) {
+                  await TimetableStore.instance.delete(_subject);
+                } else {
+                  await TimetableStore.instance.update(_subject);
+                }
+                BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+                Navigator.of(context)
+                    .popUntil(ModalRoute.withName(TimetableScreen.routeName));
+              },
+            );
+          });
+    }
   }
 
   void _editTimetableOccurrence() async {
