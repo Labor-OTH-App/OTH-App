@@ -41,5 +41,20 @@ linter:
     #  but this code is required to be able to run on earlier versions."
     prefer_for_elements_to_map_fromIterable: false
 
+    # New additional default rules coming with the upgrade of flutter_lints from version 1.0.4 to 2.0.1
+    # Initially deactivated
+    depend_on_referenced_packages: false
+    library_private_types_in_public_api: false
+    no_leading_underscores_for_library_prefixes: false
+    no_leading_underscores_for_local_identifiers: false
+    null_check_on_nullable_type_parameter: false
+    prefer_interpolation_to_compose_strings: false
+    sort_child_properties_last: false
+    unnecessary_constructor_name: false
+    unnecessary_late: false
+    unnecessary_null_aware_assignments: false
+    unnecessary_nullable_for_final_variable_declarations: false
+    use_build_context_synchronously: false
+
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
