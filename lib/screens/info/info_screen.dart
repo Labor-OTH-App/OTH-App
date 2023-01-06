@@ -139,12 +139,12 @@ class InfoScreen extends StatelessWidget {
   ///         (See Quotas:
   ///         https://developer.android.com/guide/playcore/in-app-review )
   void showRatingDialogOrRedirect() async {
-    InAppReview _inAppReview = InAppReview.instance;
+    InAppReview inAppReview = InAppReview.instance;
 
-    if (await _inAppReview.isAvailable()) {
-      _inAppReview.requestReview();
+    if (await inAppReview.isAvailable()) {
+      inAppReview.requestReview();
     } else {
-      _inAppReview.openStoreListing(
+      inAppReview.openStoreListing(
         appStoreId: '1524480890',
       );
     }

@@ -740,7 +740,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _lectureWidgets(int timeSlot, int weekday, int week) {
-    Map<Subject, TimetableOccurrence> _timeSlotOccurrences = {};
+    Map<Subject, TimetableOccurrence> timeSlotOccurrences = {};
     List<Widget> lecturesOfTimeSlot = [];
 
     // check how many timetable occurrences are in one timeslot
@@ -769,18 +769,18 @@ class _TimetableScreenState extends State<TimetableScreen> {
                 timeSlotEnd.minute);
           }
 
-          bool _startIsInTimeslot =
+          bool startIsInTimeslot =
               timetableOccurrence.startTime.compareTo(timeSlotStart) >= 0 &&
                   timetableOccurrence.startTime.compareTo(timeSlotEnd) < 0;
-          bool _endIsInTimeslot =
+          bool endIsInTimeslot =
               timetableOccurrence.endTime.compareTo(timeSlotStart) > 0 &&
                   timetableOccurrence.endTime.compareTo(timeSlotEnd) <= 0;
-          bool _timeSlotIsInBetween =
+          bool timeSlotIsInBetween =
               timetableOccurrence.startTime.compareTo(timeSlotStart) < 0 &&
                   timetableOccurrence.endTime.compareTo(timeSlotEnd) > 0;
 
-          if (_startIsInTimeslot || _endIsInTimeslot || _timeSlotIsInBetween) {
-            _timeSlotOccurrences
+          if (startIsInTimeslot || endIsInTimeslot || timeSlotIsInBetween) {
+            timeSlotOccurrences
                 .addEntries([MapEntry(subject, timetableOccurrence)]);
           }
         }
@@ -788,9 +788,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
     // create widget for each timetable occurrence - width is total width / amount of timetable occurrences
     for (MapEntry<Subject, TimetableOccurrence> entry
-        in _timeSlotOccurrences.entries) {
+        in timeSlotOccurrences.entries) {
       lecturesOfTimeSlot.add(_getTimetableOccurrenceWidget(
-        length: _timeSlotOccurrences.length,
+        length: timeSlotOccurrences.length,
         subject: entry.key,
         timetableOccurrence: entry.value,
         numberOfClass: timeSlot,

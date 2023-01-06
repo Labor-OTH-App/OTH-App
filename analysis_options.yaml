@@ -46,7 +46,7 @@ linter:
     depend_on_referenced_packages: true
     library_private_types_in_public_api: false    # rule will be deactivated since it contradicts the suggested state management pattern
     no_leading_underscores_for_library_prefixes: true
-    no_leading_underscores_for_local_identifiers: false
+    no_leading_underscores_for_local_identifiers: true
     null_check_on_nullable_type_parameter: false
     prefer_interpolation_to_compose_strings: false
     sort_child_properties_last: false

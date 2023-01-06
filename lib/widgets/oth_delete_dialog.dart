@@ -13,7 +13,7 @@ class OthDeleteDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations _loc = AppLocalizations.of(context);
+    AppLocalizations loc = AppLocalizations.of(context);
 
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
@@ -22,7 +22,7 @@ class OthDeleteDialog extends StatelessWidget {
       actions: [
         TextButton(
           child: Text(
-            _loc.dialog_oth_delete_cancel,
+            loc.dialog_oth_delete_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: onCancel ??
@@ -32,7 +32,7 @@ class OthDeleteDialog extends StatelessWidget {
         ),
         TextButton(
           child: Text(
-            _loc.dialog_oth_delete_delete,
+            loc.dialog_oth_delete_delete,
             style: const TextStyle(color: Colors.red),
           ),
           onPressed: onDelete,
