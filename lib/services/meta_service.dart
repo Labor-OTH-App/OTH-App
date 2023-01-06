@@ -6,7 +6,7 @@ class MetaDataService {
   final BaseService _baseService = BaseService();
 
   Future<MetaData> getMetaData() async {
-    final response = await _baseService.get(APIConfig.UNIVERSITY_PATH);
+    final response = await _baseService.get(APIConfig.universityPath);
     return MetaData.fromJson(response.data);
   }
 }

@@ -4,13 +4,13 @@ import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:sembast/sembast.dart';
 
 class LectureStore {
-  static const NAME = 'lecture_store';
+  static const name = 'lecture_store';
 
   static final instance = LectureStore._();
 
   LectureStore._();
 
-  final _lectureStore = intMapStoreFactory.store(NAME);
+  final _lectureStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
 

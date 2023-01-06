@@ -90,7 +90,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                         backgroundColor: Colors.grey,
                         backgroundImage: CachedNetworkImageProvider(
                             ApiConfigHelper.getApiUrl() +
-                                APIConfig.ELECTION_CANDIDATES_API +
+                                APIConfig.electionCandidatesApi +
                                 '/' +
                                 candidate.id.toString() +
                                 '/image'),

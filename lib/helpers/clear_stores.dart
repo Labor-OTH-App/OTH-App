@@ -9,8 +9,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ClearStores {
-  static const ALWAYS_CLEAR_STORES = false;
-  static const BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES = 0;
+  static const alwaysClearStores = false;
+  static const buildNrAfterWhichToClearStores = 0;
 
   static Future clearData({
     bool calendarCategories = false,
@@ -41,9 +41,8 @@ class ClearStores {
     int buildNr = int.tryParse(packageInfo.buildNumber) ?? 1;
     int lastBuildNr = prefs.getInt('lastBuildNr') ?? 0;
 
-    if (ALWAYS_CLEAR_STORES ||
-        (buildNr >= BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES &&
-            buildNr != lastBuildNr)) {
+    if (alwaysClearStores ||
+        (buildNr >= buildNrAfterWhichToClearStores && buildNr != lastBuildNr)) {
       await clearData(calendarEvents: true, prefs: prefs);
       AppLogger.d('cleared events and deltaToken');
     }

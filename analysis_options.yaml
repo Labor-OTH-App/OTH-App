@@ -28,11 +28,9 @@ linter:
     # Disable double-quote strings
     # https://dart-lang.github.io/linter/lints/prefer_single_quotes.html
     prefer_single_quotes: true
-    # Enable different constant names
+    # Disable different constant names
     # https://dart-lang.github.io/linter/lints/constant_identifier_names.html
-    # "In existing code that uses ALL_CAPS_WITH_UNDERSCORES for constants,
-    # you may continue to use all caps to stay consistent"
-    constant_identifier_names: false
+    constant_identifier_names: true
     # Disable prefer collection literals
     # https://dart-lang.github.io/linter/lints/prefer_collection_literals.html
     # "If you do need to support older versions of the SDK,

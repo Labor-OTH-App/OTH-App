@@ -4,13 +4,13 @@ import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:sembast/sembast.dart';
 
 class JobMarketStore {
-  static const NAME = 'job_market_store';
+  static const name = 'job_market_store';
 
   static final instance = JobMarketStore._();
 
   JobMarketStore._();
 
-  final _jobStore = intMapStoreFactory.store(NAME);
+  final _jobStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
 

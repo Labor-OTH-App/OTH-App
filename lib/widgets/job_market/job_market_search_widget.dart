@@ -46,9 +46,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       faculty: null);
   JobFilter savedFilter;
 
-  static const TEXT_FIELD_HEIGHT = 48.0;
-  static const DROPDOWN_ICON_SIZE = 32.0;
-  static const FONT_SIZE_FILTER = 16.0;
+  static const textFieldHeight = 48.0;
+  static const dropdownIconSize = 32.0;
+  static const foodSizeFilter = 16.0;
 
   @override
   void initState() {
@@ -179,7 +179,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               IconButton(
                   icon: Icon(
                     _isExpanded ? Icons.expand_less : Icons.expand_more,
-                    size: DROPDOWN_ICON_SIZE,
+                    size: dropdownIconSize,
                   ),
                   color: Colors.white,
                   onPressed: () {
@@ -296,7 +296,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           padding: const EdgeInsets.only(
                               top: 12.0, bottom: 10.0, left: 10.0, right: 2.0),
                           child: SizedBox(
-                            height: TEXT_FIELD_HEIGHT,
+                            height: textFieldHeight,
                             width: 115,
                             child: TextButton(
                               style: TextButton.styleFrom(
@@ -311,7 +311,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                   Text(
                                       _loc.job_market_search_find.toUpperCase(),
                                       style: const TextStyle(
-                                          fontSize: FONT_SIZE_FILTER,
+                                          fontSize: foodSizeFilter,
                                           color: Colors.white)),
                                   const Padding(
                                     padding: EdgeInsets.only(left: 6.0),
@@ -345,8 +345,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     GestureDetector(
                       onTap: () => _resetFilter(),
                       child: Container(
-                        width: TEXT_FIELD_HEIGHT,
-                        height: TEXT_FIELD_HEIGHT,
+                        width: textFieldHeight,
+                        height: textFieldHeight,
                         decoration: const BoxDecoration(
                             color: Colors.black, shape: BoxShape.circle),
                         child: const Icon(Icons.delete,
@@ -366,14 +366,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
     return Container(
       decoration: _getBoxDecoration(),
-      height: TEXT_FIELD_HEIGHT,
+      height: textFieldHeight,
       child: Row(children: [
         Expanded(
           child: TextField(
             controller: controller,
             maxLines: 1,
             style: const TextStyle(
-              fontSize: FONT_SIZE_FILTER,
+              fontSize: foodSizeFilter,
               color: Colors.black,
             ),
             decoration: InputDecoration(
@@ -419,7 +419,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         _showCountrySingleChoiceAlertDialog(context);
       },
       child: Container(
-        height: TEXT_FIELD_HEIGHT,
+        height: textFieldHeight,
         decoration: _getBoxDecoration(),
         child: Row(
           children: [
@@ -432,7 +432,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           _loc.job_market_search_country,
                           style: const TextStyle(
                             color: Colors.black54,
-                            fontSize: FONT_SIZE_FILTER,
+                            fontSize: foodSizeFilter,
                           ),
                           textAlign: TextAlign.left,
                           overflow: TextOverflow.ellipsis,
@@ -441,14 +441,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           selectedFilter.country,
                           style: const TextStyle(
                             color: Colors.black,
-                            fontSize: FONT_SIZE_FILTER,
+                            fontSize: foodSizeFilter,
                           ),
                           textAlign: TextAlign.left,
                           overflow: TextOverflow.ellipsis,
                         )),
             ),
             const Icon(Icons.keyboard_arrow_down,
-                size: DROPDOWN_ICON_SIZE, color: Colors.black),
+                size: dropdownIconSize, color: Colors.black),
             selectedFilter.country == null || selectedFilter.country.isEmpty
                 ? const Padding(
                     padding: EdgeInsets.only(left: 8.0),
@@ -475,7 +475,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _facultyDropDownButton() {
     return Container(
-      height: TEXT_FIELD_HEIGHT,
+      height: textFieldHeight,
       decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.all(Radius.circular(8))),
@@ -495,7 +495,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 hint: Text(
                   _loc.job_market_search_faculty,
                   style: const TextStyle(
-                    fontSize: FONT_SIZE_FILTER,
+                    fontSize: foodSizeFilter,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -503,7 +503,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   Icons.expand_more,
                   color: Colors.black,
                 ),
-                iconSize: DROPDOWN_ICON_SIZE,
+                iconSize: dropdownIconSize,
                 isExpanded: true,
                 items: jobFilterOptions.faculties.map((Faculty item) {
                   return DropdownMenuItem<Faculty>(
@@ -511,7 +511,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     child: Text(
                       item.name,
                       style: const TextStyle(
-                          color: Colors.black, fontSize: FONT_SIZE_FILTER),
+                          color: Colors.black, fontSize: foodSizeFilter),
                       overflow: TextOverflow.ellipsis,
                     ),
                   );
@@ -548,7 +548,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               _loc.job_market_search_branch);
         },
         child: Container(
-            height: TEXT_FIELD_HEIGHT,
+            height: textFieldHeight,
             decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.all(Radius.circular(8))),
@@ -570,15 +570,14 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 : selectedFilter.industries[0].identifier,
                             textAlign: TextAlign.left,
                             style: const TextStyle(
-                                fontSize: FONT_SIZE_FILTER,
-                                color: Colors.black),
+                                fontSize: foodSizeFilter, color: Colors.black),
                             overflow: TextOverflow.ellipsis,
                           )
                         : Text(
                             _loc.job_market_search_branch,
                             style: const TextStyle(
                               color: Colors.black54,
-                              fontSize: FONT_SIZE_FILTER,
+                              fontSize: foodSizeFilter,
                             ),
                             textAlign: TextAlign.left,
                             overflow: TextOverflow.ellipsis,
@@ -586,7 +585,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   ),
                 ),
                 const Icon(Icons.keyboard_arrow_down,
-                    size: DROPDOWN_ICON_SIZE, color: Colors.black),
+                    size: dropdownIconSize, color: Colors.black),
                 selectedFilter.industries.isNotEmpty
                     ? IconButton(
                         icon: const Icon(
@@ -618,7 +617,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           );
         },
         child: Container(
-            height: TEXT_FIELD_HEIGHT,
+            height: textFieldHeight,
             decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.all(Radius.circular(8))),
@@ -640,7 +639,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 : selectedFilter.jobTypes[0].identifier,
                             textAlign: TextAlign.left,
                             style: const TextStyle(
-                              fontSize: FONT_SIZE_FILTER,
+                              fontSize: foodSizeFilter,
                               color: Colors.black,
                             ),
                             overflow: TextOverflow.ellipsis,
@@ -649,7 +648,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                             _loc.job_market_search_type_of_employment,
                             style: const TextStyle(
                               color: Colors.black54,
-                              fontSize: FONT_SIZE_FILTER,
+                              fontSize: foodSizeFilter,
                             ),
                             textAlign: TextAlign.left,
                             overflow: TextOverflow.ellipsis,
@@ -657,7 +656,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   ),
                 ),
                 const Icon(Icons.keyboard_arrow_down,
-                    size: DROPDOWN_ICON_SIZE, color: Colors.black),
+                    size: dropdownIconSize, color: Colors.black),
                 selectedFilter.jobTypes.isNotEmpty
                     ? IconButton(
                         icon: Icon(

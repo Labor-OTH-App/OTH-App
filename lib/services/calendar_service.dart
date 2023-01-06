@@ -25,7 +25,7 @@ class CalendarService {
         });
       }
 
-      final res = await _baseService.get(APIConfig.CALENDAR_EVENT,
+      final res = await _baseService.get(APIConfig.calendarEvent,
           query: queryParameters, requestCount: requestCount);
 
       // get events and deltaToken
@@ -88,7 +88,7 @@ class CalendarService {
 
   Future<List<EventCategory>> getAllCategories({int requestCount = 0}) async {
     try {
-      final res = await _baseService.get(APIConfig.CALENDAR_CATEGORY,
+      final res = await _baseService.get(APIConfig.calendarCategory,
           requestCount: requestCount);
       final data = res.data;
 

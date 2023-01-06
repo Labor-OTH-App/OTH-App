@@ -82,7 +82,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                               backgroundColor: Colors.grey,
                               backgroundImage: CachedNetworkImageProvider(
                                   ApiConfigHelper.getApiUrl() +
-                                      APIConfig.ELECTION_CANDIDATES_API +
+                                      APIConfig.electionCandidatesApi +
                                       '/' +
                                       candidate.id.toString() +
                                       '/image'),

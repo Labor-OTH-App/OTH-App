@@ -6,7 +6,7 @@ class RoomService {
   final BaseService _baseService = BaseService();
 
   Future<List<UniversityRoom>> getUniversityRooms() async {
-    final res = await _baseService.get(APIConfig.ROOMS_PATH);
+    final res = await _baseService.get(APIConfig.roomsPath);
 
     List rawRooms = List.from(res.data);
 

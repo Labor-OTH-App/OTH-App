@@ -21,7 +21,7 @@ class JobMarketFavoritesScreen extends StatefulWidget {
       _JobMarketFavoritesScreenState();
 }
 
-enum ConfirmAction { CANCEL, ACCEPT }
+enum ConfirmAction { cancel, accept }
 
 class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   AppLocalizations _loc;
@@ -51,7 +51,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
               final ConfirmAction action = await _asyncConfirmDialog(context);
 
               setState(() {
-                if (action == ConfirmAction.ACCEPT) {
+                if (action == ConfirmAction.accept) {
                   BlocProvider.of<JobMarketBloc>(context)
                       .add(DeleteFavourites());
                 }
@@ -120,13 +120,13 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
             TextButton(
               child: Text(_loc.job_market_favorites_alert_remove_cancel),
               onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.CANCEL);
+                Navigator.of(context).pop(ConfirmAction.cancel);
               },
             ),
             TextButton(
               child: Text(_loc.job_market_favorites_alert_remove_okay),
               onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.ACCEPT);
+                Navigator.of(context).pop(ConfirmAction.accept);
               },
             )
           ],

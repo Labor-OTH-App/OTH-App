@@ -36,7 +36,7 @@ class RoomFinderService {
       if (roomTypes != null) queryParameters['roomType'] = roomTypes;
 
       // Building the URL out of the query parameters (dio package did the encoding wrong, thus it had to be done manually)
-      var path = APIConfig.ROOMFINDER_PATH +
+      var path = APIConfig.roomfinderPath +
           buildPathFromQueryParameters(queryParameters);
 
       // Making GET request

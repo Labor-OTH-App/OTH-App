@@ -65,7 +65,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
             onPressed: () async {
               final ConfirmAction action = await _asyncConfirmDialog(context);
               setState(() {
-                if (action == ConfirmAction.ACCEPT) {
+                if (action == ConfirmAction.accept) {
                   BlocProvider.of<CandidateBloc>(context)
                       .add(DeleteFavorites());
                 }
@@ -145,13 +145,13 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
             TextButton(
               child: Text(_loc.election_candidate_favorites_dialog_cancel),
               onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.CANCEL);
+                Navigator.of(context).pop(ConfirmAction.cancel);
               },
             ),
             TextButton(
               child: Text(_loc.job_market_item_alert_okay),
               onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.ACCEPT);
+                Navigator.of(context).pop(ConfirmAction.accept);
               },
             )
           ],

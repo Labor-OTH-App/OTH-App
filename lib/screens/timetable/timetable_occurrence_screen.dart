@@ -31,15 +31,15 @@ class TimetableOccurrenceScreen extends StatefulWidget {
 class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   AppLocalizations _loc;
 
-  static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
-  static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
-  static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
-  static const double COLOR_CONTAINER_WIDTH = 10;
-  static const double BASIC_INFO_TILE_HEIGHT = 56;
-  static const TEXT_FIELD_HEIGHT = 48.0;
-  static const double BUTTON_DIAMETER = 48;
-  static const double FONT_SIZE = 16;
-  static const BORDER_RADIUS = 8.0;
+  static const lighterColor = Color.fromRGBO(242, 242, 242, 1);
+  static const darkerColor = Color.fromRGBO(224, 224, 224, 1);
+  static const textColor = Color.fromRGBO(115, 115, 115, 1);
+  static const double colorContainerWidth = 10;
+  static const double basicInfoTileHeight = 56;
+  static const textFieldHeight = 48.0;
+  static const double buttonDiameter = 48;
+  static const double fontSize = 16;
+  static const borderRadius = 8.0;
 
   TimetableOccurrence _timetableOccurrence;
   Subject _subject;
@@ -88,14 +88,14 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           ? const EdgeInsets.only(left: 5.0, top: 0.0, bottom: 8.0)
           : const EdgeInsets.only(left: 5.0, top: 0.0),
       border: InputBorder.none,
-      hintStyle: const TextStyle(color: TEXT_COLOR),
+      hintStyle: const TextStyle(color: textColor),
     );
   }
 
   BoxDecoration _getBoxDecoration() {
     return const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(BORDER_RADIUS)));
+        borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
   }
 
   void _deleteTimetableOccurrence() async {
@@ -318,10 +318,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               children: [
                 Container(
                   height: 6.0,
-                  color: DARKER_COLOR,
+                  color: darkerColor,
                 ),
                 _getBasicInfoTile(Icons.person, _timetableOccurrence.professor,
-                    DARKER_COLOR, _professorController),
+                    darkerColor, _professorController),
                 InkWell(
                     onTap: _editMode ? _editTimetableOccurrenceDate : null,
                     child: IgnorePointer(
@@ -332,10 +332,10 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                               _timetableOccurrence.startTime,
                               _timetableOccurrence.endTime,
                             ),
-                            LIGHTER_COLOR,
+                            lighterColor,
                             _dateController))),
                 _getBasicInfoTile(Icons.location_on, _timetableOccurrence.room,
-                    DARKER_COLOR, _roomController),
+                    darkerColor, _roomController),
                 _getTimetableOccurrenceNote(),
                 _getGeneralNote(),
               ],
@@ -365,7 +365,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   Widget _getColorContainer() {
     return Container(
-      width: COLOR_CONTAINER_WIDTH,
+      width: colorContainerWidth,
       decoration: BoxDecoration(
           border: Border.all(
               color: _subject.color, width: 5.0, style: BorderStyle.solid),
@@ -393,7 +393,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   Widget _getBasicInfoTile(IconData icon, String text, Color color,
       TextEditingController controller) {
     return Container(
-      height: BASIC_INFO_TILE_HEIGHT,
+      height: basicInfoTileHeight,
       color: color,
       child: Row(
         mainAxisSize: MainAxisSize.max,
@@ -407,7 +407,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               : Expanded(
                   child: Text(
                   text,
-                  style: const TextStyle(fontSize: FONT_SIZE),
+                  style: const TextStyle(fontSize: fontSize),
                 ))
         ],
       ),
@@ -425,8 +425,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           children: [
             Container(
               constraints: BoxConstraints(
-                  minHeight: TEXT_FIELD_HEIGHT,
-                  maxHeight: multiline ? double.infinity : TEXT_FIELD_HEIGHT),
+                  minHeight: textFieldHeight,
+                  maxHeight: multiline ? double.infinity : textFieldHeight),
               decoration: _getBoxDecoration(),
               child: TextFormField(
                 maxLengthEnforcement: multiline
@@ -458,9 +458,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         borderRadius: subjectHasNote
             ? BorderRadius.circular(0.0)
             : const BorderRadius.vertical(bottom: Radius.circular(8.0)),
-        color: LIGHTER_COLOR,
+        color: lighterColor,
       ),
-      constraints: const BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
+      constraints: const BoxConstraints(minHeight: basicInfoTileHeight),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
         child: Row(
@@ -484,7 +484,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                         Padding(
                           padding: const EdgeInsets.only(right: 6.0, top: 2.0),
                           child: Text(text,
-                              style: const TextStyle(fontSize: FONT_SIZE)),
+                              style: const TextStyle(fontSize: fontSize)),
                         ),
                       ],
                     ),
@@ -500,9 +500,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       return Container(
         decoration: const BoxDecoration(
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(8.0)),
-          color: DARKER_COLOR,
+          color: darkerColor,
         ),
-        constraints: const BoxConstraints(minHeight: BASIC_INFO_TILE_HEIGHT),
+        constraints: const BoxConstraints(minHeight: basicInfoTileHeight),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
           child: Row(
@@ -528,7 +528,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                             padding:
                                 const EdgeInsets.only(right: 6.0, top: 2.0),
                             child: Text(_subject.generalNote,
-                                style: const TextStyle(fontSize: FONT_SIZE)),
+                                style: const TextStyle(fontSize: fontSize)),
                           ),
                         ],
                       ),
@@ -555,15 +555,15 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Container(
-        height: BUTTON_DIAMETER,
-        width: BUTTON_DIAMETER,
+        height: buttonDiameter,
+        width: buttonDiameter,
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
-            color: LIGHTER_COLOR),
+            borderRadius: BorderRadius.circular(buttonDiameter / 2),
+            color: lighterColor),
         child: IconButton(
           onPressed:
               _editMode ? _saveTimetableOccurrence : _deleteTimetableOccurrence,
-          color: LIGHTER_COLOR,
+          color: lighterColor,
           icon: Icon(
             _editMode ? Icons.check : Icons.delete,
             color: Theme.of(context).primaryColor,
@@ -576,14 +576,14 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   Widget _getEditButton() {
     return Container(
-      height: BUTTON_DIAMETER,
-      width: BUTTON_DIAMETER,
+      height: buttonDiameter,
+      width: buttonDiameter,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(BUTTON_DIAMETER / 2),
-          color: LIGHTER_COLOR),
+          borderRadius: BorderRadius.circular(buttonDiameter / 2),
+          color: lighterColor),
       child: IconButton(
         onPressed: _editMode ? _cancelEditation : _editTimetableOccurrence,
-        color: LIGHTER_COLOR,
+        color: lighterColor,
         icon: Icon(_editMode ? Icons.clear : Icons.edit,
             color: Theme.of(context).primaryColor),
         tooltip: _loc.timetable_occurrence_edit_tooltip,

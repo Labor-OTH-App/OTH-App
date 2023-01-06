@@ -40,12 +40,12 @@ class OccurrenceForm extends StatefulWidget {
 }
 
 class _OccurrenceFormState extends State<OccurrenceForm> {
-  static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
-  static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
-  static const DROPDOWN_COLOR = Color.fromRGBO(51, 51, 51, 1);
-  static const BORDER_RADIUS = 8.0;
-  static const TEXT_FIELD_HEIGHT = 48.0;
-  static const DROPDOWN_ICON_SIZE = 34.0;
+  static const backgroundColor = Color.fromRGBO(189, 189, 189, 1);
+  static const textColor = Color.fromRGBO(115, 115, 115, 1);
+  static const dropdownColor = Color.fromRGBO(51, 51, 51, 1);
+  static const borderRadius = 8.0;
+  static const textFieldHeight = 48.0;
+  static const dropdownIconSize = 34.0;
 
   AppLocalizations _loc;
 
@@ -153,14 +153,14 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           ? const EdgeInsets.only(left: 4.0, top: 23, bottom: 6.0)
           : const EdgeInsets.only(left: 4.0, top: 0),
       border: InputBorder.none,
-      hintStyle: TextStyle(color: error ? Colors.red.shade700 : TEXT_COLOR),
+      hintStyle: TextStyle(color: error ? Colors.red.shade700 : textColor),
       suffixIcon: dropdown
           ? Padding(
               padding: const EdgeInsets.only(top: 10.0),
               child: Icon(
                 Icons.keyboard_arrow_down,
-                size: DROPDOWN_ICON_SIZE,
-                color: DROPDOWN_COLOR,
+                size: dropdownIconSize,
+                color: dropdownColor,
                 semanticLabel: _loc.timetable_occurrence_form_unfold,
               ),
             )
@@ -171,7 +171,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   BoxDecoration _getBoxDecoration() {
     return const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(BORDER_RADIUS)));
+        borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
   }
 
   bool _newOccurrence() {
@@ -282,7 +282,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   void _saveRepetition(String repetition) {
     int index = DateHelper.getIndexByLocalizedRepetition(context, repetition);
-    _occurrence.repetition = RepetitionEnumMap.entries.elementAt(index).key;
+    _occurrence.repetition = repetitionEnumMap.entries.elementAt(index).key;
 
     _occurrence.exercise = _exerciseValue;
     _occurrence.reminder = _reminderValue;
@@ -435,8 +435,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       padding: const EdgeInsets.only(right: 16.0, top: 16.0),
       child: Container(
         decoration: const BoxDecoration(
-            color: BACKGROUND_COLOR,
-            borderRadius: BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+            color: backgroundColor,
+            borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black12,
@@ -502,7 +502,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           SizedBox(
-            width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
+            width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
             child: Text(
               _loc.timetable_occurrence_form_reminder,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -546,10 +546,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       },
       child: IgnorePointer(
         child: Container(
-          width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
+          width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
           decoration: _getBoxDecoration(),
           child: SizedBox(
-            height: TEXT_FIELD_HEIGHT,
+            height: textFieldHeight,
             child: TextFormField(
               decoration: _getInputDecoration(
                   _repetitionController?.value?.text == Repetition.weekly.name
@@ -573,7 +573,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   Widget _getSwitch(String option1, String option2, bool value,
       ValueChanged<bool> updateValue) {
     return SizedBox(
-      width: (MediaQuery.of(context).size.width - TEXT_FIELD_HEIGHT) / 2,
+      width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -617,7 +617,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   Widget _getStartTimeField() {
     return Container(
         width: (MediaQuery.of(context).size.width - 62) / 3,
-        height: TEXT_FIELD_HEIGHT,
+        height: textFieldHeight,
         decoration: _getBoxDecoration(),
         child: _getTimeField(_loc.timetable_occurrence_form_start_time));
   }
@@ -625,7 +625,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   Widget _getEndTimeField() {
     return Container(
         width: (MediaQuery.of(context).size.width - 62) / 3,
-        height: TEXT_FIELD_HEIGHT,
+        height: textFieldHeight,
         decoration: _getBoxDecoration(),
         child: _getTimeField(_loc.timetable_occurrence_form_end_time));
   }
@@ -633,7 +633,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   Widget _getRoomField() {
     return Container(
       width: (MediaQuery.of(context).size.width - 62) / 3,
-      height: TEXT_FIELD_HEIGHT,
+      height: textFieldHeight,
       decoration: _getBoxDecoration(),
       child: BlocBuilder<RoomBloc, RoomState>(
           bloc: BlocProvider.of<RoomBloc>(context),
@@ -706,7 +706,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         padding: const EdgeInsets.symmetric(vertical: 8.0),
         child: IgnorePointer(
           child: Container(
-            height: TEXT_FIELD_HEIGHT,
+            height: textFieldHeight,
             decoration: _getBoxDecoration(),
             child: TextFormField(
               decoration: _getInputDecoration(
@@ -757,12 +757,12 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       child: Align(
         alignment: Alignment.centerRight,
         child: Container(
-          height: TEXT_FIELD_HEIGHT,
-          width: TEXT_FIELD_HEIGHT,
+          height: textFieldHeight,
+          width: textFieldHeight,
           decoration: const BoxDecoration(
               color: Colors.white,
               borderRadius:
-                  BorderRadius.all(Radius.circular(TEXT_FIELD_HEIGHT / 2)),
+                  BorderRadius.all(Radius.circular(textFieldHeight / 2)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black12,

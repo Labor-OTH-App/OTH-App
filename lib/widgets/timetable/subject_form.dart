@@ -50,11 +50,11 @@ class _SubjectFormState extends State<SubjectForm> {
   ].map((e) => Color(e.value)).toList();
 
   // @formatter:on
-  static const BACKGROUND_COLOR = Color.fromRGBO(189, 189, 189, 1);
-  static const TEXT_COLOR = Color.fromRGBO(115, 115, 115, 1);
-  static const BORDER_RADIUS = 8.0;
-  static const TEXT_FIELD_HEIGHT = 48.0;
-  static const FONT_SIZE_FILTER = 16.0;
+  static const backgroundColor = Color.fromRGBO(189, 189, 189, 1);
+  static const textColor = Color.fromRGBO(115, 115, 115, 1);
+  static const borderRadius = 8.0;
+  static const textFieldHeight = 48.0;
+  static const foodSizeFilter = 16.0;
   final List<Color> _usedColors = [];
   Color _selectedColor;
   bool _error = false;
@@ -151,17 +151,17 @@ class _SubjectFormState extends State<SubjectForm> {
       border: InputBorder.none,
       hintStyle: TextStyle(
           color: hintText == _loc.timetable_subject_form_informations
-              ? TEXT_COLOR
+              ? textColor
               : _error
                   ? Colors.red.shade700
-                  : TEXT_COLOR),
+                  : textColor),
     );
   }
 
   BoxDecoration _getBoxDecoration() {
     return const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(BORDER_RADIUS)));
+        borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
   }
 
   void _selectColor(Color color) {
@@ -227,8 +227,8 @@ class _SubjectFormState extends State<SubjectForm> {
       padding: const EdgeInsets.only(right: 16.0),
       child: Container(
         decoration: const BoxDecoration(
-            color: BACKGROUND_COLOR,
-            borderRadius: BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+            color: backgroundColor,
+            borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black12,
@@ -253,7 +253,7 @@ class _SubjectFormState extends State<SubjectForm> {
             child: Text(
               _loc.timetable_subject_form_general_infos,
               style: const TextStyle(
-                  fontSize: FONT_SIZE_FILTER, fontWeight: FontWeight.w500),
+                  fontSize: foodSizeFilter, fontWeight: FontWeight.w500),
             ),
           ),
           Padding(
@@ -285,7 +285,7 @@ class _SubjectFormState extends State<SubjectForm> {
   Widget _getNameField() {
     return Container(
       width: MediaQuery.of(context).size.width - 132,
-      height: TEXT_FIELD_HEIGHT,
+      height: textFieldHeight,
       decoration: _getBoxDecoration(),
       child: BlocBuilder<LectureBloc, LectureState>(
           bloc: BlocProvider.of<LectureBloc>(context),
@@ -353,7 +353,7 @@ class _SubjectFormState extends State<SubjectForm> {
       child: Text(
         _loc.timetable_subject_form_no_recommendations,
         style: TextStyle(
-            color: Theme.of(context).disabledColor, fontSize: FONT_SIZE_FILTER),
+            color: Theme.of(context).disabledColor, fontSize: foodSizeFilter),
       ),
     );
   }
@@ -361,7 +361,7 @@ class _SubjectFormState extends State<SubjectForm> {
   Widget _getShortNameField() {
     return Container(
       width: 75,
-      height: TEXT_FIELD_HEIGHT,
+      height: textFieldHeight,
       decoration: _getBoxDecoration(),
       child: TextFormField(
         decoration:
@@ -384,7 +384,7 @@ class _SubjectFormState extends State<SubjectForm> {
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
         width: MediaQuery.of(context).size.width - 132,
-        height: TEXT_FIELD_HEIGHT,
+        height: textFieldHeight,
         decoration: _getBoxDecoration(),
         child: TypeAheadFormField(
           itemBuilder: (context, suggestion) {
@@ -422,7 +422,7 @@ class _SubjectFormState extends State<SubjectForm> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
-        height: TEXT_FIELD_HEIGHT * 2,
+        height: textFieldHeight * 2,
         decoration: _getBoxDecoration(),
         child: TextFormField(
           decoration:
@@ -445,7 +445,7 @@ class _SubjectFormState extends State<SubjectForm> {
   Widget _getColorField() {
     return SizedBox(
       width: 75,
-      height: TEXT_FIELD_HEIGHT,
+      height: textFieldHeight,
       child: TextButton(
           onPressed: () {
             showDialog(
@@ -476,7 +476,7 @@ class _SubjectFormState extends State<SubjectForm> {
                       : const Color(0xff000000))),
           style: TextButton.styleFrom(
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(BORDER_RADIUS),
+              borderRadius: BorderRadius.circular(borderRadius),
             ),
             backgroundColor: _selectedColor,
           )),

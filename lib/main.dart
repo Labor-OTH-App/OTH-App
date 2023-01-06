@@ -195,16 +195,16 @@ class OthApp extends StatelessWidget {
             title: (loc?.main_title ?? '').toUpperCase(),
             showSemanticsDebugger: false,
             theme: ThemeData(
-              primaryColor: ColorsHelper.PRIMARY_COLOR,
+              primaryColor: ColorsHelper.primaryColor,
               colorScheme: ColorScheme.fromSwatch(
-                      primarySwatch: ColorsHelper.PRIMARY_SWATCH)
-                  .copyWith(secondary: ColorsHelper.SECONDARY_COLOR),
+                      primarySwatch: ColorsHelper.primarySwatch)
+                  .copyWith(secondary: ColorsHelper.secondaryColor),
               buttonTheme: ButtonThemeData(
                 buttonColor: Theme.of(context).colorScheme.secondary,
                 textTheme: ButtonTextTheme.primary,
               ),
-              canvasColor: ColorsHelper.CANVAS_COLOR,
-              focusColor: ColorsHelper.FOCUS_COLOR,
+              canvasColor: ColorsHelper.canvasColor,
+              focusColor: ColorsHelper.focusColor,
               fontFamily: 'ABeeZee',
             ),
             localizationsDelegates: AppLocalizations.localizationsDelegates,

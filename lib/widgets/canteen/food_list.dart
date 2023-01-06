@@ -193,8 +193,8 @@ class _FoodListState extends State<FoodList> {
   Widget _giveImage(Food food) {
     return food.url != null
         ? Image.network('https://${food.url}')
-        : FoodBackupPictures.containsKey(food.name)
-            ? Image(image: AssetImage(FoodBackupPictures[food.name]))
+        : foodBackupPictures.containsKey(food.name)
+            ? Image(image: AssetImage(foodBackupPictures[food.name]))
             : const Image(
                 image: AssetImage(
                     'assets/icons/mensa_extra/No_image_available.png'));

@@ -16,7 +16,7 @@ class EditOccurrenceDateDialog extends StatefulWidget {
 }
 
 class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
-  static const BUTTON_HEIGHT = 48.0;
+  static const buttonHeight = 48.0;
 
   AppLocalizations _loc;
   DateTime _newStartDate;
@@ -211,7 +211,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
         children: [
           Expanded(
             child: Container(
-              height: BUTTON_HEIGHT,
+              height: buttonHeight,
               decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(8.0)),
                   color: Theme.of(context).primaryColor),

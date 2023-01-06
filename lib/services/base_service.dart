@@ -5,7 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:dio_http2_adapter/dio_http2_adapter.dart';
 import 'package:oth_app/helpers/api_config_helper.dart';
 
-enum ResponseError { Other, Timeout }
+enum ResponseError { other, timeout }
 
 class BaseService {
   factory BaseService() => _singleton;
@@ -45,7 +45,7 @@ class BaseService {
     } catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);
       if (error is ResponseError) {
-        if (error == ResponseError.Timeout) {
+        if (error == ResponseError.timeout) {
           if (requestCount > 0) {
             await Future.delayed(const Duration(milliseconds: 50));
             return get(path, query: query, requestCount: --requestCount);
@@ -63,7 +63,7 @@ class BaseService {
     } catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);
       if (error is ResponseError) {
-        if (error == ResponseError.Timeout) {
+        if (error == ResponseError.timeout) {
           if (requestCount > 0) {
             await Future.delayed(const Duration(milliseconds: 50));
             return post(path, data, requestCount: --requestCount);
@@ -81,11 +81,11 @@ class BaseService {
       } else if (error.type == DioErrorType.connectTimeout ||
           error.type == DioErrorType.sendTimeout ||
           error.type == DioErrorType.receiveTimeout) {
-        return ResponseError.Timeout;
+        return ResponseError.timeout;
       } else if (error.type == DioErrorType.other) {
         if (error.error is SocketException) {
           if (error.error.osError.errorCode == 7) {
-            return ResponseError.Timeout;
+            return ResponseError.timeout;
           }
         }
       }
@@ -93,7 +93,8 @@ class BaseService {
     return error;
   }
 
-  Future<Response> postUrlEncoded(String path, String data, {int requestCount = 0}) async {
+  Future<Response> postUrlEncoded(String path, String data,
+      {int requestCount = 0}) async {
     try {
       var dio = Dio(BaseOptions(
         baseUrl: path,
@@ -108,26 +109,23 @@ class BaseService {
         '/post',
         data: Stream.fromIterable([postData]),
         // Send data with "application/x-www-form-urlencoded" format
-        options: Options(
-            headers: {
-              // Set content-length
-              HttpHeaders.contentLengthHeader: postData.length,
-            },
-            contentType: Headers.formUrlEncodedContentType
-        ),
+        options: Options(headers: {
+          // Set content-length
+          HttpHeaders.contentLengthHeader: postData.length,
+        }, contentType: Headers.formUrlEncodedContentType),
       );
       return response;
     } catch (error, stacktrace) {
-        final parsedError = _parseError(error, stacktrace);
-        if (error is ResponseError) {
-          if (error == ResponseError.Timeout) {
-            if (requestCount > 0) {
-              await Future.delayed(const Duration(milliseconds: 50));
-              return postUrlEncoded(path, data, requestCount: --requestCount);
-            }
+      final parsedError = _parseError(error, stacktrace);
+      if (error is ResponseError) {
+        if (error == ResponseError.timeout) {
+          if (requestCount > 0) {
+            await Future.delayed(const Duration(milliseconds: 50));
+            return postUrlEncoded(path, data, requestCount: --requestCount);
           }
         }
-        return Future.error(parsedError);
+      }
+      return Future.error(parsedError);
     }
   }
 }

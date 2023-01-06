@@ -39,12 +39,12 @@ enum Feature {
   busplans,
   calendar,
   canteen,
-  job_market,
-  news_feed,
+  jobMarket,
+  newsFeed,
   roomfinder,
   timetable,
-  useful_links,
-  ur_walking
+  usefulLinks,
+  urWalking
 }
 
 class _RearrangeableFeaturePageviewState
@@ -56,18 +56,18 @@ class _RearrangeableFeaturePageviewState
   HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
   PageController controller = PageController(initialPage: 0);
 
-  static const FEATURE_ROWS_PER_PAGE = 3;
+  static const featureRowsPerPage = 3;
 
-  static const FEATURES_PER_ROW = 2;
+  static const featuresPerRow = 2;
 
   // The threshold percentage value at which a right screen switch will be initialized if a feature button is dragged to the edge of the screen
-  static const RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.05;
+  static const rightScreenSwitchRationThreshold = 0.05;
 
   // The threshold percentage value at which a left screen switch will be initialized if a feature button is dragged to the edge of the screen
-  static const LEFT_SCREEN_SWITCH_RATIO_THRESHOLD = 0.05;
+  static const leftScreenSwitchRatioThreshold = 0.05;
 
   // false; direct swap without animation; true: swap of every element in between with animation
-  static const SWAP_ANIMATION = false;
+  static const swapAnimation = false;
 
   final HashMap<Feature, AnimationController> _shakeAnimationControllersMap =
       HashMap();
@@ -76,7 +76,7 @@ class _RearrangeableFeaturePageviewState
   bool _allShaking = false;
 
   // in ms
-  static const SHAKE_ANIMATION_OFFSET = 10;
+  static const shakeAnimationOffset = 10;
 
   // [0]: x-axis [1]: y-axis and x-axis
   final HashMap<Feature, List<AnimationController>>
@@ -285,13 +285,12 @@ class _RearrangeableFeaturePageviewState
     }
     // Check if a switch to the next page is necessary or else if a switch to the previous page is necessary
     if (controller.page < _getTotalPageAmount() - 1 &&
-        maxScreenWidthOffsetRatio >=
-            1.0 - RIGHT_SCREEN_SWITCH_RATIO_THRESHOLD) {
+        maxScreenWidthOffsetRatio >= 1.0 - rightScreenSwitchRationThreshold) {
       controller.animateToPage(controller.page.toInt() + 1,
           curve: Curves.fastLinearToSlowEaseIn,
           duration: const Duration(milliseconds: 600));
     } else if (controller.page > 0 &&
-        maxScreenWidthOffsetRatio <= LEFT_SCREEN_SWITCH_RATIO_THRESHOLD) {
+        maxScreenWidthOffsetRatio <= leftScreenSwitchRatioThreshold) {
       controller.animateToPage(controller.page.toInt() - 1,
           curve: Curves.fastLinearToSlowEaseIn,
           duration: const Duration(milliseconds: 600));
@@ -366,8 +365,7 @@ class _RearrangeableFeaturePageviewState
     // start every shaking widget with a little delay
     for (Feature feature in _shakeAnimationControllersMap.keys) {
       _shakeAnimationControllersMap[feature].repeat();
-      await Future.delayed(
-          const Duration(milliseconds: SHAKE_ANIMATION_OFFSET));
+      await Future.delayed(const Duration(milliseconds: shakeAnimationOffset));
     }
     // true when all futures are awaited -> every widget shaking
     _allShaking = true;
@@ -479,7 +477,7 @@ class _RearrangeableFeaturePageviewState
             }, onWillAccept: (data) {
               return true;
             }, onAccept: (data) {
-              _reorderFeatureList(data, feature, SWAP_ANIMATION);
+              _reorderFeatureList(data, feature, swapAnimation);
             })));
     return draggableFeatureButton;
   }
@@ -505,7 +503,7 @@ class _RearrangeableFeaturePageviewState
             }, onWillAccept: (data) {
               return true;
             }, onAccept: (data) {
-              _reorderFeatureList(data, feature, SWAP_ANIMATION);
+              _reorderFeatureList(data, feature, swapAnimation);
             })));
     return draggableFeatureButton;
   }
@@ -523,12 +521,12 @@ class _RearrangeableFeaturePageviewState
   HashMap<Feature, Widget> _buildNavButtons() {
     HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
     featureButtonMap.putIfAbsent(
-        Feature.news_feed,
+        Feature.newsFeed,
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/news.png',
               _loc.reorderable_feature_nav_news.toUpperCase(),
               () => Navigator.pushNamed(context, RssFeedScreen.routeName),
-              Feature.news_feed,
+              Feature.newsFeed,
             ));
     featureButtonMap.putIfAbsent(
         Feature.timetable,
@@ -566,12 +564,12 @@ class _RearrangeableFeaturePageviewState
               Feature.canteen,
             ));
     featureButtonMap.putIfAbsent(
-        Feature.job_market,
+        Feature.jobMarket,
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/work_briefcase.png',
               _loc.reorderable_feature_nav_job_market.toUpperCase(),
               () => Navigator.pushNamed(context, JobMarketScreen.routeName),
-              Feature.job_market,
+              Feature.jobMarket,
             ));
     featureButtonMap.putIfAbsent(
         Feature.busplans,
@@ -582,14 +580,14 @@ class _RearrangeableFeaturePageviewState
                 context, BusConnectionOverviewScreen.routeName),
             Feature.busplans));
     featureButtonMap.putIfAbsent(
-        Feature.useful_links,
+        Feature.usefulLinks,
         () => _buildDraggableFeatureNavButton(
             'assets/icons/nav_menu/link.png',
             _loc.reorderable_feature_nav_useful_links.toUpperCase(),
             () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
-            Feature.useful_links));
+            Feature.usefulLinks));
     featureButtonMap.putIfAbsent(
-        Feature.ur_walking,
+        Feature.urWalking,
         () => _buildDraggableFeatureNavButton(
             'assets/icons/nav_menu/walking.png',
             _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
@@ -599,10 +597,10 @@ class _RearrangeableFeaturePageviewState
                   arguments: WebViewScreenArguments(
                     title: _loc.reorderable_feature_nav_campus_navigation
                         .toUpperCase(),
-                    url: APIConfig.UR_WALKING_URL,
+                    url: APIConfig.urWalkingUrl,
                   ),
                 ),
-            Feature.ur_walking));
+            Feature.urWalking));
     return featureButtonMap;
   }
 
@@ -653,11 +651,11 @@ class _RearrangeableFeaturePageviewState
 
   List<Widget> _buildFeatureRows() {
     List<Widget> rows = [];
-    for (var i = 0; i < navButtonList.length; i = i + FEATURES_PER_ROW) {
+    for (var i = 0; i < navButtonList.length; i = i + featuresPerRow) {
       List<Widget> features = [];
       features.add(navButtonList.elementAt(i));
       // Fill up the rest of the row until it is either full or no features are remaining
-      for (var j = 0; j < FEATURES_PER_ROW - 1; j++) {
+      for (var j = 0; j < featuresPerRow - 1; j++) {
         // Check if there is a remaining element for this row
         if (i + 1 + j <= (navButtonList.length - 1)) {
           features.add(navButtonList.elementAt(i + 1 + j));
@@ -671,22 +669,22 @@ class _RearrangeableFeaturePageviewState
   }
 
   int _getTotalPageAmount() {
-    return (navButtonList.length / (FEATURE_ROWS_PER_PAGE * FEATURES_PER_ROW))
+    return (navButtonList.length / (featureRowsPerPage * featuresPerRow))
         .ceil();
   }
 
   int _getIndexOfLastRowOfPage(int currentIndex, int remaingFeatureAmount) {
     int rowsNeededForRemainingFeatures =
-        (remaingFeatureAmount / FEATURES_PER_ROW).ceil();
+        (remaingFeatureAmount / featuresPerRow).ceil();
     // Do all remaining rows fit on the current page?
-    if (rowsNeededForRemainingFeatures <= FEATURE_ROWS_PER_PAGE) {
+    if (rowsNeededForRemainingFeatures <= featureRowsPerPage) {
       // If so, the index of the last row of the page is the index for the last feature of the page divided by the features per row
       int indexOfLastFeatureOfPage = navButtonList.length - 1;
-      return (indexOfLastFeatureOfPage / FEATURES_PER_ROW).floor();
+      return (indexOfLastFeatureOfPage / featuresPerRow).floor();
     } else {
       // Otherwise, the index of the last row of the page depends on the current page number
       // and amount of rows per page
-      return ((currentIndex + 1) * FEATURE_ROWS_PER_PAGE) - 1;
+      return ((currentIndex + 1) * featureRowsPerPage) - 1;
     }
   }
 
@@ -698,7 +696,7 @@ class _RearrangeableFeaturePageviewState
     List<Widget> featureRows = _buildFeatureRows();
     List<Widget> columns = [];
 
-    int featuresPerPage = FEATURE_ROWS_PER_PAGE * FEATURES_PER_ROW;
+    int featuresPerPage = featureRowsPerPage * featuresPerRow;
 
     for (int i = 0; i < totalPageAmount; i++) {
       List<Widget> rowsToAdd = [];
@@ -718,7 +716,7 @@ class _RearrangeableFeaturePageviewState
       int indexOfLastRowOfPage =
           _getIndexOfLastRowOfPage(i, remainingFeatureAmount);
       rowsToAdd.addAll(featureRows.getRange(
-          i * FEATURE_ROWS_PER_PAGE, indexOfLastRowOfPage + 1));
+          i * featureRowsPerPage, indexOfLastRowOfPage + 1));
       columns.add(Column(
         children: <Widget>[
           const Padding(padding: EdgeInsets.only(top: 10)),

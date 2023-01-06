@@ -10,14 +10,13 @@ import 'package:oth_app/services/base_service.dart';
 class JobMarketService {
   final BaseService _baseService = BaseService();
 
-  final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
+  final apiUrl = APIConfig.prodApiUrl + APIConfig.apiVersionPath;
 
   final dateFormat = DateFormat('yyyy-MM-dd');
 
   Future<JobFilterOptions> getJobMarketInformation() async {
     try {
-      final response =
-          await _baseService.get(apiUrl + APIConfig.JOB_MARKET_INFO);
+      final response = await _baseService.get(apiUrl + APIConfig.jobMarketInfo);
 
       JobFilterOptions filter;
 
@@ -56,7 +55,7 @@ class JobMarketService {
       if (since != null) payload['since'] = dateFormat.format(since);
 
       final response = await _baseService.post(
-          apiUrl + APIConfig.JOB_MARKET_LIST_JOBS, payload);
+          apiUrl + APIConfig.jobMarketListJobs, payload);
 
       List rawJobs = List.from(response.data);
 
@@ -73,7 +72,7 @@ class JobMarketService {
   Future<JobItemDetails> getJobById(int jobId) async {
     try {
       final response = await _baseService
-          .get(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS + '/$jobId');
+          .get(apiUrl + APIConfig.jobMarketListJobs + '/$jobId');
 
       return JobItemDetails.fromJson(response.data);
     } catch (error, stacktrace) {
@@ -87,7 +86,7 @@ class JobMarketService {
       var queryParameters = {'since': dateFormat.format(since)};
 
       final response = await _baseService
-          .get(apiUrl + APIConfig.JOB_MARKET_NEW_JOBS, query: queryParameters);
+          .get(apiUrl + APIConfig.jobMarketNewJobs, query: queryParameters);
 
       return response.data;
     } catch (error, stacktrace) {

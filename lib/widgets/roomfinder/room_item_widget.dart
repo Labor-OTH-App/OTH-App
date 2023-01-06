@@ -23,7 +23,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   List<String> eqItems = List<String>.empty(growable: true);
   MediaQueryData queryData;
 
-  static const FONT_SIZE_FILTER = 16.0;
+  static const foodSizeFilter = 16.0;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +53,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           child: Text(
                             '${_loc.room_item_type}:',
                             style: const TextStyle(
-                              fontSize: FONT_SIZE_FILTER,
+                              fontSize: foodSizeFilter,
                               color: Colors.black87,
                             ),
                           ),
@@ -61,7 +61,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                         Text(
                           widget.room.type,
                           style: const TextStyle(
-                            fontSize: FONT_SIZE_FILTER,
+                            fontSize: foodSizeFilter,
                             color: Colors.black87,
                           ),
                         )
@@ -75,7 +75,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           child: Text(
                             '${_loc.room_item_equipment}:',
                             style: const TextStyle(
-                              fontSize: FONT_SIZE_FILTER,
+                              fontSize: foodSizeFilter,
                               color: Colors.black87,
                             ),
                           ),
@@ -85,7 +85,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           child: Text(
                             _eqItems(),
                             style: const TextStyle(
-                              fontSize: FONT_SIZE_FILTER,
+                              fontSize: foodSizeFilter,
                               color: Colors.black87,
                             ),
                           ),

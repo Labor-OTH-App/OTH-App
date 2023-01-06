@@ -5,7 +5,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class DeleteOccurrenceDialog extends StatelessWidget {
   final Subject subject;
 
-  static const BUTTON_HEIGHT = 48.0;
+  static const buttonHeight = 48.0;
 
   const DeleteOccurrenceDialog({Key key, this.subject}) : super(key: key);
 
@@ -60,7 +60,7 @@ class DeleteOccurrenceDialog extends StatelessWidget {
         children: [
           Expanded(
             child: Container(
-              height: BUTTON_HEIGHT,
+              height: buttonHeight,
               decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(8.0)),
                   color: Theme.of(context).primaryColor),

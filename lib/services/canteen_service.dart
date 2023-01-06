@@ -18,7 +18,7 @@ class CanteenService {
       var dateString = _dateFormat.format(date);
 
       final response = await _baseService
-          .get(APIConfig.OPEN_MENSA_API + '/$canteenId/days/$dateString/meals');
+          .get(APIConfig.openMensaApi + '/$canteenId/days/$dateString/meals');
       final rawFood = List.from(response.data);
 
       List<Food> foodItems =
@@ -27,7 +27,7 @@ class CanteenService {
       final String postData =
           '_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_';
       final semiStructuredData = await _baseService.postUrlEncoded(
-          APIConfig.OPEN_MENSA_MEAL_PLANS_API, postData);
+          APIConfig.openMensaMealPlansApi, postData);
       sortFoodInfo(semiStructuredData, foodItems);
 
       return foodItems;

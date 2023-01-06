@@ -14,7 +14,7 @@ class TimeSelectionDialog extends StatefulWidget {
 }
 
 class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
-  static const START_TIMES = [
+  static const startTimes = [
     '08:15',
     '10:00',
     '11:45',
@@ -24,7 +24,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
     '17:15',
     '19:00'
   ];
-  static const END_TIMES = [
+  static const endTimes = [
     '09:45',
     '11:30',
     '13:15',
@@ -44,8 +44,8 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
     super.initState();
     _startTime = widget.startTime;
     _selectedValue = _startTime
-        ? START_TIMES.indexOf(widget.selectedTime)
-        : END_TIMES.indexOf(widget.selectedTime);
+        ? startTimes.indexOf(widget.selectedTime)
+        : endTimes.indexOf(widget.selectedTime);
     if (_selectedValue == -1) _selectedValue = 7;
   }
 
@@ -70,14 +70,14 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
         child: ListView.builder(
           shrinkWrap: true,
           primary: true,
-          itemCount: START_TIMES.length + 1,
+          itemCount: startTimes.length + 1,
           itemBuilder: (context, index) {
-            if (index != START_TIMES.length) {
+            if (index != startTimes.length) {
               return RadioListTile(
                 activeColor: Theme.of(context).primaryColor,
                 groupValue: _selectedValue,
                 value: index,
-                title: Text(_startTime ? START_TIMES[index] : END_TIMES[index]),
+                title: Text(_startTime ? startTimes[index] : endTimes[index]),
                 onChanged: (newVal) {
                   setState(() {
                     _selectedValue = newVal;
@@ -127,8 +127,8 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
           onPressed: () {
             if (_selectedValue != 8) {
               _selectedTime = _startTime
-                  ? _getDateTimeFromString(START_TIMES[_selectedValue])
-                  : _getDateTimeFromString(END_TIMES[_selectedValue]);
+                  ? _getDateTimeFromString(startTimes[_selectedValue])
+                  : _getDateTimeFromString(endTimes[_selectedValue]);
             }
             Navigator.of(context).pop(_selectedTime);
           },

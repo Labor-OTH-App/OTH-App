@@ -4,13 +4,13 @@ import 'package:oth_app/models/university_room/university_room.dart';
 import 'package:sembast/sembast.dart';
 
 class RoomStore {
-  static const NAME = 'room_store';
+  static const name = 'room_store';
 
   static final instance = RoomStore._();
 
   RoomStore._();
 
-  final _roomStore = intMapStoreFactory.store(NAME);
+  final _roomStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
 

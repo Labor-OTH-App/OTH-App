@@ -209,7 +209,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                               arguments: WebViewScreenArguments(
                                 title:
                                     _loc.election_information_university_choose,
-                                url: APIConfig.ELECTION_GENERAL_INFO_URL,
+                                url: APIConfig.electionGeneralInfoUrl,
                               ),
                             )),
                     _buildForwardingButton(
@@ -224,7 +224,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         arguments: PdfScreenArguments(
                             title:
                                 _loc.election_student_commitment.toUpperCase(),
-                            pdfUrl: APIConfig.ELECTION_ORGANISATION_INFO_URL,
+                            pdfUrl: APIConfig.electionOrganisationInfoUrl,
                             errorMessage: _loc.election_error.toUpperCase()),
                       ),
                     ),

@@ -4,13 +4,13 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:sembast/sembast.dart';
 
 class NewsFeedStore {
-  static const NAME = 'news_feed_store';
+  static const name = 'news_feed_store';
 
   static final instance = NewsFeedStore._();
 
   NewsFeedStore._();
 
-  final _feedStore = intMapStoreFactory.store(NAME);
+  final _feedStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
 

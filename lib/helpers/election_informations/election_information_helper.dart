@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-
 import 'package:http/http.dart' as http;
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
@@ -12,9 +11,9 @@ class ElectionInformationHelper {
 
   static Future<String> getTextFor(String electionUnit) async {
     try {
-      const apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
+      const apiUrl = APIConfig.prodApiUrl + APIConfig.apiVersionPath;
       final response = await http.Client().get(
-          Uri.parse(apiUrl + APIConfig.ELECTION_INFO_API),
+          Uri.parse(apiUrl + APIConfig.electionInfoApi),
           headers: <String, String>{'Content-Type': 'application/json'});
       //body: json.encode(payload));
       if (response.statusCode == 200) {
@@ -47,5 +46,4 @@ class ElectionInformationHelper {
   static bool isElectionInTime(ElectionInfo electionInfo, DateTime date) =>
       electionInfo.startShowElectionInfo.isBefore(date) &&
       electionInfo.endShowElectionInfo.isAfter(date);
-
 }

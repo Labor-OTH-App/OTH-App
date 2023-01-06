@@ -41,9 +41,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   static const int openingHour = 8;
   static const int closingHour = 20;
-  static const FONT_SIZE_FILTER = 16.0;
-  static const FIELD_HEIGHT_FILTER = 48.0;
-  static const CUSTOM_GREY_FILTERTEXT = Color.fromRGBO(115, 115, 115, 1);
+  static const foodSizeFilter = 16.0;
+  static const fieldHeightFilter = 48.0;
+  static const customGreyFiltertext = Color.fromRGBO(115, 115, 115, 1);
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +105,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         },
         child: Container(
             width: queryData.size.width * 0.41,
-            height: FIELD_HEIGHT_FILTER,
+            height: fieldHeightFilter,
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(8)),
             child: Row(
@@ -129,8 +129,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                           )
                         : Text(_loc.freerooms_filter_type,
                             style: const TextStyle(
-                                color: CUSTOM_GREY_FILTERTEXT,
-                                fontSize: FONT_SIZE_FILTER),
+                                color: customGreyFiltertext,
+                                fontSize: foodSizeFilter),
                             textAlign: TextAlign.left),
                   ),
                 ),
@@ -154,7 +154,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         },
         child: Container(
             width: queryData.size.width * 0.415,
-            height: FIELD_HEIGHT_FILTER,
+            height: fieldHeightFilter,
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(8)),
             child: Row(
@@ -177,8 +177,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                         : Text(
                             _loc.freerooms_filter_equipment,
                             style: const TextStyle(
-                                color: CUSTOM_GREY_FILTERTEXT,
-                                fontSize: FONT_SIZE_FILTER),
+                                color: customGreyFiltertext,
+                                fontSize: foodSizeFilter),
                             textAlign: TextAlign.left,
                           ),
                   ),
@@ -299,7 +299,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         onTap: () => _selectDate(context),
         child: Container(
             width: queryData.size.width * 0.41,
-            height: FIELD_HEIGHT_FILTER,
+            height: fieldHeightFilter,
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(8)),
             child: Row(
@@ -316,7 +316,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                           textAlign: TextAlign.left)
                       : Text(_loc.freerooms_filter_day,
                           style: const TextStyle(
-                            color: CUSTOM_GREY_FILTERTEXT,
+                            color: customGreyFiltertext,
                             fontSize: 16,
                           ),
                           textAlign: TextAlign.left),
@@ -333,7 +333,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   Widget _timePicker() {
     return SizedBox(
       width: queryData.size.width * 0.415,
-      height: FIELD_HEIGHT_FILTER,
+      height: fieldHeightFilter,
       child: Row(
         mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -342,7 +342,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             onTap: () => _selectStartTime(context),
             child: Container(
                 width: queryData.size.width * 0.2,
-                height: FIELD_HEIGHT_FILTER,
+                height: fieldHeightFilter,
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8)),
@@ -355,8 +355,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                           textAlign: TextAlign.left)
                       : Text(_loc.freerooms_filter_begin,
                           style: const TextStyle(
-                            color: CUSTOM_GREY_FILTERTEXT,
-                            fontSize: FONT_SIZE_FILTER,
+                            color: customGreyFiltertext,
+                            fontSize: foodSizeFilter,
                           ),
                           textAlign: TextAlign.left),
                 )),
@@ -365,7 +365,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
             onTap: () => _selectEndTime(context),
             child: Container(
                 width: queryData.size.width * 0.2,
-                height: FIELD_HEIGHT_FILTER,
+                height: fieldHeightFilter,
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8)),
@@ -378,8 +378,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                           textAlign: TextAlign.left)
                       : Text(_loc.freerooms_filter_end,
                           style: const TextStyle(
-                            color: CUSTOM_GREY_FILTERTEXT,
-                            fontSize: FONT_SIZE_FILTER,
+                            color: customGreyFiltertext,
+                            fontSize: foodSizeFilter,
                           ),
                           textAlign: TextAlign.left),
                 )),
@@ -395,7 +395,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       onTap: () => onTap(),
       child: Container(
         width: queryData.size.width * 0.30,
-        height: FIELD_HEIGHT_FILTER,
+        height: fieldHeightFilter,
         decoration: BoxDecoration(
             color: Colors.black, borderRadius: BorderRadius.circular(8)),
         child: Row(
@@ -422,8 +422,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return GestureDetector(
       onTap: () => _resetFilter(),
       child: Container(
-        width: FIELD_HEIGHT_FILTER,
-        height: FIELD_HEIGHT_FILTER,
+        width: fieldHeightFilter,
+        height: fieldHeightFilter,
         decoration:
             const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
         child: Icon(

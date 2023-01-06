@@ -25,7 +25,7 @@ class JobItemWidget extends StatefulWidget {
   _JobItemWidgetState createState() => _JobItemWidgetState();
 }
 
-enum ConfirmAction { CANCEL, ACCEPT }
+enum ConfirmAction { cancel, accept }
 
 class _JobItemWidgetState extends State<JobItemWidget> {
   AppLocalizations _loc;
@@ -111,7 +111,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                           await _asyncConfirmDialog(context);
 
                                       setState(() {
-                                        if (action == ConfirmAction.ACCEPT) {
+                                        if (action == ConfirmAction.accept) {
                                           setState(() => _isFavourite = false);
                                           BlocProvider.of<JobMarketBloc>(
                                                   context)
@@ -217,13 +217,13 @@ class _JobItemWidgetState extends State<JobItemWidget> {
             TextButton(
               child: Text(_loc.job_market_item_alert_cancel),
               onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.CANCEL);
+                Navigator.of(context).pop(ConfirmAction.cancel);
               },
             ),
             TextButton(
               child: Text(_loc.job_market_item_alert_okay),
               onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.ACCEPT);
+                Navigator.of(context).pop(ConfirmAction.accept);
               },
             )
           ],

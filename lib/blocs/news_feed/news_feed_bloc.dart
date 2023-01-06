@@ -16,7 +16,7 @@ import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
-  static const int _FILTER_MONTHS_FUTURE = 3;
+  static const int _fliterMonthsFuture = 3;
 
   FacultyRepository _facultyRepository;
   FacultyStore _facultyStore;
@@ -134,7 +134,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       if (f.name != 'Alumni') {
         if (f.selectedInFeed) {
           feedItems.addAll(await RssFeedHelpers()
-              .getFeed(RssFeedHelpers.STUDIUM_URL, Colors.black));
+              .getFeed(RssFeedHelpers.studiumUrl, Colors.black));
           break;
         }
       }
@@ -173,11 +173,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     return additionalFeeds;
   }
 
-  /// Filters out all feedItems after the _FILTER_MONTHS_FUTURE range
+  /// Filters out all feedItems after the _fliterMonthsFuture range
   List<FeedItem> _filterFeedItemsByDate(List<FeedItem> feedItems) {
     var currentDate = DateTime.now();
     var maxFilterDate =
-        DateTime(currentDate.year, currentDate.month + _FILTER_MONTHS_FUTURE);
+        DateTime(currentDate.year, currentDate.month + _fliterMonthsFuture);
     var filteredFeedItems = feedItems
         .where((feedItem) => feedItem.date.isBefore(maxFilterDate))
         .toList();

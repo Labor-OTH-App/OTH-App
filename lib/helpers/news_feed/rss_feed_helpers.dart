@@ -7,15 +7,15 @@ import 'package:flutter/material.dart';
 import 'package:xml/xml.dart';
 
 class RssFeedHelpers {
-  static const String RZ_URL =
+  static const String rzUrl =
       'https://www.oth-regensburg.de/rechenzentrum/mitteilungen/rss.xml';
-  static const String BIB_URL =
+  static const String bibUrl =
       'https://www.oth-regensburg.de/hochschule/einrichtungen/hochschulbibliothek/rss-feed-nur-oth-app/rss.xml';
-  static const String PRESSE_URL =
+  static const String presseUrl =
       'https://www.oth-regensburg.de/presse/rss-feed-nur-oth-app/rss.xml';
-  static const String STUDIUM_URL =
+  static const String studiumUrl =
       'https://www.oth-regensburg.de/studentenverwaltung/rss-feed-nur-oth-app/rss.xml';
-  static const String GUT_URL =
+  static const String gutUrl =
       'https://www.oth-regensburg.de/hochschule/organisation/verwaltung/abteilung-gebaeude-und-technik/rss-feed-nur-oth-app/rss.xml';
 
   List<String> months = [
@@ -35,10 +35,10 @@ class RssFeedHelpers {
 
   List<Feed> getAdditionalFeeds() {
     List<Feed> feeds = [];
-    feeds.add(Feed(rssUrl: RZ_URL, alias: 'Rechenzentrum'));
-    feeds.add(Feed(rssUrl: BIB_URL, alias: 'Bibliothek'));
-    feeds.add(Feed(rssUrl: PRESSE_URL, alias: 'Presse'));
-    feeds.add(Feed(rssUrl: GUT_URL, alias: 'Gebäude und Technik'));
+    feeds.add(Feed(rssUrl: rzUrl, alias: 'Rechenzentrum'));
+    feeds.add(Feed(rssUrl: bibUrl, alias: 'Bibliothek'));
+    feeds.add(Feed(rssUrl: presseUrl, alias: 'Presse'));
+    feeds.add(Feed(rssUrl: gutUrl, alias: 'Gebäude und Technik'));
     return feeds;
   }
 

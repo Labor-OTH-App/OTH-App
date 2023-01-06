@@ -279,7 +279,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   )
                 ]);
           } else {
-
             return GestureDetector(
                 onTap: () {
                   Navigator.of(context, rootNavigator: true).pop();
@@ -288,12 +287,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
                   minScale: PhotoViewComputedScale.contained,
                   maxScale: 5.0,
-                )
-            );
-
+                ));
           }
-        }
-        );
+        });
   }
 
   Widget _buildSendButton({@required String text, @required Function onTap}) {
@@ -471,9 +467,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         payload['images'] = imgArray;
       }
 
-      const apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
+      const apiUrl = APIConfig.stgApiUrl + APIConfig.apiVersionPath;
       final response =
-          await http.Client().post(Uri.parse(apiUrl + APIConfig.FEEDBACK_PATH),
+          await http.Client().post(Uri.parse(apiUrl + APIConfig.feedbackPath),
               headers: <String, String>{
                 'Content-Type': 'application/json',
               },

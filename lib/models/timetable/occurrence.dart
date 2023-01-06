@@ -28,7 +28,7 @@ class Occurrence {
     room = data['room'];
     startTime = DateTime.parse(data['startTime']);
     endTime = DateTime.parse(data['endTime']);
-    repetition = enumDecode(RepetitionEnumMap, data['repetition']);
+    repetition = enumDecode(repetitionEnumMap, data['repetition']);
     timetableOccurrences = data['timetableOccurrences']
         .map<TimetableOccurrence>(
             (event) => TimetableOccurrence.fromJson(event))
@@ -43,7 +43,7 @@ class Occurrence {
         'room': room,
         'startTime': startTime.toIso8601String(),
         'endTime': endTime.toIso8601String(),
-        'repetition': RepetitionEnumMap[repetition],
+        'repetition': repetitionEnumMap[repetition],
         'timetableOccurrences':
             timetableOccurrences.map((e) => e.toMap()).toList(),
         'isDeleted': isDeleted,
@@ -73,7 +73,7 @@ class Occurrence {
 
 enum Repetition { once, weekly, twoWeekly, fourWeekly }
 
-const RepetitionEnumMap = {
+const repetitionEnumMap = {
   Repetition.once: 0,
   Repetition.weekly: 1,
   Repetition.twoWeekly: 2,

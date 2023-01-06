@@ -6,11 +6,11 @@ import 'package:sembast/sembast.dart';
 class ElectionFavoriteStore {
   static final instance = ElectionFavoriteStore._();
 
-  static const NAME = 'election_favorite_store';
+  static const name = 'election_favorite_store';
 
   ElectionFavoriteStore._();
 
-  final _favoriteCandidateStore = intMapStoreFactory.store(NAME);
+  final _favoriteCandidateStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
 

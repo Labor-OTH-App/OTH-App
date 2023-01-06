@@ -19,7 +19,7 @@ class BusConnectionService {
 
       // Dont work with _baseService, because here is coming an HTML Website back
       final response = await http.Client()
-          .get(Uri.parse(APIConfig.BUS_CONNECTION_API + '$busStartLocationId'));
+          .get(Uri.parse(APIConfig.busConnectionApi + '$busStartLocationId'));
 
       if (response.statusCode == 200) {
         // Parsing Website for Bus Connection Data (no official api available)
@@ -187,7 +187,7 @@ class BusConnectionService {
 
       // Dont work with _baseService, because here is coming an HTML Website back
       final response = await http.Client()
-          .get(Uri.parse(APIConfig.BUS_CONNECTION_LINE_API + url));
+          .get(Uri.parse(APIConfig.busConnectionLineApi + url));
 
       if (response.statusCode == 200) {
         // Parsing Website for Bus Info Data (no official api available)

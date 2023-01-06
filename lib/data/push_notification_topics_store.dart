@@ -3,11 +3,11 @@ import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 import 'package:sembast/sembast.dart';
 
 class PushNotificationTopicsStore {
-  static const NAME = 'push_notification_topics';
+  static const name = 'push_notification_topics';
 
   static final instance = PushNotificationTopicsStore._();
 
-  final _store = stringMapStoreFactory.store(NAME);
+  final _store = stringMapStoreFactory.store(name);
 
   Future<Database> get _db => AppDatabase.instance.database;
 

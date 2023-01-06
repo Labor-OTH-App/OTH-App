@@ -4,13 +4,13 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:sembast/sembast.dart';
 
 class RoomFinderStore {
-  static const NAME = 'rooms_store';
+  static const name = 'rooms_store';
 
   static final instance = RoomFinderStore._();
 
   RoomFinderStore._();
 
-  final _roomFinderStore = intMapStoreFactory.store(NAME);
+  final _roomFinderStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
 

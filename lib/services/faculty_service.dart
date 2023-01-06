@@ -7,7 +7,7 @@ class FacultyService {
 
   Future<List<Faculty>> getAllFaculties({int requestCount = 0}) async {
     try {
-      final res = await _baseService.get(APIConfig.FACULTY_PATH,
+      final res = await _baseService.get(APIConfig.facultyPath,
           requestCount: requestCount);
       final data = res.data;
 
@@ -27,7 +27,7 @@ class FacultyService {
 
   Future<Faculty> getFacultyById(String id, {int requestCount = 0}) async {
     try {
-      String path = APIConfig.FACULTY_PATH + '/' + id;
+      String path = APIConfig.facultyPath + '/' + id;
       final res = await _baseService.get(path, requestCount: requestCount);
       final data = res.data;
 

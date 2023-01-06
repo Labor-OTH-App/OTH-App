@@ -209,7 +209,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     '${_loc.calendar_event_detail_organizer_contact}: ',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  widget.event.organizer.email != Organizer.EMAIL_NULL_VALUE
+                  widget.event.organizer.email != Organizer.emailNullValue
                       ? GestureDetector(
                           child: Text(
                             widget.event.organizer.email,
