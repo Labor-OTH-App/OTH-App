@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_event.dart';
 import 'package:oth_app/data/election_favorite_store.dart';
 import 'package:oth_app/logger/logger.dart';

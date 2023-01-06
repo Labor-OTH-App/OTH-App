@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/lecture/lecture_state.dart';
 import 'package:oth_app/data/faculty_store.dart';

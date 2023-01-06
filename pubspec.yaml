@@ -31,15 +31,19 @@ dependencies:
   shared_preferences: ^0.5.6
   provider: ^4.0.2
   intl: ^0.17.0
+  html: ^0.14.0+4
+  http: ^0.13.5
   http2: ^2.0.0
   dio: ^4.0.4
   dio_http2_adapter: ^2.0.0
+  path: ^1.8.2
   path_provider: ^2.0.9
   sembast: ^2.1.2+3
   flutter_local_notifications: ^9.4.0
   rxdart: ^0.27.3
   uuid: 3.0.6
   flutter_bloc: ^4.0.0
+  collection: ^1.16.0
   equatable: ^0.5.1
   grouped_list: ^1.2.1
   xml: ^5.0.2
