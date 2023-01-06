@@ -56,8 +56,8 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       appBar: _appBarView(),
       body: RefreshIndicator(
         color: Theme.of(context).primaryColor,
-        child: _feedItemsListView(),
         onRefresh: _refresh,
+        child: _feedItemsListView(),
       ),
     );
   }
@@ -115,6 +115,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   Widget _getErrorContent() {
     return RefreshIndicator(
+      onRefresh: _refresh,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -139,7 +140,6 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
           )
         ]),
       ),
-      onRefresh: _refresh,
     );
   }
 

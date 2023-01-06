@@ -177,6 +177,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
               ),
               const SizedBox(height: 10),
               Align(
+                alignment: Alignment.bottomRight,
                 child: Padding(
                   padding: const EdgeInsets.only(right: 10.0, bottom: 4.0),
                   child: Text(
@@ -185,7 +186,6 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                     style: const TextStyle(color: Colors.black38),
                   ),
                 ),
-                alignment: Alignment.bottomRight,
               )
             ],
           ),

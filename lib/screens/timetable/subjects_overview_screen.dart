@@ -87,11 +87,11 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     return FloatingActionButton(
       onPressed: _addSubject,
       tooltip: _loc.timetable_subjects_overview_add_subject,
+      backgroundColor: Theme.of(context).primaryColor,
       child: const Icon(
         Icons.add,
         color: Colors.white,
       ),
-      backgroundColor: Theme.of(context).primaryColor,
     );
   }
 }

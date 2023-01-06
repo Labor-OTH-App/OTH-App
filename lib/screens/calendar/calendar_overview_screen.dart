@@ -382,6 +382,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   Widget _buildDefaultErrorState() {
     return RefreshIndicator(
+      onRefresh: _refresh,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -406,7 +407,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           )
         ]),
       ),
-      onRefresh: _refresh,
     );
   }
 
@@ -468,6 +468,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           body: Padding(
               padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
               child: RefreshIndicator(
+                onRefresh: _refresh,
                 child: Column(
                   children: <Widget>[
                     Calendar(
@@ -481,7 +482,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                     ),
                   ],
                 ),
-                onRefresh: _refresh,
               )),
         ));
   }

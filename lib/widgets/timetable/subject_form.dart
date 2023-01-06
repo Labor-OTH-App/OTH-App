@@ -468,18 +468,18 @@ class _SubjectFormState extends State<SubjectForm> {
               },
             );
           },
-          child: Text(_loc.timetable_subject_color,
-              style: TextStyle(
-                  color: _selectedColor == null ||
-                          useWhiteForeground(_selectedColor)
-                      ? const Color(0xffffffff)
-                      : const Color(0xff000000))),
           style: TextButton.styleFrom(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(borderRadius),
             ),
             backgroundColor: _selectedColor,
-          )),
+          ),
+          child: Text(_loc.timetable_subject_color,
+              style: TextStyle(
+                  color: _selectedColor == null ||
+                          useWhiteForeground(_selectedColor)
+                      ? const Color(0xffffffff)
+                      : const Color(0xff000000)))),
     );
   }
 }

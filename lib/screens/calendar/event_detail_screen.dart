@@ -736,6 +736,11 @@ class _NotificationDialogState extends State<NotificationDialog> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         TextButton(
+          onPressed: _isButtonDisabled
+              ? null
+              : _eventIsInPast
+                  ? Navigator.of(context).pop
+                  : _setNotification,
           child: Text(
             _loc.calendar_event_detail_notification_dialog_okay,
             style: TextStyle(
@@ -743,11 +748,6 @@ class _NotificationDialogState extends State<NotificationDialog> {
                     ? Colors.grey
                     : Theme.of(context).primaryColor),
           ),
-          onPressed: _isButtonDisabled
-              ? null
-              : _eventIsInPast
-                  ? Navigator.of(context).pop
-                  : _setNotification,
         )
       ],
     );

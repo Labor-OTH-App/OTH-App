@@ -32,8 +32,8 @@ class _BusConnectionOverviewScreenState
 
   // Made the BusStartSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget busStartLocationSelection = Container(
-    child: const BusStartLocationSelection(),
     margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+    child: const BusStartLocationSelection(),
   );
 
   @override
@@ -69,8 +69,8 @@ class _BusConnectionOverviewScreenState
                     Expanded(
                       child: RefreshIndicator(
                         color: Theme.of(context).primaryColor,
-                        child: _busConnectionTimetableList(),
                         onRefresh: _refresh,
+                        child: _busConnectionTimetableList(),
                       ),
                     )
                   ],
@@ -296,6 +296,7 @@ class _BusConnectionOverviewScreenState
                   child: Row(
                     children: [
                       Padding(
+                        padding: const EdgeInsets.only(left: 0),
                         child: Text(
                             ((busLine.delay > 0) ? ' +' : '') +
                                 ((busLine.delay < 0) ? ' -' : '') +
@@ -308,24 +309,23 @@ class _BusConnectionOverviewScreenState
                                     ? Colors.red
                                     : Colors.green)),
                             overflow: TextOverflow.ellipsis),
-                        padding: const EdgeInsets.only(left: 0),
                       ),
                       Flexible(
                         child: Container(
+                          padding: const EdgeInsets.only(left: 46),
                           child: const Icon(
                             Icons.arrow_right_alt,
                             color: Colors.black38,
                           ),
-                          padding: const EdgeInsets.only(left: 46),
                         ),
                       ),
                       Flexible(
                         child: Container(
+                          padding: const EdgeInsets.only(left: 0),
                           child: Text(' ${busLine.to} ',
                               style: const TextStyle(fontSize: 15),
                               overflow: TextOverflow.visible,
                               softWrap: false),
-                          padding: const EdgeInsets.only(left: 0),
                         ),
                       )
                     ],

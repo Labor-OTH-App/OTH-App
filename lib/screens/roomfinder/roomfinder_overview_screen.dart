@@ -118,6 +118,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Widget _getLoadedContent() {
     return RefreshIndicator(
       color: Theme.of(context).primaryColor,
+      onRefresh: _refresh,
       child: Column(
         children: <Widget>[
           FreeRoomsFilter(
@@ -129,7 +130,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           ),
         ],
       ),
-      onRefresh: _refresh,
     );
   }
 
@@ -149,6 +149,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   Widget _getErrorContent() {
     return RefreshIndicator(
+        onRefresh: _refresh,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -172,8 +173,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
               ),
             )
           ]),
-        ),
-        onRefresh: _refresh);
+        ));
   }
 
   Widget _freeRoomsItemsListView() {

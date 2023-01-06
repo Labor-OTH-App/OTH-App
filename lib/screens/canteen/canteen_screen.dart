@@ -28,8 +28,8 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
   // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget canteenSelection = Container(
-    child: const CanteenSelection(),
     margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+    child: const CanteenSelection(),
   );
 
   void _updateDateFrom(int index) {
@@ -59,11 +59,11 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         children: <Widget>[
           canteenSelection,
           Container(
+            margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
             child: DateSelection(
                 selectableDates: selectableDates,
                 selectedDate: selectedDate,
                 pageController: _pageController),
-            margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
           ),
           Expanded(
             child: FoodList(
@@ -117,6 +117,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
     return PopupMenuItem(
       value: ingredientName,
+      enabled: false,
       child: Row(children: <Widget>[
         Container(
           margin: const EdgeInsets.only(right: 8),
@@ -134,7 +135,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
             child: Text(ingredientName,
                 style: TextStyle(color: primaryColorOfTheme)))
       ]),
-      enabled: false,
     );
   }
 }

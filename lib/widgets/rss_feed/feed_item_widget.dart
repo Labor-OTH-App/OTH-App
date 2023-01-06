@@ -70,11 +70,22 @@ class FeedItemWidget extends StatelessWidget {
               elevation: 5,
               color: Theme.of(context).primaryColor,
               child: ClipPath(
+                clipper: ShapeBorderClipper(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
                 child: Container(
                   padding: const EdgeInsets.only(
                       top: 5.5, left: 4.0, right: 4.0, bottom: 4.0),
                   width: MediaQuery.of(context).size.width,
                   height: _feedTitleHeight,
+                  decoration: BoxDecoration(
+                      border: Border(
+                          left: BorderSide(
+                              color: (feedItem.color ??
+                                  Theme.of(context).primaryColor),
+                              width: 5))),
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
@@ -86,17 +97,6 @@ class FeedItemWidget extends StatelessWidget {
                           letterSpacing: 1.2,
                           color: Colors.white),
                     ),
-                  ),
-                  decoration: BoxDecoration(
-                      border: Border(
-                          left: BorderSide(
-                              color: (feedItem.color ??
-                                  Theme.of(context).primaryColor),
-                              width: 5))),
-                ),
-                clipper: ShapeBorderClipper(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),

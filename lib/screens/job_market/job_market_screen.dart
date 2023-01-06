@@ -103,8 +103,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
                 Expanded(
                   child: RefreshIndicator(
                     color: Theme.of(context).primaryColor,
-                    child: _jobItemsListView(),
                     onRefresh: _refresh,
+                    child: _jobItemsListView(),
                   ),
                 ),
               ],

@@ -46,6 +46,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         appBar: _appBarView(),
         body: RefreshIndicator(
             color: Theme.of(context).primaryColor,
+            onRefresh: _refresh,
             child: SizedBox(
                 // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
                 height: MediaQuery.of(context).size.height -
@@ -54,8 +55,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 width: MediaQuery.of(context).size.width,
                 child: Column(children: <Widget>[
                   Container(child: _electionOverviewGeneralInfoWidget()),
-                ])),
-            onRefresh: _refresh));
+                ]))));
   }
 
   int _getCurrentYear() {
@@ -186,14 +186,14 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     // Build divider which separates the area displaying the short general explanation for the election
                     // from the information about the amount of votes
                     _buildDivider(),
-                    Row(children: <Widget>[
+                    Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
                       _buildText(
                         '${_loc.election_available_votes}:',
                         const EdgeInsets.only(
                             top: 8.0, bottom: 8.0, left: 30.0),
                       ),
                       const Expanded(child: Text(''))
-                    ], mainAxisAlignment: MainAxisAlignment.center),
+                    ]),
                     // Next the information about the votes is displayed
                     _buildVotingInfoComponent(),
                     _buildDivider(),
@@ -249,13 +249,13 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     List<Row> rows = <Row>[];
     for (Widget widget in widgets) {
       rows.add(Row(
-        children: <Widget>[widget],
         crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[widget],
       ));
     }
     return Column(
-      children: rows,
       crossAxisAlignment: CrossAxisAlignment.start,
+      children: rows,
     );
   }
 
@@ -278,7 +278,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
       children: <Widget>[
         Expanded(
             // Build the columns making up this component
-            child: Row(children: <Widget>[
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
           _buildColumn(votingInfoMap.entries
               .map(
                 (e) => _buildText(e.value.toString(),
@@ -297,7 +297,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               .map((e) => _buildText(
                   e.key, const EdgeInsets.only(bottom: 5.0, left: 5.0)))
               .toList())
-        ], mainAxisAlignment: MainAxisAlignment.center)),
+        ])),
         // Add another (empty) expanded text component which fills up the right side of the widget
         const Expanded(child: Text(''))
       ],

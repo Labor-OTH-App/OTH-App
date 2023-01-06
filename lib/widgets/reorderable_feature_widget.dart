@@ -407,17 +407,17 @@ class _RearrangeableFeaturePageviewState
                   onDragUpdate: _onDragUpdate,
                   onDragEnd: _onDragEnd,
                   data: feature,
-                  child: featureButton,
                   feedback: Material(
+                      borderRadius:
+                          BorderRadius.circular(homeScreenButtonSize),
                       child: _getFeatureButtonContainer(
                           homeScreenButtonSize,
                           homeScreenButtonIconSize,
                           ImageIcon(AssetImage(iconPath)),
-                          onPressed),
-                      borderRadius:
-                          BorderRadius.circular(homeScreenButtonSize)),
+                          onPressed)),
                   // leaves blank part on screen when elem is dragged (like on homescreen of iOS/android)
                   childWhenDragging: Container(),
+                  child: featureButton,
                 ),
                 builder: (BuildContext context, Widget child) {
                   // shaking animation
@@ -756,12 +756,6 @@ class _RearrangeableFeaturePageviewState
     List<Widget> columns = _buildColumns();
 
     return PageIndicatorContainer(
-      child: PageView(
-          allowImplicitScrolling: true,
-          scrollDirection: Axis.horizontal,
-          physics: const CustomPageViewScrollPhysics(),
-          controller: controller,
-          children: columns),
       align: IndicatorAlign.bottom,
       length: 2,
       indicatorSpace: 10.0,
@@ -776,6 +770,12 @@ class _RearrangeableFeaturePageviewState
       indicatorColor: Colors.grey,
       indicatorSelectorColor: Colors.black,
       shape: IndicatorShape.circle(size: 12),
+      child: PageView(
+          allowImplicitScrolling: true,
+          scrollDirection: Axis.horizontal,
+          physics: const CustomPageViewScrollPhysics(),
+          controller: controller,
+          children: columns),
     );
   }
 }

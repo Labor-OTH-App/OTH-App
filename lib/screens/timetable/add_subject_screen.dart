@@ -449,13 +449,13 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Widget _getFAB() {
     return FloatingActionButton(
+      tooltip: _loc.timetable_add_subject_fab_tooltip,
+      onPressed: _saveSubject,
+      backgroundColor: Theme.of(context).primaryColor,
       child: const Icon(
         Icons.save,
         color: Colors.white,
       ),
-      tooltip: _loc.timetable_add_subject_fab_tooltip,
-      onPressed: _saveSubject,
-      backgroundColor: Theme.of(context).primaryColor,
     );
   }
 }

@@ -129,16 +129,16 @@ class _FoodListState extends State<FoodList> {
             children: [
               Expanded(
                 child: Container(
-                  child: Text(group,
-                      style: TextStyle(
-                          color: Theme.of(context).primaryColor,
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal)),
                   decoration: const BoxDecoration(
                     color: Color(0xffe3e3e3),
                   ),
                   padding: const EdgeInsets.symmetric(
                       horizontal: 15.0, vertical: 3.0),
+                  child: Text(group,
+                      style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontSize: 16,
+                          fontWeight: FontWeight.normal)),
                 ),
               ),
             ],
@@ -220,15 +220,15 @@ class _FoodListState extends State<FoodList> {
 
   Widget _buildTrailingIcon(Food food) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: <Widget>[
         Text(CanteenHelper.formatFoodPrice(food.foodPrice.student)),
         Row(
-          children: _buildIngredientIconFor(food),
           mainAxisSize: MainAxisSize.min,
+          children: _buildIngredientIconFor(food),
         )
       ],
-      crossAxisAlignment: CrossAxisAlignment.end,
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
     );
   }
 

@@ -944,12 +944,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Widget _addSubjectFab() {
     return FloatingActionButton(
       onPressed: _addSubject,
+      backgroundColor: Theme.of(context).primaryColor,
+      tooltip: _loc.timetable_add_subject,
       child: const Icon(
         Icons.add,
         color: Colors.white,
       ),
-      backgroundColor: Theme.of(context).primaryColor,
-      tooltip: _loc.timetable_add_subject,
     );
   }
 

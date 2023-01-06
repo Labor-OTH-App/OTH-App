@@ -68,12 +68,12 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text(_loc.dialog_multiselect_cancel),
           onPressed: _onCancelTap,
+          child: Text(_loc.dialog_multiselect_cancel),
         ),
         TextButton(
-          child: Text(_loc.dialog_multiselect_okay),
           onPressed: _onSubmitTap,
+          child: Text(_loc.dialog_multiselect_okay),
         )
       ],
     );
