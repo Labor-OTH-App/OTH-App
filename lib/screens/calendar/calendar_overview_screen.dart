@@ -325,11 +325,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             alignment: Alignment.center,
             child: Text(
               day.toString(),
-              semanticsLabel: "${_loc.calendar_overview_details_of} " +
+              semanticsLabel: '${_loc.calendar_overview_details_of} ' +
                   day.toString() +
-                  "." +
+                  '.' +
                   _selectedDate.month.toString() +
-                  "." +
+                  '.' +
                   _selectedDate.year.toString(),
               style: const TextStyle(fontSize: 18),
             )),
@@ -401,7 +401,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           ),
           CircleAvatar(
             radius: 28,
-            backgroundColor: Color(int.parse("0xffcfd1d1")),
+            backgroundColor: Color(int.parse('0xffcfd1d1')),
             child: IconButton(
               icon: const Icon(Icons.refresh_outlined,
                   size: 30, color: Colors.black),
@@ -451,7 +451,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     await _getPendingNotifications().whenComplete(() {
       for (var element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);
-        notificationTitle.add((Event.fromJson(jsonPayload["event"])).eventId);
+        notificationTitle.add((Event.fromJson(jsonPayload['event'])).eventId);
       }
     });
     setState(() {});

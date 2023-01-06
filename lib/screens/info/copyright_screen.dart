@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CopyrightScreen extends StatelessWidget {
-  static const routeName = "/copyright-screen";
+  static const routeName = '/copyright-screen';
 
   const CopyrightScreen({Key key}) : super(key: key);
 

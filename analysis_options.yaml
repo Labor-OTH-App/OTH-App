@@ -25,12 +25,9 @@ linter:
   # `// ignore_for_file: name_of_lint` syntax on the line or in the file
   # producing the lint.
   rules:
-    # Enable console printing (for now)
-    # https://dart-lang.github.io/linter/lints/avoid_print.html
-    avoid_print: true
-    # Enable double-quote strings (for now)
+    # Disable double-quote strings
     # https://dart-lang.github.io/linter/lints/prefer_single_quotes.html
-    prefer_single_quotes: false
+    prefer_single_quotes: true
     # Enable different constant names
     # https://dart-lang.github.io/linter/lints/constant_identifier_names.html
     # "In existing code that uses ALL_CAPS_WITH_UNDERSCORES for constants,

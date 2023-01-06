@@ -28,7 +28,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
           yield RoomFinderLoaded(buildings);
         }
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading buildings.", error, stacktrace);
+        AppLogger.e('Error while loading buildings.', error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }
@@ -37,7 +37,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
         yield RoomFinderLoading();
         yield RoomFinderLoaded(buildings);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading buildings.", error, stacktrace);
+        AppLogger.e('Error while loading buildings.', error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }
@@ -56,7 +56,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
         yield RoomFinderLoading();
         yield RoomFinderLoaded(buildings);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while updating rooms.", error, stacktrace);
+        AppLogger.e('Error while updating rooms.', error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }

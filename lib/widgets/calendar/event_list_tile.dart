@@ -33,13 +33,13 @@ class EventTile extends StatelessWidget {
 
     if (state is NewsFeedLoaded) {
       for (Faculty f in state.faculties) {
-        if (event.categories.contains("Fakultät " + f.identifier)) {
+        if (event.categories.contains('Fakultät ' + f.identifier)) {
           faculty = f;
           break;
         }
 
-        if (f.identifier == "ARC") {
-          if (event.categories.contains("Fakultät A")) {
+        if (f.identifier == 'ARC') {
+          if (event.categories.contains('Fakultät A')) {
             faculty = f;
             break;
           }
@@ -110,15 +110,15 @@ class EventTile extends StatelessWidget {
     try {
       List<PendingNotificationRequest> r = activeNotifications
           .where((element) =>
-              (Event.fromJson(jsonDecode(element.payload)["event"]).eventId ==
+              (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
                   event.eventId) &&
-              Event.fromJson(jsonDecode(element.payload)["event"]).startTime ==
+              Event.fromJson(jsonDecode(element.payload)['event']).startTime ==
                   event.startTime)
           .toList();
       if (r != null &&
-          Event.fromJson(jsonDecode(r.first.payload)["event"]).eventId ==
+          Event.fromJson(jsonDecode(r.first.payload)['event']).eventId ==
               event.eventId &&
-          Event.fromJson(jsonDecode(r.first.payload)["event"]).startTime ==
+          Event.fromJson(jsonDecode(r.first.payload)['event']).startTime ==
               event.startTime) {
         return Container(
           padding: const EdgeInsets.all(3),
@@ -135,7 +135,7 @@ class EventTile extends StatelessWidget {
         return Container();
       }
     } catch (error, stacktrace) {
-      AppLogger.e("Error while getting notification icon.", error, stacktrace);
+      AppLogger.e('Error while getting notification icon.', error, stacktrace);
       return Container();
     }
   }

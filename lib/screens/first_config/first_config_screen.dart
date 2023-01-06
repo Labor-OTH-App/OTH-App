@@ -13,7 +13,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../widgets/languages_button.dart';
 
 class FirstConfigScreen extends StatefulWidget {
-  static const routeName = "/first-config-screen";
+  static const routeName = '/first-config-screen';
 
   const FirstConfigScreen({Key key}) : super(key: key);
 
@@ -75,8 +75,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Image.asset("assets/images/othr_logo.png",
-                height: 250, width: 250, semanticLabel: "OTH Logo"),
+            Image.asset('assets/images/othr_logo.png',
+                height: 250, width: 250, semanticLabel: 'OTH Logo'),
             FacultySelection(
                 newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
             const SizedBox(height: 45),
@@ -101,7 +101,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                     height: 65,
                     width: 65,
                     child: IconButton(
-                      icon: Image.asset("assets/icons/enter.png"),
+                      icon: Image.asset('assets/icons/enter.png'),
                       iconSize: 35,
                       tooltip: _loc.first_config_btn_tooltip_next,
                       onPressed: () async {

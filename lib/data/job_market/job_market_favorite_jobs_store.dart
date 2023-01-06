@@ -4,7 +4,7 @@ import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:sembast/sembast.dart';
 
 class JobMarketFavoriteJobsStore {
-  static const NAME = "job_market_favorite_job_store";
+  static const NAME = 'job_market_favorite_job_store';
 
   static final instance = JobMarketFavoriteJobsStore._();
 

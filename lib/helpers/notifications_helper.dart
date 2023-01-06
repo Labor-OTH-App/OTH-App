@@ -26,7 +26,7 @@ Future<void> scheduleTimetableOccurrenceNotification(
   await flutterLocalNotificationsPlugin.zonedSchedule(
       ttOcc.id.hashCode,
       subject.name,
-      (ttOcc.exercise ? "Übung" : "Vorlesung") + " beginnt in 15 Minuten.",
+      (ttOcc.exercise ? 'Übung' : 'Vorlesung') + ' beginnt in 15 Minuten.',
       TimezoneHelper.toTZDateTime(
           ttOcc.startTime.subtract(const Duration(minutes: 15))),
       platformChannelSpecifics,

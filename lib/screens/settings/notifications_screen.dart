@@ -7,7 +7,7 @@ import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NotificationsScreen extends StatelessWidget {
-  static const routeName = "/notifications-screen";
+  static const routeName = '/notifications-screen';
 
   const NotificationsScreen({Key key}) : super(key: key);
 

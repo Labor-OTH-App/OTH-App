@@ -9,6 +9,6 @@ class JobDetailScreenArguments {
   JobDetailScreenArguments.fromJson(Map<String, dynamic> data)
       : this(
             jobId:
-                data["jobId"] is int ? data["jobId"] : int.parse(data["jobId"]),
-            pdfUrl: data["pdfUrl"]);
+                data['jobId'] is int ? data['jobId'] : int.parse(data['jobId']),
+            pdfUrl: data['pdfUrl']);
 }

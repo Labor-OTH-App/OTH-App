@@ -4,7 +4,7 @@ import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:sembast/sembast.dart';
 
 class JobMarketSelectedFilterStore {
-  static const NAME = "job_market_job_filter_store";
+  static const NAME = 'job_market_job_filter_store';
 
   static final instance = JobMarketSelectedFilterStore._();
 

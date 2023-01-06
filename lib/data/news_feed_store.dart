@@ -4,7 +4,7 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:sembast/sembast.dart';
 
 class NewsFeedStore {
-  static const NAME = "news_feed_store";
+  static const NAME = 'news_feed_store';
 
   static final instance = NewsFeedStore._();
 

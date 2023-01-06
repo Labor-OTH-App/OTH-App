@@ -10,7 +10,7 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateFavoritesScreen extends StatefulWidget {
-  static const routeName = "/candidate_favorites_screen";
+  static const routeName = '/candidate_favorites_screen';
 
   const CandidateFavoritesScreen({Key key}) : super(key: key);
 

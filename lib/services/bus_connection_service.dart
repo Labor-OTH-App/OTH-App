@@ -19,14 +19,14 @@ class BusConnectionService {
 
       // Dont work with _baseService, because here is coming an HTML Website back
       final response = await http.Client()
-          .get(Uri.parse(APIConfig.BUS_CONNECTION_API + "$busStartLocationId"));
+          .get(Uri.parse(APIConfig.BUS_CONNECTION_API + '$busStartLocationId'));
 
       if (response.statusCode == 200) {
         // Parsing Website for Bus Connection Data (no official api available)
         var document = parse(response.body);
         var resultTables = document
             .getElementsByTagName('table')
-            .where((element) => element.className.contains("trip"))
+            .where((element) => element.className.contains('trip'))
             .toList();
 
         for (var item in resultTables) {
@@ -56,7 +56,7 @@ class BusConnectionService {
                 ?.getElementsByTagName('span"')
                 ?.elementAt(0);
             var tdItemSpan2 =
-                tdItemSpan1?.getElementsByTagName("span")?.elementAt(0);
+                tdItemSpan1?.getElementsByTagName('span')?.elementAt(0);
 
             if (tdItemSpan2 != null) {
               delay = int.parse(tdItemSpan2?.text);
@@ -88,7 +88,7 @@ class BusConnectionService {
           String routeDataStr = tdItem[2].innerHtml.toString().trim();
 
           for (var name in removeStringFromRouteData) {
-            routeDataStr = routeDataStr.replaceAll(name, "");
+            routeDataStr = routeDataStr.replaceAll(name, '');
           }
 
           routeDataStr = routeDataStr.replaceAll('Straße', 'Str.');
@@ -99,7 +99,7 @@ class BusConnectionService {
             busLineItems.add(BusLine(
                 departureDateTime,
                 delay,
-                "Linie " + routeData[0].innerHtml,
+                'Linie ' + routeData[0].innerHtml,
                 routeDataStr.trim(),
                 busLineData));
           }
@@ -110,7 +110,7 @@ class BusConnectionService {
 
       return busLineItems;
     } on DioError catch (error, stacktrace) {
-      AppLogger.e("Error while loading bus connections.", error, stacktrace);
+      AppLogger.e('Error while loading bus connections.', error, stacktrace);
 
       if (error.response.statusCode == 404) {
         return [];
@@ -118,7 +118,7 @@ class BusConnectionService {
         return Future.error(error);
       }
     } catch (error, stacktrace) {
-      AppLogger.e("Error while loading bus connections.", error, stacktrace);
+      AppLogger.e('Error while loading bus connections.', error, stacktrace);
       return Future.error(error);
     }
   }
@@ -138,7 +138,7 @@ class BusConnectionService {
       ];
       var replaceStr = busLineInfoData;
       for (var name in removeStringFromRouteData) {
-        replaceStr = replaceStr.replaceAll(name, "").trim();
+        replaceStr = replaceStr.replaceAll(name, '').trim();
       }
       replaceStr = replaceStr.replaceAll('Straße', 'Str.');
       var replaceAndTrimStr = '';
@@ -194,7 +194,7 @@ class BusConnectionService {
         var document = parse(response.body);
         var resultTables = document
             .getElementsByTagName('tr')
-            .where((element) => element.className.contains("stops-on"))
+            .where((element) => element.className.contains('stops-on'))
             .toList();
 
         for (var element in resultTables) {
@@ -211,7 +211,7 @@ class BusConnectionService {
       }
       return busLineInfoItems;
     } on DioError catch (error, stacktrace) {
-      AppLogger.e("Error while fetching bus line info.", error, stacktrace);
+      AppLogger.e('Error while fetching bus line info.', error, stacktrace);
 
       if (error.response.statusCode == 404) {
         return [];
@@ -219,7 +219,7 @@ class BusConnectionService {
         return Future.error(error);
       }
     } catch (error, stacktrace) {
-      AppLogger.e("Error while fetching bus line info.", error, stacktrace);
+      AppLogger.e('Error while fetching bus line info.', error, stacktrace);
       return Future.error(error);
     }
   }

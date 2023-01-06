@@ -68,7 +68,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       int newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
       yield JobMarketLoaded(_loadedJobItems, _favouriteJobItems, newItemCount);
     } catch (error, stacktrace) {
-      AppLogger.e("Error while loading job market data.", error, stacktrace);
+      AppLogger.e('Error while loading job market data.', error, stacktrace);
       yield JobMarketFailed();
     }
   }

@@ -3,7 +3,7 @@ import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class PdfFromUrlScreen extends StatelessWidget {
-  static const routeName = "/show_pdf_from_url_screen";
+  static const routeName = '/show_pdf_from_url_screen';
 
   const PdfFromUrlScreen({Key key}) : super(key: key);
 

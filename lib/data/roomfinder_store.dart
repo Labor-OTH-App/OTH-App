@@ -4,7 +4,7 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:sembast/sembast.dart';
 
 class RoomFinderStore {
-  static const NAME = "rooms_store";
+  static const NAME = 'rooms_store';
 
   static final instance = RoomFinderStore._();
 

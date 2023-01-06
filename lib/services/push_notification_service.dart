@@ -25,11 +25,11 @@ class PushNotificationService {
     var fcm = FirebaseMessaging.instance;
     if (Platform.isIOS) {
       var settings = await fcm.requestPermission();
-      AppLogger.d("permissions requested: ${settings.authorizationStatus}");
+      AppLogger.d('permissions requested: ${settings.authorizationStatus}');
       _checkInitialMessage(context);
     }
     var token = await fcm.getToken();
-    AppLogger.d("My FCM Token:\n$token");
+    AppLogger.d('My FCM Token:\n$token');
 
     FirebaseMessaging.onMessageOpenedApp
         .listen((message) => _handleMessage(context, message));
@@ -61,13 +61,13 @@ class PushNotificationService {
   }
 
   void _handleMessage(BuildContext context, RemoteMessage message) {
-    String completeRoute = message.data["route"];
+    String completeRoute = message.data['route'];
     if (completeRoute != null) {
-      var routes = completeRoute.split("/");
+      var routes = completeRoute.split('/');
       for (String route in routes) {
         var arguments =
-            _argumentsProvider.getRouteArguments("/$route", message.data);
-        Navigator.pushNamed(context, "/$route", arguments: arguments);
+            _argumentsProvider.getRouteArguments('/$route', message.data);
+        Navigator.pushNamed(context, '/$route', arguments: arguments);
       }
     }
   }

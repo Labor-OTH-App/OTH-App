@@ -301,7 +301,7 @@ class _CalendarState extends State<Calendar> {
     await _getPendingNotifications().whenComplete(() {
       for (var element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);
-        notificationDate.add((Event.fromJson(jsonPayload["event"])).startTime);
+        notificationDate.add((Event.fromJson(jsonPayload['event'])).startTime);
       }
     });
     setState(() {});

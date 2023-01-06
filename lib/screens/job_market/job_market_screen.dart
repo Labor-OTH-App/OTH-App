@@ -18,7 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobMarketScreen extends StatefulWidget {
-  static const routeName = "/job_market_screen";
+  static const routeName = '/job_market_screen';
 
   const JobMarketScreen({Key key}) : super(key: key);
 
@@ -178,7 +178,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         ),
         CircleAvatar(
           radius: 28,
-          backgroundColor: Color(int.parse("0xffcfd1d1")),
+          backgroundColor: Color(int.parse('0xffcfd1d1')),
           child: IconButton(
             icon: const Icon(Icons.refresh_outlined,
                 size: 30, color: Colors.black),

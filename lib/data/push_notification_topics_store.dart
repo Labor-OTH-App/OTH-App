@@ -3,7 +3,7 @@ import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 import 'package:sembast/sembast.dart';
 
 class PushNotificationTopicsStore {
-  static const NAME = "push_notification_topics";
+  static const NAME = 'push_notification_topics';
 
   static final instance = PushNotificationTopicsStore._();
 

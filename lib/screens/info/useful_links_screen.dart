@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class UsefulLinksScreen extends StatelessWidget {
-  static const routeName = "/useful-links-screen";
+  static const routeName = '/useful-links-screen';
   static const Map<String, String> linksToModuleHandBooks = {
     'ANK':
         'https://www.oth-regensburg.de/fakultaeten/angewandte-natur-und-kulturwissenschaften/studierende.html#panel-3042-2',
@@ -160,7 +160,7 @@ class UsefulLinksScreen extends StatelessWidget {
 
     if (link.isNotEmpty) {
       return buildListTile(
-          "${loc.useful_links_btn_faculty_modules} ($selectedFaculty)",
+          '${loc.useful_links_btn_faculty_modules} ($selectedFaculty)',
           link,
           Icons.view_module);
     }

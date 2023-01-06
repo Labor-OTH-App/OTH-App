@@ -12,17 +12,17 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class Config with ChangeNotifier {
   List<Map<String, String>> _faculties = [];
 
-  var _selectedFaculty = "";
+  var _selectedFaculty = '';
 
-  final backendUrl = "https://im-vm-031.oth-regensburg.de/";
+  final backendUrl = 'https://im-vm-031.oth-regensburg.de/';
 
   Future<bool> checkForStoredConfig() async {
     final prefs = await SharedPreferences.getInstance();
 
-    if (prefs.containsKey("configData")) {
-      final extractedConfigData = json.decode(prefs.getString("configData"));
+    if (prefs.containsKey('configData')) {
+      final extractedConfigData = json.decode(prefs.getString('configData'));
 
-      _selectedFaculty = extractedConfigData["selectedFaculty"];
+      _selectedFaculty = extractedConfigData['selectedFaculty'];
 
       return true;
     }
@@ -33,16 +33,16 @@ class Config with ChangeNotifier {
     // Updating selected Faculty
     final prefs = await SharedPreferences.getInstance();
     final configData = json.encode({
-      "selectedFaculty": newFaculty,
+      'selectedFaculty': newFaculty,
     });
-    prefs.setString("configData", configData);
+    prefs.setString('configData', configData);
     _selectedFaculty = newFaculty;
 
     // Updating selectedInFeed of selected Faculty
     List<Faculty> faculties = await FacultyStore.instance.getAll();
     if (faculties.isNotEmpty) {
       for (Faculty f in faculties) {
-        if (f.identifier == newFaculty || newFaculty == "EXT") {
+        if (f.identifier == newFaculty || newFaculty == 'EXT') {
           f.selectedInFeed = true;
         }
       }
@@ -50,13 +50,13 @@ class Config with ChangeNotifier {
     } else {
       await FacultyStore.instance.insert([
         Faculty(
-            identifier: newFaculty, selectedInFeed: true, name: "", feeds: [])
+            identifier: newFaculty, selectedInFeed: true, name: '', feeds: [])
       ]);
     }
   }
 
   String getSelectedFaculty() {
-    return _selectedFaculty == "" ? null : _selectedFaculty;
+    return _selectedFaculty == '' ? null : _selectedFaculty;
   }
 
   List<Map<String, String>> get faculties {
@@ -82,7 +82,7 @@ class Config with ChangeNotifier {
     ];
 
     try {
-      var uri = Uri.parse(backendUrl + "v1/faculty");
+      var uri = Uri.parse(backendUrl + 'v1/faculty');
 
       var transport = ClientTransportConnection.viaSocket(
         await SecureSocket.connect(
@@ -115,7 +115,7 @@ class Config with ChangeNotifier {
           // Use [message.bytes] (but respect 'content-encoding' header)
           String content = utf8.decode(message.bytes);
 
-          if (statusCode == "200") {
+          if (statusCode == '200') {
             final responseData =
                 List<Map<dynamic, dynamic>>.from(json.decode(content));
 
@@ -123,13 +123,13 @@ class Config with ChangeNotifier {
             List<Map<String, String>> parsedData = [];
             for (var element in responseData) {
               parsedData.add({
-                "id": element["identifier"] as String,
-                "name": element["name"] as String
+                'id': element['identifier'] as String,
+                'name': element['name'] as String
               });
             }
 
             _faculties = parsedData;
-            _faculties.add({"id": "EXT", "name": "Extern"});
+            _faculties.add({'id': 'EXT', 'name': 'Extern'});
           } else {
             // An error occurred, setting _faculties do hardcoded default
             _faculties = defaultFaculties;

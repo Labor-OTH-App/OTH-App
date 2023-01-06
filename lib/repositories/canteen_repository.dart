@@ -12,18 +12,18 @@ class CanteenRepository {
 
   static final CanteenRepository instance = CanteenRepository._();
 
-  static const recentSelectedCanteen = "SELECTED_CANTEEN";
+  static const recentSelectedCanteen = 'SELECTED_CANTEEN';
 
   SharedPreferences _prefs;
 
   List<Canteen> getCanteens() => [
-        Canteen(id: 195, name: "Mensa OTH Regensburg"),
-        Canteen(id: 300, name: "Abendsmensa OTH Regensburg"),
-        Canteen(id: 194, name: "Mensa UNI Regensburg"),
-        Canteen(id: 314, name: "Cafeteria Prüfening Regensburg"),
-        Canteen(id: 316, name: "Cafeteria Chemie Regensburg"),
-        Canteen(id: 315, name: "Cafeteria Philosophie-Theologie Regensburg"),
-        Canteen(id: 319, name: "Cafeteria Sport Regensburg")
+        Canteen(id: 195, name: 'Mensa OTH Regensburg'),
+        Canteen(id: 300, name: 'Abendsmensa OTH Regensburg'),
+        Canteen(id: 194, name: 'Mensa UNI Regensburg'),
+        Canteen(id: 314, name: 'Cafeteria Prüfening Regensburg'),
+        Canteen(id: 316, name: 'Cafeteria Chemie Regensburg'),
+        Canteen(id: 315, name: 'Cafeteria Philosophie-Theologie Regensburg'),
+        Canteen(id: 319, name: 'Cafeteria Sport Regensburg')
       ];
 
   Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {

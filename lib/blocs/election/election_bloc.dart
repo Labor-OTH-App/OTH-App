@@ -24,7 +24,7 @@ class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
         ElectionInfo info = await _electionRepository.fetchElectionInfo();
         yield ElectionLoaded(info);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading election info.", error, stacktrace);
+        AppLogger.e('Error while loading election info.', error, stacktrace);
         yield ElectionLoadingError();
       }
     } else if (event is UpdateElection) {
@@ -32,7 +32,7 @@ class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
         ElectionInfo info = await _electionRepository.fetchElectionInfo();
         yield ElectionLoaded(info);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while updating election info.", error, stacktrace);
+        AppLogger.e('Error while updating election info.', error, stacktrace);
         yield ElectionLoadingError();
       }
     }

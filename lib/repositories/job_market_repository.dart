@@ -43,7 +43,7 @@ class JobMarketRepository {
     if (jobId > 0) {
       return await _jobMarketService.getJobById(jobId);
     } else {
-      return Future.error(Exception("jobId muss > 0 sein"));
+      return Future.error(Exception('jobId muss > 0 sein'));
     }
   }
 

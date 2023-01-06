@@ -20,9 +20,9 @@ class FeatureButtonOrderBloc
       yield FeatureButtonOrderLoading();
       if (event is InitFeatureButtonOrder) {
         SharedPreferences pref = await SharedPreferences.getInstance();
-        if (pref.getBool("removeCounter") == false) {
-          pref.setBool("removeCounter", true);
-          await pref.remove("featureButtonOrder");
+        if (pref.getBool('removeCounter') == false) {
+          pref.setBool('removeCounter', true);
+          await pref.remove('featureButtonOrder');
         }
         featureStrings = pref.getStringList('featureButtonOrder');
       } else if (event is UpdateFeatureButtonOrder) {
@@ -33,7 +33,7 @@ class FeatureButtonOrderBloc
       yield FeatureButtonOrderLoaded(featureStrings);
     } catch (error, stacktrace) {
       AppLogger.e(
-          "Error while processing FeatureButtonOrderEvent.", error, stacktrace);
+          'Error while processing FeatureButtonOrderEvent.', error, stacktrace);
       yield FeatureButtonOrderLoadingError();
     }
   }

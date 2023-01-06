@@ -4,7 +4,7 @@ import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:sembast/sembast.dart';
 
 class CalendarCategoriesStore {
-  static const NAME = "calendar_categories_store";
+  static const NAME = 'calendar_categories_store';
 
   final _calendarCategoriesStore = intMapStoreFactory.store(NAME);
 

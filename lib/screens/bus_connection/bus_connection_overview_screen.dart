@@ -14,7 +14,7 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BusConnectionOverviewScreen extends StatefulWidget {
-  static const routeName = "/bus-connection-overview-screen";
+  static const routeName = '/bus-connection-overview-screen';
 
   const BusConnectionOverviewScreen({Key key}) : super(key: key);
 
@@ -29,7 +29,7 @@ class _BusConnectionOverviewScreenState
   AppLocalizations _loc;
 
   Completer<void> _refreshCompleter;
-  DateFormat dateFormat = DateFormat("HH:mm");
+  DateFormat dateFormat = DateFormat('HH:mm');
 
   // Made the BusStartSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget busStartLocationSelection = Container(
@@ -287,7 +287,7 @@ class _BusConnectionOverviewScreenState
                 padding: const EdgeInsets.only(right: 0),
               ),
               title: Text(
-                  dateFormat.format(busLine.departure) + "     " + busLine.line,
+                  dateFormat.format(busLine.departure) + '     ' + busLine.line,
                   style: TextStyle(
                       color: Theme.of(context).primaryColor,
                       fontSize: 16,
@@ -298,11 +298,11 @@ class _BusConnectionOverviewScreenState
                     children: [
                       Padding(
                         child: Text(
-                            ((busLine.delay > 0) ? " +" : "") +
-                                ((busLine.delay < 0) ? " -" : "") +
+                            ((busLine.delay > 0) ? ' +' : '') +
+                                ((busLine.delay < 0) ? ' -' : '') +
                                 ((busLine.delay != 0)
                                     ? busLine.delay.toString()
-                                    : "     "),
+                                    : '     '),
                             style: TextStyle(
                                 fontSize: 13,
                                 color: ((busLine.delay > 0)

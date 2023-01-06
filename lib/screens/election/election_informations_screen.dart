@@ -3,7 +3,7 @@ import 'package:oth_app/helpers/election_informations/election_information_helpe
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ElectionInformationScreen extends StatefulWidget {
-  static const routeName = "/election_information_screen";
+  static const routeName = '/election_information_screen';
 
   const ElectionInformationScreen({Key key}) : super(key: key);
 
@@ -70,18 +70,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Senat"
+                    foregroundColor: type == 'Senat'
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Senat"
+                    backgroundColor: type == 'Senat'
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Senat"
+                    overlayColor: type == 'Senat'
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Senat";
+                    type = 'Senat';
                     setState(() {
                       _type = type;
                       _bool = false;
@@ -94,18 +94,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Konvent"
+                    foregroundColor: type == 'Konvent'
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Konvent"
+                    backgroundColor: type == 'Konvent'
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Konvent"
+                    overlayColor: type == 'Konvent'
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Konvent";
+                    type = 'Konvent';
                     setState(() {
                       _type = type;
                       _bool = false;
@@ -118,18 +118,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Fakultätsrat"
+                    foregroundColor: type == 'Fakultätsrat'
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Fakultätsrat"
+                    backgroundColor: type == 'Fakultätsrat'
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Fakultätsrat"
+                    overlayColor: type == 'Fakultätsrat'
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Fakultätsrat";
+                    type = 'Fakultätsrat';
                     setState(() {
                       _type = type;
                       _bool = false;

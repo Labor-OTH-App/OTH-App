@@ -20,28 +20,28 @@ class Candidate {
       [this.motto]);
 
   Candidate.fromJson(Map<String, dynamic> data) {
-    id = data["id"];
-    firstName = data["firstName"];
-    lastName = data["lastName"];
-    course = data["course"];
-    term = data["term"];
-    offices = List.from(data["offices"]);
+    id = data['id'];
+    firstName = data['firstName'];
+    lastName = data['lastName'];
+    course = data['course'];
+    term = data['term'];
+    offices = List.from(data['offices']);
     goals = List.from(data['goals']);
-    motto = data["motto"];
-    faculty = data["faculty"];
-    isFavorite = data["isFavorite"] ?? false;
+    motto = data['motto'];
+    faculty = data['faculty'];
+    isFavorite = data['isFavorite'] ?? false;
   }
 
   Map<String, dynamic> toMap() => {
-        "id": id,
-        "firstName": firstName,
-        "lastName": lastName,
-        "course": course,
-        "term": term,
-        "offices": offices,
-        "goals": goals,
-        "motto": motto,
-        "faculty": faculty,
-        "isFavorite": isFavorite ?? false,
+        'id': id,
+        'firstName': firstName,
+        'lastName': lastName,
+        'course': course,
+        'term': term,
+        'offices': offices,
+        'goals': goals,
+        'motto': motto,
+        'faculty': faculty,
+        'isFavorite': isFavorite ?? false,
       };
 }

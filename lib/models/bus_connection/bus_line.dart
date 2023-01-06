@@ -9,7 +9,7 @@ class BusLine {
 
   @override
   String toString() {
-    return "(departure: $departure, delay: $delay, line: $line, to: $to)";
+    return '(departure: $departure, delay: $delay, line: $line, to: $to)';
   }
 
   factory BusLine.fromJson(Map<String, dynamic> json) {
@@ -28,7 +28,7 @@ class BusLineData {
 
   @override
   String toString() {
-    return "(line: $line, stop: $stop, tripCode: $tripCode, date: $date, time: $time)";
+    return '(line: $line, stop: $stop, tripCode: $tripCode, date: $date, time: $time)';
   }
 
   factory BusLineData.fromJson(Map<String, dynamic> json) {

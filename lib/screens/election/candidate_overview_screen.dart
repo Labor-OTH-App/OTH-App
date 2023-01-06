@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateOverviewScreen extends StatefulWidget {
-  static const routeName = "/candidate_overview_screen";
+  static const routeName = '/candidate_overview_screen';
 
   const CandidateOverviewScreen({Key key}) : super(key: key);
 
@@ -121,18 +121,18 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
-                  foregroundColor: type == "Senat"
+                  foregroundColor: type == 'Senat'
                       ? MaterialStateProperty.all<Color>(Colors.white)
                       : MaterialStateProperty.all<Color>(Colors.black54),
-                  backgroundColor: type == "Senat"
+                  backgroundColor: type == 'Senat'
                       ? MaterialStateProperty.all<Color>(Colors.black)
                       : MaterialStateProperty.all<Color>(Colors.white),
-                  overlayColor: type == "Senat"
+                  overlayColor: type == 'Senat'
                       ? MaterialStateProperty.all<Color>(Colors.white)
                       : MaterialStateProperty.all<Color>(Colors.black),
                 ),
                 onPressed: () {
-                  setStateForFilterType("Senat");
+                  setStateForFilterType('Senat');
                 },
                 child: Text(_loc.candidate_overview_senate),
               ),
@@ -141,18 +141,18 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
-                  foregroundColor: type == "Studentischer Konvent"
+                  foregroundColor: type == 'Studentischer Konvent'
                       ? MaterialStateProperty.all<Color>(Colors.white)
                       : MaterialStateProperty.all<Color>(Colors.black54),
-                  backgroundColor: type == "Studentischer Konvent"
+                  backgroundColor: type == 'Studentischer Konvent'
                       ? MaterialStateProperty.all<Color>(Colors.black)
                       : MaterialStateProperty.all<Color>(Colors.white),
-                  overlayColor: type == "Studentischer Konvent"
+                  overlayColor: type == 'Studentischer Konvent'
                       ? MaterialStateProperty.all<Color>(Colors.white)
                       : MaterialStateProperty.all<Color>(Colors.black),
                 ),
                 onPressed: () {
-                  setStateForFilterType("Studentischer Konvent");
+                  setStateForFilterType('Studentischer Konvent');
                 },
                 child: Text(_loc.candidate_overview_convention),
               ),
@@ -161,18 +161,18 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
               width: (MediaQuery.of(context).size.width - 45) / 3,
               child: TextButton(
                 style: ButtonStyle(
-                  foregroundColor: type == "Fakultaetsrat"
+                  foregroundColor: type == 'Fakultaetsrat'
                       ? MaterialStateProperty.all<Color>(Colors.white)
                       : MaterialStateProperty.all<Color>(Colors.black54),
-                  backgroundColor: type == "Fakultaetsrat"
+                  backgroundColor: type == 'Fakultaetsrat'
                       ? MaterialStateProperty.all<Color>(Colors.black)
                       : MaterialStateProperty.all<Color>(Colors.white),
-                  overlayColor: type == "Fakultaetsrat"
+                  overlayColor: type == 'Fakultaetsrat'
                       ? MaterialStateProperty.all<Color>(Colors.white)
                       : MaterialStateProperty.all<Color>(Colors.black),
                 ),
                 onPressed: () {
-                  setStateForFilterType("Fakultaetsrat");
+                  setStateForFilterType('Fakultaetsrat');
                 },
                 child: Text(_loc.candidate_overview_faculty_council),
               ),
@@ -220,7 +220,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
       if (candidate.offices.isNotEmpty) {
         for (String office in candidate.offices) {
           if (office == type) {
-            if (office == "Fakultaetsrat") {
+            if (office == 'Fakultaetsrat') {
               String faculty = Provider.of<Config>(context, listen: false)
                   .getSelectedFaculty();
               if (faculty == candidate.faculty) {

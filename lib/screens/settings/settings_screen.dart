@@ -5,7 +5,7 @@ import 'package:oth_app/widgets/faculty_selection_dialog.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SettingsScreen extends StatelessWidget {
-  static const routeName = "/settings-screen";
+  static const routeName = '/settings-screen';
 
   const SettingsScreen({Key key}) : super(key: key);
 

@@ -18,7 +18,7 @@ import 'candidate_overview_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ElectionOverviewScreen extends StatefulWidget {
-  static const routeName = "/election_overview_screen";
+  static const routeName = '/election_overview_screen';
 
   const ElectionOverviewScreen({Key key}) : super(key: key);
 
@@ -244,7 +244,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   /// Returns a formatted string for the given date
   String _dateToString(DateTime date) {
     Locale myLocale = Localizations.localeOf(context);
-    return DateFormat("dd. LLLL", myLocale.countryCode).format(date);
+    return DateFormat('dd. LLLL', myLocale.countryCode).format(date);
   }
 
   /// Returns a column containing one row for each widget in the given widgets
@@ -268,9 +268,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   /// as the amount of votes for certain university institutions may vary from time to time
   Map<String, int> _getVotingInformationMap() {
     Map<String, int> votingInfoMap = Map();
-    votingInfoMap.putIfAbsent("Senat", () => 2);
-    votingInfoMap.putIfAbsent("Fakultätsrat", () => 4);
-    votingInfoMap.putIfAbsent("Konvent", () => 16);
+    votingInfoMap.putIfAbsent('Senat', () => 2);
+    votingInfoMap.putIfAbsent('Fakultätsrat', () => 4);
+    votingInfoMap.putIfAbsent('Konvent', () => 16);
     return votingInfoMap;
   }
 
@@ -289,12 +289,12 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               )
               .toList()),
           _buildColumn(
-              votingInfoMap.entries.map((e) => _buildText(" x")).toList()),
+              votingInfoMap.entries.map((e) => _buildText(' x')).toList()),
           _buildColumn(votingInfoMap.entries.map((e) => Container(
               padding:
                   const EdgeInsets.only(bottom: 5.0, left: 5.0, right: 5.0),
               child: const ImageIcon(
-                  AssetImage("assets/icons/election/vote_checkbox.png"),
+                  AssetImage('assets/icons/election/vote_checkbox.png'),
                   size: 18.0)))),
           _buildColumn(votingInfoMap.entries
               .map((e) => _buildText(
@@ -302,7 +302,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               .toList())
         ], mainAxisAlignment: MainAxisAlignment.center)),
         // Add another (empty) expanded text component which fills up the right side of the widget
-        const Expanded(child: Text(""))
+        const Expanded(child: Text(''))
       ],
     );
   }
@@ -411,7 +411,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 10,
                 0,
                 const ImageIcon(
-                    AssetImage("assets/icons/election/candidates.png"),
+                    AssetImage('assets/icons/election/candidates.png'),
                     size: 27.0,
                     color: Colors.white)),
             _getPaddingForIcon(

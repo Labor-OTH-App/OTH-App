@@ -27,18 +27,18 @@ class ElectionInformationHelper {
       }
 
       switch (electionUnit) {
-        case "Senat":
+        case 'Senat':
           return electionInfo.whatToVoteSenat;
-        case "Konvent":
+        case 'Konvent':
           return electionInfo.whatToVoteKonvent;
-        case "Fakultätsrat":
+        case 'Fakultätsrat':
           return electionInfo.whatToVoteFaculty;
         default:
           throw Exception('Unknown electionUnit: $electionUnit');
       }
     } catch (error, stacktrace) {
       AppLogger.e(
-          "Error while getting text for election unit.", error, stacktrace);
+          'Error while getting text for election unit.', error, stacktrace);
       return Future.error(error);
     }
   }

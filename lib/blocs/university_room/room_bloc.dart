@@ -26,7 +26,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
         List<UniversityRoom> rooms = await _roomStore.getAll();
         if (rooms.isNotEmpty) yield RoomLoaded(rooms);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading university rooms from store.", error,
+        AppLogger.e('Error while loading university rooms from store.', error,
             stacktrace);
       }
       try {
@@ -35,7 +35,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
         yield RoomLoading();
         yield RoomLoaded(rooms);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading university rooms.", error, stacktrace);
+        AppLogger.e('Error while loading university rooms.', error, stacktrace);
       }
     } else if (event is UpdateRooms) {
       try {
@@ -45,7 +45,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
         yield RoomLoaded(rooms);
       } catch (error, stacktrace) {
         AppLogger.e(
-            "Error while updating university rooms.", error, stacktrace);
+            'Error while updating university rooms.', error, stacktrace);
       }
     }
   }

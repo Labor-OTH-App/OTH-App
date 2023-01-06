@@ -38,7 +38,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   bool _isUpdate = false;
 
   void _showNotificationDialog() {
-    if (_getNotification() != "keine Benachrichtigung") {
+    if (_getNotification() != 'keine Benachrichtigung') {
       _isUpdate = true;
     }
     showDialog(
@@ -447,13 +447,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       try {
         List<PendingNotificationRequest> r = activeNotifications
             .where((element) =>
-                (Event.fromJson(jsonDecode(element.payload)["event"]).eventId ==
+                (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
                     widget.event.eventId) &&
-                Event.fromJson(jsonDecode(element.payload)["event"])
+                Event.fromJson(jsonDecode(element.payload)['event'])
                         .startTime ==
                     widget.event.startTime)
             .toList();
-        return jsonDecode(r.first.payload)["time"];
+        return jsonDecode(r.first.payload)['time'];
       } catch (error) {
         return 'keine Benachrichtigung';
       }
@@ -473,7 +473,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         _deleteNotification();
       },
     );
-    if (_getNotification() != "keine Benachrichtigung") {
+    if (_getNotification() != 'keine Benachrichtigung') {
       return ib;
     } else {
       return c;
@@ -485,15 +485,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       try {
         List<PendingNotificationRequest> r = activeNotifications
             .where((element) =>
-                (Event.fromJson(jsonDecode(element.payload)["event"]).eventId ==
+                (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
                     widget.event.eventId) &&
-                Event.fromJson(jsonDecode(element.payload)["event"])
+                Event.fromJson(jsonDecode(element.payload)['event'])
                         .startTime ==
                     widget.event.startTime)
             .toList();
         await flutterLocalNotificationsPlugin.cancel(r.first.id);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while deleting notification.", error, stacktrace);
+        AppLogger.e('Error while deleting notification.', error, stacktrace);
       }
     }
   }
@@ -508,7 +508,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     await _getPendingNotifications().whenComplete(() {
       for (var element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);
-        notificationTitle.add((Event.fromJson(jsonPayload["event"])).eventId);
+        notificationTitle.add((Event.fromJson(jsonPayload['event'])).eventId);
       }
     });
     setState(() {});
@@ -585,15 +585,15 @@ class _NotificationDialogState extends State<NotificationDialog> {
       try {
         List<PendingNotificationRequest> r = widget.updateNotification
             .where((element) =>
-                (Event.fromJson(jsonDecode(element.payload)["event"]).eventId ==
+                (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
                     widget.event.eventId) &&
-                Event.fromJson(jsonDecode(element.payload)["event"])
+                Event.fromJson(jsonDecode(element.payload)['event'])
                         .startTime ==
                     widget.event.startTime)
             .toList();
         await flutterLocalNotificationsPlugin.cancel(r.first.id);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while scheduling notification.", error, stacktrace);
+        AppLogger.e('Error while scheduling notification.', error, stacktrace);
       }
     }
 
@@ -604,7 +604,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
         TimezoneHelper.toTZDateTime(_date),
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
-        payload: jsonEncode({"event": _event.toMap(), "time": time}),
+        payload: jsonEncode({'event': _event.toMap(), 'time': time}),
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime);
   }

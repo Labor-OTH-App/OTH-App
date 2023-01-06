@@ -1,5 +1,5 @@
 class Organizer {
-  static const EMAIL_NULL_VALUE = "keine Email-Adresse angegeben";
+  static const EMAIL_NULL_VALUE = 'keine Email-Adresse angegeben';
   String name;
   String email;
   String description;
@@ -8,16 +8,16 @@ class Organizer {
 
   Organizer.fromJson(Map<String, dynamic> data) {
     name = data['name'] ?? 'kein Name angegeben';
-    email = data['email'] == null || data['email'] == ""
+    email = data['email'] == null || data['email'] == ''
         ? EMAIL_NULL_VALUE
         : data['email'];
     description = data['description'] ?? 'keine Beschreibung';
   }
 
   Organizer.fallback() {
-    name = "kein Name angegeben";
+    name = 'kein Name angegeben';
     email = EMAIL_NULL_VALUE;
-    description = "keine Beschreibung verfügbar";
+    description = 'keine Beschreibung verfügbar';
   }
 
   String toJsonString() {

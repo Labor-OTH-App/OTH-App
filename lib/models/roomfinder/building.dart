@@ -11,18 +11,18 @@ class Building {
 
   Building.fromJson(Map<String, dynamic> data) {
     faculties = List.from(data[
-        "faculties"]); // todo == null || List.from(data['categories']).length == 0) ? ['Sonstiges'] : List.from(data['categories']);
-    letter = data["letter"];
+        'faculties']); // todo == null || List.from(data['categories']).length == 0) ? ['Sonstiges'] : List.from(data['categories']);
+    letter = data['letter'];
     rooms =
-        data["rooms"].map<Room>((room) => Room.fromJson(room)).toList();
+        data['rooms'].map<Room>((room) => Room.fromJson(room)).toList();
     plans =
-        data["plans"].map<Plan>((plan) => Plan.fromJson(plan)).toList();
+        data['plans'].map<Plan>((plan) => Plan.fromJson(plan)).toList();
   }
 
   Map<String, dynamic> toMap() => {
-        "faculties": faculties,
-        "letter": letter,
-        "plans": plans.map((plan) => plan.toMap()).toList(),
-        "rooms": rooms.map((room) => room.toMap()).toList(),
+        'faculties': faculties,
+        'letter': letter,
+        'plans': plans.map((plan) => plan.toMap()).toList(),
+        'rooms': rooms.map((room) => room.toMap()).toList(),
       };
 }

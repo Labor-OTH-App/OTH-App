@@ -12,15 +12,15 @@ class BusConnectionRepository {
 
   static final BusConnectionRepository instance = BusConnectionRepository._();
 
-  static const recentSelectedBusStartLocation = "SELECTED_BUS_START_LOCATION";
+  static const recentSelectedBusStartLocation = 'SELECTED_BUS_START_LOCATION';
 
   SharedPreferences _prefs;
 
   List<BusStartLocation> getBusStartLocations() => [
-        BusStartLocation(id: 4014025, name: "OTH Regensburg"),
-        BusStartLocation(id: 4015016, name: "Prüfening"),
-        BusStartLocation(id: 4014030, name: "Techcampus / OTH"),
-        BusStartLocation(id: 4014080, name: "Universität Regensburg"),
+        BusStartLocation(id: 4014025, name: 'OTH Regensburg'),
+        BusStartLocation(id: 4015016, name: 'Prüfening'),
+        BusStartLocation(id: 4014030, name: 'Techcampus / OTH'),
+        BusStartLocation(id: 4014080, name: 'Universität Regensburg'),
       ];
 
   Future<List<BusLine>> fetchBusLinePlan(

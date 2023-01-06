@@ -22,29 +22,29 @@ class Faculty {
       this.professors});
 
   Faculty.fromJson(Map<String, dynamic> data) {
-    name = data["name"];
-    identifier = data["identifier"];
+    name = data['name'];
+    identifier = data['identifier'];
     feeds =
-        data["feeds"].map<Feed>((feed) => Feed.fromJson(feed)).toList();
-    selectedInFeed = data["selectedInFeed"] ?? false;
-    color = data["color"] != null
-        ? Color(int.parse("0xff" + data["color"].toString()))
+        data['feeds'].map<Feed>((feed) => Feed.fromJson(feed)).toList();
+    selectedInFeed = data['selectedInFeed'] ?? false;
+    color = data['color'] != null
+        ? Color(int.parse('0xff' + data['color'].toString()))
         : null;
-    semesters = data["semesters"]
+    semesters = data['semesters']
         ?.map<Semester>((semester) => Semester.fromJson(semester))
         ?.toList();
-    professors = data["lecturer"]
+    professors = data['lecturer']
         ?.map<Professor>((professor) => Professor.fromJson(professor))
         ?.toList();
   }
 
   Map<String, dynamic> toMap() => {
-        "name": name,
-        "identifier": identifier,
-        "feeds": feeds.map((feed) => feed.toMap()).toList(),
-        "selectedInFeed": selectedInFeed,
-        "color": color?.toString()?.substring(10, color.toString().length - 1),
-        "semesters": semesters?.map((semester) => semester.toMap())?.toList(),
-        "lecturer": professors?.map((professor) => professor.toMap())?.toList(),
+        'name': name,
+        'identifier': identifier,
+        'feeds': feeds.map((feed) => feed.toMap()).toList(),
+        'selectedInFeed': selectedInFeed,
+        'color': color?.toString()?.substring(10, color.toString().length - 1),
+        'semesters': semesters?.map((semester) => semester.toMap())?.toList(),
+        'lecturer': professors?.map((professor) => professor.toMap())?.toList(),
       };
 }

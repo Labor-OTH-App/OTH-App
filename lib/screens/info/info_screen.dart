@@ -9,7 +9,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class InfoScreen extends StatelessWidget {
-  static const routeName = "/info-screen";
+  static const routeName = '/info-screen';
 
   const InfoScreen({Key key}) : super(key: key);
 

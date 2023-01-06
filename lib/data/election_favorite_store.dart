@@ -6,7 +6,7 @@ import 'package:sembast/sembast.dart';
 class ElectionFavoriteStore {
   static final instance = ElectionFavoriteStore._();
 
-  static const NAME = "election_favorite_store";
+  static const NAME = 'election_favorite_store';
 
   ElectionFavoriteStore._();
 

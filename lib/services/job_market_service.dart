@@ -12,7 +12,7 @@ class JobMarketService {
 
   final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
 
-  final dateFormat = DateFormat("yyyy-MM-dd");
+  final dateFormat = DateFormat('yyyy-MM-dd');
 
   Future<JobFilterOptions> getJobMarketInformation() async {
     try {
@@ -26,7 +26,7 @@ class JobMarketService {
       return filter;
     } catch (error, stacktrace) {
       AppLogger.e(
-          "Error while getting job market information.", error, stacktrace);
+          'Error while getting job market information.', error, stacktrace);
       return Future.error(error);
     }
   }
@@ -42,18 +42,18 @@ class JobMarketService {
       DateTime since,
       int max = 20}) async {
     try {
-      Map<String, dynamic> payload = {"max": max};
+      Map<String, dynamic> payload = {'max': max};
 
-      if (faculty.isNotEmpty) payload["faculty"] = faculty;
-      if (type != null && type.isNotEmpty) payload["type"] = type;
+      if (faculty.isNotEmpty) payload['faculty'] = faculty;
+      if (type != null && type.isNotEmpty) payload['type'] = type;
       if (industry != null && industry.isNotEmpty) {
-        payload["industry"] = industry;
+        payload['industry'] = industry;
       }
-      if (text.isNotEmpty) payload["text"] = text;
-      if (country.isNotEmpty) payload["country"] = country;
-      if (company.isNotEmpty) payload["company"] = company;
-      if (location != null) payload["location"] = location.toMap();
-      if (since != null) payload["since"] = dateFormat.format(since);
+      if (text.isNotEmpty) payload['text'] = text;
+      if (country.isNotEmpty) payload['country'] = country;
+      if (company.isNotEmpty) payload['company'] = company;
+      if (location != null) payload['location'] = location.toMap();
+      if (since != null) payload['since'] = dateFormat.format(since);
 
       final response = await _baseService.post(
           apiUrl + APIConfig.JOB_MARKET_LIST_JOBS, payload);
@@ -65,7 +65,7 @@ class JobMarketService {
 
       return jobItems;
     } catch (error, stacktrace) {
-      AppLogger.e("Error while getting jobs.", error, stacktrace);
+      AppLogger.e('Error while getting jobs.', error, stacktrace);
       return Future.error(error);
     }
   }
@@ -73,18 +73,18 @@ class JobMarketService {
   Future<JobItemDetails> getJobById(int jobId) async {
     try {
       final response = await _baseService
-          .get(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS + "/$jobId");
+          .get(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS + '/$jobId');
 
       return JobItemDetails.fromJson(response.data);
     } catch (error, stacktrace) {
-      AppLogger.e("Error while getting job with id $jobId.", error, stacktrace);
+      AppLogger.e('Error while getting job with id $jobId.', error, stacktrace);
       return Future.error(error);
     }
   }
 
   Future<int> getNewJobs(DateTime since) async {
     try {
-      var queryParameters = {"since": dateFormat.format(since)};
+      var queryParameters = {'since': dateFormat.format(since)};
 
       final response = await _baseService
           .get(apiUrl + APIConfig.JOB_MARKET_NEW_JOBS, query: queryParameters);
@@ -92,7 +92,7 @@ class JobMarketService {
       return response.data;
     } catch (error, stacktrace) {
       AppLogger.e(
-          "Error while getting new jobs since $since.", error, stacktrace);
+          'Error while getting new jobs since $since.', error, stacktrace);
       return Future.error(error);
     }
   }

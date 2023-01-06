@@ -24,7 +24,7 @@ class ClearStores {
     }
     if (calendarEvents) {
       await CalendarStore.instance.deleteAll();
-      await prefs.remove("deltaToken");
+      await prefs.remove('deltaToken');
     }
     if (faculties) {
       await FacultyStore.instance.deleteAll();
@@ -39,15 +39,15 @@ class ClearStores {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     int buildNr = int.tryParse(packageInfo.buildNumber) ?? 1;
-    int lastBuildNr = prefs.getInt("lastBuildNr") ?? 0;
+    int lastBuildNr = prefs.getInt('lastBuildNr') ?? 0;
 
     if (ALWAYS_CLEAR_STORES ||
         (buildNr >= BUILD_NR_AFTER_WHICH_TO_CLEAR_STORES &&
             buildNr != lastBuildNr)) {
       await clearData(calendarEvents: true, prefs: prefs);
-      AppLogger.d("cleared events and deltaToken");
+      AppLogger.d('cleared events and deltaToken');
     }
 
-    prefs.setInt("lastBuildNr", buildNr);
+    prefs.setInt('lastBuildNr', buildNr);
   }
 }

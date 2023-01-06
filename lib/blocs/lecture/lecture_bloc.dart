@@ -33,7 +33,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
         if (lectures.isNotEmpty) yield LectureLoaded(lectures);
       } catch (error, stacktrace) {
         AppLogger.e(
-            "Error while loading lectures from store.", error, stacktrace);
+            'Error while loading lectures from store.', error, stacktrace);
       }
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
@@ -50,7 +50,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           yield LectureLoaded(lectures);
         }
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading lectures.", error, stacktrace);
+        AppLogger.e('Error while loading lectures.', error, stacktrace);
       }
     } else if (event is UpdateLecture) {
       try {
@@ -68,7 +68,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           yield LectureLoaded(lectures);
         }
       } catch (error, stacktrace) {
-        AppLogger.e("Error while updating lectures.", error, stacktrace);
+        AppLogger.e('Error while updating lectures.', error, stacktrace);
       }
     }
   }

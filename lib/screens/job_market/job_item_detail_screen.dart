@@ -12,7 +12,7 @@ import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobItemDetailScreen extends StatefulWidget {
-  static const routeName = "/job_item_detail_screen";
+  static const routeName = '/job_item_detail_screen';
 
   const JobItemDetailScreen({Key key}) : super(key: key);
 
@@ -48,7 +48,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
           if (!snapshot.hasError && snapshot.hasData) {
             return ListTile(
               leading: const ImageIcon(
-                  AssetImage("assets/icons/job_market/pdf.png"),
+                  AssetImage('assets/icons/job_market/pdf.png'),
                   size: 22,
                   color: Colors.black),
               title: Text(
@@ -105,18 +105,18 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                           ListTile(
                             leading: const ImageIcon(
                                 AssetImage(
-                                    "assets/icons/nav_menu/graduate_cap.png"),
+                                    'assets/icons/nav_menu/graduate_cap.png'),
                                 size: 22,
                                 color: Colors.black),
                             title: Text(
-                              _jobItemDetails.faculties.join(", "),
+                              _jobItemDetails.faculties.join(', '),
                               style: const TextStyle(color: Colors.black),
                             ),
                           ),
                           ListTile(
                             leading: const ImageIcon(
                                 AssetImage(
-                                    "assets/icons/job_market/hotel-with-three-floors.png"),
+                                    'assets/icons/job_market/hotel-with-three-floors.png'),
                                 size: 20,
                                 color: Colors.black),
                             title: Text(
@@ -127,7 +127,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                           ListTile(
                             leading: const ImageIcon(
                                 AssetImage(
-                                    "assets/icons/job_market/map-placeholder.png"),
+                                    'assets/icons/job_market/map-placeholder.png'),
                                 size: 20,
                                 color: Colors.black),
                             title: Text(
@@ -138,18 +138,18 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                           ListTile(
                             leading: const ImageIcon(
                                 AssetImage(
-                                    "assets/icons/job_market/round-account-button-with-user-inside.png"),
+                                    'assets/icons/job_market/round-account-button-with-user-inside.png'),
                                 size: 20,
                                 color: Colors.black),
                             title: Text(
-                              "${_jobItemDetails.contactForename} ${_jobItemDetails.contactSurname}\n${_jobItemDetails.contactEmail}",
+                              '${_jobItemDetails.contactForename} ${_jobItemDetails.contactSurname}\n${_jobItemDetails.contactEmail}',
                               style: const TextStyle(color: Colors.black),
                             ),
                           ),
                           ListTile(
                             leading: const ImageIcon(
                                 AssetImage(
-                                    "assets/icons/job_market/internet.png"),
+                                    'assets/icons/job_market/internet.png'),
                                 size: 20,
                                 color: Colors.black),
                             title: Text(_loc.job_item_detail_job_board,
@@ -160,7 +160,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                             errorContent: ListTile(
                               leading: const ImageIcon(
                                   AssetImage(
-                                      "assets/icons/job_market/rounded-info-button.png"),
+                                      'assets/icons/job_market/rounded-info-button.png'),
                                   size: 20,
                                   color: Colors.black),
                               title: Text(
@@ -180,7 +180,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                 child: Padding(
                   padding: const EdgeInsets.only(right: 10.0, bottom: 4.0),
                   child: Text(
-                    DateFormat("dd.MM.yyyy")
+                    DateFormat('dd.MM.yyyy')
                         .format(_jobItemDetails.creationDate),
                     style: const TextStyle(color: Colors.black38),
                   ),

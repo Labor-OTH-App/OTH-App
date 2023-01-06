@@ -9,7 +9,7 @@ import 'base_service.dart';
 
 class CanteenService {
   final BaseService _baseService = BaseService();
-  final DateFormat _dateFormat = DateFormat("yyyy-MM-dd");
+  final DateFormat _dateFormat = DateFormat('yyyy-MM-dd');
 
   Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {
     try {
@@ -18,21 +18,21 @@ class CanteenService {
       var dateString = _dateFormat.format(date);
 
       final response = await _baseService
-          .get(APIConfig.OPEN_MENSA_API + "/$canteenId/days/$dateString/meals");
+          .get(APIConfig.OPEN_MENSA_API + '/$canteenId/days/$dateString/meals');
       final rawFood = List.from(response.data);
 
       List<Food> foodItems =
           rawFood.map((food) => Food.fromJson(food)).toList();
 
       final String postData =
-          "_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_";
+          '_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_';
       final semiStructuredData = await _baseService.postUrlEncoded(
           APIConfig.OPEN_MENSA_MEAL_PLANS_API, postData);
       sortFoodInfo(semiStructuredData, foodItems);
 
       return foodItems;
     } on DioError catch (error, stacktrace) {
-      AppLogger.e("Error while fetching food.", error, stacktrace);
+      AppLogger.e('Error while fetching food.', error, stacktrace);
 
       if (error.response.statusCode == 404) {
         return List.empty(growable: true);
@@ -40,7 +40,7 @@ class CanteenService {
         return Future.error(error);
       }
     } catch (error, stacktrace) {
-      AppLogger.e("Error while fetching food.", error, stacktrace);
+      AppLogger.e('Error while fetching food.', error, stacktrace);
       return Future.error(error);
     }
   }

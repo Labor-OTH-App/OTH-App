@@ -31,7 +31,7 @@ void sortFoodInfo(Response rawData, List<Food> foodItems) async {
   );
 
   RegExp regExpFoodInfoToSortedUrl = RegExp(
-    r"www(.+?)\.jpg",
+    r'www(.+?)\.jpg',
     caseSensitive: false,
     multiLine: false,
   );

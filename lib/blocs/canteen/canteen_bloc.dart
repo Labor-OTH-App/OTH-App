@@ -48,7 +48,7 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
         yield CanteenPlanLoaded(food);
       }
     } catch (error, stacktrace) {
-      AppLogger.e("Error while loading canteen plan.", error, stacktrace);
+      AppLogger.e('Error while loading canteen plan.', error, stacktrace);
       yield CanteenPlanLoadingError();
     }
   }

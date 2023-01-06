@@ -12,7 +12,7 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobMarketFavoritesScreen extends StatefulWidget {
-  static const routeName = "/job_market_favorites_screen";
+  static const routeName = '/job_market_favorites_screen';
 
   const JobMarketFavoritesScreen({Key key}) : super(key: key);
 

@@ -25,10 +25,10 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     _jobMarketSelectedFilterStore = JobMarketSelectedFilterStore.instance;
 
     _selectedJobFilter = JobFilter(
-        jobTitle: "",
+        jobTitle: '',
         jobTypes: List<JobType>.empty(growable: true),
         faculty: null,
-        country: "",
+        country: '',
         industries: List<JobIndustry>.empty(growable: true));
   }
 
@@ -50,7 +50,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
       }
       yield MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter);
     } catch (error, stacktrace) {
-      AppLogger.e("Error while loading meta data.", error, stacktrace);
+      AppLogger.e('Error while loading meta data.', error, stacktrace);
       yield MetaDataLoading();
       yield MetaDataLoadingError();
     }

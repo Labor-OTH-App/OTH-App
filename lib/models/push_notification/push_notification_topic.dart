@@ -33,12 +33,12 @@ class PushNotificationTopic extends Equatable {
       : this(topic.key, topic.name, subscribed);
 
   PushNotificationTopic.fromJson(Map<String, dynamic> props)
-      : this(props["key"], props["name"], props["subscribed"]);
+      : this(props['key'], props['name'], props['subscribed']);
 
   Map<String, dynamic> toMap() => {
-        "key": key,
-        "name": name,
-        "subscribed": subscribed,
+        'key': key,
+        'name': name,
+        'subscribed': subscribed,
       };
 
   @override

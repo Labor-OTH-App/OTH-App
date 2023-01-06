@@ -8,7 +8,7 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PdfFromDataScreen extends StatelessWidget {
-  static const routeName = "/show_pdf_from_data_screen";
+  static const routeName = '/show_pdf_from_data_screen';
 
   const PdfFromDataScreen({Key key}) : super(key: key);
 
@@ -23,7 +23,7 @@ class PdfFromDataScreen extends StatelessWidget {
         subject: 'Job Details',
       );
     } catch (error, stacktrace) {
-      AppLogger.e("Error while sharing pdf.", error, stacktrace);
+      AppLogger.e('Error while sharing pdf.', error, stacktrace);
 
       // Display Error SnackBar
       SnackBar errorSnackBar = SnackBar(

@@ -11,7 +11,7 @@ import 'package:photo_view/photo_view.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FeedbackScreen extends StatefulWidget {
-  static const routeName = "/feedback-screen";
+  static const routeName = '/feedback-screen';
 
   const FeedbackScreen({Key key}) : super(key: key);
 
@@ -36,7 +36,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   List<Uint8List> selectedImages = [];
   AssetImage emptyImg =
-      const AssetImage("assets/icons/feedback/img_placeholder.png");
+      const AssetImage('assets/icons/feedback/img_placeholder.png');
 
   @override
   void dispose() {
@@ -161,15 +161,15 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   String giveTextback(String selectedCat) {
-    if (selectedCat == "Bug") {
+    if (selectedCat == 'Bug') {
       return _loc.feedback_form_hint_type_bug;
-    } else if (selectedCat == "Feedback") {
+    } else if (selectedCat == 'Feedback') {
       return _loc.feedback_form_hint_type_feedback;
-    } else if (selectedCat == "Idee") {
+    } else if (selectedCat == 'Idee') {
       return _loc.feedback_form_hint_type_idea;
     }
 
-    return "Tipp";
+    return 'Tipp';
   }
 
   Widget _textFieldWidget(String hintText, TextEditingController controller) {
@@ -447,28 +447,28 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       Map<String, dynamic> payload = {};
       Map<String, dynamic> ai = {};
 
-      payload["category"] = _selectedCat;
-      payload["message"] = _messageController.text;
+      payload['category'] = _selectedCat;
+      payload['message'] = _messageController.text;
 
       if (Platform.isAndroid) {
-        ai["OS"] = "Android";
-        payload["additionalInfo"] = ai;
+        ai['OS'] = 'Android';
+        payload['additionalInfo'] = ai;
       } else if (Platform.isIOS) {
-        ai["OS"] = "iOS";
-        payload["additionalInfo"] = ai;
+        ai['OS'] = 'iOS';
+        payload['additionalInfo'] = ai;
       }
 
       if (_contactAddressController.text.isNotEmpty) {
-        payload["contactAddress"] = _contactAddressController.text;
+        payload['contactAddress'] = _contactAddressController.text;
       }
 
       if (selectedImages.isNotEmpty) {
-        var imgArray = List.filled(selectedImages.length, "", growable: false);
+        var imgArray = List.filled(selectedImages.length, '', growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
-          imgArray[iImg] = "data:image/png;base64," +
+          imgArray[iImg] = 'data:image/png;base64,' +
               base64Encode(selectedImages.elementAt(iImg));
         }
-        payload["images"] = imgArray;
+        payload['images'] = imgArray;
       }
 
       const apiUrl = APIConfig.STG_API_URL + APIConfig.API_VERSION_PATH;
@@ -496,7 +496,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     } catch (error, stacktrace) {
       _showSendingResponseDialog(
           context, _loc.feedback_dialog_sending_response_error);
-      AppLogger.e("Error while sending feedback.", error, stacktrace);
+      AppLogger.e('Error while sending feedback.', error, stacktrace);
       return Future.error(error);
     }
   }

@@ -565,8 +565,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 ? selectedFilter.industries
                                         .sublist(0, 2)
                                         .map((industry) => industry.identifier)
-                                        .join(", ") +
-                                    "..."
+                                        .join(', ') +
+                                    '...'
                                 : selectedFilter.industries[0].identifier,
                             textAlign: TextAlign.left,
                             style: const TextStyle(
@@ -635,8 +635,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                 ? selectedFilter.jobTypes
                                         .sublist(0, 2)
                                         .map((jobType) => jobType.identifier)
-                                        .join(", ") +
-                                    "..."
+                                        .join(', ') +
+                                    '...'
                                 : selectedFilter.jobTypes[0].identifier,
                             textAlign: TextAlign.left,
                             style: const TextStyle(

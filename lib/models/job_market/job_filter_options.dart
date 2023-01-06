@@ -25,18 +25,18 @@ class JobFilterOptions {
   factory JobFilterOptions.fromJson(Map<String, dynamic> json) =>
       JobFilterOptions(
         industries: List<JobIndustry>.from(
-            json["industries"].map((x) => JobIndustry.fromJson(x))),
+            json['industries'].map((x) => JobIndustry.fromJson(x))),
         jobTypes: List<JobType>.from(
-            json["jobtypes"].map((x) => JobType.fromJson(x))),
-        countries: List<String>.from(json["countries"].map((x) => x)),
-        companies: List<String>.from(json["companies"].map((x) => x)),
+            json['jobtypes'].map((x) => JobType.fromJson(x))),
+        countries: List<String>.from(json['countries'].map((x) => x)),
+        companies: List<String>.from(json['companies'].map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
-        "industries": List<dynamic>.from(industries.map((x) => x.toJson())),
-        "jobtypes": List<dynamic>.from(jobTypes.map((x) => x.toJson())),
-        "countries": List<dynamic>.from(countries.map((x) => x)),
-        "companies": List<dynamic>.from(companies.map((x) => x)),
+        'industries': List<dynamic>.from(industries.map((x) => x.toJson())),
+        'jobtypes': List<dynamic>.from(jobTypes.map((x) => x.toJson())),
+        'countries': List<dynamic>.from(countries.map((x) => x)),
+        'companies': List<dynamic>.from(companies.map((x) => x)),
       };
 }
 
@@ -50,13 +50,13 @@ class JobType {
   String identifier;
 
   factory JobType.fromJson(Map<String, dynamic> json) => JobType(
-        id: json["id"],
-        identifier: json["identifier"],
+        id: json['id'],
+        identifier: json['identifier'],
       );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "identifier": identifier,
+        'id': id,
+        'identifier': identifier,
       };
 }
 
@@ -70,12 +70,12 @@ class JobIndustry {
   String identifier;
 
   factory JobIndustry.fromJson(Map<String, dynamic> json) => JobIndustry(
-        id: json["id"],
-        identifier: json["identifier"],
+        id: json['id'],
+        identifier: json['identifier'],
       );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "identifier": identifier,
+        'id': id,
+        'identifier': identifier,
       };
 }

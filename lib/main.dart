@@ -292,7 +292,7 @@ class OthApp extends StatelessWidget {
 }
 
 class HomeScreen extends StatefulWidget {
-  static const routeName = "/home-screen";
+  static const routeName = '/home-screen';
 
   const HomeScreen({Key key}) : super(key: key);
 
@@ -341,31 +341,31 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   void goToScreenAfterNotification(String payload) async {
-    if (payload != null && payload != "") {
+    if (payload != null && payload != '') {
       Map<String, dynamic> jsonPayload = json.decode(payload);
 
       Navigator.of(context).popUntil((route) => route.isFirst);
 
-      if (jsonPayload.containsKey("event")) {
-        AppLogger.d("Received Event Payload.");
+      if (jsonPayload.containsKey('event')) {
+        AppLogger.d('Received Event Payload.');
         Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
         Navigator.pushNamed(context, EventDetailScreen.routeName,
-            arguments: Event.fromJson(jsonPayload["event"]));
-      } else if (jsonPayload.containsKey("timetableOccurrence") &&
-          jsonPayload.containsKey("subject")) {
-        AppLogger.d("Received TimetableOccurrence Payload.");
+            arguments: Event.fromJson(jsonPayload['event']));
+      } else if (jsonPayload.containsKey('timetableOccurrence') &&
+          jsonPayload.containsKey('subject')) {
+        AppLogger.d('Received TimetableOccurrence Payload.');
         Navigator.pushNamed(context, TimetableScreen.routeName);
         Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
             arguments:
                 TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
-      } else if (jsonPayload.containsKey("elections")) {
-        AppLogger.d("Received Election Payload.");
+      } else if (jsonPayload.containsKey('elections')) {
+        AppLogger.d('Received Election Payload.');
         Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
       } else {
-        AppLogger.d("Unknown payload received:" + payload);
+        AppLogger.d('Unknown payload received:' + payload);
       }
     } else {
-      AppLogger.d("No notification payload received.");
+      AppLogger.d('No notification payload received.');
     }
   }
 
@@ -392,9 +392,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     electionInfo, dateNow) ||
                 (DebugConfig.activeElectionScreenInDebug(kReleaseMode))) {
               // format text for button
-              DateFormat formatter = DateFormat("dd. MMM", "de_DE");
+              DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
               String date = formatter.format(electionInfo.electionStart) +
-                  " - " +
+                  ' - ' +
                   formatter.format(electionInfo.electionEnd);
               // get year for heading
               String heading =
@@ -448,7 +448,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                   children: [
                                     ImageIcon(
                                       const AssetImage(
-                                          "assets/icons/election/dropping-vote-in-box.png"),
+                                          'assets/icons/election/dropping-vote-in-box.png'),
                                       size: 30,
                                       color: Theme.of(context)
                                           .colorScheme

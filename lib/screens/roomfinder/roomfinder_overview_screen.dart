@@ -19,7 +19,7 @@ import 'package:oth_app/providers/config.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomFinderOverviewScreen extends StatefulWidget {
-  static const routeName = "/roomfinder_overview_screen";
+  static const routeName = '/roomfinder_overview_screen';
 
   const RoomFinderOverviewScreen({Key key}) : super(key: key);
 
@@ -33,7 +33,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   // PDF Url for the campus plan
   static const String campusPlanUrl =
-      "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
+      'https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf';
 
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
@@ -163,7 +163,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
             ),
             CircleAvatar(
               radius: 28,
-              backgroundColor: Color(int.parse("0xffcfd1d1")),
+              backgroundColor: Color(int.parse('0xffcfd1d1')),
               child: IconButton(
                 icon: const Icon(Icons.refresh_outlined,
                     size: 30, color: Colors.black),

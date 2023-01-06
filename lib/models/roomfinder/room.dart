@@ -12,22 +12,22 @@ class Room {
       this.floor);
 
   Room.fromJson(Map<String, dynamic> data) {
-    name = data["name"];
-    longName = data["longName"];
-    type = data["type"];
-    equipmentIds = data["equipment"].toList().cast<int>();
-    times = data["times"]
+    name = data['name'];
+    longName = data['longName'];
+    type = data['type'];
+    equipmentIds = data['equipment'].toList().cast<int>();
+    times = data['times']
         .map<RoomTime>((times) => RoomTime.fromJson(times))
         .toList();
-    floor = data["floor"];
+    floor = data['floor'];
   }
 
   Map<String, dynamic> toMap() => {
-        "name": name,
-        "longName": longName,
-        "type": type,
-        "equipment": equipmentIds,
-        "times": times.map((times) => times.toMap()).toList(),
-        "floor": floor,
+        'name': name,
+        'longName': longName,
+        'type': type,
+        'equipment': equipmentIds,
+        'times': times.map((times) => times.toMap()).toList(),
+        'floor': floor,
       };
 }

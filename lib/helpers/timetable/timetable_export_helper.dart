@@ -7,10 +7,10 @@ class ExportHelper {
 
   static RecurrenceRule getRecurrenceRule(Occurrence occurrence) {
     Repetition rep = occurrence.repetition;
-    if ("Repetition.weekly" == rep.toString()) {
+    if ('Repetition.weekly' == rep.toString()) {
       return RecurrenceRule(RecurrenceFrequency.Weekly,
           endDate: occurrence.timetableOccurrences.last.endTime);
-    } else if ("Repetition.twoWeekly" == rep.toString()) {
+    } else if ('Repetition.twoWeekly' == rep.toString()) {
       return RecurrenceRule(RecurrenceFrequency.Weekly,
           interval: 2, endDate: occurrence.timetableOccurrences.last.endTime);
     }
@@ -22,8 +22,8 @@ class ExportHelper {
       Subject subject, Occurrence occurrence, String calendarId) {
     String exerciseOrLecture;
     occurrence.exercise
-        ? exerciseOrLecture = "Übung"
-        : exerciseOrLecture = "Vorlesung";
+        ? exerciseOrLecture = 'Übung'
+        : exerciseOrLecture = 'Vorlesung';
     Repetition rep = occurrence.repetition;
     final event = Event(calendarId);
     event.title = subject.shortName;
@@ -38,9 +38,9 @@ class ExportHelper {
       event.recurrenceRule = getRecurrenceRule(occurrence);
     }
     event.description = subject.name +
-        "\n\n" +
+        '\n\n' +
         exerciseOrLecture +
-        "\n\n" +
+        '\n\n' +
         subject.generalNote;
     return event;
   }

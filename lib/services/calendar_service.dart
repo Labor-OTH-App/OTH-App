@@ -75,7 +75,7 @@ class CalendarService {
 
       return parsedEvents;
     } catch (error, stacktrace) {
-      AppLogger.e("Error while getting events.", error, stacktrace);
+      AppLogger.e('Error while getting events.', error, stacktrace);
       if (error is DioError) {
         if (error.response.statusCode == 400) {
           await CalendarStore.instance.deleteAll();
@@ -107,7 +107,7 @@ class CalendarService {
   }
 
   Map<String, String> _getQueryParameters() {
-    var dateFormat = DateFormat("yyyy-MM-dd");
+    var dateFormat = DateFormat('yyyy-MM-dd');
 
     var currentDate = DateTime.now();
     var formattedMinStartDate = dateFormat.format(

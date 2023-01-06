@@ -10,7 +10,7 @@ import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomFinderDetailRoomsScreen extends StatefulWidget {
-  static const routeName = "/roomfinder_free_rooms_screen";
+  static const routeName = '/roomfinder_free_rooms_screen';
 
   const RoomFinderDetailRoomsScreen({Key key}) : super(key: key);
 

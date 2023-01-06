@@ -59,11 +59,11 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
         builder: (BuildContext ctx) {
           return TimeSelectionDialog(
             selectedTime: (_newStartDate.hour.toString().length == 1
-                    ? "0${_newStartDate.hour}"
+                    ? '0${_newStartDate.hour}'
                     : _newStartDate.hour.toString()) +
-                ":" +
+                ':' +
                 (_newStartDate.minute.toString().length == 1
-                    ? "0${_newStartDate.minute}"
+                    ? '0${_newStartDate.minute}'
                     : _newStartDate.minute.toString()),
             startTime: true,
           );
@@ -100,11 +100,11 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
         builder: (BuildContext ctx) {
           return TimeSelectionDialog(
             selectedTime: (_newEndDate.hour.toString().length == 1
-                    ? "0${_newEndDate.hour}"
+                    ? '0${_newEndDate.hour}'
                     : _newEndDate.hour.toString()) +
-                ":" +
+                ':' +
                 (_newEndDate.minute.toString().length == 1
-                    ? "0${_newEndDate.minute}"
+                    ? '0${_newEndDate.minute}'
                     : _newEndDate.minute.toString()),
             startTime: false,
           );

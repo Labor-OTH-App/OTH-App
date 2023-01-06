@@ -21,19 +21,19 @@ class RoomFinderService {
     try {
       // Setting up query parameters
       Map<String, dynamic> queryParameters = {};
-      if (date != null) queryParameters["date"] = dateFormat.format(date);
+      if (date != null) queryParameters['date'] = dateFormat.format(date);
       if (roomTime != null) {
         if (roomTime.start.isNotEmpty) {
-          queryParameters["start"] = roomTime.start;
+          queryParameters['start'] = roomTime.start;
         }
-        if (roomTime.end.isNotEmpty) queryParameters["end"] = roomTime.end;
+        if (roomTime.end.isNotEmpty) queryParameters['end'] = roomTime.end;
       }
-      if (buildingLetter != null) queryParameters["building"] = buildingLetter;
+      if (buildingLetter != null) queryParameters['building'] = buildingLetter;
       if (equipment != null) {
-        queryParameters["equipment"] =
+        queryParameters['equipment'] =
             equipment.map((equipment) => equipment.id).toList();
       }
-      if (roomTypes != null) queryParameters["roomType"] = roomTypes;
+      if (roomTypes != null) queryParameters['roomType'] = roomTypes;
 
       // Building the URL out of the query parameters (dio package did the encoding wrong, thus it had to be done manually)
       var path = APIConfig.ROOMFINDER_PATH +

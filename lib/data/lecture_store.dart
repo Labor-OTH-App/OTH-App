@@ -4,7 +4,7 @@ import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:sembast/sembast.dart';
 
 class LectureStore {
-  static const NAME = "lecture_store";
+  static const NAME = 'lecture_store';
 
   static final instance = LectureStore._();
 

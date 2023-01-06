@@ -4,7 +4,7 @@ import 'package:oth_app/models/university_room/university_room.dart';
 import 'package:sembast/sembast.dart';
 
 class RoomStore {
-  static const NAME = "room_store";
+  static const NAME = 'room_store';
 
   static final instance = RoomStore._();
 

@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RssFeedScreen extends StatefulWidget {
-  static const routeName = "/rss_feed_screen";
+  static const routeName = '/rss_feed_screen';
 
   const RssFeedScreen({Key key}) : super(key: key);
 
@@ -131,7 +131,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
           ),
           CircleAvatar(
             radius: 28,
-            backgroundColor: Color(int.parse("0xffcfd1d1")),
+            backgroundColor: Color(int.parse('0xffcfd1d1')),
             child: IconButton(
               icon: const Icon(Icons.refresh_outlined,
                   size: 30, color: Colors.black),

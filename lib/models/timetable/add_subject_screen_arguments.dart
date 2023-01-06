@@ -7,7 +7,7 @@ class AddSubjectScreenArguments {
   AddSubjectScreenArguments({this.subject, this.timeSlotStartDate});
 
   Map<String, dynamic> toMap() => {
-        "subject": subject,
-        "timeSlotStartDate": timeSlotStartDate,
+        'subject': subject,
+        'timeSlotStartDate': timeSlotStartDate,
       };
 }

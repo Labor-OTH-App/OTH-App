@@ -7,7 +7,7 @@ class LectureService {
 
   Future<List<Lecture>> getLecturesOfFaculty(String facultyId) async {
     final response = await _baseService
-        .get(APIConfig.FACULTY_PATH + "/$facultyId" + APIConfig.LECTURES_PATH);
+        .get(APIConfig.FACULTY_PATH + '/$facultyId' + APIConfig.LECTURES_PATH);
 
     List rawLectures = List.from(response.data);
 

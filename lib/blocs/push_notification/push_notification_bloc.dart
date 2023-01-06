@@ -56,11 +56,11 @@ class PushNotificationBloc
 
         yield PushNotificationLoaded(List.unmodifiable(event.topics));
       } else {
-        throw "Event not supported $event";
+        throw 'Event not supported $event';
       }
     } catch (error, stacktrace) {
       AppLogger.e(
-          "Error occured while processing event $event", error, stacktrace);
+          'Error occured while processing event $event', error, stacktrace);
       yield PushNotificationLoadingError(error.toString());
     }
   }

@@ -12,7 +12,7 @@ import 'package:oth_app/repositories/election_repository.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateDetailScreen extends StatefulWidget {
-  static const routeName = "/candidate_detail_screen";
+  static const routeName = '/candidate_detail_screen';
 
   const CandidateDetailScreen({Key key}) : super(key: key);
 
@@ -173,7 +173,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
   }
 
   Widget _buildErrorContent() {
-    return const Center(child: Text("Error while displaying candidate"));
+    return const Center(child: Text('Error while displaying candidate'));
   }
 
   Widget _appBarView() => AppBar(

@@ -48,7 +48,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
-        AppLogger.e("Error while loading news feed.", error, stacktrace);
+        AppLogger.e('Error while loading news feed.', error, stacktrace);
       }
       try {
         List<Faculty> faculties = await _facultyRepository.getAll();
@@ -62,7 +62,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
-        AppLogger.e("Error while loading news feed.", error, stacktrace);
+        AppLogger.e('Error while loading news feed.', error, stacktrace);
       }
     } else if (event is UpdateNewsFeed) {
       try {
@@ -100,7 +100,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       } catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
-        AppLogger.e("Error while updating news feed.", error, stacktrace);
+        AppLogger.e('Error while updating news feed.', error, stacktrace);
       }
     } else if (event is UpdateDateNewsFeed) {
       try {
@@ -112,7 +112,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoaded(
             tmpFaculties, tmpAdditionalFeeds, tmpItems, newItemCount);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while updating news feed.", error, stacktrace);
+        AppLogger.e('Error while updating news feed.', error, stacktrace);
         yield NewsFeedLoading();
         yield NewsFeedFailed();
       }
@@ -131,7 +131,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     }
     for (Faculty f in faculties) {
-      if (f.name != "Alumni") {
+      if (f.name != 'Alumni') {
         if (f.selectedInFeed) {
           feedItems.addAll(await RssFeedHelpers()
               .getFeed(RssFeedHelpers.STUDIUM_URL, Colors.black));

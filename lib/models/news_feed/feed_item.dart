@@ -12,22 +12,22 @@ class FeedItem {
       this.color);
 
   FeedItem.fromJson(Map<String, dynamic> data) {
-    title = data["title"];
-    description = data["description"];
-    link = data["link"];
-    date = data["date"] != null ? DateTime.parse(data["date"]) : null;
-    content = data["content"];
-    color = data["color"] != null
-        ? Color(int.parse("0xff" + data["color"].toString()))
+    title = data['title'];
+    description = data['description'];
+    link = data['link'];
+    date = data['date'] != null ? DateTime.parse(data['date']) : null;
+    content = data['content'];
+    color = data['color'] != null
+        ? Color(int.parse('0xff' + data['color'].toString()))
         : null;
   }
 
   Map<String, dynamic> toMap() => {
-        "title": title,
-        "description": description,
-        "link": link,
-        "date": date.toIso8601String(),
-        "content": content,
-        "color": color?.toString()?.substring(10, color.toString().length - 1),
+        'title': title,
+        'description': description,
+        'link': link,
+        'date': date.toIso8601String(),
+        'content': content,
+        'color': color?.toString()?.substring(10, color.toString().length - 1),
       };
 }

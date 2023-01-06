@@ -9,7 +9,7 @@ import 'package:oth_app/widgets/canteen/food_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CanteenOverviewScreen extends StatefulWidget {
-  static const routeName = "/canteen";
+  static const routeName = '/canteen';
 
   const CanteenOverviewScreen({Key key}) : super(key: key);
 
@@ -103,7 +103,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
           popupMenuEntries.addAll([
             const PopupMenuDivider(),
-            PopupMenuItem(value: "ok", child: Text(_loc.canteen_okay))
+            PopupMenuItem(value: 'ok', child: Text(_loc.canteen_okay))
           ]);
 
           return popupMenuEntries;

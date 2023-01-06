@@ -26,7 +26,7 @@ void main() {
   // });
 
   /// Simple flutter test function
-  test("addition should match value", () {
+  test('addition should match value', () {
     expect(1 + 1, 2);
   });
 }

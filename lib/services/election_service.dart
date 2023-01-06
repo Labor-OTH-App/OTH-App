@@ -14,11 +14,11 @@ class ElectionService {
       ElectionInfo info = ElectionInfo.fromJson(response.data);
       return info;
     } on DioError catch (error, stacktrace) {
-      AppLogger.e("Error while fetching election info.", error, stacktrace);
+      AppLogger.e('Error while fetching election info.', error, stacktrace);
 
       return Future.error(error);
     } catch (error, stacktrace) {
-      AppLogger.e("Error while fetching election info.", error, stacktrace);
+      AppLogger.e('Error while fetching election info.', error, stacktrace);
       return Future.error(error);
     }
   }
@@ -32,14 +32,14 @@ class ElectionService {
           candidatesRaw.map((job) => Candidate.fromJson(job)).toList();
       return candidates;
     } catch (error, stacktrace) {
-      AppLogger.e("Error while getting cadidates.", error, stacktrace);
+      AppLogger.e('Error while getting cadidates.', error, stacktrace);
       return Future.error(error);
     }
   }
 
   Future<Candidate> getCandidateById(int id) async {
     final response =
-        await _baseService.get(APIConfig.ELECTION_CANDIDATES_API + "/$id");
+        await _baseService.get(APIConfig.ELECTION_CANDIDATES_API + '/$id');
     return Candidate.fromJson(response.data);
   }
 }

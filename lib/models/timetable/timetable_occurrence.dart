@@ -21,26 +21,26 @@ class TimetableOccurrence {
       this.exercise});
 
   TimetableOccurrence.fromJson(Map<String, dynamic> data) {
-    id = data["id"];
-    name = data["name"];
-    shortName = data["shortName"];
-    professor = data["professor"];
-    startTime = DateTime.parse(data["startTime"]);
-    endTime = DateTime.parse(data["endTime"]);
-    room = data["room"];
-    eventNote = data["eventNote"] ?? "";
-    exercise = data["exercise"];
+    id = data['id'];
+    name = data['name'];
+    shortName = data['shortName'];
+    professor = data['professor'];
+    startTime = DateTime.parse(data['startTime']);
+    endTime = DateTime.parse(data['endTime']);
+    room = data['room'];
+    eventNote = data['eventNote'] ?? '';
+    exercise = data['exercise'];
   }
 
   Map<String, dynamic> toMap() => {
-        "id": id,
-        "name": name,
-        "shortName": shortName,
-        "professor": professor,
-        "startTime": startTime.toIso8601String(),
-        "endTime": endTime.toIso8601String(),
-        "room": room,
-        "eventNote": eventNote,
-        "exercise": exercise,
+        'id': id,
+        'name': name,
+        'shortName': shortName,
+        'professor': professor,
+        'startTime': startTime.toIso8601String(),
+        'endTime': endTime.toIso8601String(),
+        'room': room,
+        'eventNote': eventNote,
+        'exercise': exercise,
       };
 }

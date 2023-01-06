@@ -23,31 +23,31 @@ class Occurrence {
       this.reminder});
 
   Occurrence.fromJson(Map<String, dynamic> data) {
-    id = data["id"];
-    exercise = data["exercise"];
-    room = data["room"];
-    startTime = DateTime.parse(data["startTime"]);
-    endTime = DateTime.parse(data["endTime"]);
-    repetition = enumDecode(RepetitionEnumMap, data["repetition"]);
-    timetableOccurrences = data["timetableOccurrences"]
+    id = data['id'];
+    exercise = data['exercise'];
+    room = data['room'];
+    startTime = DateTime.parse(data['startTime']);
+    endTime = DateTime.parse(data['endTime']);
+    repetition = enumDecode(RepetitionEnumMap, data['repetition']);
+    timetableOccurrences = data['timetableOccurrences']
         .map<TimetableOccurrence>(
             (event) => TimetableOccurrence.fromJson(event))
         .toList();
-    isDeleted = data["isDeleted"];
-    reminder = data["reminder"];
+    isDeleted = data['isDeleted'];
+    reminder = data['reminder'];
   }
 
   Map<String, dynamic> toMap() => {
-        "id": id,
-        "exercise": exercise,
-        "room": room,
-        "startTime": startTime.toIso8601String(),
-        "endTime": endTime.toIso8601String(),
-        "repetition": RepetitionEnumMap[repetition],
-        "timetableOccurrences":
+        'id': id,
+        'exercise': exercise,
+        'room': room,
+        'startTime': startTime.toIso8601String(),
+        'endTime': endTime.toIso8601String(),
+        'repetition': RepetitionEnumMap[repetition],
+        'timetableOccurrences':
             timetableOccurrences.map((e) => e.toMap()).toList(),
-        "isDeleted": isDeleted,
-        "reminder": reminder,
+        'isDeleted': isDeleted,
+        'reminder': reminder,
       };
 
   static T enumDecode<T>(

@@ -5,7 +5,7 @@ import '../../widgets/languages_button.dart';
 
 class LanguagesScreen extends StatelessWidget {
   const LanguagesScreen({Key key}) : super(key: key);
-  static const routeName = "/languages-screen";
+  static const routeName = '/languages-screen';
   @override
   Widget build(BuildContext context) {
     AppLocalizations loc = AppLocalizations.of(context);

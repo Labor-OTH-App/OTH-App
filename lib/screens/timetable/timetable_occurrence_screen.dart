@@ -68,8 +68,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       _timetableOccurrence.endTime,
     );
     _roomController.text = _timetableOccurrence.room;
-    _eventNoteController.text = _timetableOccurrence.eventNote ?? "";
-    _generalNoteController.text = _subject.generalNote ?? "";
+    _eventNoteController.text = _timetableOccurrence.eventNote ?? '';
+    _generalNoteController.text = _subject.generalNote ?? '';
   }
 
   String _getTitleText() {
@@ -82,7 +82,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   InputDecoration _getInputDecoration({bool multiline = false}) {
     return InputDecoration(
       errorMaxLines: 1,
-      errorText: "Null",
+      errorText: 'Null',
       errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: multiline
           ? const EdgeInsets.only(left: 5.0, top: 0.0, bottom: 8.0)
@@ -191,8 +191,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           _timetableOccurrence.endTime,
         );
         _roomController.text = _timetableOccurrence.room;
-        _eventNoteController.text = _timetableOccurrence.eventNote ?? "";
-        _generalNoteController.text = _subject.generalNote ?? "";
+        _eventNoteController.text = _timetableOccurrence.eventNote ?? '';
+        _generalNoteController.text = _subject.generalNote ?? '';
         _editMode = true;
       });
     }
@@ -496,7 +496,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   Widget _getGeneralNote() {
-    if (_subject.generalNote != null && _subject.generalNote != "") {
+    if (_subject.generalNote != null && _subject.generalNote != '') {
       return Container(
         decoration: const BoxDecoration(
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(8.0)),
