@@ -15,9 +15,8 @@ class CandidateFavoritesScreen extends StatefulWidget {
   const CandidateFavoritesScreen({Key key}) : super(key: key);
 
   @override
-  _CandidateFavoritesScreenState createState() {
-    return _CandidateFavoritesScreenState();
-  }
+  _CandidateFavoritesScreenState createState() =>
+      _CandidateFavoritesScreenState();
 }
 
 class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {

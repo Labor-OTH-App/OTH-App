@@ -16,9 +16,7 @@ class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({Key key}) : super(key: key);
 
   @override
-  _FeedbackScreenState createState() {
-    return _FeedbackScreenState();
-  }
+  _FeedbackScreenState createState() => _FeedbackScreenState();
 }
 
 class _FeedbackScreenState extends State<FeedbackScreen> {

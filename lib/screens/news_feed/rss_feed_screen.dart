@@ -18,9 +18,7 @@ class RssFeedScreen extends StatefulWidget {
   const RssFeedScreen({Key key}) : super(key: key);
 
   @override
-  _RssFeedScreenState createState() {
-    return _RssFeedScreenState();
-  }
+  _RssFeedScreenState createState() => _RssFeedScreenState();
 
   static Future<DateTime> getLastVisitedDate() async {
     final prefs = await SharedPreferences.getInstance();

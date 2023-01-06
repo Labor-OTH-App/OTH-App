@@ -23,9 +23,7 @@ class JobMarketScreen extends StatefulWidget {
   const JobMarketScreen({Key key}) : super(key: key);
 
   @override
-  _JobMarketScreenState createState() {
-    return _JobMarketScreenState();
-  }
+  _JobMarketScreenState createState() => _JobMarketScreenState();
 
   static Future<DateTime> getLastVisitedDate() async {
     final prefs = await SharedPreferences.getInstance();

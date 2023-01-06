@@ -44,7 +44,7 @@ linter:
     # New additional default rules coming with the upgrade of flutter_lints from version 1.0.4 to 2.0.1
     # Initially deactivated
     depend_on_referenced_packages: true
-    library_private_types_in_public_api: false
+    library_private_types_in_public_api: false    # rule will be deactivated since it contradicts the suggested state management pattern
     no_leading_underscores_for_library_prefixes: false
     no_leading_underscores_for_local_identifiers: false
     null_check_on_nullable_type_parameter: false
