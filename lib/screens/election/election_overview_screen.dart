@@ -181,10 +181,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 child: Column(
                   children: <Widget>[
                     // Create text components displaying general election information
-                    _buildText('${_loc.election_period}: ' +
-                        _dateToString(info.electionStart) +
-                        ' ${_loc.election_until} ' +
-                        _dateToString(info.electionEnd)),
+                    _buildText('${_loc.election_period}: ${_dateToString(info.electionStart)} ${_loc.election_until} ${_dateToString(info.electionEnd)}'),
                     _buildText(info.howToVoteShort ?? ''),
                     // Build divider which separates the area displaying the short general explanation for the election
                     // from the information about the amount of votes

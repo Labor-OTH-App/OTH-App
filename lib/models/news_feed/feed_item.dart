@@ -18,7 +18,7 @@ class FeedItem {
     date = data['date'] != null ? DateTime.parse(data['date']) : null;
     content = data['content'];
     color = data['color'] != null
-        ? Color(int.parse('0xff' + data['color'].toString()))
+        ? Color(int.parse('0xff${data['color']}'))
         : null;
   }
 

@@ -28,7 +28,7 @@ class Faculty {
         data['feeds'].map<Feed>((feed) => Feed.fromJson(feed)).toList();
     selectedInFeed = data['selectedInFeed'] ?? false;
     color = data['color'] != null
-        ? Color(int.parse('0xff' + data['color'].toString()))
+        ? Color(int.parse('0xff${data['color']}'))
         : null;
     semesters = data['semesters']
         ?.map<Semester>((semester) => Semester.fromJson(semester))

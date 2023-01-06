@@ -286,7 +286,7 @@ class _BusConnectionOverviewScreenState
                 padding: const EdgeInsets.only(right: 0),
               ),
               title: Text(
-                  dateFormat.format(busLine.departure) + '     ' + busLine.line,
+                  '${dateFormat.format(busLine.departure)}     ${busLine.line}',
                   style: TextStyle(
                       color: Theme.of(context).primaryColor,
                       fontSize: 16,

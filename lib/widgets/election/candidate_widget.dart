@@ -89,11 +89,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                         radius: 40,
                         backgroundColor: Colors.grey,
                         backgroundImage: CachedNetworkImageProvider(
-                            ApiConfigHelper.getApiUrl() +
-                                APIConfig.electionCandidatesApi +
-                                '/' +
-                                candidate.id.toString() +
-                                '/image'),
+                            '${ApiConfigHelper.getApiUrl()}${APIConfig.electionCandidatesApi}/${candidate.id}/image'),
                       ),
                     ),
                     Expanded(
@@ -112,9 +108,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
                                       Text(
-                                          candidate.firstName +
-                                              ' ' +
-                                              candidate.lastName,
+                                          '${candidate.firstName} ${candidate.lastName}',
                                           style: const TextStyle(
                                               fontSize: 16,
                                               color: Colors.black)),
@@ -123,8 +117,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                               fontSize: 14,
                                               color: Colors.black54)),
                                       Text(
-                                          '${_loc.election_candidate_widget_semester} ' +
-                                              candidate.term.toString(),
+                                          '${_loc.election_candidate_widget_semester} ${candidate.term}',
                                           style: const TextStyle(
                                               fontSize: 14,
                                               color: Colors.black54)),
@@ -132,7 +125,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                       Text(
                                           (candidate.motto != null &&
                                                   candidate.motto != '')
-                                              ? '\'' + candidate.motto + '\''
+                                              ? '\'${candidate.motto}\''
                                               : '',
                                           style: const TextStyle(
                                               fontSize: 17,

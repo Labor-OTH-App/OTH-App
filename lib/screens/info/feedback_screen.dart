@@ -459,8 +459,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       if (selectedImages.isNotEmpty) {
         var imgArray = List.filled(selectedImages.length, '', growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
-          imgArray[iImg] = 'data:image/png;base64,' +
-              base64Encode(selectedImages.elementAt(iImg));
+          imgArray[iImg] = 'data:image/png;base64,${base64Encode(selectedImages.elementAt(iImg))}';
         }
         payload['images'] = imgArray;
       }

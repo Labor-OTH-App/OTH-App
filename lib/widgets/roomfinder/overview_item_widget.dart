@@ -43,8 +43,7 @@ class OverviewItemWidget extends StatelessWidget {
                           const Spacer(),
                           Text(
                             //todo
-                            buildings.rooms.length.toString() +
-                                ' ${loc.overview_item_free_rooms}',
+                            '${buildings.rooms.length} ${loc.overview_item_free_rooms}',
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
@@ -88,7 +87,7 @@ class OverviewItemWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
                           Text(
-                            buildings.letter + ' ${loc.overview_item_house}',
+                            '${buildings.letter} ${loc.overview_item_house}',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(

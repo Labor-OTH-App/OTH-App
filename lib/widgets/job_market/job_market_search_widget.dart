@@ -562,11 +562,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     child: selectedFilter.industries.isNotEmpty
                         ? Text(
                             selectedFilter.industries.length > 1
-                                ? selectedFilter.industries
+                                ? '${selectedFilter.industries
                                         .sublist(0, 2)
                                         .map((industry) => industry.identifier)
-                                        .join(', ') +
-                                    '...'
+                                        .join(', ')}...'
                                 : selectedFilter.industries[0].identifier,
                             textAlign: TextAlign.left,
                             style: const TextStyle(
@@ -631,11 +630,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     child: selectedFilter.jobTypes.isNotEmpty
                         ? Text(
                             selectedFilter.jobTypes.length > 1
-                                ? selectedFilter.jobTypes
+                                ? '${selectedFilter.jobTypes
                                         .sublist(0, 2)
                                         .map((jobType) => jobType.identifier)
-                                        .join(', ') +
-                                    '...'
+                                        .join(', ')}...'
                                 : selectedFilter.jobTypes[0].identifier,
                             textAlign: TextAlign.left,
                             style: const TextStyle(

@@ -130,8 +130,7 @@ class _CalendarState extends State<Calendar> {
     return Expanded(
       child: TextButton(
         child: Text(
-          '${DateHelper.getLocalizedMonthName(context, _selectedDate.month)} ' +
-              _selectedDate.year.toString(),
+          '${DateHelper.getLocalizedMonthName(context, _selectedDate.month)} ${_selectedDate.year}',
           style: const TextStyle(
               color: Colors.white,
               letterSpacing: 1.5,
@@ -211,7 +210,7 @@ class _CalendarState extends State<Calendar> {
                 alignment: Alignment.center,
                 child: Text(
                   day.toString(),
-                  semanticsLabel: '${_loc.calendar_day} ' + day.toString(),
+                  semanticsLabel: '${_loc.calendar_day} $day',
                   style: TextStyle(
                       fontSize: 14,
                       color: color == _calendarTodaySelectedDayColor

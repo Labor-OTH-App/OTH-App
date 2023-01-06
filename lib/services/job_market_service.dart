@@ -72,7 +72,7 @@ class JobMarketService {
   Future<JobItemDetails> getJobById(int jobId) async {
     try {
       final response = await _baseService
-          .get(apiUrl + APIConfig.jobMarketListJobs + '/$jobId');
+          .get('$apiUrl${APIConfig.jobMarketListJobs}/$jobId');
 
       return JobItemDetails.fromJson(response.data);
     } catch (error, stacktrace) {

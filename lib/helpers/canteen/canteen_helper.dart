@@ -138,7 +138,7 @@ class CanteenHelper {
     ingredientLabels.toList().sort(); // sort alphabetically
 
     if (ingredientLabels.isNotEmpty) {
-      return '(' + ingredientLabels.join(',') + ')';
+      return '(${ingredientLabels.join(',')})';
     } else {
       return '';
     }
@@ -149,7 +149,7 @@ class CanteenHelper {
     if (studentPrice == 0) {
       return 'n.a.';
     } else {
-      return price + '0€';
+      return '${price}0€';
     }
   }
 

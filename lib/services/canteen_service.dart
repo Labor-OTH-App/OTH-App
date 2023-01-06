@@ -18,7 +18,7 @@ class CanteenService {
       var dateString = _dateFormat.format(date);
 
       final response = await _baseService
-          .get(APIConfig.openMensaApi + '/$canteenId/days/$dateString/meals');
+          .get('${APIConfig.openMensaApi}/$canteenId/days/$dateString/meals');
       final rawFood = List.from(response.data);
 
       List<Food> foodItems =

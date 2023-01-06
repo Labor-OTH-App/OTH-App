@@ -325,12 +325,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             alignment: Alignment.center,
             child: Text(
               day.toString(),
-              semanticsLabel: '${_loc.calendar_overview_details_of} ' +
-                  day.toString() +
-                  '.' +
-                  _selectedDate.month.toString() +
-                  '.' +
-                  _selectedDate.year.toString(),
+              semanticsLabel: '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
               style: const TextStyle(fontSize: 18),
             )),
       ),

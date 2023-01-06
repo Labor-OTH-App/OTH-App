@@ -39,7 +39,7 @@ class ElectionService {
 
   Future<Candidate> getCandidateById(int id) async {
     final response =
-        await _baseService.get(APIConfig.electionCandidatesApi + '/$id');
+        await _baseService.get('${APIConfig.electionCandidatesApi}/$id');
     return Candidate.fromJson(response.data);
   }
 }

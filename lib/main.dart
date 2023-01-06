@@ -362,7 +362,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         AppLogger.d('Received Election Payload.');
         Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
       } else {
-        AppLogger.d('Unknown payload received:' + payload);
+        AppLogger.d('Unknown payload received:$payload');
       }
     } else {
       AppLogger.d('No notification payload received.');
@@ -393,9 +393,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 (DebugConfig.activeElectionScreenInDebug(kReleaseMode))) {
               // format text for button
               DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
-              String date = formatter.format(electionInfo.electionStart) +
-                  ' - ' +
-                  formatter.format(electionInfo.electionEnd);
+              String date = '${formatter.format(electionInfo.electionStart)} - ${formatter.format(electionInfo.electionEnd)}';
               // get year for heading
               String heading =
                   '${_loc.main_election_heading} ${DateFormat("yyyy").format(electionInfo.electionStart)}';

@@ -118,10 +118,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                     child: multiSelectedRoomTypeValues.isNotEmpty
                         ? Text(
                             multiSelectedRoomTypeValues.length > 1
-                                ? multiSelectedRoomTypeValues
+                                ? '${multiSelectedRoomTypeValues
                                         .sublist(0, 2)
-                                        .join(', ') +
-                                    '...'
+                                        .join(', ')}...'
                                 : multiSelectedRoomTypeValues[0],
                             textAlign: TextAlign.left,
                             softWrap: false,
@@ -167,11 +166,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                     child: multiSelectedEqValues.isNotEmpty
                         ? Text(
                             multiSelectedEqValues.length > 1
-                                ? multiSelectedEqValues
+                                ? '${multiSelectedEqValues
                                         .sublist(0, 2)
                                         .map((eq) => eq.name)
-                                        .join(', ') +
-                                    '...'
+                                        .join(', ')}...'
                                 : multiSelectedEqValues[0].name,
                             textAlign: TextAlign.left)
                         : Text(
@@ -350,8 +348,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   padding: const EdgeInsets.only(left: 8.0, top: 14),
                   child: _isStartTimeSelected
                       ? Text(
-                          formatTimeOfDay(selectedStartTime) +
-                              ' ${_loc.freerooms_filter_o_clock}',
+                          '${formatTimeOfDay(selectedStartTime)} ${_loc.freerooms_filter_o_clock}',
                           textAlign: TextAlign.left)
                       : Text(_loc.freerooms_filter_begin,
                           style: const TextStyle(
@@ -373,8 +370,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   padding: const EdgeInsets.only(left: 8, top: 14),
                   child: _isEndTimeSelected
                       ? Text(
-                          formatTimeOfDay(selectedEndTime) +
-                              ' ${_loc.freerooms_filter_o_clock}',
+                          '${formatTimeOfDay(selectedEndTime)} ${_loc.freerooms_filter_o_clock}',
                           textAlign: TextAlign.left)
                       : Text(_loc.freerooms_filter_end,
                           style: const TextStyle(

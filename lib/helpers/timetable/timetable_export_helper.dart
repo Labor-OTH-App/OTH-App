@@ -37,11 +37,7 @@ class ExportHelper {
     if (rep != Repetition.once && rep != null) {
       event.recurrenceRule = getRecurrenceRule(occurrence);
     }
-    event.description = subject.name +
-        '\n\n' +
-        exerciseOrLecture +
-        '\n\n' +
-        subject.generalNote;
+    event.description = '${subject.name}\n\n$exerciseOrLecture\n\n${subject.generalNote}';
     return event;
   }
 }

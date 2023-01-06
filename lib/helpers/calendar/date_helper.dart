@@ -131,19 +131,14 @@ class DateHelper {
     AppLocalizations loc = AppLocalizations.of(context);
 
     if (event.endTime.difference(event.startTime).inDays <= 1) {
-      return DateFormat.yMMMEd('de_DE').format(event.startTime).toString() +
-          '\n' +
-          (event.isAllDay
+      return '${DateFormat.yMMMEd('de_DE').format(event.startTime)}\n${event.isAllDay
               ? loc.all_day
-              : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr');
+              : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'}';
     } else {
-      return DateFormat.yMMMEd('de_DE').format(event.startTime).toString() +
-          ' - ${DateFormat.yMMMEd("de_DE").format(event.endTime).toString()}' +
-          '\n' +
-          (event.isAllDay
+      return '${DateFormat.yMMMEd('de_DE').format(event.startTime)} - ${DateFormat.yMMMEd("de_DE").format(event.endTime).toString()}\n${event.isAllDay
               ? loc.all_day
               : '${DateFormat.jm("de_DE").format(event.startTime).toString()} '
-                  '- ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr');
+                  '- ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'}';
     }
   }
 
@@ -159,8 +154,6 @@ class DateHelper {
       BuildContext context, DateTime startTime, DateTime endTime) {
     AppLocalizations loc = AppLocalizations.of(context);
 
-    return DateFormat.yMMMEd('de_DE').format(startTime).toString() +
-        ', ' +
-        '${DateFormat.jm("de_DE").format(startTime).toString()} - ${DateFormat.jm("de_DE").format(endTime).toString()} ${loc.o_clock}';
+    return '${DateFormat.yMMMEd('de_DE').format(startTime)}, ${DateFormat.jm("de_DE").format(startTime).toString()} - ${DateFormat.jm("de_DE").format(endTime).toString()} ${loc.o_clock}';
   }
 }

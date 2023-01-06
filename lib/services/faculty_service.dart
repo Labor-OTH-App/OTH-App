@@ -27,7 +27,7 @@ class FacultyService {
 
   Future<Faculty> getFacultyById(String id, {int requestCount = 0}) async {
     try {
-      String path = APIConfig.facultyPath + '/' + id;
+      String path = '${APIConfig.facultyPath}/$id';
       final res = await _baseService.get(path, requestCount: requestCount);
       final data = res.data;
 

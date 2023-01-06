@@ -60,8 +60,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                 child: Text(
                   _selectedBusStartLocation == null
                       ? ''
-                      : '${_loc.bus_start_location_selection_from}: ' +
-                          _selectedBusStartLocation.name,
+                      : '${_loc.bus_start_location_selection_from}: ${_selectedBusStartLocation.name}',
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: const TextStyle(

@@ -83,13 +83,13 @@ class RssFeedHelpers {
     DateFormat dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
     String year = dateRss.substring(12, 16);
     String month = (months.indexOf(dateRss.substring(8, 11)) + 1).toString();
-    if (month.length == 1) month = '0' + month;
+    if (month.length == 1) month = '0$month';
     String day = dateRss.substring(5, 7);
     String hour = dateRss.substring(17, 19);
     String minute = dateRss.substring(20, 22);
     String second = dateRss.substring(23, 25);
     DateTime date = dateFormat.parse('$year-$month-$day $hour:$minute:$second');
-    String description = '<p>' + descriptiontext + '</p>';
+    String description = '<p>$descriptiontext</p>';
 
     return FeedItem(title, description, link, date, content, color);
   }

@@ -81,11 +81,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                               radius: 40,
                               backgroundColor: Colors.grey,
                               backgroundImage: CachedNetworkImageProvider(
-                                  ApiConfigHelper.getApiUrl() +
-                                      APIConfig.electionCandidatesApi +
-                                      '/' +
-                                      candidate.id.toString() +
-                                      '/image'),
+                                  '${ApiConfigHelper.getApiUrl()}${APIConfig.electionCandidatesApi}/${candidate.id}/image'),
                             ),
                           ],
                         ),
@@ -96,9 +92,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                    candidate.firstName +
-                                        ' ' +
-                                        candidate.lastName,
+                                    '${candidate.firstName} ${candidate.lastName}',
                                     style: const TextStyle(
                                         fontSize: 16, color: Colors.black)),
                                 Text(candidate.course,
@@ -112,7 +106,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                 Text(
                                     (candidate.motto != null &&
                                             candidate.motto != '')
-                                        ? '"' + candidate.motto + '"'
+                                        ? '"${candidate.motto}"'
                                         : '',
                                     style: const TextStyle(
                                         fontSize: 17, color: Colors.black54)),
@@ -158,8 +152,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(left: 16),
                                     child: Text(
-                                        '\u2022 ' +
-                                            candidate.goals[index].toString(),
+                                        '\u2022 ${candidate.goals[index]}',
                                         style: const TextStyle(
                                             fontSize: 15, color: Colors.black)),
                                   )),

@@ -565,20 +565,16 @@ class _NotificationDialogState extends State<NotificationDialog> {
     String time = '';
     switch (_radioValue) {
       case 0:
-        time = duration.inMinutes.toString() +
-            ' ${_loc.calendar_event_detail_notification_dialog_schedule_minutes}';
+        time = '${duration.inMinutes} ${_loc.calendar_event_detail_notification_dialog_schedule_minutes}';
         break;
       case 1:
-        time = duration.inHours.toString() +
-            ' ${_loc.calendar_event_detail_notification_dialog_schedule_hours}';
+        time = '${duration.inHours} ${_loc.calendar_event_detail_notification_dialog_schedule_hours}';
         break;
       case 2:
-        time = duration.inDays.toString() +
-            ' ${_loc.calendar_event_detail_notification_dialog_schedule_days}';
+        time = '${duration.inDays} ${_loc.calendar_event_detail_notification_dialog_schedule_days}';
         break;
       case 3:
-        time = (duration.inDays / 7).toStringAsFixed(0) +
-            ' ${_loc.calendar_event_detail_notification_dialog_schedule_weeks}';
+        time = '${(duration.inDays / 7).toStringAsFixed(0)} ${_loc.calendar_event_detail_notification_dialog_schedule_weeks}';
         break;
     }
     if (widget.isUpdate == true) {

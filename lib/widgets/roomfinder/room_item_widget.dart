@@ -164,7 +164,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   Widget _timesOfRooms() {
     for (var element in widget.room.times) {
       AppLogger.d(
-          widget.room.longName + ': ' + element.start + ' ' + element.end);
+          '${widget.room.longName}: ${element.start} ${element.end}');
     }
 
     if (widget.room.times[0].start == 'start' &&
@@ -186,13 +186,11 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         itemCount: widget.room.times.length,
         itemBuilder: (BuildContext context, int index) {
           return Text(
-            '${_loc.room_item_free_from.toUpperCase()} ' +
-                (widget.room.times[index].start == 'start'
+            '${_loc.room_item_free_from.toUpperCase()} ${widget.room.times[index].start == 'start'
                     ? _loc.room_item_free_from_now.toUpperCase()
-                    : widget.room.times[index].start) +
-                (widget.room.times[index].end == 'end'
+                    : widget.room.times[index].start}${widget.room.times[index].end == 'end'
                     ? ' - 20:00'
-                    : ' - ' + widget.room.times[index].end),
+                    : ' - ${widget.room.times[index].end}'}',
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(

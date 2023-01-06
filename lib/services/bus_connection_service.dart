@@ -19,7 +19,7 @@ class BusConnectionService {
 
       // Dont work with _baseService, because here is coming an HTML Website back
       final response = await http.Client()
-          .get(Uri.parse(APIConfig.busConnectionApi + '$busStartLocationId'));
+          .get(Uri.parse('${APIConfig.busConnectionApi}$busStartLocationId'));
 
       if (response.statusCode == 200) {
         // Parsing Website for Bus Connection Data (no official api available)
@@ -99,7 +99,7 @@ class BusConnectionService {
             busLineItems.add(BusLine(
                 departureDateTime,
                 delay,
-                'Linie ' + routeData[0].innerHtml,
+                'Linie ${routeData[0].innerHtml}',
                 routeDataStr.trim(),
                 busLineData));
           }

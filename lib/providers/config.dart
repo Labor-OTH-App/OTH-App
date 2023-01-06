@@ -82,7 +82,7 @@ class Config with ChangeNotifier {
     ];
 
     try {
-      var uri = Uri.parse(backendUrl + 'v1/faculty');
+      var uri = Uri.parse('${backendUrl}v1/faculty');
 
       var transport = ClientTransportConnection.viaSocket(
         await SecureSocket.connect(
