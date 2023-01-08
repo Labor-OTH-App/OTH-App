@@ -39,12 +39,16 @@ enum Feature {
   busplans,
   calendar,
   canteen,
-  jobMarket,
-  newsFeed,
+  // ignore: constant_identifier_names
+  job_market,
+  // ignore: constant_identifier_names
+  news_feed,
   roomfinder,
   timetable,
-  usefulLinks,
-  urWalking
+  // ignore: constant_identifier_names
+  useful_links,
+  // ignore: constant_identifier_names
+  ur_walking
 }
 
 class _RearrangeableFeaturePageviewState
@@ -408,8 +412,7 @@ class _RearrangeableFeaturePageviewState
                   onDragEnd: _onDragEnd,
                   data: feature,
                   feedback: Material(
-                      borderRadius:
-                          BorderRadius.circular(homeScreenButtonSize),
+                      borderRadius: BorderRadius.circular(homeScreenButtonSize),
                       child: _getFeatureButtonContainer(
                           homeScreenButtonSize,
                           homeScreenButtonIconSize,
@@ -521,12 +524,12 @@ class _RearrangeableFeaturePageviewState
   HashMap<Feature, Widget> _buildNavButtons() {
     HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
     featureButtonMap.putIfAbsent(
-        Feature.newsFeed,
+        Feature.news_feed,
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/news.png',
               _loc.reorderable_feature_nav_news.toUpperCase(),
               () => Navigator.pushNamed(context, RssFeedScreen.routeName),
-              Feature.newsFeed,
+              Feature.news_feed,
             ));
     featureButtonMap.putIfAbsent(
         Feature.timetable,
@@ -564,12 +567,12 @@ class _RearrangeableFeaturePageviewState
               Feature.canteen,
             ));
     featureButtonMap.putIfAbsent(
-        Feature.jobMarket,
+        Feature.job_market,
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/work_briefcase.png',
               _loc.reorderable_feature_nav_job_market.toUpperCase(),
               () => Navigator.pushNamed(context, JobMarketScreen.routeName),
-              Feature.jobMarket,
+              Feature.job_market,
             ));
     featureButtonMap.putIfAbsent(
         Feature.busplans,
@@ -580,14 +583,14 @@ class _RearrangeableFeaturePageviewState
                 context, BusConnectionOverviewScreen.routeName),
             Feature.busplans));
     featureButtonMap.putIfAbsent(
-        Feature.usefulLinks,
+        Feature.useful_links,
         () => _buildDraggableFeatureNavButton(
             'assets/icons/nav_menu/link.png',
             _loc.reorderable_feature_nav_useful_links.toUpperCase(),
             () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
-            Feature.usefulLinks));
+            Feature.useful_links));
     featureButtonMap.putIfAbsent(
-        Feature.urWalking,
+        Feature.ur_walking,
         () => _buildDraggableFeatureNavButton(
             'assets/icons/nav_menu/walking.png',
             _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
@@ -600,7 +603,7 @@ class _RearrangeableFeaturePageviewState
                     url: APIConfig.urWalkingUrl,
                   ),
                 ),
-            Feature.urWalking));
+            Feature.ur_walking));
     return featureButtonMap;
   }
 
