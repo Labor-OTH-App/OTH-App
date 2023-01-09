@@ -14,9 +14,9 @@ import 'package:oth_app/widgets/bus_connection/bus_start_location_selection.dart
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class BusConnectionOverviewScreen extends StatefulWidget {
+  static const routeName = '/bus-connection-overview-screen';
 
   const BusConnectionOverviewScreen({Key key}) : super(key: key);
-  static const routeName = '/bus-connection-overview-screen';
 
   @override
   _BusConnectionOverviewScreenState createState() =>

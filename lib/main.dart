@@ -86,16 +86,16 @@ final BehaviorSubject<String> selectNotificationSubject =
     BehaviorSubject<String>();
 
 class ReceivedNotification {
+  final int id;
+  final String title;
+  final String body;
+  final String payload;
 
   ReceivedNotification(
       {@required this.id,
       @required this.title,
       @required this.body,
       @required this.payload});
-  final int id;
-  final String title;
-  final String body;
-  final String payload;
 }
 
 class CustomPageViewScrollPhysics extends ScrollPhysics {
@@ -293,9 +293,9 @@ class OthApp extends StatelessWidget {
 }
 
 class HomeScreen extends StatefulWidget {
+  static const routeName = '/home-screen';
 
   const HomeScreen({Key key}) : super(key: key);
-  static const routeName = '/home-screen';
 
   @override
   _HomeScreenState createState() => _HomeScreenState();

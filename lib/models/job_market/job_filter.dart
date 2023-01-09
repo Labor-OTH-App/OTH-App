@@ -19,6 +19,12 @@ class JobFilter {
       this.industries,
       this.country});
 
+  String jobTitle;
+  List<JobType> jobTypes;
+  Faculty faculty;
+  List<JobIndustry> industries;
+  String country;
+
   factory JobFilter.fromMap(Map<String, dynamic> json) => JobFilter(
         jobTitle: json['jobtitle'],
         industries: json['industries'] == null
@@ -33,12 +39,6 @@ class JobFilter {
         faculty:
             json['faculty'] == null ? null : Faculty.fromJson(json['faculty']),
       );
-
-  String jobTitle;
-  List<JobType> jobTypes;
-  Faculty faculty;
-  List<JobIndustry> industries;
-  String country;
 
   Map<String, dynamic> toMap() => {
         'jobtitle': jobTitle,

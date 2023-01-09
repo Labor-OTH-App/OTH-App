@@ -3,6 +3,11 @@ import 'package:dio/dio.dart';
 import 'package:oth_app/models/canteen/food_price.dart';
 
 class Food {
+  final String name;
+  final String category;
+  final FoodPrice foodPrice;
+  final List<String> ingredients;
+  String url;
 
   Food(this.name, this.category, this.foodPrice, this.ingredients, this.url);
 
@@ -14,11 +19,6 @@ class Food {
         List.from(json['notes']),
         json['url'],
       );
-  final String name;
-  final String category;
-  final FoodPrice foodPrice;
-  final List<String> ingredients;
-  String url;
 }
 
 Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {

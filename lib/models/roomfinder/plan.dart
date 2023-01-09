@@ -1,4 +1,6 @@
 class Plan {
+  int floor;
+  String url;
 
   Plan(this.floor, this.url);
 
@@ -6,8 +8,6 @@ class Plan {
     floor = data['floor'];
     url = data['plan'];
   }
-  int floor;
-  String url;
 
   Object toMap() => {
         'floor': floor,

@@ -2,13 +2,13 @@ import 'package:oth_app/data/push_notification_topics_store.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 
 class PushNotificationTopicsRepository {
+  static final instance = PushNotificationTopicsRepository._();
+
+  PushNotificationTopicsStore _store;
 
   PushNotificationTopicsRepository._() {
     _store = PushNotificationTopicsStore.instance;
   }
-  static final instance = PushNotificationTopicsRepository._();
-
-  PushNotificationTopicsStore _store;
 
   Future<void> setTopic(PushNotificationTopic topic) => _store.update(topic);
 

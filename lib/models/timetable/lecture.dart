@@ -1,4 +1,6 @@
 class Lecture {
+  String name;
+  String shortName;
 
   Lecture(this.name, this.shortName);
 
@@ -6,8 +8,6 @@ class Lecture {
     name = data['name'];
     shortName = data['shortName'];
   }
-  String name;
-  String shortName;
 
   Map<String, dynamic> toMap() => {
         'name': name,

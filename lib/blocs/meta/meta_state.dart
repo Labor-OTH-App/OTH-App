@@ -15,11 +15,11 @@ class MetaDataUninitialized extends MetaDataState {}
 class MetaDataLoading extends MetaDataState {}
 
 class MetaDataLoaded extends MetaDataState {
-
-  const MetaDataLoaded(this.metaData, this.jobFilterOptions, this.selectedFilter);
   final MetaData metaData;
   final JobFilterOptions jobFilterOptions;
   final JobFilter selectedFilter;
+
+  const MetaDataLoaded(this.metaData, this.jobFilterOptions, this.selectedFilter);
 
   @override
   List<Object> get props => [metaData, jobFilterOptions, selectedFilter];

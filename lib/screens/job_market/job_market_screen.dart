@@ -19,9 +19,9 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class JobMarketScreen extends StatefulWidget {
+  static const routeName = '/job_market_screen';
 
   const JobMarketScreen({Key key}) : super(key: key);
-  static const routeName = '/job_market_screen';
 
   @override
   _JobMarketScreenState createState() => _JobMarketScreenState();
@@ -39,6 +39,10 @@ class JobMarketScreen extends StatefulWidget {
 }
 
 class _JobMarketScreenState extends State<JobMarketScreen> {
+  AppLocalizations _loc;
+  Completer<void> _refreshCompleter;
+
+  JobFilter _selectedFilter;
 
   _JobMarketScreenState() {
     _selectedFilter ??= JobFilter(
@@ -48,10 +52,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         country: '',
         faculty: null);
   }
-  AppLocalizations _loc;
-  Completer<void> _refreshCompleter;
-
-  JobFilter _selectedFilter;
 
   @override
   void initState() {

@@ -1,4 +1,8 @@
 class Feed {
+  String rssUrl;
+  String type;
+  String alias;
+  bool selected;
 
   Feed({this.rssUrl, this.type, this.alias, this.selected});
 
@@ -7,10 +11,6 @@ class Feed {
     type = data['type'];
     selected = data['selected'] ?? false;
   }
-  String rssUrl;
-  String type;
-  String alias;
-  bool selected;
 
   Map<String, dynamic> toMap() => {
         'rss': rssUrl,

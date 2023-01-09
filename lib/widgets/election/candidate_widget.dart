@@ -13,12 +13,12 @@ import 'package:oth_app/repositories/election_repository.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
 
 class CandidateWidget extends StatefulWidget {
+  final Candidate candidate;
+  final bool isFavorite;
 
   const CandidateWidget(
       {Key key, @required this.candidate, @required this.isFavorite})
       : super(key: key);
-  final Candidate candidate;
-  final bool isFavorite;
 
   @override
   _CandidateWidgetState createState() => _CandidateWidgetState();

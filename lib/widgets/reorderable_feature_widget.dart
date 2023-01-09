@@ -25,10 +25,10 @@ import 'package:oth_app/screens/webview_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
+  final Widget electionButton;
 
   const RearrangeableFeaturePageview({Key key, this.electionButton})
       : super(key: key);
-  final Widget electionButton;
 
   @override
   _RearrangeableFeaturePageviewState createState() =>

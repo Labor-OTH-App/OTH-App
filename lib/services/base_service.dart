@@ -11,9 +11,9 @@ enum ResponseError { other, timeout }
 
 class BaseService {
   factory BaseService() => _singleton;
+  static final BaseService _singleton = BaseService._();
 
   BaseService._();
-  static final BaseService _singleton = BaseService._();
 
   Dio _getDio() {
     final Dio dio = Dio();

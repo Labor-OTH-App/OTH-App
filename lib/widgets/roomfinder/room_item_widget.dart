@@ -7,12 +7,12 @@ import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
-
-  const RoomItemWidget({Key key, this.room, this.equipments, this.planUrl})
-      : super(key: key);
   final List<Equipment> equipments;
   final Room room;
   final String planUrl;
+
+  const RoomItemWidget({Key key, this.room, this.equipments, this.planUrl})
+      : super(key: key);
 
   @override
   _RoomItemWidgetState createState() => _RoomItemWidgetState();

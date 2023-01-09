@@ -12,7 +12,7 @@ abstract class BusConnectionPlanEvent extends Equatable {
 class InitBusConnectionPlan extends BusConnectionPlanEvent {}
 
 class UpdateSelectedBusStartLocation extends BusConnectionPlanEvent {
+  final BusStartLocation busStartLocation;
 
   const UpdateSelectedBusStartLocation({@required this.busStartLocation});
-  final BusStartLocation busStartLocation;
 }

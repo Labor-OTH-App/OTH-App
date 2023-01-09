@@ -13,10 +13,10 @@ class CalendarUninitialized extends CalendarState {}
 class CalendarLoading extends CalendarState {}
 
 class CalendarLoaded extends CalendarState {
-
-  const CalendarLoaded(this._events, this._filters);
   final List<Event> _events;
   final List<String> _filters;
+
+  const CalendarLoaded(this._events, this._filters);
 
   List<Event> get events => _events;
 

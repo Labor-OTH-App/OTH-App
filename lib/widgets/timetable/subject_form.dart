@@ -13,10 +13,10 @@ import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class SubjectForm extends StatefulWidget {
-
-  const SubjectForm({Key key, this.subject, this.onChanged}) : super(key: key);
   final Subject subject;
   final Function(String) onChanged;
+
+  const SubjectForm({Key key, this.subject, this.onChanged}) : super(key: key);
 
   @override
   _SubjectFormState createState() => _SubjectFormState();

@@ -1,4 +1,13 @@
 class TimetableOccurrence {
+  String id;
+  String name;
+  String shortName;
+  String professor;
+  DateTime startTime;
+  DateTime endTime;
+  String room;
+  String eventNote;
+  bool exercise;
 
   TimetableOccurrence(
       {this.id,
@@ -22,15 +31,6 @@ class TimetableOccurrence {
     eventNote = data['eventNote'] ?? '';
     exercise = data['exercise'];
   }
-  String id;
-  String name;
-  String shortName;
-  String professor;
-  DateTime startTime;
-  DateTime endTime;
-  String room;
-  String eventNote;
-  bool exercise;
 
   Map<String, dynamic> toMap() => {
         'id': id,

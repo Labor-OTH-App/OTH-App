@@ -4,17 +4,17 @@ import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:sembast/sembast.dart';
 
 class JobMarketSelectedFilterStore {
-
-  factory JobMarketSelectedFilterStore() => _singleton;
-
-  JobMarketSelectedFilterStore._();
   static const name = 'job_market_job_filter_store';
 
   static final instance = JobMarketSelectedFilterStore._();
 
+  JobMarketSelectedFilterStore._();
+
   final _jobFilterStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
+
+  factory JobMarketSelectedFilterStore() => _singleton;
   static final _singleton = JobMarketSelectedFilterStore._();
 
   Future insert(JobFilter jobFilter) async {

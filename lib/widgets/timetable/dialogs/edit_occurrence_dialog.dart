@@ -5,11 +5,11 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 
 class EditOccurrenceDialog extends StatelessWidget {
-
-  const EditOccurrenceDialog({Key key, this.subject}) : super(key: key);
   final Subject subject;
 
   static const buttonHeight = 48.0;
+
+  const EditOccurrenceDialog({Key key, this.subject}) : super(key: key);
 
   void _editOccurrence(BuildContext context) {
     Navigator.of(context).pop(true);

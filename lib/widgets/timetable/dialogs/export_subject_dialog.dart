@@ -7,24 +7,24 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class ExportSubjectDialog extends StatefulWidget {
+  final Subject subject;
 
   const ExportSubjectDialog({Key key, this.subject}) : super(key: key);
-  final Subject subject;
 
   @override
   _ExportSubjectDialogState createState() => _ExportSubjectDialogState();
 }
 
 class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
-
-  _ExportSubjectDialogState() {
-    _deviceCalendarPlugin = DeviceCalendarPlugin();
-  }
   AppLocalizations _loc;
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
   List<Calendar> _calendars;
   Calendar _selectedCalendar;
+
+  _ExportSubjectDialogState() {
+    _deviceCalendarPlugin = DeviceCalendarPlugin();
+  }
 
   @override
   void initState() {

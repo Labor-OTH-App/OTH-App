@@ -3,6 +3,11 @@ import 'package:oth_app/models/meta/semester_period.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 
 class MetaData {
+  List<Holiday> holidays;
+  List<SemesterPeriod> semesterPeriods;
+  List<String> buildingLetters;
+  List<Equipment> equipments;
+  List<String> roomTypes;
 
   MetaData(this.holidays, this.semesterPeriods, this.buildingLetters,
       this.equipments, this.roomTypes);
@@ -23,9 +28,4 @@ class MetaData {
         .toList();
     roomTypes = roomFinderFilterData['roomTypes'].cast<String>();
   }
-  List<Holiday> holidays;
-  List<SemesterPeriod> semesterPeriods;
-  List<String> buildingLetters;
-  List<Equipment> equipments;
-  List<String> roomTypes;
 }

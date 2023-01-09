@@ -10,6 +10,9 @@ import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
+  final JobItem jobItem;
+  final bool isFavorite;
+  final bool showDeleteDialog;
 
   const JobItemWidget(
       {Key key,
@@ -17,9 +20,6 @@ class JobItemWidget extends StatefulWidget {
       @required this.isFavorite,
       @required this.showDeleteDialog})
       : super(key: key);
-  final JobItem jobItem;
-  final bool isFavorite;
-  final bool showDeleteDialog;
 
   @override
   _JobItemWidgetState createState() => _JobItemWidgetState();

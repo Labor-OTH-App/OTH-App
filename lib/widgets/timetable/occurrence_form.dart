@@ -16,6 +16,13 @@ import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 import 'package:uuid/uuid.dart';
 
 class OccurrenceForm extends StatefulWidget {
+  final Occurrence occurrence;
+  final Function(Occurrence, bool) onSaved;
+  final Function(String) onChanged;
+  final Function(Occurrence, bool) onDeleted;
+  final Function onAdded;
+  final bool last;
+  final DateTime timeSlotStartDate;
 
   const OccurrenceForm(
       {Key key,
@@ -27,13 +34,6 @@ class OccurrenceForm extends StatefulWidget {
       this.last,
       this.timeSlotStartDate})
       : super(key: key);
-  final Occurrence occurrence;
-  final Function(Occurrence, bool) onSaved;
-  final Function(String) onChanged;
-  final Function(Occurrence, bool) onDeleted;
-  final Function onAdded;
-  final bool last;
-  final DateTime timeSlotStartDate;
 
   @override
   _OccurrenceFormState createState() => _OccurrenceFormState();

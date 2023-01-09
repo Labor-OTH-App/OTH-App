@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class EventCategory {
+  String name;
+  bool isSelected;
+  Color color;
 
   EventCategory({this.name, this.isSelected, this.color});
 
@@ -9,9 +12,6 @@ class EventCategory {
     isSelected = data['isSelected'] ?? true;
     color = data['color'] != null ? Color(int.parse('0xff${data['color']}')) : null;
   }
-  String name;
-  bool isSelected;
-  Color color;
 
   Map<String, dynamic> toMap() => {
     'name' : name,

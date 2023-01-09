@@ -1,4 +1,8 @@
 class Holiday {
+  String name;
+  String longName;
+  DateTime start;
+  DateTime end;
 
   Holiday(this.name, this.longName, this.start, this.end);
 
@@ -8,8 +12,4 @@ class Holiday {
     start = DateTime.parse(data['startDate']);
     end = DateTime.parse(data['endDate']);
   }
-  String name;
-  String longName;
-  DateTime start;
-  DateTime end;
 }

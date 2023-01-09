@@ -2,6 +2,8 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 
 class TimetableOccurrenceScreenArguments {
+  Subject subject;
+  TimetableOccurrence timetableOccurrence;
 
   TimetableOccurrenceScreenArguments(this.subject, this.timetableOccurrence);
 
@@ -10,8 +12,6 @@ class TimetableOccurrenceScreenArguments {
     timetableOccurrence =
         TimetableOccurrence.fromJson(data['timetableOccurrence']);
   }
-  Subject subject;
-  TimetableOccurrence timetableOccurrence;
 
   Map<String, dynamic> toMap() => {
         'subject': subject.toMap(),

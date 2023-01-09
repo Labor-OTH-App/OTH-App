@@ -6,8 +6,6 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:sembast/sembast.dart';
 
 class CalendarStore {
-
-  CalendarStore._();
   static const name = 'calendar_store';
 
   final _calendarStore = intMapStoreFactory.store(name);
@@ -15,6 +13,8 @@ class CalendarStore {
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   static final instance = CalendarStore._();
+
+  CalendarStore._();
 
   Future insert(List<Event> events) async {
     for (final Event event in events) {

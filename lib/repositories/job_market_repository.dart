@@ -5,11 +5,11 @@ import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/job_market_service.dart';
 
 class JobMarketRepository {
+  JobMarketService _jobMarketService;
 
   JobMarketRepository._() {
     _jobMarketService = JobMarketService();
   }
-  JobMarketService _jobMarketService;
 
   static final JobMarketRepository instance = JobMarketRepository._();
 

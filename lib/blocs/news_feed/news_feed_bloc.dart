@@ -16,17 +16,17 @@ import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
+  static const int _fliterMonthsFuture = 3;
+
+  FacultyRepository _facultyRepository;
+  FacultyStore _facultyStore;
+  NewsFeedStore _newsFeedStore;
 
   NewsFeedBloc() {
     _facultyRepository = FacultyRepository.instance;
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
   }
-  static const int _fliterMonthsFuture = 3;
-
-  FacultyRepository _facultyRepository;
-  FacultyStore _facultyStore;
-  NewsFeedStore _newsFeedStore;
 
   @override
   NewsFeedState get initialState => NewsFeedUninitialized();

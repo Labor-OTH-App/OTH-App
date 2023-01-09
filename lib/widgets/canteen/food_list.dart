@@ -14,13 +14,13 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:photo_view/photo_view.dart';
 
 class FoodList extends StatefulWidget {
+  final List<DateTime> selectableDates;
+  final Function(int) onPageChanged;
+  final PageController pageController;
 
   const FoodList(
       {Key key, this.selectableDates, this.onPageChanged, this.pageController})
       : super(key: key);
-  final List<DateTime> selectableDates;
-  final Function(int) onPageChanged;
-  final PageController pageController;
 
   @override
   _FoodListState createState() => _FoodListState();

@@ -4,17 +4,17 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:sembast/sembast.dart';
 
 class FacultyStore {
-
-  factory FacultyStore() => _singleton;
-
-  FacultyStore._();
   static const name = 'faculties_store';
 
   static final instance = FacultyStore._();
 
+  FacultyStore._();
+
   final _facultyStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
+
+  factory FacultyStore() => _singleton;
   static final _singleton = FacultyStore._();
 
   Future insert(List<Faculty> faculties) async {

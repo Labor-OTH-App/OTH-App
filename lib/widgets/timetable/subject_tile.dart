@@ -16,8 +16,6 @@ import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/export_subject_dialog.dart';
 
 class SubjectTile extends StatefulWidget {
-
-  const SubjectTile({Key key, this.subject}) : super(key: key);
   final Subject subject;
 
   static const subjectTileColor = Color.fromRGBO(242, 242, 242, 1);
@@ -28,6 +26,8 @@ class SubjectTile extends StatefulWidget {
   static const colorContainerWidth = 14.0;
   static const buttonContainerWidth = 60.0;
   static const buttonWidth = buttonContainerWidth - 12;
+
+  const SubjectTile({Key key, this.subject}) : super(key: key);
 
   @override
   _SubjectTileState createState() => _SubjectTileState();

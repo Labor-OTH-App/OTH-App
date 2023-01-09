@@ -93,8 +93,8 @@ linter:
     prefer_int_literals: true
     prefer_relative_imports: false
     require_trailing_commas: false
-    sort_constructors_first: true
-    sort_unnamed_constructors_first: true
+    sort_constructors_first: false
+    sort_unnamed_constructors_first: false
     unawaited_futures: false
     unnecessary_final: false
     unnecessary_library_directive: false

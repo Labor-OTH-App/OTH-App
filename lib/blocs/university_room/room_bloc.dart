@@ -7,13 +7,13 @@ import 'package:oth_app/models/university_room/university_room.dart';
 import 'package:oth_app/services/room_service.dart';
 
 class RoomBloc extends Bloc<RoomEvent, RoomState> {
+  RoomService _roomService;
+  RoomStore _roomStore;
 
   RoomBloc() {
     _roomService = RoomService();
     _roomStore = RoomStore.instance;
   }
-  RoomService _roomService;
-  RoomStore _roomStore;
 
   @override
   RoomState get initialState => RoomUninitialized();

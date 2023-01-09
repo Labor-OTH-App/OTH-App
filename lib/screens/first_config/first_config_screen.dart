@@ -11,9 +11,9 @@ import 'package:oth_app/widgets/languages_button.dart';
 import 'package:provider/provider.dart';
 
 class FirstConfigScreen extends StatefulWidget {
+  static const routeName = '/first-config-screen';
 
   const FirstConfigScreen({Key key}) : super(key: key);
-  static const routeName = '/first-config-screen';
 
   @override
   _FirstConfigScreenState createState() => _FirstConfigScreenState();

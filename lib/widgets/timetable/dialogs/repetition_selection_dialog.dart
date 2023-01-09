@@ -3,10 +3,10 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 
 class RepetitionSelectionDialog extends StatefulWidget {
+  final int selectedRepetition;
 
   const RepetitionSelectionDialog({Key key, this.selectedRepetition})
       : super(key: key);
-  final int selectedRepetition;
 
   @override
   _RepetitionSelectionDialogState createState() =>

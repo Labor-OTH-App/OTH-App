@@ -9,9 +9,9 @@ import 'package:oth_app/screens/info/help_screen.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 class InfoScreen extends StatelessWidget {
+  static const routeName = '/info-screen';
 
   const InfoScreen({Key key}) : super(key: key);
-  static const routeName = '/info-screen';
 
   Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor,
       Function onPressed) => Semantics(

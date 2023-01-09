@@ -3,13 +3,13 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/services/faculty_service.dart';
 
 class FacultyRepository {
+  FacultyStore _facultyStore;
+  FacultyService _facultyService;
 
   FacultyRepository._() {
     _facultyStore = FacultyStore.instance;
     _facultyService = FacultyService();
   }
-  FacultyStore _facultyStore;
-  FacultyService _facultyService;
 
   static final FacultyRepository instance = FacultyRepository._();
 
