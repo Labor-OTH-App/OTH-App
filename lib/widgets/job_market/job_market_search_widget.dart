@@ -661,7 +661,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
             ],
           )));
 
-  _resetFilter() {
+  void _resetFilter() {
     setState(() {
       selectedFilter = JobFilter(
         jobTitle: '',

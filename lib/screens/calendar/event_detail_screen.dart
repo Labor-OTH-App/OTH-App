@@ -44,28 +44,28 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     showDialog(
         context: context,
         builder: (BuildContext ctx) => NotificationDialog(
-              event: widget.event,
-              scaffoldState: _scaffoldKey,
-              isUpdate: _isUpdate,
-              updateNotification: activeNotifications));
+            event: widget.event,
+            scaffoldState: _scaffoldKey,
+            isUpdate: _isUpdate,
+            updateNotification: activeNotifications));
   }
 
   Future<void> _share() => Share.share(
-      ''
-      '*${_loc.calendar_event_detail_share_come_by}*\n\n'
-      '${_loc.calendar_event_detail_share_what}\n${widget.event.name}\n\n'
-      '${_loc.calendar_event_detail_share_when}\n'
-      '${getFormattedDateString(context, widget.event)}\n\n'
-      '${_loc.calendar_event_detail_share_where}\n${widget.event.location}\n\n'
-      '${_loc.calendar_event_detail_share_who}\n'
-      '${widget.event.organizer.name}\n\n\n'
-      //'Mehr Infos unter _app deep link_\n'
-      '${_loc.calendar_event_detail_share_via}\n'
-      'https://play.google.com/store/apps/details?id=oth.oth_app\n'
-      'https://apps.apple.com/de/app/oth-app/id1524480890?l=de',
-      subject:
-          '${_loc.calendar_event_detail_share_subject}: ${widget.event.name}',
-    );
+        ''
+        '*${_loc.calendar_event_detail_share_come_by}*\n\n'
+        '${_loc.calendar_event_detail_share_what}\n${widget.event.name}\n\n'
+        '${_loc.calendar_event_detail_share_when}\n'
+        '${getFormattedDateString(context, widget.event)}\n\n'
+        '${_loc.calendar_event_detail_share_where}\n${widget.event.location}\n\n'
+        '${_loc.calendar_event_detail_share_who}\n'
+        '${widget.event.organizer.name}\n\n\n'
+        //'Mehr Infos unter _app deep link_\n'
+        '${_loc.calendar_event_detail_share_via}\n'
+        'https://play.google.com/store/apps/details?id=oth.oth_app\n'
+        'https://apps.apple.com/de/app/oth-app/id1524480890?l=de',
+        subject:
+            '${_loc.calendar_event_detail_share_subject}: ${widget.event.name}',
+      );
 
   // CURRENTLY UNUSED
   // ignore: unused_element
@@ -190,50 +190,50 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     showDialog(
         context: context,
         builder: (context) => AlertDialog(
-            title: Text(widget.event.organizer.name),
-            content: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(widget.event.organizer.description),
-                  const SizedBox(
-                    height: 18.0,
-                  ),
-                  Text(
-                    '${_loc.calendar_event_detail_organizer_contact}: ',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  widget.event.organizer.email != Organizer.emailNullValue
-                      ? GestureDetector(
-                          child: Text(
-                            widget.event.organizer.email,
-                            style: const TextStyle(
-                                color: Colors.blue,
-                                decoration: TextDecoration.underline),
-                          ),
-                          onTap: () => _launchURL(
-                              'mailto:<${widget.event.organizer.email}>?body=\n'
-                              '\n\n\n\n'
-                              '${_loc.calendar_event_detail_organizer_sent}'),
-                        )
-                      : Text(widget.event.organizer.email),
-                ],
-              ),
-            ),
-            actions: <Widget>[
-              TextButton(
-                child: Text(
-                  _loc.calendar_event_detail_okay,
-                  style: TextStyle(color: Theme.of(context).primaryColor),
+              title: Text(widget.event.organizer.name),
+              content: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(widget.event.organizer.description),
+                    const SizedBox(
+                      height: 18.0,
+                    ),
+                    Text(
+                      '${_loc.calendar_event_detail_organizer_contact}: ',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    widget.event.organizer.email != Organizer.emailNullValue
+                        ? GestureDetector(
+                            child: Text(
+                              widget.event.organizer.email,
+                              style: const TextStyle(
+                                  color: Colors.blue,
+                                  decoration: TextDecoration.underline),
+                            ),
+                            onTap: () => _launchURL(
+                                'mailto:<${widget.event.organizer.email}>?body=\n'
+                                '\n\n\n\n'
+                                '${_loc.calendar_event_detail_organizer_sent}'),
+                          )
+                        : Text(widget.event.organizer.email),
+                  ],
                 ),
-                onPressed: () => Navigator.of(context).pop(),
-              )
-            ],
-          ));
+              ),
+              actions: <Widget>[
+                TextButton(
+                  child: Text(
+                    _loc.calendar_event_detail_okay,
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  ),
+                  onPressed: () => Navigator.of(context).pop(),
+                )
+              ],
+            ));
   }
 
-  _launchURL(String url) async {
+  void _launchURL(String url) async {
     if (await canLaunchUrlString(url)) {
       await launchUrlString(url, mode: LaunchMode.externalApplication);
     } else {
@@ -392,25 +392,23 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                     shrinkWrap: true,
                                     itemCount: widget.event.categories.length,
                                     itemBuilder: (context, index) => Text(
-                                          widget.event.categories[index],
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .subtitle1
-                                              .merge(
-                                                TextStyle(
-                                                  color: (widget.event
-                                                                  .faculty !=
-                                                              null &&
-                                                          widget.event
-                                                              .categories[index]
-                                                              .contains(
-                                                            _loc.calendar_event_detail_faculty,
-                                                          )
-                                                      ? widget
-                                                          .event.faculty.color
-                                                      : Colors.grey),
-                                                ),
-                                              )),
+                                        widget.event.categories[index],
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .subtitle1
+                                            .merge(
+                                              TextStyle(
+                                                color: (widget.event.faculty !=
+                                                            null &&
+                                                        widget.event
+                                                            .categories[index]
+                                                            .contains(
+                                                          _loc.calendar_event_detail_faculty,
+                                                        )
+                                                    ? widget.event.faculty.color
+                                                    : Colors.grey),
+                                              ),
+                                            )),
                                   ),
                                 ])
                               ],

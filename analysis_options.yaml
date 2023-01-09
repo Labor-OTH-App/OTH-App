@@ -66,5 +66,43 @@ linter:
     use_setters_to_change_properties: false
     use_to_and_as_if_applicable: true
 
+    # Rules with a quick-fix
+    always_declare_return_types: true
+    always_put_control_body_on_new_line: false
+    always_specify_types: false
+    always_use_package_imports: false
+    avoid_annotating_with_dynamic: false
+    avoid_escaping_inner_quotes: false
+    avoid_returning_null_for_future: false
+    avoid_unused_constructor_parameters: false
+    avoid_void_async: false
+    cascade_invocations: false
+    combinators_ordering: false
+    dangling_library_doc_comments: false
+    diagnostic_describe_all_properties: false
+    discarded_futures: false
+    eol_at_end_of_file: false
+    implicit_call_tearoffs: false
+    leading_newlines_in_multiline_strings: false
+    library_annotations: false
+    prefer_double_quotes: false
+    prefer_final_in_for_each: false
+    prefer_final_locals: false
+    prefer_final_parameters: false
+    prefer_if_elements_to_conditional_expressions: false
+    prefer_int_literals: false
+    prefer_relative_imports: false
+    require_trailing_commas: false
+    sort_constructors_first: false
+    sort_unnamed_constructors_first: false
+    unawaited_futures: false
+    unnecessary_final: false
+    unnecessary_library_directive: false
+    unnecessary_parenthesis: false
+    unnecessary_raw_strings: false
+    use_enums: false
+    use_raw_strings: false
+    use_super_parameters: false
+
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
