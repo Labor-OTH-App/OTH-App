@@ -77,11 +77,11 @@ linter:
     avoid_unused_constructor_parameters: true
     avoid_void_async: true
     cascade_invocations: false
-    combinators_ordering: false
-    dangling_library_doc_comments: false
+    combinators_ordering: true
+    dangling_library_doc_comments: true
     diagnostic_describe_all_properties: false
     discarded_futures: false
-    eol_at_end_of_file: false
+    eol_at_end_of_file: true
     implicit_call_tearoffs: false
     leading_newlines_in_multiline_strings: false
     library_annotations: false

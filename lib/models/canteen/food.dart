@@ -17,7 +17,8 @@ class Food {
         FoodPrice(json['prices']['students'], json['prices']['employees'],
             json['prices']['pupils'], json['prices']['other']),
         List.from(json['notes']),
-        json['url'],);
+        json['url'],
+      );
 }
 
 Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
@@ -35,24 +36,31 @@ Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
     multiLine: false,
   );
 
-  var unsortedFoodInfo = regExpSemiStructuredDataToFoodInfo.allMatches(rawData.data.toString());
+  var unsortedFoodInfo =
+      regExpSemiStructuredDataToFoodInfo.allMatches(rawData.data.toString());
   for (var element in unsortedFoodInfo) {
     if (element[0].contains('www')) {
-      listFoodInfo.add(regExpFoodInfoToSortedUrl.stringMatch(element[0].toString()).toString());
+      listFoodInfo.add(regExpFoodInfoToSortedUrl
+          .stringMatch(element[0].toString())
+          .toString());
     } else if (element[0].contains(' <')) {
-      listFoodInfo.add(element[0].toString().substring(9, element[0].toString().indexOf(' <')));
+      listFoodInfo.add(element[0]
+          .toString()
+          .substring(9, element[0].toString().indexOf(' <')));
     } else if (element[0].contains('<')) {
-      listFoodInfo.add(element[0].toString().substring(9, element[0].toString().indexOf('<')));
+      listFoodInfo.add(element[0]
+          .toString()
+          .substring(9, element[0].toString().indexOf('<')));
     } else {
       listFoodInfo.add(null);
     }
   }
 
   listFoodInfo.asMap().forEach((i, value) {
-    if (i+1 != listFoodInfo.length && listFoodInfo[i+1].contains('www')) {
+    if (i + 1 != listFoodInfo.length && listFoodInfo[i + 1].contains('www')) {
       for (var element in foodItems) {
         if (element.name == listFoodInfo[i]) {
-          element.url = listFoodInfo[i+1];
+          element.url = listFoodInfo[i + 1];
         }
       }
     }
