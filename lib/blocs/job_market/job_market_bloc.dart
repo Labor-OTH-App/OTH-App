@@ -97,7 +97,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
 
   void _deleteFavouritesList() {
     // Set isFavourite = false for each favourite that is still part of the loadedJobItems
-    for (var favourite in _favouriteJobItems) {
+    for (final favourite in _favouriteJobItems) {
       var jobItemIndex =
           _loadedJobItems.indexWhere((jobItem) => jobItem.id == favourite.id);
 
@@ -126,7 +126,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   int _calcNewItemCount(List<JobItem> jobItems, DateTime lastDate) {
     // set new item count
     var newItemCount = 0;
-    for (var item in jobItems) {
+    for (final item in jobItems) {
       if (item.refreshDate.isAfter(lastDate)) {
         newItemCount++;
       }

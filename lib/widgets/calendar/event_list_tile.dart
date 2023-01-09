@@ -32,7 +32,7 @@ class EventTile extends StatelessWidget {
     Faculty faculty;
 
     if (state is NewsFeedLoaded) {
-      for (Faculty f in state.faculties) {
+      for (final Faculty f in state.faculties) {
         if (event.categories.contains('Fakultät ${f.identifier}')) {
           faculty = f;
           break;

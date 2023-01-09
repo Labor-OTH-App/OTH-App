@@ -17,7 +17,7 @@ class CalendarCategoriesStore {
   Future update(List<EventCategory> categories, {bool saveSelection}) async {
     if (saveSelection) {
       List<EventCategory> savedCategories = await getAll();
-      for (EventCategory category in savedCategories) {
+      for (final EventCategory category in savedCategories) {
         int index = categories.indexWhere((f) => f.name == category.name);
         if (index != -1) {
           if (category.isSelected) {
@@ -32,7 +32,7 @@ class CalendarCategoriesStore {
     await db.transaction((txn) async {
       await _calendarCategoriesStore.delete(txn);
 
-      for (EventCategory category in categories) {
+      for (final EventCategory category in categories) {
         await _calendarCategoriesStore.add(txn, category.toMap());
       }
     });

@@ -57,7 +57,7 @@ class Event {
 
   String toJsonString() {
     String jsonCategories = '';
-    for (var category in categories) {
+    for (final category in categories) {
       jsonCategories += '"$category",';
     }
 

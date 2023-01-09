@@ -93,7 +93,7 @@ class CalendarService {
       assert(data is List);
 
       List<EventCategory> categories = [];
-      for (var v in res.data) {
+      for (final v in res.data) {
         EventCategory category = EventCategory.fromJson(v);
         categories.add(category);
       }

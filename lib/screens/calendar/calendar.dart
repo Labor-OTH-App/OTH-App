@@ -282,7 +282,7 @@ class _CalendarState extends State<Calendar> {
 
   Future<void> _getNotificationDates() async {
     await _getPendingNotifications().whenComplete(() {
-      for (var element in activeNotifications) {
+      for (final element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);
         notificationDate.add((Event.fromJson(jsonPayload['event'])).startTime);
       }
@@ -295,7 +295,7 @@ class _CalendarState extends State<Calendar> {
       child: null,
     );
     bool check = false;
-    for (var element in notificationDate) {
+    for (final element in notificationDate) {
       if (element.month == _selectedDate.month &&
           element.day == day &&
           check == false) {

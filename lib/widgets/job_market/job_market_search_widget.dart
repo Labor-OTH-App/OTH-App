@@ -775,7 +775,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     selectedFilter.industries = List.empty(growable: true);
 
     if (selection != null) {
-      for (int x in selection.toList()) {
+      for (final int x in selection.toList()) {
         selectedMultiList.add(industries[x]);
         selectedFilter.industries.add(industries[x]);
       }
@@ -828,7 +828,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     selectedFilter.jobTypes = List.empty(growable: true);
 
     if (selection != null) {
-      for (int x in selection.toList()) {
+      for (final int x in selection.toList()) {
         selectedMultiList.add(jobTypes[x]);
         selectedFilter.jobTypes.add(jobTypes[x]);
       }
@@ -981,7 +981,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   List<String> _filterSearchResults(String query) {
     List<String> matches = List.empty(growable: true);
 
-    for (String item in jobFilterOptions.countries) {
+    for (final String item in jobFilterOptions.countries) {
       item == 'Deutschland' ? matches.insert(0, item) : matches.add(item);
     }
 

@@ -145,7 +145,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   void _setEventsOfMonth() {
     // clear current list of events
     _eventsOfMonth.clear();
-    for (var event in _allEvents) {
+    for (final event in _allEvents) {
       if (event.startTime.year == _selectedDate.year &&
               event.startTime.month == _selectedDate.month ||
           event.endTime.year == _selectedDate.year &&
@@ -177,7 +177,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
       for (int i = 1; i <= _getDaysOfMonth(); i++) {
         List<Event> eventsOfDay = [];
-        for (Event event in _eventsOfMonth) {
+        for (final Event event in _eventsOfMonth) {
           if (event.startTime.month == _selectedDate.month &&
               event.endTime.month == _selectedDate.month) {
             // same month
@@ -427,7 +427,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   Future<void> _getNotificationNames() async {
     await _getPendingNotifications().whenComplete(() {
-      for (var element in activeNotifications) {
+      for (final element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);
         notificationTitle.add((Event.fromJson(jsonPayload['event'])).eventId);
       }

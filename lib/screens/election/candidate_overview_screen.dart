@@ -206,9 +206,9 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
       return List.empty();
     }
     List<Candidate> filteredCandidates = [];
-    for (Candidate candidate in candidates) {
+    for (final Candidate candidate in candidates) {
       if (candidate.offices.isNotEmpty) {
-        for (String office in candidate.offices) {
+        for (final String office in candidate.offices) {
           if (office == type) {
             if (office == 'Fakultaetsrat') {
               String faculty = Provider.of<Config>(context, listen: false)

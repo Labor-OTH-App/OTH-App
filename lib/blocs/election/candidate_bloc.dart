@@ -85,7 +85,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   }
 
   void _deleteFavouritesList() {
-    for (var favorite in _favoriteCandidates) {
+    for (final favorite in _favoriteCandidates) {
       var candidateIndex =
           _candidates.indexWhere((candidate) => candidate.id == favorite.id);
 

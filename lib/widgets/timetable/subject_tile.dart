@@ -48,9 +48,9 @@ class _SubjectTileState extends State<SubjectTile> {
             contentText: '${loc.timetable_subject_tile_dialog_content_1} '
                 '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
             onDelete: () async {
-              for (Occurrence o in widget.subject.occurrences) {
+              for (final Occurrence o in widget.subject.occurrences) {
                 if (o.reminder) {
-                  for (TimetableOccurrence ttOcc in o.timetableOccurrences) {
+                  for (final TimetableOccurrence ttOcc in o.timetableOccurrences) {
                     await flutterLocalNotificationsPlugin
                         .cancel(ttOcc.id.hashCode);
                   }

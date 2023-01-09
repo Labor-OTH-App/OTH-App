@@ -60,7 +60,7 @@ class PushNotificationService {
     String completeRoute = message.data['route'];
     if (completeRoute != null) {
       var routes = completeRoute.split('/');
-      for (String route in routes) {
+      for (final String route in routes) {
         var arguments =
             _argumentsProvider.getRouteArguments('/$route', message.data);
         Navigator.pushNamed(context, '/$route', arguments: arguments);

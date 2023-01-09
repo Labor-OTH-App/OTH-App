@@ -38,7 +38,7 @@ Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
 
   var unsortedFoodInfo =
       regExpSemiStructuredDataToFoodInfo.allMatches(rawData.data.toString());
-  for (var element in unsortedFoodInfo) {
+  for (final element in unsortedFoodInfo) {
     if (element[0].contains('www')) {
       listFoodInfo.add(regExpFoodInfoToSortedUrl
           .stringMatch(element[0].toString())
@@ -58,7 +58,7 @@ Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
 
   listFoodInfo.asMap().forEach((i, value) {
     if (i + 1 != listFoodInfo.length && listFoodInfo[i + 1].contains('www')) {
-      for (var element in foodItems) {
+      for (final element in foodItems) {
         if (element.name == listFoodInfo[i]) {
           element.url = listFoodInfo[i + 1];
         }

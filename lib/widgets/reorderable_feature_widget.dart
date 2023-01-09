@@ -233,7 +233,7 @@ class _RearrangeableFeaturePageviewState
     Map<String, Feature> stringToFeature = Map.fromIterable(Feature.values,
         key: (f) => f.toString(), value: (f) => f);
     List<Feature> orderedFeatures = [];
-    for (String featureString in featureStrings) {
+    for (final String featureString in featureStrings) {
       orderedFeatures.add(stringToFeature[featureString]);
     }
     return orderedFeatures;
@@ -243,7 +243,7 @@ class _RearrangeableFeaturePageviewState
     Map<Feature, String> stringToFeature = Map.fromIterable(Feature.values,
         key: (f) => f, value: (f) => f.toString());
     List<String> orderedFeatureStrings = [];
-    for (Feature feature in features) {
+    for (final Feature feature in features) {
       orderedFeatureStrings.add(stringToFeature[feature]);
     }
     return orderedFeatureStrings;
@@ -363,7 +363,7 @@ class _RearrangeableFeaturePageviewState
   // start shaking animation when drag is started
   Future<void> _onDragStarted() async {
     // start every shaking widget with a little delay
-    for (Feature feature in _shakeAnimationControllersMap.keys) {
+    for (final Feature feature in _shakeAnimationControllersMap.keys) {
       _shakeAnimationControllersMap[feature].repeat();
       await Future.delayed(const Duration(milliseconds: shakeAnimationOffset));
     }
@@ -378,7 +378,7 @@ class _RearrangeableFeaturePageviewState
       // wait until all widgets are set to shaking from _onDragStarted()
       await Future.delayed(const Duration(milliseconds: 50));
     }
-    for (Feature feature in _shakeAnimationControllersMap.keys) {
+    for (final Feature feature in _shakeAnimationControllersMap.keys) {
       _shakeAnimationControllersMap[feature].reset();
       _shakeAnimationControllersMap[feature].stop();
     }
@@ -502,7 +502,7 @@ class _RearrangeableFeaturePageviewState
   List<Widget> _getNavButtonList() {
     featureButtonMap = _buildNavButtons();
     List<Widget> navButtonList = [];
-    for (Feature feature in featureOrder) {
+    for (final Feature feature in featureOrder) {
       navButtonList.add(featureButtonMap[feature]);
     }
     return navButtonList;
@@ -597,7 +597,7 @@ class _RearrangeableFeaturePageviewState
 
   @override
   void initState() {
-    for (Feature feature in Feature.values) {
+    for (final Feature feature in Feature.values) {
       // map animations to features
       _shakeAnimationControllersMap.putIfAbsent(
           feature,
@@ -627,13 +627,13 @@ class _RearrangeableFeaturePageviewState
   void dispose() {
     // dispose animation controller to prevent possible leaks
     // _shakeAnimationController.dispose();
-    for (AnimationController controller
+    for (final AnimationController controller
         in _shakeAnimationControllersMap.values) {
       controller.dispose();
     }
-    for (List<AnimationController> controllers
+    for (final List<AnimationController> controllers
         in _swapAnimationControllersMap.values) {
-      for (AnimationController controller in controllers) {
+      for (final AnimationController controller in controllers) {
         controller.dispose();
       }
     }

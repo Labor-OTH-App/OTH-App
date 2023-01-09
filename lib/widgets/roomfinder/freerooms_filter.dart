@@ -266,7 +266,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       Set selection, List<dynamic> multiItems) {
     List<String> selectedMultiList = List.empty(growable: true);
     if (selection != null) {
-      for (int x in selection.toList()) {
+      for (final int x in selection.toList()) {
         selectedMultiList.add(multiItems[x].toString());
       }
     }
@@ -277,7 +277,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       Set selection, List<Equipment> eq) {
     List<Equipment> selectedMultiList = List.empty(growable: true);
     if (selection != null) {
-      for (int x in selection.toList()) {
+      for (final int x in selection.toList()) {
         selectedMultiList.add(eq[x]);
       }
     }

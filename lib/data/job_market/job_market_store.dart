@@ -18,7 +18,7 @@ class JobMarketStore {
   static final _singleton = JobMarketStore._();
 
   Future insert(List<JobItem> jobItems) async {
-    for (JobItem jobItem in jobItems) {
+    for (final JobItem jobItem in jobItems) {
       await _jobStore.add(await _db, jobItem.toMap());
     }
   }
@@ -28,7 +28,7 @@ class JobMarketStore {
     await db.transaction((txn) async {
       await _jobStore.delete(txn);
 
-      for (JobItem jobItem in jobItems) {
+      for (final JobItem jobItem in jobItems) {
         await _jobStore.add(txn, jobItem.toMap());
       }
     });

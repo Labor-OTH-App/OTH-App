@@ -18,7 +18,7 @@ class RoomFinderStore {
   static final _singleton = RoomFinderStore._();
 
   Future insert(List<Building> freeRoomsItems) async {
-    for (Building freeRoom in freeRoomsItems) {
+    for (final Building freeRoom in freeRoomsItems) {
       await _roomFinderStore.add(await _db, freeRoom.toMap());
     }
   }
@@ -28,7 +28,7 @@ class RoomFinderStore {
     await db.transaction((txn) async {
       await _roomFinderStore.delete(txn);
 
-      for (Building freeRooms in freeRoomsItems) {
+      for (final Building freeRooms in freeRoomsItems) {
         await _roomFinderStore.add(txn, freeRooms.toMap());
       }
     });

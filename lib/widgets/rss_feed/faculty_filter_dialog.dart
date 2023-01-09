@@ -39,7 +39,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
           } else if (state is NewsFeedLoading) {
             return _getLoadingContent();
           } else if (state is NewsFeedLoaded) {
-            for (Faculty f in state.faculties) {
+            for (final Faculty f in state.faculties) {
               if (_faculties.singleWhere(
                       (element) => element.identifier == f.identifier,
                       orElse: () => null) ==
@@ -49,13 +49,13 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             }
             _additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
             if (state.additionalFeeds != null) {
-              for (Feed f in state.additionalFeeds) {
+              for (final Feed f in state.additionalFeeds) {
                 _additionalFeeds
                     .singleWhere((element) => element.alias == f.alias)
                     .selected = true;
               }
             }
-            for (Feed f in _additionalFeeds) {
+            for (final Feed f in _additionalFeeds) {
               if (f.selected == null) {
                 _additionalFeeds
                     .singleWhere((element) => element.alias == f.alias)
@@ -93,7 +93,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
               await FacultyStore.instance
                   .update(_faculties, saveFeedSelection: false);
               List<Feed> feeds = [];
-              for (Feed f in _additionalFeeds) {
+              for (final Feed f in _additionalFeeds) {
                 if (f.selected) {
                   feeds.add(f);
                 }
@@ -120,7 +120,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   Future<void> _updateAdditionalSelectedFeeds(List<Feed> additionalFeeds) async {
     final prefs = await SharedPreferences.getInstance();
     List<String> feeds = [];
-    for (Feed f in additionalFeeds) {
+    for (final Feed f in additionalFeeds) {
       feeds.add(f.alias);
     }
     prefs.setStringList('selected_feeds', feeds);

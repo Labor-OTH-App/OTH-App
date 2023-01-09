@@ -495,7 +495,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Future<void> _getNotificationNames() async {
     await _getPendingNotifications().whenComplete(() {
-      for (var element in activeNotifications) {
+      for (final element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);
         notificationTitle.add((Event.fromJson(jsonPayload['event'])).eventId);
       }

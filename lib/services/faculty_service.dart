@@ -14,7 +14,7 @@ class FacultyService {
       assert(data is List);
 
       List<Faculty> faculties = [];
-      for (var v in res.data) {
+      for (final v in res.data) {
         Faculty faculty = Faculty.fromJson(v);
         faculties.add(faculty);
       }

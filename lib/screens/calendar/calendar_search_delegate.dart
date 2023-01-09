@@ -42,7 +42,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     List<Event> eventsInFuture = [];
     List<Event> eventsInPast = [];
     DateTime now = DateTime.now();
-    for (Event e in events) {
+    for (final Event e in events) {
       if (e.startTime.difference(now).isNegative) {
         eventsInPast.add(e);
       } else {

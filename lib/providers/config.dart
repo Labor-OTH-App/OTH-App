@@ -41,7 +41,7 @@ class Config extends ChangeNotifier {
     // Updating selectedInFeed of selected Faculty
     List<Faculty> faculties = await FacultyStore.instance.getAll();
     if (faculties.isNotEmpty) {
-      for (Faculty f in faculties) {
+      for (final Faculty f in faculties) {
         if (f.identifier == newFaculty || newFaculty == 'EXT') {
           f.selectedInFeed = true;
         }
@@ -99,10 +99,10 @@ class Config extends ChangeNotifier {
         endStream: true,
       );
 
-      await for (var message in stream.incomingMessages) {
+      await for (final message in stream.incomingMessages) {
         String statusCode;
         if (message is HeadersStreamMessage) {
-          for (var header in message.headers) {
+          for (final header in message.headers) {
             var name = utf8.decode(header.name);
             if (name == ':status:') {
               statusCode = utf8.decode(header.value);
@@ -118,7 +118,7 @@ class Config extends ChangeNotifier {
 
             // Manually parsing the response JSON because otherwise the data types were wrong
             List<Map<String, String>> parsedData = [];
-            for (var element in responseData) {
+            for (final element in responseData) {
               parsedData.add({
                 'id': element['identifier'] as String,
                 'name': element['name'] as String

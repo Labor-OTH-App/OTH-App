@@ -18,7 +18,7 @@ class LectureStore {
   static final _singleton = LectureStore._();
 
   Future insert(List<Lecture> lectures) async {
-    for (Lecture lecture in lectures) {
+    for (final Lecture lecture in lectures) {
       await _lectureStore.add(await _db, lecture.toMap());
     }
   }
@@ -28,7 +28,7 @@ class LectureStore {
     await db.transaction((txn) async {
       await _lectureStore.delete(txn);
 
-      for (Lecture lecture in lectures) {
+      for (final Lecture lecture in lectures) {
         await _lectureStore.add(txn, lecture.toMap());
       }
     });

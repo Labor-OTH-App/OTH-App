@@ -100,8 +100,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     }
 
     if (_subjects != null && _subjects.isNotEmpty) {
-      for (Subject subject in _subjects) {
-        for (Occurrence occurrence in subject.occurrences) {
+      for (final Subject subject in _subjects) {
+        for (final Occurrence occurrence in subject.occurrences) {
           Event event =
               createEvent(subject, occurrence, _selectedCalendar.id.toString());
           final createEventResult =

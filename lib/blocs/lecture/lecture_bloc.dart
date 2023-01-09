@@ -38,7 +38,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<Lecture> lectures = [];
-        for (Faculty f in faculties) {
+        for (final Faculty f in faculties) {
           if (f.selectedInFeed) {
             lectures.addAll(
                 await _lectureService.getLecturesOfFaculty(f.identifier));
@@ -56,7 +56,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
       try {
         List<Faculty> faculties = await _facultyStore.getAll();
         List<Lecture> lectures = [];
-        for (Faculty f in faculties) {
+        for (final Faculty f in faculties) {
           if (f.selectedInFeed) {
             lectures.addAll(
                 await _lectureService.getLecturesOfFaculty(f.identifier));

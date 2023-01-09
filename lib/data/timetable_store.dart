@@ -18,7 +18,7 @@ class TimetableStore {
   static final _singleton = TimetableStore._();
 
   Future insert(List<Subject> subjects) async {
-    for (Subject subject in subjects) {
+    for (final Subject subject in subjects) {
       await _timetableStore.add(await _db, subject.toMap());
     }
   }
@@ -36,7 +36,7 @@ class TimetableStore {
     await db.transaction((txn) async {
       await _timetableStore.delete(txn);
 
-      for (Subject s in storedSubjects) {
+      for (final Subject s in storedSubjects) {
         await _timetableStore.add(txn, s.toMap());
       }
     });

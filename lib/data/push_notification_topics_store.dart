@@ -21,7 +21,7 @@ class PushNotificationTopicsStore {
   Future<void> updateAll(List<PushNotificationTopic> topics) async {
     var db = await _db;
     return db.transaction((txn) {
-      for (var t in topics) {
+      for (final t in topics) {
         _store.record(t.key).put(txn, t.toMap());
       }
     });

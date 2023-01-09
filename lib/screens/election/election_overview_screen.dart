@@ -238,7 +238,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   /// Returns a column containing one row for each widget in the given widgets
   Widget _buildColumn(Iterable<Widget> widgets) {
     List<Row> rows = <Row>[];
-    for (Widget widget in widgets) {
+    for (final Widget widget in widgets) {
       rows.add(Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[widget],

@@ -76,7 +76,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoaded(
             faculties, additionalFeeds, feedItems, newItemCount);
         List<Faculty> detailedFaculties = [];
-        for (Faculty f in faculties) {
+        for (final Faculty f in faculties) {
           if (f.selectedInFeed) {
             Faculty faculty =
                 await _facultyRepository.getFacultyById(f.identifier);
@@ -88,7 +88,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
             detailedFaculties.add(f);
           }
         }
-        for (Feed f in additionalFeeds) {
+        for (final Feed f in additionalFeeds) {
           if (f.selected != null && f.selected) {
             f.selected = true;
           }
@@ -122,15 +122,15 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   Future<List<FeedItem>> _loadFeedItems(
       List<Faculty> faculties, List<Feed> additionalFeeds) async {
     List<FeedItem> feedItems = [];
-    for (Faculty f in faculties) {
+    for (final Faculty f in faculties) {
       if (f.selectedInFeed) {
-        for (Feed feed in f.feeds) {
+        for (final Feed feed in f.feeds) {
           feedItems
               .addAll(await RssFeedHelpers().getFeed(feed.rssUrl, f.color));
         }
       }
     }
-    for (Faculty f in faculties) {
+    for (final Faculty f in faculties) {
       if (f.name != 'Alumni') {
         if (f.selectedInFeed) {
           feedItems.addAll(await RssFeedHelpers()
@@ -141,7 +141,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     }
 
     if (additionalFeeds != null) {
-      for (Feed f in additionalFeeds) {
+      for (final Feed f in additionalFeeds) {
         if (f.selected != null && f.selected) {
           feedItems
               .addAll(await RssFeedHelpers().getFeed(f.rssUrl, Colors.black));
@@ -161,8 +161,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     List<Feed> allAdditionalFeeds = RssFeedHelpers().getAdditionalFeeds();
     List<Feed> additionalFeeds = [];
     if (additionalFeedsStringList != null) {
-      for (String f in additionalFeedsStringList) {
-        for (Feed feed in allAdditionalFeeds) {
+      for (final String f in additionalFeedsStringList) {
+        for (final Feed feed in allAdditionalFeeds) {
           if (feed.alias == f) {
             feed.selected = true;
             additionalFeeds.add(feed);
@@ -189,7 +189,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   int _calcNewItemCount(List<FeedItem> feedItems, DateTime lastDate) {
     // set new item count
     var newItemCount = 0;
-    for (var item in feedItems) {
+    for (final item in feedItems) {
       //TODO: clarify if items should have a date in the future and not the upload date!?
       if (item.date.isAfter(lastDate) && !item.date.isAfter(DateTime.now())) {
         newItemCount++;

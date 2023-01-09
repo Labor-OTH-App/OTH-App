@@ -160,7 +160,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   void _setHolidays() {
     MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
     if (state is MetaDataLoaded) {
-      for (Holiday holiday in state.metaData.holidays) {
+      for (final Holiday holiday in state.metaData.holidays) {
         if (state.metaData.holidays.any((h) =>
             holiday.start.compareTo(h.start) >= 0 &&
             holiday.end.compareTo(h.end) <= 0 &&
@@ -630,8 +630,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<Widget> _getHolidayOverlays() {
     List<Widget> holidayOverlays = [];
 
-    for (int weekday in [0, 1, 2, 3, 4, 5]) {
-      for (Holiday holiday in _holidays) {
+    for (final int weekday in [0, 1, 2, 3, 4, 5]) {
+      for (final Holiday holiday in _holidays) {
         DateTime holidayEnd = holiday.end
             .add(const Duration(days: 1))
             .subtract(const Duration(seconds: 1));
@@ -714,9 +714,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
     List<Widget> lecturesOfTimeSlot = [];
 
     // check how many timetable occurrences are in one timeslot
-    for (Subject subject in _subjects) {
-      for (Occurrence occurrence in subject.occurrences) {
-        for (TimetableOccurrence timetableOccurrence
+    for (final Subject subject in _subjects) {
+      for (final Occurrence occurrence in subject.occurrences) {
+        for (final TimetableOccurrence timetableOccurrence
             in occurrence.timetableOccurrences) {
           DateTime timeSlotStart = _lectureStartDates[timeSlot]
               .add(Duration(days: weekday + week * 7));
@@ -757,7 +757,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       }
     }
     // create widget for each timetable occurrence - width is total width / amount of timetable occurrences
-    for (MapEntry<Subject, TimetableOccurrence> entry
+    for (final MapEntry<Subject, TimetableOccurrence> entry
         in timeSlotOccurrences.entries) {
       lecturesOfTimeSlot.add(_getTimetableOccurrenceWidget(
         length: timeSlotOccurrences.length,

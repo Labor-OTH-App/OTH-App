@@ -130,7 +130,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   List<UniversityRoom> _getRoomSuggestions(String query) {
     List<UniversityRoom> rooms = [];
-    for (UniversityRoom r in _rooms) {
+    for (final UniversityRoom r in _rooms) {
       if (r.name.toLowerCase().contains(query.toLowerCase()) ||
           r.longName.toLowerCase().contains(query.toLowerCase())) rooms.add(r);
     }
@@ -375,7 +375,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             // get day abbreviation e. g. Mo
             String dayAbbreviation = _dayController.value.text.substring(0, 2);
             // map day abbreviation to day
-            for (Day day in Day.values) {
+            for (final Day day in Day.values) {
               if (day.name.contains(dayAbbreviation)) {
                 _dayController.text = day.name;
                 break;

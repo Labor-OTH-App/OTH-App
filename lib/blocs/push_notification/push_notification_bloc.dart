@@ -47,7 +47,7 @@ class PushNotificationBloc
         yield PushNotificationLoaded(List.unmodifiable(newTopics));
       } else if (event is UpdateAllTopics) {
         List<Future<void>> subscriptions = [];
-        for (var topic in event.topics) {
+        for (final topic in event.topics) {
           subscriptions
               .add(_pushNotificationService.updateTopicSubscription(topic));
         }

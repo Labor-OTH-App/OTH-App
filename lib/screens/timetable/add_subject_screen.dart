@@ -71,7 +71,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             _subject.occurrences.isNotEmpty)) {
       return await _showNotSavedDialog();
     } else {
-      for (Occurrence occ in _subject.occurrences) {
+      for (final Occurrence occ in _subject.occurrences) {
         occ.isDeleted = false;
       }
       return true;
@@ -96,7 +96,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                 child: Text(_loc.timetable_add_subject_dialog_not_saved_leave,
                     style: TextStyle(color: Theme.of(context).primaryColor)),
                 onPressed: () {
-                  for (Occurrence occ in _subject.occurrences) {
+                  for (final Occurrence occ in _subject.occurrences) {
                     occ.isDeleted = false;
                   }
                   Navigator.of(context).pop(true);
@@ -221,12 +221,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
     // Delete notifications
     if (originalSubject != null) {
-      for (Occurrence occ in _subject.occurrences) {
+      for (final Occurrence occ in _subject.occurrences) {
         Occurrence origOcc = originalSubject.occurrences
             .firstWhere((origOcc) => origOcc.id == occ.id, orElse: () => null);
         if (origOcc != null && origOcc.reminder) {
           if (occ.reminder || _changed || occ.isDeleted) {
-            for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
+            for (final TimetableOccurrence ttOcc in occ.timetableOccurrences) {
               await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
             }
           }
@@ -239,7 +239,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         _subject.occurrences.where((occ) => !(occ.isDeleted ?? false)).toList();
 
     // Save Timetable Occurrences
-    for (Occurrence occ in _subject.occurrences) {
+    for (final Occurrence occ in _subject.occurrences) {
       await _createTimetableOccurrences(occ);
     }
   }

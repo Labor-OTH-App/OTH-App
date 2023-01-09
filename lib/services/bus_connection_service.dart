@@ -29,7 +29,7 @@ class BusConnectionService {
             .where((element) => element.className.contains('trip'))
             .toList();
 
-        for (var item in resultTables) {
+        for (final item in resultTables) {
           var tdItem = item.getElementsByTagName('td');
 
           var linkData = tdItem[1]
@@ -87,7 +87,7 @@ class BusConnectionService {
 
           String routeDataStr = tdItem[2].innerHtml.toString().trim();
 
-          for (var name in removeStringFromRouteData) {
+          for (final name in removeStringFromRouteData) {
             routeDataStr = routeDataStr.replaceAll(name, '');
           }
 
@@ -137,7 +137,7 @@ class BusConnectionService {
         'Burgw.'
       ];
       var replaceStr = busLineInfoData;
-      for (var name in removeStringFromRouteData) {
+      for (final name in removeStringFromRouteData) {
         replaceStr = replaceStr.replaceAll(name, '').trim();
       }
       replaceStr = replaceStr.replaceAll('Straße', 'Str.');
@@ -197,7 +197,7 @@ class BusConnectionService {
             .where((element) => element.className.contains('stops-on'))
             .toList();
 
-        for (var element in resultTables) {
+        for (final element in resultTables) {
           var busLineInfoData = element.getElementsByTagName('td').toList();
 
           busLineInfoItems.add(BusLineInfo(

@@ -162,7 +162,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   }
 
   Widget _timesOfRooms() {
-    for (var element in widget.room.times) {
+    for (final element in widget.room.times) {
       AppLogger.d(
           '${widget.room.longName}: ${element.start} ${element.end}');
     }
@@ -206,7 +206,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     if (eqItems != null) {
       eqItems.clear();
     }
-    for (int eqId in widget.room.equipmentIds) {
+    for (final int eqId in widget.room.equipmentIds) {
       if (count <= 6) {
         // Match the current eqId given in room.equipmentIds with the actual equipment
         Equipment eq = widget.equipments.firstWhere(
