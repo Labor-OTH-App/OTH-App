@@ -161,10 +161,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
     MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
     if (state is MetaDataLoaded) {
       for (Holiday holiday in state.metaData.holidays) {
-        if (state.metaData.holidays.any((h) => holiday.start.compareTo(h.start) >= 0 &&
-              holiday.end.compareTo(h.end) <= 0 &&
-              !(holiday.start.isAtSameMomentAs(h.start) &&
-                  holiday.end.isAtSameMomentAs(h.end)))) {
+        if (state.metaData.holidays.any((h) =>
+            holiday.start.compareTo(h.start) >= 0 &&
+            holiday.end.compareTo(h.end) <= 0 &&
+            !(holiday.start.isAtSameMomentAs(h.start) &&
+                holiday.end.isAtSameMomentAs(h.end)))) {
           continue;
         } else {
           _holidays.add(holiday);
@@ -267,7 +268,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
     }
   }
 
-  Color _getTimeSlotColor(int index) => index % 2 == 0 ? darkerColor : lighterColor;
+  Color _getTimeSlotColor(int index) =>
+      index % 2 == 0 ? darkerColor : lighterColor;
 
   void _openTimetableOccurrenceScreen(
       Subject subject, TimetableOccurrence timetableOccurrence) async {
@@ -423,39 +425,39 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _buildAppBar() => AppBar(
-      title: Text(_loc.timetable_title.toUpperCase()),
-      centerTitle: true,
-      actions: <Widget>[
-        IconButton(
-          icon: const Icon(Icons.download_rounded, size: 28),
-          tooltip: _loc.timetable_app_bar_export,
-          onPressed: () {
-            showExportDialog();
-          },
-        ),
-        IconButton(
-          icon: const Icon(Icons.menu, size: 28),
-          tooltip: _loc.timetable_app_bar_subject_overview,
-          onPressed: () {
-            _openSubjectOverviewScreen();
-          },
-        ),
-      ],
-    );
+        title: Text(_loc.timetable_title.toUpperCase()),
+        centerTitle: true,
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.download_rounded, size: 28),
+            tooltip: _loc.timetable_app_bar_export,
+            onPressed: () {
+              showExportDialog();
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.menu, size: 28),
+            tooltip: _loc.timetable_app_bar_subject_overview,
+            onPressed: () {
+              _openSubjectOverviewScreen();
+            },
+          ),
+        ],
+      );
 
   Widget _getMonth() => Container(
-      height: 48,
-      decoration: BoxDecoration(
-          color: Theme.of(context).primaryColor,
-          borderRadius: const BorderRadius.all(Radius.circular(8))),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: _getNextButtonsAndMonth(),
+        height: 48,
+        decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor,
+            borderRadius: const BorderRadius.all(Radius.circular(8))),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: _getNextButtonsAndMonth(),
+          ),
         ),
-      ),
-    );
+      );
 
   List<Widget> _getNextButtonsAndMonth() {
     List<Widget> widgets = [];
@@ -487,141 +489,143 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _getTimetable() => Padding(
-      padding: const EdgeInsets.only(top: 34.0),
-      child: PageView.builder(
-        onPageChanged: _onPageChanged,
-        controller: _pageViewController,
-        itemBuilder: _buildTimetablePage,
-      ),
-    );
+        padding: const EdgeInsets.only(top: 34.0),
+        child: PageView.builder(
+          onPageChanged: _onPageChanged,
+          controller: _pageViewController,
+          itemBuilder: _buildTimetablePage,
+        ),
+      );
 
   Widget _buildTimetablePage(BuildContext context, int week) => Column(
-      children: [
-        _getDays(),
-        _getTimetableForDays(week - 999),
-      ],
-    );
+        children: [
+          _getDays(),
+          _getTimetableForDays(week - 999),
+        ],
+      );
 
   Widget _getDays() => Container(
-        height: 64,
-        decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
-            borderRadius: const BorderRadius.all(Radius.circular(8))),
-        child: Row(
-          children: [
-            _getCalendarWeek(),
-            const VerticalDivider(
-              color: Colors.grey,
-              thickness: 1,
-              indent: 0,
-              endIndent: 0,
-              width: 0,
-            ),
-            _getDaysOfWeek()
-          ],
-        ));
+      height: 64,
+      decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor,
+          borderRadius: const BorderRadius.all(Radius.circular(8))),
+      child: Row(
+        children: [
+          _getCalendarWeek(),
+          const VerticalDivider(
+            color: Colors.grey,
+            thickness: 1,
+            indent: 0,
+            endIndent: 0,
+            width: 0,
+          ),
+          _getDaysOfWeek()
+        ],
+      ));
 
   Widget _getDaysOfWeek() => Padding(
-      padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
-      child: Row(
-        children: _getTextForDay(),
-      ),
-    );
+        padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
+        child: Row(
+          children: _getTextForDay(),
+        ),
+      );
 
   Widget _getCalendarWeek() => Container(
-      padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
-      width: _timeSlotWidth,
-      child: Column(
-        children: [
-          Text(
-            _loc.timetable_cw_abbr,
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: titleFontSize,
-            ),
-          ),
-          Container(
-            height: 24,
-            width: 24,
-            padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-            decoration: BoxDecoration(
-                color: Colors.black, borderRadius: BorderRadius.circular(12)),
-            child: Center(
-              child: Text(
-                _currentWeekOfYear.toString(),
-                style: const TextStyle(
-                    color: Colors.white, fontSize: titleFontSize - 4),
+        padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
+        width: _timeSlotWidth,
+        child: Column(
+          children: [
+            Text(
+              _loc.timetable_cw_abbr,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: titleFontSize,
               ),
             ),
-          ),
-        ],
-      ),
-    );
-
-  List<Widget> _getTextForDay() => List.generate(6, (index) {
-      DateTime date = changeDaysSecure(_startDateOfWeek, index);
-      if (date.day == _today.day &&
-          date.month == _today.month &&
-          date.year == _today.year) {
-        return _getDayWidget(index, date);
-      } else {
-        return _getTodayWidget(index, date);
-      }
-    });
-
-  Widget _getDayWidget(int index, DateTime date) => SizedBox(
-      width: _timeSlotWidth,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(getLocalizedWeekdayByIndex(context, index)[0].toUpperCase(),
-              style: const TextStyle(
-                  color: Colors.white, fontSize: titleFontSize)),
-          Container(
+            Container(
               height: 24,
               width: 24,
+              padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
               decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(12)),
+                  color: Colors.black, borderRadius: BorderRadius.circular(12)),
               child: Center(
-                  child: Text(date.day.toString(),
-                      style: TextStyle(
-                          color: Theme.of(context).primaryColor,
-                          fontSize: titleFontSize - 4))))
-        ],
-      ),
-    );
+                child: Text(
+                  _currentWeekOfYear.toString(),
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: titleFontSize - 4),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+
+  List<Widget> _getTextForDay() => List.generate(6, (index) {
+        DateTime date = changeDaysSecure(_startDateOfWeek, index);
+        if (date.day == _today.day &&
+            date.month == _today.month &&
+            date.year == _today.year) {
+          return _getDayWidget(index, date);
+        } else {
+          return _getTodayWidget(index, date);
+        }
+      });
+
+  Widget _getDayWidget(int index, DateTime date) => SizedBox(
+        width: _timeSlotWidth,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(getLocalizedWeekdayByIndex(context, index)[0].toUpperCase(),
+                style: const TextStyle(
+                    color: Colors.white, fontSize: titleFontSize)),
+            Container(
+                height: 24,
+                width: 24,
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12)),
+                child: Center(
+                    child: Text(date.day.toString(),
+                        style: TextStyle(
+                            color: Theme.of(context).primaryColor,
+                            fontSize: titleFontSize - 4))))
+          ],
+        ),
+      );
 
   Widget _getTodayWidget(int index, DateTime date) => SizedBox(
-      width: _timeSlotWidth,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(getLocalizedWeekdayByIndex(context, index)[0].toUpperCase(),
-              style: const TextStyle(
-                  color: Colors.white, fontSize: titleFontSize)),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 4.0),
-            child: Text(date.day.toString(),
+        width: _timeSlotWidth,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(getLocalizedWeekdayByIndex(context, index)[0].toUpperCase(),
                 style: const TextStyle(
-                    color: Colors.white, fontSize: titleFontSize - 4)),
-          )
-        ],
-      ),
-    );
+                    color: Colors.white, fontSize: titleFontSize)),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4.0),
+              child: Text(date.day.toString(),
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: titleFontSize - 4)),
+            )
+          ],
+        ),
+      );
 
-  Widget _getTimetableForDays(int week) => BlocBuilder<TimetableBloc, TimetableState>(
-        bloc: BlocProvider.of<TimetableBloc>(context),
-        builder: (BuildContext context, TimetableState state) {
-          if (state is TimetableLoading) {
-            return _buildTimetableLoadingState();
-          } else if (state is TimetableLoaded) {
-            _subjects = state.subjects;
-            return _buildTimetableLoadedState(week);
-          }
-          return _buildDefaultErrorState();
-        });
+  Widget _getTimetableForDays(int week) =>
+      BlocBuilder<TimetableBloc, TimetableState>(
+          bloc: BlocProvider.of<TimetableBloc>(context),
+          builder: (BuildContext context, TimetableState state) {
+            if (state is TimetableLoading) {
+              return _buildTimetableLoadingState();
+            } else if (state is TimetableLoaded) {
+              _subjects = state.subjects;
+              return _buildTimetableLoadedState(week);
+            }
+            return _buildDefaultErrorState();
+          });
 
   List<Widget> _getHolidayOverlays() {
     List<Widget> holidayOverlays = [];
@@ -652,11 +656,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _buildTimetableLoadingState() => const Padding(
-      padding: EdgeInsets.all(8.0),
-      child: Center(
-        child: CircularProgressIndicator(),
-      ),
-    );
+        padding: EdgeInsets.all(8.0),
+        child: Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
 
   Widget _buildTimetableLoadedState(int week) {
     List<Widget> widgets = [];
@@ -775,25 +779,25 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _buildDefaultErrorState() => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(_loc.timetable_error),
-    );
+        padding: const EdgeInsets.all(16),
+        child: Text(_loc.timetable_error),
+      );
 
   Widget _getLectureTime(int index, height) => Container(
-      width: _timeSlotWidth,
-      height: height,
-      color: lighterColor,
-      child: Padding(
-        padding: const EdgeInsets.all(4.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(startTimes[index]),
-            Text(endTimes[index]),
-          ],
+        width: _timeSlotWidth,
+        height: height,
+        color: lighterColor,
+        child: Padding(
+          padding: const EdgeInsets.all(4.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(startTimes[index]),
+              Text(endTimes[index]),
+            ],
+          ),
         ),
-      ),
-    );
+      );
 
   // Returns the background color for the timetableOccurrence referring to the given subject
   Color _getBackgroundColorForSubjectAndOccurrence(
@@ -904,24 +908,24 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _addSubjectFab() => FloatingActionButton(
-      onPressed: _addSubject,
-      backgroundColor: Theme.of(context).primaryColor,
-      tooltip: _loc.timetable_add_subject,
-      child: const Icon(
-        Icons.add,
-        color: Colors.white,
-      ),
-    );
+        onPressed: _addSubject,
+        backgroundColor: Theme.of(context).primaryColor,
+        tooltip: _loc.timetable_add_subject,
+        child: const Icon(
+          Icons.add,
+          color: Colors.white,
+        ),
+      );
 
   Widget _getEmptyTimeSlot(DateTime timeSlotStartDate) => InkWell(
-      onTap: () =>
-          _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
-      child: Container(
-        width: _timeSlotWidth,
-        // in DateTime Monday == 1, in our implementation Monday == 0
-        color: _getTimeSlotColor(timeSlotStartDate.weekday - 1),
-      ),
-    );
+        onTap: () =>
+            _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
+        child: Container(
+          width: _timeSlotWidth,
+          // in DateTime Monday == 1, in our implementation Monday == 0
+          color: _getTimeSlotColor(timeSlotStartDate.weekday - 1),
+        ),
+      );
 
   void showExportDialog() async {
     await showDialog(
@@ -937,7 +941,6 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
     this.timeSlotHeight,
     this.breakHeight,
     this.week,
-    Listenable repaint,
   })  : assert(controller != null),
         _paint = Paint()..color = Colors.black;
 

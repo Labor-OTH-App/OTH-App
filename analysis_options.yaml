@@ -73,8 +73,8 @@ linter:
     always_use_package_imports: true
     avoid_annotating_with_dynamic: false
     avoid_escaping_inner_quotes: false
-    avoid_returning_null_for_future: false
-    avoid_unused_constructor_parameters: false
+    avoid_returning_null_for_future: true
+    avoid_unused_constructor_parameters: true
     avoid_void_async: false
     cascade_invocations: false
     combinators_ordering: false
