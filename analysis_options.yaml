@@ -64,7 +64,7 @@ linter:
     public_member_api_docs: false
     type_annotate_public_apis: true
     use_setters_to_change_properties: false
-    use_to_and_as_if_applicable: false
+    use_to_and_as_if_applicable: true
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
