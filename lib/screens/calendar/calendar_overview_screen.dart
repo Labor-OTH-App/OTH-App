@@ -429,7 +429,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     await _getPendingNotifications().whenComplete(() {
       for (final element in activeNotifications) {
         final Map<String, dynamic> jsonPayload = json.decode(element.payload);
-        notificationTitle.add((Event.fromJson(jsonPayload['event'])).eventId);
+        notificationTitle.add(Event.fromJson(jsonPayload['event']).eventId);
       }
     });
     setState(() {});

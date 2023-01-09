@@ -6,5 +6,5 @@ DateTime changeDaysSecure(DateTime time, int days) {
   int hoursDiff = time.hour - newTime.hour;
   if (hoursDiff == 23) hoursDiff = -1;
   if (hoursDiff == -23) hoursDiff = 1;
-  return newTime.add(Duration(hours: (hoursDiff)));
+  return newTime.add(Duration(hours: hoursDiff));
 }

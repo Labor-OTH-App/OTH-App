@@ -299,9 +299,9 @@ class _BusConnectionOverviewScreenState
                                     : '     '),
                             style: TextStyle(
                                 fontSize: 13,
-                                color: ((busLine.delay > 0)
+                                color: (busLine.delay > 0)
                                     ? Colors.red
-                                    : Colors.green)),
+                                    : Colors.green),
                             overflow: TextOverflow.ellipsis),
                       ),
                       Flexible(

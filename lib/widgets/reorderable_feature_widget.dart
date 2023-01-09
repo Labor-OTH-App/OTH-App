@@ -299,9 +299,9 @@ class _RearrangeableFeaturePageviewState
 
   Widget _buildDraggableFeatureNavButton(
       String iconPath, String text, Function onPressed, Feature feature) {
-    final double homeScreenButtonSize = ((MediaQuery.of(context).size.height -
+    final double homeScreenButtonSize = (MediaQuery.of(context).size.height -
             MediaQuery.of(context).padding.top) /
-        7);
+        7;
 
     final double homeScreenButtonMargin = (0.088 *
             (MediaQuery.of(context).size.height -
@@ -752,10 +752,10 @@ class _RearrangeableFeaturePageviewState
           10,
           10,
           10,
-          (((MediaQuery.of(context).size.height -
+          ((MediaQuery.of(context).size.height -
                       MediaQuery.of(context).padding.top) /
                   50) *
-              1.1)),
+              1.1),
       indicatorColor: Colors.grey,
       indicatorSelectorColor: Colors.black,
       shape: IndicatorShape.circle(size: 12),

@@ -96,9 +96,9 @@ linter:
     sort_constructors_first: false
     sort_unnamed_constructors_first: false
     unawaited_futures: false
-    unnecessary_final: false
-    unnecessary_library_directive: false
-    unnecessary_parenthesis: false
+    unnecessary_final: false # contradicts prefer_final_in_for_each, prefer_final_locals
+    unnecessary_library_directive: true
+    unnecessary_parenthesis: true
     unnecessary_raw_strings: false
     use_enums: false
     use_raw_strings: false

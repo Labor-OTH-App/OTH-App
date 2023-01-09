@@ -398,7 +398,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                             .subtitle1
                                             .merge(
                                               TextStyle(
-                                                color: (widget.event.faculty !=
+                                                color: widget.event.faculty !=
                                                             null &&
                                                         widget.event
                                                             .categories[index]
@@ -406,7 +406,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                                           _loc.calendar_event_detail_faculty,
                                                         )
                                                     ? widget.event.faculty.color
-                                                    : Colors.grey),
+                                                    : Colors.grey,
                                               ),
                                             )),
                                   ),
@@ -497,7 +497,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     await _getPendingNotifications().whenComplete(() {
       for (final element in activeNotifications) {
         final Map<String, dynamic> jsonPayload = json.decode(element.payload);
-        notificationTitle.add((Event.fromJson(jsonPayload['event'])).eventId);
+        notificationTitle.add(Event.fromJson(jsonPayload['event']).eventId);
       }
     });
     setState(() {});

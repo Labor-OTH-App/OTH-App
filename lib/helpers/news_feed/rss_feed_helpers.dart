@@ -63,7 +63,7 @@ class RssFeedHelpers {
       error = 'Error getting URL: $exception';
     }
 
-    if (error != null) throw (error);
+    if (error != null) throw error;
 
     return result;
   }

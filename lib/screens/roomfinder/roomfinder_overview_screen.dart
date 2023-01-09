@@ -210,7 +210,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
       itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
         buildings:
-            (_searching ? _searchedFreeRooms[index] : _freeRoomsItems[index]),
+            _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
       ),
     );
 }

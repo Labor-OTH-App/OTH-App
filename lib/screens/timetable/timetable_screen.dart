@@ -175,8 +175,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   DateTime _calculateTimeSlotStart(int weekday, int timeSlot) {
-    final int timeSlotStartHour = int.parse((startTimes[timeSlot].split(':').first));
-    final int timeSlotStartMinute = int.parse((startTimes[timeSlot].split(':').last));
+    final int timeSlotStartHour = int.parse(startTimes[timeSlot].split(':').first);
+    final int timeSlotStartMinute = int.parse(startTimes[timeSlot].split(':').last);
     return changeDaysSecure(_startDateOfWeek, weekday)
         .add(Duration(hours: timeSlotStartHour))
         .add(Duration(minutes: timeSlotStartMinute));
@@ -280,9 +280,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   bool _isLongSlot(int currentLectureIndex) {
     final int startHour =
-        int.parse((startTimes[currentLectureIndex].split(':').first));
+        int.parse(startTimes[currentLectureIndex].split(':').first);
     final int startMinute =
-        int.parse((startTimes[currentLectureIndex].split(':').last));
+        int.parse(startTimes[currentLectureIndex].split(':').last);
 
     if (startHour == 11 && startMinute == 45) {
       return true;
@@ -293,9 +293,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<double> _calculateHeights(
       int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
     final int startHour =
-        int.parse((startTimes[currentLectureIndex].split(':').first));
+        int.parse(startTimes[currentLectureIndex].split(':').first);
     final int startMinute =
-        int.parse((startTimes[currentLectureIndex].split(':').last));
+        int.parse(startTimes[currentLectureIndex].split(':').last);
 
     if (_isLongSlot(currentLectureIndex)) {
       return _calculateHeightsForLongSlot(

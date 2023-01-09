@@ -126,7 +126,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     return <Widget>[
       IconButton(
         tooltip: _loc.calendar_search_delete,
-        icon: const Icon((Icons.clear)),
+        icon: const Icon(Icons.clear),
         onPressed: () {
           query = '';
           showSuggestions(context);
