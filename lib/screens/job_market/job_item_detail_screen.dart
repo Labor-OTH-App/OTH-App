@@ -70,14 +70,14 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
     );
 
   Widget _buildContent() => Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(8),
       child: Card(
-        elevation: 8.0,
+        elevation: 8,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(8)),
         ),
         child: Padding(
-          padding: const EdgeInsets.only(top: 8.0),
+          padding: const EdgeInsets.only(top: 8),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -177,7 +177,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
               Align(
                 alignment: Alignment.bottomRight,
                 child: Padding(
-                  padding: const EdgeInsets.only(right: 10.0, bottom: 4.0),
+                  padding: const EdgeInsets.only(right: 10, bottom: 4),
                   child: Text(
                     DateFormat('dd.MM.yyyy')
                         .format(_jobItemDetails.creationDate),

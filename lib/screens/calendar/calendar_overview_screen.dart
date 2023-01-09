@@ -171,8 +171,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _scrollingOffsets.clear();
     _eventsMappedToDays.clear();
     if (_eventsOfMonth.isNotEmpty) {
-      double offset = 0.0;
-      const double listTileHeight = 68.0;
+      double offset = 0;
+      const double listTileHeight = 68;
       _scrollingOffsets.addAll({1: offset});
 
       for (int i = 1; i <= _getDaysOfMonth(); i++) {
@@ -264,14 +264,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       }
     }
     return Padding(
-      padding: const EdgeInsets.only(top: 8.0, left: 3.0),
+      padding: const EdgeInsets.only(top: 8, left: 3),
       child: Card(
-        elevation: 8.0,
+        elevation: 8,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(8)),
         ),
         child: Padding(
-          padding: const EdgeInsets.only(top: 26.0),
+          padding: const EdgeInsets.only(top: 26),
           child: Column(children: eventTiles),
         ),
       ),
@@ -279,7 +279,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildCardWithNameOfDay(int day) => Padding(
-      padding: const EdgeInsets.only(top: 5.5, left: 7.0),
+      padding: const EdgeInsets.only(top: 5.5, left: 7),
       child: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: 42,
@@ -340,7 +340,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         children: <Widget>[
           LoadingIndicator(context).get(),
           const SizedBox(
-            height: 10.0,
+            height: 10,
           ),
           Text(
             _loc.calendar_overview_loading_events,
@@ -355,7 +355,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     final List<MapEntry> entries = _eventsMappedToDays.entries.toList();
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.only(top: 5.0),
+        padding: const EdgeInsets.only(top: 5),
         child: ListView.builder(
             controller: _scrollController,
             itemCount: entries.length,
@@ -449,7 +449,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         child: Scaffold(
           appBar: _buildAppBar(),
           body: Padding(
-              padding: const EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 0.0),
+              padding: const EdgeInsets.fromLTRB(5, 5, 5, 0),
               child: RefreshIndicator(
                 onRefresh: _refresh,
                 child: Column(

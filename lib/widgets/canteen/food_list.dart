@@ -111,7 +111,7 @@ class _FoodListState extends State<FoodList> {
     widgetList.add(Stack(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
+          padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Container(
             height: 34,
             color: Colors.white,
@@ -128,7 +128,7 @@ class _FoodListState extends State<FoodList> {
                     color: Color(0xffe3e3e3),
                   ),
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 15.0, vertical: 3.0),
+                      horizontal: 15, vertical: 3),
                   child: Text(group,
                       style: TextStyle(
                           color: Theme.of(context).primaryColor,
@@ -145,8 +145,8 @@ class _FoodListState extends State<FoodList> {
           // this enables us to focus the item and make the food list navigable via keyboard/dpad
           onTap: () => {},
           child: Card(
-            margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
-            elevation: 2.0,
+            margin: const EdgeInsets.only(left: 4, right: 4, bottom: 1),
+            elevation: 2,
             child: Container(
               decoration: const BoxDecoration(color: Colors.white),
               child: ListTile(
@@ -163,7 +163,7 @@ class _FoodListState extends State<FoodList> {
                         fontWeight: FontWeight.normal)),
                 trailing: _buildTrailingIcon(food),
                 contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
                 leading: GestureDetector(
                   onTap: () => _showImage(
                       context, _giveImage(food)), //_giveImage(food)),

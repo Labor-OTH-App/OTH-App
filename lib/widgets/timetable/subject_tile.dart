@@ -72,7 +72,7 @@ class _SubjectTileState extends State<SubjectTile> {
     return InkWell(
       onTap: () => _editSubject(widget.subject, context),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10.0),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Container(
           height: SubjectTile.subjectTileHeight,
           decoration: const BoxDecoration(
@@ -105,7 +105,7 @@ class _SubjectTileState extends State<SubjectTile> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.all(8),
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width -
                           SubjectTile.colorContainerWidth -

@@ -389,7 +389,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     showDialog(
         builder: (context) => AlertDialog(
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0)),
+                  borderRadius: BorderRadius.circular(8)),
               title: Text(_loc.timetable_alert_dialog_title),
               content: Text(_loc.timetable_alert_dialog_content),
               actions: [
@@ -412,7 +412,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 0.0),
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
         child: Stack(
           children: [
             _getMonth(),
@@ -451,7 +451,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
             color: Theme.of(context).primaryColor,
             borderRadius: const BorderRadius.all(Radius.circular(8))),
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: _getNextButtonsAndMonth(),
@@ -489,7 +489,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _getTimetable() => Padding(
-        padding: const EdgeInsets.only(top: 34.0),
+        padding: const EdgeInsets.only(top: 34),
         child: PageView.builder(
           onPageChanged: _onPageChanged,
           controller: _pageViewController,
@@ -524,14 +524,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
       ));
 
   Widget _getDaysOfWeek() => Padding(
-        padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
+        padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
         child: Row(
           children: _getTextForDay(),
         ),
       );
 
   Widget _getCalendarWeek() => Container(
-        padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
+        padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
         width: _timeSlotWidth,
         child: Column(
           children: [
@@ -605,7 +605,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                 style: const TextStyle(
                     color: Colors.white, fontSize: titleFontSize)),
             Padding(
-              padding: const EdgeInsets.only(bottom: 4.0),
+              padding: const EdgeInsets.only(bottom: 4),
               child: Text(date.day.toString(),
                   style: const TextStyle(
                       color: Colors.white, fontSize: titleFontSize - 4)),
@@ -656,7 +656,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _buildTimetableLoadingState() => const Padding(
-        padding: EdgeInsets.all(8.0),
+        padding: EdgeInsets.all(8),
         child: Center(
           child: CircularProgressIndicator(),
         ),
@@ -788,7 +788,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         height: height,
         color: lighterColor,
         child: Padding(
-          padding: const EdgeInsets.all(4.0),
+          padding: const EdgeInsets.all(4),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -847,7 +847,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     border: timetableOccurrence.exercise
                         ? Border.all(
                             color: subject.color,
-                            width: 4.0,
+                            width: 4,
                             style: BorderStyle.solid)
                         : null,
                     borderRadius: const BorderRadius.all(Radius.circular(12))),

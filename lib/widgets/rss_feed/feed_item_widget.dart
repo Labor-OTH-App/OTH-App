@@ -7,7 +7,7 @@ import 'package:oth_app/screens/webview_screen.dart';
 
 class FeedItemWidget extends StatelessWidget {
   final FeedItem feedItem;
-  final double _feedTitleHeight = 62.0;
+  final double _feedTitleHeight = 62;
 
   const FeedItemWidget({Key key, this.feedItem}) : super(key: key);
 
@@ -19,19 +19,19 @@ class FeedItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       child: InkWell(
         onTap: () => _openFeedItem(context),
         child: Stack(
           children: <Widget>[
             // Card with description/content and date
             Padding(
-              padding: const EdgeInsets.only(top: 60.0),
+              padding: const EdgeInsets.only(top: 60),
               child: Card(
                 child: Column(
                   children: <Widget>[
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(12.0, 16.0, 12.0, 8.0),
+                      padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
                       child: HtmlWidget(
                         feedItem.description + feedItem.content,
                         hyperlinkColor: Colors.black,
@@ -45,7 +45,7 @@ class FeedItemWidget extends StatelessWidget {
                     Align(
                       alignment: Alignment.centerRight,
                       child: Padding(
-                        padding: const EdgeInsets.only(right: 8.0, bottom: 8.0),
+                        padding: const EdgeInsets.only(right: 8, bottom: 8),
                         child: Text(
                           DateFormat.yMMMEd('de_DE')
                               .format(feedItem.date)
@@ -76,7 +76,7 @@ class FeedItemWidget extends StatelessWidget {
                 ),
                 child: Container(
                   padding: const EdgeInsets.only(
-                      top: 5.5, left: 4.0, right: 4.0, bottom: 4.0),
+                      top: 5.5, left: 4, right: 4, bottom: 4),
                   width: MediaQuery.of(context).size.width,
                   height: _feedTitleHeight,
                   decoration: BoxDecoration(
@@ -86,7 +86,7 @@ class FeedItemWidget extends StatelessWidget {
                                   Theme.of(context).primaryColor),
                               width: 5))),
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.all(8),
                     child: Text(
                       feedItem.title,
                       maxLines: 2,

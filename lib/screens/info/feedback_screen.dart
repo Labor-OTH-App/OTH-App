@@ -57,31 +57,31 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             height: 440,
             child: Padding(
                 padding:
-                    const EdgeInsets.only(top: 10.0, left: 8.0, right: 8.0),
+                    const EdgeInsets.only(top: 10, left: 8, right: 8),
                 child: Card(
                     elevation: 4,
                     color: const Color.fromRGBO(196, 196, 196, 1),
                     child: Padding(
                       padding: const EdgeInsets.only(
-                          top: 10.0, bottom: 10.0, left: 8.0, right: 8.0),
+                          top: 10, bottom: 10, left: 8, right: 8),
                       child: Column(children: <Widget>[
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
+                          padding: const EdgeInsets.only(bottom: 8),
                           child: _categoryDropDownButton(),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
+                          padding: const EdgeInsets.only(bottom: 8),
                           child: _textFieldWidget(
                               _loc.feedback_input_contact_mail,
                               _contactAddressController),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
+                          padding: const EdgeInsets.only(bottom: 8),
                           child: _largeTextFieldWidget(
                               _loc.feedback_input_message, _messageController),
                         ),
                         Padding(
-                            padding: const EdgeInsets.only(top: 6.0),
+                            padding: const EdgeInsets.only(top: 6),
                             child: Row(children: <Widget>[
                               _buildImageUploadButton(onTap: _uploadImage),
                               _buildSelectedImageButton(
@@ -100,7 +100,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                               //         : emptyImg,
                               //     iImg: 2),
                               Padding(
-                                  padding: const EdgeInsets.only(left: 4.0),
+                                  padding: const EdgeInsets.only(left: 4),
                                   child: Text('${selectedImages.length}/3',
                                       style: const TextStyle(
                                           color: Colors.black54))),
@@ -121,14 +121,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           borderRadius: BorderRadius.all(Radius.circular(8))),
       child: Column(children: <Widget>[
         Padding(
-          padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+          padding: const EdgeInsets.only(left: 8, right: 8),
           child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
             value: _selectedCat,
             hint: Text(
               _loc.feedback_dropdown_area,
               style: TextStyle(
-                fontSize: 15.0,
+                fontSize: 15,
                 color: _catMissing ? Colors.red : Colors.grey,
               ),
               overflow: TextOverflow.ellipsis,
@@ -148,7 +148,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         ),
         Padding(
           padding:
-              const EdgeInsets.only(left: 8.0, right: 8.0, top: 8, bottom: 8),
+              const EdgeInsets.only(left: 8, right: 8, top: 8, bottom: 8),
           child: Text(
               //_selectedCat.toString(),
               giveTextback(_selectedCat),
@@ -175,19 +175,19 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           controller: controller,
           maxLines: 1,
           style: const TextStyle(
-            fontSize: 15.0,
+            fontSize: 15,
             color: Colors.black,
           ),
           decoration: InputDecoration(
             contentPadding:
-                const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+                const EdgeInsets.symmetric(vertical: 2, horizontal: 6),
             filled: true,
             fillColor: Colors.white,
             hintText: hintText,
             hintStyle: const TextStyle(color: Colors.grey),
             border: const OutlineInputBorder(
                 borderRadius: BorderRadius.all(
-                  Radius.circular(8.0),
+                  Radius.circular(8),
                 ),
                 borderSide: BorderSide(
                   width: 0,
@@ -206,19 +206,19 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           maxLines: 8,
           maxLength: 1024,
           style: const TextStyle(
-            fontSize: 15.0,
+            fontSize: 15,
             color: Colors.black,
           ),
           decoration: InputDecoration(
             contentPadding:
-                const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+                const EdgeInsets.symmetric(vertical: 2, horizontal: 6),
             filled: true,
             fillColor: Colors.white,
             hintText: hintText,
             hintStyle: TextStyle(color: _msgEmpty ? Colors.red : Colors.grey),
             border: const OutlineInputBorder(
                 borderRadius: BorderRadius.all(
-                  Radius.circular(8.0),
+                  Radius.circular(8),
                 ),
                 borderSide: BorderSide(
                   width: 0,

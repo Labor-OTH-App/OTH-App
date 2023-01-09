@@ -198,7 +198,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   children: <Widget>[
                     Text(widget.event.organizer.description),
                     const SizedBox(
-                      height: 18.0,
+                      height: 18,
                     ),
                     Text(
                       '${_loc.calendar_event_detail_organizer_contact}: ',
@@ -289,9 +289,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ],
           ),
           body: Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(8),
             child: Card(
-              elevation: 8.0,
+              elevation: 8,
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
@@ -340,7 +340,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         ListTile(
                           leading: const Icon(Icons.info, color: Colors.black),
                           title: Padding(
-                            padding: const EdgeInsets.only(top: 8.0),
+                            padding: const EdgeInsets.only(top: 8),
                             child: CustomHtmlWidget(
                               widget.event.description,
                               onTapUrl: _launchURL,
@@ -372,7 +372,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             margin: const EdgeInsets.only(top: 10, bottom: 20),
                             child: Table(
                               columnWidths: const {
-                                0: FixedColumnWidth(100.0),
+                                0: FixedColumnWidth(100),
                                 1: FlexColumnWidth(),
                               },
                               children: [
@@ -659,7 +659,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
               child: Column(
                 children: <Widget>[
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: TextField(
                       controller: _controller,
                       keyboardType: TextInputType.number,
@@ -683,7 +683,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
                     ),
                   ),
                   const SizedBox(
-                    height: 10.0,
+                    height: 10,
                   ),
                   RadioListTile(
                     activeColor: Theme.of(context).primaryColor,

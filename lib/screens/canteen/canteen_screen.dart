@@ -25,7 +25,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
   // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget canteenSelection = Container(
-    margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+    margin: const EdgeInsets.only(top: 10, right: 10, left: 10),
     child: const CanteenSelection(),
   );
 
@@ -56,7 +56,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         children: <Widget>[
           canteenSelection,
           Container(
-            margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+            margin: const EdgeInsets.only(top: 10, right: 10, left: 10),
             child: DateSelection(
                 selectableDates: selectableDates,
                 selectedDate: selectedDate,

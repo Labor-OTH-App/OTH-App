@@ -14,7 +14,7 @@ class LanguagesScreen extends StatelessWidget {
       appBar: AppBar(title: Text(loc.languages_title.toUpperCase())),
       body: Material(
         child: Padding(
-          padding: const EdgeInsets.all(18.0),
+          padding: const EdgeInsets.all(18),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

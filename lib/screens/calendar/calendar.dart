@@ -98,7 +98,7 @@ class _CalendarState extends State<Calendar> {
         arrow,
         color: Colors.white,
       ),
-      iconSize: 18.0,
+      iconSize: 18,
       tooltip: tooltip,
       color: Theme.of(context).primaryColor,
       onPressed: () {
@@ -144,7 +144,7 @@ class _CalendarState extends State<Calendar> {
     );
 
   Widget _buildCalendarTitle() => Padding(
-      padding: const EdgeInsets.only(left: 4.0, right: 4.0),
+      padding: const EdgeInsets.only(left: 4, right: 4),
       child: Container(
         height: 48,
         decoration: BoxDecoration(
@@ -176,7 +176,7 @@ class _CalendarState extends State<Calendar> {
     // update calendar title to the right month
     setState(() {});
     // scroll to the top of the events list
-    widget.scrollToOffset(0.0);
+    widget.scrollToOffset(0);
   }
 
   Widget _buildCalendarWeekdayText(
@@ -195,7 +195,7 @@ class _CalendarState extends State<Calendar> {
                 borderRadius: BorderRadius.circular(30),
                 border: border
                     ? Border.all(
-                        color: _calendarTodaySelectedDayColor, width: 2.0)
+                        color: _calendarTodaySelectedDayColor, width: 2)
                     : const Border()),
             child: Align(
                 alignment: Alignment.center,
@@ -230,7 +230,7 @@ class _CalendarState extends State<Calendar> {
         elevation: 4,
         child: Padding(
           // large padding so it looks like it is placed underneath the title without cutting anything
-          padding: const EdgeInsets.only(top: 53.0),
+          padding: const EdgeInsets.only(top: 53),
           child: TableCalendar(
             locale: 'de_DE',
             calendarStyle: CalendarStyle(

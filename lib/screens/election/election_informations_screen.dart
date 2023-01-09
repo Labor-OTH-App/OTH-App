@@ -144,10 +144,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
           child: GestureDetector(
             child: Card(
               elevation: 5,
-              margin: const EdgeInsets.all(15.0),
+              margin: const EdgeInsets.all(15),
               shadowColor: Colors.black,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0)),
+                  borderRadius: BorderRadius.circular(8)),
               child: SingleChildScrollView(
                 child: Column(
                   children: <Widget>[
@@ -162,7 +162,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                             children: <Widget>[
                               Padding(
                                 padding: const EdgeInsets.only(
-                                    left: 10.0, top: 8.0, bottom: 8.0),
+                                    left: 10, top: 8, bottom: 8),
                                 child: Row(
                                   children: <Widget>[
                                     Expanded(

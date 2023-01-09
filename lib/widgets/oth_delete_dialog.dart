@@ -16,7 +16,7 @@ class OthDeleteDialog extends StatelessWidget {
     final AppLocalizations loc = AppLocalizations.of(context);
 
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       title: Text(title),
       content: Text(contentText),
       actions: [

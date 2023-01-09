@@ -57,10 +57,10 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
 
     return AlertDialog(
       title: Text(widget.title),
-      contentPadding: const EdgeInsets.only(top: 12.0),
+      contentPadding: const EdgeInsets.only(top: 12),
       content: SingleChildScrollView(
         child: ListTileTheme(
-          contentPadding: const EdgeInsets.fromLTRB(14.0, 0.0, 24.0, 0.0),
+          contentPadding: const EdgeInsets.fromLTRB(14, 0, 24, 0),
           child: ListBody(
             children: widget.items.map(_buildItem).toList(),
           ),

@@ -24,9 +24,9 @@ class OverviewItemWidget extends StatelessWidget {
       children: <Widget>[
         // Card with description/content
         Padding(
-          padding: const EdgeInsets.only(top: 30.0, left: 10.0, right: 10.0),
+          padding: const EdgeInsets.only(top: 30, left: 10, right: 10),
           child: SizedBox(
-            height: 70.0,
+            height: 70,
             child: Card(
               elevation: 5,
               shape: const RoundedRectangleBorder(
@@ -37,7 +37,7 @@ class OverviewItemWidget extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     Padding(
-                      padding: const EdgeInsets.only(top: 30.0, right: 15.0),
+                      padding: const EdgeInsets.only(top: 30, right: 15),
                       child: Row(
                         children: <Widget>[
                           const Spacer(),
@@ -53,7 +53,7 @@ class OverviewItemWidget extends StatelessWidget {
                                 fontWeight: FontWeight.normal),
                           ),
                           const Padding(
-                            padding: EdgeInsets.only(left: 8.0),
+                            padding: EdgeInsets.only(left: 8),
                             child: Icon(Icons.arrow_forward_ios,
                                 color: Colors.black87, size: 20),
                           ),
@@ -68,7 +68,7 @@ class OverviewItemWidget extends StatelessWidget {
         ),
         // show title of feed
         Padding(
-          padding: const EdgeInsets.only(top: 5.0, left: 10.0, right: 10.0),
+          padding: const EdgeInsets.only(top: 5, left: 10, right: 10),
           child: SizedBox(
             width: MediaQuery.of(context).size.width,
             child: Card(

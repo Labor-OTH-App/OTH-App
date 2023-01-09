@@ -15,7 +15,7 @@ class EventTile extends StatelessWidget {
   final Event event;
   final Color color;
   final bool roundedCorners;
-  final double _listTileHeight = 68.0;
+  final double _listTileHeight = 68;
   final List<PendingNotificationRequest> activeNotifications;
 
   const EventTile(
@@ -66,12 +66,12 @@ class EventTile extends StatelessWidget {
               mainAxisSize: MainAxisSize.max,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 6.0, bottom: 4.0),
+                  padding: const EdgeInsets.only(top: 6, bottom: 4),
                   child: Container(
                     width: 5,
                     height: _listTileHeight,
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4.0),
+                        borderRadius: BorderRadius.circular(4),
                         color: faculty != null
                             ? faculty.color
                             : Colors.transparent),
@@ -79,7 +79,7 @@ class EventTile extends StatelessWidget {
                 ),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 42.0, right: 8.0),
+                    padding: const EdgeInsets.only(left: 42, right: 8),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,

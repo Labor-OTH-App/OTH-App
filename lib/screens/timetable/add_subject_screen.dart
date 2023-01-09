@@ -343,7 +343,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(16.0, 16.0, 0.0, 0.0),
+        padding: const EdgeInsets.fromLTRB(16, 16, 0, 0),
         child: _buildForm(),
       ),
       floatingActionButton: _getFAB(),
@@ -411,7 +411,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Widget _getAddButton() => Padding(
-      padding: const EdgeInsets.only(top: 16.0, right: 16.0),
+      padding: const EdgeInsets.only(top: 16, right: 16),
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Container(

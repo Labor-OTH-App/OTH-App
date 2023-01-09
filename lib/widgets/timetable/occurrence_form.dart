@@ -150,13 +150,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       errorText: 'Null',
       errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: dropdown
-          ? const EdgeInsets.only(left: 4.0, top: 23, bottom: 6.0)
-          : const EdgeInsets.only(left: 4.0, top: 0),
+          ? const EdgeInsets.only(left: 4, top: 23, bottom: 6)
+          : const EdgeInsets.only(left: 4, top: 0),
       border: InputBorder.none,
       hintStyle: TextStyle(color: error ? Colors.red.shade700 : textColor),
       suffixIcon: dropdown
           ? Padding(
-              padding: const EdgeInsets.only(top: 10.0),
+              padding: const EdgeInsets.only(top: 10),
               child: Icon(
                 Icons.keyboard_arrow_down,
                 size: dropdownIconSize,
@@ -419,7 +419,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
 
   Widget _getOccurrenceCard() => Padding(
-      padding: const EdgeInsets.only(right: 16.0, top: 16.0),
+      padding: const EdgeInsets.only(right: 16, top: 16),
       child: Container(
         decoration: const BoxDecoration(
             color: backgroundColor,
@@ -432,7 +432,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               )
             ]),
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(8),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -454,7 +454,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
 
   Widget _getOccurrenceTitle() => Padding(
-      padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+      padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
       child: Text(
         _loc.timetable_occurrence_form_occurrence_title,
         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
@@ -462,7 +462,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
 
   Widget _getDayAndType() => Padding(
-      padding: const EdgeInsets.only(bottom: 4.0),
+      padding: const EdgeInsets.only(bottom: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -478,7 +478,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
 
   Widget _getReminder() => Padding(
-      padding: const EdgeInsets.only(bottom: 4.0),
+      padding: const EdgeInsets.only(bottom: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -500,7 +500,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
 
   Widget _getTimesAndRoom() => Padding(
-      padding: const EdgeInsets.only(top: 5.0, bottom: 8.0),
+      padding: const EdgeInsets.only(top: 5, bottom: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -635,11 +635,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     );
 
   Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(8),
       child: Text(
         _loc.timetable_occurrence_form_no_suggestions_found,
         style:
-            TextStyle(color: Theme.of(context).disabledColor, fontSize: 16.0),
+            TextStyle(color: Theme.of(context).disabledColor, fontSize: 16),
       ),
     );
 
@@ -662,7 +662,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        padding: const EdgeInsets.symmetric(vertical: 8),
         child: IgnorePointer(
           child: Container(
             height: textFieldHeight,
@@ -710,7 +710,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   Widget _getDeleteButton() => Padding(
-      padding: const EdgeInsets.only(top: 4.0, right: 8.0),
+      padding: const EdgeInsets.only(top: 4, right: 8),
       child: Align(
         alignment: Alignment.centerRight,
         child: Container(
@@ -735,7 +735,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               alignment: Alignment.center,
               splashRadius: 25,
               tooltip: _loc.timetable_occurrence_form_delete_button,
-              padding: const EdgeInsets.all(0.0),
+              padding: const EdgeInsets.all(0),
               onPressed: () {
                 if (widget.last) {
                   widget.onDeleted(_occurrence, true);

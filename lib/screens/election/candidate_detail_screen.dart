@@ -69,7 +69,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
             Card(
               child: Padding(
                   padding: const EdgeInsets.only(
-                      left: 8.0, bottom: 10.0, right: 4.0, top: 4.0),
+                      left: 8, bottom: 10, right: 4, top: 4),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,

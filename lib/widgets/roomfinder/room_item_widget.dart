@@ -34,7 +34,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
       children: <Widget>[
         // Card with description/content
         Padding(
-          padding: const EdgeInsets.only(top: 35.0, left: 10.0, right: 10.0),
+          padding: const EdgeInsets.only(top: 35, left: 10, right: 10),
           child: SizedBox(
             width: MediaQuery.of(context).size.width,
             child: Card(
@@ -43,7 +43,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
               child: Padding(
-                padding: const EdgeInsets.only(top: 20.0, left: 10.0),
+                padding: const EdgeInsets.only(top: 20, left: 10),
                 child: Column(
                   children: <Widget>[
                     Row(
@@ -94,7 +94,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                     ),
                     Padding(
                       padding: const EdgeInsets.only(
-                          top: 5, right: 10.0, bottom: 10.0),
+                          top: 5, right: 10, bottom: 10),
                       child: _timesOfRooms(),
                     ),
                   ],
@@ -105,7 +105,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         ),
         // show title of feed
         Padding(
-          padding: const EdgeInsets.only(top: 5.5, left: 10.0, right: 10.0),
+          padding: const EdgeInsets.only(top: 5.5, left: 10, right: 10),
           child: SizedBox(
             width: MediaQuery.of(context).size.width,
             height: 50,

@@ -138,7 +138,7 @@ class UsefulLinksScreen extends StatelessWidget {
   Widget buildListTile(String name, String link, IconData icon) => ListTile(
         leading: Icon(
           icon,
-          size: 35.0,
+          size: 35,
         ),
         title: Text(name),
         onTap: () =>

@@ -31,7 +31,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
-        padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 0.0),
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
         child: _buildSubjects(),
       ),
     );
@@ -46,7 +46,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     );
 
   Widget _buildSubjects() => Padding(
-      padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 0.0),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: BlocBuilder<TimetableBloc, TimetableState>(
           bloc: BlocProvider.of<TimetableBloc>(context),
           builder: (BuildContext context, TimetableState state) {

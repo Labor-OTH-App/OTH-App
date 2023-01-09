@@ -258,8 +258,8 @@ class _RearrangeableFeaturePageviewState
           boxShadow: const [
             BoxShadow(
               color: Colors.black26,
-              offset: Offset(0.0, 5.0),
-              blurRadius: 5.0,
+              offset: Offset(0, 5),
+              blurRadius: 5,
             ),
           ],
         ),
@@ -747,7 +747,7 @@ class _RearrangeableFeaturePageviewState
     return PageIndicatorContainer(
       align: IndicatorAlign.bottom,
       length: 2,
-      indicatorSpace: 10.0,
+      indicatorSpace: 10,
       padding: EdgeInsets.fromLTRB(
           10,
           10,

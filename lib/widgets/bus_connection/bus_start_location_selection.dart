@@ -52,7 +52,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
       height: 48,
       child: InkWell(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           child: Row(
             children: <Widget>[
               Expanded(

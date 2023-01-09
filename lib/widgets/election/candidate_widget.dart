@@ -61,19 +61,19 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   }
 
   Widget _getContent() => Padding(
-      padding: const EdgeInsets.all(0.0),
+      padding: const EdgeInsets.all(0),
       child: Padding(
-        padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
+        padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
         child: GestureDetector(
           onTap: () => Navigator.of(context).pushNamed(
               CandidateDetailScreen.routeName,
               arguments: CandidateDetailScreenArguments(candidate: candidate)),
           child: Card(
             elevation: 5,
-            margin: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
+            margin: const EdgeInsets.fromLTRB(0, 0, 0, 2),
             shadowColor: Colors.black,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
+              borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
               children: <Widget>[
@@ -83,7 +83,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                   verticalDirection: VerticalDirection.down,
                   children: <Widget>[
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(8.0, 8.0, 4.0, 4.0),
+                      padding: const EdgeInsets.fromLTRB(8, 8, 4, 4),
                       child: CircleAvatar(
                         radius: 40,
                         backgroundColor: Colors.grey,
@@ -97,7 +97,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                         children: <Widget>[
                           Padding(
                             padding: const EdgeInsets.only(
-                                left: 10.0, top: 8.0, bottom: 8.0),
+                                left: 10, top: 8, bottom: 8),
                             child: Row(
                               children: <Widget>[
                                 Expanded(

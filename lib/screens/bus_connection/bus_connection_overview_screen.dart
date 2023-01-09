@@ -32,7 +32,7 @@ class _BusConnectionOverviewScreenState
 
   // Made the BusStartSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget busStartLocationSelection = Container(
-    margin: const EdgeInsets.only(top: 10.0, right: 10.0, left: 10.0),
+    margin: const EdgeInsets.only(top: 10, right: 10, left: 10),
     child: const BusStartLocationSelection(),
   );
 
@@ -251,7 +251,7 @@ class _BusConnectionOverviewScreenState
     widgetList.add(Stack(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(4.0, 4.0, 4.0, 0.0),
+          padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Container(
             height: 0,
             color: Colors.white,
@@ -267,8 +267,8 @@ class _BusConnectionOverviewScreenState
     ));
 
     widgetList.addAll(busLineList.map((busLine) => Card(
-          margin: const EdgeInsets.only(left: 4.0, right: 4.0, bottom: 1.0),
-          elevation: 2.0,
+          margin: const EdgeInsets.only(left: 4, right: 4, bottom: 1),
+          elevation: 2,
           child: Container(
             decoration: const BoxDecoration(color: Colors.white),
             child: ListTile(

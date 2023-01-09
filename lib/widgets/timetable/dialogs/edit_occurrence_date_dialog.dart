@@ -134,7 +134,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     return AlertDialog(
       title: Text(_loc.timetable_dialogs_edit_occurrence_date_dialog_title),
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8.0))),
+          borderRadius: BorderRadius.all(Radius.circular(8))),
       content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
@@ -147,7 +147,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
               _dateChanged,
             ),
             Padding(
-              padding: const EdgeInsets.only(top: 16.0),
+              padding: const EdgeInsets.only(top: 16),
               child: _getButton(
                 context,
                 _loc.timetable_dialogs_edit_occurrence_date_dialog_start,
@@ -156,7 +156,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(top: 16.0),
+              padding: const EdgeInsets.only(top: 16),
               child: _getButton(
                 context,
                 _loc.timetable_dialogs_edit_occurrence_date_dialog_end,
@@ -204,7 +204,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
             child: Container(
               height: buttonHeight,
               decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
                   color: Theme.of(context).primaryColor),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -226,12 +226,12 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
 
   Widget _getChangedIcon(bool changed) => changed
         ? Padding(
-            padding: const EdgeInsets.only(left: 8.0),
+            padding: const EdgeInsets.only(left: 8),
             child: Container(
               height: 16,
               width: 16,
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.0),
+                  borderRadius: BorderRadius.circular(8),
                   color: Colors.white),
               child: Center(
                   child: Icon(

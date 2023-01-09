@@ -15,7 +15,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           const CircularProgressIndicator(backgroundColor: Colors.black),
-          const SizedBox(height: 10.0),
+          const SizedBox(height: 10),
           Text(
             _loc.calendar_search_searching,
             style: const TextStyle(fontSize: 18),
@@ -28,8 +28,8 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          const Icon(Icons.error, size: 60.0),
-          const SizedBox(height: 10.0),
+          const Icon(Icons.error, size: 60),
+          const SizedBox(height: 10),
           Text(
             _loc.calendar_search_searching_error,
             style: const TextStyle(fontSize: 18),
@@ -75,10 +75,10 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
           children: <Widget>[
             const Icon(
               Icons.search,
-              size: 60.0,
+              size: 60,
             ),
             const SizedBox(
-              height: 10.0,
+              height: 10,
             ),
             Text(
               '${_loc.calendar_search_query_not_found_1} \'$query\''
@@ -93,7 +93,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   }
 
   Widget _buildTitle(String text) => Padding(
-      padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 8.0),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: Text(
         text,
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),

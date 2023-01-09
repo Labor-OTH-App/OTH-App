@@ -136,7 +136,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           LoadingIndicator(context).get(),
-          const SizedBox(height: 8.0),
+          const SizedBox(height: 8),
           Text(
             _loc.roomfinder_overview_loading,
             textAlign: TextAlign.center,

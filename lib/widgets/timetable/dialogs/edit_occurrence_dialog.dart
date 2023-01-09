@@ -29,7 +29,7 @@ class EditOccurrenceDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(loc.timetable_dialogs_edit_occurrence_dialog_title),
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8.0))),
+          borderRadius: BorderRadius.all(Radius.circular(8))),
       content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
@@ -41,7 +41,7 @@ class EditOccurrenceDialog extends StatelessWidget {
               () => _editOccurrence(context),
             ),
             Padding(
-              padding: const EdgeInsets.only(top: 16.0),
+              padding: const EdgeInsets.only(top: 16),
               child: _getButton(
                 context,
                 loc.timetable_dialogs_edit_occurrence_dialog_row,
@@ -64,7 +64,7 @@ class EditOccurrenceDialog extends StatelessWidget {
             child: Container(
               height: buttonHeight,
               decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
                   color: Theme.of(context).primaryColor),
               child: Center(
                   child: Text(

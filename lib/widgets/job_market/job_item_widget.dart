@@ -61,9 +61,9 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   }
 
   Widget _getContent() => Padding(
-      padding: const EdgeInsets.all(0.0),
+      padding: const EdgeInsets.all(0),
       child: Padding(
-        padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
+        padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
         child: GestureDetector(
           onTap: () => Navigator.of(context).pushNamed(
               JobItemDetailScreen.routeName,
@@ -71,10 +71,10 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                   jobId: jobItem.id, pdfUrl: jobItem.url)),
           child: Card(
             elevation: 5,
-            margin: const EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 2.0),
+            margin: const EdgeInsets.fromLTRB(0, 0, 0, 2),
             shadowColor: Colors.black,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
+              borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
               children: <Widget>[
@@ -87,7 +87,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                         children: <Widget>[
                           Padding(
                             padding: const EdgeInsets.only(
-                                left: 10.0, top: 7.0, bottom: 3.0),
+                                left: 10, top: 7, bottom: 3),
                             child: Row(
                               children: <Widget>[
                                 Expanded(
@@ -132,7 +132,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 9.0),
+                            padding: const EdgeInsets.only(left: 9),
                             child: Row(
                               children: <Widget>[
                                 const ImageIcon(
@@ -145,7 +145,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.only(
-                                            left: 9.0, top: 1.0),
+                                            left: 9, top: 1),
                                         child: Text(
                                           jobItem.company,
                                         ),
@@ -158,7 +158,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                           ),
                           Padding(
                             padding: const EdgeInsets.only(
-                                left: 9.0, top: 0.0, bottom: 0.0),
+                                left: 9, top: 0, bottom: 0),
                             child: Row(
                               children: <Widget>[
                                 const ImageIcon(
@@ -171,7 +171,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.only(
-                                            left: 9.0, top: 6.0, bottom: 8.0),
+                                            left: 9, top: 6, bottom: 8),
                                         child: Text(
                                           jobItem.country,
                                         ),
@@ -186,7 +186,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                             alignment: Alignment.topRight,
                             child: Padding(
                               padding: const EdgeInsets.only(
-                                  right: 15.0, bottom: 3.0),
+                                  right: 15, bottom: 3),
                               child: Text(DateFormat('dd.MM.yyyy')
                                   .format(jobItem.refreshDate)),
                             ),

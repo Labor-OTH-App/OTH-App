@@ -77,7 +77,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
           [Function onPressed]) =>
       Padding(
         padding: EdgeInsets.only(
-            top: paddingTop, left: 14.0, right: 14.0, bottom: paddingBottom),
+            top: paddingTop, left: 14, right: 14, bottom: paddingBottom),
         child: InkWell(
             // Set the onTap property to the optional forwarding function
             onTap: onPressed ?? () => {},
@@ -90,8 +90,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black26,
-                    offset: Offset(0.0, 5.0),
-                    blurRadius: 5.0,
+                    offset: Offset(0, 5),
+                    blurRadius: 5,
                   ),
                 ],
               ),
@@ -101,7 +101,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                   leftIcon,
                   Expanded(
                       child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
+                    padding: const EdgeInsets.only(left: 8),
                     child: Text(text,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
@@ -150,14 +150,14 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Builds and returns the body widget that depends on the provided info coming from the API
   Widget _getLoadedContent(ElectionInfo info) => Padding(
-      padding: const EdgeInsets.only(top: 126.0, left: 12.0, right: 12.0),
+      padding: const EdgeInsets.only(top: 126, left: 12, right: 12),
       child: Container(
         decoration: const BoxDecoration(
           boxShadow: [
             BoxShadow(
               color: Colors.black26,
-              offset: Offset(0.0, 5.0),
-              blurRadius: 5.0,
+              offset: Offset(0, 5),
+              blurRadius: 5,
             ),
           ],
         ),
@@ -167,7 +167,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             borderRadius: BorderRadius.all(Radius.circular(8)),
           ),
           child: Padding(
-              padding: const EdgeInsets.only(top: 15.0),
+              padding: const EdgeInsets.only(top: 15),
               child: Column(
                 children: <Widget>[
                   // Create text components displaying general election information
@@ -183,7 +183,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                         _buildText(
                           '${_loc.election_available_votes}:',
                           const EdgeInsets.only(
-                              top: 8.0, bottom: 8.0, left: 30.0),
+                              top: 8, bottom: 8, left: 30),
                         ),
                         const Expanded(child: Text(''))
                       ]),
@@ -275,20 +275,20 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               _buildColumn(votingInfoMap.entries
                   .map(
                     (e) => _buildText(e.value.toString(),
-                        const EdgeInsets.only(bottom: 5.0, left: 13.0)),
+                        const EdgeInsets.only(bottom: 5, left: 13)),
                   )
                   .toList()),
               _buildColumn(
                   votingInfoMap.entries.map((e) => _buildText(' x')).toList()),
               _buildColumn(votingInfoMap.entries.map((e) => Container(
                   padding:
-                      const EdgeInsets.only(bottom: 5.0, left: 5.0, right: 5.0),
+                      const EdgeInsets.only(bottom: 5, left: 5, right: 5),
                   child: const ImageIcon(
                       AssetImage('assets/icons/election/vote_checkbox.png'),
-                      size: 18.0)))),
+                      size: 18)))),
               _buildColumn(votingInfoMap.entries
                   .map((e) => _buildText(
-                      e.key, const EdgeInsets.only(bottom: 5.0, left: 5.0)))
+                      e.key, const EdgeInsets.only(bottom: 5, left: 5)))
                   .toList())
             ])),
         // Add another (empty) expanded text component which fills up the right side of the widget
@@ -298,7 +298,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   Widget _buildDivider() => const Padding(
-      padding: EdgeInsets.only(top: 4.0, bottom: 4.0),
+      padding: EdgeInsets.only(top: 4, bottom: 4),
       child: Divider(
           height: 5,
           thickness: 3,
@@ -310,7 +310,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   /// In addition, a custom padding may be provided
   Widget _buildText(String text, [EdgeInsetsGeometry padding]) => Padding(
       // Text used in Allgemeine Informationen
-      padding: padding ?? const EdgeInsets.only(bottom: 5.0),
+      padding: padding ?? const EdgeInsets.only(bottom: 5),
       child: Text(text, style: const TextStyle(fontSize: 15)));
 
   /// Function for building the buttons forwarding to the detailed election information pages.
@@ -331,8 +331,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     boxShadow: const [
                       BoxShadow(
                         color: Colors.black26,
-                        offset: Offset(0.0, 5.0),
-                        blurRadius: 5.0,
+                        offset: Offset(0, 5),
+                        blurRadius: 5,
                       ),
                     ],
                   ),
@@ -351,7 +351,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                               color: Colors.white,
-                              letterSpacing: 1.0,
+                              letterSpacing: 1,
                               fontSize: 16,
                               fontWeight: FontWeight.normal),
                         ),
@@ -387,15 +387,15 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         _buildBody(),
         _buildHeaderBox(
             _loc.election_candidates_for_the_committees,
-            53.0,
-            20.0,
-            0.0,
+            53,
+            20,
+            0,
             _getPaddingForIcon(
                 10,
                 0,
                 const ImageIcon(
                     AssetImage('assets/icons/election/candidates.png'),
-                    size: 27.0,
+                    size: 27,
                     color: Colors.white)),
             _getPaddingForIcon(
                 0,
@@ -409,15 +409,15 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             openCandidateOverviewScreen),
         _buildHeaderBox(
             _loc.election_candiates_general_informations,
-            45.0,
-            90.0,
-            0.0,
+            45,
+            90,
+            0,
             _getPaddingForIcon(
-                10, 0, const Icon(Icons.info, size: 30.0, color: Colors.white)),
+                10, 0, const Icon(Icons.info, size: 30, color: Colors.white)),
             _getPaddingForIcon(
               0,
               10,
-              const Icon(Icons.info, size: 30.0, color: Colors.transparent),
+              const Icon(Icons.info, size: 30, color: Colors.transparent),
             ),
             () => {})
       ],

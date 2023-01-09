@@ -51,13 +51,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     queryData = MediaQuery.of(context);
 
     return Padding(
-      padding: const EdgeInsets.only(top: 10, left: 15.0, right: 16.0),
+      padding: const EdgeInsets.only(top: 10, left: 15, right: 16),
       child: Container(
         decoration: BoxDecoration(
             color: Colors.grey, borderRadius: BorderRadius.circular(8)),
         height: 200,
         child: Padding(
-          padding: const EdgeInsets.all(15.0),
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: <Widget>[
               Row(
@@ -113,7 +113,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               children: <Widget>[
                 Flexible(
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
+                    padding: const EdgeInsets.only(left: 8),
                     child: multiSelectedRoomTypeValues.isNotEmpty
                         ? Text(
                             multiSelectedRoomTypeValues.length > 1
@@ -133,7 +133,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   ),
                 ),
                 const Padding(
-                  padding: EdgeInsets.only(right: 2.0),
+                  padding: EdgeInsets.only(right: 2),
                   child: Icon(Icons.keyboard_arrow_down,
                       size: 30, color: Colors.black54),
                 ),
@@ -159,7 +159,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               children: <Widget>[
                 Flexible(
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
+                    padding: const EdgeInsets.only(left: 8),
                     child: multiSelectedEqValues.isNotEmpty
                         ? Text(
                             multiSelectedEqValues.length > 1
@@ -179,7 +179,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   ),
                 ),
                 const Padding(
-                  padding: EdgeInsets.only(right: 2.0),
+                  padding: EdgeInsets.only(right: 2),
                   child: Icon(Icons.keyboard_arrow_down,
                       size: 30, color: Colors.black54),
                 ),
@@ -296,7 +296,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
+                  padding: const EdgeInsets.only(left: 8),
                   child: _isDateSelected
                       ? Text(
                           DateFormat('dd.MM.yyyy')
@@ -311,7 +311,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                           textAlign: TextAlign.left),
                 ),
                 const Padding(
-                  padding: EdgeInsets.only(right: 2.0),
+                  padding: EdgeInsets.only(right: 2),
                   child: Icon(Icons.keyboard_arrow_down,
                       size: 30, color: Colors.black54),
                 ),
@@ -334,7 +334,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8)),
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 8.0, top: 14),
+                  padding: const EdgeInsets.only(left: 8, top: 14),
                   child: _isStartTimeSelected
                       ? Text(
                           '${formatTimeOfDay(selectedStartTime)} ${_loc.freerooms_filter_o_clock}',
@@ -386,13 +386,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             Padding(
-              padding: const EdgeInsets.only(left: 15.0),
+              padding: const EdgeInsets.only(left: 15),
               child: Text(text,
-                  style: const TextStyle(color: Colors.white, fontSize: 18.0),
+                  style: const TextStyle(color: Colors.white, fontSize: 18),
                   textAlign: TextAlign.left),
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 10.0),
+              padding: const EdgeInsets.only(right: 10),
               child: icon,
             ),
           ],

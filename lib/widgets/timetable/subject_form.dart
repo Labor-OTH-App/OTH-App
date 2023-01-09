@@ -145,8 +145,8 @@ class _SubjectFormState extends State<SubjectForm> {
       errorText: 'Null',
       errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: hintText == _loc.timetable_subject_form_informations
-          ? const EdgeInsets.only(left: 5.0, top: 0, bottom: 6.0)
-          : const EdgeInsets.only(left: 5.0, top: 0, right: 4.0),
+          ? const EdgeInsets.only(left: 5, top: 0, bottom: 6)
+          : const EdgeInsets.only(left: 5, top: 0, right: 4),
       border: InputBorder.none,
       hintStyle: TextStyle(
           color: hintText == _loc.timetable_subject_form_informations
@@ -220,7 +220,7 @@ class _SubjectFormState extends State<SubjectForm> {
     _loc = AppLocalizations.of(context);
 
     return Padding(
-      padding: const EdgeInsets.only(right: 16.0),
+      padding: const EdgeInsets.only(right: 16),
       child: Container(
         decoration: const BoxDecoration(
             color: backgroundColor,
@@ -238,13 +238,13 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Widget _getSubjectFormFields() => Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+            padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
             child: Text(
               _loc.timetable_subject_form_general_infos,
               style: const TextStyle(
@@ -252,7 +252,7 @@ class _SubjectFormState extends State<SubjectForm> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+            padding: const EdgeInsets.only(top: 8, bottom: 4),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -262,7 +262,7 @@ class _SubjectFormState extends State<SubjectForm> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+            padding: const EdgeInsets.only(top: 8, bottom: 4),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -334,7 +334,7 @@ class _SubjectFormState extends State<SubjectForm> {
     );
 
   Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(8),
       child: Text(
         _loc.timetable_subject_form_no_recommendations,
         style: TextStyle(
@@ -362,7 +362,7 @@ class _SubjectFormState extends State<SubjectForm> {
     );
 
   Widget _getProfessorField() => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Container(
         width: MediaQuery.of(context).size.width - 132,
         height: textFieldHeight,
@@ -397,7 +397,7 @@ class _SubjectFormState extends State<SubjectForm> {
     );
 
   Widget _getInfoField() => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Container(
         height: textFieldHeight * 2,
         decoration: _getBoxDecoration(),

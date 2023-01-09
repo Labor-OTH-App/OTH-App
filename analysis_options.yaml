@@ -89,8 +89,8 @@ linter:
     prefer_final_in_for_each: true
     prefer_final_locals: true
     prefer_final_parameters: false
-    prefer_if_elements_to_conditional_expressions: false
-    prefer_int_literals: false
+    prefer_if_elements_to_conditional_expressions: false # requires flutter sdk >= 2.3.0
+    prefer_int_literals: true
     prefer_relative_imports: false
     require_trailing_commas: false
     sort_constructors_first: false
