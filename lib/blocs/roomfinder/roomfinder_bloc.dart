@@ -7,13 +7,13 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/repositories/roomfinder_repository.dart';
 
 class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
-  RoomFinderStore _roomFinderStore;
-  RoomFinderRepository _roomFinderRepository;
 
   RoomFinderBloc() {
     _roomFinderStore = RoomFinderStore.instance;
     _roomFinderRepository = RoomFinderRepository.instance;
   }
+  RoomFinderStore _roomFinderStore;
+  RoomFinderRepository _roomFinderRepository;
 
   @override
   RoomFinderState get initialState => RoomFinderUninitialized();

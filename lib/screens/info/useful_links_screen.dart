@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class UsefulLinksScreen extends StatelessWidget {
+
+  const UsefulLinksScreen({Key key}) : super(key: key);
   static const routeName = '/useful-links-screen';
   static const Map<String, String> linksToModuleHandBooks = {
     'ANK':
@@ -26,8 +28,6 @@ class UsefulLinksScreen extends StatelessWidget {
     'AL': '',
     'EXT': ''
   };
-
-  const UsefulLinksScreen({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

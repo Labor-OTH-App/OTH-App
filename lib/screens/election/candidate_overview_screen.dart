@@ -12,9 +12,9 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
 
 class CandidateOverviewScreen extends StatefulWidget {
-  static const routeName = '/candidate_overview_screen';
 
   const CandidateOverviewScreen({Key key}) : super(key: key);
+  static const routeName = '/candidate_overview_screen';
 
   @override
   _CandidateOverviewScreenState createState() =>
@@ -22,10 +22,10 @@ class CandidateOverviewScreen extends StatefulWidget {
 }
 
 class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
-  AppLocalizations _loc;
-  String _type;
 
   _CandidateOverviewScreenState();
+  AppLocalizations _loc;
+  String _type;
 
   @override
   void initState() {

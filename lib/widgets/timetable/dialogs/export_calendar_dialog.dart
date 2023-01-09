@@ -17,16 +17,16 @@ class ExportCalendarDialog extends StatefulWidget {
 }
 
 class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
+
+  _ExportCalendarDialogState() {
+    _deviceCalendarPlugin = DeviceCalendarPlugin();
+  }
   AppLocalizations _loc;
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
   List<Calendar> _calendars;
   Calendar _selectedCalendar;
   List<Subject> _subjects;
-
-  _ExportCalendarDialogState() {
-    _deviceCalendarPlugin = DeviceCalendarPlugin();
-  }
 
   @override
   void initState() {

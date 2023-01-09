@@ -1,7 +1,4 @@
 class UniversityRoom {
-  String id;
-  String name;
-  String longName;
 
   UniversityRoom(this.id, this.name, this.longName);
 
@@ -10,6 +7,9 @@ class UniversityRoom {
     name = data['name'];
     longName = data['longName'];
   }
+  String id;
+  String name;
+  String longName;
 
   Map<String, dynamic> toMap() => {
         'id': id,

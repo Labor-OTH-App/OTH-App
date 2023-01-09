@@ -6,15 +6,15 @@ import 'package:oth_app/services/calendar_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CalendarRepository {
-  CalendarStore _calendarStore;
-  CalendarService _calendarService;
-  CalendarCategoriesStore _calendarCategoriesStore;
 
   CalendarRepository._() {
     _calendarStore = CalendarStore.instance;
     _calendarService = CalendarService();
     _calendarCategoriesStore = CalendarCategoriesStore.instance;
   }
+  CalendarStore _calendarStore;
+  CalendarService _calendarService;
+  CalendarCategoriesStore _calendarCategoriesStore;
 
   static final CalendarRepository instance = CalendarRepository._();
 

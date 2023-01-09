@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
 
 class FeedItem {
-  String title;
-  String description;
-  String link;
-  DateTime date;
-  String content;
-  Color color;
 
   FeedItem(this.title, this.description, this.link, this.date, this.content,
       this.color);
@@ -21,6 +15,12 @@ class FeedItem {
         ? Color(int.parse('0xff${data['color']}'))
         : null;
   }
+  String title;
+  String description;
+  String link;
+  DateTime date;
+  String content;
+  Color color;
 
   Map<String, dynamic> toMap() => {
         'title': title,

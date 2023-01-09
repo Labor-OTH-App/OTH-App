@@ -12,13 +12,13 @@ abstract class CanteenPlanEvent extends Equatable {
 class InitCanteenPlan extends CanteenPlanEvent {}
 
 class UpdateSelectedDate extends CanteenPlanEvent {
-  final DateTime date;
 
   const UpdateSelectedDate({@required this.date});
+  final DateTime date;
 }
 
 class UpdateSelectedCanteen extends CanteenPlanEvent {
-  final Canteen canteen;
 
   const UpdateSelectedCanteen({@required this.canteen});
+  final Canteen canteen;
 }

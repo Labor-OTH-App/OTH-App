@@ -11,13 +11,6 @@ import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/services/meta_service.dart';
 
 class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
-  MetaDataService _metaDataService;
-  JobMarketRepository _jobMarketRepository;
-  JobMarketSelectedFilterStore _jobMarketSelectedFilterStore;
-
-  MetaData metaData;
-  JobFilterOptions jobFilterOptions;
-  JobFilter _selectedJobFilter;
 
   MetaDataBloc() {
     _metaDataService = MetaDataService();
@@ -31,6 +24,13 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
         country: '',
         industries: List<JobIndustry>.empty(growable: true));
   }
+  MetaDataService _metaDataService;
+  JobMarketRepository _jobMarketRepository;
+  JobMarketSelectedFilterStore _jobMarketSelectedFilterStore;
+
+  MetaData metaData;
+  JobFilterOptions jobFilterOptions;
+  JobFilter _selectedJobFilter;
 
   @override
   MetaDataState get initialState => MetaDataUninitialized();

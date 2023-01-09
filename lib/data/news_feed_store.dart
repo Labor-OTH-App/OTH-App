@@ -4,17 +4,17 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:sembast/sembast.dart';
 
 class NewsFeedStore {
+
+  factory NewsFeedStore() => _singleton;
+
+  NewsFeedStore._();
   static const name = 'news_feed_store';
 
   static final instance = NewsFeedStore._();
 
-  NewsFeedStore._();
-
   final _feedStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
-
-  factory NewsFeedStore() => _singleton;
   static final _singleton = NewsFeedStore._();
 
   Future insert(List<FeedItem> feedItems) async {

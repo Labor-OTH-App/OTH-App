@@ -12,11 +12,6 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class EventTile extends StatelessWidget {
-  final Event event;
-  final Color color;
-  final bool roundedCorners;
-  final double _listTileHeight = 68;
-  final List<PendingNotificationRequest> activeNotifications;
 
   const EventTile(
       {Key key,
@@ -25,6 +20,11 @@ class EventTile extends StatelessWidget {
       this.roundedCorners,
       this.activeNotifications})
       : super(key: key);
+  final Event event;
+  final Color color;
+  final bool roundedCorners;
+  final double _listTileHeight = 68;
+  final List<PendingNotificationRequest> activeNotifications;
 
   @override
   Widget build(BuildContext context) {

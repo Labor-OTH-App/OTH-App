@@ -4,13 +4,6 @@ import 'package:oth_app/models/meta/semester.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 
 class Faculty {
-  String name;
-  String identifier;
-  List<Feed> feeds;
-  bool selectedInFeed;
-  Color color;
-  List<Semester> semesters;
-  List<Professor> professors;
 
   Faculty(
       {this.name,
@@ -37,6 +30,13 @@ class Faculty {
         ?.map<Professor>((professor) => Professor.fromJson(professor))
         ?.toList();
   }
+  String name;
+  String identifier;
+  List<Feed> feeds;
+  bool selectedInFeed;
+  Color color;
+  List<Semester> semesters;
+  List<Professor> professors;
 
   Map<String, dynamic> toMap() => {
         'name': name,

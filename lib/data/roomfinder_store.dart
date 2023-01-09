@@ -4,17 +4,17 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:sembast/sembast.dart';
 
 class RoomFinderStore {
+
+  factory RoomFinderStore() => _singleton;
+
+  RoomFinderStore._();
   static const name = 'rooms_store';
 
   static final instance = RoomFinderStore._();
 
-  RoomFinderStore._();
-
   final _roomFinderStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => await AppDatabase.instance.database;
-
-  factory RoomFinderStore() => _singleton;
   static final _singleton = RoomFinderStore._();
 
   Future insert(List<Building> freeRoomsItems) async {

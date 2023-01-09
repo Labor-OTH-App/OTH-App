@@ -6,13 +6,13 @@ import 'package:sembast/sembast.dart';
 import 'package:sembast/sembast_io.dart';
 
 class AppDatabase {
+
+  AppDatabase._();
   static final AppDatabase _singleton = AppDatabase._();
 
   static AppDatabase get instance => _singleton;
 
   Database _database;
-
-  AppDatabase._();
 
   Future<Database> get database async {
     _database ??= await _initDatabase();

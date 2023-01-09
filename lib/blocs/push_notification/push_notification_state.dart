@@ -2,9 +2,9 @@ import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 
 abstract class PushNotificationState extends Equatable {
-  final List<PushNotificationTopic> topics;
 
   const PushNotificationState(this.topics);
+  final List<PushNotificationTopic> topics;
 
   @override
   List<Object> get props => [topics];
@@ -25,9 +25,9 @@ class PushNotificationLoaded extends PushNotificationState {
 }
 
 class PushNotificationLoadingError extends PushNotificationState {
-  final String message;
 
   const PushNotificationLoadingError(this.message) : super(const []);
+  final String message;
 
   @override
   List<Object> get props => [message];

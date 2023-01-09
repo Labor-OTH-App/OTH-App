@@ -1,19 +1,6 @@
 import 'package:intl/intl.dart';
 
 class ElectionInfo {
-  final DateFormat _formatter = DateFormat('yyyy-MM-dd');
-
-  DateTime electionStart;
-  DateTime electionEnd;
-  DateTime startShowElectionInfo;
-  DateTime endShowElectionInfo;
-
-  String howToVoteShort;
-  String howToVoteLong;
-
-  String whatToVoteSenat;
-  String whatToVoteKonvent;
-  String whatToVoteFaculty;
 
   ElectionInfo(
       this.electionStart,
@@ -37,6 +24,19 @@ class ElectionInfo {
     whatToVoteKonvent = data['whatToVoteKonvent'];
     whatToVoteFaculty = data['whatToVoteFaculty'];
   }
+  final DateFormat _formatter = DateFormat('yyyy-MM-dd');
+
+  DateTime electionStart;
+  DateTime electionEnd;
+  DateTime startShowElectionInfo;
+  DateTime endShowElectionInfo;
+
+  String howToVoteShort;
+  String howToVoteLong;
+
+  String whatToVoteSenat;
+  String whatToVoteKonvent;
+  String whatToVoteFaculty;
 
   Map<String, dynamic> toMap() => {
         'electionStart': _formatter.format(electionStart),

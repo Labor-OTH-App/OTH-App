@@ -13,9 +13,9 @@ import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class RssFeedScreen extends StatefulWidget {
-  static const routeName = '/rss_feed_screen';
 
   const RssFeedScreen({Key key}) : super(key: key);
+  static const routeName = '/rss_feed_screen';
 
   @override
   _RssFeedScreenState createState() => _RssFeedScreenState();

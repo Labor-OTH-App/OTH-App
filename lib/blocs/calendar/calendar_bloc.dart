@@ -9,13 +9,13 @@ import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 
 class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
-  CalendarStore _calendarStore;
-  CalendarRepository _calendarRepository;
 
   CalendarBloc() {
     _calendarStore = CalendarStore.instance;
     _calendarRepository = CalendarRepository.instance;
   }
+  CalendarStore _calendarStore;
+  CalendarRepository _calendarRepository;
 
   @override
   CalendarState get initialState => CalendarUninitialized();

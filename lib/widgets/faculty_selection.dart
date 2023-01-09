@@ -5,12 +5,12 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
 
 class FacultySelection extends StatelessWidget {
-  final String newFaculty;
-  final ValueChanged<String> setNewFaculty;
 
   const FacultySelection(
       {Key key, @required this.newFaculty, @required this.setNewFaculty})
       : super(key: key);
+  final String newFaculty;
+  final ValueChanged<String> setNewFaculty;
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,4 @@
 class RoomTime {
-  String start; //DateTime
-  String end;
 
   RoomTime(this.start, this.end);
 
@@ -8,6 +6,8 @@ class RoomTime {
     start = data['start'];
     end = data['end'];
   }
+  String start; //DateTime
+  String end;
 
   Map<String, dynamic> toMap() => {'start': start, 'end': end};
 }

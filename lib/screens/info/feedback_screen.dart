@@ -11,9 +11,9 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
 
 class FeedbackScreen extends StatefulWidget {
-  static const routeName = '/feedback-screen';
 
   const FeedbackScreen({Key key}) : super(key: key);
+  static const routeName = '/feedback-screen';
 
   @override
   _FeedbackScreenState createState() => _FeedbackScreenState();

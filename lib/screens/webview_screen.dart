@@ -3,9 +3,9 @@ import 'package:oth_app/models/webview_screen_arguments.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebviewScreen extends StatelessWidget {
-  static const routeName = '/feed_item_webview_screen';
 
   const WebviewScreen({Key key}) : super(key: key);
+  static const routeName = '/feed_item_webview_screen';
 
   @override
   Widget build(BuildContext context) {

@@ -4,6 +4,8 @@ import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:sembast/sembast.dart';
 
 class CalendarCategoriesStore {
+
+  CalendarCategoriesStore._();
   static const name = 'calendar_categories_store';
 
   final _calendarCategoriesStore = intMapStoreFactory.store(name);
@@ -11,8 +13,6 @@ class CalendarCategoriesStore {
   Future<Database> get _db async => await AppDatabase.instance.database;
 
   static final instance = CalendarCategoriesStore._();
-
-  CalendarCategoriesStore._();
 
   Future update(List<EventCategory> categories, {bool saveSelection}) async {
     if (saveSelection) {

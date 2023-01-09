@@ -4,11 +4,11 @@ import 'package:oth_app/services/bus_connection_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class BusConnectionRepository {
-  BusConnectionService _busConnectionService;
 
   BusConnectionRepository._() {
     _busConnectionService = BusConnectionService();
   }
+  BusConnectionService _busConnectionService;
 
   static final BusConnectionRepository instance = BusConnectionRepository._();
 

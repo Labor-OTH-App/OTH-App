@@ -8,13 +8,13 @@ import 'package:oth_app/services/push_notification_service.dart';
 
 class PushNotificationBloc
     extends Bloc<PushNotificationEvent, PushNotificationState> {
-  PushNotificationService _pushNotificationService;
-  PushNotificationTopicsRepository _topicsRepository;
 
   PushNotificationBloc() {
     _pushNotificationService = PushNotificationService();
     _topicsRepository = PushNotificationTopicsRepository.instance;
   }
+  PushNotificationService _pushNotificationService;
+  PushNotificationTopicsRepository _topicsRepository;
 
   @override
   PushNotificationState get initialState =>

@@ -11,9 +11,9 @@ class DataUninitialized extends DataState {
 }
 
 class DataLoaded extends DataState {
-  final List<EventCategory> eventCategories;
 
   const DataLoaded(this.eventCategories);
+  final List<EventCategory> eventCategories;
 
   @override
   String toString() => 'DataLoaded { Data: ${eventCategories.toString()}} ';

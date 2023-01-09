@@ -19,9 +19,9 @@ import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
 import 'package:provider/provider.dart';
 
 class RoomFinderOverviewScreen extends StatefulWidget {
-  static const routeName = '/roomfinder_overview_screen';
 
   const RoomFinderOverviewScreen({Key key}) : super(key: key);
+  static const routeName = '/roomfinder_overview_screen';
 
   @override
   _RoomFinderOverviewScreenState createState() =>

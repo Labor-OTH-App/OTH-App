@@ -7,10 +7,6 @@ import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 import 'package:oth_app/providers/push_notification_route_arguments_provider.dart';
 
 class PushNotificationService {
-  static PushNotificationService _instance;
-
-  final PushNotificationRouteArgumentsProvider _argumentsProvider =
-      PushNotificationRouteArgumentsProvider();
 
   factory PushNotificationService() {
     _instance ??= PushNotificationService._();
@@ -18,6 +14,10 @@ class PushNotificationService {
   }
 
   PushNotificationService._();
+  static PushNotificationService _instance;
+
+  final PushNotificationRouteArgumentsProvider _argumentsProvider =
+      PushNotificationRouteArgumentsProvider();
 
   /// Initializes push notifications. This method needs to be called before
   /// any other method in this service can be used.

@@ -16,12 +16,6 @@ class JobFilterOptions {
     this.faculties,
   });
 
-  List<JobIndustry> industries;
-  List<JobType> jobTypes;
-  List<String> countries;
-  List<String> companies;
-  List<Faculty> faculties;
-
   factory JobFilterOptions.fromJson(Map<String, dynamic> json) =>
       JobFilterOptions(
         industries: List<JobIndustry>.from(
@@ -31,6 +25,12 @@ class JobFilterOptions {
         countries: List<String>.from(json['countries'].map((x) => x)),
         companies: List<String>.from(json['companies'].map((x) => x)),
       );
+
+  List<JobIndustry> industries;
+  List<JobType> jobTypes;
+  List<String> countries;
+  List<String> companies;
+  List<Faculty> faculties;
 
   Map<String, dynamic> toJson() => {
         'industries': List<dynamic>.from(industries.map((x) => x.toJson())),
@@ -46,13 +46,13 @@ class JobType {
     this.identifier,
   });
 
-  int id;
-  String identifier;
-
   factory JobType.fromJson(Map<String, dynamic> json) => JobType(
         id: json['id'],
         identifier: json['identifier'],
       );
+
+  int id;
+  String identifier;
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -66,13 +66,13 @@ class JobIndustry {
     this.identifier,
   });
 
-  int id;
-  String identifier;
-
   factory JobIndustry.fromJson(Map<String, dynamic> json) => JobIndustry(
         id: json['id'],
         identifier: json['identifier'],
       );
+
+  int id;
+  String identifier;
 
   Map<String, dynamic> toJson() => {
         'id': id,

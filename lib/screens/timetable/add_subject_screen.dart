@@ -21,9 +21,9 @@ import 'package:oth_app/widgets/timetable/subject_form.dart';
 import 'package:uuid/uuid.dart';
 
 class AddSubjectScreen extends StatefulWidget {
-  static const routeName = '/add-subject-screen';
 
   const AddSubjectScreen({Key key}) : super(key: key);
+  static const routeName = '/add-subject-screen';
 
   @override
   _AddSubjectScreenState createState() => _AddSubjectScreenState();

@@ -6,9 +6,9 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class CalendarSearchDelegate extends SearchDelegate<String> {
-  AppLocalizations _loc;
 
   CalendarSearchDelegate() : super(searchFieldLabel: 'Suche');
+  AppLocalizations _loc;
 
   Widget _buildCalendarSearchingState() => Center(
       child: Column(

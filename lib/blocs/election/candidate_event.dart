@@ -11,15 +11,15 @@ abstract class CandidateEvent extends Equatable {
 class InitCandidate extends CandidateEvent {}
 
 class UpdateFavoriteStatus extends CandidateEvent {
-  final Candidate candidate;
 
   const UpdateFavoriteStatus(this.candidate);
+  final Candidate candidate;
 }
 
 class UpdateFilterType extends CandidateEvent {
-  final String type;
 
   const UpdateFilterType(this.type);
+  final String type;
 }
 
 class DeleteFavorites extends CandidateEvent {}

@@ -3,21 +3,21 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 
 class ElectionInformationScreen extends StatefulWidget {
-  static const routeName = '/election_information_screen';
 
   const ElectionInformationScreen({Key key}) : super(key: key);
+  static const routeName = '/election_information_screen';
 
   @override
   State<StatefulWidget> createState() => _ElectionInformationScreenState();
 }
 
 class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
+
+  _ElectionInformationScreenState();
   AppLocalizations _loc;
   String _type = 'Senat';
   String _whatTo = '';
   bool _bool = false;
-
-  _ElectionInformationScreenState();
 
   @override
   void initState() {

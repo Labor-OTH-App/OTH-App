@@ -9,9 +9,9 @@ import 'package:oth_app/widgets/canteen/date_selection.dart';
 import 'package:oth_app/widgets/canteen/food_list.dart';
 
 class CanteenOverviewScreen extends StatefulWidget {
-  static const routeName = '/canteen';
 
   const CanteenOverviewScreen({Key key}) : super(key: key);
+  static const routeName = '/canteen';
 
   @override
   State<StatefulWidget> createState() => _CanteenOverviewScreenState();

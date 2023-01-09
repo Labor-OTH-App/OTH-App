@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 class JobDetailScreenArguments {
-  final int jobId;
-  final String pdfUrl;
 
   JobDetailScreenArguments({@required this.jobId, @required this.pdfUrl});
 
@@ -11,4 +9,6 @@ class JobDetailScreenArguments {
             jobId:
                 data['jobId'] is int ? data['jobId'] : int.parse(data['jobId']),
             pdfUrl: data['pdfUrl']);
+  final int jobId;
+  final String pdfUrl;
 }

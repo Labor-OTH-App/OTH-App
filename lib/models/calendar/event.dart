@@ -2,19 +2,6 @@ import 'package:oth_app/models/calendar/organizer.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 
 class Event {
-  String eventId;
-  String eventType;
-  List<String> categories;
-  String name;
-  DateTime startTime;
-  DateTime endTime;
-  bool isAllDay;
-  String location;
-  Organizer organizer;
-  String description;
-  String masterId;
-  bool isNotificationSet;
-  Faculty faculty;
 
   Event(
       {this.eventId,
@@ -54,6 +41,19 @@ class Event {
         : data['description'];
     masterId = data['masterId'] ?? 'noMaster';
   }
+  String eventId;
+  String eventType;
+  List<String> categories;
+  String name;
+  DateTime startTime;
+  DateTime endTime;
+  bool isAllDay;
+  String location;
+  Organizer organizer;
+  String description;
+  String masterId;
+  bool isNotificationSet;
+  Faculty faculty;
 
   String toJsonString() {
     String jsonCategories = '';

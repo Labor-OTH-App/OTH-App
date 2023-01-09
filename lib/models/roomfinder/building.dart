@@ -2,10 +2,6 @@ import 'package:oth_app/models/roomfinder/plan.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 
 class Building {
-  String letter;
-  List<String> faculties;
-  List<Room> rooms;
-  List<Plan> plans;
 
   Building(this.faculties, this.letter, this.rooms, this.plans);
 
@@ -18,6 +14,10 @@ class Building {
     plans =
         data['plans'].map<Plan>((plan) => Plan.fromJson(plan)).toList();
   }
+  String letter;
+  List<String> faculties;
+  List<Room> rooms;
+  List<Plan> plans;
 
   Map<String, dynamic> toMap() => {
         'faculties': faculties,

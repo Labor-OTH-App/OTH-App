@@ -19,9 +19,9 @@ import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.da
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
-  static const routeName = '/timetable-occurrence-screen';
 
   const TimetableOccurrenceScreen({Key key}) : super(key: key);
+  static const routeName = '/timetable-occurrence-screen';
 
   @override
   _TimetableOccurrenceScreenState createState() =>

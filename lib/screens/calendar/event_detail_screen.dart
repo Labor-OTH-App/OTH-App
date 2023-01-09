@@ -19,11 +19,11 @@ import 'package:url_launcher/url_launcher_string.dart';
 import 'package:uuid/uuid.dart';
 
 class EventDetailScreen extends StatefulWidget {
+
+  const EventDetailScreen({Key key, @required this.event}) : super(key: key);
   static const routeName = '/event-details-screen';
 
   final Event event;
-
-  const EventDetailScreen({Key key, @required this.event}) : super(key: key);
 
   @override
   _EventDetailScreenState createState() => _EventDetailScreenState();
@@ -505,10 +505,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 }
 
 class NotificationDialog extends StatefulWidget {
-  final Event event;
-  final GlobalKey<ScaffoldState> scaffoldState;
-  final bool isUpdate;
-  final List<PendingNotificationRequest> updateNotification;
 
   const NotificationDialog(
       {Key key,
@@ -517,6 +513,10 @@ class NotificationDialog extends StatefulWidget {
       this.isUpdate,
       this.updateNotification})
       : super(key: key);
+  final Event event;
+  final GlobalKey<ScaffoldState> scaffoldState;
+  final bool isUpdate;
+  final List<PendingNotificationRequest> updateNotification;
 
   @override
   _NotificationDialogState createState() => _NotificationDialogState();

@@ -1,7 +1,4 @@
 class JobLocation {
-  double lat;
-  double lng;
-  int radius;
 
   JobLocation(this.lat, this.lng, this.radius);
 
@@ -10,6 +7,9 @@ class JobLocation {
     lng = data['lng'];
     radius = data['radius'];
   }
+  double lat;
+  double lng;
+  int radius;
 
   Map<String, dynamic> toMap() => {'lat': lat, 'lng': lng, 'radius': radius};
 }

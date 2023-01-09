@@ -1,7 +1,4 @@
 class Equipment {
-  int id;
-  String name;
-  String infos;
 
   Equipment(this.id, this.name, this.infos);
 
@@ -10,6 +7,9 @@ class Equipment {
     name = data['name'];
     infos = data['infos'];
   }
+  int id;
+  String name;
+  String infos;
 
   Map<String, dynamic> toMap() => {'id': id, 'name': name, 'infos': infos};
 }

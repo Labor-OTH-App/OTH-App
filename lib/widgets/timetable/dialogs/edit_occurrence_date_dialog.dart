@@ -4,11 +4,11 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 
 class EditOccurrenceDateDialog extends StatefulWidget {
-  final DateTime oldStartDate;
-  final DateTime oldEndDate;
 
   const EditOccurrenceDateDialog({Key key, this.oldStartDate, this.oldEndDate})
       : super(key: key);
+  final DateTime oldStartDate;
+  final DateTime oldEndDate;
 
   @override
   _EditOccurrenceDateDialogState createState() =>
