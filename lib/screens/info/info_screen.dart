@@ -14,24 +14,25 @@ class InfoScreen extends StatelessWidget {
   const InfoScreen({Key key}) : super(key: key);
 
   Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor,
-      Function onPressed) => Semantics(
-      label: title,
-      child: Card(
-        elevation: 4,
-        child: MaterialButton(
-          minWidth: double.infinity,
-          height: 48,
-          onPressed: onPressed,
-          color: backgroundColor,
-          textColor: textColor,
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20),
+          Function onPressed) =>
+      Semantics(
+        label: title,
+        child: Card(
+          elevation: 4,
+          child: MaterialButton(
+            minWidth: double.infinity,
+            height: 48,
+            onPressed: onPressed,
+            color: backgroundColor,
+            textColor: textColor,
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20),
+            ),
           ),
         ),
-      ),
-    );
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +92,7 @@ class InfoScreen extends StatelessWidget {
                 loc.info_btn_rate_app,
                 textColor,
                 boxColor,
-                () => showRatingDialogOrRedirect(),
+                showRatingDialogOrRedirect,
               ),
               _buildInfosEntry(
                   loc.info_btn_feedback,

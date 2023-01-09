@@ -274,8 +274,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     children: [
                       Expanded(
                         child: Padding(
-                            padding:
-                                const EdgeInsets.only(left: 10, bottom: 2),
+                            padding: const EdgeInsets.only(left: 10, bottom: 2),
                             child: _countryField()),
                       ),
                     ],
@@ -288,10 +287,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           alignment: Alignment.centerLeft,
                           child: Padding(
                             padding: const EdgeInsets.only(
-                                top: 12,
-                                bottom: 10,
-                                left: 10,
-                                right: 2),
+                                top: 12, bottom: 10, left: 10, right: 2),
                             child: SizedBox(
                               height: textFieldHeight,
                               width: 115,
@@ -341,7 +337,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () => _resetFilter(),
+                        onTap: _resetFilter,
                         child: Container(
                           width: textFieldHeight,
                           height: textFieldHeight,
@@ -401,9 +397,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               alignment: Alignment.center,
               padding: const EdgeInsets.only(left: 4),
               onPressed: () {
-                setState(() {
-                  _jobTitleController.clear();
-                });
+                setState(_jobTitleController.clear);
                 selectedFilter.jobTitle = '';
               }),
         ]),
@@ -726,8 +720,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   BoxDecoration _getBoxDecoration() => const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.all(Radius.circular(8)));
+      color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(8)));
 
   Future<void> _showMultiSelect(BuildContext context,
       List<JobIndustry> multiSelectItems, String title) async {
@@ -901,8 +894,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                     labelText:
                                         _loc.job_market_search_alert_input,
                                     border: const OutlineInputBorder(
-                                      borderRadius: BorderRadius.all(
-                                          Radius.circular(8)),
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(8)),
                                     ),
                                   ),
                                 ),

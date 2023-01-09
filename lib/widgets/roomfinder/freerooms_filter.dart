@@ -95,96 +95,91 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Widget _multiSelectRoomType() => GestureDetector(
-        onTap: () {
-          _showMultiSelectRoomType(
-            context,
-            widget.roomTypeFilter,
-            _loc.freerooms_filter_type,
-          );
-        },
-        child: Container(
-            width: queryData.size.width * 0.41,
-            height: fieldHeightFilter,
-            decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(8)),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Flexible(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: multiSelectedRoomTypeValues.isNotEmpty
-                        ? Text(
-                            multiSelectedRoomTypeValues.length > 1
-                                ? '${multiSelectedRoomTypeValues
-                                        .sublist(0, 2)
-                                        .join(', ')}...'
-                                : multiSelectedRoomTypeValues[0],
-                            textAlign: TextAlign.left,
-                            softWrap: false,
-                            overflow: TextOverflow.fade,
-                          )
-                        : Text(_loc.freerooms_filter_type,
-                            style: const TextStyle(
-                                color: customGreyFiltertext,
-                                fontSize: foodSizeFilter),
-                            textAlign: TextAlign.left),
-                  ),
+      onTap: () {
+        _showMultiSelectRoomType(
+          context,
+          widget.roomTypeFilter,
+          _loc.freerooms_filter_type,
+        );
+      },
+      child: Container(
+          width: queryData.size.width * 0.41,
+          height: fieldHeightFilter,
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: multiSelectedRoomTypeValues.isNotEmpty
+                      ? Text(
+                          multiSelectedRoomTypeValues.length > 1
+                              ? '${multiSelectedRoomTypeValues.sublist(0, 2).join(', ')}...'
+                              : multiSelectedRoomTypeValues[0],
+                          textAlign: TextAlign.left,
+                          softWrap: false,
+                          overflow: TextOverflow.fade,
+                        )
+                      : Text(_loc.freerooms_filter_type,
+                          style: const TextStyle(
+                              color: customGreyFiltertext,
+                              fontSize: foodSizeFilter),
+                          textAlign: TextAlign.left),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(right: 2),
-                  child: Icon(Icons.keyboard_arrow_down,
-                      size: 30, color: Colors.black54),
-                ),
-              ],
-            )));
+              ),
+              const Padding(
+                padding: EdgeInsets.only(right: 2),
+                child: Icon(Icons.keyboard_arrow_down,
+                    size: 30, color: Colors.black54),
+              ),
+            ],
+          )));
 
   Widget _multiSelectEquipment() => GestureDetector(
-        onTap: () {
-          _showMultiSelectEq(
-            context,
-            widget.equipmentFilter,
-            _loc.freerooms_filter_equipment,
-          );
-        },
-        child: Container(
-            width: queryData.size.width * 0.415,
-            height: fieldHeightFilter,
-            decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(8)),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Flexible(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: multiSelectedEqValues.isNotEmpty
-                        ? Text(
-                            multiSelectedEqValues.length > 1
-                                ? '${multiSelectedEqValues
-                                        .sublist(0, 2)
-                                        .map((eq) => eq.name)
-                                        .join(', ')}...'
-                                : multiSelectedEqValues[0].name,
-                            textAlign: TextAlign.left)
-                        : Text(
-                            _loc.freerooms_filter_equipment,
-                            style: const TextStyle(
-                                color: customGreyFiltertext,
-                                fontSize: foodSizeFilter),
-                            textAlign: TextAlign.left,
-                          ),
-                  ),
+      onTap: () {
+        _showMultiSelectEq(
+          context,
+          widget.equipmentFilter,
+          _loc.freerooms_filter_equipment,
+        );
+      },
+      child: Container(
+          width: queryData.size.width * 0.415,
+          height: fieldHeightFilter,
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: multiSelectedEqValues.isNotEmpty
+                      ? Text(
+                          multiSelectedEqValues.length > 1
+                              ? '${multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(', ')}...'
+                              : multiSelectedEqValues[0].name,
+                          textAlign: TextAlign.left)
+                      : Text(
+                          _loc.freerooms_filter_equipment,
+                          style: const TextStyle(
+                              color: customGreyFiltertext,
+                              fontSize: foodSizeFilter),
+                          textAlign: TextAlign.left,
+                        ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(right: 2),
-                  child: Icon(Icons.keyboard_arrow_down,
-                      size: 30, color: Colors.black54),
-                ),
-              ],
-            )));
+              ),
+              const Padding(
+                padding: EdgeInsets.only(right: 2),
+                child: Icon(Icons.keyboard_arrow_down,
+                    size: 30, color: Colors.black54),
+              ),
+            ],
+          )));
 
   Future<void> _showMultiSelectEq(BuildContext context,
       List<Equipment> multiSelectItems, String title) async {
@@ -196,10 +191,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     final selectedValues = await showDialog<Set<int>>(
       context: context,
       builder: (BuildContext context) => MultiSelectDialog(
-          items: items,
-          initialSelectedValues: multiSelectedEqKey,
-          title: title,
-        ),
+        items: items,
+        initialSelectedValues: multiSelectedEqKey,
+        title: title,
+      ),
     );
 
     if (selectedValues == null) {
@@ -228,10 +223,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     final selectedValues = await showDialog<Set<int>>(
       context: context,
       builder: (BuildContext context) => MultiSelectDialog(
-          items: items,
-          initialSelectedValues: multiSelectedRoomTypeKey,
-          title: title,
-        ),
+        items: items,
+        initialSelectedValues: multiSelectedRoomTypeKey,
+        title: title,
+      ),
     );
 
     if (selectedValues == null) {
@@ -285,136 +280,139 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Widget _datePickerButton() => GestureDetector(
-        onTap: () => _selectDate(context),
-        child: Container(
-            width: queryData.size.width * 0.41,
-            height: fieldHeightFilter,
-            decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(8)),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(left: 8),
-                  child: _isDateSelected
-                      ? Text(
-                          DateFormat('dd.MM.yyyy')
-                              .format(selectedDate)
-                              .toString(),
-                          textAlign: TextAlign.left)
-                      : Text(_loc.freerooms_filter_day,
-                          style: const TextStyle(
-                            color: customGreyFiltertext,
-                            fontSize: 16,
-                          ),
-                          textAlign: TextAlign.left),
-                ),
-                const Padding(
-                  padding: EdgeInsets.only(right: 2),
-                  child: Icon(Icons.keyboard_arrow_down,
-                      size: 30, color: Colors.black54),
-                ),
-              ],
-            )));
+      onTap: () => _selectDate(context),
+      child: Container(
+          width: queryData.size.width * 0.41,
+          height: fieldHeightFilter,
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.only(left: 8),
+                child: _isDateSelected
+                    ? Text(
+                        DateFormat('dd.MM.yyyy')
+                            .format(selectedDate)
+                            .toString(),
+                        textAlign: TextAlign.left)
+                    : Text(_loc.freerooms_filter_day,
+                        style: const TextStyle(
+                          color: customGreyFiltertext,
+                          fontSize: 16,
+                        ),
+                        textAlign: TextAlign.left),
+              ),
+              const Padding(
+                padding: EdgeInsets.only(right: 2),
+                child: Icon(Icons.keyboard_arrow_down,
+                    size: 30, color: Colors.black54),
+              ),
+            ],
+          )));
 
   Widget _timePicker() => SizedBox(
-      width: queryData.size.width * 0.415,
-      height: fieldHeightFilter,
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: <Widget>[
-          GestureDetector(
-            onTap: () => _selectStartTime(context),
-            child: Container(
-                width: queryData.size.width * 0.2,
-                height: fieldHeightFilter,
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8)),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 8, top: 14),
-                  child: _isStartTimeSelected
-                      ? Text(
-                          '${formatTimeOfDay(selectedStartTime)} ${_loc.freerooms_filter_o_clock}',
-                          textAlign: TextAlign.left)
-                      : Text(_loc.freerooms_filter_begin,
-                          style: const TextStyle(
-                            color: customGreyFiltertext,
-                            fontSize: foodSizeFilter,
-                          ),
-                          textAlign: TextAlign.left),
-                )),
-          ),
-          GestureDetector(
-            onTap: () => _selectEndTime(context),
-            child: Container(
-                width: queryData.size.width * 0.2,
-                height: fieldHeightFilter,
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8)),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 8, top: 14),
-                  child: _isEndTimeSelected
-                      ? Text(
-                          '${formatTimeOfDay(selectedEndTime)} ${_loc.freerooms_filter_o_clock}',
-                          textAlign: TextAlign.left)
-                      : Text(_loc.freerooms_filter_end,
-                          style: const TextStyle(
-                            color: customGreyFiltertext,
-                            fontSize: foodSizeFilter,
-                          ),
-                          textAlign: TextAlign.left),
-                )),
-          )
-        ],
-      ),
-    );
-
-  Widget _buildFilterButton(
-      {@required String text, @required Icon icon, @required Function onTap}) => GestureDetector(
-      onTap: () => onTap(),
-      child: Container(
-        width: queryData.size.width * 0.30,
+        width: queryData.size.width * 0.415,
         height: fieldHeightFilter,
-        decoration: BoxDecoration(
-            color: Colors.black, borderRadius: BorderRadius.circular(8)),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: Text(text,
-                  style: const TextStyle(color: Colors.white, fontSize: 18),
-                  textAlign: TextAlign.left),
+            GestureDetector(
+              onTap: () => _selectStartTime(context),
+              child: Container(
+                  width: queryData.size.width * 0.2,
+                  height: fieldHeightFilter,
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8)),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8, top: 14),
+                    child: _isStartTimeSelected
+                        ? Text(
+                            '${formatTimeOfDay(selectedStartTime)} ${_loc.freerooms_filter_o_clock}',
+                            textAlign: TextAlign.left)
+                        : Text(_loc.freerooms_filter_begin,
+                            style: const TextStyle(
+                              color: customGreyFiltertext,
+                              fontSize: foodSizeFilter,
+                            ),
+                            textAlign: TextAlign.left),
+                  )),
             ),
-            Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: icon,
-            ),
+            GestureDetector(
+              onTap: () => _selectEndTime(context),
+              child: Container(
+                  width: queryData.size.width * 0.2,
+                  height: fieldHeightFilter,
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8)),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8, top: 14),
+                    child: _isEndTimeSelected
+                        ? Text(
+                            '${formatTimeOfDay(selectedEndTime)} ${_loc.freerooms_filter_o_clock}',
+                            textAlign: TextAlign.left)
+                        : Text(_loc.freerooms_filter_end,
+                            style: const TextStyle(
+                              color: customGreyFiltertext,
+                              fontSize: foodSizeFilter,
+                            ),
+                            textAlign: TextAlign.left),
+                  )),
+            )
           ],
         ),
-      ),
-    );
+      );
+
+  Widget _buildFilterButton(
+          {@required String text,
+          @required Icon icon,
+          @required Function onTap}) =>
+      GestureDetector(
+        onTap: () => onTap(),
+        child: Container(
+          width: queryData.size.width * 0.30,
+          height: fieldHeightFilter,
+          decoration: BoxDecoration(
+              color: Colors.black, borderRadius: BorderRadius.circular(8)),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.only(left: 15),
+                child: Text(text,
+                    style: const TextStyle(color: Colors.white, fontSize: 18),
+                    textAlign: TextAlign.left),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: icon,
+              ),
+            ],
+          ),
+        ),
+      );
 
   Widget _deleteButton() => GestureDetector(
-      onTap: () => _resetFilter(),
-      child: Container(
-        width: fieldHeightFilter,
-        height: fieldHeightFilter,
-        decoration:
-            const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
-        child: Icon(
-          Icons.delete,
-          size: 26,
-          color: Colors.white,
-          semanticLabel: _loc.freerooms_filter_remove,
+        onTap: _resetFilter,
+        child: Container(
+          width: fieldHeightFilter,
+          height: fieldHeightFilter,
+          decoration:
+              const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+          child: Icon(
+            Icons.delete,
+            size: 26,
+            color: Colors.white,
+            semanticLabel: _loc.freerooms_filter_remove,
+          ),
         ),
-      ),
-    );
+      );
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime date = await showDatePicker(
@@ -428,9 +426,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       selectableDayPredicate: (date) => date.weekday == 7 ? false : true,
       locale: const Locale('de', 'DE'),
       builder: (context, child) => Theme(
-          data: ThemeData.dark(), // This will change to light theme.
-          child: child,
-        ),
+        data: ThemeData.dark(), // This will change to light theme.
+        child: child,
+      ),
     );
     if (date != null && date != selectedDate) {
       setState(() {
@@ -448,13 +446,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           context: context,
           initialTime: initialTime,
           builder: (BuildContext context, Widget child) => Theme(
-              data: ThemeData.dark(),
-              child: MediaQuery(
-                data: MediaQuery.of(context)
-                    .copyWith(alwaysUse24HourFormat: true),
-                child: child,
-              ),
-            ));
+                data: ThemeData.dark(),
+                child: MediaQuery(
+                  data: MediaQuery.of(context)
+                      .copyWith(alwaysUse24HourFormat: true),
+                  child: child,
+                ),
+              ));
 
       if (value.hour >= openingHour && value.hour < closingHour) {
         break;
@@ -462,27 +460,27 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         await showDialog(
             context: context,
             builder: (context) => AlertDialog(
-                title: Row(children: [
-                  const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
-                  Text(' ${_loc.freerooms_filter_dialog_error}',
-                      style: const TextStyle(color: Color(0xFFD13D3D)))
-                ]),
-                content: SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.05,
-                  width: MediaQuery.of(context).size.width * 0.30,
-                  child: Text(_loc.freerooms_filter_dialog_choose_time),
-                ),
-                actions: [
-                  TextButton(
-                    child: Text(
-                      _loc.freerooms_filter_dialog_ok,
-                      style:
-                          const TextStyle(fontSize: 15, color: Colors.black87),
-                    ),
-                    onPressed: () => Navigator.of(context).pop(),
+                  title: Row(children: [
+                    const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
+                    Text(' ${_loc.freerooms_filter_dialog_error}',
+                        style: const TextStyle(color: Color(0xFFD13D3D)))
+                  ]),
+                  content: SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.05,
+                    width: MediaQuery.of(context).size.width * 0.30,
+                    child: Text(_loc.freerooms_filter_dialog_choose_time),
                   ),
-                ],
-              ));
+                  actions: [
+                    TextButton(
+                      child: Text(
+                        _loc.freerooms_filter_dialog_ok,
+                        style: const TextStyle(
+                            fontSize: 15, color: Colors.black87),
+                      ),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
+                ));
       }
     }
 

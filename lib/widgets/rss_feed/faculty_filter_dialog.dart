@@ -114,10 +114,11 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   }
 
   Widget _getLoadingContent() => Center(
-      child: LoadingIndicator(context).get(),
-    );
+        child: LoadingIndicator(context).get(),
+      );
 
-  Future<void> _updateAdditionalSelectedFeeds(List<Feed> additionalFeeds) async {
+  Future<void> _updateAdditionalSelectedFeeds(
+      List<Feed> additionalFeeds) async {
     final prefs = await SharedPreferences.getInstance();
     final List<String> feeds = [];
     for (final Feed f in additionalFeeds) {
@@ -127,10 +128,10 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   }
 
   Widget _getErrorContent() => Padding(
-      padding: const EdgeInsets.all(16),
-      child:
-          Text(_loc.rss_feed_faculty_filter_error, textAlign: TextAlign.center),
-    );
+        padding: const EdgeInsets.all(16),
+        child: Text(_loc.rss_feed_faculty_filter_error,
+            textAlign: TextAlign.center),
+      );
 }
 
 class FacultyList extends StatefulWidget {
@@ -196,8 +197,9 @@ class _FacultyListState extends State<FacultyList> {
               if (index == 0) {
                 return CheckboxListTile(
                   activeColor: Theme.of(context).primaryColor,
-                  value: _faculties.every((faculty) => faculty.selectedInFeed == true),
-                  onChanged: (allSelected) => _handleAllSelected(allSelected),
+                  value: _faculties
+                      .every((faculty) => faculty.selectedInFeed == true),
+                  onChanged: _handleAllSelected,
                   title: Text(_loc.rss_feed_faculty_filter_select_all),
                 );
               } else if (index > _faculties.length) {

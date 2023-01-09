@@ -52,10 +52,9 @@ class RssFeedHelpers {
       final response = await request.close();
       if (response.statusCode == HttpStatus.ok) {
         final String rawOut = await response.transform(utf8.decoder).join();
-        final Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
-        xmlOut
-            .map((node) => parseFeedItem(node, color))
-            .forEach((a) => result.add(a));
+        final Iterable xmlOut =
+            XmlDocument.parse(rawOut).findAllElements('item');
+        xmlOut.map((node) => parseFeedItem(node, color)).forEach(result.add);
       } else {
         error = 'Error getting URL:\nHttp status ${response.statusCode}';
       }
@@ -89,7 +88,8 @@ class RssFeedHelpers {
     final String hour = dateRss.substring(17, 19);
     final String minute = dateRss.substring(20, 22);
     final String second = dateRss.substring(23, 25);
-    final DateTime date = dateFormat.parse('$year-$month-$day $hour:$minute:$second');
+    final DateTime date =
+        dateFormat.parse('$year-$month-$day $hour:$minute:$second');
     final String description = '<p>$descriptiontext</p>';
 
     return FeedItem(title, description, link, date, content, color);

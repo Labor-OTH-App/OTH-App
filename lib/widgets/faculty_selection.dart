@@ -49,16 +49,16 @@ class FacultySelection extends StatelessWidget {
                       child: DropdownButton<String>(
                         isExpanded: true,
                         hint: Text(loc.faculty_selection_hint),
-                        items: config.faculties.map((faculty) => DropdownMenuItem<String>(
-                            value: faculty['id'],
-                            child: Text(
-                              faculty['name'],
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          )).toList(),
-                        onChanged: (value) {
-                          setNewFaculty(value);
-                        },
+                        items: config.faculties
+                            .map((faculty) => DropdownMenuItem<String>(
+                                  value: faculty['id'],
+                                  child: Text(
+                                    faculty['name'],
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ))
+                            .toList(),
+                        onChanged: setNewFaculty,
                         value: newFaculty,
                         style:
                             const TextStyle(fontSize: 15, color: Colors.black),
