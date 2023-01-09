@@ -60,7 +60,7 @@ linter:
     one_member_abstracts: true
     package_api_docs: true
     prefer_expression_function_bodies: true
-    prefer_mixin: false
+    prefer_mixin: true
     public_member_api_docs: false
     type_annotate_public_apis: false
     use_setters_to_change_properties: false

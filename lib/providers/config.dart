@@ -9,7 +9,7 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // TODO: restructure config to use faculty bloc and service
-class Config with ChangeNotifier {
+class Config extends ChangeNotifier {
   List<Map<String, String>> _faculties = [];
 
   var _selectedFaculty = '';
@@ -55,7 +55,8 @@ class Config with ChangeNotifier {
     }
   }
 
-  String getSelectedFaculty() => _selectedFaculty == '' ? null : _selectedFaculty;
+  String getSelectedFaculty() =>
+      _selectedFaculty == '' ? null : _selectedFaculty;
 
   List<Map<String, String>> get faculties => _faculties;
 
