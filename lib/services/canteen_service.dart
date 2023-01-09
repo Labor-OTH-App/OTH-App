@@ -5,7 +5,7 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/models/canteen/food.dart';
 
-import 'base_service.dart';
+import 'package:oth_app/services/base_service.dart';
 
 class CanteenService {
   final BaseService _baseService = BaseService();

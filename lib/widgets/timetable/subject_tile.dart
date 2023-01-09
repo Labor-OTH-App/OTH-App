@@ -13,7 +13,7 @@ import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 
-import 'dialogs/export_subject_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/export_subject_dialog.dart';
 
 class SubjectTile extends StatefulWidget {
   final Subject subject;

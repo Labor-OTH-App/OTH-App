@@ -1,10 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/election/election_event.dart';
+import 'package:oth_app/blocs/election/election_state.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/repositories/election_repository.dart';
-
-import 'election_event.dart';
-import 'election_state.dart';
 
 class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
   ElectionRepository _electionRepository;

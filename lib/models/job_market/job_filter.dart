@@ -4,9 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/meta/faculty.dart';
-
-import 'job_filter_options.dart';
 
 JobFilter jobFilterFromMap(String str) => JobFilter.fromMap(json.decode(str));
 

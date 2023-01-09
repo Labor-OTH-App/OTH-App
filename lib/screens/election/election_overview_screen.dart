@@ -11,12 +11,11 @@ import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/webview_screen_arguments.dart';
+import 'package:oth_app/screens/election/candidate_overview_screen.dart';
 import 'package:oth_app/screens/election/election_informations_screen.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-
-import 'candidate_overview_screen.dart';
 
 class ElectionOverviewScreen extends StatefulWidget {
   static const routeName = '/election_overview_screen';

@@ -1,14 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
-
-import 'job_market_event.dart';
-import 'job_market_state.dart';
 
 class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   JobMarketRepository _jobMarketRepository;

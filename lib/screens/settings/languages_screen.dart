@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../widgets/languages_button.dart';
+import 'package:oth_app/widgets/languages_button.dart';
 
 class LanguagesScreen extends StatelessWidget {
   const LanguagesScreen({Key key}) : super(key: key);

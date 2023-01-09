@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import 'food_price.dart';
+import 'package:oth_app/models/canteen/food_price.dart';
 
 class Food {
   final String name;

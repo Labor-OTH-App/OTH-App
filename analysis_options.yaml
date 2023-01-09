@@ -70,7 +70,7 @@ linter:
     always_declare_return_types: true
     always_put_control_body_on_new_line: false
     always_specify_types: false
-    always_use_package_imports: false
+    always_use_package_imports: true
     avoid_annotating_with_dynamic: false
     avoid_escaping_inner_quotes: false
     avoid_returning_null_for_future: false

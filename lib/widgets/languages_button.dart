@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:oth_app/services/languages_service.dart';
 import 'package:provider/provider.dart';
-
-import '../services/languages_service.dart';
 
 class LanguagesSwitcher extends StatelessWidget {
   const LanguagesSwitcher({Key key}) : super(key: key);

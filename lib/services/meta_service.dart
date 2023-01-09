@@ -1,7 +1,7 @@
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/meta/meta_data.dart';
 
-import 'base_service.dart';
+import 'package:oth_app/services/base_service.dart';
 
 class MetaDataService {
   final BaseService _baseService = BaseService();

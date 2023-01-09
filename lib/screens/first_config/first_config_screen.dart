@@ -7,9 +7,8 @@ import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/main.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
+import 'package:oth_app/widgets/languages_button.dart';
 import 'package:provider/provider.dart';
-
-import '../../widgets/languages_button.dart';
 
 class FirstConfigScreen extends StatefulWidget {
   static const routeName = '/first-config-screen';

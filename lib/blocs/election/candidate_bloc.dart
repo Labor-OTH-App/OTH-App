@@ -2,12 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_event.dart';
+import 'package:oth_app/blocs/election/candidate_state.dart';
 import 'package:oth_app/data/election_favorite_store.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/repositories/election_repository.dart';
-
-import 'candidate_state.dart';
 
 class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   ElectionRepository _electionRepository;
