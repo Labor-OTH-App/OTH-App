@@ -200,7 +200,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   // When using arrow buttons to change page, set variable state because
   // _pageViewController.previousPage triggers the _onPageChanged function
   // so the page jumps 2 weeks
-  void setUsedPrevNextCalenderButton(bool used) {
+  void setUsedPrevNextCalenderButton({bool used}) {
     setState(() {
       _usedPrevNextButton = used;
     });
@@ -233,7 +233,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _openPreviousPage() async {
-    setUsedPrevNextCalenderButton(true);
+    setUsedPrevNextCalenderButton(used: true);
     await _pageViewController.previousPage(
       duration: const Duration(milliseconds: 300),
       curve: Curves.ease,
@@ -244,7 +244,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _openNextPage() async {
-    setUsedPrevNextCalenderButton(true);
+    setUsedPrevNextCalenderButton(used: true);
     await _pageViewController.nextPage(
       duration: const Duration(milliseconds: 300),
       curve: Curves.ease,
@@ -256,7 +256,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _onPageChanged(int page) {
     if (_usedPrevNextButton) {
-      setUsedPrevNextCalenderButton(false);
+      setUsedPrevNextCalenderButton(used: false);
     } else {
       if (page > _pageViewController.page) {
         _setNextStartWeek();

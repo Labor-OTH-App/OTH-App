@@ -389,7 +389,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ElectionInfo electionInfo = snapshot.data;
 
             if (isElectionInTime(electionInfo, dateNow) ||
-                (activeElectionScreenInDebug(kReleaseMode))) {
+                (activeElectionScreenInDebug(isReleaseMode: kReleaseMode))) {
               // format text for button
               DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
               String date =

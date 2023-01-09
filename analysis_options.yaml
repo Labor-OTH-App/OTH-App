@@ -47,8 +47,8 @@ linter:
     avoid_catches_without_on_clauses: true
     avoid_catching_errors: true
     avoid_classes_with_only_static_members: true
-    avoid_equals_and_hash_code_on_mutable_classes: false
-    avoid_positional_boolean_parameters: false
+    avoid_equals_and_hash_code_on_mutable_classes: true
+    avoid_positional_boolean_parameters: true
     avoid_private_typedef_functions: false
     avoid_returning_this: false
     avoid_setters_without_getters: false

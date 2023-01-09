@@ -1,3 +1,5 @@
+library clear_stores;
+
 import 'dart:async';
 
 import 'package:oth_app/data/calendar_category_store.dart';

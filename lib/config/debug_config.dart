@@ -8,5 +8,5 @@ library debug_config;
 const bool _activateElectionScreen = false; // Change to (de)activate
 
 /// Returns true if app is not is release mode and election screen is activated in DebugConfig
-bool activeElectionScreenInDebug(bool isReleaseMode) =>
+bool activeElectionScreenInDebug({bool isReleaseMode}) =>
     _activateElectionScreen && !isReleaseMode;

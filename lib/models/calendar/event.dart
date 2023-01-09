@@ -16,25 +16,42 @@ class Event {
   bool isNotificationSet;
   Faculty faculty;
 
-  Event(this.eventId, this.eventType, this.categories, this.name,
-      this.startTime, this.endTime, this.isAllDay, this.location,
+  Event(
+      {this.eventId,
+      this.eventType,
+      this.categories,
+      this.name,
+      this.startTime,
+      this.endTime,
+      this.location,
       this.organizer,
-      this.description, this.isNotificationSet, {this.masterId = 'noMaster'});
+      this.description,
+      this.isAllDay,
+      this.isNotificationSet,
+      this.masterId = 'noMaster'});
 
   Event.fromJson(Map<String, dynamic> data) {
     eventId = data['eventId'];
     eventType = data['eventType'];
     // default category : 'Sonstiges'
-    categories = (List.from(data['categories']) == null || List
-        .from(data['categories']).isEmpty) ? ['Sonstiges']
-    : List.from(data['categories']);
-    name = _checkNullOrEmpty(data['name']) ? 'kein Name festgelegt' : data['name'];
+    categories = (List.from(data['categories']) == null ||
+            List.from(data['categories']).isEmpty)
+        ? ['Sonstiges']
+        : List.from(data['categories']);
+    name =
+        _checkNullOrEmpty(data['name']) ? 'kein Name festgelegt' : data['name'];
     startTime = DateTime.parse(data['startTime']);
     endTime = DateTime.parse(data['endTime']);
     isAllDay = data['isAllDay'].toString().toLowerCase() == 'true';
-    location = _checkNullOrEmpty(data['location']) ? 'keine Ortsangabe' : data['location'];
-    organizer = data['organizer'] != null ? Organizer.fromJson(data['organizer']) : Organizer.fallback();
-    description = _checkNullOrEmpty(data['description']) ? 'keine Beschreibung' : data['description'];
+    location = _checkNullOrEmpty(data['location'])
+        ? 'keine Ortsangabe'
+        : data['location'];
+    organizer = data['organizer'] != null
+        ? Organizer.fromJson(data['organizer'])
+        : Organizer.fallback();
+    description = _checkNullOrEmpty(data['description'])
+        ? 'keine Beschreibung'
+        : data['description'];
     masterId = data['masterId'] ?? 'noMaster';
   }
 
@@ -45,11 +62,10 @@ class Event {
     }
 
     String jsonDescription = '';
-    description.split('\n').forEach((string) =>
-    jsonDescription += string.replaceAll('"', '\\"').trim());
+    description.split('\n').forEach(
+        (string) => jsonDescription += string.replaceAll('"', '\\"').trim());
     return '{"eventId" : "$eventId", "eventType" : "$eventType", '
-        '"categories" : [${jsonCategories.substring(
-        0, jsonCategories.length - 1)}], '
+        '"categories" : [${jsonCategories.substring(0, jsonCategories.length - 1)}], '
         '"name" : "$name", "startTime" : "$startTime", "endTime" : "$endTime", "isAllDay" : "$isAllDay", '
         '"location" : "$location", "organizer" : ${organizer.toJsonString()}, '
         '"description" : "$jsonDescription", "masterId" : "$masterId"}';
@@ -57,8 +73,7 @@ class Event {
 
   @override
   String toString() {
-    return 'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, isAllDay: $isAllDay, location: $location, organizer: ${organizer
-        .toString()}, description: $description}';
+    return 'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, isAllDay: $isAllDay, location: $location, organizer: ${organizer.toString()}, description: $description}';
   }
 
   Map<String, dynamic> toMap() {
