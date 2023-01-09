@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/widgets/faculty_selection.dart';
-import 'package:oth_app/providers/config.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/widgets/faculty_selection.dart';
+import 'package:provider/provider.dart';
 
 class FacultySelectionDialog extends StatefulWidget {
   const FacultySelectionDialog({Key key}) : super(key: key);

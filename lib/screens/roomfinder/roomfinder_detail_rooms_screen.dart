@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
@@ -7,7 +8,6 @@ import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomFinderDetailRoomsScreen extends StatefulWidget {
   static const routeName = '/roomfinder_free_rooms_screen';

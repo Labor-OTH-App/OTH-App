@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;

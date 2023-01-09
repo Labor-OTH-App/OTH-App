@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
@@ -11,7 +12,6 @@ import 'package:oth_app/models/bus_connection/bus_line_info.dart';
 import 'package:oth_app/services/bus_connection_service.dart';
 import 'package:oth_app/widgets/bus_connection/bus_start_location_selection.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BusConnectionOverviewScreen extends StatefulWidget {
   static const routeName = '/bus-connection-overview-screen';

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
@@ -7,7 +8,6 @@ import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/multiselect_dialog.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
   final List<String> roomTypeFilter;

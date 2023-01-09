@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_event.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_state.dart';
@@ -22,7 +23,6 @@ import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
   final Widget electionButton;

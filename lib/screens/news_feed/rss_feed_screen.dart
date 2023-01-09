@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
@@ -10,7 +11,6 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RssFeedScreen extends StatefulWidget {
   static const routeName = '/rss_feed_screen';

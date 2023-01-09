@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
@@ -13,7 +14,6 @@ import 'package:oth_app/widgets/timetable/dialogs/day_selection_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/repetition_selection_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 import 'package:uuid/uuid.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OccurrenceForm extends StatefulWidget {
   final Occurrence occurrence;

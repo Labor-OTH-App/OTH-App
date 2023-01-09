@@ -1,7 +1,7 @@
 
 import 'package:oth_app/models/election/candidate.dart';
-import 'package:oth_app/services/election_service.dart';
 import 'package:oth_app/models/election/election_info.dart';
+import 'package:oth_app/services/election_service.dart';
 
 class ElectionRepository {
   ElectionService _electionService;

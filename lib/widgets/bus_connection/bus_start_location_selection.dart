@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/repositories/bus_connection_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BusStartLocationSelection extends StatefulWidget {
   const BusStartLocationSelection({Key key}) : super(key: key);

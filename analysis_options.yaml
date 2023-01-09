@@ -53,8 +53,8 @@ linter:
     avoid_returning_this: true
     avoid_setters_without_getters: true
     avoid_types_on_closure_parameters: false
-    comment_references: false
-    directives_ordering: false
+    comment_references: true
+    directives_ordering: true
     lines_longer_than_80_chars: false
     omit_local_variable_types: false
     one_member_abstracts: false

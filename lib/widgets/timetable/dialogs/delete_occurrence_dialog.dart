@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/models/timetable/subject.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:oth_app/models/timetable/subject.dart';
 
 class DeleteOccurrenceDialog extends StatelessWidget {
   final Subject subject;

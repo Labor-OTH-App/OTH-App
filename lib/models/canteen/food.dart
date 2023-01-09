@@ -1,5 +1,6 @@
-import 'food_price.dart';
 import 'package:dio/dio.dart';
+
+import 'food_price.dart';
 
 class Food {
   final String name;

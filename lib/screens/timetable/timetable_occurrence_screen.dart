@@ -2,6 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
@@ -13,10 +14,9 @@ import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
+import 'package:oth_app/widgets/timetable/dialogs/delete_occurrence_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_date_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/edit_occurrence_dialog.dart';
-import 'package:oth_app/widgets/timetable/dialogs/delete_occurrence_dialog.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimetableOccurrenceScreen extends StatefulWidget {
   static const routeName = '/timetable-occurrence-screen';

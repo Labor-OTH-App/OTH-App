@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_event.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_state.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NotificationsScreen extends StatelessWidget {
   static const routeName = '/notifications-screen';

@@ -1,6 +1,6 @@
+import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/services/canteen_service.dart';
-import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CanteenRepository {

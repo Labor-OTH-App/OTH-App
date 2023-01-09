@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_event.dart';
 import 'package:oth_app/blocs/election/candidate_state.dart';
@@ -10,7 +11,6 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/models/election/candidate_detail_screen_arguments.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 import 'package:oth_app/screens/election/candidate_detail_screen.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateWidget extends StatefulWidget {
   final Candidate candidate;

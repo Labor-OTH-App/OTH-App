@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_event.dart';
 import 'package:oth_app/blocs/election/candidate_state.dart';
@@ -7,7 +8,6 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/widgets/election/candidate_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateFavoritesScreen extends StatefulWidget {
   static const routeName = '/candidate_favorites_screen';

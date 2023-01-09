@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
-import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobItemWidget extends StatefulWidget {
   final JobItem jobItem;

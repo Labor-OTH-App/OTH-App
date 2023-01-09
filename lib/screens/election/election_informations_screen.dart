@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 
 class ElectionInformationScreen extends StatefulWidget {
   static const routeName = '/election_information_screen';

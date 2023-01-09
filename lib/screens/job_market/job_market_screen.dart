@@ -1,21 +1,22 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/helpers/job_market/job_market_helper.dart';
-import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/widgets/job_market/job_item_widget.dart';
 import 'package:oth_app/widgets/job_market/job_market_search_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobMarketScreen extends StatefulWidget {
   static const routeName = '/job_market_screen';

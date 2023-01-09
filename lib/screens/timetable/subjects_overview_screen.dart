@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/timetable/subject_tile.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SubjectsOverviewScreen extends StatefulWidget {
   static const routeName = '/subjects-overview-screen';

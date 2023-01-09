@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/helpers/data_helper.dart';
-import 'package:provider/provider.dart';
-
+import 'package:oth_app/main.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
-import 'package:oth_app/main.dart';
+import 'package:provider/provider.dart';
 
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../widgets/languages_button.dart';
 
 class FirstConfigScreen extends StatefulWidget {

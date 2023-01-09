@@ -1,15 +1,16 @@
 import 'dart:async';
-import 'package:intl/intl.dart';
-import 'package:flutter/material.dart';
-import 'package:oth_app/widgets/loading_indicator.dart';
+
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
-import 'package:oth_app/models/pdf_data_screen_arguments.dart';
-import 'package:oth_app/screens/pdf_from_data_screen.dart';
-import 'package:oth_app/repositories/job_market_repository.dart';
-import 'package:oth_app/models/job_market/job_item_details.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:oth_app/models/job_market/job_item_details.dart';
+import 'package:oth_app/models/pdf_data_screen_arguments.dart';
+import 'package:oth_app/repositories/job_market_repository.dart';
+import 'package:oth_app/screens/pdf_from_data_screen.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 
 class JobItemDetailScreen extends StatefulWidget {
   static const routeName = '/job_item_detail_screen';

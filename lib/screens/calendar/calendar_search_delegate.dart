@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CalendarSearchDelegate extends SearchDelegate<String> {
   AppLocalizations _loc;

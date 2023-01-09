@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/widgets/canteen/canteen_selection.dart';
 import 'package:oth_app/widgets/canteen/date_selection.dart';
 import 'package:oth_app/widgets/canteen/food_list.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CanteenOverviewScreen extends StatefulWidget {
   static const routeName = '/canteen';

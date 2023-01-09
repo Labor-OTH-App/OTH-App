@@ -1,9 +1,9 @@
 library date_helper;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/calendar/event.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 
 enum Day { monday, tuesday, wednesday, thursday, friday, saturday, sunday }

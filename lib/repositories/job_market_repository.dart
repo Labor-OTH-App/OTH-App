@@ -1,5 +1,5 @@
-import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
+import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/models/job_market/job_location.dart';
 import 'package:oth_app/services/job_market_service.dart';
