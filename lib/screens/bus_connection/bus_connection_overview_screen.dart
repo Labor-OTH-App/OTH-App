@@ -78,10 +78,10 @@ class _BusConnectionOverviewScreenState
   }
 
   Widget _busConnectionTimetableList() => BlocConsumer(
-      bloc: BlocProvider.of<BusConnectionPlanBloc>(context),
-      listener: buildUiOnState,
-      builder: buildUiOnState,
-    );
+        bloc: BlocProvider.of<BusConnectionPlanBloc>(context),
+        listener: buildUiOnState,
+        builder: buildUiOnState,
+      );
 
   @override
   void didChangeDependencies() {
@@ -107,8 +107,8 @@ class _BusConnectionOverviewScreenState
   }
 
   Widget _getLoadingContent() => Center(
-      child: LoadingIndicator(context).get(),
-    );
+        child: LoadingIndicator(context).get(),
+      );
 
   Widget _buildLoadedContent(List<BusLine> busLine) {
     if (busLine.isNotEmpty) {
@@ -125,14 +125,14 @@ class _BusConnectionOverviewScreenState
   }
 
   Widget _getErrorContent() => Center(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          _loc.bus_connection_loading_error,
-          textAlign: TextAlign.center,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            _loc.bus_connection_loading_error,
+            textAlign: TextAlign.center,
+          ),
         ),
-      ),
-    );
+      );
 
   List<Widget> _buildBusLineListWidgets(List<BusLine> busLineItems) {
     var widgetList = <Widget>[];
@@ -140,48 +140,50 @@ class _BusConnectionOverviewScreenState
     return widgetList;
   }
 
-  Widget setupAlertDialogContainer(context, List<BusLineInfo> busLineInfo) => SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: FittedBox(
-            child: DataTable(
-          columnSpacing: 10,
-          horizontalMargin: 5,
-          columns: [
-            DataColumn(
-              label: Text(
-                _loc.bus_connection_station,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+  Widget setupAlertDialogContainer(
+          BuildContext context, List<BusLineInfo> busLineInfo) =>
+      SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: FittedBox(
+              child: DataTable(
+            columnSpacing: 10,
+            horizontalMargin: 5,
+            columns: [
+              DataColumn(
+                label: Text(
+                  _loc.bus_connection_station,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
-            ),
-            DataColumn(
-              label: Text(
-                _loc.bus_connection_arrival,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+              DataColumn(
+                label: Text(
+                  _loc.bus_connection_arrival,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
-            ),
-            DataColumn(
-              label: Text(
-                _loc.bus_connection_departure,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+              DataColumn(
+                label: Text(
+                  _loc.bus_connection_departure,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
-            ),
-          ],
-          rows: busLineInfo
-              .map(
-                (element) => DataRow(cells: [
-                  DataCell(
-                    Text(element.station),
-                  ),
-                  DataCell(
-                    Text(element.arrival, textAlign: TextAlign.right),
-                  ),
-                  DataCell(
-                    Text(element.departure, textAlign: TextAlign.right),
-                  ),
-                ]),
-              )
-              .toList(),
-        )));
+            ],
+            rows: busLineInfo
+                .map(
+                  (element) => DataRow(cells: [
+                    DataCell(
+                      Text(element.station),
+                    ),
+                    DataCell(
+                      Text(element.arrival, textAlign: TextAlign.right),
+                    ),
+                    DataCell(
+                      Text(element.departure, textAlign: TextAlign.right),
+                    ),
+                  ]),
+                )
+                .toList(),
+          )));
 
   Future<Widget> _buildPopupDialog(
       BuildContext context, BusLine busLine) async {

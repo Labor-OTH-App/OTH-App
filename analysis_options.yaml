@@ -62,7 +62,7 @@ linter:
     prefer_expression_function_bodies: true
     prefer_mixin: true
     public_member_api_docs: false
-    type_annotate_public_apis: false
+    type_annotate_public_apis: true
     use_setters_to_change_properties: false
     use_to_and_as_if_applicable: false
 

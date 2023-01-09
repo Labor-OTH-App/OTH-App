@@ -9,15 +9,16 @@ import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.d
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
-var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
-    'oth_app_channel_id', 'oth_app',
-    channelDescription: 'OTH-App lokale Benachrichtigungen bei Events',
-    importance: Importance.max,
-    priority: Priority.high,
-    ticker: 'ticker',
-    icon: 'notification_icon');
-var iOSPlatformChannelSpecifics = const IOSNotificationDetails();
-var platformChannelSpecifics = NotificationDetails(
+AndroidNotificationDetails androidPlatformChannelSpecifics =
+    const AndroidNotificationDetails('oth_app_channel_id', 'oth_app',
+        channelDescription: 'OTH-App lokale Benachrichtigungen bei Events',
+        importance: Importance.max,
+        priority: Priority.high,
+        ticker: 'ticker',
+        icon: 'notification_icon');
+IOSNotificationDetails iOSPlatformChannelSpecifics =
+    const IOSNotificationDetails();
+NotificationDetails platformChannelSpecifics = NotificationDetails(
     android: androidPlatformChannelSpecifics, iOS: iOSPlatformChannelSpecifics);
 
 Future<void> scheduleTimetableOccurrenceNotification(

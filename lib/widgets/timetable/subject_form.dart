@@ -26,7 +26,7 @@ class _SubjectFormState extends State<SubjectForm> {
   AppLocalizations _loc;
 
   // @formatter:off
-  static var defaultColors = [
+  static List<Color> defaultColors = [
     Colors.red,
     Colors.pink,
     Colors.purple,

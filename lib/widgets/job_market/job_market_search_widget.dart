@@ -97,86 +97,60 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   Widget _buildFilterWidget() => Stack(
-      children: <Widget>[
-        // Calendar
-        _buildFilter(),
-        // Calendar title
-        _buildFilterTitle(),
-      ],
-    );
+        children: <Widget>[
+          // Calendar
+          _buildFilter(),
+          // Calendar title
+          _buildFilterTitle(),
+        ],
+      );
 
   Widget _buildFilter() => AnimatedCrossFade(
-      crossFadeState:
-          _isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-      duration: const Duration(milliseconds: 300),
-      firstChild: Container(),
-      secondChild: Padding(
-        padding: const EdgeInsets.only(top: 10.0, left: 6.0, right: 6.0),
-        child: Card(
-          elevation: 4,
-          color: const Color.fromRGBO(196, 196, 196, 1),
-          child: Padding(
-            // large padding so it looks like it is placed underneath the title without cutting anything
-            padding: const EdgeInsets.only(top: 58.0),
-            child: Column(
-              children: <Widget>[
-                _buildJobSpecificFilterMask(),
-                _buildLocationSpecificFilterMask(),
-              ],
+        crossFadeState:
+            _isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+        duration: const Duration(milliseconds: 300),
+        firstChild: Container(),
+        secondChild: Padding(
+          padding: const EdgeInsets.only(top: 10.0, left: 6.0, right: 6.0),
+          child: Card(
+            elevation: 4,
+            color: const Color.fromRGBO(196, 196, 196, 1),
+            child: Padding(
+              // large padding so it looks like it is placed underneath the title without cutting anything
+              padding: const EdgeInsets.only(top: 58.0),
+              child: Column(
+                children: <Widget>[
+                  _buildJobSpecificFilterMask(),
+                  _buildLocationSpecificFilterMask(),
+                ],
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
 
   Widget _buildFilterTitle() => Padding(
-      padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0),
-      child: GestureDetector(
-        onTap: () {
-          setState(() {
-            if (_isExpanded == true) {
-              _isExpanded = false;
-            } else {
-              _isExpanded = true;
-            }
-          });
-        },
-        child: Container(
-          decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor,
-              borderRadius: const BorderRadius.all(Radius.circular(8.0))),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: <Widget>[
-              IconButton(
-                icon: const Icon(Icons.expand_more),
-                color: Colors.transparent,
-                onPressed: () {
-                  setState(() {
-                    if (_isExpanded == true) {
-                      _isExpanded = false;
-                    } else {
-                      _isExpanded = true;
-                    }
-                  });
-                },
-              ),
-              Expanded(
-                child: Text(
-                  _loc.job_market_search_search.toUpperCase(),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      fontSize: 20,
-                      color: Colors.white,
-                      fontWeight: FontWeight.normal),
-                ),
-              ),
-              IconButton(
-                  icon: Icon(
-                    _isExpanded ? Icons.expand_less : Icons.expand_more,
-                    size: dropdownIconSize,
-                  ),
-                  color: Colors.white,
+        padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0),
+        child: GestureDetector(
+          onTap: () {
+            setState(() {
+              if (_isExpanded == true) {
+                _isExpanded = false;
+              } else {
+                _isExpanded = true;
+              }
+            });
+          },
+          child: Container(
+            decoration: BoxDecoration(
+                color: Theme.of(context).primaryColor,
+                borderRadius: const BorderRadius.all(Radius.circular(8.0))),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                IconButton(
+                  icon: const Icon(Icons.expand_more),
+                  color: Colors.transparent,
                   onPressed: () {
                     setState(() {
                       if (_isExpanded == true) {
@@ -185,12 +159,38 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                         _isExpanded = true;
                       }
                     });
-                  }),
-            ],
+                  },
+                ),
+                Expanded(
+                  child: Text(
+                    _loc.job_market_search_search.toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        fontSize: 20,
+                        color: Colors.white,
+                        fontWeight: FontWeight.normal),
+                  ),
+                ),
+                IconButton(
+                    icon: Icon(
+                      _isExpanded ? Icons.expand_less : Icons.expand_more,
+                      size: dropdownIconSize,
+                    ),
+                    color: Colors.white,
+                    onPressed: () {
+                      setState(() {
+                        if (_isExpanded == true) {
+                          _isExpanded = false;
+                        } else {
+                          _isExpanded = true;
+                        }
+                      });
+                    }),
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
 
   Widget _buildJobSpecificFilterMask() {
     var config = Provider.of<Config>(context, listen: false);
@@ -251,73 +251,78 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   Widget _buildLocationSpecificFilterMask() => Padding(
-      padding: const EdgeInsets.only(top: 16.0, left: 8.0, right: 10.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          const Align(
-            alignment: Alignment.topCenter,
-            child: Padding(
-              padding: EdgeInsets.only(top: 10.0),
-              child: ImageIcon(
-                AssetImage('assets/icons/job_market/platzhalter-zuordnen.png'),
-                size: 28,
+        padding: const EdgeInsets.only(top: 16.0, left: 8.0, right: 10.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: EdgeInsets.only(top: 10.0),
+                child: ImageIcon(
+                  AssetImage(
+                      'assets/icons/job_market/platzhalter-zuordnen.png'),
+                  size: 28,
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Expanded(
-                      child: Padding(
-                          padding:
-                              const EdgeInsets.only(left: 10.0, bottom: 2.0),
-                          child: _countryField()),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
+            Expanded(
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.only(
-                              top: 12.0, bottom: 10.0, left: 10.0, right: 2.0),
-                          child: SizedBox(
-                            height: textFieldHeight,
-                            width: 115,
-                            child: TextButton(
-                              style: TextButton.styleFrom(
-                                  backgroundColor: Colors.black,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(8.0))),
-                              //color: Colors.black,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                      _loc.job_market_search_find.toUpperCase(),
-                                      style: const TextStyle(
-                                          fontSize: foodSizeFilter,
-                                          color: Colors.white)),
-                                  const Padding(
-                                    padding: EdgeInsets.only(left: 6.0),
-                                    child: ImageIcon(
-                                        AssetImage(
-                                          'assets/icons/job_market/lupe-suchen.png',
-                                        ),
-                                        color: Colors.white,
-                                        size: 17),
-                                  ),
-                                ],
-                              ),
-                              /*
+                            padding:
+                                const EdgeInsets.only(left: 10.0, bottom: 2.0),
+                            child: _countryField()),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: 12.0,
+                                bottom: 10.0,
+                                left: 10.0,
+                                right: 2.0),
+                            child: SizedBox(
+                              height: textFieldHeight,
+                              width: 115,
+                              child: TextButton(
+                                style: TextButton.styleFrom(
+                                    backgroundColor: Colors.black,
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(8.0))),
+                                //color: Colors.black,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                        _loc.job_market_search_find
+                                            .toUpperCase(),
+                                        style: const TextStyle(
+                                            fontSize: foodSizeFilter,
+                                            color: Colors.white)),
+                                    const Padding(
+                                      padding: EdgeInsets.only(left: 6.0),
+                                      child: ImageIcon(
+                                          AssetImage(
+                                            'assets/icons/job_market/lupe-suchen.png',
+                                          ),
+                                          color: Colors.white,
+                                          size: 17),
+                                    ),
+                                  ],
+                                ),
+                                /*
                               shape: OutlineInputBorder(
                                 borderSide: BorderSide(
                                     style: BorderStyle.none,
@@ -327,330 +332,334 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                               )
                               ,
                                */
-                              onPressed: () {
-                                _updateJobList();
-                              },
+                                onPressed: () {
+                                  _updateJobList();
+                                },
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    GestureDetector(
-                      onTap: () => _resetFilter(),
-                      child: Container(
-                        width: textFieldHeight,
-                        height: textFieldHeight,
-                        decoration: const BoxDecoration(
-                            color: Colors.black, shape: BoxShape.circle),
-                        child: const Icon(Icons.delete,
-                            size: 26, color: Colors.white),
+                      GestureDetector(
+                        onTap: () => _resetFilter(),
+                        child: Container(
+                          width: textFieldHeight,
+                          height: textFieldHeight,
+                          decoration: const BoxDecoration(
+                              color: Colors.black, shape: BoxShape.circle),
+                          child: const Icon(Icons.delete,
+                              size: 26, color: Colors.white),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-
-  Widget _textFieldWidget(String hintText, TextEditingController controller) => Container(
-      decoration: _getBoxDecoration(),
-      height: textFieldHeight,
-      child: Row(children: [
-        Expanded(
-          child: TextField(
-            controller: controller,
-            maxLines: 1,
-            style: const TextStyle(
-              fontSize: foodSizeFilter,
-              color: Colors.black,
-            ),
-            decoration: InputDecoration(
-              contentPadding:
-                  const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
-              filled: true,
-              fillColor: Colors.white,
-              hintText: hintText,
-              border: const OutlineInputBorder(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(8.0),
+                    ],
                   ),
-                  borderSide: BorderSide(
-                    width: 0,
-                    style: BorderStyle.none,
-                  )),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+
+  Widget _textFieldWidget(String hintText, TextEditingController controller) =>
+      Container(
+        decoration: _getBoxDecoration(),
+        height: textFieldHeight,
+        child: Row(children: [
+          Expanded(
+            child: TextField(
+              controller: controller,
+              maxLines: 1,
+              style: const TextStyle(
+                fontSize: foodSizeFilter,
+                color: Colors.black,
+              ),
+              decoration: InputDecoration(
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+                filled: true,
+                fillColor: Colors.white,
+                hintText: hintText,
+                border: const OutlineInputBorder(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(8.0),
+                    ),
+                    borderSide: BorderSide(
+                      width: 0,
+                      style: BorderStyle.none,
+                    )),
+              ),
             ),
           ),
-        ),
-        IconButton(
-            icon: Icon(
-              Icons.clear,
-              color: _jobTitleController.value == TextEditingValue.empty
-                  ? Colors.black54
-                  : Colors.black,
-              size: 28,
-            ),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.only(left: 4.0),
-            onPressed: () {
-              setState(() {
-                _jobTitleController.clear();
-              });
-              selectedFilter.jobTitle = '';
-            }),
-      ]),
-    );
+          IconButton(
+              icon: Icon(
+                Icons.clear,
+                color: _jobTitleController.value == TextEditingValue.empty
+                    ? Colors.black54
+                    : Colors.black,
+                size: 28,
+              ),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.only(left: 4.0),
+              onPressed: () {
+                setState(() {
+                  _jobTitleController.clear();
+                });
+                selectedFilter.jobTitle = '';
+              }),
+        ]),
+      );
 
   Widget _countryField() => GestureDetector(
+        onTap: () {
+          _showCountrySingleChoiceAlertDialog(context);
+        },
+        child: Container(
+          height: textFieldHeight,
+          decoration: _getBoxDecoration(),
+          child: Row(
+            children: [
+              Expanded(
+                child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: selectedFilter.country == null ||
+                            selectedFilter.country.isEmpty
+                        ? Text(
+                            _loc.job_market_search_country,
+                            style: const TextStyle(
+                              color: Colors.black54,
+                              fontSize: foodSizeFilter,
+                            ),
+                            textAlign: TextAlign.left,
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        : Text(
+                            selectedFilter.country,
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: foodSizeFilter,
+                            ),
+                            textAlign: TextAlign.left,
+                            overflow: TextOverflow.ellipsis,
+                          )),
+              ),
+              const Icon(Icons.keyboard_arrow_down,
+                  size: dropdownIconSize, color: Colors.black),
+              selectedFilter.country == null || selectedFilter.country.isEmpty
+                  ? const Padding(
+                      padding: EdgeInsets.only(left: 8.0),
+                    )
+                  : IconButton(
+                      icon: const Icon(
+                        Icons.clear,
+                        color: Colors.black,
+                        size: 28,
+                      ),
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.only(left: 4.0),
+                      onPressed: () {
+                        setState(() {
+                          selectedFilter.country = '';
+                          _filterCountryController.text = '';
+                        });
+                      })
+            ],
+          ),
+        ),
+      );
+
+  Widget _facultyDropDownButton() => Container(
+        height: textFieldHeight,
+        decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(8))),
+        child: Row(children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 8.0),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<Faculty>(
+                  underline: null,
+                  value: selectedFilter.faculty,
+                  onChanged: (Faculty value) {
+                    setState(() {
+                      selectedFilter.faculty = value;
+                    });
+                  },
+                  hint: Text(
+                    _loc.job_market_search_faculty,
+                    style: const TextStyle(
+                      fontSize: foodSizeFilter,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  icon: const Icon(
+                    Icons.expand_more,
+                    color: Colors.black,
+                  ),
+                  iconSize: dropdownIconSize,
+                  isExpanded: true,
+                  items: jobFilterOptions.faculties
+                      .map((Faculty item) => DropdownMenuItem<Faculty>(
+                            value: item,
+                            child: Text(
+                              item.name,
+                              style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: foodSizeFilter),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
+                      .toList(),
+                ),
+              ),
+            ),
+          ),
+          selectedFilter.faculty != null
+              ? IconButton(
+                  icon: const Icon(
+                    Icons.clear,
+                    color: Colors.black,
+                    size: 28,
+                  ),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.only(left: 4.0),
+                  onPressed: () {
+                    setState(() {
+                      selectedFilter.faculty = null;
+                    });
+                  })
+              : const Padding(
+                  padding: EdgeInsets.only(left: 8.0),
+                ),
+        ]),
+      );
+
+  Widget _industryDropDownButtonMulti() => GestureDetector(
       onTap: () {
-        _showCountrySingleChoiceAlertDialog(context);
+        _showMultiSelect(context, jobFilterOptions.industries,
+            _loc.job_market_search_branch);
       },
       child: Container(
-        height: textFieldHeight,
-        decoration: _getBoxDecoration(),
-        child: Row(
-          children: [
-            Expanded(
-              child: Padding(
+          height: textFieldHeight,
+          decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.all(Radius.circular(8))),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Expanded(
+                child: Padding(
                   padding: const EdgeInsets.only(left: 8.0),
-                  child: selectedFilter.country == null ||
-                          selectedFilter.country.isEmpty
+                  child: selectedFilter.industries.isNotEmpty
                       ? Text(
-                          _loc.job_market_search_country,
+                          selectedFilter.industries.length > 1
+                              ? '${selectedFilter.industries.sublist(0, 2).map((industry) => industry.identifier).join(', ')}...'
+                              : selectedFilter.industries[0].identifier,
+                          textAlign: TextAlign.left,
+                          style: const TextStyle(
+                              fontSize: foodSizeFilter, color: Colors.black),
+                          overflow: TextOverflow.ellipsis,
+                        )
+                      : Text(
+                          _loc.job_market_search_branch,
                           style: const TextStyle(
                             color: Colors.black54,
                             fontSize: foodSizeFilter,
                           ),
                           textAlign: TextAlign.left,
                           overflow: TextOverflow.ellipsis,
+                        ),
+                ),
+              ),
+              const Icon(Icons.keyboard_arrow_down,
+                  size: dropdownIconSize, color: Colors.black),
+              selectedFilter.industries.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(
+                        Icons.clear,
+                        color: Colors.black,
+                        size: 28,
+                      ),
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.only(left: 4.0),
+                      onPressed: () {
+                        setState(() {
+                          selectedFilter.industries.clear();
+                        });
+                      })
+                  : const Padding(
+                      padding: EdgeInsets.only(left: 8.0),
+                    ),
+            ],
+          )));
+
+  Widget _jobTypeDropDownButtonMulti() => GestureDetector(
+      onTap: () {
+        _showMultiSelectJobTypes(
+          context,
+          jobFilterOptions.jobTypes,
+          _loc.job_market_search_type_of_employment,
+        );
+      },
+      child: Container(
+          height: textFieldHeight,
+          decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.all(Radius.circular(8))),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: selectedFilter.jobTypes.isNotEmpty
+                      ? Text(
+                          selectedFilter.jobTypes.length > 1
+                              ? '${selectedFilter.jobTypes.sublist(0, 2).map((jobType) => jobType.identifier).join(', ')}...'
+                              : selectedFilter.jobTypes[0].identifier,
+                          textAlign: TextAlign.left,
+                          style: const TextStyle(
+                            fontSize: foodSizeFilter,
+                            color: Colors.black,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         )
                       : Text(
-                          selectedFilter.country,
+                          _loc.job_market_search_type_of_employment,
                           style: const TextStyle(
-                            color: Colors.black,
+                            color: Colors.black54,
                             fontSize: foodSizeFilter,
                           ),
                           textAlign: TextAlign.left,
                           overflow: TextOverflow.ellipsis,
-                        )),
-            ),
-            const Icon(Icons.keyboard_arrow_down,
-                size: dropdownIconSize, color: Colors.black),
-            selectedFilter.country == null || selectedFilter.country.isEmpty
-                ? const Padding(
-                    padding: EdgeInsets.only(left: 8.0),
-                  )
-                : IconButton(
-                    icon: const Icon(
-                      Icons.clear,
-                      color: Colors.black,
-                      size: 28,
-                    ),
-                    alignment: Alignment.center,
-                    padding: const EdgeInsets.only(left: 4.0),
-                    onPressed: () {
-                      setState(() {
-                        selectedFilter.country = '';
-                        _filterCountryController.text = '';
-                      });
-                    })
-          ],
-        ),
-      ),
-    );
-
-  Widget _facultyDropDownButton() => Container(
-      height: textFieldHeight,
-      decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.all(Radius.circular(8))),
-      child: Row(children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(left: 8.0),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<Faculty>(
-                underline: null,
-                value: selectedFilter.faculty,
-                onChanged: (Faculty value) {
-                  setState(() {
-                    selectedFilter.faculty = value;
-                  });
-                },
-                hint: Text(
-                  _loc.job_market_search_faculty,
-                  style: const TextStyle(
-                    fontSize: foodSizeFilter,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-                icon: const Icon(
-                  Icons.expand_more,
-                  color: Colors.black,
-                ),
-                iconSize: dropdownIconSize,
-                isExpanded: true,
-                items: jobFilterOptions.faculties.map((Faculty item) => DropdownMenuItem<Faculty>(
-                    value: item,
-                    child: Text(
-                      item.name,
-                      style: const TextStyle(
-                          color: Colors.black, fontSize: foodSizeFilter),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  )).toList(),
-              ),
-            ),
-          ),
-        ),
-        selectedFilter.faculty != null
-            ? IconButton(
-                icon: const Icon(
-                  Icons.clear,
-                  color: Colors.black,
-                  size: 28,
-                ),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.only(left: 4.0),
-                onPressed: () {
-                  setState(() {
-                    selectedFilter.faculty = null;
-                  });
-                })
-            : const Padding(
-                padding: EdgeInsets.only(left: 8.0),
-              ),
-      ]),
-    );
-
-  Widget _industryDropDownButtonMulti() => GestureDetector(
-        onTap: () {
-          _showMultiSelect(context, jobFilterOptions.industries,
-              _loc.job_market_search_branch);
-        },
-        child: Container(
-            height: textFieldHeight,
-            decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(8))),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
-                    child: selectedFilter.industries.isNotEmpty
-                        ? Text(
-                            selectedFilter.industries.length > 1
-                                ? '${selectedFilter.industries.sublist(0, 2).map((industry) => industry.identifier).join(', ')}...'
-                                : selectedFilter.industries[0].identifier,
-                            textAlign: TextAlign.left,
-                            style: const TextStyle(
-                                fontSize: foodSizeFilter, color: Colors.black),
-                            overflow: TextOverflow.ellipsis,
-                          )
-                        : Text(
-                            _loc.job_market_search_branch,
-                            style: const TextStyle(
-                              color: Colors.black54,
-                              fontSize: foodSizeFilter,
-                            ),
-                            textAlign: TextAlign.left,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                  ),
-                ),
-                const Icon(Icons.keyboard_arrow_down,
-                    size: dropdownIconSize, color: Colors.black),
-                selectedFilter.industries.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(
-                          Icons.clear,
-                          color: Colors.black,
-                          size: 28,
                         ),
-                        alignment: Alignment.center,
-                        padding: const EdgeInsets.only(left: 4.0),
-                        onPressed: () {
-                          setState(() {
-                            selectedFilter.industries.clear();
-                          });
-                        })
-                    : const Padding(
-                        padding: EdgeInsets.only(left: 8.0),
-                      ),
-              ],
-            )));
-
-  Widget _jobTypeDropDownButtonMulti() => GestureDetector(
-        onTap: () {
-          _showMultiSelectJobTypes(
-            context,
-            jobFilterOptions.jobTypes,
-            _loc.job_market_search_type_of_employment,
-          );
-        },
-        child: Container(
-            height: textFieldHeight,
-            decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(8))),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
-                    child: selectedFilter.jobTypes.isNotEmpty
-                        ? Text(
-                            selectedFilter.jobTypes.length > 1
-                                ? '${selectedFilter.jobTypes.sublist(0, 2).map((jobType) => jobType.identifier).join(', ')}...'
-                                : selectedFilter.jobTypes[0].identifier,
-                            textAlign: TextAlign.left,
-                            style: const TextStyle(
-                              fontSize: foodSizeFilter,
-                              color: Colors.black,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          )
-                        : Text(
-                            _loc.job_market_search_type_of_employment,
-                            style: const TextStyle(
-                              color: Colors.black54,
-                              fontSize: foodSizeFilter,
-                            ),
-                            textAlign: TextAlign.left,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                  ),
                 ),
-                const Icon(Icons.keyboard_arrow_down,
-                    size: dropdownIconSize, color: Colors.black),
-                selectedFilter.jobTypes.isNotEmpty
-                    ? IconButton(
-                        icon: Icon(
-                          Icons.clear,
-                          color: selectedFilter.jobTypes.isEmpty
-                              ? Colors.black54
-                              : Colors.black,
-                          size: 28,
-                        ),
-                        alignment: Alignment.center,
-                        padding: const EdgeInsets.only(left: 4.0),
-                        onPressed: () {
-                          setState(() {
-                            selectedFilter.jobTypes.clear();
-                          });
-                        })
-                    : const Padding(
-                        padding: EdgeInsets.only(left: 8.0),
+              ),
+              const Icon(Icons.keyboard_arrow_down,
+                  size: dropdownIconSize, color: Colors.black),
+              selectedFilter.jobTypes.isNotEmpty
+                  ? IconButton(
+                      icon: Icon(
+                        Icons.clear,
+                        color: selectedFilter.jobTypes.isEmpty
+                            ? Colors.black54
+                            : Colors.black,
+                        size: 28,
                       ),
-              ],
-            )));
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.only(left: 4.0),
+                      onPressed: () {
+                        setState(() {
+                          selectedFilter.jobTypes.clear();
+                        });
+                      })
+                  : const Padding(
+                      padding: EdgeInsets.only(left: 8.0),
+                    ),
+            ],
+          )));
 
   _resetFilter() {
     setState(() {
@@ -671,7 +680,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     BlocProvider.of<JobMarketBloc>(context).add(const UpdateJobMarket());
   }
 
-  setSelectedFilterToSavedFilter(
+  void setSelectedFilterToSavedFilter(
       JobFilter savedFilter, JobFilterOptions filterOptions) {
     // set JobTitle
     _jobTitleController.text = savedFilter.jobTitle;
@@ -717,8 +726,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   BoxDecoration _getBoxDecoration() => const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(8.0)));
+      color: Colors.white,
+      borderRadius: BorderRadius.all(Radius.circular(8.0)));
 
   void _showMultiSelect(BuildContext context,
       List<JobIndustry> multiSelectItems, String title) async {
@@ -729,12 +738,12 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     final selectedValues = await showDialog<Set<int>>(
       context: context,
       builder: (BuildContext context) => MultiSelectDialog(
-          items: items,
-          initialSelectedValues: jobIndustryListToKeyList(
-                  selectedFilter.industries, jobFilterOptions.industries)
-              .toSet(),
-          title: title,
-        ),
+        items: items,
+        initialSelectedValues: jobIndustryListToKeyList(
+                selectedFilter.industries, jobFilterOptions.industries)
+            .toSet(),
+        title: title,
+      ),
     );
 
     if (selectedValues == null) {
@@ -783,12 +792,12 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     final selectedValues = await showDialog<Set<int>>(
       context: context,
       builder: (BuildContext context) => MultiSelectDialog(
-          items: items,
-          initialSelectedValues: jobTypeListToKeyList(
-                  selectedFilter.jobTypes, jobFilterOptions.jobTypes)
-              .toSet(),
-          title: title,
-        ),
+        items: items,
+        initialSelectedValues: jobTypeListToKeyList(
+                selectedFilter.jobTypes, jobFilterOptions.jobTypes)
+            .toSet(),
+        title: title,
+      ),
     );
 
     if (selectedValues == null) {
@@ -858,104 +867,109 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     showDialog(
         context: context,
-        builder: (BuildContext context) => StatefulBuilder(builder: (context, setState) => AlertDialog(
-              title: Column(
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      _loc.job_market_search_choose_country,
-                      textAlign: TextAlign.left,
-                      style: const TextStyle(
-                          fontSize: 18,
-                          color: Colors.black,
-                          fontWeight: FontWeight.normal),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10.0),
-                    child: SizedBox(
-                      height: 50,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              controller: _filterCountryController,
-                              onChanged: (value) {
-                                setState(() {
-                                  filteredCountries =
-                                      _filterSearchResults(value);
-                                });
-                              },
-                              decoration: InputDecoration(
-                                labelText: _loc.job_market_search_alert_input,
-                                border: const OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(8.0)),
+        builder: (BuildContext context) => StatefulBuilder(
+            builder: (context, setState) => AlertDialog(
+                  title: Column(
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          _loc.job_market_search_choose_country,
+                          textAlign: TextAlign.left,
+                          style: const TextStyle(
+                              fontSize: 18,
+                              color: Colors.black,
+                              fontWeight: FontWeight.normal),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10.0),
+                        child: SizedBox(
+                          height: 50,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: TextField(
+                                  controller: _filterCountryController,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      filteredCountries =
+                                          _filterSearchResults(value);
+                                    });
+                                  },
+                                  decoration: InputDecoration(
+                                    labelText:
+                                        _loc.job_market_search_alert_input,
+                                    border: const OutlineInputBorder(
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(8.0)),
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
+                              _filterCountryController.text.isNotEmpty
+                                  ? IconButton(
+                                      icon: const Icon(
+                                        Icons.clear,
+                                        color: Colors.black,
+                                        size: 24,
+                                      ),
+                                      alignment: Alignment.center,
+                                      padding: const EdgeInsets.only(left: 4.0),
+                                      onPressed: () {
+                                        setState(() {
+                                          _filterCountryController.text = '';
+                                          filteredCountries =
+                                              _filterSearchResults(
+                                                  _filterCountryController
+                                                      .text);
+                                        });
+                                      })
+                                  : Container()
+                            ],
                           ),
-                          _filterCountryController.text.isNotEmpty
-                              ? IconButton(
-                                  icon: const Icon(
-                                    Icons.clear,
-                                    color: Colors.black,
-                                    size: 24,
-                                  ),
-                                  alignment: Alignment.center,
-                                  padding: const EdgeInsets.only(left: 4.0),
-                                  onPressed: () {
-                                    setState(() {
-                                      _filterCountryController.text = '';
-                                      filteredCountries = _filterSearchResults(
-                                          _filterCountryController.text);
-                                    });
-                                  })
-                              : Container()
-                        ],
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
-              actions: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
-                  child: TextButton(
-                    child: Text(
-                      _loc.job_market_search_alert_cancel,
-                      textAlign: TextAlign.left,
-                    ),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                )
-              ],
-              content: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: ListView.builder(
-                  itemExtent: 50,
-                  shrinkWrap: false,
-                  itemCount:
-                      filteredCountries == null ? 0 : filteredCountries.length,
-                  itemBuilder: (BuildContext context, int index) => Ink(
-                      child: InkWell(
-                        onTap: () {
-                          setState(() {
-                            _setSelectedCountry(filteredCountries[index]);
-                            Navigator.pop(context);
-                          });
+                  actions: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: TextButton(
+                        child: Text(
+                          _loc.job_market_search_alert_cancel,
+                          textAlign: TextAlign.left,
+                        ),
+                        onPressed: () {
+                          Navigator.of(context).pop();
                         },
-                        child: ListTile(
-                          title: Text(filteredCountries[index]),
+                      ),
+                    )
+                  ],
+                  content: SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: ListView.builder(
+                      itemExtent: 50,
+                      shrinkWrap: false,
+                      itemCount: filteredCountries == null
+                          ? 0
+                          : filteredCountries.length,
+                      itemBuilder: (BuildContext context, int index) => Ink(
+                        child: InkWell(
+                          onTap: () {
+                            setState(() {
+                              _setSelectedCountry(filteredCountries[index]);
+                              Navigator.pop(context);
+                            });
+                          },
+                          child: ListTile(
+                            title: Text(filteredCountries[index]),
+                          ),
                         ),
                       ),
                     ),
-                ),
-              ),
-            )));
+                  ),
+                )));
   }
 
   void _setSelectedCountry(String country) {

@@ -27,7 +27,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   }
 
   @override
-  initState() {
+  void initState() {
     super.initState();
     _retrieveCalendars();
   }
@@ -43,18 +43,19 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
         width: MediaQuery.of(context).size.height * 0.5,
         child: ListView.builder(
           itemCount: _calendars?.length ?? 0,
-          itemBuilder: (BuildContext context, int index) => RadioListTile<Calendar>(
-              title: Text(_calendars[index].name),
-              activeColor: Color(_calendars[index].color),
-              value: _calendars[index],
-              groupValue: _selectedCalendar,
-              onChanged: (newSelectedCalendar) {
-                setState(() {
-                  _selectedCalendar = newSelectedCalendar;
-                });
-              },
-              controlAffinity: ListTileControlAffinity.trailing,
-            ),
+          itemBuilder: (BuildContext context, int index) =>
+              RadioListTile<Calendar>(
+            title: Text(_calendars[index].name),
+            activeColor: Color(_calendars[index].color),
+            value: _calendars[index],
+            groupValue: _selectedCalendar,
+            onChanged: (newSelectedCalendar) {
+              setState(() {
+                _selectedCalendar = newSelectedCalendar;
+              });
+            },
+            controlAffinity: ListTileControlAffinity.trailing,
+          ),
         ),
       ),
       actions: <Widget>[
@@ -133,15 +134,15 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
     showDialog(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-          title: Text(text),
-          actions: <Widget>[
-            TextButton(
-                child: Text(_loc.timetable_dialogs_export_subject_okay),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                }),
-          ],
-        ),
+        title: Text(text),
+        actions: <Widget>[
+          TextButton(
+              child: Text(_loc.timetable_dialogs_export_subject_okay),
+              onPressed: () {
+                Navigator.of(context).pop();
+              }),
+        ],
+      ),
     );
   }
 }

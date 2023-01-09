@@ -9,7 +9,7 @@ class Plan {
     url = data['plan'];
   }
 
-  toMap() => {
+  Object toMap() => {
         'floor': floor,
         'plan': url,
       };
