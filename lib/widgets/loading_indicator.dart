@@ -14,14 +14,12 @@ class LoadingIndicator {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (c) {
-        return WillPopScope(
+      builder: (c) => WillPopScope(
           onWillPop: _setHasPopped,
           child: Center(
             child: get(),
           ),
-        );
-      },
+        ),
     );
   }
 

@@ -36,7 +36,5 @@ class JobItem {
         'isFavorite': isFavorite ?? false,
       };
 
-  String decode(String input) {
-    return input.replaceAll(RegExp(r'[^\x20-\x7E-ÄÖÜäöü]'), '');
-  }
+  String decode(String input) => input.replaceAll(RegExp(r'[^\x20-\x7E-ÄÖÜäöü]'), '');
 }

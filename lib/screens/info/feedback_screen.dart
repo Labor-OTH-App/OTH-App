@@ -113,50 +113,48 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                     )))));
   }
 
-  Widget _categoryDropDownButton() {
-    return Container(
-        //height: 48,
-        width: queryData.size.width,
-        decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.all(Radius.circular(8))),
-        child: Column(children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-            child: DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-              value: _selectedCat,
-              hint: Text(
-                _loc.feedback_dropdown_area,
-                style: TextStyle(
-                  fontSize: 15.0,
-                  color: _catMissing ? Colors.red : Colors.grey,
-                ),
-                overflow: TextOverflow.ellipsis,
+  Widget _categoryDropDownButton() => Container(
+      //height: 48,
+      width: queryData.size.width,
+      decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.all(Radius.circular(8))),
+      child: Column(children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+          child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+            value: _selectedCat,
+            hint: Text(
+              _loc.feedback_dropdown_area,
+              style: TextStyle(
+                fontSize: 15.0,
+                color: _catMissing ? Colors.red : Colors.grey,
               ),
-              onChanged: (String newCat) {
-                setState(() => _selectedCat = newCat);
-              },
-              items: categoryTypes.map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(value,
-                      style: const TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.bold)),
-                );
-              }).toList(),
-            )),
-          ),
-          Padding(
-            padding:
-                const EdgeInsets.only(left: 8.0, right: 8.0, top: 8, bottom: 8),
-            child: Text(
-                //_selectedCat.toString(),
-                giveTextback(_selectedCat),
-                style: const TextStyle(fontSize: 12)),
-          )
-        ]));
-  }
+              overflow: TextOverflow.ellipsis,
+            ),
+            onChanged: (String newCat) {
+              setState(() => _selectedCat = newCat);
+            },
+            items: categoryTypes
+                .map((String value) => DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(value,
+                          style: const TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.bold)),
+                    ))
+                .toList(),
+          )),
+        ),
+        Padding(
+          padding:
+              const EdgeInsets.only(left: 8.0, right: 8.0, top: 8, bottom: 8),
+          child: Text(
+              //_selectedCat.toString(),
+              giveTextback(_selectedCat),
+              style: const TextStyle(fontSize: 12)),
+        )
+      ]));
 
   String giveTextback(String selectedCat) {
     if (selectedCat == 'Bug') {
@@ -170,92 +168,87 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return 'Tipp';
   }
 
-  Widget _textFieldWidget(String hintText, TextEditingController controller) {
-    return SizedBox(
-      height: 48,
-      child: TextField(
-        controller: controller,
-        maxLines: 1,
-        style: const TextStyle(
-          fontSize: 15.0,
-          color: Colors.black,
+  Widget _textFieldWidget(String hintText, TextEditingController controller) =>
+      SizedBox(
+        height: 48,
+        child: TextField(
+          controller: controller,
+          maxLines: 1,
+          style: const TextStyle(
+            fontSize: 15.0,
+            color: Colors.black,
+          ),
+          decoration: InputDecoration(
+            contentPadding:
+                const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+            filled: true,
+            fillColor: Colors.white,
+            hintText: hintText,
+            hintStyle: const TextStyle(color: Colors.grey),
+            border: const OutlineInputBorder(
+                borderRadius: BorderRadius.all(
+                  Radius.circular(8.0),
+                ),
+                borderSide: BorderSide(
+                  width: 0,
+                  style: BorderStyle.none,
+                )),
+          ),
         ),
-        decoration: InputDecoration(
-          contentPadding:
-              const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
-          filled: true,
-          fillColor: Colors.white,
-          hintText: hintText,
-          hintStyle: const TextStyle(color: Colors.grey),
-          border: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(8.0),
-              ),
-              borderSide: BorderSide(
-                width: 0,
-                style: BorderStyle.none,
-              )),
-        ),
-      ),
-    );
-  }
+      );
 
   Widget _largeTextFieldWidget(
-      String hintText, TextEditingController controller) {
-    return SizedBox(
-      height: 150,
-      child: TextField(
-        controller: controller,
-        maxLines: 8,
-        maxLength: 1024,
-        style: const TextStyle(
-          fontSize: 15.0,
-          color: Colors.black,
+          String hintText, TextEditingController controller) =>
+      SizedBox(
+        height: 150,
+        child: TextField(
+          controller: controller,
+          maxLines: 8,
+          maxLength: 1024,
+          style: const TextStyle(
+            fontSize: 15.0,
+            color: Colors.black,
+          ),
+          decoration: InputDecoration(
+            contentPadding:
+                const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
+            filled: true,
+            fillColor: Colors.white,
+            hintText: hintText,
+            hintStyle: TextStyle(color: _msgEmpty ? Colors.red : Colors.grey),
+            border: const OutlineInputBorder(
+                borderRadius: BorderRadius.all(
+                  Radius.circular(8.0),
+                ),
+                borderSide: BorderSide(
+                  width: 0,
+                  style: BorderStyle.none,
+                )),
+          ),
         ),
-        decoration: InputDecoration(
-          contentPadding:
-              const EdgeInsets.symmetric(vertical: 2.0, horizontal: 6.0),
-          filled: true,
-          fillColor: Colors.white,
-          hintText: hintText,
-          hintStyle: TextStyle(color: _msgEmpty ? Colors.red : Colors.grey),
-          border: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(8.0),
-              ),
-              borderSide: BorderSide(
-                width: 0,
-                style: BorderStyle.none,
-              )),
-        ),
-      ),
-    );
-  }
+      );
 
-  Widget _buildImageUploadButton({@required Function onTap}) {
-    return GestureDetector(
-      onTap: () => onTap(),
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration:
-            const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
-        child: const Icon(Icons.upload_file, size: 40, color: Colors.white),
-      ),
-    );
-  }
-
-  Widget _buildSelectedImageButton(
-      {@required ImageProvider img, @required int iImg}) {
-    return GestureDetector(
-      onLongPress: () => [_showImageDeleteDialog(context, iImg)],
-      onTap: () => [_showImage(context, img, iImg)],
-      child: SizedBox(
+  Widget _buildImageUploadButton({@required Function onTap}) => GestureDetector(
+        onTap: () => onTap(),
+        child: Container(
           width: 48,
           height: 48,
-          child: CircleAvatar(radius: 48, backgroundImage: img)),
-    );
-  }
+          decoration:
+              const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+          child: const Icon(Icons.upload_file, size: 40, color: Colors.white),
+        ),
+      );
+
+  Widget _buildSelectedImageButton(
+          {@required ImageProvider img, @required int iImg}) =>
+      GestureDetector(
+        onLongPress: () => [_showImageDeleteDialog(context, iImg)],
+        onTap: () => [_showImage(context, img, iImg)],
+        child: SizedBox(
+            width: 48,
+            height: 48,
+            child: CircleAvatar(radius: 48, backgroundImage: img)),
+      );
 
   void _showImage(BuildContext context, ImageProvider imageProvider, int iImg) {
     showDialog<bool>(
@@ -290,14 +283,14 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         });
   }
 
-  Widget _buildSendButton({@required String text, @required Function onTap}) {
-    //return GestureDetector(
-    return FloatingActionButton.extended(
-      //onTap: () => onTap(),
-      onPressed: onTap,
-      label: Text(text),
-      icon: const Icon(Icons.forward_to_inbox),
-      backgroundColor: Colors.black,
+  Widget _buildSendButton({@required String text, @required Function onTap}) =>
+      //return GestureDetector(
+      FloatingActionButton.extended(
+        //onTap: () => onTap(),
+        onPressed: onTap,
+        label: Text(text),
+        icon: const Icon(Icons.forward_to_inbox),
+        backgroundColor: Colors.black,
 /*      child: Container(
         //width: queryData.size.width * 0.21,
         width: 20,
@@ -312,8 +305,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               maxLines: 1),
         ),
       ),*/
-    );
-  }
+      );
 
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
@@ -330,23 +322,21 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   void _showImageMaximumDialog(BuildContext context) {
     showDialog<bool>(
         context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            title: Text(_loc.feedback_dialog_show_image_maximum_title),
-            //content: Text(message),
-            actions: <Widget>[
-              TextButton(
-                child: Text(
-                  'Ok',
-                  style: TextStyle(color: Theme.of(context).primaryColor),
+        builder: (BuildContext context) => AlertDialog(
+              title: Text(_loc.feedback_dialog_show_image_maximum_title),
+              //content: Text(message),
+              actions: <Widget>[
+                TextButton(
+                  child: Text(
+                    'Ok',
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context, rootNavigator: true).pop();
+                  },
                 ),
-                onPressed: () {
-                  Navigator.of(context, rootNavigator: true).pop();
-                },
-              ),
-            ],
-          );
-        });
+              ],
+            ));
   }
 
   void _showImageDeleteDialog(BuildContext context, int iImg) {
@@ -403,25 +393,23 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   void _showSendingResponseDialog(BuildContext context, String text) {
     showDialog<bool>(
         context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            title: Text(text),
-            //content: Text(message),
-            actions: <Widget>[
-              TextButton(
-                child: Text(
-                  _loc.feedback_dialog_sending_response_ok,
-                  style: TextStyle(color: Theme.of(context).primaryColor),
+        builder: (BuildContext context) => AlertDialog(
+              title: Text(text),
+              //content: Text(message),
+              actions: <Widget>[
+                TextButton(
+                  child: Text(
+                    _loc.feedback_dialog_sending_response_ok,
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  ),
+                  onPressed: () {
+                    FocusManager.instance.primaryFocus
+                        ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  },
                 ),
-                onPressed: () {
-                  FocusManager.instance.primaryFocus
-                      ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
-                  Navigator.of(context).popUntil((route) => route.isFirst);
-                },
-              ),
-            ],
-          );
-        });
+              ],
+            ));
   }
 
   void _sendFeedback() async {

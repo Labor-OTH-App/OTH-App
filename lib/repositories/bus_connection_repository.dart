@@ -24,9 +24,7 @@ class BusConnectionRepository {
       ];
 
   Future<List<BusLine>> fetchBusLinePlan(
-      BusStartLocation busStartLocation) async {
-    return _busConnectionService.fetchBusLinePlan(busStartLocation);
-  }
+      BusStartLocation busStartLocation) async => _busConnectionService.fetchBusLinePlan(busStartLocation);
 
   Future<void> storeSelectedBusStartLocation(
       BusStartLocation busStartLocation) async {

@@ -94,8 +94,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     );
   }
 
-  Widget _multiSelectRoomType() {
-    return GestureDetector(
+  Widget _multiSelectRoomType() => GestureDetector(
         onTap: () {
           _showMultiSelectRoomType(
             context,
@@ -140,10 +139,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 ),
               ],
             )));
-  }
 
-  Widget _multiSelectEquipment() {
-    return GestureDetector(
+  Widget _multiSelectEquipment() => GestureDetector(
         onTap: () {
           _showMultiSelectEq(
             context,
@@ -188,7 +185,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 ),
               ],
             )));
-  }
 
   Future<void> _showMultiSelectEq(BuildContext context,
       List<Equipment> multiSelectItems, String title) async {
@@ -199,13 +195,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
-      builder: (BuildContext context) {
-        return MultiSelectDialog(
+      builder: (BuildContext context) => MultiSelectDialog(
           items: items,
           initialSelectedValues: multiSelectedEqKey,
           title: title,
-        );
-      },
+        ),
     );
 
     if (selectedValues == null) {
@@ -233,13 +227,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
-      builder: (BuildContext context) {
-        return MultiSelectDialog(
+      builder: (BuildContext context) => MultiSelectDialog(
           items: items,
           initialSelectedValues: multiSelectedRoomTypeKey,
           title: title,
-        );
-      },
+        ),
     );
 
     if (selectedValues == null) {
@@ -292,8 +284,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     return selectedMultiList;
   }
 
-  Widget _datePickerButton() {
-    return GestureDetector(
+  Widget _datePickerButton() => GestureDetector(
         onTap: () => _selectDate(context),
         child: Container(
             width: queryData.size.width * 0.41,
@@ -326,10 +317,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                 ),
               ],
             )));
-  }
 
-  Widget _timePicker() {
-    return SizedBox(
+  Widget _timePicker() => SizedBox(
       width: queryData.size.width * 0.415,
       height: fieldHeightFilter,
       child: Row(
@@ -383,11 +372,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         ],
       ),
     );
-  }
 
   Widget _buildFilterButton(
-      {@required String text, @required Icon icon, @required Function onTap}) {
-    return GestureDetector(
+      {@required String text, @required Icon icon, @required Function onTap}) => GestureDetector(
       onTap: () => onTap(),
       child: Container(
         width: queryData.size.width * 0.30,
@@ -412,10 +399,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         ),
       ),
     );
-  }
 
-  Widget _deleteButton() {
-    return GestureDetector(
+  Widget _deleteButton() => GestureDetector(
       onTap: () => _resetFilter(),
       child: Container(
         width: fieldHeightFilter,
@@ -430,7 +415,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         ),
       ),
     );
-  }
 
   Future<void> _selectDate(BuildContext context) async {
     final DateTime date = await showDatePicker(
@@ -443,12 +427,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       lastDate: DateTime.now().add(const Duration(days: 6)),
       selectableDayPredicate: (date) => date.weekday == 7 ? false : true,
       locale: const Locale('de', 'DE'),
-      builder: (context, child) {
-        return Theme(
+      builder: (context, child) => Theme(
           data: ThemeData.dark(), // This will change to light theme.
           child: child,
-        );
-      },
+        ),
     );
     if (date != null && date != selectedDate) {
       setState(() {
@@ -465,24 +447,21 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       value = await showTimePicker(
           context: context,
           initialTime: initialTime,
-          builder: (BuildContext context, Widget child) {
-            return Theme(
+          builder: (BuildContext context, Widget child) => Theme(
               data: ThemeData.dark(),
               child: MediaQuery(
                 data: MediaQuery.of(context)
                     .copyWith(alwaysUse24HourFormat: true),
                 child: child,
               ),
-            );
-          });
+            ));
 
       if (value.hour >= openingHour && value.hour < closingHour) {
         break;
       } else {
         await showDialog(
             context: context,
-            builder: (context) {
-              return AlertDialog(
+            builder: (context) => AlertDialog(
                 title: Row(children: [
                   const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
                   Text(' ${_loc.freerooms_filter_dialog_error}',
@@ -503,8 +482,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
-              );
-            });
+              ));
       }
     }
 

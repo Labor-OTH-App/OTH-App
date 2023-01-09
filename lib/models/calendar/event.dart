@@ -72,9 +72,7 @@ class Event {
   }
 
   @override
-  String toString() {
-    return 'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, isAllDay: $isAllDay, location: $location, organizer: ${organizer.toString()}, description: $description}';
-  }
+  String toString() => 'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, isAllDay: $isAllDay, location: $location, organizer: ${organizer.toString()}, description: $description}';
 
   Map<String, dynamic> toMap() {
     var map = Map<String, dynamic>();
@@ -93,7 +91,5 @@ class Event {
     return map;
   }
 
-  bool _checkNullOrEmpty(String value) {
-    return value == null || value == '';
-  }
+  bool _checkNullOrEmpty(String value) => value == null || value == '';
 }

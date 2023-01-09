@@ -44,9 +44,7 @@ class CalendarService {
           switch (event['eventType']) {
             case 'occurrence':
               {
-                Event master = parsedEvents.firstWhere((master) {
-                  return master.eventId == event['masterId'];
-                });
+                Event master = parsedEvents.firstWhere((master) => master.eventId == event['masterId']);
                 Map<String, dynamic> mappedMaster = master.toMap();
                 mappedMaster['eventType'] = event['eventType'];
                 mappedMaster['startTime'] = event['startTime'];

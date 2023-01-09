@@ -43,8 +43,7 @@ class _SubjectTileState extends State<SubjectTile> {
       AppLocalizations loc) async {
     showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return OthDeleteDialog(
+        builder: (BuildContext ctx) => OthDeleteDialog(
             title: loc.timetable_subject_tile_dialog_title,
             contentText: '${loc.timetable_subject_tile_dialog_content_1} '
                 '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
@@ -63,8 +62,7 @@ class _SubjectTileState extends State<SubjectTile> {
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
               Navigator.of(context).pop();
             },
-          );
-        });
+          ));
   }
 
   @override
@@ -191,8 +189,6 @@ class _SubjectTileState extends State<SubjectTile> {
   void showExportDialog(Subject subject, BuildContext context) async {
     await showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return ExportSubjectDialog(subject: subject);
-        });
+        builder: (BuildContext ctx) => ExportSubjectDialog(subject: subject));
   }
 }

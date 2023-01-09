@@ -41,8 +41,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
     _pdfFuture = PDFDocument.fromURL(arguments.pdfUrl);
   }
 
-  Widget _buildPdfButton({@required Widget errorContent}) {
-    return FutureBuilder(
+  Widget _buildPdfButton({@required Widget errorContent}) => FutureBuilder(
       future: _pdfFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
@@ -69,10 +68,8 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
         }
       },
     );
-  }
 
-  Widget _buildContent() {
-    return Padding(
+  Widget _buildContent() => Padding(
       padding: const EdgeInsets.all(8.0),
       child: Card(
         elevation: 8.0,
@@ -193,7 +190,6 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
         ),
       ),
     );
-  }
 
   @override
   Widget build(BuildContext context) {

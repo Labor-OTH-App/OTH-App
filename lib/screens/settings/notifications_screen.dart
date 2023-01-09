@@ -19,8 +19,7 @@ class NotificationsScreen extends StatelessWidget {
       appBar: AppBar(title: Text(loc.notifications_title.toUpperCase())),
       body: BlocBuilder(
           bloc: BlocProvider.of<PushNotificationBloc>(context),
-          builder: (context, PushNotificationState state) {
-            return Column(
+          builder: (context, PushNotificationState state) => Column(
               children: [
                 Visibility(
                   maintainSize: true,
@@ -40,8 +39,7 @@ class NotificationsScreen extends StatelessWidget {
                   ),
                 )
               ],
-            );
-          }),
+            )),
     );
   }
 }
@@ -52,11 +50,9 @@ class _SelectTopicsWidget extends StatelessWidget {
   const _SelectTopicsWidget(this._topics);
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
+  Widget build(BuildContext context) => Column(
       mainAxisAlignment: MainAxisAlignment.start,
-      children: _topics.map((topic) {
-        return CheckboxListTile(
+      children: _topics.map((topic) => CheckboxListTile(
           controlAffinity: ListTileControlAffinity.leading,
           title: Text(
               PushNotificationTopic.getLocalizedTopicByKey(context, topic.key)),
@@ -67,10 +63,8 @@ class _SelectTopicsWidget extends StatelessWidget {
             BlocProvider.of<PushNotificationBloc>(context).add(UpdateTopic(
                 PushNotificationTopic.from(topic, subscribed: value)));
           },
-        );
-      }).toList(),
+        )).toList(),
     );
-  }
 }
 
 class _Error extends StatelessWidget {

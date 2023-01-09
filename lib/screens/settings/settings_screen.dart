@@ -10,8 +10,7 @@ class SettingsScreen extends StatelessWidget {
   const SettingsScreen({Key key}) : super(key: key);
 
   Widget _buildSettingsEntry(String title, Color textColor,
-      Color backgroundColor, Function onPressed) {
-    return Semantics(
+      Color backgroundColor, Function onPressed) => Semantics(
       label: title,
       child: Card(
         elevation: 4,
@@ -29,7 +28,6 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +53,7 @@ class SettingsScreen extends StatelessWidget {
                     boxColor,
                     () => showDialog(
                         context: context,
-                        builder: (context) {
-                          return const FacultySelectionDialog();
-                        })),
+                        builder: (context) => const FacultySelectionDialog())),
                 const SizedBox(
                   height: 10,
                 ),

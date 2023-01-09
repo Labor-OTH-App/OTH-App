@@ -63,8 +63,7 @@ class _RoomFinderDetailRoomsScreenState
         ],
       ));
 
-  Widget _getErrorContent() {
-    return Padding(
+  Widget _getErrorContent() => Padding(
       padding: const EdgeInsets.all(16),
       child: Center(
         child: Text(
@@ -73,10 +72,8 @@ class _RoomFinderDetailRoomsScreenState
         ),
       ),
     );
-  }
 
-  Widget _getLoadedContent() {
-    return Scaffold(
+  Widget _getLoadedContent() => Scaffold(
       appBar: _appBarView(),
       body: ListView(
         primary: true,
@@ -85,7 +82,6 @@ class _RoomFinderDetailRoomsScreenState
         ],
       ),
     );
-  }
 
   Widget _appBarView() => AppBar(
       title:

@@ -60,8 +60,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
     candidate = args.candidate;
   }
 
-  Widget _buildContent() {
-    return SingleChildScrollView(
+  Widget _buildContent() => SingleChildScrollView(
       physics: const ScrollPhysics(),
       child: Padding(
         padding: const EdgeInsets.all(10),
@@ -163,11 +162,8 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
         ),
       ),
     );
-  }
 
-  Widget _buildErrorContent() {
-    return const Center(child: Text('Error while displaying candidate'));
-  }
+  Widget _buildErrorContent() => const Center(child: Text('Error while displaying candidate'));
 
   Widget _appBarView() => AppBar(
         title: Text(_loc.election_candidate_title.toUpperCase()),

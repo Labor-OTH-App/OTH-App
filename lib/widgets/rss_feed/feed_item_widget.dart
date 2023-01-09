@@ -18,8 +18,7 @@ class FeedItemWidget extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
+  Widget build(BuildContext context) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
       child: InkWell(
         onTap: () => _openFeedItem(context),
@@ -105,5 +104,4 @@ class FeedItemWidget extends StatelessWidget {
         ),
       ),
     );
-  }
 }

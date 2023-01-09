@@ -57,9 +57,9 @@ linter:
     directives_ordering: true
     lines_longer_than_80_chars: false
     omit_local_variable_types: false
-    one_member_abstracts: false
-    package_api_docs: false
-    prefer_expression_function_bodies: false
+    one_member_abstracts: true
+    package_api_docs: true
+    prefer_expression_function_bodies: true
     prefer_mixin: false
     public_member_api_docs: false
     type_annotate_public_apis: false

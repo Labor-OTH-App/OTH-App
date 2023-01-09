@@ -18,8 +18,7 @@ class LanguagesSwitcher extends StatelessWidget {
     return SizedBox(
       width: 200,
       height: 30,
-      child: Consumer<LanguagesStore>(builder: (context, languagesStore, _) {
-        return Stack(
+      child: Consumer<LanguagesStore>(builder: (context, languagesStore, _) => Stack(
           children: <Widget>[
             InkWell(
               onTap: () async => await languagesStore.toggleLanguage(),
@@ -94,8 +93,7 @@ class LanguagesSwitcher extends StatelessWidget {
               ),
             )
           ],
-        );
-      }),
+        )),
     );
   }
 }

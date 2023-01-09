@@ -38,13 +38,11 @@ class _FoodListState extends State<FoodList> {
     return PageView.builder(
       controller: widget.pageController,
       onPageChanged: widget.onPageChanged,
-      itemBuilder: (context, _) {
-        return BlocConsumer(
+      itemBuilder: (context, _) => BlocConsumer(
           bloc: BlocProvider.of<CanteenPlanBloc>(context),
           listener: _buildUiOnState,
           builder: _buildUiOnState,
-        );
-      },
+        ),
       itemCount: widget.selectableDates.length,
     );
   }
@@ -63,9 +61,7 @@ class _FoodListState extends State<FoodList> {
     }
   }
 
-  Widget _getLoadingContent() {
-    return Center(child: LoadingIndicator(context).get());
-  }
+  Widget _getLoadingContent() => Center(child: LoadingIndicator(context).get());
 
   Widget _buildLoadedContent(List<Food> food) {
     if (food.isNotEmpty) {
@@ -80,8 +76,7 @@ class _FoodListState extends State<FoodList> {
     }
   }
 
-  Widget _getErrorContent() {
-    return Padding(
+  Widget _getErrorContent() => Padding(
       padding: const EdgeInsets.all(16),
       child: Center(
         child: Text(
@@ -90,7 +85,6 @@ class _FoodListState extends State<FoodList> {
         ),
       ),
     );
-  }
 
   List<Widget> _buildFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
     var widgetList = <Widget>[];
@@ -191,22 +185,19 @@ class _FoodListState extends State<FoodList> {
     return widgetList;
   }
 
-  Widget _giveImage(Food food) {
-    return food.url != null
+  Widget _giveImage(Food food) => food.url != null
         ? Image.network('https://${food.url}')
         : foodBackupPictures.containsKey(food.name)
             ? Image(image: AssetImage(foodBackupPictures[food.name]))
             : const Image(
                 image: AssetImage(
                     'assets/icons/mensa_extra/No_image_available.png'));
-  }
 
   void _showImage(BuildContext context, Image img) {
     if (img != null) {
       showGeneralDialog(
           context: context,
-          pageBuilder: (dialogContex, animation, secondaryAnimation) {
-            return GestureDetector(
+          pageBuilder: (dialogContex, animation, secondaryAnimation) => GestureDetector(
                 onTap: () {
                   Navigator.of(context).pop();
                 },
@@ -214,13 +205,11 @@ class _FoodListState extends State<FoodList> {
                   imageProvider: img.image,
                   minScale: PhotoViewComputedScale.contained,
                   maxScale: 5.0,
-                ));
-          });
+                )));
     }
   }
 
-  Widget _buildTrailingIcon(Food food) {
-    return Column(
+  Widget _buildTrailingIcon(Food food) => Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: <Widget>[
@@ -231,7 +220,6 @@ class _FoodListState extends State<FoodList> {
         )
       ],
     );
-  }
 
   List<IconTheme> _buildIngredientIconFor(Food food) {
     var ingredients = food.ingredients.toSet();

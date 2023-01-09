@@ -72,15 +72,12 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     _generalNoteController.text = _subject.generalNote ?? '';
   }
 
-  String _getTitleText() {
-    return _timetableOccurrence.name +
+  String _getTitleText() => _timetableOccurrence.name +
         (_timetableOccurrence.exercise
             ? ' ${_loc.timetable_occurrence_title_exercise}'
             : ' ${_loc.timetable_occurrence_title_lecture}');
-  }
 
-  InputDecoration _getInputDecoration({bool multiline = false}) {
-    return InputDecoration(
+  InputDecoration _getInputDecoration({bool multiline = false}) => InputDecoration(
       errorMaxLines: 1,
       errorText: 'Null',
       errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
@@ -90,28 +87,22 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       border: InputBorder.none,
       hintStyle: const TextStyle(color: textColor),
     );
-  }
 
-  BoxDecoration _getBoxDecoration() {
-    return const BoxDecoration(
+  BoxDecoration _getBoxDecoration() => const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
-  }
 
   void _deleteTimetableOccurrence() async {
     final result = await showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return DeleteOccurrenceDialog(
+        builder: (BuildContext ctx) => DeleteOccurrenceDialog(
             subject: _subject,
-          );
-        });
+          ));
     //"Serie" = true
     if (result == true) {
       await showDialog(
           context: context,
-          builder: (BuildContext ctx) {
-            return OthDeleteDialog(
+          builder: (BuildContext ctx) => OthDeleteDialog(
               title: _loc.timetable_occurrence_dialog_oth_delete_title,
               contentText: _loc.timetable_occurrence_dialog_oth_delete_content,
               onDelete: () async {
@@ -129,15 +120,13 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                 Navigator.of(context)
                     .popUntil(ModalRoute.withName(TimetableScreen.routeName));
               },
-            );
-          });
+            ));
     }
     // Serienelement = false
     else if (result == false) {
       await showDialog(
           context: context,
-          builder: (BuildContext ctx) {
-            return OthDeleteDialog(
+          builder: (BuildContext ctx) => OthDeleteDialog(
               title: _loc.timetable_occurrence_dialog_oth_delete_title_series,
               contentText:
                   _loc.timetable_occurrence_dialog_oth_delete_content_series,
@@ -172,19 +161,16 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                 Navigator.of(context)
                     .popUntil(ModalRoute.withName(TimetableScreen.routeName));
               },
-            );
-          });
+            ));
     }
   }
 
   void _editTimetableOccurrence() async {
     final result = await showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return EditOccurrenceDialog(
+        builder: (BuildContext ctx) => EditOccurrenceDialog(
             subject: _subject,
-          );
-        });
+          ));
 
     if (result != null) {
       setState(() {
@@ -205,11 +191,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   void _editTimetableOccurrenceDate() async {
     final result = await showDialog<List<DateTime>>(
         context: context,
-        builder: (BuildContext ctx) {
-          return EditOccurrenceDateDialog(
+        builder: (BuildContext ctx) => EditOccurrenceDateDialog(
               oldStartDate: _timetableOccurrence.startTime,
-              oldEndDate: _timetableOccurrence.endTime);
-        });
+              oldEndDate: _timetableOccurrence.endTime));
 
     if (!mounted) return;
     if (result != null) {
@@ -293,8 +277,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     );
   }
 
-  Widget _buildAppBar() {
-    return AppBar(
+  Widget _buildAppBar() => AppBar(
       centerTitle: true,
       title: Text(_timetableOccurrence.name),
       leading: IconButton(
@@ -303,10 +286,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         tooltip: _loc.timetable_occurrence_back_tooltip,
       ),
     );
-  }
 
-  Widget _getTimetableOccurrenceInfos() {
-    return Column(
+  Widget _getTimetableOccurrenceInfos() => Column(
       children: [
         Container(
           decoration: const BoxDecoration(
@@ -352,10 +333,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         _getEditAndDeleteButton(),
       ],
     );
-  }
 
-  Widget _getTitleWidget() {
-    return Container(
+  Widget _getTitleWidget() => Container(
       height: 50,
       decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
@@ -368,10 +347,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         ],
       ),
     );
-  }
 
-  Widget _getColorContainer() {
-    return Container(
+  Widget _getColorContainer() => Container(
       width: colorContainerWidth,
       decoration: BoxDecoration(
           border: Border.all(
@@ -381,10 +358,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           ),
           color: _subject.color),
     );
-  }
 
-  Widget _getTitle() {
-    return Expanded(
+  Widget _getTitle() => Expanded(
         child: AutoSizeText(
       _getTitleText(),
       style: const TextStyle(
@@ -395,11 +370,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       maxLines: 2,
       textAlign: TextAlign.center,
     ));
-  }
 
   Widget _getBasicInfoTile(IconData icon, String text, Color color,
-      TextEditingController controller) {
-    return Container(
+      TextEditingController controller) => Container(
       height: basicInfoTileHeight,
       color: color,
       child: Row(
@@ -419,11 +392,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         ],
       ),
     );
-  }
 
   Widget _getEditMode(
-      {bool multiline = false, TextEditingController controller}) {
-    return Expanded(
+      {bool multiline = false, TextEditingController controller}) => Expanded(
       child: Padding(
         padding: const EdgeInsets.only(right: 8.0),
         child: Column(
@@ -450,7 +421,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         ),
       ),
     );
-  }
 
   Widget _getTimetableOccurrenceNote() {
     String text = _timetableOccurrence.eventNote;
@@ -548,18 +518,15 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     return Container();
   }
 
-  Widget _getEditAndDeleteButton() {
-    return Padding(
+  Widget _getEditAndDeleteButton() => Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [_getDeleteButton(), _getEditButton()],
       ),
     );
-  }
 
-  Widget _getDeleteButton() {
-    return Padding(
+  Widget _getDeleteButton() => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Container(
         height: buttonDiameter,
@@ -579,10 +546,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         ),
       ),
     );
-  }
 
-  Widget _getEditButton() {
-    return Container(
+  Widget _getEditButton() => Container(
       height: buttonDiameter,
       width: buttonDiameter,
       decoration: BoxDecoration(
@@ -596,5 +561,4 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         tooltip: _loc.timetable_occurrence_edit_tooltip,
       ),
     );
-  }
 }

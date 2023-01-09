@@ -60,8 +60,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
         builder: (BuildContext context, CandidateState state) => _getContent());
   }
 
-  Widget _getContent() {
-    return Padding(
+  Widget _getContent() => Padding(
       padding: const EdgeInsets.all(0.0),
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
@@ -160,5 +159,4 @@ class _CandidateWidgetState extends State<CandidateWidget> {
         ),
       ),
     );
-  }
 }

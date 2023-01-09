@@ -12,15 +12,9 @@ class ElectionRepository {
 
   static final ElectionRepository instance = ElectionRepository._();
 
-  Future<ElectionInfo> fetchElectionInfo() async {
-    return _electionService.fetchElectionInfo();
-  }
+  Future<ElectionInfo> fetchElectionInfo() async => _electionService.fetchElectionInfo();
 
-  Future<List<Candidate>> getCandidates() async {
-    return await _electionService.getCandidates();
-  }
+  Future<List<Candidate>> getCandidates() async => await _electionService.getCandidates();
 
-  Future<Candidate> getCandidateById(int id) async {
-    return await _electionService.getCandidateById(id);
-  }
+  Future<Candidate> getCandidateById(int id) async => await _electionService.getCandidateById(id);
 }

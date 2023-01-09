@@ -74,13 +74,11 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
         ],
       );
 
-  Widget _favoriteCandidatesListView() {
-    return BlocConsumer(
+  Widget _favoriteCandidatesListView() => BlocConsumer(
       bloc: BlocProvider.of<CandidateBloc>(context),
       listener: buildUiOnState,
       builder: buildUiOnState,
     );
-  }
 
   Widget buildUiOnState(BuildContext context, CandidateState state) {
     if (state is CandidateUninitialized || state is CandidateLoading) {
@@ -95,18 +93,15 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
     return _getErrorContent();
   }
 
-  Widget _getNoContent() {
-    return Padding(
+  Widget _getNoContent() => Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
         _loc.election_candidate_favorites_no_content,
         textAlign: TextAlign.center,
       ),
     );
-  }
 
-  Widget _getLoadedContent(List<Candidate> favoriteCandidates) {
-    return ListView.builder(
+  Widget _getLoadedContent(List<Candidate> favoriteCandidates) => ListView.builder(
       shrinkWrap: true,
       itemCount: favoriteCandidates.length,
       itemBuilder: (BuildContext context, int index) => CandidateWidget(
@@ -114,30 +109,23 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
           candidate: favoriteCandidates[index],
           isFavorite: favoriteCandidates[index].isFavorite),
     );
-  }
 
-  Widget _getLoadingContent() {
-    return Center(
+  Widget _getLoadingContent() => Center(
       child: LoadingIndicator(context).get(),
     );
-  }
 
-  Widget _getErrorContent() {
-    return Padding(
+  Widget _getErrorContent() => Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
         _loc.election_candidate_favorites_error,
         textAlign: TextAlign.center,
       ),
     );
-  }
 
-  Future _asyncConfirmDialog(BuildContext context) async {
-    return showDialog(
+  Future _asyncConfirmDialog(BuildContext context) async => showDialog(
       context: context,
       barrierDismissible: false, // user must tap button for close dialog!
-      builder: (BuildContext context) {
-        return AlertDialog(
+      builder: (BuildContext context) => AlertDialog(
           title: Text(_loc.election_candidate_favorites_dialog_title),
           content: Text(_loc.election_candidate_favorites_dialog_content),
           actions: [
@@ -154,8 +142,6 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
               },
             )
           ],
-        );
-      },
+        ),
     );
-  }
 }

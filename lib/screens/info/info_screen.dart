@@ -14,8 +14,7 @@ class InfoScreen extends StatelessWidget {
   const InfoScreen({Key key}) : super(key: key);
 
   Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor,
-      Function onPressed) {
-    return Semantics(
+      Function onPressed) => Semantics(
       label: title,
       child: Card(
         elevation: 4,
@@ -33,7 +32,6 @@ class InfoScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 
   @override
   Widget build(BuildContext context) {

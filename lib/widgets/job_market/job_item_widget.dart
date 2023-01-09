@@ -60,8 +60,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
         builder: (BuildContext context, JobMarketState state) => _getContent());
   }
 
-  Widget _getContent() {
-    return Padding(
+  Widget _getContent() => Padding(
       padding: const EdgeInsets.all(0.0),
       child: Padding(
         padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
@@ -203,14 +202,11 @@ class _JobItemWidgetState extends State<JobItemWidget> {
         ),
       ),
     );
-  }
 
-  Future _asyncConfirmDialog(BuildContext context) async {
-    return showDialog(
+  Future _asyncConfirmDialog(BuildContext context) async => showDialog(
       context: context,
       barrierDismissible: false, // user must tap button for close dialog!
-      builder: (BuildContext context) {
-        return AlertDialog(
+      builder: (BuildContext context) => AlertDialog(
           title: Text(_loc.job_market_item_alert_title),
           content: Text(_loc.job_market_item_alert_content),
           actions: [
@@ -227,8 +223,6 @@ class _JobItemWidgetState extends State<JobItemWidget> {
               },
             )
           ],
-        );
-      },
+        ),
     );
-  }
 }

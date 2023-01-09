@@ -26,9 +26,7 @@ class CanteenRepository {
         Canteen(id: 319, name: 'Cafeteria Sport Regensburg')
       ];
 
-  Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {
-    return _canteenService.fetchFood(canteen, date);
-  }
+  Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async => _canteenService.fetchFood(canteen, date);
 
   Future<void> storeSelectedCanteen(Canteen canteen) async {
     _prefs ??= await SharedPreferences.getInstance();

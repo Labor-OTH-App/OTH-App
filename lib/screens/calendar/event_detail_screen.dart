@@ -43,17 +43,14 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
     showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return NotificationDialog(
+        builder: (BuildContext ctx) => NotificationDialog(
               event: widget.event,
               scaffoldState: _scaffoldKey,
               isUpdate: _isUpdate,
-              updateNotification: activeNotifications);
-        });
+              updateNotification: activeNotifications));
   }
 
-  Future<void> _share() {
-    return Share.share(
+  Future<void> _share() => Share.share(
       ''
       '*${_loc.calendar_event_detail_share_come_by}*\n\n'
       '${_loc.calendar_event_detail_share_what}\n${widget.event.name}\n\n'
@@ -69,7 +66,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       subject:
           '${_loc.calendar_event_detail_share_subject}: ${widget.event.name}',
     );
-  }
 
   // CURRENTLY UNUSED
   // ignore: unused_element
@@ -193,8 +189,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   void _openOrganizerPopUp() {
     showDialog(
         context: context,
-        builder: (context) {
-          return AlertDialog(
+        builder: (context) => AlertDialog(
             title: Text(widget.event.organizer.name),
             content: SingleChildScrollView(
               child: Column(
@@ -235,8 +230,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 onPressed: () => Navigator.of(context).pop(),
               )
             ],
-          );
-        });
+          ));
   }
 
   _launchURL(String url) async {
@@ -397,8 +391,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                   ListView.builder(
                                     shrinkWrap: true,
                                     itemCount: widget.event.categories.length,
-                                    itemBuilder: (context, index) {
-                                      return Text(
+                                    itemBuilder: (context, index) => Text(
                                           widget.event.categories[index],
                                           style: Theme.of(context)
                                               .textTheme
@@ -417,8 +410,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                                           .event.faculty.color
                                                       : Colors.grey),
                                                 ),
-                                              ));
-                                    },
+                                              )),
                                   ),
                                 ])
                               ],

@@ -115,8 +115,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-  Widget _getLoadedContent() {
-    return RefreshIndicator(
+  Widget _getLoadedContent() => RefreshIndicator(
       color: Theme.of(context).primaryColor,
       onRefresh: _refresh,
       child: Column(
@@ -131,7 +130,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         ],
       ),
     );
-  }
 
   Widget _getLoadingContent() => Center(
           child: Column(
@@ -147,8 +145,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         ],
       ));
 
-  Widget _getErrorContent() {
-    return RefreshIndicator(
+  Widget _getErrorContent() => RefreshIndicator(
         onRefresh: _refresh,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -174,15 +171,12 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
             )
           ]),
         ));
-  }
 
-  Widget _freeRoomsItemsListView() {
-    return BlocConsumer(
+  Widget _freeRoomsItemsListView() => BlocConsumer(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
       builder: buildUiOnState,
       listener: buildUiOnState,
     );
-  }
 
   Widget buildUiOnState(BuildContext context, RoomFinderState state) {
     if (state is RoomFinderUninitialized) {
@@ -209,8 +203,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     return _getErrorContent();
   }
 
-  Widget _getLoadedBuildingsContent() {
-    return ListView.builder(
+  Widget _getLoadedBuildingsContent() => ListView.builder(
       primary: false,
       shrinkWrap: true,
       itemCount:
@@ -220,5 +213,4 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
             (_searching ? _searchedFreeRooms[index] : _freeRoomsItems[index]),
       ),
     );
-  }
 }

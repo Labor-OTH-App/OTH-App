@@ -13,9 +13,7 @@ class JobMarketRepository {
 
   static final JobMarketRepository instance = JobMarketRepository._();
 
-  Future<JobFilterOptions> getJobMarketInformation() async {
-    return await _jobMarketService.getJobMarketInformation();
-  }
+  Future<JobFilterOptions> getJobMarketInformation() async => await _jobMarketService.getJobMarketInformation();
 
   Future<List<JobItem>> getJobs(
       {String faculty = '',
@@ -26,8 +24,7 @@ class JobMarketRepository {
       String company = '',
       JobLocation location,
       DateTime since,
-      int max = 20}) async {
-    return await _jobMarketService.getJobs(
+      int max = 20}) async => await _jobMarketService.getJobs(
         faculty: faculty,
         type: type,
         industry: industry,
@@ -37,7 +34,6 @@ class JobMarketRepository {
         location: location,
         since: since,
         max: max);
-  }
 
   Future<JobItemDetails> getJobById(int jobId) async {
     if (jobId > 0) {
@@ -47,7 +43,5 @@ class JobMarketRepository {
     }
   }
 
-  Future<int> getNewJobs(DateTime since) async {
-    return await _jobMarketService.getNewJobs(since);
-  }
+  Future<int> getNewJobs(DateTime since) async => await _jobMarketService.getNewJobs(since);
 }

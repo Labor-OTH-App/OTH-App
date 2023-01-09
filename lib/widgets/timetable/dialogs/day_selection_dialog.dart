@@ -33,8 +33,7 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
           shrinkWrap: true,
           primary: true,
           itemCount: 7,
-          itemBuilder: (context, index) {
-            return RadioListTile(
+          itemBuilder: (context, index) => RadioListTile(
               activeColor: Theme.of(context).primaryColor,
               groupValue: _selectedDay,
               value: index,
@@ -45,8 +44,7 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
                 _selectedDay = newVal;
                 setState(() {});
               },
-            );
-          },
+            ),
         ),
       ),
       actions: <Widget>[

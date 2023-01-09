@@ -56,16 +56,14 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   void _editStartTime() async {
     final result = await showDialog<DateTime>(
         context: context,
-        builder: (BuildContext ctx) {
-          return TimeSelectionDialog(
+        builder: (BuildContext ctx) => TimeSelectionDialog(
             selectedTime: '${_newStartDate.hour.toString().length == 1
                     ? '0${_newStartDate.hour}'
                     : _newStartDate.hour.toString()}:${_newStartDate.minute.toString().length == 1
                     ? '0${_newStartDate.minute}'
                     : _newStartDate.minute.toString()}',
             startTime: true,
-          );
-        });
+          ));
     if (result != null) {
       _newStartDate = DateTime(_newStartDate.year, _newStartDate.month,
           _newStartDate.day, result.hour, result.minute);
@@ -95,16 +93,14 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   void _editEndTime() async {
     final result = await showDialog<DateTime>(
         context: context,
-        builder: (BuildContext ctx) {
-          return TimeSelectionDialog(
+        builder: (BuildContext ctx) => TimeSelectionDialog(
             selectedTime: '${_newEndDate.hour.toString().length == 1
                     ? '0${_newEndDate.hour}'
                     : _newEndDate.hour.toString()}:${_newEndDate.minute.toString().length == 1
                     ? '0${_newEndDate.minute}'
                     : _newEndDate.minute.toString()}',
             startTime: false,
-          );
-        });
+          ));
     if (result != null) {
       _newEndDate = DateTime(_newEndDate.year, _newEndDate.month,
           _newEndDate.day, result.hour, result.minute);
@@ -199,8 +195,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   }
 
   Widget _getButton(BuildContext context, String text, GestureTapCallback onTap,
-      bool changed) {
-    return InkWell(
+      bool changed) => InkWell(
       onTap: onTap,
       child: Row(
         mainAxisSize: MainAxisSize.max,
@@ -228,10 +223,8 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
         ],
       ),
     );
-  }
 
-  Widget _getChangedIcon(bool changed) {
-    return changed
+  Widget _getChangedIcon(bool changed) => changed
         ? Padding(
             padding: const EdgeInsets.only(left: 8.0),
             child: Container(
@@ -249,5 +242,4 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
             ),
           )
         : Container();
-  }
 }

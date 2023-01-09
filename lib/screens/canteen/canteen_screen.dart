@@ -14,9 +14,7 @@ class CanteenOverviewScreen extends StatefulWidget {
   const CanteenOverviewScreen({Key key}) : super(key: key);
 
   @override
-  State<StatefulWidget> createState() {
-    return _CanteenOverviewScreenState();
-  }
+  State<StatefulWidget> createState() => _CanteenOverviewScreenState();
 }
 
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
@@ -75,8 +73,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     );
   }
 
-  Widget _buildIngredientPopupMenu() {
-    return PopupMenuButton(
+  Widget _buildIngredientPopupMenu() => PopupMenuButton(
         icon: const Icon(Icons.info_outline),
         tooltip: _loc.canteen_ingredients,
         itemBuilder: (BuildContext context) {
@@ -107,7 +104,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
 
           return popupMenuEntries;
         });
-  }
 
   Widget _buildIngredientPopupMenuItem(
       String ingredientName, String ingredientLabel,

@@ -50,15 +50,13 @@ class FacultySelection extends StatelessWidget {
                       child: DropdownButton<String>(
                         isExpanded: true,
                         hint: Text(loc.faculty_selection_hint),
-                        items: config.faculties.map((faculty) {
-                          return DropdownMenuItem<String>(
+                        items: config.faculties.map((faculty) => DropdownMenuItem<String>(
                             value: faculty['id'],
                             child: Text(
                               faculty['name'],
                               overflow: TextOverflow.ellipsis,
                             ),
-                          );
-                        }).toList(),
+                          )).toList(),
                         onChanged: (value) {
                           setNewFaculty(value);
                         },

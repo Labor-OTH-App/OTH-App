@@ -68,13 +68,11 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         ],
       );
 
-  Widget _candidatesListView() {
-    return BlocConsumer(
+  Widget _candidatesListView() => BlocConsumer(
       bloc: BlocProvider.of<CandidateBloc>(context),
       listener: buildUiOnState,
       builder: buildUiOnState,
     );
-  }
 
   Widget buildUiOnState(BuildContext context, CandidateState state) {
     if (state is CandidateUninitialized || state is CandidateLoading) {
@@ -91,24 +89,19 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
     return _getErrorContent();
   }
 
-  Widget _getNoContent() {
-    return Padding(
+  Widget _getNoContent() => Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
         _loc.candidate_overview_no_candidates,
         textAlign: TextAlign.center,
       ),
     );
-  }
 
-  Widget _getLoadingContent() {
-    return Center(
+  Widget _getLoadingContent() => Center(
       child: LoadingIndicator(context).get(),
     );
-  }
 
-  Widget _getLoadedContent(List<Candidate> candidates, String type) {
-    return Column(children: [
+  Widget _getLoadedContent(List<Candidate> candidates, String type) => Column(children: [
       Padding(
         padding: const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
         child: Row(
@@ -192,10 +185,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         ),
       ),
     ]);
-  }
 
-  Widget _getErrorContent() {
-    return SingleChildScrollView(
+  Widget _getErrorContent() => SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Padding(
@@ -207,7 +198,6 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         ),
       ]),
     );
-  }
 
   List<Candidate> filterCandidatesForType(
       List<Candidate> candidates, String type) {

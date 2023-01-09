@@ -72,21 +72,17 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
             onPressed: () {
               showDialog(
                   context: context,
-                  builder: (BuildContext ctx) {
-                    return const FacultyFilterDialog();
-                  });
+                  builder: (BuildContext ctx) => const FacultyFilterDialog());
             },
           )
         ],
       );
 
-  Widget _feedItemsListView() {
-    return BlocConsumer(
+  Widget _feedItemsListView() => BlocConsumer(
       bloc: BlocProvider.of<NewsFeedBloc>(context),
       builder: buildUiOnState,
       listener: buildUiOnState,
     );
-  }
 
   Widget buildUiOnState(BuildContext context, NewsFeedState state) {
     if (state is NewsFeedUninitialized) {
@@ -107,14 +103,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     return _getErrorContent();
   }
 
-  Widget _getLoadingContent() {
-    return Center(
+  Widget _getLoadingContent() => Center(
       child: LoadingIndicator(context).get(),
     );
-  }
 
-  Widget _getErrorContent() {
-    return RefreshIndicator(
+  Widget _getErrorContent() => RefreshIndicator(
       onRefresh: _refresh,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -141,15 +134,12 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
         ]),
       ),
     );
-  }
 
-  Widget _getLoadedContent(List<FeedItem> feedItems) {
-    return ListView.builder(
+  Widget _getLoadedContent(List<FeedItem> feedItems) => ListView.builder(
       itemCount: feedItems.length,
       itemBuilder: (BuildContext context, int index) =>
           FeedItemWidget(feedItem: feedItems[index]),
     );
-  }
 
   static Future<void> _saveLastVisitedDate() async {
     int timestamp = DateTime.now().millisecondsSinceEpoch;

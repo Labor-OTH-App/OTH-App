@@ -37,18 +37,15 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
     );
   }
 
-  Widget _buildAppBar() {
-    return AppBar(
+  Widget _buildAppBar() => AppBar(
       title: Text(_loc.timetable_subjects_overview_title.toUpperCase()),
       centerTitle: true,
       actions: <Widget>[
         _getFAB(),
       ],
     );
-  }
 
-  Widget _buildSubjects() {
-    return Padding(
+  Widget _buildSubjects() => Padding(
       padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 0.0),
       child: BlocBuilder<TimetableBloc, TimetableState>(
           bloc: BlocProvider.of<TimetableBloc>(context),
@@ -62,29 +59,19 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
             return _buildDefaultErrorState();
           }),
     );
-  }
 
-  Widget _buildTimetableLoadingState() {
-    return Container();
-  }
+  Widget _buildTimetableLoadingState() => Container();
 
-  Widget _buildTimetableLoadedState() {
-    return ListView.builder(
+  Widget _buildTimetableLoadedState() => ListView.builder(
         itemCount: _subjects.length,
-        itemBuilder: (context, index) {
-          return SubjectTile(subject: _subjects[index]);
-        });
-  }
+        itemBuilder: (context, index) => SubjectTile(subject: _subjects[index]));
 
-  Widget _buildDefaultErrorState() {
-    return Padding(
+  Widget _buildDefaultErrorState() => Padding(
       padding: const EdgeInsets.all(16),
       child: Text(_loc.timetable_subjects_overview_error),
     );
-  }
 
-  Widget _getFAB() {
-    return FloatingActionButton(
+  Widget _getFAB() => FloatingActionButton(
       onPressed: _addSubject,
       tooltip: _loc.timetable_subjects_overview_add_subject,
       backgroundColor: Theme.of(context).primaryColor,
@@ -93,5 +80,4 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
         color: Colors.white,
       ),
     );
-  }
 }

@@ -55,13 +55,9 @@ class Config with ChangeNotifier {
     }
   }
 
-  String getSelectedFaculty() {
-    return _selectedFaculty == '' ? null : _selectedFaculty;
-  }
+  String getSelectedFaculty() => _selectedFaculty == '' ? null : _selectedFaculty;
 
-  List<Map<String, String>> get faculties {
-    return _faculties;
-  }
+  List<Map<String, String>> get faculties => _faculties;
 
   Future<void> loadFaculties(BuildContext context) async {
     AppLocalizations loc = AppLocalizations.of(context);

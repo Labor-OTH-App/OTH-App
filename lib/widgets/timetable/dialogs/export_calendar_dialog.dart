@@ -45,8 +45,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         width: MediaQuery.of(context).size.height * 0.5,
         child: ListView.builder(
           itemCount: _calendars?.length ?? 0,
-          itemBuilder: (BuildContext context, int index) {
-            return RadioListTile<Calendar>(
+          itemBuilder: (BuildContext context, int index) => RadioListTile<Calendar>(
               title: Text(_calendars[index].name),
               activeColor: Color(_calendars[index].color),
               value: _calendars[index],
@@ -57,8 +56,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
                 });
               },
               controlAffinity: ListTileControlAffinity.trailing,
-            );
-          },
+            ),
         ),
       ),
       actions: <Widget>[
@@ -159,8 +157,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   void showSuccessOrFailureDialog(String text) {
     showDialog(
       context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
+      builder: (BuildContext context) => AlertDialog(
           title: Text(text),
           actions: <Widget>[
             TextButton(
@@ -169,8 +166,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
                   Navigator.of(context).pop();
                 }),
           ],
-        );
-      },
+        ),
     );
   }
 }

@@ -52,8 +52,7 @@ class DeleteOccurrenceDialog extends StatelessWidget {
   }
 
   Widget _getButton(
-      BuildContext context, String text, GestureTapCallback onTap) {
-    return InkWell(
+      BuildContext context, String text, GestureTapCallback onTap) => InkWell(
       onTap: onTap,
       child: Row(
         mainAxisSize: MainAxisSize.max,
@@ -75,5 +74,4 @@ class DeleteOccurrenceDialog extends StatelessWidget {
         ],
       ),
     );
-  }
 }

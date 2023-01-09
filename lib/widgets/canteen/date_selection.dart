@@ -28,15 +28,13 @@ class DateSelection extends StatelessWidget {
     );
   }
 
-  Widget _buildChangeDateButton(Icon icon, String tooltip, Function onPressed) {
-    return IconButton(
+  Widget _buildChangeDateButton(Icon icon, String tooltip, Function onPressed) => IconButton(
       icon: icon,
       color: Colors.white,
       disabledColor: Colors.black,
       tooltip: tooltip,
       onPressed: onPressed,
     );
-  }
 
   List<Widget> _buildDateNavigationBox(AppLocalizations loc) {
     // Check, if the go-one-day-back button should be enabled

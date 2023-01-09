@@ -77,13 +77,11 @@ class _BusConnectionOverviewScreenState
                 ))));
   }
 
-  Widget _busConnectionTimetableList() {
-    return BlocConsumer(
+  Widget _busConnectionTimetableList() => BlocConsumer(
       bloc: BlocProvider.of<BusConnectionPlanBloc>(context),
       listener: buildUiOnState,
       builder: buildUiOnState,
     );
-  }
 
   @override
   void didChangeDependencies() {
@@ -108,11 +106,9 @@ class _BusConnectionOverviewScreenState
     }
   }
 
-  Widget _getLoadingContent() {
-    return Center(
+  Widget _getLoadingContent() => Center(
       child: LoadingIndicator(context).get(),
     );
-  }
 
   Widget _buildLoadedContent(List<BusLine> busLine) {
     if (busLine.isNotEmpty) {
@@ -128,8 +124,7 @@ class _BusConnectionOverviewScreenState
     }
   }
 
-  Widget _getErrorContent() {
-    return Center(
+  Widget _getErrorContent() => Center(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
@@ -138,7 +133,6 @@ class _BusConnectionOverviewScreenState
         ),
       ),
     );
-  }
 
   List<Widget> _buildBusLineListWidgets(List<BusLine> busLineItems) {
     var widgetList = <Widget>[];
@@ -146,8 +140,7 @@ class _BusConnectionOverviewScreenState
     return widgetList;
   }
 
-  Widget setupAlertDialogContainer(context, List<BusLineInfo> busLineInfo) {
-    return SingleChildScrollView(
+  Widget setupAlertDialogContainer(context, List<BusLineInfo> busLineInfo) => SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: FittedBox(
             child: DataTable(
@@ -189,7 +182,6 @@ class _BusConnectionOverviewScreenState
               )
               .toList(),
         )));
-  }
 
   Future<Widget> _buildPopupDialog(
       BuildContext context, BusLine busLine) async {

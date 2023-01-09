@@ -104,9 +104,7 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
       : super(parent: parent);
 
   @override
-  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) {
-    return CustomPageViewScrollPhysics(parent: buildParent(ancestor));
-  }
+  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) => CustomPageViewScrollPhysics(parent: buildParent(ancestor));
 
   @override
   SpringDescription get spring => const SpringDescription(
@@ -190,8 +188,7 @@ class OthApp extends StatelessWidget {
         shortcuts: <LogicalKeySet, Intent>{
           LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
         },
-        child: Consumer<LanguagesStore>(builder: (context, languageStore, _) {
-          return MaterialApp(
+        child: Consumer<LanguagesStore>(builder: (context, languageStore, _) => MaterialApp(
             title: (loc?.main_title ?? '').toUpperCase(),
             showSemanticsDebugger: false,
             theme: ThemeData(
@@ -217,11 +214,9 @@ class OthApp extends StatelessWidget {
                 case EventDetailScreen.routeName:
                   if (arguments is Event) {
                     return MaterialPageRoute(
-                      builder: (context) {
-                        return EventDetailScreen(
+                      builder: (context) => EventDetailScreen(
                           event: arguments,
-                        );
-                      },
+                        ),
                     );
                   } else {
                     // TODO: throw error
@@ -284,8 +279,7 @@ class OthApp extends StatelessWidget {
               CandidateDetailScreen.routeName: (ctx) =>
                   const CandidateDetailScreen(),
             },
-          );
-        }),
+          )),
       ),
     );
   }

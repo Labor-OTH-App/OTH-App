@@ -20,7 +20,5 @@ class FacultyRepository {
     return networkFaculties;
   }
 
-  Future<Faculty> getFacultyById(String id) async {
-    return await _facultyService.getFacultyById(id);
-  }
+  Future<Faculty> getFacultyById(String id) async => await _facultyService.getFacultyById(id);
 }

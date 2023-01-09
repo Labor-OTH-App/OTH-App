@@ -135,8 +135,7 @@ class UsefulLinksScreen extends StatelessWidget {
     );
   }
 
-  Widget buildListTile(String name, String link, IconData icon) {
-    return ListTile(
+  Widget buildListTile(String name, String link, IconData icon) => ListTile(
         leading: Icon(
           icon,
           size: 35.0,
@@ -144,7 +143,6 @@ class UsefulLinksScreen extends StatelessWidget {
         title: Text(name),
         onTap: () =>
             launchUrlString(link, mode: LaunchMode.externalApplication));
-  }
 
   Widget buildListTileForModuleHandBooks(
       AppLocalizations loc, BuildContext context) {

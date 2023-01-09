@@ -41,8 +41,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
     );
   }
 
-  Widget buildLoadedContent(List<Canteen> canteens) {
-    return InkWell(
+  Widget buildLoadedContent(List<Canteen> canteens) => InkWell(
       onTap: () => showDialog(
         context: context,
         builder: (ctx) => createCanteenSelectionDialog(canteens),
@@ -96,10 +95,8 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         ),
       ),
     );
-  }
 
-  Widget createCanteenSelectionDialog(List<Canteen> canteens) {
-    return AlertDialog(
+  Widget createCanteenSelectionDialog(List<Canteen> canteens) => AlertDialog(
       title: Text(_loc.canteen_selection_choose_canteen),
       content: SingleChildScrollView(
         child: SizedBox(
@@ -107,8 +104,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
           width: MediaQuery.of(context).size.height * 0.9,
           child: ListView.builder(
             itemCount: canteens.length,
-            itemBuilder: (context, index) {
-              return RadioListTile(
+            itemBuilder: (context, index) => RadioListTile(
                 title: Text(canteens[index].name),
                 activeColor: Colors.black,
                 value: canteens[index],
@@ -116,8 +112,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
                     .firstWhere((canteen) => canteen.id == _selectedCanteen.id),
                 onChanged: _selectCanteen,
                 controlAffinity: ListTileControlAffinity.trailing,
-              );
-            },
+              ),
           ),
         ),
       ),
@@ -131,7 +126,6 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         ),
       ],
     );
-  }
 
   void _selectCanteen(Canteen canteen) {
     setState(() => _selectedCanteen = canteen);

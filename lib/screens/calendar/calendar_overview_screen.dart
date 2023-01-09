@@ -88,11 +88,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   void _showFilterDialog() {
     showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return EventCategoryDialog(
+        builder: (BuildContext ctx) => EventCategoryDialog(
             selectedDate: _selectedDate,
-          );
-        });
+          ));
   }
 
   void _scrollToOffset([double offset]) {
@@ -156,9 +154,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           event.endTime.isAfter(_selectedDate) &&
               event.startTime.isBefore(_selectedDate)) {
         if (_filters != null) {
-          if (event.categories.any((category) {
-            return _filters.contains(category);
-          })) {
+          if (event.categories.any((category) => _filters.contains(category))) {
             _eventsOfMonth.add(event);
           }
         } else {
@@ -221,8 +217,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     }
   }
 
-  Widget _buildAppBar() {
-    return AppBar(
+  Widget _buildAppBar() => AppBar(
       title: Text(_loc.calendar_overview_title),
       centerTitle: true,
       actions: <Widget>[
@@ -240,7 +235,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         )
       ],
     );
-  }
 
   Widget _buildCardWithEventTiles(List<Event> eventsOfDay) {
     List<EventTile> eventTiles = [];
@@ -284,8 +278,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
   }
 
-  Widget _buildCardWithNameOfDay(int day) {
-    return Padding(
+  Widget _buildCardWithNameOfDay(int day) => Padding(
       padding: const EdgeInsets.only(top: 5.5, left: 7.0),
       child: SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -311,10 +304,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         ),
       ),
     );
-  }
 
-  Widget _buildCircleWithDayNumber(int day) {
-    return SizedBox(
+  Widget _buildCircleWithDayNumber(int day) => SizedBox(
       height: 50,
       width: 50,
       child: Card(
@@ -331,10 +322,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             )),
       ),
     );
-  }
 
-  Widget _buildSingleEventBlock(int day, List<Event> eventsOfDay) {
-    return Stack(
+  Widget _buildSingleEventBlock(int day, List<Event> eventsOfDay) => Stack(
       children: <Widget>[
         // Card with events of day
         _buildCardWithEventTiles(eventsOfDay),
@@ -344,10 +333,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         _buildCircleWithDayNumber(day)
       ],
     );
-  }
 
-  Widget _buildCalendarLoadingState() {
-    return Expanded(
+  Widget _buildCalendarLoadingState() => Expanded(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
@@ -362,7 +349,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         ],
       ),
     );
-  }
 
   Widget _buildCalendarLoadedState() {
     _setInitialScrollingOffset();
@@ -373,16 +359,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         child: ListView.builder(
             controller: _scrollController,
             itemCount: entries.length,
-            itemBuilder: (ctx, index) {
-              return _buildSingleEventBlock(
-                  entries[index].key, entries[index].value);
-            }),
+            itemBuilder: (ctx, index) => _buildSingleEventBlock(
+                  entries[index].key, entries[index].value)),
       ),
     );
   }
 
-  Widget _buildDefaultErrorState() {
-    return RefreshIndicator(
+  Widget _buildDefaultErrorState() => RefreshIndicator(
       onRefresh: _refresh,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -409,7 +392,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         ]),
       ),
     );
-  }
 
   Widget buildUiOnState(BuildContext context, CalendarState state) {
     if (state is CalendarLoading) {

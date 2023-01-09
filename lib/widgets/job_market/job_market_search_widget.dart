@@ -96,8 +96,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     return true;
   }
 
-  Widget _buildFilterWidget() {
-    return Stack(
+  Widget _buildFilterWidget() => Stack(
       children: <Widget>[
         // Calendar
         _buildFilter(),
@@ -105,10 +104,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         _buildFilterTitle(),
       ],
     );
-  }
 
-  Widget _buildFilter() {
-    return AnimatedCrossFade(
+  Widget _buildFilter() => AnimatedCrossFade(
       crossFadeState:
           _isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
       duration: const Duration(milliseconds: 300),
@@ -131,10 +128,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         ),
       ),
     );
-  }
 
-  Widget _buildFilterTitle() {
-    return Padding(
+  Widget _buildFilterTitle() => Padding(
       padding: const EdgeInsets.only(left: 10.0, right: 10.0, top: 10.0),
       child: GestureDetector(
         onTap: () {
@@ -196,7 +191,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         ),
       ),
     );
-  }
 
   Widget _buildJobSpecificFilterMask() {
     var config = Provider.of<Config>(context, listen: false);
@@ -256,8 +250,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     );
   }
 
-  Widget _buildLocationSpecificFilterMask() {
-    return Padding(
+  Widget _buildLocationSpecificFilterMask() => Padding(
       padding: const EdgeInsets.only(top: 16.0, left: 8.0, right: 10.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -361,10 +354,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         ],
       ),
     );
-  }
 
-  Widget _textFieldWidget(String hintText, TextEditingController controller) {
-    return Container(
+  Widget _textFieldWidget(String hintText, TextEditingController controller) => Container(
       decoration: _getBoxDecoration(),
       height: textFieldHeight,
       child: Row(children: [
@@ -411,10 +402,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
             }),
       ]),
     );
-  }
 
-  Widget _countryField() {
-    return GestureDetector(
+  Widget _countryField() => GestureDetector(
       onTap: () {
         _showCountrySingleChoiceAlertDialog(context);
       },
@@ -471,10 +460,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         ),
       ),
     );
-  }
 
-  Widget _facultyDropDownButton() {
-    return Container(
+  Widget _facultyDropDownButton() => Container(
       height: textFieldHeight,
       decoration: const BoxDecoration(
           color: Colors.white,
@@ -505,8 +492,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 ),
                 iconSize: dropdownIconSize,
                 isExpanded: true,
-                items: jobFilterOptions.faculties.map((Faculty item) {
-                  return DropdownMenuItem<Faculty>(
+                items: jobFilterOptions.faculties.map((Faculty item) => DropdownMenuItem<Faculty>(
                     value: item,
                     child: Text(
                       item.name,
@@ -514,8 +500,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           color: Colors.black, fontSize: foodSizeFilter),
                       overflow: TextOverflow.ellipsis,
                     ),
-                  );
-                }).toList(),
+                  )).toList(),
               ),
             ),
           ),
@@ -539,10 +524,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               ),
       ]),
     );
-  }
 
-  Widget _industryDropDownButtonMulti() {
-    return GestureDetector(
+  Widget _industryDropDownButtonMulti() => GestureDetector(
         onTap: () {
           _showMultiSelect(context, jobFilterOptions.industries,
               _loc.job_market_search_branch);
@@ -601,10 +584,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       ),
               ],
             )));
-  }
 
-  Widget _jobTypeDropDownButtonMulti() {
-    return GestureDetector(
+  Widget _jobTypeDropDownButtonMulti() => GestureDetector(
         onTap: () {
           _showMultiSelectJobTypes(
             context,
@@ -670,7 +651,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       ),
               ],
             )));
-  }
 
   _resetFilter() {
     setState(() {
@@ -736,11 +716,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     }
   }
 
-  BoxDecoration _getBoxDecoration() {
-    return const BoxDecoration(
+  BoxDecoration _getBoxDecoration() => const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.all(Radius.circular(8.0)));
-  }
 
   void _showMultiSelect(BuildContext context,
       List<JobIndustry> multiSelectItems, String title) async {
@@ -750,15 +728,13 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
-      builder: (BuildContext context) {
-        return MultiSelectDialog(
+      builder: (BuildContext context) => MultiSelectDialog(
           items: items,
           initialSelectedValues: jobIndustryListToKeyList(
                   selectedFilter.industries, jobFilterOptions.industries)
               .toSet(),
           title: title,
-        );
-      },
+        ),
     );
 
     if (selectedValues == null) {
@@ -806,15 +782,13 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
-      builder: (BuildContext context) {
-        return MultiSelectDialog(
+      builder: (BuildContext context) => MultiSelectDialog(
           items: items,
           initialSelectedValues: jobTypeListToKeyList(
                   selectedFilter.jobTypes, jobFilterOptions.jobTypes)
               .toSet(),
           title: title,
-        );
-      },
+        ),
     );
 
     if (selectedValues == null) {
@@ -884,9 +858,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     showDialog(
         context: context,
-        builder: (BuildContext context) {
-          return StatefulBuilder(builder: (context, setState) {
-            return AlertDialog(
+        builder: (BuildContext context) => StatefulBuilder(builder: (context, setState) => AlertDialog(
               title: Column(
                 children: [
                   Align(
@@ -968,8 +940,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   shrinkWrap: false,
                   itemCount:
                       filteredCountries == null ? 0 : filteredCountries.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return Ink(
+                  itemBuilder: (BuildContext context, int index) => Ink(
                       child: InkWell(
                         onTap: () {
                           setState(() {
@@ -981,13 +952,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           title: Text(filteredCountries[index]),
                         ),
                       ),
-                    );
-                  },
+                    ),
                 ),
               ),
-            );
-          });
-        });
+            )));
   }
 
   void _setSelectedCountry(String country) {

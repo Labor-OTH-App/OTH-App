@@ -96,8 +96,7 @@ class _RearrangeableFeaturePageviewState
   bool _isUpdatingBeforeAnimation = false;
 
   Widget _buildNotificationIcon(
-      int notificationCount, bool visible, String name) {
-    return Visibility(
+      int notificationCount, bool visible, String name) => Visibility(
         visible: notificationCount > 0 && visible,
         child: Positioned(
           right: 0,
@@ -126,7 +125,6 @@ class _RearrangeableFeaturePageviewState
                 )),
           ),
         ));
-  }
 
   Widget _buildNotificationBadge(String name) {
     if (name == 'JOBBÖRSE') {
@@ -252,8 +250,7 @@ class _RearrangeableFeaturePageviewState
   }
 
   Widget _getFeatureButtonContainer(
-      homeScreenButtonSize, homeScreenButtonIconSize, icon, onPressed) {
-    return Container(
+      homeScreenButtonSize, homeScreenButtonIconSize, icon, onPressed) => Container(
         margin: const EdgeInsets.only(bottom: 2),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
@@ -273,7 +270,6 @@ class _RearrangeableFeaturePageviewState
             color: Theme.of(context).primaryColor,
             icon: icon,
             onPressed: onPressed));
-  }
 
   // This function is needed for switching the screen once a feature button has been dragged to the edge
   // of the screen and a new page in that direction exists.
@@ -469,17 +465,13 @@ class _RearrangeableFeaturePageviewState
     Widget draggableFeatureButton = Expanded(
         child: Opacity(
             opacity: _opacityMap[feature],
-            child: DragTarget(builder: (context, accepted, rejected) {
-              return _getAnimatedBuilder(
+            child: DragTarget(builder: (context, accepted, rejected) => _getAnimatedBuilder(
                   feature,
                   featureButton,
                   homeScreenButtonSize,
                   homeScreenButtonIconSize,
                   iconPath,
-                  onPressed);
-            }, onWillAccept: (data) {
-              return true;
-            }, onAccept: (data) {
+                  onPressed), onWillAccept: (data) => true, onAccept: (data) {
               _reorderFeatureList(data, feature, swapAnimation);
             })));
     return draggableFeatureButton;
@@ -495,17 +487,13 @@ class _RearrangeableFeaturePageviewState
     Widget draggableFeatureButton = Flexible(
         child: Opacity(
             opacity: _opacityMap[feature],
-            child: DragTarget(builder: (context, accepted, rejected) {
-              return _getAnimatedBuilder(
+            child: DragTarget(builder: (context, accepted, rejected) => _getAnimatedBuilder(
                   feature,
                   featureButton,
                   homeScreenButtonSize,
                   homeScreenButtonIconSize,
                   iconPath,
-                  onPressed);
-            }, onWillAccept: (data) {
-              return true;
-            }, onAccept: (data) {
+                  onPressed), onWillAccept: (data) => true, onAccept: (data) {
               _reorderFeatureList(data, feature, swapAnimation);
             })));
     return draggableFeatureButton;
@@ -671,10 +659,8 @@ class _RearrangeableFeaturePageviewState
     return rows;
   }
 
-  int _getTotalPageAmount() {
-    return (navButtonList.length / (featureRowsPerPage * featuresPerRow))
+  int _getTotalPageAmount() => (navButtonList.length / (featureRowsPerPage * featuresPerRow))
         .ceil();
-  }
 
   int _getIndexOfLastRowOfPage(int currentIndex, int remaingFeatureAmount) {
     int rowsNeededForRemainingFeatures =
@@ -788,9 +774,7 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
       : super(parent: parent);
 
   @override
-  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) {
-    return CustomPageViewScrollPhysics(parent: buildParent(ancestor));
-  }
+  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) => CustomPageViewScrollPhysics(parent: buildParent(ancestor));
 
   @override
   SpringDescription get spring => const SpringDescription(

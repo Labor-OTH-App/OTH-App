@@ -10,23 +10,13 @@ class PushNotificationTopicsRepository {
     _store = PushNotificationTopicsStore.instance;
   }
 
-  Future<void> setTopic(PushNotificationTopic topic) {
-    return _store.update(topic);
-  }
+  Future<void> setTopic(PushNotificationTopic topic) => _store.update(topic);
 
-  Future<void> setTopics(List<PushNotificationTopic> topics) {
-    return _store.updateAll(topics);
-  }
+  Future<void> setTopics(List<PushNotificationTopic> topics) => _store.updateAll(topics);
 
-  Future<PushNotificationTopic> getTopic(String key) {
-    return _store.getByKey(key);
-  }
+  Future<PushNotificationTopic> getTopic(String key) => _store.getByKey(key);
 
-  Future<List<PushNotificationTopic>> getTopics() {
-    return _store.getAll();
-  }
+  Future<List<PushNotificationTopic>> getTopics() => _store.getAll();
 
-  Future<void> removeTopic(PushNotificationTopic topic) {
-    return _store.delete(topic);
-  }
+  Future<void> removeTopic(PushNotificationTopic topic) => _store.delete(topic);
 }

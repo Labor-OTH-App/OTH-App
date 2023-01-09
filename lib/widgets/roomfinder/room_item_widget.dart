@@ -184,8 +184,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         primary: false,
         shrinkWrap: true,
         itemCount: widget.room.times.length,
-        itemBuilder: (BuildContext context, int index) {
-          return Text(
+        itemBuilder: (BuildContext context, int index) => Text(
             '${_loc.room_item_free_from.toUpperCase()} ${widget.room.times[index].start == 'start'
                     ? _loc.room_item_free_from_now.toUpperCase()
                     : widget.room.times[index].start}${widget.room.times[index].end == 'end'
@@ -197,8 +196,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                 fontSize: 17,
                 color: Colors.black,
                 fontWeight: FontWeight.normal),
-          );
-        },
+          ),
       );
     }
   }

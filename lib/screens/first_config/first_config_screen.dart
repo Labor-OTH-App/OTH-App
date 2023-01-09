@@ -35,8 +35,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
       BuildContext context, String title, String description) {
     showDialog(
         context: context,
-        builder: (context) {
-          return AlertDialog(
+        builder: (context) => AlertDialog(
             title: Text(title),
             content: Text(
               description,
@@ -49,8 +48,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                 },
               )
             ],
-          );
-        });
+          ));
   }
 
   @override

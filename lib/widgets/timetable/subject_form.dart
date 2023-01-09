@@ -139,8 +139,7 @@ class _SubjectFormState extends State<SubjectForm> {
     return lectureNames;
   }
 
-  InputDecoration _getInputDecoration(String hintText) {
-    return InputDecoration(
+  InputDecoration _getInputDecoration(String hintText) => InputDecoration(
       hintText: hintText,
       errorMaxLines: 1,
       errorText: 'Null',
@@ -156,13 +155,10 @@ class _SubjectFormState extends State<SubjectForm> {
                   ? Colors.red.shade700
                   : textColor),
     );
-  }
 
-  BoxDecoration _getBoxDecoration() {
-    return const BoxDecoration(
+  BoxDecoration _getBoxDecoration() => const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
-  }
 
   void _selectColor(Color color) {
     if (_selectedColor != color) widget.onChanged('_');
@@ -241,8 +237,7 @@ class _SubjectFormState extends State<SubjectForm> {
     );
   }
 
-  Widget _getSubjectFormFields() {
-    return Padding(
+  Widget _getSubjectFormFields() => Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -280,10 +275,8 @@ class _SubjectFormState extends State<SubjectForm> {
         ],
       ),
     );
-  }
 
-  Widget _getNameField() {
-    return Container(
+  Widget _getNameField() => Container(
       width: MediaQuery.of(context).size.width - 132,
       height: textFieldHeight,
       decoration: _getBoxDecoration(),
@@ -299,10 +292,8 @@ class _SubjectFormState extends State<SubjectForm> {
             return _buildDefaultTextFormField();
           }),
     );
-  }
 
-  Widget _buildDefaultTextFormField() {
-    return TextFormField(
+  Widget _buildDefaultTextFormField() => TextFormField(
       decoration: _getInputDecoration(_loc.timetable_subject_form_name),
       initialValue: _subject.name,
       focusNode: _nameFocus,
@@ -314,15 +305,11 @@ class _SubjectFormState extends State<SubjectForm> {
       onChanged: widget.onChanged,
       onSaved: _saveName,
     );
-  }
 
-  Widget _buildTypeAheadFormField() {
-    return TypeAheadFormField<Lecture>(
-      itemBuilder: (context, suggestion) {
-        return ListTile(
+  Widget _buildTypeAheadFormField() => TypeAheadFormField<Lecture>(
+      itemBuilder: (context, suggestion) => ListTile(
           title: Text(suggestion.name),
-        );
-      },
+        ),
       suggestionsCallback: _getNameSuggestions,
       noItemsFoundBuilder: _getNoItemsFoundWidget,
       onSuggestionSelected: (suggestion) {
@@ -345,10 +332,8 @@ class _SubjectFormState extends State<SubjectForm> {
       validator: _validateName,
       onSaved: _saveName,
     );
-  }
 
-  Widget _getNoItemsFoundWidget(BuildContext context) {
-    return Padding(
+  Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
       padding: const EdgeInsets.all(8.0),
       child: Text(
         _loc.timetable_subject_form_no_recommendations,
@@ -356,10 +341,8 @@ class _SubjectFormState extends State<SubjectForm> {
             color: Theme.of(context).disabledColor, fontSize: foodSizeFilter),
       ),
     );
-  }
 
-  Widget _getShortNameField() {
-    return Container(
+  Widget _getShortNameField() => Container(
       width: 75,
       height: textFieldHeight,
       decoration: _getBoxDecoration(),
@@ -377,21 +360,17 @@ class _SubjectFormState extends State<SubjectForm> {
         onSaved: _saveShortName,
       ),
     );
-  }
 
-  Widget _getProfessorField() {
-    return Padding(
+  Widget _getProfessorField() => Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
         width: MediaQuery.of(context).size.width - 132,
         height: textFieldHeight,
         decoration: _getBoxDecoration(),
         child: TypeAheadFormField(
-          itemBuilder: (context, suggestion) {
-            return ListTile(
+          itemBuilder: (context, suggestion) => ListTile(
               title: Text(suggestion),
-            );
-          },
+            ),
           suggestionsCallback: _getProfSuggestions,
           noItemsFoundBuilder: _getNoItemsFoundWidget,
           onSuggestionSelected: (suggestion) {
@@ -416,10 +395,8 @@ class _SubjectFormState extends State<SubjectForm> {
         ),
       ),
     );
-  }
 
-  Widget _getInfoField() {
-    return Padding(
+  Widget _getInfoField() => Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
         height: textFieldHeight * 2,
@@ -440,18 +417,15 @@ class _SubjectFormState extends State<SubjectForm> {
         ),
       ),
     );
-  }
 
-  Widget _getColorField() {
-    return SizedBox(
+  Widget _getColorField() => SizedBox(
       width: 75,
       height: textFieldHeight,
       child: TextButton(
           onPressed: () {
             showDialog(
               context: context,
-              builder: (BuildContext context) {
-                return AlertDialog(
+              builder: (BuildContext context) => AlertDialog(
                   title: Text(_loc.timetable_subject_color_select),
                   content: SingleChildScrollView(
                     child: BlockPicker(
@@ -464,8 +438,7 @@ class _SubjectFormState extends State<SubjectForm> {
                       availableColors: defaultColors,
                     ),
                   ),
-                );
-              },
+                ),
             );
           },
           style: TextButton.styleFrom(
@@ -481,5 +454,4 @@ class _SubjectFormState extends State<SubjectForm> {
                       ? const Color(0xffffffff)
                       : const Color(0xff000000)))),
     );
-  }
 }

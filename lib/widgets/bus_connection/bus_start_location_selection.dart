@@ -44,8 +44,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
     );
   }
 
-  Widget buildLoadedContent(List<BusStartLocation> busStartLocations) {
-    return Container(
+  Widget buildLoadedContent(List<BusStartLocation> busStartLocations) => Container(
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor,
         borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -84,11 +83,9 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
         ),
       ),
     );
-  }
 
   Widget createSelectedBusConnectionDialog(
-      List<BusStartLocation> busStartLocations) {
-    return AlertDialog(
+      List<BusStartLocation> busStartLocations) => AlertDialog(
       title: Text(_loc.bus_start_location_selection_dialog_title),
       content: SingleChildScrollView(
         child: SizedBox(
@@ -96,8 +93,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
           width: MediaQuery.of(context).size.width * 0.9,
           child: ListView.builder(
             itemCount: busStartLocations.length,
-            itemBuilder: (context, index) {
-              return RadioListTile(
+            itemBuilder: (context, index) => RadioListTile(
                 title: Text(busStartLocations[index].name),
                 activeColor: Colors.black,
                 value: busStartLocations[index],
@@ -105,8 +101,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                     busStartLocation.id == _selectedBusStartLocation.id),
                 onChanged: _selectBusStartLocation,
                 controlAffinity: ListTileControlAffinity.trailing,
-              );
-            },
+              ),
           ),
         ),
       ),
@@ -117,7 +112,6 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
         ),
       ],
     );
-  }
 
   void _selectBusStartLocation(BusStartLocation busStartLocation) {
     setState(() => _selectedBusStartLocation = busStartLocation);

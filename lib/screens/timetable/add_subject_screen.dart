@@ -78,12 +78,10 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
   }
 
-  Future<bool> _showNotSavedDialog() async {
-    return await showDialog<bool>(
+  Future<bool> _showNotSavedDialog() async => await showDialog<bool>(
         context: context,
         barrierDismissible: false,
-        builder: (BuildContext ctx) {
-          return AlertDialog(
+        builder: (BuildContext ctx) => AlertDialog(
             title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
             content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
             actions: [
@@ -106,9 +104,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                 },
               )
             ],
-          );
-        });
-  }
+          ));
 
   void _addOccurrence() {
     setState(() {
@@ -205,8 +201,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   void _showMissingDialog(String title, String content) {
     showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return AlertDialog(
+        builder: (BuildContext ctx) => AlertDialog(
             title: Text(title),
             content: Text(content),
             actions: [
@@ -218,8 +213,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                 onPressed: () => Navigator.of(context).pop(),
               )
             ],
-          );
-        });
+          ));
   }
 
   Future _saveTimetableOccurrences() async {
@@ -356,15 +350,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     );
   }
 
-  Widget _buildAppBar() {
-    return AppBar(
+  Widget _buildAppBar() => AppBar(
       title: Text(_loc.timetable_add_subject_title.toUpperCase()),
       centerTitle: true,
     );
-  }
 
-  Widget _buildForm() {
-    return WillPopScope(
+  Widget _buildForm() => WillPopScope(
       onWillPop: _onWillPop,
       child: Form(
         key: _formKey,
@@ -373,7 +364,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         ),
       ),
     );
-  }
 
   List<Widget> _getListView() {
     List<Widget> basic = [];
@@ -420,8 +410,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return basic;
   }
 
-  Widget _getAddButton() {
-    return Padding(
+  Widget _getAddButton() => Padding(
       padding: const EdgeInsets.only(top: 16.0, right: 16.0),
       child: Align(
         alignment: Alignment.bottomCenter,
@@ -447,10 +436,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         ),
       ),
     );
-  }
 
-  Widget _getFAB() {
-    return FloatingActionButton(
+  Widget _getFAB() => FloatingActionButton(
       tooltip: _loc.timetable_add_subject_fab_tooltip,
       onPressed: _saveSubject,
       backgroundColor: Theme.of(context).primaryColor,
@@ -459,5 +446,4 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         color: Colors.white,
       ),
     );
-  }
 }

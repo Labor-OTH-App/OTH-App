@@ -72,8 +72,7 @@ class HelpScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHelpEntry(String title, String description) {
-    return Column(
+  Widget _buildHelpEntry(String title, String description) => Column(
       children: [
         Text(
           '$title\n',
@@ -88,5 +87,4 @@ class HelpScreen extends StatelessWidget {
         )
       ],
     );
-  }
 }

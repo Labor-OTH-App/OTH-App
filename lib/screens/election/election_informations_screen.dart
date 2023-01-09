@@ -56,8 +56,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     );
   }
 
-  Widget _getLoadedContent(String type) {
-    return Column(
+  Widget _getLoadedContent(String type) => Column(
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
@@ -190,5 +189,4 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
         )
       ],
     );
-  }
 }

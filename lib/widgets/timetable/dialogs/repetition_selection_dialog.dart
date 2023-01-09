@@ -35,8 +35,7 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
           shrinkWrap: true,
           primary: true,
           itemCount: 4,
-          itemBuilder: (context, index) {
-            return RadioListTile(
+          itemBuilder: (context, index) => RadioListTile(
               activeColor: Theme.of(context).primaryColor,
               groupValue: _selectedRepetition,
               value: index,
@@ -50,8 +49,7 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
                 _selectedRepetition = newVal;
                 setState(() {});
               },
-            );
-          },
+            ),
         ),
       ),
       actions: <Widget>[

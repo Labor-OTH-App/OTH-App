@@ -61,8 +61,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
         ],
       );
 
-  Widget _jobItemsListView() {
-    return BlocBuilder(
+  Widget _jobItemsListView() => BlocBuilder(
       bloc: BlocProvider.of<JobMarketBloc>(context),
       builder: (BuildContext context, JobMarketState state) {
         if (state is JobMarketUninitialized) {
@@ -78,10 +77,8 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
         return _getErrorContent();
       },
     );
-  }
 
-  Widget _getLoadedContent(List<JobItem> favoriteJobItems) {
-    return ListView.builder(
+  Widget _getLoadedContent(List<JobItem> favoriteJobItems) => ListView.builder(
       key: Key(favoriteJobItems.length.toString()),
       itemCount: favoriteJobItems.length,
       itemBuilder: (BuildContext context, int index) => JobItemWidget(
@@ -89,16 +86,12 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
           isFavorite: favoriteJobItems[index].isFavorite,
           showDeleteDialog: true),
     );
-  }
 
-  Widget _getLoadingContent() {
-    return Center(
+  Widget _getLoadingContent() => Center(
       child: LoadingIndicator(context).get(),
     );
-  }
 
-  Widget _getErrorContent() {
-    return Center(
+  Widget _getErrorContent() => Center(
         child: Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
@@ -106,14 +99,11 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
         textAlign: TextAlign.center,
       ),
     ));
-  }
 
-  Future _asyncConfirmDialog(BuildContext context) async {
-    return showDialog(
+  Future _asyncConfirmDialog(BuildContext context) async => showDialog(
       context: context,
       barrierDismissible: false, // user must tap button for close dialog!
-      builder: (BuildContext context) {
-        return AlertDialog(
+      builder: (BuildContext context) => AlertDialog(
           title: Text(_loc.job_market_favorites_alert_remove_title),
           content: Text(_loc.job_market_favorites_alert_remove_content),
           actions: [
@@ -130,8 +120,6 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
               },
             )
           ],
-        );
-      },
+        ),
     );
-  }
 }

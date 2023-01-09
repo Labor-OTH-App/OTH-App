@@ -10,8 +10,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
 
   CalendarSearchDelegate() : super(searchFieldLabel: 'Suche');
 
-  Widget _buildCalendarSearchingState() {
-    return Center(
+  Widget _buildCalendarSearchingState() => Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
@@ -24,10 +23,8 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         ],
       ),
     );
-  }
 
-  Widget _buildDefaultErrorState() {
-    return Center(
+  Widget _buildDefaultErrorState() => Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
@@ -40,7 +37,6 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         ],
       ),
     );
-  }
 
   Widget _buildCalendarEventsSearchResultsState(List<Event> events) {
     List<Event> eventsInFuture = [];
@@ -96,18 +92,15 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     }
   }
 
-  Widget _buildTitle(String text) {
-    return Padding(
+  Widget _buildTitle(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 8.0),
       child: Text(
         text,
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
       ),
     );
-  }
 
-  Widget _buildEvents(List<Event> events) {
-    return ListView.separated(
+  Widget _buildEvents(List<Event> events) => ListView.separated(
       primary: false,
       shrinkWrap: true,
       itemCount: events.length,
@@ -121,13 +114,10 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
               arguments: event),
         );
       },
-      separatorBuilder: (context, index) {
-        return const Divider(
+      separatorBuilder: (context, index) => const Divider(
           color: Colors.black,
-        );
-      },
+        ),
     );
-  }
 
   @override
   List<Widget> buildActions(BuildContext context) {
@@ -180,9 +170,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   }
 
   @override
-  Widget buildSuggestions(BuildContext context) {
-    return Container();
-  }
+  Widget buildSuggestions(BuildContext context) => Container();
 
   @override
   ThemeData appBarTheme(BuildContext context) {

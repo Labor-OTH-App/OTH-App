@@ -38,21 +38,15 @@ class PushNotificationService {
 
   /// Subscribes to or unsubscribes from this `topic` according to
   /// its `subscribed` value.
-  Future<void> updateTopicSubscription(PushNotificationTopic topic) {
-    return topic.subscribed
+  Future<void> updateTopicSubscription(PushNotificationTopic topic) => topic.subscribed
         ? subscribeToTopic(topic.key)
         : unsubscribeFromTopic(topic.key);
-  }
 
   /// Subscribes to the topic with the given name.
-  Future<void> subscribeToTopic(String topic) {
-    return FirebaseMessaging.instance.subscribeToTopic(topic);
-  }
+  Future<void> subscribeToTopic(String topic) => FirebaseMessaging.instance.subscribeToTopic(topic);
 
   /// Unsubscribes from the topic with the given name.
-  Future<void> unsubscribeFromTopic(String topic) {
-    return FirebaseMessaging.instance.unsubscribeFromTopic(topic);
-  }
+  Future<void> unsubscribeFromTopic(String topic) => FirebaseMessaging.instance.unsubscribeFromTopic(topic);
 
   Future<void> _checkInitialMessage(BuildContext context) async {
     var msg = await FirebaseMessaging.instance.getInitialMessage();

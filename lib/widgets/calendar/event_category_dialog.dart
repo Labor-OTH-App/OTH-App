@@ -82,19 +82,15 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
     );
   }
 
-  Widget _getLoadingContent() {
-    return Center(
+  Widget _getLoadingContent() => Center(
       child: LoadingIndicator(context).get(),
     );
-  }
 
-  Widget _getErrorContent() {
-    return Padding(
+  Widget _getErrorContent() => Padding(
       padding: const EdgeInsets.all(16),
       child:
           Text(_loc.event_category_loading_error, textAlign: TextAlign.center),
     );
-  }
 }
 
 class FilterList extends StatefulWidget {
@@ -150,9 +146,7 @@ class _FilterListState extends State<FilterList> {
               if (index == 0) {
                 return CheckboxListTile(
                   activeColor: Theme.of(context).primaryColor,
-                  value: _eventCategories.every((value) {
-                    return value.isSelected == true;
-                  }),
+                  value: _eventCategories.every((value) => value.isSelected == true),
                   onChanged: (allSelected) => _handleAllSelected(allSelected),
                   title: Text(_loc.filter_list_select_all),
                 );

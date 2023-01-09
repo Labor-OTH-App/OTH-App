@@ -63,12 +63,10 @@ class CalendarStore {
   }
 
   Future<List<Event>> getSearchedEvents(String searchTerm) async {
-    final finder = Finder(filter: Filter.custom((snapshot) {
-      return Event.fromJson(snapshot.value)
+    final finder = Finder(filter: Filter.custom((snapshot) => Event.fromJson(snapshot.value)
           .name
           .toLowerCase()
-          .contains(searchTerm.toLowerCase());
-    }));
+          .contains(searchTerm.toLowerCase())));
     final recordSnapshots =
         await _calendarStore.find(await _db, finder: finder);
 
@@ -79,9 +77,7 @@ class CalendarStore {
   }
 
   List<Event> _sortEvents(List<Event> events) {
-    events.sort((a, b) {
-      return a.startTime.compareTo(b.startTime);
-    });
+    events.sort((a, b) => a.startTime.compareTo(b.startTime));
     return events;
   }
 }
