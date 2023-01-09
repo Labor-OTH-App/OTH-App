@@ -63,7 +63,7 @@ class Event {
 
     String jsonDescription = '';
     description.split('\n').forEach(
-        (string) => jsonDescription += string.replaceAll('"', '\\"').trim());
+        (string) => jsonDescription += string.replaceAll('"', r'\"').trim());
     return '{"eventId" : "$eventId", "eventType" : "$eventType", '
         '"categories" : [${jsonCategories.substring(0, jsonCategories.length - 1)}], '
         '"name" : "$name", "startTime" : "$startTime", "endTime" : "$endTime", "isAllDay" : "$isAllDay", '
@@ -72,7 +72,8 @@ class Event {
   }
 
   @override
-  String toString() => 'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, isAllDay: $isAllDay, location: $location, organizer: ${organizer.toString()}, description: $description}';
+  String toString() =>
+      'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, isAllDay: $isAllDay, location: $location, organizer: ${organizer.toString()}, description: $description}';
 
   Map<String, dynamic> toMap() {
     final map = Map<String, dynamic>();

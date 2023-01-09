@@ -100,9 +100,9 @@ linter:
     unnecessary_library_directive: true
     unnecessary_parenthesis: true
     unnecessary_raw_strings: true
-    use_enums: false
-    use_raw_strings: false
-    use_super_parameters: false
+    use_enums: true
+    use_raw_strings: true
+    use_super_parameters: true
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
