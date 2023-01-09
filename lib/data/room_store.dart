@@ -24,7 +24,7 @@ class RoomStore {
   }
 
   Future update(List<UniversityRoom> rooms) async {
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _roomStore.delete(txn);
 

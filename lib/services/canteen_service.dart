@@ -13,15 +13,15 @@ class CanteenService {
 
   Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async {
     try {
-      var canteenId = canteen.id;
+      final canteenId = canteen.id;
 
-      var dateString = _dateFormat.format(date);
+      final dateString = _dateFormat.format(date);
 
       final response = await _baseService
           .get('${APIConfig.openMensaApi}/$canteenId/days/$dateString/meals');
       final rawFood = List.from(response.data);
 
-      List<Food> foodItems =
+      final List<Food> foodItems =
           rawFood.map((food) => Food.fromJson(food)).toList();
 
       final String postData =

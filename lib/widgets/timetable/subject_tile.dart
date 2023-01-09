@@ -67,7 +67,7 @@ class _SubjectTileState extends State<SubjectTile> {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return InkWell(
       onTap: () => _editSubject(widget.subject, context),

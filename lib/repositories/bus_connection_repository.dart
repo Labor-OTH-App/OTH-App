@@ -36,10 +36,10 @@ class BusConnectionRepository {
   Future<BusStartLocation> getStoredBusStartLocation() async {
     _prefs ??= await SharedPreferences.getInstance();
 
-    var busStartLocations = getBusStartLocations();
+    final busStartLocations = getBusStartLocations();
 
     if (_prefs.containsKey(recentSelectedBusStartLocation)) {
-      var storedBusStartLocationId =
+      final storedBusStartLocationId =
           _prefs.getInt(recentSelectedBusStartLocation);
 
       return busStartLocations.firstWhere(

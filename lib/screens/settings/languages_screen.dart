@@ -8,7 +8,7 @@ class LanguagesScreen extends StatelessWidget {
   static const routeName = '/languages-screen';
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(title: Text(loc.languages_title.toUpperCase())),

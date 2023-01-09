@@ -18,7 +18,7 @@ class OverviewItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return Stack(
       children: <Widget>[
@@ -116,7 +116,7 @@ class OverviewItemWidget extends StatelessWidget {
   }
 
   Widget _buildPlanDialog(BuildContext context, AppLocalizations loc) {
-    var size = MediaQuery.of(context).size;
+    final size = MediaQuery.of(context).size;
 
     return AlertDialog(
       title: Text(
@@ -133,9 +133,9 @@ class OverviewItemWidget extends StatelessWidget {
             child: ListView.builder(
               itemCount: buildings.plans.length,
               itemBuilder: (context, index) {
-                var plan = buildings.plans[index];
+                final plan = buildings.plans[index];
 
-                var description = getFloorDescription(plan.floor);
+                final description = getFloorDescription(plan.floor);
 
                 // Build UI widget
                 return Row(

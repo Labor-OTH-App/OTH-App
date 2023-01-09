@@ -20,7 +20,7 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
     if (event is InitTimetable) {
       yield TimetableLoading();
       try {
-        List<Subject> subjects = await _timetableStore.getAll();
+        final List<Subject> subjects = await _timetableStore.getAll();
         yield TimetableLoaded(subjects);
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading timetable.', error, stacktrace);
@@ -28,7 +28,7 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
     }
     if (event is UpdateTimetable) {
       try {
-        List<Subject> subjects = await _timetableStore.getAll();
+        final List<Subject> subjects = await _timetableStore.getAll();
         yield TimetableLoading();
         yield TimetableLoaded(subjects);
       } on Exception catch (error, stacktrace) {

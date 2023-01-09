@@ -54,7 +54,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   DateTime _newEndDate;
 
   void _getRouteArguments(BuildContext context) {
-    TimetableOccurrenceScreenArguments arguments =
+    final TimetableOccurrenceScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
     _timetableOccurrence = arguments.timetableOccurrence;
     _subject = arguments.subject;
@@ -132,7 +132,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                   _loc.timetable_occurrence_dialog_oth_delete_content_series,
               onDelete: () async {
                 bool last = false;
-                int index = _subject.occurrences
+                final int index = _subject.occurrences
                     .indexWhere((element) => element.id == _occurrence.id);
                 //if there is only one occurrence --> subject has to be deleted
                 if (_subject.occurrences.length == 1) {
@@ -428,7 +428,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         _timetableOccurrence.eventNote == null) {
       text = _loc.timetable_occurrence_note;
     }
-    bool subjectHasNote =
+    final bool subjectHasNote =
         _subject.generalNote != null && _subject.generalNote != '';
     return Container(
       decoration: BoxDecoration(

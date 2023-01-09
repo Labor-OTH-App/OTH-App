@@ -92,7 +92,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             if (_faculties.isNotEmpty) {
               await FacultyStore.instance
                   .update(_faculties, saveFeedSelection: false);
-              List<Feed> feeds = [];
+              final List<Feed> feeds = [];
               for (final Feed f in _additionalFeeds) {
                 if (f.selected) {
                   feeds.add(f);
@@ -119,7 +119,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
 
   Future<void> _updateAdditionalSelectedFeeds(List<Feed> additionalFeeds) async {
     final prefs = await SharedPreferences.getInstance();
-    List<String> feeds = [];
+    final List<String> feeds = [];
     for (final Feed f in additionalFeeds) {
       feeds.add(f.alias);
     }
@@ -181,7 +181,7 @@ class _FacultyListState extends State<FacultyList> {
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
-    List<Feed> additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
+    final List<Feed> additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
 
     return SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,

@@ -41,7 +41,7 @@ class JobMarketService {
       DateTime since,
       int max = 20}) async {
     try {
-      Map<String, dynamic> payload = {'max': max};
+      final Map<String, dynamic> payload = {'max': max};
 
       if (faculty.isNotEmpty) payload['faculty'] = faculty;
       if (type != null && type.isNotEmpty) payload['type'] = type;
@@ -57,9 +57,9 @@ class JobMarketService {
       final response = await _baseService.post(
           apiUrl + APIConfig.jobMarketListJobs, payload);
 
-      List rawJobs = List.from(response.data);
+      final List rawJobs = List.from(response.data);
 
-      List<JobItem> jobItems =
+      final List<JobItem> jobItems =
           rawJobs.map((job) => JobItem.fromJson(job)).toList();
 
       return jobItems;
@@ -83,7 +83,7 @@ class JobMarketService {
 
   Future<int> getNewJobs(DateTime since) async {
     try {
-      var queryParameters = {'since': dateFormat.format(since)};
+      final queryParameters = {'since': dateFormat.format(since)};
 
       final response = await _baseService
           .get(apiUrl + APIConfig.jobMarketNewJobs, query: queryParameters);

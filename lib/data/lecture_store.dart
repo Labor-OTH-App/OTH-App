@@ -24,7 +24,7 @@ class LectureStore {
   }
 
   Future update(List<Lecture> lectures) async {
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _lectureStore.delete(txn);
 

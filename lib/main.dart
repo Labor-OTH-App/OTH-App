@@ -118,17 +118,17 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Trust OTH-API with public certificate
-  ByteData data =
+  final ByteData data =
       await PlatformAssetBundle().load('assets/ca/oth_app_server.crt');
   SecurityContext.defaultContext
       .setTrustedCertificatesBytes(data.buffer.asUint8List());
 
   // Android initialization settings of local notifications
-  var initializationSettingsAndroid =
-      const AndroidInitializationSettings('app_icon');
+  const initializationSettingsAndroid =
+      AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
-  var initializationSettingsIOS = IOSInitializationSettings(
+  final initializationSettingsIOS = IOSInitializationSettings(
       onDidReceiveLocalNotification:
           (int id, String title, String body, String payload) async {
     didReceiveLocalNotificationSubject.add(ReceivedNotification(
@@ -136,7 +136,7 @@ void main() async {
   });
 
   // initialize the settings
-  var initializationSettings = InitializationSettings(
+  final initializationSettings = InitializationSettings(
       android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
       onSelectNotification: (String payload) async {
@@ -157,7 +157,7 @@ class OthApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return MultiProvider(
       providers: [
@@ -344,7 +344,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Future<void> goToScreenAfterNotification(String payload) async {
     if (payload != null && payload != '') {
-      Map<String, dynamic> jsonPayload = json.decode(payload);
+      final Map<String, dynamic> jsonPayload = json.decode(payload);
 
       Navigator.of(context).popUntil((route) => route.isFirst);
 
@@ -382,29 +382,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Checks whether there are currently elections and displays the election button if data from the backend is provided
   /// Note: In debug mode you can (de)activate the election button in the debug_config.dart
   Widget _buildElectionButton() {
-    ElectionRepository electionRepository = ElectionRepository.instance;
+    final ElectionRepository electionRepository = ElectionRepository.instance;
     return FutureBuilder(
         future: electionRepository.fetchElectionInfo(),
         builder: (context, AsyncSnapshot<ElectionInfo> snapshot) {
           if (snapshot.hasData) {
-            DateTime dateNow = DateTime.now();
-            ElectionInfo electionInfo = snapshot.data;
+            final DateTime dateNow = DateTime.now();
+            final ElectionInfo electionInfo = snapshot.data;
 
             if (isElectionInTime(electionInfo, dateNow) ||
                 (activeElectionScreenInDebug(isReleaseMode: kReleaseMode))) {
               // format text for button
-              DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
-              String date =
+              final DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
+              final String date =
                   '${formatter.format(electionInfo.electionStart)} - ${formatter.format(electionInfo.electionEnd)}';
               // get year for heading
-              String heading =
+              final String heading =
                   '${_loc.main_election_heading} ${DateFormat("yyyy").format(electionInfo.electionStart)}';
 
               // scaling
-              double maxHeight = MediaQuery.of(context).size.height / 8;
-              double maxWidth = MediaQuery.of(context).size.width * 0.9;
-              double marginLeftRight = MediaQuery.of(context).size.width * 0.05;
-              double containerHeight = 35;
+              final double maxHeight = MediaQuery.of(context).size.height / 8;
+              final double maxWidth = MediaQuery.of(context).size.width * 0.9;
+              final double marginLeftRight = MediaQuery.of(context).size.width * 0.05;
+              const double containerHeight = 35;
 
               return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,

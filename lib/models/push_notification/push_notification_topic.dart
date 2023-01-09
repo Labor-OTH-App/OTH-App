@@ -9,7 +9,7 @@ class PushNotificationTopic extends Equatable {
     ];
 
   static String getLocalizedTopicByKey(BuildContext context, String topic) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     switch (topic) {
       case 'JOB_MARKET':

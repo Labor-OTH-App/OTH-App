@@ -28,7 +28,7 @@ class EventTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    NewsFeedState state = BlocProvider.of<NewsFeedBloc>(context).state;
+    final NewsFeedState state = BlocProvider.of<NewsFeedBloc>(context).state;
     Faculty faculty;
 
     if (state is NewsFeedLoaded) {
@@ -108,7 +108,7 @@ class EventTile extends StatelessWidget {
 
   Widget getNotificationIcon() {
     try {
-      List<PendingNotificationRequest> r = activeNotifications
+      final List<PendingNotificationRequest> r = activeNotifications
           .where((element) =>
               (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
                   event.eventId) &&

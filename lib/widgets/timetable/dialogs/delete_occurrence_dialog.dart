@@ -23,7 +23,7 @@ class DeleteOccurrenceDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return AlertDialog(
       title: Text(loc.timetable_dialogs_delete_occurrence_dialog_title),

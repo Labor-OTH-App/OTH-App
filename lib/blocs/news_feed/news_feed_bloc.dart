@@ -33,14 +33,14 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
   @override
   Stream<NewsFeedState> mapEventToState(NewsFeedEvent event) async* {
-    DateTime lastDate = await RssFeedScreen.getLastVisitedDate();
+    final DateTime lastDate = await RssFeedScreen.getLastVisitedDate();
     if (event is InitNewsFeed) {
       yield NewsFeedLoading();
       try {
-        List<Faculty> faculties = await _facultyStore.getAll();
-        List<FeedItem> feedItems = await _newsFeedStore.getAll();
-        List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
-        int newItemCount = _calcNewItemCount(feedItems, lastDate);
+        final List<Faculty> faculties = await _facultyStore.getAll();
+        final List<FeedItem> feedItems = await _newsFeedStore.getAll();
+        final List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
+        final int newItemCount = _calcNewItemCount(feedItems, lastDate);
         if (faculties.isNotEmpty || feedItems.isNotEmpty) {
           yield NewsFeedLoaded(
               faculties, additionalFeeds, feedItems, newItemCount);
@@ -51,11 +51,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         AppLogger.e('Error while loading news feed.', error, stacktrace);
       }
       try {
-        List<Faculty> faculties = await _facultyRepository.getAll();
-        List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
-        List<FeedItem> feedItems =
+        final List<Faculty> faculties = await _facultyRepository.getAll();
+        final List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
+        final List<FeedItem> feedItems =
             await _loadFeedItems(faculties, additionalFeeds);
-        int newItemCount = _calcNewItemCount(feedItems, lastDate);
+        final int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
             faculties, additionalFeeds, feedItems, newItemCount);
@@ -66,19 +66,19 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     } else if (event is UpdateNewsFeed) {
       try {
-        List<Faculty> faculties = await _facultyStore.getAll();
+        final List<Faculty> faculties = await _facultyStore.getAll();
         List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
         additionalFeeds ??= List.empty();
-        List<FeedItem> feedItems =
+        final List<FeedItem> feedItems =
             await _loadFeedItems(faculties, additionalFeeds);
-        int newItemCount = _calcNewItemCount(feedItems, lastDate);
+        final int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
             faculties, additionalFeeds, feedItems, newItemCount);
-        List<Faculty> detailedFaculties = [];
+        final List<Faculty> detailedFaculties = [];
         for (final Faculty f in faculties) {
           if (f.selectedInFeed) {
-            Faculty faculty =
+            final Faculty faculty =
                 await _facultyRepository.getFacultyById(f.identifier);
             faculty.selectedInFeed = true;
             detailedFaculties.add(faculty);
@@ -104,10 +104,10 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     } else if (event is UpdateDateNewsFeed) {
       try {
-        List<Faculty> tmpFaculties = state.myFaculties;
-        List<FeedItem> tmpItems = state.myItems;
-        List<Feed> tmpAdditionalFeeds = state.myAdditionalFeeds;
-        int newItemCount = _calcNewItemCount(tmpItems, lastDate);
+        final List<Faculty> tmpFaculties = state.myFaculties;
+        final List<FeedItem> tmpItems = state.myItems;
+        final List<Feed> tmpAdditionalFeeds = state.myAdditionalFeeds;
+        final int newItemCount = _calcNewItemCount(tmpItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
             tmpFaculties, tmpAdditionalFeeds, tmpItems, newItemCount);
@@ -158,8 +158,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     final prefs = await SharedPreferences.getInstance();
     List<String> additionalFeedsStringList = [];
     additionalFeedsStringList = prefs.getStringList('selected_feeds');
-    List<Feed> allAdditionalFeeds = RssFeedHelpers().getAdditionalFeeds();
-    List<Feed> additionalFeeds = [];
+    final List<Feed> allAdditionalFeeds = RssFeedHelpers().getAdditionalFeeds();
+    final List<Feed> additionalFeeds = [];
     if (additionalFeedsStringList != null) {
       for (final String f in additionalFeedsStringList) {
         for (final Feed feed in allAdditionalFeeds) {
@@ -175,10 +175,10 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
   /// Filters out all feedItems after the _fliterMonthsFuture range
   List<FeedItem> _filterFeedItemsByDate(List<FeedItem> feedItems) {
-    var currentDate = DateTime.now();
-    var maxFilterDate =
+    final currentDate = DateTime.now();
+    final maxFilterDate =
         DateTime(currentDate.year, currentDate.month + _fliterMonthsFuture);
-    var filteredFeedItems = feedItems
+    final filteredFeedItems = feedItems
         .where((feedItem) => feedItem.date.isBefore(maxFilterDate))
         .toList();
     filteredFeedItems.sort((item1, item2) => item2.date.compareTo(item1.date));

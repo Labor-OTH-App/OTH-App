@@ -14,9 +14,9 @@ class FacultySelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
-    var config = Provider.of<Config>(context, listen: false);
+    final config = Provider.of<Config>(context, listen: false);
     config.loadFaculties(context);
 
     return SizedBox(

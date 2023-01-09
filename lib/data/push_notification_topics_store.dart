@@ -14,12 +14,12 @@ class PushNotificationTopicsStore {
   PushNotificationTopicsStore._();
 
   Future<void> update(PushNotificationTopic topic) async {
-    var db = await _db;
+    final db = await _db;
     return _store.record(topic.key).put(db, topic.toMap());
   }
 
   Future<void> updateAll(List<PushNotificationTopic> topics) async {
-    var db = await _db;
+    final db = await _db;
     return db.transaction((txn) {
       for (final t in topics) {
         _store.record(t.key).put(txn, t.toMap());
@@ -28,16 +28,16 @@ class PushNotificationTopicsStore {
   }
 
   Future<PushNotificationTopic> getByKey(String key) async {
-    var db = await _db;
-    var finder = Finder(filter: Filter.byKey(key));
+    final db = await _db;
+    final finder = Finder(filter: Filter.byKey(key));
     return _store
         .findFirst(db, finder: finder)
         .then((snapshot) => PushNotificationTopic.fromJson(snapshot.value));
   }
 
   Future<List<PushNotificationTopic>> getAll() async {
-    var db = await _db;
-    var recordShapshots = await _store.find(db);
+    final db = await _db;
+    final recordShapshots = await _store.find(db);
 
     return recordShapshots
         .map((snapshot) => PushNotificationTopic.fromJson(snapshot.value))
@@ -45,13 +45,13 @@ class PushNotificationTopicsStore {
   }
 
   Future<int> delete(PushNotificationTopic topic) async {
-    var db = await _db;
-    var finder = Finder(filter: Filter.byKey(topic.key));
+    final db = await _db;
+    final finder = Finder(filter: Filter.byKey(topic.key));
     return _store.delete(db, finder: finder);
   }
 
   Future<int> deleteAll() async {
-    var db = await _db;
+    final db = await _db;
     return _store.delete(db);
   }
 }

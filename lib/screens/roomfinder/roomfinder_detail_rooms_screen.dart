@@ -94,10 +94,10 @@ class _RoomFinderDetailRoomsScreenState
       shrinkWrap: true,
       itemCount: buldings.rooms.length,
       itemBuilder: (BuildContext context, int index) {
-        Room room = buldings.rooms[index];
-        var plan = buldings.plans
+        final Room room = buldings.rooms[index];
+        final plan = buldings.plans
             .firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
-        var planUrl = plan?.url;
+        final planUrl = plan?.url;
         return RoomItemWidget(
             room: room, equipments: _equipments, planUrl: planUrl);
       });

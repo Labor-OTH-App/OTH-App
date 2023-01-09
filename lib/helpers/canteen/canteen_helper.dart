@@ -5,7 +5,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
 Map<String, String> getNonAllergens(BuildContext context) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   return {
     'Schweinefleisch': loc.non_allergens_pork,
@@ -25,7 +25,7 @@ Map<String, String> getNonAllergens(BuildContext context) {
 }
 
 Map<String, String> getLabelingIngredients(BuildContext context) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   return {
     loc.ingredients_dye: '1',
@@ -49,7 +49,7 @@ Map<String, String> getLabelingIngredients(BuildContext context) {
 }
 
 Map<String, String> getLabelingAllergens(BuildContext context) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   return {
     loc.allergens_gluten: 'A',
@@ -127,9 +127,9 @@ String getIconPathFor(String name) {
 }
 
 String formatIngredients(BuildContext context, List<String> ingredients) {
-  var ingredientLabels = Set<String>();
+  final ingredientLabels = Set<String>();
   for (final ingredient in ingredients) {
-    String ingredientLabel = getLabelingIngredients(context)[ingredient] ??
+    final String ingredientLabel = getLabelingIngredients(context)[ingredient] ??
         getLabelingAllergens(context)[ingredient];
     if (ingredientLabel != null) {
       ingredientLabels.add(ingredientLabel);
@@ -145,7 +145,7 @@ String formatIngredients(BuildContext context, List<String> ingredients) {
 }
 
 String formatFoodPrice(double studentPrice) {
-  var price = studentPrice.toString();
+  final price = studentPrice.toString();
   if (studentPrice == 0) {
     return 'n.a.';
   } else {
@@ -156,9 +156,9 @@ String formatFoodPrice(double studentPrice) {
 String formatDate(DateTime date) => dateFormat.format(date);
 
 List<DateTime> getDatesForCurrentAndNextWeek() {
-  List<DateTime> dateList = [];
+  final List<DateTime> dateList = [];
 
-  var now = DateTime.now();
+  final now = DateTime.now();
   var currentDate = DateTime(now.year, now.month, now.day);
 
   if (currentDate.weekday != DateTime.sunday) {
@@ -184,8 +184,8 @@ List<DateTime> getDatesForCurrentAndNextWeek() {
 }
 
 DateTime getSelectedDate() {
-  var now = DateTime.now();
-  var today = DateTime(now.year, now.month, now.day);
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
 
   if (today.weekday == DateTime.sunday) {
     return now.add(const Duration(days: 1));

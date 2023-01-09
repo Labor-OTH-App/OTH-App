@@ -13,9 +13,9 @@ class FacultyService {
 
       assert(data is List);
 
-      List<Faculty> faculties = [];
+      final List<Faculty> faculties = [];
       for (final v in res.data) {
-        Faculty faculty = Faculty.fromJson(v);
+        final Faculty faculty = Faculty.fromJson(v);
         faculties.add(faculty);
       }
 
@@ -27,7 +27,7 @@ class FacultyService {
 
   Future<Faculty> getFacultyById(String id, {int requestCount = 0}) async {
     try {
-      String path = '${APIConfig.facultyPath}/$id';
+      final String path = '${APIConfig.facultyPath}/$id';
       final res = await _baseService.get(path, requestCount: requestCount);
       final data = res.data;
 

@@ -35,7 +35,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
     super.didChangeDependencies();
 
     // Start loading the data and the pdf as early as possible
-    JobDetailScreenArguments arguments =
+    final JobDetailScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
     _jobItemDetailFuture = jobMarketRepo.getJobById(arguments.jobId);
     _pdfFuture = PDFDocument.fromURL(arguments.pdfUrl);

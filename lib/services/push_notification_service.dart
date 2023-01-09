@@ -22,14 +22,14 @@ class PushNotificationService {
   /// Initializes push notifications. This method needs to be called before
   /// any other method in this service can be used.
   Future<void> initialize(BuildContext context) async {
-    var fcm = FirebaseMessaging.instance;
+    final fcm = FirebaseMessaging.instance;
     if (Platform.isIOS) {
-      var settings = await fcm.requestPermission();
+      final settings = await fcm.requestPermission();
       AppLogger.d('permissions requested: ${settings.authorizationStatus}');
       // ignore: use_build_context_synchronously
       _checkInitialMessage(context);
     }
-    var token = await fcm.getToken();
+    final token = await fcm.getToken();
     AppLogger.d('My FCM Token:\n$token');
 
     FirebaseMessaging.onMessageOpenedApp
@@ -49,7 +49,7 @@ class PushNotificationService {
   Future<void> unsubscribeFromTopic(String topic) => FirebaseMessaging.instance.unsubscribeFromTopic(topic);
 
   Future<void> _checkInitialMessage(BuildContext context) async {
-    var msg = await FirebaseMessaging.instance.getInitialMessage();
+    final msg = await FirebaseMessaging.instance.getInitialMessage();
     if (msg != null) {
       // ignore: use_build_context_synchronously
       _handleMessage(context, msg);
@@ -57,11 +57,11 @@ class PushNotificationService {
   }
 
   void _handleMessage(BuildContext context, RemoteMessage message) {
-    String completeRoute = message.data['route'];
+    final String completeRoute = message.data['route'];
     if (completeRoute != null) {
-      var routes = completeRoute.split('/');
+      final routes = completeRoute.split('/');
       for (final String route in routes) {
-        var arguments =
+        final arguments =
             _argumentsProvider.getRouteArguments('/$route', message.data);
         Navigator.pushNamed(context, '/$route', arguments: arguments);
       }

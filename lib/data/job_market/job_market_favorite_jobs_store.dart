@@ -24,7 +24,7 @@ class JobMarketFavoriteJobsStore {
   }
 
   Future update(List<JobItem> favoriteJobItems) async {
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _favoriteJobStore.delete(txn);
 

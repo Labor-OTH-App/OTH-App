@@ -193,7 +193,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       );
 
   Widget _buildJobSpecificFilterMask() {
-    var config = Provider.of<Config>(context, listen: false);
+    final config = Provider.of<Config>(context, listen: false);
     config.loadFaculties(context);
 
     return Padding(
@@ -771,7 +771,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   List<JobIndustry> getValueFromKey(
       Set selection, List<JobIndustry> industries) {
-    List<JobIndustry> selectedMultiList = List.empty(growable: true);
+    final List<JobIndustry> selectedMultiList = List.empty(growable: true);
     selectedFilter.industries = List.empty(growable: true);
 
     if (selection != null) {
@@ -824,7 +824,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   List<JobType> getValueFromKeyJobTypes(Set selection, List<JobType> jobTypes) {
-    List<JobType> selectedMultiList = List.empty(growable: true);
+    final List<JobType> selectedMultiList = List.empty(growable: true);
     selectedFilter.jobTypes = List.empty(growable: true);
 
     if (selection != null) {
@@ -979,7 +979,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   List<String> _filterSearchResults(String query) {
-    List<String> matches = List.empty(growable: true);
+    final List<String> matches = List.empty(growable: true);
 
     for (final String item in jobFilterOptions.countries) {
       item == 'Deutschland' ? matches.insert(0, item) : matches.add(item);

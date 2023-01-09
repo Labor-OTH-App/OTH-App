@@ -57,7 +57,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   int _getCurrentYear() {
-    DateTime now = DateTime.now();
+    final DateTime now = DateTime.now();
     return now.year;
   }
 
@@ -231,13 +231,13 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Returns a formatted string for the given date
   String _dateToString(DateTime date) {
-    Locale myLocale = Localizations.localeOf(context);
+    final Locale myLocale = Localizations.localeOf(context);
     return DateFormat('dd. LLLL', myLocale.countryCode).format(date);
   }
 
   /// Returns a column containing one row for each widget in the given widgets
   Widget _buildColumn(Iterable<Widget> widgets) {
-    List<Row> rows = <Row>[];
+    final List<Row> rows = <Row>[];
     for (final Widget widget in widgets) {
       rows.add(Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +255,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   /// Note: this information may be better suited for the API instead of being provided in a static way
   /// as the amount of votes for certain university institutions may vary from time to time
   Map<String, int> _getVotingInformationMap() {
-    Map<String, int> votingInfoMap = Map();
+    final Map<String, int> votingInfoMap = Map();
     votingInfoMap.putIfAbsent('Senat', () => 2);
     votingInfoMap.putIfAbsent('Fakultätsrat', () => 4);
     votingInfoMap.putIfAbsent('Konvent', () => 16);
@@ -264,7 +264,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Builds the widget displaying the voting information
   Widget _buildVotingInfoComponent() {
-    Map<String, int> votingInfoMap = _getVotingInformationMap();
+    final Map<String, int> votingInfoMap = _getVotingInformationMap();
     return Row(
       children: <Widget>[
         Expanded(

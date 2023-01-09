@@ -16,7 +16,7 @@ class BaseService {
   BaseService._();
 
   Dio _getDio() {
-    Dio dio = Dio();
+    final Dio dio = Dio();
 
     dio.options = BaseOptions(
       baseUrl: getApiUrl(),
@@ -98,14 +98,14 @@ class BaseService {
   Future<Response> postUrlEncoded(String path, String data,
       {int requestCount = 0}) async {
     try {
-      var dio = Dio(BaseOptions(
+      final dio = Dio(BaseOptions(
         baseUrl: path,
         connectTimeout: 5000,
         receiveTimeout: 100000,
       ));
 
       Response response;
-      var postData = utf8.encode(data);
+      final postData = utf8.encode(data);
 
       response = await dio.post(
         '/post',

@@ -39,7 +39,7 @@ class Config extends ChangeNotifier {
     _selectedFaculty = newFaculty;
 
     // Updating selectedInFeed of selected Faculty
-    List<Faculty> faculties = await FacultyStore.instance.getAll();
+    final List<Faculty> faculties = await FacultyStore.instance.getAll();
     if (faculties.isNotEmpty) {
       for (final Faculty f in faculties) {
         if (f.identifier == newFaculty || newFaculty == 'EXT') {
@@ -61,7 +61,7 @@ class Config extends ChangeNotifier {
   List<Map<String, String>> get faculties => _faculties;
 
   Future<void> loadFaculties(BuildContext context) async {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
     final defaultFaculties = [
       {
         'id': 'ANK',
@@ -79,9 +79,9 @@ class Config extends ChangeNotifier {
     ];
 
     try {
-      var uri = Uri.parse('${backendUrl}v1/faculty');
+      final uri = Uri.parse('${backendUrl}v1/faculty');
 
-      var transport = ClientTransportConnection.viaSocket(
+      final transport = ClientTransportConnection.viaSocket(
         await SecureSocket.connect(
           uri.host,
           uri.port,
@@ -89,7 +89,7 @@ class Config extends ChangeNotifier {
         ),
       );
 
-      var stream = transport.makeRequest(
+      final stream = transport.makeRequest(
         [
           Header.ascii(':method', 'GET'),
           Header.ascii(':path', uri.path),
@@ -103,21 +103,21 @@ class Config extends ChangeNotifier {
         String statusCode;
         if (message is HeadersStreamMessage) {
           for (final header in message.headers) {
-            var name = utf8.decode(header.name);
+            final name = utf8.decode(header.name);
             if (name == ':status:') {
               statusCode = utf8.decode(header.value);
             }
           }
         } else if (message is DataStreamMessage) {
           // Use [message.bytes] (but respect 'content-encoding' header)
-          String content = utf8.decode(message.bytes);
+          final String content = utf8.decode(message.bytes);
 
           if (statusCode == '200') {
             final responseData =
                 List<Map<dynamic, dynamic>>.from(json.decode(content));
 
             // Manually parsing the response JSON because otherwise the data types were wrong
-            List<Map<String, String>> parsedData = [];
+            final List<Map<String, String>> parsedData = [];
             for (final element in responseData) {
               parsedData.add({
                 'id': element['identifier'] as String,

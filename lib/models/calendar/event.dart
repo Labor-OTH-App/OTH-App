@@ -75,7 +75,7 @@ class Event {
   String toString() => 'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, categories: $categories, name: $name, startTime: $startTime, endTime: $endTime, isAllDay: $isAllDay, location: $location, organizer: ${organizer.toString()}, description: $description}';
 
   Map<String, dynamic> toMap() {
-    var map = Map<String, dynamic>();
+    final map = Map<String, dynamic>();
     map['eventId'] = eventId;
     map['eventType'] = eventType;
     map['categories'] = categories;

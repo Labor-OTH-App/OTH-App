@@ -31,7 +31,7 @@ class UsefulLinksScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -147,7 +147,7 @@ class UsefulLinksScreen extends StatelessWidget {
   Widget buildListTileForModuleHandBooks(
       AppLocalizations loc, BuildContext context) {
     String link;
-    String selectedFaculty =
+    final String selectedFaculty =
         Provider.of<Config>(context, listen: false).getSelectedFaculty();
 
     linksToModuleHandBooks.forEach((key, value) {

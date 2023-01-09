@@ -24,7 +24,7 @@ class NewsFeedStore {
   }
 
   Future update(List<FeedItem> feedItems) async {
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _feedStore.delete(txn);
 

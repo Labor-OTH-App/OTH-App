@@ -50,7 +50,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
   }
 
   DateTime _getDateTimeFromString(String time) {
-    DateTime now = DateTime.now();
+    final DateTime now = DateTime.now();
     return DateTime(now.year, now.month, now.day,
         int.parse(time.split(':').first), int.parse(time.split(':').last));
   }

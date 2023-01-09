@@ -309,7 +309,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
-      XFile img = await ImagePicker().pickImage(source: ImageSource.gallery);
+      final XFile img = await ImagePicker().pickImage(source: ImageSource.gallery);
       if (img != null) {
         selectedImages.add(await img.readAsBytes());
         setState(() {});
@@ -426,8 +426,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       return;
     }
     try {
-      Map<String, dynamic> payload = {};
-      Map<String, dynamic> ai = {};
+      final Map<String, dynamic> payload = {};
+      final Map<String, dynamic> ai = {};
 
       payload['category'] = _selectedCat;
       payload['message'] = _messageController.text;
@@ -445,7 +445,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       }
 
       if (selectedImages.isNotEmpty) {
-        var imgArray = List.filled(selectedImages.length, '', growable: false);
+        final imgArray = List.filled(selectedImages.length, '', growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
           imgArray[iImg] =
               'data:image/png;base64,${base64Encode(selectedImages.elementAt(iImg))}';

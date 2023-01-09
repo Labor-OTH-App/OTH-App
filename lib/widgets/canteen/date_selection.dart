@@ -13,7 +13,7 @@ class DateSelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return Container(
       height: 48,
@@ -44,7 +44,7 @@ class DateSelection extends StatelessWidget {
       yesterday = yesterday.add(const Duration(days: -1));
     }
 
-    var backwardButton = _buildChangeDateButton(
+    final backwardButton = _buildChangeDateButton(
         const Icon(Icons.arrow_back_ios),
         loc.canteen_date_selection_previous,
         selectableDates.contains(yesterday)
@@ -52,7 +52,7 @@ class DateSelection extends StatelessWidget {
                 duration: const Duration(milliseconds: 250), curve: Curves.ease)
             : null);
 
-    var formattedDate = Expanded(
+    final formattedDate = Expanded(
       child: Text(
         selectedDate == null ? '' : formatDate(selectedDate),
         textAlign: TextAlign.center,
@@ -72,7 +72,7 @@ class DateSelection extends StatelessWidget {
       tomorrow = tomorrow.add(const Duration(days: 1));
     }
 
-    var forwardButton = _buildChangeDateButton(
+    final forwardButton = _buildChangeDateButton(
         const Icon(Icons.arrow_forward_ios),
         loc.canteen_date_selection_forward,
         selectableDates.contains(tomorrow)

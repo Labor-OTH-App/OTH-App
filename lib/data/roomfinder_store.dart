@@ -24,7 +24,7 @@ class RoomFinderStore {
   }
 
   Future update(List<Building> freeRoomsItems) async {
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _roomFinderStore.delete(txn);
 

@@ -21,7 +21,7 @@ class MetaData {
             (semesterPeriod) => SemesterPeriod.fromJson(semesterPeriod))
         .toList();
 
-    var roomFinderFilterData = data['roomFinderFilter'];
+    final roomFinderFilterData = data['roomFinderFilter'];
     buildingLetters = roomFinderFilterData['buildings'].cast<String>();
     equipments = roomFinderFilterData['equipment']
         .map<Equipment>((equipment) => Equipment.fromJson(equipment))

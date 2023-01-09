@@ -434,7 +434,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     _getNotificationNames();
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
-        List<PendingNotificationRequest> r = activeNotifications
+        final List<PendingNotificationRequest> r = activeNotifications
             .where((element) =>
                 (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
                     widget.event.eventId) &&
@@ -452,8 +452,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Widget _deleteNotificationButton() {
-    Container c = Container();
-    IconButton ib = IconButton(
+    final Container c = Container();
+    final IconButton ib = IconButton(
       icon: const Icon(
         Icons.delete,
         color: Colors.black,
@@ -472,7 +472,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   Future<void> _deleteNotification() async {
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
-        List<PendingNotificationRequest> r = activeNotifications
+        final List<PendingNotificationRequest> r = activeNotifications
             .where((element) =>
                 (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
                     widget.event.eventId) &&
@@ -496,7 +496,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   Future<void> _getNotificationNames() async {
     await _getPendingNotifications().whenComplete(() {
       for (final element in activeNotifications) {
-        Map<String, dynamic> jsonPayload = json.decode(element.payload);
+        final Map<String, dynamic> jsonPayload = json.decode(element.payload);
         notificationTitle.add((Event.fromJson(jsonPayload['event'])).eventId);
       }
     });
@@ -572,7 +572,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     }
     if (widget.isUpdate == true) {
       try {
-        List<PendingNotificationRequest> r = widget.updateNotification
+        final List<PendingNotificationRequest> r = widget.updateNotification
             .where((element) =>
                 (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
                     widget.event.eventId) &&
@@ -599,7 +599,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
   }
 
   void _setNotification() {
-    int earlier = int.parse(_earlier);
+    final int earlier = int.parse(_earlier);
     Duration duration;
     switch (_radioValue) {
       case 0:

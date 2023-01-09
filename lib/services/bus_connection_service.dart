@@ -12,10 +12,10 @@ import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 class BusConnectionService {
   Future<List<BusLine>> fetchBusLinePlan(
       BusStartLocation busStartLocation) async {
-    List<BusLine> busLineItems = [];
+    final List<BusLine> busLineItems = [];
 
     try {
-      var busStartLocationId = busStartLocation.id;
+      final busStartLocationId = busStartLocation.id;
 
       // Dont work with _baseService, because here is coming an HTML Website back
       final response = await http.Client()
@@ -23,25 +23,25 @@ class BusConnectionService {
 
       if (response.statusCode == 200) {
         // Parsing Website for Bus Connection Data (no official api available)
-        var document = parse(response.body);
-        var resultTables = document
+        final document = parse(response.body);
+        final resultTables = document
             .getElementsByTagName('table')
             .where((element) => element.className.contains('trip'))
             .toList();
 
         for (final item in resultTables) {
-          var tdItem = item.getElementsByTagName('td');
+          final tdItem = item.getElementsByTagName('td');
 
-          var linkData = tdItem[1]
+          final linkData = tdItem[1]
               .getElementsByTagName('a')
               .where((element) =>
                   element.attributes.containsKey('data-stopseq_linkdata'))
               .map((e) => e.attributes['data-stopseq_linkdata'])
               .toList();
 
-          var jsonLinkData = json.decode(linkData[0]);
+          final jsonLinkData = json.decode(linkData[0]);
 
-          BusLineData busLineData = BusLineData(
+          final BusLineData busLineData = BusLineData(
               jsonLinkData['line'],
               jsonLinkData['stop'],
               jsonLinkData['tripCode'],
@@ -51,11 +51,11 @@ class BusConnectionService {
           int delay = 0;
 
           try {
-            var tdItemSpan1 = tdItem
+            final tdItemSpan1 = tdItem
                 ?.elementAt(0)
                 ?.getElementsByTagName('span"')
                 ?.elementAt(0);
-            var tdItemSpan2 =
+            final tdItemSpan2 =
                 tdItemSpan1?.getElementsByTagName('span')?.elementAt(0);
 
             if (tdItemSpan2 != null) {
@@ -65,20 +65,20 @@ class BusConnectionService {
             delay = 0;
           }
 
-          int y = int.parse(jsonLinkData['date'].toString().substring(0, 4));
-          int m = int.parse(jsonLinkData['date'].toString().substring(4, 6));
-          int d = int.parse(jsonLinkData['date'].toString().substring(6, 8));
-          int hour = int.parse(jsonLinkData['time'].toString().substring(0, 2));
-          int minute =
+          final int y = int.parse(jsonLinkData['date'].toString().substring(0, 4));
+          final int m = int.parse(jsonLinkData['date'].toString().substring(4, 6));
+          final int d = int.parse(jsonLinkData['date'].toString().substring(6, 8));
+          final int hour = int.parse(jsonLinkData['time'].toString().substring(0, 2));
+          final int minute =
               int.parse(jsonLinkData['time'].toString().substring(3, 5));
 
-          DateTime departureDateTime = DateTime(y, m, d, hour, minute);
+          final DateTime departureDateTime = DateTime(y, m, d, hour, minute);
 
-          var routeData = tdItem[1]
+          final routeData = tdItem[1]
               .getElementsByTagName('a')[0]
               .getElementsByTagName('span');
 
-          List<String> removeStringFromRouteData = [
+          final List<String> removeStringFromRouteData = [
             'Regensburg,',
             'Regensburg',
             'Rgbg.',
@@ -125,11 +125,11 @@ class BusConnectionService {
 
   static Future<List<BusLineInfo>> fetchBusLineInfo(
       BusLineData busLineData) async {
-    List<BusLineInfo> busLineInfoItems = [];
+    final List<BusLineInfo> busLineInfoItems = [];
 
     String trimAndRemoveStationName(
         String busLineInfoData, int trimLength, int trimChar) {
-      List<String> removeStringFromRouteData = [
+      final List<String> removeStringFromRouteData = [
         'Regensburg,',
         'Regensburg-',
         'Regensburg',
@@ -143,7 +143,7 @@ class BusConnectionService {
       replaceStr = replaceStr.replaceAll('Straße', 'Str.');
       var replaceAndTrimStr = '';
       if (replaceStr.length > trimLength) {
-        var i = replaceStr.indexOf(RegExp(r'-| '), trimChar);
+        final i = replaceStr.indexOf(RegExp(r'-| '), trimChar);
         if (i > -1) {
           replaceAndTrimStr = replaceStr.substring(0, i + 1);
           replaceAndTrimStr += '\n';
@@ -160,7 +160,7 @@ class BusConnectionService {
     String trimArrivalDeparture(String busLineInfoData) {
       var result = '';
       if (busLineInfoData.contains('entfällt')) {
-        var i = busLineInfoData.indexOf('entfällt');
+        final i = busLineInfoData.indexOf('entfällt');
         if (i > -1) {
           result = busLineInfoData.substring(0, i - 1);
           result += '\n';
@@ -169,7 +169,7 @@ class BusConnectionService {
       } else if (busLineInfoData.contains('+0')) {
         result = busLineInfoData.replaceAll('+0', '');
       } else if (busLineInfoData.contains('+')) {
-        var i = busLineInfoData.indexOf('+');
+        final i = busLineInfoData.indexOf('+');
         if (i > -1) {
           result = busLineInfoData.substring(0, i);
           result += '\n';
@@ -182,7 +182,7 @@ class BusConnectionService {
     }
 
     try {
-      String url = 'line=${busLineData.line}&stop=${busLineData.stop}&tripCode='
+      final String url = 'line=${busLineData.line}&stop=${busLineData.stop}&tripCode='
           '${busLineData.tripCode}&date=${busLineData.date}&time=${busLineData.time}&tStOTType=no&useRealtime=1';
 
       // Dont work with _baseService, because here is coming an HTML Website back
@@ -191,14 +191,14 @@ class BusConnectionService {
 
       if (response.statusCode == 200) {
         // Parsing Website for Bus Info Data (no official api available)
-        var document = parse(response.body);
-        var resultTables = document
+        final document = parse(response.body);
+        final resultTables = document
             .getElementsByTagName('tr')
             .where((element) => element.className.contains('stops-on'))
             .toList();
 
         for (final element in resultTables) {
-          var busLineInfoData = element.getElementsByTagName('td').toList();
+          final busLineInfoData = element.getElementsByTagName('td').toList();
 
           busLineInfoItems.add(BusLineInfo(
               trimAndRemoveStationName(busLineInfoData[0].text, 18, 10),

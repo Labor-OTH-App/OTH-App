@@ -86,7 +86,7 @@ class _FoodListState extends State<FoodList> {
     );
 
   List<Widget> _buildFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
-    var widgetList = <Widget>[];
+    final widgetList = <Widget>[];
     if (groupedFood.containsKey('Suppe')) {
       widgetList.addAll(_buildFoodGroup('Suppe', groupedFood));
     }
@@ -107,7 +107,7 @@ class _FoodListState extends State<FoodList> {
 
   List<Widget> _buildFoodGroup(
       String group, Map<dynamic, List<Food>> foodList) {
-    var widgetList = <Widget>[];
+    final widgetList = <Widget>[];
     widgetList.add(Stack(
       children: [
         Padding(
@@ -221,13 +221,13 @@ class _FoodListState extends State<FoodList> {
     );
 
   List<IconTheme> _buildIngredientIconFor(Food food) {
-    var ingredients = food.ingredients.toSet();
+    final ingredients = food.ingredients.toSet();
     if (ingredients.contains('vegetarisch') && ingredients.contains('vegan')) {
       ingredients.remove('vegetarisch');
     }
 
     // Filter allergens, since those are going to be displayed differently
-    var filteredIngredients =
+    final filteredIngredients =
         ingredients.where((ingredient) => !isAllergen(context, ingredient));
 
     return filteredIngredients

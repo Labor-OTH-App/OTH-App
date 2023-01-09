@@ -36,11 +36,11 @@ Future clearData({
 }
 
 Future resetStoresAfterNewVersion() async {
-  PackageInfo packageInfo = await PackageInfo.fromPlatform();
-  SharedPreferences prefs = await SharedPreferences.getInstance();
+  final PackageInfo packageInfo = await PackageInfo.fromPlatform();
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
 
-  int buildNr = int.tryParse(packageInfo.buildNumber) ?? 1;
-  int lastBuildNr = prefs.getInt('lastBuildNr') ?? 0;
+  final int buildNr = int.tryParse(packageInfo.buildNumber) ?? 1;
+  final int lastBuildNr = prefs.getInt('lastBuildNr') ?? 0;
 
   if (alwaysClearStores ||
       (buildNr >= buildNrAfterWhichToClearStores && buildNr != lastBuildNr)) {

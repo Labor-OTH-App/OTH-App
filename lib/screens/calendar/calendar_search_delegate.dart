@@ -39,9 +39,9 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     );
 
   Widget _buildCalendarEventsSearchResultsState(List<Event> events) {
-    List<Event> eventsInFuture = [];
-    List<Event> eventsInPast = [];
-    DateTime now = DateTime.now();
+    final List<Event> eventsInFuture = [];
+    final List<Event> eventsInPast = [];
+    final DateTime now = DateTime.now();
     for (final Event e in events) {
       if (e.startTime.difference(now).isNegative) {
         eventsInPast.add(e);
@@ -105,7 +105,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
       shrinkWrap: true,
       itemCount: events.length,
       itemBuilder: (context, index) {
-        Event event = events[index];
+        final Event event = events[index];
         return ListTile(
           isThreeLine: true,
           title: Text(event.name),
@@ -158,7 +158,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
           return _buildCalendarSearchingState();
         }
         if (snapshot.hasData ?? false) {
-          List<Event> events = snapshot.data;
+          final List<Event> events = snapshot.data;
           return _buildCalendarEventsSearchResultsState(events);
         }
         if (snapshot.hasError ?? false) {

@@ -24,7 +24,7 @@ class ElectionFavoriteStore {
   }
 
   Future update(List<Candidate> favoriteCandidates) async {
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _favoriteCandidateStore.delete(txn);
 

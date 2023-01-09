@@ -37,10 +37,10 @@ class CanteenRepository {
   Future<Canteen> getStoredCanteen() async {
     _prefs ??= await SharedPreferences.getInstance();
 
-    var canteens = getCanteens();
+    final canteens = getCanteens();
 
     if (_prefs.containsKey(recentSelectedCanteen)) {
-      var storedCanteenId = _prefs.getInt(recentSelectedCanteen);
+      final storedCanteenId = _prefs.getInt(recentSelectedCanteen);
 
       return canteens.firstWhere((canteen) => canteen.id == storedCanteenId,
           orElse: () => canteens.first);

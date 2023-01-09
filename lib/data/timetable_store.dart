@@ -24,15 +24,15 @@ class TimetableStore {
   }
 
   Future update(Subject subject) async {
-    List<Subject> storedSubjects = await getAll();
+    final List<Subject> storedSubjects = await getAll();
     if (storedSubjects.any((element) => element.id == subject.id)) {
-      int index =
+      final int index =
           storedSubjects.indexWhere((element) => element.id == subject.id);
       storedSubjects[index] = subject;
     } else {
       storedSubjects.add(subject);
     }
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _timetableStore.delete(txn);
 

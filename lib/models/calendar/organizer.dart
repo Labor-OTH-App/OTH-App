@@ -26,7 +26,7 @@ class Organizer {
   String toString() => 'Organizer{name: $name, email: $email, description: $description}';
 
   Map<String, dynamic> toMap() {
-    var map = Map<String, dynamic>();
+    final map = Map<String, dynamic>();
     map['name'] = name;
     map['email'] = email;
     map['description'] = description;

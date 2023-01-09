@@ -92,7 +92,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Future _setUsedAndShownColors() async {
-    List<Subject> subjects = await TimetableStore.instance.getAll();
+    final List<Subject> subjects = await TimetableStore.instance.getAll();
     for (final Subject s in subjects) {
       _usedColors.add(s.color);
     }
@@ -104,7 +104,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Future _loadProfessors() async {
-    List<Faculty> faculties = await FacultyStore.instance.getAll();
+    final List<Faculty> faculties = await FacultyStore.instance.getAll();
     for (final Faculty faculty in faculties) {
       if (faculty.professors != null && faculty.professors.isNotEmpty) {
         _professors.addAll(faculty.professors);
@@ -115,7 +115,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   List<String> _getProfSuggestions(String query) {
-    List<String> matches = List.empty(growable: true);
+    final List<String> matches = List.empty(growable: true);
     for (final Professor prof in _professors) {
       if ((prof.foreName + prof.longName).length > 8) {
         matches.add('${prof.longName} ${prof.foreName}');
@@ -127,7 +127,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   List<Lecture> _getNameSuggestions(String query) {
-    List<Lecture> lectureNames = [];
+    final List<Lecture> lectureNames = [];
     for (final Lecture l in _lectures) {
       if (l.name.toLowerCase().contains(query.toLowerCase()) ||
           l.shortName.toLowerCase().contains(query.toLowerCase())) {

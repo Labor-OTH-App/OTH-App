@@ -27,17 +27,17 @@ class PushNotificationBloc
       yield PushNotificationLoading(topics: state.topics);
       if (event is InitPushNotification) {
         await _pushNotificationService.initialize(event.context);
-        var topics = await _getSupportedTopics();
+        final topics = await _getSupportedTopics();
         yield PushNotificationLoaded(List.unmodifiable(topics));
       } else if (event is UpdateTopic) {
         await _pushNotificationService.updateTopicSubscription(event.topic);
         await _topicsRepository.setTopic(event.topic);
 
-        var topics = [event.topic];
+        final topics = [event.topic];
         topics.addAll(state.topics.where((t) => t != event.topic));
 
-        var newTopics = List.from(state.topics);
-        var idx = newTopics.indexOf(event.topic);
+        final newTopics = List.from(state.topics);
+        final idx = newTopics.indexOf(event.topic);
         if (idx == -1) {
           newTopics.add(event.topic);
         } else {
@@ -46,7 +46,7 @@ class PushNotificationBloc
 
         yield PushNotificationLoaded(List.unmodifiable(newTopics));
       } else if (event is UpdateAllTopics) {
-        List<Future<void>> subscriptions = [];
+        final List<Future<void>> subscriptions = [];
         for (final topic in event.topics) {
           subscriptions
               .add(_pushNotificationService.updateTopicSubscription(topic));
@@ -66,17 +66,17 @@ class PushNotificationBloc
   }
 
   Future<List<PushNotificationTopic>> _getSupportedTopics() async {
-    var storedTopics = await _topicsRepository.getTopics();
+    final storedTopics = await _topicsRepository.getTopics();
 
-    List<PushNotificationTopic> supportedTopics = PushNotificationTopic
+    final List<PushNotificationTopic> supportedTopics = PushNotificationTopic
             .getSupportedTopics()
         .map((t) => storedTopics.firstWhere((st) => st == t, orElse: () => t))
         .toList();
 
-    var updatingSupported = Future.wait(supportedTopics
+    final updatingSupported = Future.wait(supportedTopics
         .map((t) => _pushNotificationService.updateTopicSubscription(t)));
 
-    var unsupportedTopics = storedTopics.where(
+    final unsupportedTopics = storedTopics.where(
         (st) => !PushNotificationTopic.getSupportedTopics().contains(st));
 
     await Future.wait(unsupportedTopics

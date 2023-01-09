@@ -10,7 +10,7 @@ enum Day { monday, tuesday, wednesday, thursday, friday, saturday, sunday }
 
 /// Returns localized month name by index (0-11)
 String getLocalizedMonthName(BuildContext context, int index) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   final months = {
     1: loc.january,
@@ -32,7 +32,7 @@ String getLocalizedMonthName(BuildContext context, int index) {
 
 /// Returns days map (internal method)
 Map<int, String> _getDaysMap(BuildContext context) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   return {
     0: loc.monday,
@@ -66,7 +66,7 @@ String getLocalizedWeekdayByIndex(BuildContext context, int index) {
 
 /// Returns localized weekday by Day (enum)
 String getLocalizedWeekdayByDay(BuildContext context, Day day) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   final days = {
     Day.monday: loc.monday,
@@ -83,7 +83,7 @@ String getLocalizedWeekdayByDay(BuildContext context, Day day) {
 
 /// Returns repetition map (internal method)
 Map<int, String> _getRepetitionMap(BuildContext context) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   return {
     0: loc.repetition_one_time,
@@ -115,7 +115,7 @@ String getLocalizedRepetitionIntervalsByIndex(BuildContext context, int index) {
 /// Returns localized repetition intervals by Repetition (enum)
 String getLocalizedRepetitionIntervalsByRepetition(
     BuildContext context, Repetition rep) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   final repetitions = {
     Repetition.once: loc.repetition_one_time,
@@ -128,7 +128,7 @@ String getLocalizedRepetitionIntervalsByRepetition(
 }
 
 String getFormattedDateString(BuildContext context, Event event) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   if (event.endTime.difference(event.startTime).inDays <= 1) {
     return '${DateFormat.yMMMEd('de_DE').format(event.startTime)}\n${event.isAllDay ? loc.all_day : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'}';
@@ -139,7 +139,7 @@ String getFormattedDateString(BuildContext context, Event event) {
 }
 
 String getFormattedHourString(BuildContext context, Event event) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   return event.isAllDay
       ? loc.all_day
@@ -148,7 +148,7 @@ String getFormattedHourString(BuildContext context, Event event) {
 
 String getFormattedDateSpan(
     BuildContext context, DateTime startTime, DateTime endTime) {
-  AppLocalizations loc = AppLocalizations.of(context);
+  final AppLocalizations loc = AppLocalizations.of(context);
 
   return '${DateFormat.yMMMEd('de_DE').format(startTime)}, ${DateFormat.jm("de_DE").format(startTime).toString()} - ${DateFormat.jm("de_DE").format(endTime).toString()} ${loc.o_clock}';
 }

@@ -30,7 +30,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   );
 
   void _updateDateFrom(int index) {
-    var date = selectableDates[index];
+    final date = selectableDates[index];
     setState(() => selectedDate = date);
     BlocProvider.of<CanteenPlanBloc>(context)
         .add(UpdateSelectedDate(date: date));
@@ -77,7 +77,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         icon: const Icon(Icons.info_outline),
         tooltip: _loc.canteen_ingredients,
         itemBuilder: (BuildContext context) {
-          List<PopupMenuEntry> popupMenuEntries = [];
+          final List<PopupMenuEntry> popupMenuEntries = [];
 
           // Add nonAllergens to PopupMenu
           getNonAllergens(context).forEach((key, value) {
@@ -108,7 +108,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   Widget _buildIngredientPopupMenuItem(
       String ingredientName, String ingredientLabel,
       [isNonAllergen = false]) {
-    var primaryColorOfTheme = Theme.of(context).primaryColor;
+    final primaryColorOfTheme = Theme.of(context).primaryColor;
 
     return PopupMenuItem(
       value: ingredientName,

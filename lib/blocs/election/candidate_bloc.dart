@@ -38,7 +38,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
         _favoriteCandidates = await _loadFavoriteCandidates();
 
         // Loading the data from the backend
-        var candidatesBackend = await _electionRepository.getCandidates();
+        final candidatesBackend = await _electionRepository.getCandidates();
         _candidates =
             _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
       } else if (event is UpdateFavoriteStatus) {
@@ -60,9 +60,9 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       await _electionFavoriteStore.getAll();
 
   void _updateFavoritesList(Candidate candidate) {
-    var favoritesIndex = _favoriteCandidates
+    final favoritesIndex = _favoriteCandidates
         .indexWhere((itCandidate) => itCandidate.id == candidate.id);
-    var normalIndex =
+    final normalIndex =
         _candidates.indexWhere((itCandidate) => itCandidate.id == candidate.id);
 
     if (normalIndex != -1) {
@@ -86,7 +86,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
 
   void _deleteFavouritesList() {
     for (final favorite in _favoriteCandidates) {
-      var candidateIndex =
+      final candidateIndex =
           _candidates.indexWhere((candidate) => candidate.id == favorite.id);
 
       if (candidateIndex != -1) {

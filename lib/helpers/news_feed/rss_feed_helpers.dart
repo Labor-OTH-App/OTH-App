@@ -35,7 +35,7 @@ class RssFeedHelpers {
   ];
 
   List<Feed> getAdditionalFeeds() {
-    List<Feed> feeds = [];
+    final List<Feed> feeds = [];
     feeds.add(Feed(rssUrl: rzUrl, alias: 'Rechenzentrum'));
     feeds.add(Feed(rssUrl: bibUrl, alias: 'Bibliothek'));
     feeds.add(Feed(rssUrl: presseUrl, alias: 'Presse'));
@@ -44,15 +44,15 @@ class RssFeedHelpers {
   }
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
-    var httpClient = HttpClient();
-    List<FeedItem> result = [];
+    final httpClient = HttpClient();
+    final List<FeedItem> result = [];
     String error;
     try {
-      var request = await httpClient.getUrl(Uri.parse(rssFeedUrl));
-      var response = await request.close();
+      final request = await httpClient.getUrl(Uri.parse(rssFeedUrl));
+      final response = await request.close();
       if (response.statusCode == HttpStatus.ok) {
-        String rawOut = await response.transform(utf8.decoder).join();
-        Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
+        final String rawOut = await response.transform(utf8.decoder).join();
+        final Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
         xmlOut
             .map((node) => parseFeedItem(node, color))
             .forEach((a) => result.add(a));
@@ -69,28 +69,28 @@ class RssFeedHelpers {
   }
 
   FeedItem parseFeedItem(XmlElement xml, Color color) {
-    String title = xml.findElements('title').single.text;
-    String descriptiontext = xml.findElements('description').single.text;
+    final String title = xml.findElements('title').single.text;
+    final String descriptiontext = xml.findElements('description').single.text;
 
-    var contentElements = xml.findElements('content:encoded');
+    final contentElements = xml.findElements('content:encoded');
     String content = '';
     if (contentElements.isNotEmpty) {
       content = contentElements.first.text;
     }
 
-    String link = xml.findElements('link').single.text;
-    String dateRss = xml.findElements('pubDate').single.text;
+    final String link = xml.findElements('link').single.text;
+    final String dateRss = xml.findElements('pubDate').single.text;
 
-    DateFormat dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
-    String year = dateRss.substring(12, 16);
+    final DateFormat dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
+    final String year = dateRss.substring(12, 16);
     String month = (months.indexOf(dateRss.substring(8, 11)) + 1).toString();
     if (month.length == 1) month = '0$month';
-    String day = dateRss.substring(5, 7);
-    String hour = dateRss.substring(17, 19);
-    String minute = dateRss.substring(20, 22);
-    String second = dateRss.substring(23, 25);
-    DateTime date = dateFormat.parse('$year-$month-$day $hour:$minute:$second');
-    String description = '<p>$descriptiontext</p>';
+    final String day = dateRss.substring(5, 7);
+    final String hour = dateRss.substring(17, 19);
+    final String minute = dateRss.substring(20, 22);
+    final String second = dateRss.substring(23, 25);
+    final DateTime date = dateFormat.parse('$year-$month-$day $hour:$minute:$second');
+    final String description = '<p>$descriptiontext</p>';
 
     return FeedItem(title, description, link, date, content, color);
   }

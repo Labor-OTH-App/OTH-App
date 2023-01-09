@@ -57,7 +57,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
   }
 
   Future<JobFilter> _loadSelectedFilter() async {
-    List<JobFilter> filter = await _jobMarketSelectedFilterStore.getAll();
+    final List<JobFilter> filter = await _jobMarketSelectedFilterStore.getAll();
     if (filter.isNotEmpty) {
       return filter[0];
     } else {

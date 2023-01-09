@@ -39,7 +39,7 @@ class CalendarRepository {
   }
 
   Future<List<EventCategory>> getAllCategories() async {
-    List<EventCategory> eventCategories =
+    final List<EventCategory> eventCategories =
         await _calendarService.getAllCategories();
 
     _calendarCategoriesStore.update(eventCategories, saveSelection: true);

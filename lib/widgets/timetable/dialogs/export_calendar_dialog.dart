@@ -94,7 +94,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   }
 
   Future _addEventsToCalendar() async {
-    TimetableState state = BlocProvider.of<TimetableBloc>(context).state;
+    final TimetableState state = BlocProvider.of<TimetableBloc>(context).state;
     if (state is TimetableLoaded) {
       _subjects = state.subjects;
     }
@@ -102,7 +102,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     if (_subjects != null && _subjects.isNotEmpty) {
       for (final Subject subject in _subjects) {
         for (final Occurrence occurrence in subject.occurrences) {
-          Event event =
+          final Event event =
               createEvent(subject, occurrence, _selectedCalendar.id.toString());
           final createEventResult =
               await _deviceCalendarPlugin.createOrUpdateEvent(event);

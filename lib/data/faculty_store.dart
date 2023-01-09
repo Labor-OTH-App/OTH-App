@@ -25,9 +25,9 @@ class FacultyStore {
 
   Future update(List<Faculty> faculties, {bool saveFeedSelection}) async {
     if (saveFeedSelection) {
-      List<Faculty> savedFaculties = await getAll();
+      final List<Faculty> savedFaculties = await getAll();
       for (final Faculty faculty in savedFaculties) {
-        int index =
+        final int index =
             faculties.indexWhere((f) => f.identifier == faculty.identifier);
         if (faculty.selectedInFeed) faculties[index].selectedInFeed = true;
         if (faculties[index].professors == null && faculty.professors != null) {
@@ -38,7 +38,7 @@ class FacultyStore {
         }
       }
     }
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _facultyStore.delete(txn);
 

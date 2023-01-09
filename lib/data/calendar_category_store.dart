@@ -16,9 +16,9 @@ class CalendarCategoriesStore {
 
   Future update(List<EventCategory> categories, {bool saveSelection}) async {
     if (saveSelection) {
-      List<EventCategory> savedCategories = await getAll();
+      final List<EventCategory> savedCategories = await getAll();
       for (final EventCategory category in savedCategories) {
-        int index = categories.indexWhere((f) => f.name == category.name);
+        final int index = categories.indexWhere((f) => f.name == category.name);
         if (index != -1) {
           if (category.isSelected) {
             categories[index].isSelected = true;
@@ -28,7 +28,7 @@ class CalendarCategoriesStore {
         }
       }
     }
-    Database db = await _db;
+    final Database db = await _db;
     await db.transaction((txn) async {
       await _calendarCategoriesStore.delete(txn);
 

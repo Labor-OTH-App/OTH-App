@@ -25,9 +25,9 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     if (event is InitCalendar) {
       yield CalendarLoading();
       try {
-        List<Event> events = await _calendarStore.getAll();
+        final List<Event> events = await _calendarStore.getAll();
         if (events.isNotEmpty) {
-          List<String> filters = await _getFilters();
+          final List<String> filters = await _getFilters();
           yield CalendarLoaded(events, filters);
         }
       } on Exception catch (error, stacktrace) {
@@ -35,8 +35,8 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       }
 
       try {
-        List<Event> events = await _calendarRepository.getEvents();
-        List<String> filters = await _getFilters();
+        final List<Event> events = await _calendarRepository.getEvents();
+        final List<String> filters = await _getFilters();
         yield CalendarLoading();
         yield CalendarLoaded(events, filters);
       } on Exception catch (error, stacktrace) {
@@ -45,8 +45,8 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     }
     if (event is UpdateCalendar) {
       try {
-        List<Event> events = await _calendarRepository.getEvents();
-        List<String> filters = await _getFilters();
+        final List<Event> events = await _calendarRepository.getEvents();
+        final List<String> filters = await _getFilters();
         yield CalendarLoading();
         yield CalendarLoaded(events, filters);
       } on Exception catch (error, stacktrace) {
@@ -58,9 +58,9 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
   }
 
   Future<List<String>> _getFilters() async {
-    List<EventCategory> categories =
+    final List<EventCategory> categories =
         await CalendarCategoriesStore.instance.getAll();
-    List<String> filters = [];
+    final List<String> filters = [];
     if (categories.isNotEmpty) {
       for (final EventCategory category in categories) {
         if (category.isSelected) filters.add(category.name);

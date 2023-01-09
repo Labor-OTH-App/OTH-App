@@ -23,8 +23,8 @@ class RssFeedScreen extends StatefulWidget {
   static Future<DateTime> getLastVisitedDate() async {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.containsKey('last_visited_news_feed')) {
-      int timestamp = prefs.getInt('last_visited_news_feed');
-      DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+      final int timestamp = prefs.getInt('last_visited_news_feed');
+      final DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
       return dateTime;
     } else {
       return DateTime.utc(2000, 1, 1);
@@ -142,7 +142,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     );
 
   static Future<void> _saveLastVisitedDate() async {
-    int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
     prefs.setInt('last_visited_news_feed', timestamp);
   }

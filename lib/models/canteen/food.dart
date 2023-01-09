@@ -22,21 +22,21 @@ class Food {
 }
 
 Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
-  List<String> listFoodInfo = [];
+  final List<String> listFoodInfo = [];
 
-  RegExp regExpSemiStructuredDataToFoodInfo = RegExp(
+  final RegExp regExpSemiStructuredDataToFoodInfo = RegExp(
     r"artikel'>(.+?)<",
     caseSensitive: false,
     multiLine: false,
   );
 
-  RegExp regExpFoodInfoToSortedUrl = RegExp(
+  final RegExp regExpFoodInfoToSortedUrl = RegExp(
     r'www(.+?)\.jpg',
     caseSensitive: false,
     multiLine: false,
   );
 
-  var unsortedFoodInfo =
+  final unsortedFoodInfo =
       regExpSemiStructuredDataToFoodInfo.allMatches(rawData.data.toString());
   for (final element in unsortedFoodInfo) {
     if (element[0].contains('www')) {

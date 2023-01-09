@@ -34,7 +34,7 @@ class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return AlertDialog(
       title: Text(loc.faculty_selection_title),

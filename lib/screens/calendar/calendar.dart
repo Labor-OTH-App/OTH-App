@@ -41,7 +41,7 @@ class _CalendarState extends State<Calendar> {
     _getNotificationDates();
     super.initState();
     _calendarController = CalendarController();
-    DateTime now = DateTime.now();
+    final DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _startCalendarDemo();
     _loadCalendarVisibleState();
@@ -72,7 +72,7 @@ class _CalendarState extends State<Calendar> {
 
   Future<void> _loadCalendarVisibleState() async {
     final prefs = await SharedPreferences.getInstance();
-    bool loadedState = prefs.getBool('calendarExpanded');
+    final bool loadedState = prefs.getBool('calendarExpanded');
     if (loadedState != null && await _checkCalendarDemoDisabled()) {
       setState(() {
         _calendarVisible = loadedState;
@@ -103,7 +103,7 @@ class _CalendarState extends State<Calendar> {
       color: Theme.of(context).primaryColor,
       onPressed: () {
         // get new date depending on the direction
-        DateTime newDate = arrow == Icons.arrow_back_ios
+        final DateTime newDate = arrow == Icons.arrow_back_ios
             ? DateTime(
                 _selectedDate.month == 1
                     ? _selectedDate.year - 1
@@ -283,7 +283,7 @@ class _CalendarState extends State<Calendar> {
   Future<void> _getNotificationDates() async {
     await _getPendingNotifications().whenComplete(() {
       for (final element in activeNotifications) {
-        Map<String, dynamic> jsonPayload = json.decode(element.payload);
+        final Map<String, dynamic> jsonPayload = json.decode(element.payload);
         notificationDate.add((Event.fromJson(jsonPayload['event'])).startTime);
       }
     });

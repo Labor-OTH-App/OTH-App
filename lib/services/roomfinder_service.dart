@@ -20,7 +20,7 @@ class RoomFinderService {
       int requestCount = 20}) async {
     try {
       // Setting up query parameters
-      Map<String, dynamic> queryParameters = {};
+      final Map<String, dynamic> queryParameters = {};
       if (date != null) queryParameters['date'] = dateFormat.format(date);
       if (roomTime != null) {
         if (roomTime.start.isNotEmpty) {
@@ -36,16 +36,16 @@ class RoomFinderService {
       if (roomTypes != null) queryParameters['roomType'] = roomTypes;
 
       // Building the URL out of the query parameters (dio package did the encoding wrong, thus it had to be done manually)
-      var path = APIConfig.roomfinderPath +
+      final path = APIConfig.roomfinderPath +
           buildPathFromQueryParameters(queryParameters);
 
       // Making GET request
       final response = await _baseService.get(path, requestCount: requestCount);
 
       // Parsing the buildings from the response
-      List rawBuildings = List.from(response.data);
+      final List rawBuildings = List.from(response.data);
 
-      List<Building> buildings =
+      final List<Building> buildings =
           rawBuildings.map((building) => Building.fromJson(building)).toList();
 
       return buildings;

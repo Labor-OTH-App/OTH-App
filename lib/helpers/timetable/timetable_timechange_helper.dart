@@ -1,6 +1,6 @@
 DateTime changeDaysSecure(DateTime time, int days) {
   // Use negative days for subtraction
-  DateTime newTime = time.add(Duration(days: days));
+  final DateTime newTime = time.add(Duration(days: days));
 
   // Corrects the twice yearly time change
   int hoursDiff = time.hour - newTime.hour;

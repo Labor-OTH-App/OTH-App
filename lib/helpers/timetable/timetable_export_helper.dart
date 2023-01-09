@@ -6,7 +6,7 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 RecurrenceRule getRecurrenceRule(Occurrence occurrence) {
-  Repetition rep = occurrence.repetition;
+  final Repetition rep = occurrence.repetition;
   if ('Repetition.weekly' == rep.toString()) {
     return RecurrenceRule(RecurrenceFrequency.Weekly,
         endDate: occurrence.timetableOccurrences.last.endTime);
@@ -23,13 +23,13 @@ Event createEvent(Subject subject, Occurrence occurrence, String calendarId) {
   occurrence.exercise
       ? exerciseOrLecture = 'Übung'
       : exerciseOrLecture = 'Vorlesung';
-  Repetition rep = occurrence.repetition;
+  final Repetition rep = occurrence.repetition;
   final event = Event(calendarId);
   event.title = subject.shortName;
   event.start = toTZDateTime(occurrence.startTime);
   event.end = toTZDateTime(occurrence.endTime);
   if (occurrence.reminder) {
-    List<Reminder> reminder = [Reminder(minutes: 15)];
+    final List<Reminder> reminder = [Reminder(minutes: 15)];
     event.reminders = reminder;
   }
   event.location = occurrence.room;

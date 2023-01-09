@@ -135,7 +135,7 @@ class _BusConnectionOverviewScreenState
       );
 
   List<Widget> _buildBusLineListWidgets(List<BusLine> busLineItems) {
-    var widgetList = <Widget>[];
+    final widgetList = <Widget>[];
     widgetList.addAll(_buildBusLineGroup(busLineItems));
     return widgetList;
   }
@@ -187,7 +187,7 @@ class _BusConnectionOverviewScreenState
 
   Future<Widget> _buildPopupDialog(
       BuildContext context, BusLine busLine) async {
-    List<BusLineInfo> busLineInfo =
+    final List<BusLineInfo> busLineInfo =
         await BusConnectionService.fetchBusLineInfo(busLine.data);
     if (busLineInfo != null && busLineInfo.isNotEmpty) {
       return showDialog(
@@ -247,7 +247,7 @@ class _BusConnectionOverviewScreenState
   }
 
   List<Widget> _buildBusLineGroup(List<BusLine> busLineList) {
-    var widgetList = <Widget>[];
+    final widgetList = <Widget>[];
     widgetList.add(Stack(
       children: [
         Padding(

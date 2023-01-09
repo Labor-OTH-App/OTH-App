@@ -54,8 +54,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 1), () {
-      var title = _loc.first_config_title;
-      var description = _loc.first_config_description;
+      final title = _loc.first_config_title;
+      final description = _loc.first_config_description;
 
       _showAlertDialog(context, title, description);
     });
@@ -102,8 +102,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                       tooltip: _loc.first_config_btn_tooltip_next,
                       onPressed: () async {
                         if (_newFaculty == null) {
-                          var title = _loc.first_config_error;
-                          var description = _loc.first_config_dropdown_hint;
+                          final title = _loc.first_config_error;
+                          final description = _loc.first_config_dropdown_hint;
                           _showAlertDialog(context, title, description);
                         } else {
                           await config.storeConfigData(_newFaculty);

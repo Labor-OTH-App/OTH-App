@@ -44,7 +44,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    AddSubjectScreenArguments arguments =
+    final AddSubjectScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
     if (arguments != null) {
       _timeSlotStartDate ??= arguments.timeSlotStartDate;
@@ -113,7 +113,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _saveOccurrences(Occurrence occ, bool deleted) {
-    int index =
+    final int index =
         _subject.occurrences.indexWhere((element) => element.id == occ.id);
     if (index != -1) {
       if (deleted) {
@@ -131,7 +131,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _onDeleted(Occurrence occurrence, bool last) {
-    int index = _subject.occurrences
+    final int index = _subject.occurrences
         .indexWhere((element) => element.id == occurrence.id);
     if (index != -1) {
       if (last) {
@@ -168,7 +168,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       }
 
       // check if subject already exists
-      bool editMode = await TimetableStore.instance.get(_subject.id) != null;
+      final bool editMode = await TimetableStore.instance.get(_subject.id) != null;
 
       await _saveTimetableOccurrences();
 
@@ -217,12 +217,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future _saveTimetableOccurrences() async {
-    Subject originalSubject = await TimetableStore.instance.get(_subject.id);
+    final Subject originalSubject = await TimetableStore.instance.get(_subject.id);
 
     // Delete notifications
     if (originalSubject != null) {
       for (final Occurrence occ in _subject.occurrences) {
-        Occurrence origOcc = originalSubject.occurrences
+        final Occurrence origOcc = originalSubject.occurrences
             .firstWhere((origOcc) => origOcc.id == occ.id, orElse: () => null);
         if (origOcc != null && origOcc.reminder) {
           if (occ.reminder || _changed || occ.isDeleted) {
@@ -245,7 +245,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<void> _createTimetableOccurrences(Occurrence newOcc) async {
-    SemesterPeriod currentPeriod = await getCurrentPeriod();
+    final SemesterPeriod currentPeriod = await getCurrentPeriod();
 
     int repeatingDays = 0;
 
@@ -256,7 +256,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       case Repetition.weekly:
         // Repetition starts at the beginning of the semester
-        int weeksFromSemStartInDays = (-1) *
+        final int weeksFromSemStartInDays = (-1) *
             ((newOcc.startTime.difference(currentPeriod.start).inDays ~/ 7) *
                 7);
         newOcc.startTime =
@@ -281,12 +281,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<SemesterPeriod> getCurrentPeriod() async {
-    MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
+    final MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
     List<SemesterPeriod> periods;
     if (state is MetaDataLoaded) {
       periods = state.metaData.semesterPeriods;
     } else {
-      LoadingIndicator loading = LoadingIndicator(context);
+      final LoadingIndicator loading = LoadingIndicator(context);
       loading.show(context);
       try {
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
@@ -294,7 +294,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         AppLogger.e('Error while getting current period.', error, stacktrace);
 
         // Display Error SnackBar
-        SnackBar errorSnackBar = SnackBar(
+        final SnackBar errorSnackBar = SnackBar(
           content: Text(_loc.timetable_add_subject_error),
           duration: const Duration(seconds: 10),
         );
@@ -315,7 +315,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     newOcc.timetableOccurrences = [];
     int i = 0;
     do {
-      TimetableOccurrence newTtOcc = TimetableOccurrence(
+      final TimetableOccurrence newTtOcc = TimetableOccurrence(
           id: const Uuid().v1(),
           room: newOcc.room,
           name: _subject.name,
@@ -366,7 +366,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     );
 
   List<Widget> _getListView() {
-    List<Widget> basic = [];
+    final List<Widget> basic = [];
 
     basic.add(SubjectForm(
       subject: _subject,

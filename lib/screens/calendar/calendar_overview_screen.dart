@@ -48,7 +48,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _getNotificationNames();
     _refreshCompleter = Completer<void>();
     super.initState();
-    DateTime now = DateTime.now();
+    final DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
     notificationTitle = [];
@@ -176,7 +176,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       _scrollingOffsets.addAll({1: offset});
 
       for (int i = 1; i <= _getDaysOfMonth(); i++) {
-        List<Event> eventsOfDay = [];
+        final List<Event> eventsOfDay = [];
         for (final Event event in _eventsOfMonth) {
           if (event.startTime.month == _selectedDate.month &&
               event.endTime.month == _selectedDate.month) {
@@ -237,7 +237,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     );
 
   Widget _buildCardWithEventTiles(List<Event> eventsOfDay) {
-    List<EventTile> eventTiles = [];
+    final List<EventTile> eventTiles = [];
     bool roundedCorners;
     for (int i = 0; i < eventsOfDay.length; i++) {
       // Rounded corners for last event tile
@@ -352,7 +352,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   Widget _buildCalendarLoadedState() {
     _setInitialScrollingOffset();
-    List<MapEntry> entries = _eventsMappedToDays.entries.toList();
+    final List<MapEntry> entries = _eventsMappedToDays.entries.toList();
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.only(top: 5.0),
@@ -428,7 +428,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   Future<void> _getNotificationNames() async {
     await _getPendingNotifications().whenComplete(() {
       for (final element in activeNotifications) {
-        Map<String, dynamic> jsonPayload = json.decode(element.payload);
+        final Map<String, dynamic> jsonPayload = json.decode(element.payload);
         notificationTitle.add((Event.fromJson(jsonPayload['event'])).eventId);
       }
     });

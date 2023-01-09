@@ -264,7 +264,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   List<String> getMultiSelectRTValueFromKey(
       Set selection, List<dynamic> multiItems) {
-    List<String> selectedMultiList = List.empty(growable: true);
+    final List<String> selectedMultiList = List.empty(growable: true);
     if (selection != null) {
       for (final int x in selection.toList()) {
         selectedMultiList.add(multiItems[x].toString());
@@ -275,7 +275,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   List<Equipment> getMultiSelectEqValueFromKey(
       Set selection, List<Equipment> eq) {
-    List<Equipment> selectedMultiList = List.empty(growable: true);
+    final List<Equipment> selectedMultiList = List.empty(growable: true);
     if (selection != null) {
       for (final int x in selection.toList()) {
         selectedMultiList.add(eq[x]);

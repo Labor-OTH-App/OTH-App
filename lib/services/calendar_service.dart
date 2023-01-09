@@ -17,7 +17,7 @@ class CalendarService {
   Future<List<Event>> getEvents(
       {String deltaToken = '', int requestCount = 0}) async {
     try {
-      var queryParameters = _getQueryParameters();
+      final queryParameters = _getQueryParameters();
 
       if (deltaToken != '') {
         queryParameters.addAll({
@@ -29,23 +29,23 @@ class CalendarService {
           query: queryParameters, requestCount: requestCount);
 
       // get events and deltaToken
-      List rawEvents = List.from(res.data['events']);
-      String newDeltaToken = res.data['deltaToken'];
+      final List rawEvents = List.from(res.data['events']);
+      final String newDeltaToken = res.data['deltaToken'];
 
       // save new delta token
       final prefs = await SharedPreferences.getInstance();
       prefs.setString('deltaToken', newDeltaToken);
 
-      List<Event> parsedEvents = [];
+      final List<Event> parsedEvents = [];
 
       if (rawEvents.isNotEmpty) {
         for (int i = 0; i < rawEvents.length; i++) {
-          var event = rawEvents[i];
+          final event = rawEvents[i];
           switch (event['eventType']) {
             case 'occurrence':
               {
-                Event master = parsedEvents.firstWhere((master) => master.eventId == event['masterId']);
-                Map<String, dynamic> mappedMaster = master.toMap();
+                final Event master = parsedEvents.firstWhere((master) => master.eventId == event['masterId']);
+                final Map<String, dynamic> mappedMaster = master.toMap();
                 mappedMaster['eventType'] = event['eventType'];
                 mappedMaster['startTime'] = event['startTime'];
                 mappedMaster['endTime'] = event['endTime'];
@@ -92,9 +92,9 @@ class CalendarService {
 
       assert(data is List);
 
-      List<EventCategory> categories = [];
+      final List<EventCategory> categories = [];
       for (final v in res.data) {
-        EventCategory category = EventCategory.fromJson(v);
+        final EventCategory category = EventCategory.fromJson(v);
         categories.add(category);
       }
 
@@ -105,12 +105,12 @@ class CalendarService {
   }
 
   Map<String, String> _getQueryParameters() {
-    var dateFormat = DateFormat('yyyy-MM-dd');
+    final dateFormat = DateFormat('yyyy-MM-dd');
 
-    var currentDate = DateTime.now();
-    var formattedMinStartDate = dateFormat.format(
+    final currentDate = DateTime.now();
+    final formattedMinStartDate = dateFormat.format(
         DateTime(currentDate.year, currentDate.month - _fetchMaxMonthBack));
-    var formattedMaxStartDate = dateFormat.format(
+    final formattedMaxStartDate = dateFormat.format(
         DateTime(currentDate.year, currentDate.month + _fetchMaxMonthForward));
 
     return {

@@ -35,12 +35,12 @@ class InfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
-    var boxColor = Theme.of(context).primaryColor;
-    var textColor = Theme.of(context).colorScheme.secondary;
+    final AppLocalizations loc = AppLocalizations.of(context);
+    final boxColor = Theme.of(context).primaryColor;
+    final textColor = Theme.of(context).colorScheme.secondary;
 
     Future<String> getVersionNumber() async {
-      PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      final PackageInfo packageInfo = await PackageInfo.fromPlatform();
       return packageInfo.version;
     }
 
@@ -137,7 +137,7 @@ class InfoScreen extends StatelessWidget {
   ///         (See Quotas:
   ///         https://developer.android.com/guide/playcore/in-app-review )
   Future<void> showRatingDialogOrRedirect() async {
-    InAppReview inAppReview = InAppReview.instance;
+    final InAppReview inAppReview = InAppReview.instance;
 
     if (await inAppReview.isAvailable()) {
       inAppReview.requestReview();

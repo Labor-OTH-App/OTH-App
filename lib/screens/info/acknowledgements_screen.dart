@@ -8,7 +8,7 @@ class AcknowledgementsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final AppLocalizations loc = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
