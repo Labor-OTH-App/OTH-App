@@ -45,7 +45,7 @@ linter:
 
     # Rules recommended by effective darts
     avoid_catches_without_on_clauses: true
-    avoid_catching_errors: false
+    avoid_catching_errors: true
     avoid_classes_with_only_static_members: false
     avoid_equals_and_hash_code_on_mutable_classes: false
     avoid_positional_boolean_parameters: false
