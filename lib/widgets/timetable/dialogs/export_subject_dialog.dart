@@ -81,7 +81,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
     );
   }
 
-  void exportCalendar(Subject subject) async {
+  Future<void> exportCalendar(Subject subject) async {
     if (_calendars.isNotEmpty) {
       await _addEventToCalendar(subject);
     } else {
@@ -105,7 +105,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
     showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_success);
   }
 
-  void _retrieveCalendars() async {
+  Future<void> _retrieveCalendars() async {
     try {
       var permissionsGranted = await _deviceCalendarPlugin.hasPermissions();
       if (permissionsGranted.isSuccess && !permissionsGranted.data) {

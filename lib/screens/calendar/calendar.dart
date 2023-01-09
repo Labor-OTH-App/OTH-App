@@ -53,7 +53,7 @@ class _CalendarState extends State<Calendar> {
     super.dispose();
   }
 
-  void _startCalendarDemo() async {
+  Future<void> _startCalendarDemo() async {
     if (!await _checkCalendarDemoDisabled()) {
       // delay
       await Future.delayed(const Duration(milliseconds: 800));
@@ -280,7 +280,7 @@ class _CalendarState extends State<Calendar> {
     //return;
   }
 
-  void _getNotificationDates() async {
+  Future<void> _getNotificationDates() async {
     await _getPendingNotifications().whenComplete(() {
       for (var element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);

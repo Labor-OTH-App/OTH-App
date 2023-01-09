@@ -12,7 +12,7 @@ class PdfFromDataScreen extends StatelessWidget {
 
   const PdfFromDataScreen({Key key}) : super(key: key);
 
-  void _sharePdf(
+  Future<void> _sharePdf(
     BuildContext context,
     PDFDocument pdfDocument,
     AppLocalizations loc,

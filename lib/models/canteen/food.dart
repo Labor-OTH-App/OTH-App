@@ -20,7 +20,7 @@ class Food {
         json['url'],);
 }
 
-void sortFoodInfo(Response rawData, List<Food> foodItems) async {
+Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
   List<String> listFoodInfo = [];
 
   RegExp regExpSemiStructuredDataToFoodInfo = RegExp(

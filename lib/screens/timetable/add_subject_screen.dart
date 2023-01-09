@@ -153,7 +153,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
   }
 
-  void _saveSubject() async {
+  Future<void> _saveSubject() async {
     if (_formKey.currentState.validate()) {
       _formKey.currentState.save();
 

@@ -82,7 +82,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     );
   }
 
-  void exportCalendar() async {
+  Future<void> exportCalendar() async {
     if (_calendars.isNotEmpty) {
       await _addEventsToCalendar();
     } else {
@@ -124,7 +124,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     }
   }
 
-  void _retrieveCalendars() async {
+  Future<void> _retrieveCalendars() async {
     try {
       var permissionsGranted = await _deviceCalendarPlugin.hasPermissions();
       if (permissionsGranted.isSuccess && !permissionsGranted.data) {

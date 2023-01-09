@@ -156,7 +156,7 @@ class _RearrangeableFeaturePageviewState
   // swapping works like homescreen of ios or android; every affected items postion increases or decreases
   // if no animation is wanted, the widgets are swapped instantaniously
   // todo?: use https://pub.dev/packages/reorderables to make animation look more smooth (currently no support for 2 pages)
-  void _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature,
+  Future<void> _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature,
       bool swapAnimation) async {
     setState(() {
       // make dragged feature invisible so it is not seen on previous position before animations are run
@@ -361,7 +361,7 @@ class _RearrangeableFeaturePageviewState
   }
 
   // start shaking animation when drag is started
-  void _onDragStarted() async {
+  Future<void> _onDragStarted() async {
     // start every shaking widget with a little delay
     for (Feature feature in _shakeAnimationControllersMap.keys) {
       _shakeAnimationControllersMap[feature].repeat();
@@ -372,7 +372,7 @@ class _RearrangeableFeaturePageviewState
   }
 
   // stop shaking animation when drag is stopped
-  void _onDragEnd(DraggableDetails details) async {
+  Future<void> _onDragEnd(DraggableDetails details) async {
     // only reset shaking if every widget is shaking to prevent race conditions
     while (!_allShaking) {
       // wait until all widgets are set to shaking from _onDragStarted()

@@ -117,7 +117,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       child: LoadingIndicator(context).get(),
     );
 
-  void _updateAdditionalSelectedFeeds(List<Feed> additionalFeeds) async {
+  Future<void> _updateAdditionalSelectedFeeds(List<Feed> additionalFeeds) async {
     final prefs = await SharedPreferences.getInstance();
     List<String> feeds = [];
     for (Feed f in additionalFeeds) {

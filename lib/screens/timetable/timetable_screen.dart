@@ -231,7 +231,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     });
   }
 
-  void _openPreviousPage() async {
+  Future<void> _openPreviousPage() async {
     setUsedPrevNextCalenderButton(used: true);
     await _pageViewController.previousPage(
       duration: const Duration(milliseconds: 300),
@@ -242,7 +242,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     _setWeekOfYear();
   }
 
-  void _openNextPage() async {
+  Future<void> _openNextPage() async {
     setUsedPrevNextCalenderButton(used: true);
     await _pageViewController.nextPage(
       duration: const Duration(milliseconds: 300),
@@ -271,7 +271,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Color _getTimeSlotColor(int index) =>
       index % 2 == 0 ? darkerColor : lighterColor;
 
-  void _openTimetableOccurrenceScreen(
+  Future<void> _openTimetableOccurrenceScreen(
       Subject subject, TimetableOccurrence timetableOccurrence) async {
     Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
         arguments:
@@ -927,7 +927,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         ),
       );
 
-  void showExportDialog() async {
+  Future<void> showExportDialog() async {
     await showDialog(
         context: context,
         builder: (BuildContext ctx) => const ExportCalendarDialog());

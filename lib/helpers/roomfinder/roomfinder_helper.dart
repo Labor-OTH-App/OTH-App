@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 /// Function to open the given url in the browser
-void launchURL(String url) async {
+Future<void> launchURL(String url) async {
   if (await canLaunchUrlString(url)) {
     await launchUrlString(url, mode: LaunchMode.externalApplication);
   } else {

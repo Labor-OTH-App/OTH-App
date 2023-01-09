@@ -412,7 +412,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             ));
   }
 
-  void _sendFeedback() async {
+  Future<void> _sendFeedback() async {
     _msgEmpty = false;
     _catMissing = false;
     if (_selectedCat == null) {

@@ -53,7 +53,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     }, showTitleActions: true, locale: LocaleType.de);
   }
 
-  void _editStartTime() async {
+  Future<void> _editStartTime() async {
     final result = await showDialog<DateTime>(
         context: context,
         builder: (BuildContext ctx) => TimeSelectionDialog(
@@ -90,7 +90,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     }
   }
 
-  void _editEndTime() async {
+  Future<void> _editEndTime() async {
     final result = await showDialog<DateTime>(
         context: context,
         builder: (BuildContext ctx) => TimeSelectionDialog(

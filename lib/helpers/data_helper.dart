@@ -37,7 +37,7 @@ import 'package:oth_app/helpers/clear_stores.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
 
-void initBlocs(BuildContext context) async {
+Future<void> initBlocs(BuildContext context) async {
   await resetStoresAfterNewVersion();
 
   _initData(context);
@@ -115,7 +115,7 @@ void _initPushNotificationBloc(BuildContext context) {
       .add(InitPushNotification(context));
 }
 
-void loadSelectedFacultyDetails(BuildContext context) async {
+Future<void> loadSelectedFacultyDetails(BuildContext context) async {
   List<Faculty> faculties = await FacultyStore.instance.getAll();
   List<Faculty> detailedFaculties = [];
   for (Faculty f in faculties) {

@@ -283,7 +283,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     widget.onSaved(_occurrence, _occurrenceDeleted);
   }
 
-  void _openDaySelectionDialog(int selectedWeekday) async {
+  Future<void> _openDaySelectionDialog(int selectedWeekday) async {
     FocusScope.of(context).requestFocus(FocusNode());
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
@@ -311,7 +311,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     }, showTitleActions: true, locale: LocaleType.de);
   }
 
-  void _openTimeSelectionDialog(String selectedTime, bool startTime) async {
+  Future<void> _openTimeSelectionDialog(String selectedTime, bool startTime) async {
     FocusScope.of(context).requestFocus(FocusNode());
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
@@ -344,7 +344,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     });
   }
 
-  void _openRepetitionSelectionDialog(int selectedRepetition) async {
+  Future<void> _openRepetitionSelectionDialog(int selectedRepetition) async {
     FocusScope.of(context).requestFocus(FocusNode());
 
     await Future.delayed(const Duration(milliseconds: 80), () async {

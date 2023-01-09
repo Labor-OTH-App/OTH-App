@@ -92,7 +92,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
 
-  void _deleteTimetableOccurrence() async {
+  Future<void> _deleteTimetableOccurrence() async {
     final result = await showDialog(
         context: context,
         builder: (BuildContext ctx) => DeleteOccurrenceDialog(
@@ -165,7 +165,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     }
   }
 
-  void _editTimetableOccurrence() async {
+  Future<void> _editTimetableOccurrence() async {
     final result = await showDialog(
         context: context,
         builder: (BuildContext ctx) => EditOccurrenceDialog(
@@ -188,7 +188,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     }
   }
 
-  void _editTimetableOccurrenceDate() async {
+  Future<void> _editTimetableOccurrenceDate() async {
     final result = await showDialog<List<DateTime>>(
         context: context,
         builder: (BuildContext ctx) => EditOccurrenceDateDialog(
@@ -209,7 +209,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     }
   }
 
-  void _saveTimetableOccurrence() async {
+  Future<void> _saveTimetableOccurrence() async {
     setState(() {
       _timetableOccurrence.professor = _professorController.text;
       if (_newStartDate != null && _newEndDate != null) {

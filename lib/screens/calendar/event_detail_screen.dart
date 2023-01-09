@@ -233,7 +233,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ));
   }
 
-  void _launchURL(String url) async {
+  Future<void> _launchURL(String url) async {
     if (await canLaunchUrlString(url)) {
       await launchUrlString(url, mode: LaunchMode.externalApplication);
     } else {
@@ -493,7 +493,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     //return;
   }
 
-  void _getNotificationNames() async {
+  Future<void> _getNotificationNames() async {
     await _getPendingNotifications().whenComplete(() {
       for (var element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);

@@ -136,7 +136,7 @@ class InfoScreen extends StatelessWidget {
   ///         exceeded
   ///         (See Quotas:
   ///         https://developer.android.com/guide/playcore/in-app-review )
-  void showRatingDialogOrRedirect() async {
+  Future<void> showRatingDialogOrRedirect() async {
     InAppReview inAppReview = InAppReview.instance;
 
     if (await inAppReview.isAvailable()) {

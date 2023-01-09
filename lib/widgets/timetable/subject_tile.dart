@@ -39,7 +39,7 @@ class _SubjectTileState extends State<SubjectTile> {
         arguments: AddSubjectScreenArguments(subject: selectedSubject));
   }
 
-  void _deleteSubject(Subject selectedSubject, BuildContext context,
+  Future<void> _deleteSubject(Subject selectedSubject, BuildContext context,
       AppLocalizations loc) async {
     showDialog(
         context: context,
@@ -186,7 +186,7 @@ class _SubjectTileState extends State<SubjectTile> {
     );
   }
 
-  void showExportDialog(Subject subject, BuildContext context) async {
+  Future<void> showExportDialog(Subject subject, BuildContext context) async {
     await showDialog(
         context: context,
         builder: (BuildContext ctx) => ExportSubjectDialog(subject: subject));

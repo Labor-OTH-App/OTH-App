@@ -342,7 +342,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
   }
 
-  void goToScreenAfterNotification(String payload) async {
+  Future<void> goToScreenAfterNotification(String payload) async {
     if (payload != null && payload != '') {
       Map<String, dynamic> jsonPayload = json.decode(payload);
 

@@ -75,7 +75,7 @@ linter:
     avoid_escaping_inner_quotes: false
     avoid_returning_null_for_future: true
     avoid_unused_constructor_parameters: true
-    avoid_void_async: false
+    avoid_void_async: true
     cascade_invocations: false
     combinators_ordering: false
     dangling_library_doc_comments: false

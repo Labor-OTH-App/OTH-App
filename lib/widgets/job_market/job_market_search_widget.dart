@@ -729,7 +729,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       color: Colors.white,
       borderRadius: BorderRadius.all(Radius.circular(8.0)));
 
-  void _showMultiSelect(BuildContext context,
+  Future<void> _showMultiSelect(BuildContext context,
       List<JobIndustry> multiSelectItems, String title) async {
     multiItem = [];
     populateMultiSelect(multiSelectItems);
@@ -783,7 +783,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     return selectedMultiList;
   }
 
-  void _showMultiSelectJobTypes(BuildContext context,
+  Future<void> _showMultiSelectJobTypes(BuildContext context,
       List<JobType> multiSelectItems, String title) async {
     multiItem = [];
     populateMultiSelectJobTypes(multiSelectItems);

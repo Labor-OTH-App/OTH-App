@@ -81,7 +81,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     }
   }
 
-  void _openSearchScreen() async {
+  Future<void> _openSearchScreen() async {
     await showSearch(context: context, delegate: CalendarSearchDelegate());
   }
 
@@ -425,7 +425,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     //return;
   }
 
-  void _getNotificationNames() async {
+  Future<void> _getNotificationNames() async {
     await _getPendingNotifications().whenComplete(() {
       for (var element in activeNotifications) {
         Map<String, dynamic> jsonPayload = json.decode(element.payload);
