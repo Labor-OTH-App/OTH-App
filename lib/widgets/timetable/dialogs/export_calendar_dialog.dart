@@ -111,6 +111,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
               (createEventResult.data?.isNotEmpty ?? true)) {}
         }
       }
+
+      if (!mounted) return;
       Navigator.of(context).pop();
       showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_success,
@@ -129,6 +131,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       if (permissionsGranted.isSuccess && !permissionsGranted.data) {
         permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
+          if (!mounted) return;
           Navigator.of(context).pop();
           showSuccessOrFailureDialog(
             _loc.timetable_dialogs_export_calendar_error_permission,

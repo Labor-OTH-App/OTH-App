@@ -100,6 +100,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       if (!createEventResult.isSuccess &&
           (createEventResult.data?.isNotEmpty ?? true)) {}
     }
+
+    if (!mounted) return;
     Navigator.of(context).pop();
     showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_success);
   }

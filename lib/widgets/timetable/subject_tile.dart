@@ -14,7 +14,7 @@ import 'package:oth_app/widgets/oth_delete_dialog.dart';
 import 'dialogs/export_subject_dialog.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class SubjectTile extends StatelessWidget {
+class SubjectTile extends StatefulWidget {
   final Subject subject;
 
   static const subjectTileColor = Color.fromRGBO(242, 242, 242, 1);
@@ -28,6 +28,11 @@ class SubjectTile extends StatelessWidget {
 
   const SubjectTile({Key key, this.subject}) : super(key: key);
 
+  @override
+  _SubjectTileState createState() => _SubjectTileState();
+}
+
+class _SubjectTileState extends State<SubjectTile> {
   void _editSubject(Subject selectedSubject, BuildContext context) {
     Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
         arguments: AddSubjectScreenArguments(subject: selectedSubject));
@@ -43,7 +48,7 @@ class SubjectTile extends StatelessWidget {
             contentText: '${loc.timetable_subject_tile_dialog_content_1} '
                 '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
             onDelete: () async {
-              for (Occurrence o in subject.occurrences) {
+              for (Occurrence o in widget.subject.occurrences) {
                 if (o.reminder) {
                   for (TimetableOccurrence ttOcc in o.timetableOccurrences) {
                     await flutterLocalNotificationsPlugin
@@ -52,6 +57,8 @@ class SubjectTile extends StatelessWidget {
                 }
               }
               await TimetableStore.instance.delete(selectedSubject);
+
+              if (!mounted) return;
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
               Navigator.of(context).pop();
             },
@@ -64,15 +71,15 @@ class SubjectTile extends StatelessWidget {
     AppLocalizations loc = AppLocalizations.of(context);
 
     return InkWell(
-      onTap: () => _editSubject(subject, context),
+      onTap: () => _editSubject(widget.subject, context),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10.0),
         child: Container(
-          height: subjectTileHeight,
+          height: SubjectTile.subjectTileHeight,
           decoration: const BoxDecoration(
-              color: subjectTileColor,
-              borderRadius:
-                  BorderRadius.all(Radius.circular(subjectTileBorderRadius)),
+              color: SubjectTile.subjectTileColor,
+              borderRadius: BorderRadius.all(
+                  Radius.circular(SubjectTile.subjectTileBorderRadius)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black12,
@@ -86,14 +93,15 @@ class SubjectTile extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: colorContainerWidth,
+                    width: SubjectTile.colorContainerWidth,
                     decoration: BoxDecoration(
                       border: Border.all(
-                          color: subject.color,
-                          width: colorContainerWidth / 2,
+                          color: widget.subject.color,
+                          width: SubjectTile.colorContainerWidth / 2,
                           style: BorderStyle.solid),
                       borderRadius: const BorderRadius.horizontal(
-                        left: Radius.circular(subjectTileBorderRadius),
+                        left: Radius.circular(
+                            SubjectTile.subjectTileBorderRadius),
                       ),
                     ),
                   ),
@@ -101,23 +109,25 @@ class SubjectTile extends StatelessWidget {
                     padding: const EdgeInsets.all(8.0),
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width -
-                          colorContainerWidth -
-                          buttonContainerWidth -
-                          buttonContainerWidth -
+                          SubjectTile.colorContainerWidth -
+                          SubjectTile.buttonContainerWidth -
+                          SubjectTile.buttonContainerWidth -
                           48.0,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           AutoSizeText(
-                            subject.name,
-                            style: const TextStyle(fontSize: nameFontSize),
+                            widget.subject.name,
+                            style: const TextStyle(
+                                fontSize: SubjectTile.nameFontSize),
                             maxLines: 2,
                             minFontSize: 16,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          AutoSizeText(subject.professor,
-                              style: const TextStyle(fontSize: profFontSize),
+                          AutoSizeText(widget.subject.professor,
+                              style: const TextStyle(
+                                  fontSize: SubjectTile.profFontSize),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
                         ],
@@ -127,16 +137,16 @@ class SubjectTile extends StatelessWidget {
                 ],
               ),
               InkWell(
-                onTap: () => showExportDialog(subject, context),
+                onTap: () => showExportDialog(widget.subject, context),
                 child: SizedBox(
-                  width: buttonContainerWidth,
+                  width: SubjectTile.buttonContainerWidth,
                   child: Center(
                     child: Container(
-                        height: buttonWidth,
-                        width: buttonWidth,
+                        height: SubjectTile.buttonWidth,
+                        width: SubjectTile.buttonWidth,
                         decoration: const BoxDecoration(
                             borderRadius: BorderRadius.all(
-                                Radius.circular(buttonWidth / 2)),
+                                Radius.circular(SubjectTile.buttonWidth / 2)),
                             color: Colors.white),
                         child: Center(
                             child: Icon(
@@ -149,16 +159,16 @@ class SubjectTile extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () => _deleteSubject(subject, context, loc),
+                onTap: () => _deleteSubject(widget.subject, context, loc),
                 child: SizedBox(
-                  width: buttonContainerWidth,
+                  width: SubjectTile.buttonContainerWidth,
                   child: Center(
                     child: Container(
-                        height: buttonWidth,
-                        width: buttonWidth,
+                        height: SubjectTile.buttonWidth,
+                        width: SubjectTile.buttonWidth,
                         decoration: const BoxDecoration(
                             borderRadius: BorderRadius.all(
-                                Radius.circular(buttonWidth / 2)),
+                                Radius.circular(SubjectTile.buttonWidth / 2)),
                             color: Colors.white),
                         child: Center(
                             child: Icon(

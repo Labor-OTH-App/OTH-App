@@ -123,6 +123,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                     (element) => element.id == _timetableOccurrence.id);
 
                 await TimetableStore.instance.update(_subject);
+
+                if (!mounted) return;
                 BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
                 Navigator.of(context)
                     .popUntil(ModalRoute.withName(TimetableScreen.routeName));
@@ -164,6 +166,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                 } else {
                   await TimetableStore.instance.update(_subject);
                 }
+
+                if (!mounted) return;
                 BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
                 Navigator.of(context)
                     .popUntil(ModalRoute.withName(TimetableScreen.routeName));
@@ -207,6 +211,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               oldEndDate: _timetableOccurrence.endTime);
         });
 
+    if (!mounted) return;
     if (result != null) {
       if (result.length >= 2) {
         _newStartDate = result[0];
@@ -239,6 +244,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       await scheduleTimetableOccurrenceNotification(
           _subject, _timetableOccurrence);
     }
+
+    if (!mounted) return;
     BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
   }
 

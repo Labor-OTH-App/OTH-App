@@ -300,6 +300,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               selectedWeekday: selectedWeekday,
             );
           });
+
+      if (!mounted) return;
       if (result != null) {
         _dayController.text =
             DateHelper.getLocalizedWeekdayByIndex(context, result);
@@ -366,6 +368,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         },
       );
 
+      if (!mounted) return;
       if (result != null) {
         _repetitionController.text =
             DateHelper.getLocalizedRepetitionIntervalsByIndex(context, result);

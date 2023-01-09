@@ -26,6 +26,7 @@ class PushNotificationService {
     if (Platform.isIOS) {
       var settings = await fcm.requestPermission();
       AppLogger.d('permissions requested: ${settings.authorizationStatus}');
+      // ignore: use_build_context_synchronously
       _checkInitialMessage(context);
     }
     var token = await fcm.getToken();
@@ -56,6 +57,7 @@ class PushNotificationService {
   Future<void> _checkInitialMessage(BuildContext context) async {
     var msg = await FirebaseMessaging.instance.getInitialMessage();
     if (msg != null) {
+      // ignore: use_build_context_synchronously
       _handleMessage(context, msg);
     }
   }

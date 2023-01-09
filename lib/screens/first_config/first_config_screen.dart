@@ -111,6 +111,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                           _showAlertDialog(context, title, description);
                         } else {
                           await config.storeConfigData(_newFaculty);
+
+                          if (!mounted) return;
                           BlocProvider.of<LectureBloc>(context)
                               .add(UpdateLecture());
                           DataHelper.loadSelectedFacultyDetails(context);

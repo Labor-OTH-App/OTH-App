@@ -177,6 +177,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       await _saveTimetableOccurrences();
 
       await TimetableStore.instance.update(_subject);
+
+      if (!mounted) return;
       BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
       // if we are editing we can pop TimeTableOccurrence dialog so we are back in calendar after saving
       if (editMode) Navigator.of(context).pop();
