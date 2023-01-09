@@ -23,7 +23,7 @@ class JobMarketService {
       filter = JobFilterOptions.fromJson(response.data);
 
       return filter;
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e(
           'Error while getting job market information.', error, stacktrace);
       return Future.error(error);
@@ -63,7 +63,7 @@ class JobMarketService {
           rawJobs.map((job) => JobItem.fromJson(job)).toList();
 
       return jobItems;
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting jobs.', error, stacktrace);
       return Future.error(error);
     }
@@ -75,7 +75,7 @@ class JobMarketService {
           .get('$apiUrl${APIConfig.jobMarketListJobs}/$jobId');
 
       return JobItemDetails.fromJson(response.data);
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting job with id $jobId.', error, stacktrace);
       return Future.error(error);
     }
@@ -89,7 +89,7 @@ class JobMarketService {
           .get(apiUrl + APIConfig.jobMarketNewJobs, query: queryParameters);
 
       return response.data;
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e(
           'Error while getting new jobs since $since.', error, stacktrace);
       return Future.error(error);

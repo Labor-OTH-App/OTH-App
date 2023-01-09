@@ -20,7 +20,7 @@ class FacultyService {
       }
 
       return faculties;
-    } catch (error) {
+    } on Exception catch (error) {
       return Future.error(error);
     }
   }
@@ -32,7 +32,7 @@ class FacultyService {
       final data = res.data;
 
       return Faculty.fromJson(data);
-    } catch (error) {
+    } on Exception catch (error) {
       return Future.error(error);
     }
   }

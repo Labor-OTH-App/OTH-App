@@ -30,7 +30,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
           List<String> filters = await _getFilters();
           yield CalendarLoaded(events, filters);
         }
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading calendar.', error, stacktrace);
       }
 
@@ -39,7 +39,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         List<String> filters = await _getFilters();
         yield CalendarLoading();
         yield CalendarLoaded(events, filters);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating calendar filter.', error, stacktrace);
       }
     }
@@ -49,7 +49,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         List<String> filters = await _getFilters();
         yield CalendarLoading();
         yield CalendarLoaded(events, filters);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating calendar.', error, stacktrace);
         yield CalendarLoading();
         yield CalendarLoadingError();

@@ -39,7 +39,7 @@ class CanteenService {
       } else {
         return Future.error(error);
       }
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while fetching food.', error, stacktrace);
       return Future.error(error);
     }

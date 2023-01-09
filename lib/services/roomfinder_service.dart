@@ -49,7 +49,7 @@ class RoomFinderService {
           rawBuildings.map((building) => Building.fromJson(building)).toList();
 
       return buildings;
-    } catch (error) {
+    } on Exception catch (error) {
       return Future.error(error);
     }
   }

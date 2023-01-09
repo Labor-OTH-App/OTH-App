@@ -49,7 +49,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
         _selectedJobFilter = event.jobFilter;
       }
       yield MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter);
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading meta data.', error, stacktrace);
       yield MetaDataLoading();
       yield MetaDataLoadingError();

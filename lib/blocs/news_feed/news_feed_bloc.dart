@@ -45,7 +45,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
           yield NewsFeedLoaded(
               faculties, additionalFeeds, feedItems, newItemCount);
         }
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
         AppLogger.e('Error while loading news feed.', error, stacktrace);
@@ -59,7 +59,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
             faculties, additionalFeeds, feedItems, newItemCount);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
         AppLogger.e('Error while loading news feed.', error, stacktrace);
@@ -97,7 +97,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
             detailedFaculties, additionalFeeds, feedItems, newItemCount);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
         AppLogger.e('Error while updating news feed.', error, stacktrace);
@@ -111,7 +111,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
             tmpFaculties, tmpAdditionalFeeds, tmpItems, newItemCount);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating news feed.', error, stacktrace);
         yield NewsFeedLoading();
         yield NewsFeedFailed();

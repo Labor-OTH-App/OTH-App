@@ -43,5 +43,28 @@ linter:
     # Disable library types in public apis because in contradicts the suggested state management pattern
     library_private_types_in_public_api: false
 
+    # Rules recommended by effective darts
+    avoid_catches_without_on_clauses: true
+    avoid_catching_errors: false
+    avoid_classes_with_only_static_members: false
+    avoid_equals_and_hash_code_on_mutable_classes: false
+    avoid_positional_boolean_parameters: false
+    avoid_private_typedef_functions: false
+    avoid_returning_this: false
+    avoid_setters_without_getters: false
+    avoid_types_on_closure_parameters: false
+    comment_references: false
+    directives_ordering: false
+    lines_longer_than_80_chars: false
+    omit_local_variable_types: false
+    one_member_abstracts: false
+    package_api_docs: false
+    prefer_expression_function_bodies: false
+    prefer_mixin: false
+    public_member_api_docs: false
+    type_annotate_public_apis: false
+    use_setters_to_change_properties: false
+    use_to_and_as_if_applicable: false
+
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

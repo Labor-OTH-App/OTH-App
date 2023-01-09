@@ -58,7 +58,7 @@ class RssFeedHelpers {
       } else {
         error = 'Error getting URL:\nHttp status ${response.statusCode}';
       }
-    } catch (exception) {
+    } on Exception catch (exception) {
       error = 'Error getting URL: $exception';
     }
 

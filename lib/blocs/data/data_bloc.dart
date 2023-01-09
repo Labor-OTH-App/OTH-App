@@ -28,7 +28,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
         List<EventCategory> eventCategories =
             await _eventCategoriesStore.getAll();
         if (eventCategories.isNotEmpty) yield DataLoaded(eventCategories);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading category data.', error, stacktrace);
       }
       try {
@@ -36,7 +36,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
             await _calendarRepository.getAllCategories();
         yield DataLoading();
         yield DataLoaded(eventCategories);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading category data.', error, stacktrace);
       }
     } else if (event is UpdateData) {
@@ -45,7 +45,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
             await _eventCategoriesStore.getAll();
         yield DataLoading();
         yield DataLoaded(eventCategories);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating category data.', error, stacktrace);
       }
     }

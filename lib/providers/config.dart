@@ -137,7 +137,7 @@ class Config with ChangeNotifier {
         }
       }
       await transport.finish();
-    } catch (error) {
+    } on Exception {
       // An error occurred, setting _faculties do hardcoded default
       _faculties = defaultFaculties;
     } finally {

@@ -126,7 +126,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
               _loc.timetable_dialogs_export_subject_failed);
         }
       });
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while retrieving calendars.', error, stacktrace);
     }
   }

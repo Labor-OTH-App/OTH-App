@@ -58,7 +58,7 @@ class PushNotificationBloc
       } else {
         throw 'Event not supported $event';
       }
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e(
           'Error occured while processing event $event', error, stacktrace);
       yield PushNotificationLoadingError(error.toString());

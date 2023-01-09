@@ -35,7 +35,7 @@ class ElectionInformationHelper {
         default:
           throw Exception('Unknown electionUnit: $electionUnit');
       }
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e(
           'Error while getting text for election unit.', error, stacktrace);
       return Future.error(error);

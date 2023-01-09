@@ -31,7 +31,7 @@ class FeatureButtonOrderBloc
         pref.setStringList('featureButtonOrder', event.featureStrings);
       }
       yield FeatureButtonOrderLoaded(featureStrings);
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e(
           'Error while processing FeatureButtonOrderEvent.', error, stacktrace);
       yield FeatureButtonOrderLoadingError();

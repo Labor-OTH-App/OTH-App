@@ -17,7 +17,7 @@ class ElectionService {
       AppLogger.e('Error while fetching election info.', error, stacktrace);
 
       return Future.error(error);
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while fetching election info.', error, stacktrace);
       return Future.error(error);
     }
@@ -31,7 +31,7 @@ class ElectionService {
       List<Candidate> candidates =
           candidatesRaw.map((job) => Candidate.fromJson(job)).toList();
       return candidates;
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting cadidates.', error, stacktrace);
       return Future.error(error);
     }

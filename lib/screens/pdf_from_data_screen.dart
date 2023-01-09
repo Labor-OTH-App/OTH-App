@@ -22,7 +22,7 @@ class PdfFromDataScreen extends StatelessWidget {
         [XFile(pdfDocument.filePath)],
         subject: 'Job Details',
       );
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while sharing pdf.', error, stacktrace);
 
       // Display Error SnackBar

@@ -41,7 +41,7 @@ class BusConnectionPlanBloc
             .fetchBusLinePlan(_selectedBusStartLocation);
       }
       yield BusConnectionPlanLoaded(_busLine);
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading bus connection.', error, stacktrace);
       yield BusConnectionPlanLoadingError();
     }

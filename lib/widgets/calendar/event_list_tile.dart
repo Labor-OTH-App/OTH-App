@@ -134,7 +134,7 @@ class EventTile extends StatelessWidget {
       } else {
         return Container();
       }
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting notification icon.', error, stacktrace);
       return Container();
     }

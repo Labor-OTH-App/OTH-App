@@ -296,7 +296,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       loading.show(context);
       try {
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while getting current period.', error, stacktrace);
 
         // Display Error SnackBar

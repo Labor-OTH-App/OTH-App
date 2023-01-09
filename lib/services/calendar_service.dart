@@ -74,7 +74,7 @@ class CalendarService {
       }
 
       return parsedEvents;
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting events.', error, stacktrace);
       if (error is DioError) {
         if (error.response.statusCode == 400) {
@@ -101,7 +101,7 @@ class CalendarService {
       }
 
       return categories;
-    } catch (error) {
+    } on Exception catch (error) {
       return Future.error(error);
     }
   }

@@ -61,7 +61,7 @@ class BusConnectionService {
             if (tdItemSpan2 != null) {
               delay = int.parse(tdItemSpan2?.text);
             }
-          } catch (error) {
+          } on Exception {
             delay = 0;
           }
 
@@ -117,7 +117,7 @@ class BusConnectionService {
       } else {
         return Future.error(error);
       }
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading bus connections.', error, stacktrace);
       return Future.error(error);
     }
@@ -218,7 +218,7 @@ class BusConnectionService {
       } else {
         return Future.error(error);
       }
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while fetching bus line info.', error, stacktrace);
       return Future.error(error);
     }

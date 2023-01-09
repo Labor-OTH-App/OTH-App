@@ -459,7 +459,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       if (selectedImages.isNotEmpty) {
         var imgArray = List.filled(selectedImages.length, '', growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
-          imgArray[iImg] = 'data:image/png;base64,${base64Encode(selectedImages.elementAt(iImg))}';
+          imgArray[iImg] =
+              'data:image/png;base64,${base64Encode(selectedImages.elementAt(iImg))}';
         }
         payload['images'] = imgArray;
       }
@@ -486,7 +487,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       _contactAddressController.clear();
       _messageController.clear();
       setState(() {});
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       _showSendingResponseDialog(
           context, _loc.feedback_dialog_sending_response_error);
       AppLogger.e('Error while sending feedback.', error, stacktrace);

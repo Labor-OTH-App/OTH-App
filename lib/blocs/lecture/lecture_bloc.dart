@@ -31,7 +31,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
       try {
         List<Lecture> lectures = await _lectureStore.getAll();
         if (lectures.isNotEmpty) yield LectureLoaded(lectures);
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e(
             'Error while loading lectures from store.', error, stacktrace);
       }
@@ -49,7 +49,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           yield LectureLoading();
           yield LectureLoaded(lectures);
         }
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading lectures.', error, stacktrace);
       }
     } else if (event is UpdateLecture) {
@@ -67,7 +67,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           yield LectureLoading();
           yield LectureLoaded(lectures);
         }
-      } catch (error, stacktrace) {
+      } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating lectures.', error, stacktrace);
       }
     }
