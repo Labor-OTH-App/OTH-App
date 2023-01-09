@@ -25,7 +25,7 @@ Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
   final List<String> listFoodInfo = [];
 
   final RegExp regExpSemiStructuredDataToFoodInfo = RegExp(
-    r"artikel'>(.+?)<",
+    'artikel\'>(.+?)<',
     caseSensitive: false,
     multiLine: false,
   );

@@ -65,10 +65,14 @@ class BusConnectionService {
             delay = 0;
           }
 
-          final int y = int.parse(jsonLinkData['date'].toString().substring(0, 4));
-          final int m = int.parse(jsonLinkData['date'].toString().substring(4, 6));
-          final int d = int.parse(jsonLinkData['date'].toString().substring(6, 8));
-          final int hour = int.parse(jsonLinkData['time'].toString().substring(0, 2));
+          final int y =
+              int.parse(jsonLinkData['date'].toString().substring(0, 4));
+          final int m =
+              int.parse(jsonLinkData['date'].toString().substring(4, 6));
+          final int d =
+              int.parse(jsonLinkData['date'].toString().substring(6, 8));
+          final int hour =
+              int.parse(jsonLinkData['time'].toString().substring(0, 2));
           final int minute =
               int.parse(jsonLinkData['time'].toString().substring(3, 5));
 
@@ -143,7 +147,7 @@ class BusConnectionService {
       replaceStr = replaceStr.replaceAll('Straße', 'Str.');
       var replaceAndTrimStr = '';
       if (replaceStr.length > trimLength) {
-        final i = replaceStr.indexOf(RegExp(r'-| '), trimChar);
+        final i = replaceStr.indexOf(RegExp('-| '), trimChar);
         if (i > -1) {
           replaceAndTrimStr = replaceStr.substring(0, i + 1);
           replaceAndTrimStr += '\n';
@@ -182,7 +186,8 @@ class BusConnectionService {
     }
 
     try {
-      final String url = 'line=${busLineData.line}&stop=${busLineData.stop}&tripCode='
+      final String url =
+          'line=${busLineData.line}&stop=${busLineData.stop}&tripCode='
           '${busLineData.tripCode}&date=${busLineData.date}&time=${busLineData.time}&tStOTType=no&useRealtime=1';
 
       // Dont work with _baseService, because here is coming an HTML Website back

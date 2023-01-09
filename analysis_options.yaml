@@ -99,7 +99,7 @@ linter:
     unnecessary_final: false # contradicts prefer_final_in_for_each, prefer_final_locals
     unnecessary_library_directive: true
     unnecessary_parenthesis: true
-    unnecessary_raw_strings: false
+    unnecessary_raw_strings: true
     use_enums: false
     use_raw_strings: false
     use_super_parameters: false
