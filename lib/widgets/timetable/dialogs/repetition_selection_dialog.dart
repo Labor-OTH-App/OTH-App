@@ -41,7 +41,7 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
               groupValue: _selectedRepetition,
               value: index,
               title: Text(
-                DateHelper.getLocalizedRepetitionIntervalsByIndex(
+                getLocalizedRepetitionIntervalsByIndex(
                   context,
                   index,
                 ),

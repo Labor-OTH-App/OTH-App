@@ -1,5 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
+library data_helper;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
@@ -35,102 +37,99 @@ import 'package:oth_app/helpers/clear_stores.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
 
-class DataHelper {
-  static void initBlocs(BuildContext context) async {
-    await ClearStores.resetStoresAfterNewVersion();
+void initBlocs(BuildContext context) async {
+  await resetStoresAfterNewVersion();
 
-    _initData(context);
-    _initMetaData(context);
-    _initNewsFeed(context);
-    _initCalendar(context);
-    _initTimetable(context);
-    _initRoomFinder(context);
-    _initJobMarket(context);
-    _initCanteenPlan(context);
-    _initLectureBloc(context);
-    _initBusConnectionPlan(context);
-    _initCandidateBloc(context);
-    _initElection(context);
-    _initFeatureButtonOrderBloc(context);
-    _initPushNotificationBloc(context);
-    loadSelectedFacultyDetails(context);
-  }
+  _initData(context);
+  _initMetaData(context);
+  _initNewsFeed(context);
+  _initCalendar(context);
+  _initTimetable(context);
+  _initRoomFinder(context);
+  _initJobMarket(context);
+  _initCanteenPlan(context);
+  _initLectureBloc(context);
+  _initBusConnectionPlan(context);
+  _initCandidateBloc(context);
+  _initElection(context);
+  _initFeatureButtonOrderBloc(context);
+  _initPushNotificationBloc(context);
+  loadSelectedFacultyDetails(context);
+}
 
-  static void _initData(BuildContext context) {
-    BlocProvider.of<DataBloc>(context).add(InitData());
-  }
+void _initData(BuildContext context) {
+  BlocProvider.of<DataBloc>(context).add(InitData());
+}
 
-  static void _initMetaData(BuildContext context) {
-    BlocProvider.of<MetaDataBloc>(context).add(InitMetaData());
-  }
+void _initMetaData(BuildContext context) {
+  BlocProvider.of<MetaDataBloc>(context).add(InitMetaData());
+}
 
-  static void _initNewsFeed(BuildContext context) {
-    BlocProvider.of<NewsFeedBloc>(context).add(InitNewsFeed());
-  }
+void _initNewsFeed(BuildContext context) {
+  BlocProvider.of<NewsFeedBloc>(context).add(InitNewsFeed());
+}
 
-  static void _initCalendar(BuildContext context) {
-    BlocProvider.of<CalendarBloc>(context).add(InitCalendar());
-  }
+void _initCalendar(BuildContext context) {
+  BlocProvider.of<CalendarBloc>(context).add(InitCalendar());
+}
 
-  static void _initTimetable(BuildContext context) {
-    BlocProvider.of<TimetableBloc>(context).add(InitTimetable());
-  }
+void _initTimetable(BuildContext context) {
+  BlocProvider.of<TimetableBloc>(context).add(InitTimetable());
+}
 
-  static void _initJobMarket(BuildContext context) {
-    BlocProvider.of<JobMarketBloc>(context).add(InitJobMarket());
-  }
+void _initJobMarket(BuildContext context) {
+  BlocProvider.of<JobMarketBloc>(context).add(InitJobMarket());
+}
 
-  static void _initRoomFinder(BuildContext context) {
-    BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
-  }
+void _initRoomFinder(BuildContext context) {
+  BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
+}
 
-  static void _initCanteenPlan(BuildContext context) {
-    BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
-  }
+void _initCanteenPlan(BuildContext context) {
+  BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
+}
 
-  static void _initLectureBloc(BuildContext context) {
-    BlocProvider.of<LectureBloc>(context).add(InitLecture());
-  }
+void _initLectureBloc(BuildContext context) {
+  BlocProvider.of<LectureBloc>(context).add(InitLecture());
+}
 
-  static void _initBusConnectionPlan(BuildContext context) {
-    BlocProvider.of<BusConnectionPlanBloc>(context)
-        .add(InitBusConnectionPlan());
-  }
+void _initBusConnectionPlan(BuildContext context) {
+  BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
+}
 
-  static void _initCandidateBloc(BuildContext context) {
-    BlocProvider.of<CandidateBloc>(context).add(InitCandidate());
-  }
+void _initCandidateBloc(BuildContext context) {
+  BlocProvider.of<CandidateBloc>(context).add(InitCandidate());
+}
 
-  static void _initElection(BuildContext context) {
-    BlocProvider.of<ElectionBloc>(context).add(InitElection());
-  }
+void _initElection(BuildContext context) {
+  BlocProvider.of<ElectionBloc>(context).add(InitElection());
+}
 
-  static void _initFeatureButtonOrderBloc(BuildContext context) {
-    BlocProvider.of<FeatureButtonOrderBloc>(context)
-        .add(InitFeatureButtonOrder());
-  }
+void _initFeatureButtonOrderBloc(BuildContext context) {
+  BlocProvider.of<FeatureButtonOrderBloc>(context)
+      .add(InitFeatureButtonOrder());
+}
 
-  static void _initPushNotificationBloc(BuildContext context) {
-    BlocProvider.of<PushNotificationBloc>(context)
-        .add(InitPushNotification(context));
-  }
+void _initPushNotificationBloc(BuildContext context) {
+  BlocProvider.of<PushNotificationBloc>(context)
+      .add(InitPushNotification(context));
+}
 
-  static void loadSelectedFacultyDetails(BuildContext context) async {
-    List<Faculty> faculties = await FacultyStore.instance.getAll();
-    List<Faculty> detailedFaculties = [];
-    for (Faculty f in faculties) {
-      if (f.selectedInFeed) {
-        Faculty faculty =
-            await FacultyRepository.instance.getFacultyById(f.identifier);
-        faculty.selectedInFeed = true;
-        detailedFaculties.add(faculty);
-      } else {
-        f.professors = null;
-        f.semesters = null;
-        detailedFaculties.add(f);
-      }
+void loadSelectedFacultyDetails(BuildContext context) async {
+  List<Faculty> faculties = await FacultyStore.instance.getAll();
+  List<Faculty> detailedFaculties = [];
+  for (Faculty f in faculties) {
+    if (f.selectedInFeed) {
+      Faculty faculty =
+          await FacultyRepository.instance.getFacultyById(f.identifier);
+      faculty.selectedInFeed = true;
+      detailedFaculties.add(faculty);
+    } else {
+      f.professors = null;
+      f.semesters = null;
+      detailedFaculties.add(f);
     }
-    await FacultyStore.instance
-        .update(detailedFaculties, saveFeedSelection: false);
   }
+  await FacultyStore.instance
+      .update(detailedFaculties, saveFeedSelection: false);
 }

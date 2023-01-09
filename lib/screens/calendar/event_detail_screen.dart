@@ -58,7 +58,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       '*${_loc.calendar_event_detail_share_come_by}*\n\n'
       '${_loc.calendar_event_detail_share_what}\n${widget.event.name}\n\n'
       '${_loc.calendar_event_detail_share_when}\n'
-      '${DateHelper.getFormattedDateString(context, widget.event)}\n\n'
+      '${getFormattedDateString(context, widget.event)}\n\n'
       '${_loc.calendar_event_detail_share_where}\n${widget.event.location}\n\n'
       '${_loc.calendar_event_detail_share_who}\n'
       '${widget.event.organizer.name}\n\n\n'
@@ -331,8 +331,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             leading: const Icon(Icons.access_time,
                                 color: Colors.black),
                             title: Text(
-                              DateHelper.getFormattedDateString(
-                                  context, widget.event),
+                              getFormattedDateString(context, widget.event),
                               style: const TextStyle(color: Colors.black),
                             ),
                             onTap: _openOrganizerPopUp),
@@ -601,7 +600,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
         uuid,
         _event.name,
         'Beginnt am ${DateFormat.yMMMEd("de_DE").format(_event.startTime).toString()} ${_event.isAllDay ? '(ganztägig)' : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
-        TimezoneHelper.toTZDateTime(_date),
+        toTZDateTime(_date),
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
         payload: jsonEncode({'event': _event.toMap(), 'time': time}),

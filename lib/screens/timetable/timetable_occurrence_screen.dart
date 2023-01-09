@@ -62,7 +62,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         .timetableOccurrences
         .any((ttOcc) => ttOcc.id == _timetableOccurrence.id));
     _professorController.text = _timetableOccurrence.professor;
-    _dateController.text = DateHelper.getFormattedDateSpan(
+    _dateController.text = getFormattedDateSpan(
       context,
       _timetableOccurrence.startTime,
       _timetableOccurrence.endTime,
@@ -189,7 +189,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     if (result != null) {
       setState(() {
         _professorController.text = _timetableOccurrence.professor;
-        _dateController.text = DateHelper.getFormattedDateSpan(
+        _dateController.text = getFormattedDateSpan(
           context,
           _timetableOccurrence.startTime,
           _timetableOccurrence.endTime,
@@ -216,7 +216,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       if (result.length >= 2) {
         _newStartDate = result[0];
         _newEndDate = result[1];
-        _dateController.text = DateHelper.getFormattedDateSpan(
+        _dateController.text = getFormattedDateSpan(
           context,
           _newStartDate,
           _newEndDate,
@@ -334,7 +334,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                     child: IgnorePointer(
                         child: _getBasicInfoTile(
                             Icons.access_time,
-                            DateHelper.getFormattedDateSpan(
+                            getFormattedDateSpan(
                               context,
                               _timetableOccurrence.startTime,
                               _timetableOccurrence.endTime,

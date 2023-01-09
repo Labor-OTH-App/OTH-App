@@ -307,7 +307,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   void initState() {
-    DataHelper.initBlocs(context);
+    initBlocs(context);
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _didReceiveListener = didReceiveLocalNotificationSubject.stream
@@ -388,12 +388,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             DateTime dateNow = DateTime.now();
             ElectionInfo electionInfo = snapshot.data;
 
-            if (ElectionInformationHelper.isElectionInTime(
-                    electionInfo, dateNow) ||
-                (DebugConfig.activeElectionScreenInDebug(kReleaseMode))) {
+            if (isElectionInTime(electionInfo, dateNow) ||
+                (activeElectionScreenInDebug(kReleaseMode))) {
               // format text for button
               DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
-              String date = '${formatter.format(electionInfo.electionStart)} - ${formatter.format(electionInfo.electionEnd)}';
+              String date =
+                  '${formatter.format(electionInfo.electionStart)} - ${formatter.format(electionInfo.electionEnd)}';
               // get year for heading
               String heading =
                   '${_loc.main_election_heading} ${DateFormat("yyyy").format(electionInfo.electionStart)}';

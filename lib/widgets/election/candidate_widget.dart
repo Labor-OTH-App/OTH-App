@@ -89,7 +89,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                         radius: 40,
                         backgroundColor: Colors.grey,
                         backgroundImage: CachedNetworkImageProvider(
-                            '${ApiConfigHelper.getApiUrl()}${APIConfig.electionCandidatesApi}/${candidate.id}/image'),
+                            '${getApiUrl()}${APIConfig.electionCandidatesApi}/${candidate.id}/image'),
                       ),
                     ),
                     Expanded(

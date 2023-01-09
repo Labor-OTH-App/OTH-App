@@ -161,8 +161,7 @@ class _FoodListState extends State<FoodList> {
                         color: Theme.of(context).primaryColor,
                         fontSize: 16,
                         fontWeight: FontWeight.normal)),
-                subtitle: Text(
-                    CanteenHelper.formatIngredients(context, food.ingredients),
+                subtitle: Text(formatIngredients(context, food.ingredients),
                     style: const TextStyle(
                         color: Colors.grey,
                         fontSize: 14,
@@ -223,7 +222,7 @@ class _FoodListState extends State<FoodList> {
       crossAxisAlignment: CrossAxisAlignment.end,
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: <Widget>[
-        Text(CanteenHelper.formatFoodPrice(food.foodPrice.student)),
+        Text(formatFoodPrice(food.foodPrice.student)),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: _buildIngredientIconFor(food),
@@ -239,14 +238,13 @@ class _FoodListState extends State<FoodList> {
     }
 
     // Filter allergens, since those are going to be displayed differently
-    var filteredIngredients = ingredients
-        .where((ingredient) => !CanteenHelper.isAllergen(context, ingredient));
+    var filteredIngredients =
+        ingredients.where((ingredient) => !isAllergen(context, ingredient));
 
     return filteredIngredients
         .map((ingredient) => IconTheme(
               data: IconThemeData(color: Theme.of(context).primaryColor),
-              child: ImageIcon(
-                  AssetImage(CanteenHelper.getIconPathFor(ingredient))),
+              child: ImageIcon(AssetImage(getIconPathFor(ingredient))),
             ))
         .toList();
   }

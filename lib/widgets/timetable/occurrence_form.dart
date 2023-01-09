@@ -79,11 +79,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       _repetitionController = TextEditingController(
         text: _newOccurrence()
             // Weekly repetition as default
-            ? DateHelper.getLocalizedRepetitionIntervalsByRepetition(
+            ? getLocalizedRepetitionIntervalsByRepetition(
                 context,
                 Repetition.weekly,
               )
-            : DateHelper.getLocalizedRepetitionIntervalsByRepetition(
+            : getLocalizedRepetitionIntervalsByRepetition(
                 context,
                 _occurrence.repetition,
               ),
@@ -91,11 +91,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
       _repetitionController.addListener(() => widget.onChanged(''));
       if (_repetitionController.value.text ==
-          DateHelper.getLocalizedRepetitionIntervalsByIndex(context, 1)) {
+          getLocalizedRepetitionIntervalsByIndex(context, 1)) {
         _dayController = TextEditingController(
           text: _occurrence.startTime == null
               ? null
-              : DateHelper.getLocalizedWeekdayByIndex(
+              : getLocalizedWeekdayByIndex(
                   context, _occurrence.startTime.weekday - 1),
         );
       } else {
@@ -281,7 +281,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   void _saveRepetition(String repetition) {
-    int index = DateHelper.getIndexByLocalizedRepetition(context, repetition);
+    int index = getIndexByLocalizedRepetition(context, repetition);
     _occurrence.repetition = repetitionEnumMap.entries.elementAt(index).key;
 
     _occurrence.exercise = _exerciseValue;
@@ -303,8 +303,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
       if (!mounted) return;
       if (result != null) {
-        _dayController.text =
-            DateHelper.getLocalizedWeekdayByIndex(context, result);
+        _dayController.text = getLocalizedWeekdayByIndex(context, result);
       }
     });
   }
@@ -371,7 +370,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       if (!mounted) return;
       if (result != null) {
         _repetitionController.text =
-            DateHelper.getLocalizedRepetitionIntervalsByIndex(context, result);
+            getLocalizedRepetitionIntervalsByIndex(context, result);
       }
 
       String repetition = _repetitionController.value.text;
@@ -541,7 +540,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       onTap: () {
         if (_repetitionController.value.text == Repetition.weekly.name) {
           _openDaySelectionDialog(
-            DateHelper.getIndexByLocalizedString(context, _dayController.text),
+            getIndexByLocalizedString(context, _dayController.text),
           );
         } else {
           _openDateSelection();
@@ -700,7 +699,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   Widget _getRepetitionField() {
     return InkWell(
       onTap: () => _openRepetitionSelectionDialog(
-        DateHelper.getIndexByLocalizedRepetition(
+        getIndexByLocalizedRepetition(
           context,
           _repetitionController.text,
         ),

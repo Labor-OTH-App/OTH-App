@@ -64,13 +64,13 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       jobTitle: _selectedFilter.jobTitle ?? '',
       type: _selectedFilter.jobTypes == null
           ? null
-          : JobMarketHelper.jobTypeListToIdList(_selectedFilter.jobTypes),
+          : jobTypeListToIdList(_selectedFilter.jobTypes),
       faculty: _selectedFilter.faculty == null
           ? ''
           : _selectedFilter.faculty.identifier,
       industries: _selectedFilter.industries == null
           ? null
-          : JobMarketHelper.jobIndustryListToIdList(_selectedFilter.industries),
+          : jobIndustryListToIdList(_selectedFilter.industries),
       //_selectedFilter.industries.toList(),
       country: _selectedFilter.country ?? '',
     ));

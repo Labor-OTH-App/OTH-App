@@ -29,7 +29,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     _loc = AppLocalizations.of(context);
 
     if (mounted && _bool == false) {
-      ElectionInformationHelper.getTextFor(_type).then((val) => setState(() {
+      getTextFor(_type).then((val) => setState(() {
             _whatTo = val;
             _bool = true;
           }));

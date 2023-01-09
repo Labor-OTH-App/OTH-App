@@ -299,7 +299,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 42, vertical: 7),
             child: Text(
-              DateHelper.getLocalizedWeekdayByIndex(
+              getLocalizedWeekdayByIndex(
                 context,
                 DateTime(_selectedDate.year, _selectedDate.month, day).weekday -
                     1,
@@ -325,7 +325,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             alignment: Alignment.center,
             child: Text(
               day.toString(),
-              semanticsLabel: '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
+              semanticsLabel:
+                  '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
               style: const TextStyle(fontSize: 18),
             )),
       ),

@@ -56,7 +56,7 @@ class DateSelection extends StatelessWidget {
 
     var formattedDate = Expanded(
       child: Text(
-        selectedDate == null ? '' : CanteenHelper.formatDate(selectedDate),
+        selectedDate == null ? '' : formatDate(selectedDate),
         textAlign: TextAlign.center,
         style: const TextStyle(
             color: Colors.white,

@@ -130,7 +130,7 @@ class _CalendarState extends State<Calendar> {
     return Expanded(
       child: TextButton(
         child: Text(
-          '${DateHelper.getLocalizedMonthName(context, _selectedDate.month)} ${_selectedDate.year}',
+          '${getLocalizedMonthName(context, _selectedDate.month)} ${_selectedDate.year}',
           style: const TextStyle(
               color: Colors.white,
               letterSpacing: 1.5,

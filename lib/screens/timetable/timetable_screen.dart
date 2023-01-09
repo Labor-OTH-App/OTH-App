@@ -88,8 +88,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     _setStartDateOfWeekAndLectures();
 
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      _currentMonth =
-          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month);
+      _currentMonth = getLocalizedMonthName(context, _startDateOfWeek.month);
       _currentWeekOfYear = calculateWeekNumber(_startDateOfWeek);
       setState(() {});
     });
@@ -209,9 +208,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _setCurrentMonthText() {
     if (_currentMonth !=
-        DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month)) {
-      _currentMonth =
-          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month);
+        getLocalizedMonthName(context, _startDateOfWeek.month)) {
+      _currentMonth = getLocalizedMonthName(context, _startDateOfWeek.month);
       setState(() {});
     }
   }
@@ -599,9 +597,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-              DateHelper.getLocalizedWeekdayByIndex(context, index)[0]
-                  .toUpperCase(),
+          Text(getLocalizedWeekdayByIndex(context, index)[0].toUpperCase(),
               style: const TextStyle(
                   color: Colors.white, fontSize: titleFontSize)),
           Container(
@@ -625,9 +621,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-              DateHelper.getLocalizedWeekdayByIndex(context, index)[0]
-                  .toUpperCase(),
+          Text(getLocalizedWeekdayByIndex(context, index)[0].toUpperCase(),
               style: const TextStyle(
                   color: Colors.white, fontSize: titleFontSize)),
           Padding(

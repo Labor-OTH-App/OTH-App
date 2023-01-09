@@ -115,7 +115,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                           if (!mounted) return;
                           BlocProvider.of<LectureBloc>(context)
                               .add(UpdateLecture());
-                          DataHelper.loadSelectedFacultyDetails(context);
+                          loadSelectedFacultyDetails(context);
                           Navigator.of(context).pushNamedAndRemoveUntil(
                               HomeScreen.routeName,
                               (Route<dynamic> route) => false);

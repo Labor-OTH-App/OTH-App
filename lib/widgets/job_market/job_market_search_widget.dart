@@ -60,13 +60,13 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       jobTitle: selectedFilter.jobTitle ?? '',
       type: selectedFilter.jobTypes == null
           ? null
-          : JobMarketHelper.jobTypeListToIdList(selectedFilter.jobTypes),
+          : jobTypeListToIdList(selectedFilter.jobTypes),
       faculty: selectedFilter.faculty == null
           ? ''
           : selectedFilter.faculty.identifier,
       industries: selectedFilter.industries == null
           ? null
-          : JobMarketHelper.jobIndustryListToIdList(selectedFilter.industries),
+          : jobIndustryListToIdList(selectedFilter.industries),
       country: selectedFilter.country ?? '',
     ));
     super.initState();
@@ -562,10 +562,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     child: selectedFilter.industries.isNotEmpty
                         ? Text(
                             selectedFilter.industries.length > 1
-                                ? '${selectedFilter.industries
-                                        .sublist(0, 2)
-                                        .map((industry) => industry.identifier)
-                                        .join(', ')}...'
+                                ? '${selectedFilter.industries.sublist(0, 2).map((industry) => industry.identifier).join(', ')}...'
                                 : selectedFilter.industries[0].identifier,
                             textAlign: TextAlign.left,
                             style: const TextStyle(
@@ -630,10 +627,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     child: selectedFilter.jobTypes.isNotEmpty
                         ? Text(
                             selectedFilter.jobTypes.length > 1
-                                ? '${selectedFilter.jobTypes
-                                        .sublist(0, 2)
-                                        .map((jobType) => jobType.identifier)
-                                        .join(', ')}...'
+                                ? '${selectedFilter.jobTypes.sublist(0, 2).map((jobType) => jobType.identifier).join(', ')}...'
                                 : selectedFilter.jobTypes[0].identifier,
                             textAlign: TextAlign.left,
                             style: const TextStyle(
@@ -759,7 +753,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       builder: (BuildContext context) {
         return MultiSelectDialog(
           items: items,
-          initialSelectedValues: JobMarketHelper.jobIndustryListToKeyList(
+          initialSelectedValues: jobIndustryListToKeyList(
                   selectedFilter.industries, jobFilterOptions.industries)
               .toSet(),
           title: title,
@@ -815,7 +809,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       builder: (BuildContext context) {
         return MultiSelectDialog(
           items: items,
-          initialSelectedValues: JobMarketHelper.jobTypeListToKeyList(
+          initialSelectedValues: jobTypeListToKeyList(
                   selectedFilter.jobTypes, jobFilterOptions.jobTypes)
               .toSet(),
           title: title,
@@ -866,13 +860,13 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       jobTitle: selectedFilter.jobTitle,
       type: selectedFilter.jobTypes == null
           ? null
-          : JobMarketHelper.jobTypeListToIdList(selectedFilter.jobTypes),
+          : jobTypeListToIdList(selectedFilter.jobTypes),
       faculty: selectedFilter.faculty == null
           ? ''
           : selectedFilter.faculty.identifier,
       industries: selectedFilter.industries == null
           ? null
-          : JobMarketHelper.jobIndustryListToIdList(selectedFilter.industries),
+          : jobIndustryListToIdList(selectedFilter.industries),
       //[selectedFilter.industries.id],
       country: selectedFilter.country,
     ));

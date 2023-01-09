@@ -22,9 +22,8 @@ class CanteenOverviewScreen extends StatefulWidget {
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   AppLocalizations _loc;
   final PageController _pageController = PageController();
-  List<DateTime> selectableDates =
-      CanteenHelper.getDatesForCurrentAndNextWeek();
-  DateTime selectedDate = CanteenHelper.getSelectedDate();
+  List<DateTime> selectableDates = getDatesForCurrentAndNextWeek();
+  DateTime selectedDate = getSelectedDate();
 
   // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
   final Widget canteenSelection = Container(
@@ -84,20 +83,20 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           List<PopupMenuEntry> popupMenuEntries = [];
 
           // Add nonAllergens to PopupMenu
-          CanteenHelper.getNonAllergens(context).forEach((key, value) {
+          getNonAllergens(context).forEach((key, value) {
             popupMenuEntries
                 .add(_buildIngredientPopupMenuItem(value, key, true));
           });
           popupMenuEntries.add(const PopupMenuDivider());
 
           // Add labelingIngredients to PopupMenu
-          CanteenHelper.getLabelingIngredients(context).forEach((key, value) {
+          getLabelingIngredients(context).forEach((key, value) {
             popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
           });
           popupMenuEntries.add(const PopupMenuDivider());
 
           // Add labelingAllergens to PopupMenu
-          CanteenHelper.getLabelingAllergens(context).forEach((key, value) {
+          getLabelingAllergens(context).forEach((key, value) {
             popupMenuEntries.add(_buildIngredientPopupMenuItem(key, value));
           });
 
@@ -124,8 +123,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           child: isNonAllergen
               ? IconTheme(
                   data: IconThemeData(color: primaryColorOfTheme),
-                  child: ImageIcon(AssetImage(
-                      CanteenHelper.getIconPathFor(ingredientLabel))),
+                  child: ImageIcon(AssetImage(getIconPathFor(ingredientLabel))),
                 )
               : Text(ingredientLabel,
                   style: TextStyle(

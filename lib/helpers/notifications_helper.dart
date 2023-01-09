@@ -10,8 +10,7 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
 var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
-    'oth_app_channel_id',
-    'oth_app',
+    'oth_app_channel_id', 'oth_app',
     channelDescription: 'OTH-App lokale Benachrichtigungen bei Events',
     importance: Importance.max,
     priority: Priority.high,
@@ -27,8 +26,7 @@ Future<void> scheduleTimetableOccurrenceNotification(
       ttOcc.id.hashCode,
       subject.name,
       '${ttOcc.exercise ? 'Übung' : 'Vorlesung'} beginnt in 15 Minuten.',
-      TimezoneHelper.toTZDateTime(
-          ttOcc.startTime.subtract(const Duration(minutes: 15))),
+      toTZDateTime(ttOcc.startTime.subtract(const Duration(minutes: 15))),
       platformChannelSpecifics,
       androidAllowWhileIdle: true,
       payload: jsonEncode(

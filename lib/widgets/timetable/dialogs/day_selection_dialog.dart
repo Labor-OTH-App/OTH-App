@@ -39,7 +39,7 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
               groupValue: _selectedDay,
               value: index,
               title: Text(
-                DateHelper.getLocalizedWeekdayByIndex(context, index),
+                getLocalizedWeekdayByIndex(context, index),
               ),
               onChanged: (newVal) {
                 _selectedDay = newVal;
