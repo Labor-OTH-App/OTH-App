@@ -10,21 +10,6 @@ enum ElectionType {
   faculty_council,
 }
 
-extension ElectionTypeExtension on ElectionType {
-  String toElectionString() {
-    switch (this) {
-      case ElectionType.senate:
-        return _loc.election_informations_senate;
-      case ElectionType.convention:
-        return _loc.election_informations_convention;
-      case ElectionType.faculty_council:
-        return _loc.election_informations_faculty_council;
-      default:
-        return null;
-    }
-  }
-}
-
 class ElectionInformationScreen extends StatefulWidget {
   static const routeName = "/election_information_screen";
 
@@ -51,11 +36,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     _loc = AppLocalizations.of(context);
 
     if (mounted && _bool == false) {
-      ElectionInformationHelper.getTextFor(_type.toElectionString())
-          .then((val) => setState(() {
-                _whatTo = val;
-                _bool = true;
-              }));
+      ElectionInformationHelper.getTextFor(_type).then((val) => setState(() {
+            _whatTo = val;
+            _bool = true;
+          }));
     }
 
     return Scaffold(
