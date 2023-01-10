@@ -30,9 +30,9 @@ extension on PushNotificationTopicEnum {
 
 class PushNotificationTopic extends Equatable {
   static List<PushNotificationTopic> getSupportedTopics() {
-    return PushNotificationTopicEnum.values.map((element) {
-      return PushNotificationTopic(element, true);
-    }).toList();
+    return PushNotificationTopicEnum.values
+        .map((element) => PushNotificationTopic(element, true))
+        .toList();
   }
 
   static String getLocalizedTopic(
@@ -52,13 +52,9 @@ class PushNotificationTopic extends Equatable {
   final PushNotificationTopicEnum topicEnum;
   final bool subscribed;
 
-  get key {
-    return topicEnum.toTopicKey();
-  }
+  get key => topicEnum.toTopicKey();
 
-  get name {
-    return topicEnum.toTopicName();
-  }
+  get name => topicEnum.toTopicName();
 
   const PushNotificationTopic(this.topicEnum, this.subscribed);
 
