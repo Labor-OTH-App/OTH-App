@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+AppLocalizations _loc;
+
+enum ElectionType {
+  senate,
+  convention,
+  faculty_council,
+}
+
 class ElectionInformationScreen extends StatefulWidget {
   static const routeName = "/election_information_screen";
 
@@ -12,8 +20,7 @@ class ElectionInformationScreen extends StatefulWidget {
 }
 
 class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
-  AppLocalizations _loc;
-  String _type = 'Senat';
+  ElectionType _type = ElectionType.senate;
   String _whatTo = '';
   bool _bool = false;
 
@@ -56,7 +63,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     );
   }
 
-  Widget _getLoadedContent(String type) {
+  Widget _getLoadedContent(ElectionType type) {
     return Column(
       children: [
         Padding(
@@ -70,18 +77,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Senat"
+                    foregroundColor: type == ElectionType.senate
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Senat"
+                    backgroundColor: type == ElectionType.senate
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Senat"
+                    overlayColor: type == ElectionType.senate
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Senat";
+                    type = ElectionType.senate;
                     setState(() {
                       _type = type;
                       _bool = false;
@@ -94,18 +101,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Konvent"
+                    foregroundColor: type == ElectionType.convention
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Konvent"
+                    backgroundColor: type == ElectionType.convention
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Konvent"
+                    overlayColor: type == ElectionType.convention
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Konvent";
+                    type = ElectionType.convention;
                     setState(() {
                       _type = type;
                       _bool = false;
@@ -118,18 +125,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 width: (MediaQuery.of(context).size.width - 45) / 3,
                 child: TextButton(
                   style: ButtonStyle(
-                    foregroundColor: type == "Fakultätsrat"
+                    foregroundColor: type == ElectionType.faculty_council
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == "Fakultätsrat"
+                    backgroundColor: type == ElectionType.faculty_council
                         ? MaterialStateProperty.all<Color>(Colors.black)
                         : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == "Fakultätsrat"
+                    overlayColor: type == ElectionType.faculty_council
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
                   onPressed: () {
-                    type = "Fakultätsrat";
+                    type = ElectionType.faculty_council;
                     setState(() {
                       _type = type;
                       _bool = false;
