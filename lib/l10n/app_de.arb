@@ -144,6 +144,11 @@
     "help_title": "Hilfe",
 
     "useful_links_title": "Nützliche Links",
+    "useful_links_divider_common": "Häufig gesucht",
+    "useful_links_divider_study_organization": "Studienorganisation",
+    "useful_links_divider_libraries": "Bibliotheken und Literatur",
+    "useful_links_divider_offers": "Studierendenangebote",
+    "useful_links_divider_other": "Weitere hilfreiche Links",
     "useful_links_btn_international_office": "Akademisches Auslandsamt",
     "useful_links_btn_general_study_counseling": "Allgemeine Studienberatung",
     "useful_links_btn_general_surveys": "Allgemeine Umfragen an Studierende",
@@ -171,6 +176,9 @@
     "useful_links_btn_urwalking": "URwalking - Campus Navigation",
     "useful_links_btn_virtual_nanny": "Virtual Nanny",
     "useful_links_btn_webmail": "Webmail",
+    "useful_links_btn_unidays": "UNiDAYS",
+    "useful_links_btn_studentbeans": "StudentBeans",
+    "useful_links_btn_iamstudent": "iamstudent",
 
     "acknowledgements_title": "Danksagung",
     "acknowledgements_text_1": "Im Namen aller Studierenden der OTH-Regensburg dankt die Studierendenvertretung allen Helfer:innen, der Hochschulleitung und vor allem den Entwickler:innen selbst für Ihre tatkräftige Unterstützung bei der Realisierung der OTH-App.",
