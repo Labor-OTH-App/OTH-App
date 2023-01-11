@@ -7,9 +7,8 @@ import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
   final Room room;
-  final String planUrl;
 
-  const RoomItemWidget({Key key, this.room, this.equipments, this.planUrl})
+  const RoomItemWidget({Key key, this.room, this.equipments})
       : super(key: key);
 
   @override

@@ -26,7 +26,7 @@ class Room {
     _floor = data["floor"];
     _latitude = data["latitude"];
     _longitude = data["longitude"];
-    _urWalkingName = data["urWalkingName"];
+    _urWalkingName = data["urwalkingName"];
   }
 
   Map<String, dynamic> toMap() => {

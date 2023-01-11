@@ -290,10 +290,8 @@ class _RoomFinderNearestRoomsScreenState
           itemCount: _nearestFreeRoomsItems.length,
           itemBuilder: (BuildContext context, int index) {
             Room room = _nearestFreeRoomsItems[index];
-            //TODO:
-            var planUrl = 'Test123';
             return RoomItemWidget(
-                room: room, equipments: _equipments, planUrl: planUrl);
+                room: room, equipments: _equipments);
           },
         )
       ],
