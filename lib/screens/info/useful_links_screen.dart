@@ -95,10 +95,6 @@ class UsefulLinksScreen extends StatelessWidget {
                 'https://www.oth-regensburg.de/international.html',
                 Icons.local_airport_sharp),
             _buildListTile(
-                loc.useful_links_btn_general_surveys,
-                'https://elearning.uni-regensburg.de/enrol/index.php?id=32438',
-                Icons.poll_outlined),
-            _buildListTile(
                 loc.useful_links_btn_alumni,
                 'https://his.othr.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
                 Icons.school),
