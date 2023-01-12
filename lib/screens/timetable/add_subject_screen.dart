@@ -300,6 +300,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
           content: Text(_loc.timetable_add_subject_error),
           duration: const Duration(seconds: 10),
         );
+
+        if (!mounted) return null;
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(errorSnackBar);
       } finally {

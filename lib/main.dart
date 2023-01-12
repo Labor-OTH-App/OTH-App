@@ -350,16 +350,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
       if (jsonPayload.containsKey('event')) {
         AppLogger.d('Received Event Payload.');
-        await Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
-        await Navigator.pushNamed(context, EventDetailScreen.routeName,
-            arguments: Event.fromJson(jsonPayload['event']));
+        await Future.wait([
+          Navigator.pushNamed(context, CalendarOverviewScreen.routeName),
+          Navigator.pushNamed(context, EventDetailScreen.routeName,
+              arguments: Event.fromJson(jsonPayload['event']))
+        ]);
       } else if (jsonPayload.containsKey('timetableOccurrence') &&
           jsonPayload.containsKey('subject')) {
         AppLogger.d('Received TimetableOccurrence Payload.');
-        await Navigator.pushNamed(context, TimetableScreen.routeName);
-        await Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
-            arguments:
-                TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
+        await Future.wait([
+          Navigator.pushNamed(context, TimetableScreen.routeName),
+          Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+              arguments:
+                  TimetableOccurrenceScreenArguments.fromJson(jsonPayload))
+        ]);
       } else if (jsonPayload.containsKey('elections')) {
         AppLogger.d('Received Election Payload.');
         await Navigator.pushNamed(context, ElectionOverviewScreen.routeName);

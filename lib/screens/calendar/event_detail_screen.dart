@@ -619,6 +619,8 @@ class _NotificationDialogState extends State<NotificationDialog> {
     _date = _event.startTime.subtract(duration);
     _event.isNotificationSet = true;
     await _scheduleNotification(duration);
+
+    if (!mounted) return;
     Navigator.of(context).pop();
 /*
     widget.scaffoldState.currentState.showSnackBar(SnackBar(
