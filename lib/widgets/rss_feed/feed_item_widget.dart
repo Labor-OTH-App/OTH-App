@@ -39,7 +39,7 @@ class FeedItemWidget extends StatelessWidget {
                           hyperlinkColor: Colors.black,
                           onTapUrl: (link) async {
                             {
-                              _openFeedItem(context);
+                              await _openFeedItem(context);
                             }
                           },
                         ),

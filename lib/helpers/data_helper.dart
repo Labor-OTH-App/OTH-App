@@ -54,7 +54,7 @@ Future<void> initBlocs(BuildContext context) async {
   _initElection(context);
   _initFeatureButtonOrderBloc(context);
   _initPushNotificationBloc(context);
-  loadSelectedFacultyDetails(context);
+  await loadSelectedFacultyDetails(context);
 }
 
 void _initData(BuildContext context) {

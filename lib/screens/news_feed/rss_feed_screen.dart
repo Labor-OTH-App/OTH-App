@@ -144,6 +144,6 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   static Future<void> _saveLastVisitedDate() async {
     final int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited_news_feed', timestamp);
+    await prefs.setInt('last_visited_news_feed', timestamp);
   }
 }

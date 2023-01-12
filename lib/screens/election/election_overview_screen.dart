@@ -203,13 +203,13 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                   }),
                   _buildForwardingButton(_loc.election_what_can_you_choose,
                       () async {
-                    Navigator.pushNamed(
+                    await Navigator.pushNamed(
                         context, ElectionInformationScreen.routeName);
                   }),
                   _buildForwardingButton(
                     _loc.election_student_commitment,
                     () async {
-                      Navigator.pushNamed(
+                      await Navigator.pushNamed(
                         context,
                         PdfFromUrlScreen.routeName,
                         arguments: PdfScreenArguments(

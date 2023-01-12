@@ -42,7 +42,7 @@ class CalendarRepository {
     final List<EventCategory> eventCategories =
         await _calendarService.getAllCategories();
 
-    _calendarCategoriesStore.update(eventCategories, saveSelection: true);
+    await _calendarCategoriesStore.update(eventCategories, saveSelection: true);
 
     return eventCategories;
   }

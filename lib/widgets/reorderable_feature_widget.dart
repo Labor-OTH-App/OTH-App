@@ -370,7 +370,7 @@ class _RearrangeableFeaturePageviewState
   Future<void> _onDragStarted() async {
     // start every shaking widget with a little delay
     for (final Feature feature in _shakeAnimationControllersMap.keys) {
-      _shakeAnimationControllersMap[feature].repeat();
+      await _shakeAnimationControllersMap[feature].repeat();
       await Future.delayed(const Duration(milliseconds: shakeAnimationOffset));
     }
     // true when all futures are awaited -> every widget shaking

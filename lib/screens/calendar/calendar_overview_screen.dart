@@ -86,7 +86,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Future<void> _showFilterDialog() async {
-    showDialog(
+    await showDialog(
         context: context,
         builder: (BuildContext ctx) => EventCategoryDialog(
               selectedDate: _selectedDate,

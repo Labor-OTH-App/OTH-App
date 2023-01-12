@@ -146,7 +146,7 @@ void main() async {
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // restrict the app orientation to portrait
-  SystemChrome.setPreferredOrientations([
+  await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) => runApp(const OthApp()));
@@ -338,7 +338,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
     _selectListener =
         selectNotificationSubject.stream.listen((String payload) async {
-      goToScreenAfterNotification(payload);
+      await goToScreenAfterNotification(payload);
     });
   }
 
@@ -350,19 +350,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
       if (jsonPayload.containsKey('event')) {
         AppLogger.d('Received Event Payload.');
-        Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
-        Navigator.pushNamed(context, EventDetailScreen.routeName,
+        await Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
+        await Navigator.pushNamed(context, EventDetailScreen.routeName,
             arguments: Event.fromJson(jsonPayload['event']));
       } else if (jsonPayload.containsKey('timetableOccurrence') &&
           jsonPayload.containsKey('subject')) {
         AppLogger.d('Received TimetableOccurrence Payload.');
-        Navigator.pushNamed(context, TimetableScreen.routeName);
-        Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+        await Navigator.pushNamed(context, TimetableScreen.routeName);
+        await Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
             arguments:
                 TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
       } else if (jsonPayload.containsKey('elections')) {
         AppLogger.d('Received Election Payload.');
-        Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
+        await Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
       } else {
         AppLogger.d('Unknown payload received:$payload');
       }

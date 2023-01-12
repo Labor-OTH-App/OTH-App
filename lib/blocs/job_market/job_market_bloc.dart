@@ -59,9 +59,9 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
 
         _loadedJobItems = _markFavoriteJobs(jobItems, _favouriteJobItems);
       } else if (event is UpdateFavouriteStatus) {
-        _updateFavouritesList(event.jobItem);
+        await _updateFavouritesList(event.jobItem);
       } else if (event is DeleteFavourites) {
-        _deleteFavouritesList();
+        await _deleteFavouritesList();
       }
       final DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
       final int newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);

@@ -42,9 +42,9 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
         _candidates =
             _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
       } else if (event is UpdateFavoriteStatus) {
-        _updateFavoritesList(event.candidate);
+        await _updateFavoritesList(event.candidate);
       } else if (event is DeleteFavorites) {
-        _deleteFavouritesList();
+        await _deleteFavouritesList();
       } else if (event is UpdateFilterType) {
         _updateFiltertype(event.type);
       }
@@ -95,7 +95,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     }
 
     _favoriteCandidates = [];
-    _electionFavoriteStore.deleteAll();
+    await _electionFavoriteStore.deleteAll();
   }
 
   List<Candidate> _markFavoriteCandidates(

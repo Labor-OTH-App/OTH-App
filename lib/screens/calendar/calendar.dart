@@ -82,7 +82,7 @@ class _CalendarState extends State<Calendar> {
 
   Future<void> _disableCalendarDemo() async {
     final prefs = await SharedPreferences.getInstance();
-    prefs.setBool('disableDemo', true);
+    await prefs.setBool('disableDemo', true);
   }
 
   Future<bool> _checkCalendarDemoDisabled() async {

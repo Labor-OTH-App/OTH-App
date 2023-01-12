@@ -231,6 +231,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   static Future<void> _saveLastVisitedDate() async {
     final int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited_job_market', timestamp);
+    await prefs.setInt('last_visited_job_market', timestamp);
   }
 }

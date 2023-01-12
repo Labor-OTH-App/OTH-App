@@ -243,7 +243,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Future<bool> _onWillPop() async {
-    Navigator.pushReplacement(
+    await Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => const CalendarOverviewScreen(),
@@ -618,7 +618,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     }
     _date = _event.startTime.subtract(duration);
     _event.isNotificationSet = true;
-    _scheduleNotification(duration);
+    await _scheduleNotification(duration);
     Navigator.of(context).pop();
 /*
     widget.scaffoldState.currentState.showSnackBar(SnackBar(

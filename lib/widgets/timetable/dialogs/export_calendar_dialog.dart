@@ -87,7 +87,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       await _addEventsToCalendar();
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(
+      await showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_error_no_calendar,
       );
     }
@@ -113,12 +113,12 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
 
       if (!mounted) return;
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(
+      await showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_success,
       );
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(
+      await showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_error_no_subjects,
       );
     }
@@ -132,7 +132,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
           if (!mounted) return;
           Navigator.of(context).pop();
-          showSuccessOrFailureDialog(
+          await showSuccessOrFailureDialog(
             _loc.timetable_dialogs_export_calendar_error_permission,
           );
           return;

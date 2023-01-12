@@ -82,7 +82,7 @@ class DateSelection extends StatelessWidget {
         loc.canteen_date_selection_forward,
         selectableDates.contains(tomorrow)
             ? () async {
-                pageController.nextPage(
+                await pageController.nextPage(
                     duration: const Duration(milliseconds: 250),
                     curve: Curves.ease);
               }

@@ -95,7 +95,7 @@ linter:
     require_trailing_commas: false
     sort_constructors_first: false
     sort_unnamed_constructors_first: false
-    unawaited_futures: false
+    unawaited_futures: true
     unnecessary_final: false # contradicts prefer_final_in_for_each, prefer_final_locals
     unnecessary_lambdas: true
     unnecessary_library_directive: true

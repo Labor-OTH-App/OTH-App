@@ -150,7 +150,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     }
 
     feedItems = _filterFeedItemsByDate(feedItems);
-    _newsFeedStore.update(feedItems);
+    await _newsFeedStore.update(feedItems);
     return feedItems;
   }
 

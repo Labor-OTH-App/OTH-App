@@ -319,7 +319,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         setState(() {});
       }
     } else {
-      _showImageMaximumDialog(context);
+      await _showImageMaximumDialog(context);
     }
   }
 
@@ -471,7 +471,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       } else {
         throw Exception('FeedbackFailed');
       }
-      _showSendingResponseDialog(
+      await _showSendingResponseDialog(
           context, _loc.feedback_dialog_sending_response_success);
       //reset screen
       selectedImages.clear();
@@ -482,7 +482,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       _messageController.clear();
       setState(() {});
     } on Exception catch (error, stacktrace) {
-      _showSendingResponseDialog(
+      await _showSendingResponseDialog(
           context, _loc.feedback_dialog_sending_response_error);
       AppLogger.e('Error while sending feedback.', error, stacktrace);
       return Future.error(error);

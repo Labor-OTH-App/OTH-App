@@ -138,9 +138,9 @@ class InfoScreen extends StatelessWidget {
     final InAppReview inAppReview = InAppReview.instance;
 
     if (await inAppReview.isAvailable()) {
-      inAppReview.requestReview();
+      await inAppReview.requestReview();
     } else {
-      inAppReview.openStoreListing(
+      await inAppReview.openStoreListing(
         appStoreId: '1524480890',
       );
     }

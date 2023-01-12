@@ -124,7 +124,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     for (final Feed f in additionalFeeds) {
       feeds.add(f.alias);
     }
-    prefs.setStringList('selected_feeds', feeds);
+    await prefs.setStringList('selected_feeds', feeds);
   }
 
   Widget _getErrorContent() => Padding(

@@ -42,7 +42,7 @@ class _SubjectTileState extends State<SubjectTile> {
 
   Future<void> _deleteSubject(Subject selectedSubject, BuildContext context,
       AppLocalizations loc) async {
-    showDialog(
+    await showDialog(
         context: context,
         builder: (BuildContext ctx) => OthDeleteDialog(
               title: loc.timetable_subject_tile_dialog_title,

@@ -31,7 +31,7 @@ class CanteenRepository {
   Future<void> storeSelectedCanteen(Canteen canteen) async {
     _prefs ??= await SharedPreferences.getInstance();
 
-    _prefs.setInt(recentSelectedCanteen, canteen.id);
+    await _prefs.setInt(recentSelectedCanteen, canteen.id);
   }
 
   Future<Canteen> getStoredCanteen() async {

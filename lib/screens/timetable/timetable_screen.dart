@@ -275,7 +275,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Future<void> _openTimetableOccurrenceScreen(
       Subject subject, TimetableOccurrence timetableOccurrence) async {
-    Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+    await Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
         arguments:
             TimetableOccurrenceScreenArguments(subject, timetableOccurrence));
   }

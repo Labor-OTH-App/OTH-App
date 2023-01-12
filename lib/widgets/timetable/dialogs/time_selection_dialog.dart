@@ -92,7 +92,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
                 title: Text(_loc.timetable_dialogs_time_selection_manual),
                 toggleable: true,
                 onChanged: (newVal) async {
-                  DatePicker.showTimePicker(context,
+                  await DatePicker.showTimePicker(context,
                       currentTime: DateTime.now(), onConfirm: (date) {
                     _selectedTime = date;
                     setState(() {

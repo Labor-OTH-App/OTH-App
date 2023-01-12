@@ -158,12 +158,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       _formKey.currentState.save();
 
       if (_subject.color == null) {
-        _showMissingInformationDialog();
+        await _showMissingInformationDialog();
         return;
       }
 
       if (_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
-        _showMissingOccurrenceDialog();
+        await _showMissingOccurrenceDialog();
         return;
       }
 
@@ -181,7 +181,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       if (editMode) Navigator.of(context).pop();
       Navigator.of(context).pop();
     } else {
-      _showMissingInformationDialog();
+      await _showMissingInformationDialog();
     }
   }
 
@@ -289,7 +289,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       periods = state.metaData.semesterPeriods;
     } else {
       final LoadingIndicator loading = LoadingIndicator(context);
-      loading.show(context);
+      await loading.show(context);
       try {
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
       } on Exception catch (error, stacktrace) {

@@ -86,7 +86,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       await _addEventToCalendar(subject);
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_failed);
+      await showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_failed);
     }
   }
 
@@ -102,7 +102,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
 
     if (!mounted) return;
     Navigator.of(context).pop();
-    showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_success);
+    await showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_success);
   }
 
   Future<void> _retrieveCalendars() async {
