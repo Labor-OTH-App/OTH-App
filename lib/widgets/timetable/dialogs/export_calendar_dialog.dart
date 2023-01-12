@@ -29,9 +29,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   }
 
   @override
-  void initState() {
+  Future<void> initState() async {
     super.initState();
-    _retrieveCalendars();
+    await _retrieveCalendars();
   }
 
   @override
@@ -75,8 +75,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
               _loc.timetable_dialogs_export_calendar_export,
               style: TextStyle(color: Theme.of(context).primaryColor),
             ),
-            onPressed: () {
-              exportCalendar();
+            onPressed: () async {
+              await exportCalendar();
             })
       ],
     );
@@ -155,8 +155,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     }
   }
 
-  void showSuccessOrFailureDialog(String text) {
-    showDialog(
+  Future<void> showSuccessOrFailureDialog(String text) async {
+    await showDialog(
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(text),

@@ -95,8 +95,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Widget _multiSelectRoomType() => GestureDetector(
-      onTap: () {
-        _showMultiSelectRoomType(
+      onTap: () async {
+        await _showMultiSelectRoomType(
           context,
           widget.roomTypeFilter,
           _loc.freerooms_filter_type,
@@ -139,8 +139,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           )));
 
   Widget _multiSelectEquipment() => GestureDetector(
-      onTap: () {
-        _showMultiSelectEq(
+      onTap: () async {
+        await _showMultiSelectEq(
           context,
           widget.equipmentFilter,
           _loc.freerooms_filter_equipment,
@@ -280,7 +280,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Widget _datePickerButton() => GestureDetector(
-      onTap: () => _selectDate(context),
+      onTap: () async {
+        await _selectDate(context);
+      },
       child: Container(
           width: queryData.size.width * 0.41,
           height: fieldHeightFilter,
@@ -321,7 +323,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             GestureDetector(
-              onTap: () => _selectStartTime(context),
+              onTap: () async {
+                await _selectStartTime(context);
+              },
               child: Container(
                   width: queryData.size.width * 0.2,
                   height: fieldHeightFilter,
@@ -343,7 +347,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   )),
             ),
             GestureDetector(
-              onTap: () => _selectEndTime(context),
+              onTap: () async {
+                await _selectEndTime(context);
+              },
               child: Container(
                   width: queryData.size.width * 0.2,
                   height: fieldHeightFilter,

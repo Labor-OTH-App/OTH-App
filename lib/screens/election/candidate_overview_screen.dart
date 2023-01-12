@@ -62,8 +62,10 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
           IconButton(
             icon: const Icon(Icons.bookmark),
             tooltip: _loc.candidate_overview_show_favorites,
-            onPressed: () => Navigator.pushNamed(
-                context, CandidateFavoritesScreen.routeName),
+            onPressed: () async {
+              await Navigator.pushNamed(
+                  context, CandidateFavoritesScreen.routeName);
+            },
           )
         ],
       );

@@ -29,10 +29,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     _loc = AppLocalizations.of(context);
 
     if (mounted && _bool == false) {
-      getTextFor(_type).then((val) => setState(() {
+      Future(() async => await getTextFor(_type).then((val) => setState(() {
             _whatTo = val;
             _bool = true;
-          }));
+          })));
     }
 
     return Scaffold(
@@ -57,136 +57,137 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   }
 
   Widget _getLoadedContent(String type) => Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              SizedBox(
-                width: (MediaQuery.of(context).size.width - 45) / 3,
-                child: TextButton(
-                  style: ButtonStyle(
-                    foregroundColor: type == 'Senat'
-                        ? MaterialStateProperty.all<Color>(Colors.white)
-                        : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == 'Senat'
-                        ? MaterialStateProperty.all<Color>(Colors.black)
-                        : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == 'Senat'
-                        ? MaterialStateProperty.all<Color>(Colors.white)
-                        : MaterialStateProperty.all<Color>(Colors.black),
-                  ),
-                  onPressed: () {
-                    type = 'Senat';
-                    setState(() {
-                      _type = type;
-                      _bool = false;
-                    });
-                  },
-                  child: Text(_loc.election_informations_senate),
-                ),
-              ),
-              SizedBox(
-                width: (MediaQuery.of(context).size.width - 45) / 3,
-                child: TextButton(
-                  style: ButtonStyle(
-                    foregroundColor: type == 'Konvent'
-                        ? MaterialStateProperty.all<Color>(Colors.white)
-                        : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == 'Konvent'
-                        ? MaterialStateProperty.all<Color>(Colors.black)
-                        : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == 'Konvent'
-                        ? MaterialStateProperty.all<Color>(Colors.white)
-                        : MaterialStateProperty.all<Color>(Colors.black),
-                  ),
-                  onPressed: () {
-                    type = 'Konvent';
-                    setState(() {
-                      _type = type;
-                      _bool = false;
-                    });
-                  },
-                  child: Text(_loc.election_informations_convention),
-                ),
-              ),
-              SizedBox(
-                width: (MediaQuery.of(context).size.width - 45) / 3,
-                child: TextButton(
-                  style: ButtonStyle(
-                    foregroundColor: type == 'Fakultätsrat'
-                        ? MaterialStateProperty.all<Color>(Colors.white)
-                        : MaterialStateProperty.all<Color>(Colors.black54),
-                    backgroundColor: type == 'Fakultätsrat'
-                        ? MaterialStateProperty.all<Color>(Colors.black)
-                        : MaterialStateProperty.all<Color>(Colors.white),
-                    overlayColor: type == 'Fakultätsrat'
-                        ? MaterialStateProperty.all<Color>(Colors.white)
-                        : MaterialStateProperty.all<Color>(Colors.black),
-                  ),
-                  onPressed: () {
-                    type = 'Fakultätsrat';
-                    setState(() {
-                      _type = type;
-                      _bool = false;
-                    });
-                  },
-                  child: Text(_loc.election_informations_faculty_council),
-                ),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: GestureDetector(
-            child: Card(
-              elevation: 5,
-              margin: const EdgeInsets.all(15),
-              shadowColor: Colors.black,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8)),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: <Widget>[
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      verticalDirection: VerticalDirection.down,
-                      children: <Widget>[
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 10, top: 8, bottom: 8),
-                                child: Row(
-                                  children: <Widget>[
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        mainAxisSize: MainAxisSize.max,
-                                        children: [Text(_whatTo)],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
+        children: [
+          Padding(
+            padding:
+                const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width - 45) / 3,
+                  child: TextButton(
+                    style: ButtonStyle(
+                      foregroundColor: type == 'Senat'
+                          ? MaterialStateProperty.all<Color>(Colors.white)
+                          : MaterialStateProperty.all<Color>(Colors.black54),
+                      backgroundColor: type == 'Senat'
+                          ? MaterialStateProperty.all<Color>(Colors.black)
+                          : MaterialStateProperty.all<Color>(Colors.white),
+                      overlayColor: type == 'Senat'
+                          ? MaterialStateProperty.all<Color>(Colors.white)
+                          : MaterialStateProperty.all<Color>(Colors.black),
                     ),
-                  ],
+                    onPressed: () {
+                      type = 'Senat';
+                      setState(() {
+                        _type = type;
+                        _bool = false;
+                      });
+                    },
+                    child: Text(_loc.election_informations_senate),
+                  ),
+                ),
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width - 45) / 3,
+                  child: TextButton(
+                    style: ButtonStyle(
+                      foregroundColor: type == 'Konvent'
+                          ? MaterialStateProperty.all<Color>(Colors.white)
+                          : MaterialStateProperty.all<Color>(Colors.black54),
+                      backgroundColor: type == 'Konvent'
+                          ? MaterialStateProperty.all<Color>(Colors.black)
+                          : MaterialStateProperty.all<Color>(Colors.white),
+                      overlayColor: type == 'Konvent'
+                          ? MaterialStateProperty.all<Color>(Colors.white)
+                          : MaterialStateProperty.all<Color>(Colors.black),
+                    ),
+                    onPressed: () {
+                      type = 'Konvent';
+                      setState(() {
+                        _type = type;
+                        _bool = false;
+                      });
+                    },
+                    child: Text(_loc.election_informations_convention),
+                  ),
+                ),
+                SizedBox(
+                  width: (MediaQuery.of(context).size.width - 45) / 3,
+                  child: TextButton(
+                    style: ButtonStyle(
+                      foregroundColor: type == 'Fakultätsrat'
+                          ? MaterialStateProperty.all<Color>(Colors.white)
+                          : MaterialStateProperty.all<Color>(Colors.black54),
+                      backgroundColor: type == 'Fakultätsrat'
+                          ? MaterialStateProperty.all<Color>(Colors.black)
+                          : MaterialStateProperty.all<Color>(Colors.white),
+                      overlayColor: type == 'Fakultätsrat'
+                          ? MaterialStateProperty.all<Color>(Colors.white)
+                          : MaterialStateProperty.all<Color>(Colors.black),
+                    ),
+                    onPressed: () {
+                      type = 'Fakultätsrat';
+                      setState(() {
+                        _type = type;
+                        _bool = false;
+                      });
+                    },
+                    child: Text(_loc.election_informations_faculty_council),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: GestureDetector(
+              child: Card(
+                elevation: 5,
+                margin: const EdgeInsets.all(15),
+                shadowColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: <Widget>[
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        verticalDirection: VerticalDirection.down,
+                        children: <Widget>[
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 10, top: 8, bottom: 8),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.max,
+                                          children: [Text(_whatTo)],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        )
-      ],
-    );
+          )
+        ],
+      );
 }

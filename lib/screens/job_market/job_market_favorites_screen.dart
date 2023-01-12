@@ -62,48 +62,48 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
       );
 
   Widget _jobItemsListView() => BlocBuilder(
-      bloc: BlocProvider.of<JobMarketBloc>(context),
-      builder: (BuildContext context, JobMarketState state) {
-        if (state is JobMarketUninitialized) {
-          return _getLoadingContent();
-        } else if (state is JobMarketLoading) {
-          return _getLoadingContent();
-        } else if (state is JobMarketLoaded) {
-          return _getLoadedContent(state.favoriteJobItems);
-        } else if (state is DataFailed) {
-          return _getErrorContent();
-        }
+        bloc: BlocProvider.of<JobMarketBloc>(context),
+        builder: (BuildContext context, JobMarketState state) {
+          if (state is JobMarketUninitialized) {
+            return _getLoadingContent();
+          } else if (state is JobMarketLoading) {
+            return _getLoadingContent();
+          } else if (state is JobMarketLoaded) {
+            return _getLoadedContent(state.favoriteJobItems);
+          } else if (state is DataFailed) {
+            return _getErrorContent();
+          }
 
-        return _getErrorContent();
-      },
-    );
+          return _getErrorContent();
+        },
+      );
 
   Widget _getLoadedContent(List<JobItem> favoriteJobItems) => ListView.builder(
-      key: Key(favoriteJobItems.length.toString()),
-      itemCount: favoriteJobItems.length,
-      itemBuilder: (BuildContext context, int index) => JobItemWidget(
-          jobItem: favoriteJobItems[index],
-          isFavorite: favoriteJobItems[index].isFavorite,
-          showDeleteDialog: true),
-    );
+        key: Key(favoriteJobItems.length.toString()),
+        itemCount: favoriteJobItems.length,
+        itemBuilder: (BuildContext context, int index) => JobItemWidget(
+            jobItem: favoriteJobItems[index],
+            isFavorite: favoriteJobItems[index].isFavorite,
+            showDeleteDialog: true),
+      );
 
   Widget _getLoadingContent() => Center(
-      child: LoadingIndicator(context).get(),
-    );
+        child: LoadingIndicator(context).get(),
+      );
 
   Widget _getErrorContent() => Center(
-        child: Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(
-        _loc.job_market_favorites_loading_error,
-        textAlign: TextAlign.center,
-      ),
-    ));
+          child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          _loc.job_market_favorites_loading_error,
+          textAlign: TextAlign.center,
+        ),
+      ));
 
-  Future _asyncConfirmDialog(BuildContext context) async => showDialog(
-      context: context,
-      barrierDismissible: false, // user must tap button for close dialog!
-      builder: (BuildContext context) => AlertDialog(
+  Future _asyncConfirmDialog(BuildContext context) async => await showDialog(
+        context: context,
+        barrierDismissible: false, // user must tap button for close dialog!
+        builder: (BuildContext context) => AlertDialog(
           title: Text(_loc.job_market_favorites_alert_remove_title),
           content: Text(_loc.job_market_favorites_alert_remove_content),
           actions: [
@@ -121,5 +121,5 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
             )
           ],
         ),
-    );
+      );
 }

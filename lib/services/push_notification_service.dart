@@ -27,7 +27,7 @@ class PushNotificationService {
       final settings = await fcm.requestPermission();
       AppLogger.d('permissions requested: ${settings.authorizationStatus}');
       // ignore: use_build_context_synchronously
-      _checkInitialMessage(context);
+      await _checkInitialMessage(context);
     }
     final token = await fcm.getToken();
     AppLogger.d('My FCM Token:\n$token');
@@ -38,32 +38,36 @@ class PushNotificationService {
 
   /// Subscribes to or unsubscribes from this `topic` according to
   /// its `subscribed` value.
-  Future<void> updateTopicSubscription(PushNotificationTopic topic) => topic.subscribed
-        ? subscribeToTopic(topic.key)
-        : unsubscribeFromTopic(topic.key);
+  Future<void> updateTopicSubscription(PushNotificationTopic topic) =>
+      topic.subscribed
+          ? subscribeToTopic(topic.key)
+          : unsubscribeFromTopic(topic.key);
 
   /// Subscribes to the topic with the given name.
-  Future<void> subscribeToTopic(String topic) => FirebaseMessaging.instance.subscribeToTopic(topic);
+  Future<void> subscribeToTopic(String topic) =>
+      FirebaseMessaging.instance.subscribeToTopic(topic);
 
   /// Unsubscribes from the topic with the given name.
-  Future<void> unsubscribeFromTopic(String topic) => FirebaseMessaging.instance.unsubscribeFromTopic(topic);
+  Future<void> unsubscribeFromTopic(String topic) =>
+      FirebaseMessaging.instance.unsubscribeFromTopic(topic);
 
   Future<void> _checkInitialMessage(BuildContext context) async {
     final msg = await FirebaseMessaging.instance.getInitialMessage();
     if (msg != null) {
       // ignore: use_build_context_synchronously
-      _handleMessage(context, msg);
+      await _handleMessage(context, msg);
     }
   }
 
-  void _handleMessage(BuildContext context, RemoteMessage message) {
+  Future<void> _handleMessage(
+      BuildContext context, RemoteMessage message) async {
     final String completeRoute = message.data['route'];
     if (completeRoute != null) {
       final routes = completeRoute.split('/');
       for (final String route in routes) {
         final arguments =
             _argumentsProvider.getRouteArguments('/$route', message.data);
-        Navigator.pushNamed(context, '/$route', arguments: arguments);
+        await Navigator.pushNamed(context, '/$route', arguments: arguments);
       }
     }
   }

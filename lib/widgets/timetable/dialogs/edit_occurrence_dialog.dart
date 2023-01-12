@@ -15,10 +15,10 @@ class EditOccurrenceDialog extends StatelessWidget {
     Navigator.of(context).pop(true);
   }
 
-  void _editMaster(BuildContext context) {
+  Future<void> _editMaster(BuildContext context) async {
     // pop EditOccurrenceDialog
     Navigator.of(context).pop();
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+    await Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
         arguments: AddSubjectScreenArguments(subject: subject));
   }
 
@@ -45,7 +45,9 @@ class EditOccurrenceDialog extends StatelessWidget {
               child: _getButton(
                 context,
                 loc.timetable_dialogs_edit_occurrence_dialog_row,
-                () => _editMaster(context),
+                () async {
+                  await _editMaster(context);
+                },
               ),
             ),
           ],
@@ -55,26 +57,27 @@ class EditOccurrenceDialog extends StatelessWidget {
   }
 
   Widget _getButton(
-      BuildContext context, String text, GestureTapCallback onTap) => InkWell(
-      onTap: onTap,
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          Expanded(
-            child: Container(
-              height: buttonHeight,
-              decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  color: Theme.of(context).primaryColor),
-              child: Center(
-                  child: Text(
-                text,
-                style: const TextStyle(color: Colors.white, fontSize: 16),
-                textAlign: TextAlign.center,
-              )),
+          BuildContext context, String text, GestureTapCallback onTap) =>
+      InkWell(
+        onTap: onTap,
+        child: Row(
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Expanded(
+              child: Container(
+                height: buttonHeight,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    color: Theme.of(context).primaryColor),
+                child: Center(
+                    child: Text(
+                  text,
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                  textAlign: TextAlign.center,
+                )),
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+          ],
+        ),
+      );
 }

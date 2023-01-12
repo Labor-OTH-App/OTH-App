@@ -79,9 +79,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<bool> _showNotSavedDialog() async => await showDialog<bool>(
-        context: context,
-        barrierDismissible: false,
-        builder: (BuildContext ctx) => AlertDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext ctx) => AlertDialog(
             title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
             content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
             actions: [
@@ -168,7 +168,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       }
 
       // check if subject already exists
-      final bool editMode = await TimetableStore.instance.get(_subject.id) != null;
+      final bool editMode =
+          await TimetableStore.instance.get(_subject.id) != null;
 
       await _saveTimetableOccurrences();
 
@@ -184,40 +185,41 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
   }
 
-  void _showMissingOccurrenceDialog() {
-    _showMissingDialog(
+  Future<void> _showMissingOccurrenceDialog() async {
+    await _showMissingDialog(
       _loc.timetable_add_subject_dialog_missing_occurrence_title,
       _loc.timetable_add_subject_dialog_missing_occurrence_content,
     );
   }
 
-  void _showMissingInformationDialog() {
-    _showMissingDialog(
+  Future<void> _showMissingInformationDialog() async {
+    await _showMissingDialog(
       _loc.timetable_add_subject_dialog_missing_informations_title,
       _loc.timetable_add_subject_dialog_missing_informations_content,
     );
   }
 
-  void _showMissingDialog(String title, String content) {
-    showDialog(
+  Future<void> _showMissingDialog(String title, String content) async {
+    await showDialog(
         context: context,
         builder: (BuildContext ctx) => AlertDialog(
-            title: Text(title),
-            content: Text(content),
-            actions: [
-              TextButton(
-                child: Text(
-                  _loc.timetable_add_subject_dialog_missing_okay,
-                  style: TextStyle(color: Theme.of(context).primaryColor),
-                ),
-                onPressed: () => Navigator.of(context).pop(),
-              )
-            ],
-          ));
+              title: Text(title),
+              content: Text(content),
+              actions: [
+                TextButton(
+                  child: Text(
+                    _loc.timetable_add_subject_dialog_missing_okay,
+                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  ),
+                  onPressed: () => Navigator.of(context).pop(),
+                )
+              ],
+            ));
   }
 
   Future _saveTimetableOccurrences() async {
-    final Subject originalSubject = await TimetableStore.instance.get(_subject.id);
+    final Subject originalSubject =
+        await TimetableStore.instance.get(_subject.id);
 
     // Delete notifications
     if (originalSubject != null) {
@@ -351,19 +353,19 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Widget _buildAppBar() => AppBar(
-      title: Text(_loc.timetable_add_subject_title.toUpperCase()),
-      centerTitle: true,
-    );
+        title: Text(_loc.timetable_add_subject_title.toUpperCase()),
+        centerTitle: true,
+      );
 
   Widget _buildForm() => WillPopScope(
-      onWillPop: _onWillPop,
-      child: Form(
-        key: _formKey,
-        child: ListView(
-          children: _getListView(),
+        onWillPop: _onWillPop,
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            children: _getListView(),
+          ),
         ),
-      ),
-    );
+      );
 
   List<Widget> _getListView() {
     final List<Widget> basic = [];
@@ -411,39 +413,39 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Widget _getAddButton() => Padding(
-      padding: const EdgeInsets.only(top: 16, right: 16),
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Container(
-          height: 56,
-          width: 56,
-          decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.all(Radius.circular(28)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                  spreadRadius: 0,
-                )
-              ]),
-          child: IconButton(
-              icon: Icon(
-                Icons.add,
-                color: Theme.of(context).primaryColor,
-              ),
-              onPressed: _addOccurrence),
+        padding: const EdgeInsets.only(top: 16, right: 16),
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Container(
+            height: 56,
+            width: 56,
+            decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.all(Radius.circular(28)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 2,
+                    spreadRadius: 0,
+                  )
+                ]),
+            child: IconButton(
+                icon: Icon(
+                  Icons.add,
+                  color: Theme.of(context).primaryColor,
+                ),
+                onPressed: _addOccurrence),
+          ),
         ),
-      ),
-    );
+      );
 
   Widget _getFAB() => FloatingActionButton(
-      tooltip: _loc.timetable_add_subject_fab_tooltip,
-      onPressed: _saveSubject,
-      backgroundColor: Theme.of(context).primaryColor,
-      child: const Icon(
-        Icons.save,
-        color: Colors.white,
-      ),
-    );
+        tooltip: _loc.timetable_add_subject_fab_tooltip,
+        onPressed: _saveSubject,
+        backgroundColor: Theme.of(context).primaryColor,
+        child: const Icon(
+          Icons.save,
+          color: Colors.white,
+        ),
+      );
 }

@@ -96,35 +96,36 @@ class _RearrangeableFeaturePageviewState
   bool _isUpdatingBeforeAnimation = false;
 
   Widget _buildNotificationIcon(
-      int notificationCount, bool visible, String name) => Visibility(
-        visible: notificationCount > 0 && visible,
-        child: Positioned(
-          right: 0,
-          child: Container(
-            padding: const EdgeInsets.all(3),
-            decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                //borderRadius: BorderRadius.circular(10),
-                color: Colors.deepOrange),
-            constraints: const BoxConstraints(
-              minWidth: 20,
-              minHeight: 20,
+          int notificationCount, bool visible, String name) =>
+      Visibility(
+          visible: notificationCount > 0 && visible,
+          child: Positioned(
+            right: 0,
+            child: Container(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  //borderRadius: BorderRadius.circular(10),
+                  color: Colors.deepOrange),
+              constraints: const BoxConstraints(
+                minWidth: 20,
+                minHeight: 20,
+              ),
+              child: Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    '$notificationCount',
+                    semanticsLabel:
+                        '${_loc.reorderable_feature_notification_count} '
+                        '$name: $notificationCount',
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 16,
+                    ),
+                    // textAlign: TextAlign.center,
+                  )),
             ),
-            child: Align(
-                alignment: Alignment.center,
-                child: Text(
-                  '$notificationCount',
-                  semanticsLabel:
-                      '${_loc.reorderable_feature_notification_count} '
-                      '$name: $notificationCount',
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 16,
-                  ),
-                  // textAlign: TextAlign.center,
-                )),
-          ),
-        ));
+          ));
 
   Widget _buildNotificationBadge(String name) {
     if (name == 'JOBBÖRSE') {
@@ -156,8 +157,8 @@ class _RearrangeableFeaturePageviewState
   // swapping works like homescreen of ios or android; every affected items postion increases or decreases
   // if no animation is wanted, the widgets are swapped instantaniously
   // todo?: use https://pub.dev/packages/reorderables to make animation look more smooth (currently no support for 2 pages)
-  Future<void> _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature,
-      bool swapAnimation) async {
+  Future<void> _reorderFeatureList(Feature draggedFeature,
+      Feature dragTargetFeature, bool swapAnimation) async {
     setState(() {
       // make dragged feature invisible so it is not seen on previous position before animations are run
       _opacityMap[draggedFeature] = 0.0;
@@ -230,8 +231,10 @@ class _RearrangeableFeaturePageviewState
   }
 
   List<Feature> _buildFeatureListFromStrings(List<String> featureStrings) {
-    final Map<String, Feature> stringToFeature = Map.fromIterable(Feature.values,
-        key: (f) => f.toString(), value: (f) => f);
+    final Map<String, Feature> stringToFeature = Map.fromIterable(
+        Feature.values,
+        key: (f) => f.toString(),
+        value: (f) => f);
     final List<Feature> orderedFeatures = [];
     for (final String featureString in featureStrings) {
       orderedFeatures.add(stringToFeature[featureString]);
@@ -240,8 +243,10 @@ class _RearrangeableFeaturePageviewState
   }
 
   List<String> _buildFeatureStringsFromFeatures(List<Feature> features) {
-    final Map<Feature, String> stringToFeature = Map.fromIterable(Feature.values,
-        key: (f) => f, value: (f) => f.toString());
+    final Map<Feature, String> stringToFeature = Map.fromIterable(
+        Feature.values,
+        key: (f) => f,
+        value: (f) => f.toString());
     final List<String> orderedFeatureStrings = [];
     for (final Feature feature in features) {
       orderedFeatureStrings.add(stringToFeature[feature]);
@@ -250,30 +255,31 @@ class _RearrangeableFeaturePageviewState
   }
 
   Widget _getFeatureButtonContainer(
-      homeScreenButtonSize, homeScreenButtonIconSize, icon, onPressed) => Container(
-        margin: const EdgeInsets.only(bottom: 2),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Theme.of(context).colorScheme.secondary,
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black26,
-              offset: Offset(0, 5),
-              blurRadius: 5,
-            ),
-          ],
-        ),
-        height: homeScreenButtonSize,
-        width: homeScreenButtonSize,
-        child: IconButton(
-            iconSize: homeScreenButtonIconSize,
-            color: Theme.of(context).primaryColor,
-            icon: icon,
-            onPressed: onPressed));
+          homeScreenButtonSize, homeScreenButtonIconSize, icon, onPressed) =>
+      Container(
+          margin: const EdgeInsets.only(bottom: 2),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Theme.of(context).colorScheme.secondary,
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black26,
+                offset: Offset(0, 5),
+                blurRadius: 5,
+              ),
+            ],
+          ),
+          height: homeScreenButtonSize,
+          width: homeScreenButtonSize,
+          child: IconButton(
+              iconSize: homeScreenButtonIconSize,
+              color: Theme.of(context).primaryColor,
+              icon: icon,
+              onPressed: onPressed));
 
   // This function is needed for switching the screen once a feature button has been dragged to the edge
   // of the screen and a new page in that direction exists.
-  void _onDragUpdate(DragUpdateDetails details) {
+  Future<void> _onDragUpdate(DragUpdateDetails details) async {
     final double maxScreenWidth = MediaQuery.of(context).size.width;
     final double xPos = details.globalPosition.dx;
 
@@ -286,12 +292,12 @@ class _RearrangeableFeaturePageviewState
     // Check if a switch to the next page is necessary or else if a switch to the previous page is necessary
     if (controller.page < _getTotalPageAmount() - 1 &&
         maxScreenWidthOffsetRatio >= 1.0 - rightScreenSwitchRationThreshold) {
-      controller.animateToPage(controller.page.toInt() + 1,
+      await controller.animateToPage(controller.page.toInt() + 1,
           curve: Curves.fastLinearToSlowEaseIn,
           duration: const Duration(milliseconds: 600));
     } else if (controller.page > 0 &&
         maxScreenWidthOffsetRatio <= leftScreenSwitchRatioThreshold) {
-      controller.animateToPage(controller.page.toInt() - 1,
+      await controller.animateToPage(controller.page.toInt() - 1,
           curve: Curves.fastLinearToSlowEaseIn,
           duration: const Duration(milliseconds: 600));
     }
@@ -465,15 +471,18 @@ class _RearrangeableFeaturePageviewState
     final Widget draggableFeatureButton = Expanded(
         child: Opacity(
             opacity: _opacityMap[feature],
-            child: DragTarget(builder: (context, accepted, rejected) => _getAnimatedBuilder(
-                  feature,
-                  featureButton,
-                  homeScreenButtonSize,
-                  homeScreenButtonIconSize,
-                  iconPath,
-                  onPressed), onWillAccept: (data) => true, onAccept: (data) {
-              _reorderFeatureList(data, feature, swapAnimation);
-            })));
+            child: DragTarget(
+                builder: (context, accepted, rejected) => _getAnimatedBuilder(
+                    feature,
+                    featureButton,
+                    homeScreenButtonSize,
+                    homeScreenButtonIconSize,
+                    iconPath,
+                    onPressed),
+                onWillAccept: (data) => true,
+                onAccept: (data) async {
+                  await _reorderFeatureList(data, feature, swapAnimation);
+                })));
     return draggableFeatureButton;
   }
 
@@ -487,15 +496,18 @@ class _RearrangeableFeaturePageviewState
     final Widget draggableFeatureButton = Flexible(
         child: Opacity(
             opacity: _opacityMap[feature],
-            child: DragTarget(builder: (context, accepted, rejected) => _getAnimatedBuilder(
-                  feature,
-                  featureButton,
-                  homeScreenButtonSize,
-                  homeScreenButtonIconSize,
-                  iconPath,
-                  onPressed), onWillAccept: (data) => true, onAccept: (data) {
-              _reorderFeatureList(data, feature, swapAnimation);
-            })));
+            child: DragTarget(
+                builder: (context, accepted, rejected) => _getAnimatedBuilder(
+                    feature,
+                    featureButton,
+                    homeScreenButtonSize,
+                    homeScreenButtonIconSize,
+                    iconPath,
+                    onPressed),
+                onWillAccept: (data) => true,
+                onAccept: (data) async {
+                  await _reorderFeatureList(data, feature, swapAnimation);
+                })));
     return draggableFeatureButton;
   }
 
@@ -510,13 +522,16 @@ class _RearrangeableFeaturePageviewState
 
   // Builds and returns a map containing a navigation button for each feature
   HashMap<Feature, Widget> _buildNavButtons() {
-    final HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
+    final HashMap<Feature, Widget> featureButtonMap =
+        HashMap<Feature, Widget>();
     featureButtonMap.putIfAbsent(
         Feature.news_feed,
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/news.png',
               _loc.reorderable_feature_nav_news.toUpperCase(),
-              () => Navigator.pushNamed(context, RssFeedScreen.routeName),
+              () async {
+                await Navigator.pushNamed(context, RssFeedScreen.routeName);
+              },
               Feature.news_feed,
             ));
     featureButtonMap.putIfAbsent(
@@ -524,7 +539,9 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/graduate_cap.png',
               _loc.reorderable_feature_nav_timetable.toUpperCase(),
-              () => Navigator.pushNamed(context, TimetableScreen.routeName),
+              () async {
+                await Navigator.pushNamed(context, TimetableScreen.routeName);
+              },
               Feature.timetable,
             ));
     featureButtonMap.putIfAbsent(
@@ -532,8 +549,10 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/calendar.png',
               _loc.reorderable_feature_nav_calendar.toUpperCase(),
-              () => Navigator.pushNamed(
-                  context, CalendarOverviewScreen.routeName),
+              () async {
+                await Navigator.pushNamed(
+                    context, CalendarOverviewScreen.routeName);
+              },
               Feature.calendar,
             ));
     featureButtonMap.putIfAbsent(
@@ -541,8 +560,10 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/office_desk.png',
               _loc.reorderable_feature_nav_search_learning_space.toUpperCase(),
-              () => Navigator.pushNamed(
-                  context, RoomFinderOverviewScreen.routeName),
+              () async {
+                await Navigator.pushNamed(
+                    context, RoomFinderOverviewScreen.routeName);
+              },
               Feature.roomfinder,
             ));
     featureButtonMap.putIfAbsent(
@@ -550,8 +571,10 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/mensa.png',
               _loc.reorderable_feature_nav_canteen_plan.toUpperCase(),
-              () =>
-                  Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
+              () async {
+                await Navigator.pushNamed(
+                    context, CanteenOverviewScreen.routeName);
+              },
               Feature.canteen,
             ));
     featureButtonMap.putIfAbsent(
@@ -559,39 +582,42 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/work_briefcase.png',
               _loc.reorderable_feature_nav_job_market.toUpperCase(),
-              () => Navigator.pushNamed(context, JobMarketScreen.routeName),
+              () async {
+                await Navigator.pushNamed(context, JobMarketScreen.routeName);
+              },
               Feature.job_market,
             ));
     featureButtonMap.putIfAbsent(
         Feature.busplans,
-        () => _buildDraggableFeatureNavButton(
-            'assets/icons/nav_menu/bus.png',
-            _loc.reorderable_feature_nav_bus_schedule.toUpperCase(),
-            () => Navigator.pushNamed(
-                context, BusConnectionOverviewScreen.routeName),
-            Feature.busplans));
+        () => _buildDraggableFeatureNavButton('assets/icons/nav_menu/bus.png',
+                _loc.reorderable_feature_nav_bus_schedule.toUpperCase(),
+                () async {
+              await Navigator.pushNamed(
+                  context, BusConnectionOverviewScreen.routeName);
+            }, Feature.busplans));
     featureButtonMap.putIfAbsent(
         Feature.useful_links,
-        () => _buildDraggableFeatureNavButton(
-            'assets/icons/nav_menu/link.png',
-            _loc.reorderable_feature_nav_useful_links.toUpperCase(),
-            () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
-            Feature.useful_links));
+        () => _buildDraggableFeatureNavButton('assets/icons/nav_menu/link.png',
+                _loc.reorderable_feature_nav_useful_links.toUpperCase(),
+                () async {
+              await Navigator.pushNamed(context, UsefulLinksScreen.routeName);
+            }, Feature.useful_links));
     featureButtonMap.putIfAbsent(
         Feature.ur_walking,
         () => _buildDraggableFeatureNavButton(
-            'assets/icons/nav_menu/walking.png',
-            _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
-            () => Navigator.pushNamed(
-                  context,
-                  WebviewScreen.routeName,
-                  arguments: WebViewScreenArguments(
-                    title: _loc.reorderable_feature_nav_campus_navigation
-                        .toUpperCase(),
-                    url: APIConfig.urWalkingUrl,
-                  ),
+                'assets/icons/nav_menu/walking.png',
+                _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
+                () async {
+              await Navigator.pushNamed(
+                context,
+                WebviewScreen.routeName,
+                arguments: WebViewScreenArguments(
+                  title: _loc.reorderable_feature_nav_campus_navigation
+                      .toUpperCase(),
+                  url: APIConfig.urWalkingUrl,
                 ),
-            Feature.ur_walking));
+              );
+            }, Feature.ur_walking));
     return featureButtonMap;
   }
 
@@ -659,8 +685,8 @@ class _RearrangeableFeaturePageviewState
     return rows;
   }
 
-  int _getTotalPageAmount() => (navButtonList.length / (featureRowsPerPage * featuresPerRow))
-        .ceil();
+  int _getTotalPageAmount() =>
+      (navButtonList.length / (featureRowsPerPage * featuresPerRow)).ceil();
 
   int _getIndexOfLastRowOfPage(int currentIndex, int remaingFeatureAmount) {
     final int rowsNeededForRemainingFeatures =
@@ -701,7 +727,8 @@ class _RearrangeableFeaturePageviewState
           )
         ];
       }
-      final int remainingFeatureAmount = navButtonList.length - i * featuresPerPage;
+      final int remainingFeatureAmount =
+          navButtonList.length - i * featuresPerPage;
       final int indexOfLastRowOfPage =
           _getIndexOfLastRowOfPage(i, remainingFeatureAmount);
       rowsToAdd.addAll(featureRows.getRange(
@@ -774,7 +801,8 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
       : super(parent: parent);
 
   @override
-  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) => CustomPageViewScrollPhysics(parent: buildParent(ancestor));
+  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) =>
+      CustomPageViewScrollPhysics(parent: buildParent(ancestor));
 
   @override
   SpringDescription get spring => const SpringDescription(

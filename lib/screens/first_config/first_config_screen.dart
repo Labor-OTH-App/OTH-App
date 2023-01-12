@@ -30,34 +30,34 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     });
   }
 
-  void _showAlertDialog(
-      BuildContext context, String title, String description) {
-    showDialog(
+  Future<void> _showAlertDialog(
+      BuildContext context, String title, String description) async {
+    await showDialog(
         context: context,
         builder: (context) => AlertDialog(
-            title: Text(title),
-            content: Text(
-              description,
-            ),
-            actions: <Widget>[
-              TextButton(
-                child: Text(_loc.first_config_dialog_okay),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              )
-            ],
-          ));
+              title: Text(title),
+              content: Text(
+                description,
+              ),
+              actions: <Widget>[
+                TextButton(
+                  child: Text(_loc.first_config_dialog_okay),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                )
+              ],
+            ));
   }
 
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 1), () {
+    Future.delayed(const Duration(seconds: 1), () async {
       final title = _loc.first_config_title;
       final description = _loc.first_config_description;
 
-      _showAlertDialog(context, title, description);
+      await _showAlertDialog(context, title, description);
     });
   }
 
@@ -104,7 +104,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                         if (_newFaculty == null) {
                           final title = _loc.first_config_error;
                           final description = _loc.first_config_dropdown_hint;
-                          _showAlertDialog(context, title, description);
+                          await _showAlertDialog(context, title, description);
                         } else {
                           await config.storeConfigData(_newFaculty);
 

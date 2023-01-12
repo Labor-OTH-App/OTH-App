@@ -11,15 +11,15 @@ class LanguagesStore extends ChangeNotifier {
   SharedPreferences _preferences;
 
   LanguagesStore() {
-    init();
+    Future(init);
   }
 
-  Future init() async {
+  Future<void> init() async {
     _preferences = await SharedPreferences.getInstance();
     notifyListeners();
   }
 
-  Future setLanguage(AppLanguage language) async {
+  Future<void> setLanguage(AppLanguage language) async {
     await _preferences?.setInt(_keyLanguage, language.index);
     notifyListeners();
   }

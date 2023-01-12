@@ -34,8 +34,9 @@ class SubjectTile extends StatefulWidget {
 }
 
 class _SubjectTileState extends State<SubjectTile> {
-  void _editSubject(Subject selectedSubject, BuildContext context) {
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+  Future<void> _editSubject(
+      Subject selectedSubject, BuildContext context) async {
+    await Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
         arguments: AddSubjectScreenArguments(subject: selectedSubject));
   }
 
@@ -44,25 +45,26 @@ class _SubjectTileState extends State<SubjectTile> {
     showDialog(
         context: context,
         builder: (BuildContext ctx) => OthDeleteDialog(
-            title: loc.timetable_subject_tile_dialog_title,
-            contentText: '${loc.timetable_subject_tile_dialog_content_1} '
-                '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
-            onDelete: () async {
-              for (final Occurrence o in widget.subject.occurrences) {
-                if (o.reminder) {
-                  for (final TimetableOccurrence ttOcc in o.timetableOccurrences) {
-                    await flutterLocalNotificationsPlugin
-                        .cancel(ttOcc.id.hashCode);
+              title: loc.timetable_subject_tile_dialog_title,
+              contentText: '${loc.timetable_subject_tile_dialog_content_1} '
+                  '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
+              onDelete: () async {
+                for (final Occurrence o in widget.subject.occurrences) {
+                  if (o.reminder) {
+                    for (final TimetableOccurrence ttOcc
+                        in o.timetableOccurrences) {
+                      await flutterLocalNotificationsPlugin
+                          .cancel(ttOcc.id.hashCode);
+                    }
                   }
                 }
-              }
-              await TimetableStore.instance.delete(selectedSubject);
+                await TimetableStore.instance.delete(selectedSubject);
 
-              if (!mounted) return;
-              BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-              Navigator.of(context).pop();
-            },
-          ));
+                if (!mounted) return;
+                BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+                Navigator.of(context).pop();
+              },
+            ));
   }
 
   @override
@@ -70,7 +72,9 @@ class _SubjectTileState extends State<SubjectTile> {
     final AppLocalizations loc = AppLocalizations.of(context);
 
     return InkWell(
-      onTap: () => _editSubject(widget.subject, context),
+      onTap: () async {
+        await _editSubject(widget.subject, context);
+      },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Container(
@@ -136,7 +140,9 @@ class _SubjectTileState extends State<SubjectTile> {
                 ],
               ),
               InkWell(
-                onTap: () => showExportDialog(widget.subject, context),
+                onTap: () async {
+                  await showExportDialog(widget.subject, context);
+                },
                 child: SizedBox(
                   width: SubjectTile.buttonContainerWidth,
                   child: Center(
@@ -158,7 +164,9 @@ class _SubjectTileState extends State<SubjectTile> {
                 ),
               ),
               InkWell(
-                onTap: () => _deleteSubject(widget.subject, context, loc),
+                onTap: () async {
+                  await _deleteSubject(widget.subject, context, loc);
+                },
                 child: SizedBox(
                   width: SubjectTile.buttonContainerWidth,
                   child: Center(

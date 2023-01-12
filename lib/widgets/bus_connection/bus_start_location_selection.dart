@@ -27,7 +27,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
     _loc = AppLocalizations.of(context);
 
     return FutureBuilder<BusStartLocation>(
-      future: _busStartLocationRepository.getStoredBusStartLocation(),
+      future: Future(_busStartLocationRepository.getStoredBusStartLocation),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           if (!snapshot.hasError) {
@@ -44,56 +44,60 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
     );
   }
 
-  Widget buildLoadedContent(List<BusStartLocation> busStartLocations) => Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor,
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
-      ),
-      height: 48,
-      child: InkWell(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  _selectedBusStartLocation == null
-                      ? ''
-                      : '${_loc.bus_start_location_selection_from}: ${_selectedBusStartLocation.name}',
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      letterSpacing: 1.5,
-                      fontSize: 18,
-                      fontWeight: FontWeight.normal),
+  Widget buildLoadedContent(List<BusStartLocation> busStartLocations) =>
+      Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor,
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
+        ),
+        height: 48,
+        child: InkWell(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    _selectedBusStartLocation == null
+                        ? ''
+                        : '${_loc.bus_start_location_selection_from}: ${_selectedBusStartLocation.name}',
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        letterSpacing: 1.5,
+                        fontSize: 18,
+                        fontWeight: FontWeight.normal),
+                  ),
                 ),
-              ),
-              const Icon(
-                Icons.filter_list,
-                color: Colors.white,
-              )
-            ],
+                const Icon(
+                  Icons.filter_list,
+                  color: Colors.white,
+                )
+              ],
+            ),
           ),
+          onTap: () async {
+            await showDialog(
+              context: context,
+              builder: (ctx) =>
+                  createSelectedBusConnectionDialog(busStartLocations),
+            );
+          },
         ),
-        onTap: () => showDialog(
-          context: context,
-          builder: (ctx) =>
-              createSelectedBusConnectionDialog(busStartLocations),
-        ),
-      ),
-    );
+      );
 
   Widget createSelectedBusConnectionDialog(
-      List<BusStartLocation> busStartLocations) => AlertDialog(
-      title: Text(_loc.bus_start_location_selection_dialog_title),
-      content: SingleChildScrollView(
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height * 0.3,
-          width: MediaQuery.of(context).size.width * 0.9,
-          child: ListView.builder(
-            itemCount: busStartLocations.length,
-            itemBuilder: (context, index) => RadioListTile(
+          List<BusStartLocation> busStartLocations) =>
+      AlertDialog(
+        title: Text(_loc.bus_start_location_selection_dialog_title),
+        content: SingleChildScrollView(
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height * 0.3,
+            width: MediaQuery.of(context).size.width * 0.9,
+            child: ListView.builder(
+              itemCount: busStartLocations.length,
+              itemBuilder: (context, index) => RadioListTile(
                 title: Text(busStartLocations[index].name),
                 activeColor: Colors.black,
                 value: busStartLocations[index],
@@ -102,16 +106,16 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                 onChanged: _selectBusStartLocation,
                 controlAffinity: ListTileControlAffinity.trailing,
               ),
+            ),
           ),
         ),
-      ),
-      actions: <Widget>[
-        TextButton(
-          child: Text(_loc.bus_start_location_selection_dialog_okay),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ],
-    );
+        actions: <Widget>[
+          TextButton(
+            child: Text(_loc.bus_start_location_selection_dialog_okay),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      );
 
   void _selectBusStartLocation(BusStartLocation busStartLocation) {
     setState(() => _selectedBusStartLocation = busStartLocation);

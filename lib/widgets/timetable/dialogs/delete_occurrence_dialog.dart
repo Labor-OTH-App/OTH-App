@@ -35,9 +35,10 @@ class DeleteOccurrenceDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             _getButton(
-                context,
-                loc.timetable_dialogs_delete_occurrence_dialog_element,
-                () => _deleteOccurrence(context)),
+                context, loc.timetable_dialogs_delete_occurrence_dialog_element,
+                () async {
+              await _deleteOccurrence(context);
+            }),
             Padding(
               padding: const EdgeInsets.only(top: 16),
               child: _getButton(
@@ -52,26 +53,27 @@ class DeleteOccurrenceDialog extends StatelessWidget {
   }
 
   Widget _getButton(
-      BuildContext context, String text, GestureTapCallback onTap) => InkWell(
-      onTap: onTap,
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          Expanded(
-            child: Container(
-              height: buttonHeight,
-              decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  color: Theme.of(context).primaryColor),
-              child: Center(
-                  child: Text(
-                text,
-                style: const TextStyle(color: Colors.white, fontSize: 16),
-                textAlign: TextAlign.center,
-              )),
+          BuildContext context, String text, GestureTapCallback onTap) =>
+      InkWell(
+        onTap: onTap,
+        child: Row(
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Expanded(
+              child: Container(
+                height: buttonHeight,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    color: Theme.of(context).primaryColor),
+                child: Center(
+                    child: Text(
+                  text,
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                  textAlign: TextAlign.center,
+                )),
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+          ],
+        ),
+      );
 }

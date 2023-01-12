@@ -9,17 +9,17 @@ class LoadingIndicator {
 
   LoadingIndicator(this.context);
 
-  void showV2() {
+  Future<void> showV2() async {
     _hasPopped = false;
-    showDialog(
+    await showDialog(
       context: context,
       barrierDismissible: false,
       builder: (c) => WillPopScope(
-          onWillPop: _setHasPopped,
-          child: Center(
-            child: get(),
-          ),
+        onWillPop: _setHasPopped,
+        child: Center(
+          child: get(),
         ),
+      ),
     );
   }
 
@@ -34,8 +34,8 @@ class LoadingIndicator {
     }
   }
 
-  void show(BuildContext context) {
-    showDialog(
+  Future<void> show(BuildContext context) async {
+    await showDialog(
       context: context,
       barrierDismissible: true,
       builder: (c) => Center(

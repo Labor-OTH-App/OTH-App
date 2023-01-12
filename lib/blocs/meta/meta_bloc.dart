@@ -65,7 +65,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     }
   }
 
-  void _updateSelectedJobFilter(JobFilter jobFilter) {
+  Future<void> _updateSelectedJobFilter(JobFilter jobFilter) async {
     _jobMarketSelectedFilterStore.update(jobFilter);
   }
 }

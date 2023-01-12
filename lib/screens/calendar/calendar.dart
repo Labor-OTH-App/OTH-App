@@ -36,15 +36,15 @@ class _CalendarState extends State<Calendar> {
   List<DateTime> notificationDate;
 
   @override
-  void initState() {
+  Future<void> initState() async {
     notificationDate = [];
-    _getNotificationDates();
+    await _getNotificationDates();
     super.initState();
     _calendarController = CalendarController();
     final DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
-    _startCalendarDemo();
-    _loadCalendarVisibleState();
+    await _startCalendarDemo();
+    await _loadCalendarVisibleState();
   }
 
   @override
@@ -94,78 +94,78 @@ class _CalendarState extends State<Calendar> {
   }
 
   Widget _buildCalendarTitleArrow(IconData arrow, String tooltip) => IconButton(
-      icon: Icon(
-        arrow,
-        color: Colors.white,
-      ),
-      iconSize: 18,
-      tooltip: tooltip,
-      color: Theme.of(context).primaryColor,
-      onPressed: () {
-        // get new date depending on the direction
-        final DateTime newDate = arrow == Icons.arrow_back_ios
-            ? DateTime(
-                _selectedDate.month == 1
-                    ? _selectedDate.year - 1
-                    : _selectedDate.year,
-                _selectedDate.month == 1 ? 12 : _selectedDate.month - 1,
-                1,
-                12)
-            : DateTime(
-                _selectedDate.month == 12
-                    ? _selectedDate.year + 1
-                    : _selectedDate.year,
-                _selectedDate.month == 12 ? 1 : _selectedDate.month + 1,
-                1,
-                12);
+        icon: Icon(
+          arrow,
+          color: Colors.white,
+        ),
+        iconSize: 18,
+        tooltip: tooltip,
+        color: Theme.of(context).primaryColor,
+        onPressed: () {
+          // get new date depending on the direction
+          final DateTime newDate = arrow == Icons.arrow_back_ios
+              ? DateTime(
+                  _selectedDate.month == 1
+                      ? _selectedDate.year - 1
+                      : _selectedDate.year,
+                  _selectedDate.month == 1 ? 12 : _selectedDate.month - 1,
+                  1,
+                  12)
+              : DateTime(
+                  _selectedDate.month == 12
+                      ? _selectedDate.year + 1
+                      : _selectedDate.year,
+                  _selectedDate.month == 12 ? 1 : _selectedDate.month + 1,
+                  1,
+                  12);
 
-        _calendarController.setSelectedDay(newDate);
-        widget.selectedDateCallback(newDate);
-      },
-    );
+          _calendarController.setSelectedDay(newDate);
+          widget.selectedDateCallback(newDate);
+        },
+      );
 
   Widget _buildCalendarTitleText() => Expanded(
-      child: TextButton(
-        child: Text(
-          '${getLocalizedMonthName(context, _selectedDate.month)} ${_selectedDate.year}',
-          style: const TextStyle(
-              color: Colors.white,
-              letterSpacing: 1.5,
-              fontSize: 16,
-              fontWeight: FontWeight.normal),
+        child: TextButton(
+          child: Text(
+            '${getLocalizedMonthName(context, _selectedDate.month)} ${_selectedDate.year}',
+            style: const TextStyle(
+                color: Colors.white,
+                letterSpacing: 1.5,
+                fontSize: 16,
+                fontWeight: FontWeight.normal),
+          ),
+          onPressed: () async {
+            setState(() {
+              _calendarVisible = !_calendarVisible;
+            });
+            await _disableCalendarDemo();
+          },
         ),
-        onPressed: () {
-          setState(() {
-            _calendarVisible = !_calendarVisible;
-          });
-          _disableCalendarDemo();
-        },
-      ),
-    );
+      );
 
   Widget _buildCalendarTitle() => Padding(
-      padding: const EdgeInsets.only(left: 4, right: 4),
-      child: Container(
-        height: 48,
-        decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
-            borderRadius: const BorderRadius.all(Radius.circular(8))),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            _buildCalendarTitleArrow(
-              Icons.arrow_back_ios,
-              _loc.calendar_one_month_back,
-            ),
-            _buildCalendarTitleText(),
-            _buildCalendarTitleArrow(
-              Icons.arrow_forward_ios,
-              _loc.calendar_one_month_forward,
-            ),
-          ],
+        padding: const EdgeInsets.only(left: 4, right: 4),
+        child: Container(
+          height: 48,
+          decoration: BoxDecoration(
+              color: Theme.of(context).primaryColor,
+              borderRadius: const BorderRadius.all(Radius.circular(8))),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              _buildCalendarTitleArrow(
+                Icons.arrow_back_ios,
+                _loc.calendar_one_month_back,
+              ),
+              _buildCalendarTitleText(),
+              _buildCalendarTitleArrow(
+                Icons.arrow_forward_ios,
+                _loc.calendar_one_month_forward,
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
 
   void _handleHorizontalSwipeInCalendar(
       DateTime first, DateTime last, CalendarFormat format) {
@@ -180,37 +180,37 @@ class _CalendarState extends State<Calendar> {
   }
 
   Widget _buildCalendarWeekdayText(
-      BuildContext context, String day, Color color) => Center(
-        child: Text(
-      day,
-      style: TextStyle(color: color, fontWeight: FontWeight.w500),
-    ));
+          BuildContext context, String day, Color color) =>
+      Center(
+          child: Text(
+        day,
+        style: TextStyle(color: color, fontWeight: FontWeight.w500),
+      ));
 
   Widget _buildCalendarDayCircle(int day, Color color, bool border) => Padding(
-        padding: EdgeInsets.all(border ? 3.5 : 4.0),
-        child: Stack(children: <Widget>[
-          Container(
-            decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(30),
-                border: border
-                    ? Border.all(
-                        color: _calendarTodaySelectedDayColor, width: 2)
-                    : const Border()),
-            child: Align(
-                alignment: Alignment.center,
-                child: Text(
-                  day.toString(),
-                  semanticsLabel: '${_loc.calendar_day} $day',
-                  style: TextStyle(
-                      fontSize: 14,
-                      color: color == _calendarTodaySelectedDayColor
-                          ? Colors.white
-                          : Colors.black),
-                )),
-          ),
-          _buildNotificationIcon(day, color, border)
-        ]));
+      padding: EdgeInsets.all(border ? 3.5 : 4.0),
+      child: Stack(children: <Widget>[
+        Container(
+          decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(30),
+              border: border
+                  ? Border.all(color: _calendarTodaySelectedDayColor, width: 2)
+                  : const Border()),
+          child: Align(
+              alignment: Alignment.center,
+              child: Text(
+                day.toString(),
+                semanticsLabel: '${_loc.calendar_day} $day',
+                style: TextStyle(
+                    fontSize: 14,
+                    color: color == _calendarTodaySelectedDayColor
+                        ? Colors.white
+                        : Colors.black),
+              )),
+        ),
+        _buildNotificationIcon(day, color, border)
+      ]));
 
   void _onDaySelected(DateTime date) {
     setState(() {
@@ -221,58 +221,59 @@ class _CalendarState extends State<Calendar> {
   }
 
   Widget _buildCalendar() => AnimatedCrossFade(
-      crossFadeState: _calendarVisible
-          ? CrossFadeState.showSecond
-          : CrossFadeState.showFirst,
-      duration: const Duration(milliseconds: 300),
-      firstChild: Container(),
-      secondChild: Card(
-        elevation: 4,
-        child: Padding(
-          // large padding so it looks like it is placed underneath the title without cutting anything
-          padding: const EdgeInsets.only(top: 53),
-          child: TableCalendar(
-            locale: 'de_DE',
-            calendarStyle: CalendarStyle(
-              selectedColor: _calendarTodaySelectedDayColor,
-              outsideDaysVisible: false,
-              todayColor: _calendarDayColor,
-            ),
-            availableGestures: AvailableGestures.horizontalSwipe,
-            startingDayOfWeek: StartingDayOfWeek.monday,
-            headerVisible: false,
-            onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
-            calendarController: _calendarController,
-            initialSelectedDay: _selectedDate,
-            onDaySelected:
-                (DateTime date, List<dynamic> list, List<dynamic> list2) =>
-                    _onDaySelected(date),
-            builders: CalendarBuilders(
-              dayBuilder: (context, date, _) =>
-                  _buildCalendarDayCircle(date.day, _calendarDayColor, false),
-              selectedDayBuilder: (context, date, _) => _buildCalendarDayCircle(
-                  date.day, _calendarTodaySelectedDayColor, true),
-              todayDayBuilder: (context, date, _) =>
-                  _buildCalendarDayCircle(date.day, _calendarDayColor, true),
-              dowWeekendBuilder: (context, day) => _buildCalendarWeekdayText(
-                  context, day, _calendarTodaySelectedDayColor),
-              dowWeekdayBuilder: (context, day) => _buildCalendarWeekdayText(
-                  context, day, Theme.of(context).primaryColor),
-              markersBuilder: (context, date, events, holidays) => [],
+        crossFadeState: _calendarVisible
+            ? CrossFadeState.showSecond
+            : CrossFadeState.showFirst,
+        duration: const Duration(milliseconds: 300),
+        firstChild: Container(),
+        secondChild: Card(
+          elevation: 4,
+          child: Padding(
+            // large padding so it looks like it is placed underneath the title without cutting anything
+            padding: const EdgeInsets.only(top: 53),
+            child: TableCalendar(
+              locale: 'de_DE',
+              calendarStyle: CalendarStyle(
+                selectedColor: _calendarTodaySelectedDayColor,
+                outsideDaysVisible: false,
+                todayColor: _calendarDayColor,
+              ),
+              availableGestures: AvailableGestures.horizontalSwipe,
+              startingDayOfWeek: StartingDayOfWeek.monday,
+              headerVisible: false,
+              onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
+              calendarController: _calendarController,
+              initialSelectedDay: _selectedDate,
+              onDaySelected:
+                  (DateTime date, List<dynamic> list, List<dynamic> list2) =>
+                      _onDaySelected(date),
+              builders: CalendarBuilders(
+                dayBuilder: (context, date, _) =>
+                    _buildCalendarDayCircle(date.day, _calendarDayColor, false),
+                selectedDayBuilder: (context, date, _) =>
+                    _buildCalendarDayCircle(
+                        date.day, _calendarTodaySelectedDayColor, true),
+                todayDayBuilder: (context, date, _) =>
+                    _buildCalendarDayCircle(date.day, _calendarDayColor, true),
+                dowWeekendBuilder: (context, day) => _buildCalendarWeekdayText(
+                    context, day, _calendarTodaySelectedDayColor),
+                dowWeekdayBuilder: (context, day) => _buildCalendarWeekdayText(
+                    context, day, Theme.of(context).primaryColor),
+                markersBuilder: (context, date, events, holidays) => [],
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
 
   Widget _buildCalendarWidget() => Stack(
-      children: <Widget>[
-        // Calendar
-        _buildCalendar(),
-        // Calendar title
-        _buildCalendarTitle(),
-      ],
-    );
+        children: <Widget>[
+          // Calendar
+          _buildCalendar(),
+          // Calendar title
+          _buildCalendarTitle(),
+        ],
+      );
 
   Future<void> _getPendingNotifications() async {
     activeNotifications =

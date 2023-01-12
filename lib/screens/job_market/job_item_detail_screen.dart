@@ -31,7 +31,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
   Future<JobItemDetails> _jobItemDetailFuture;
 
   @override
-  void didChangeDependencies() {
+  Future<void> didChangeDependencies() async {
     super.didChangeDependencies();
 
     // Start loading the data and the pdf as early as possible
@@ -42,154 +42,158 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
   }
 
   Widget _buildPdfButton({@required Widget errorContent}) => FutureBuilder(
-      future: _pdfFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-          if (!snapshot.hasError && snapshot.hasData) {
-            return ListTile(
-              leading: const ImageIcon(
-                  AssetImage('assets/icons/job_market/pdf.png'),
-                  size: 22,
-                  color: Colors.black),
-              title: Text(
-                _loc.job_item_detail_show_more_details,
-                style: const TextStyle(color: Colors.blue),
-              ),
-              onTap: () => Navigator.of(context).pushNamed(
-                  PdfFromDataScreen.routeName,
-                  arguments: PdfDataScreenArguments(
-                      pdf: snapshot.data, pdfUrl: _jobItemDetails.url)),
-            );
+        future: _pdfFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.done) {
+            if (!snapshot.hasError && snapshot.hasData) {
+              return ListTile(
+                leading: const ImageIcon(
+                    AssetImage('assets/icons/job_market/pdf.png'),
+                    size: 22,
+                    color: Colors.black),
+                title: Text(
+                  _loc.job_item_detail_show_more_details,
+                  style: const TextStyle(color: Colors.blue),
+                ),
+                onTap: () async {
+                  await Navigator.of(context).pushNamed(
+                      PdfFromDataScreen.routeName,
+                      arguments: PdfDataScreenArguments(
+                          pdf: snapshot.data, pdfUrl: _jobItemDetails.url));
+                },
+              );
+            } else {
+              return errorContent;
+            }
           } else {
-            return errorContent;
+            return const SizedBox();
           }
-        } else {
-          return const SizedBox();
-        }
-      },
-    );
+        },
+      );
 
   Widget _buildContent() => Padding(
-      padding: const EdgeInsets.all(8),
-      child: Card(
-        elevation: 8,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Expanded(
-                child: CustomScrollView(
-                  slivers: <Widget>[
-                    SliverList(
-                      delegate: SliverChildListDelegate(
-                        [
-                          ListTile(
-                            title: Text(
-                              _jobItemDetails.title.toUpperCase(),
-                              style: const TextStyle(fontSize: 17),
+        padding: const EdgeInsets.all(8),
+        child: Card(
+          elevation: 8,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(8)),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: CustomScrollView(
+                    slivers: <Widget>[
+                      SliverList(
+                        delegate: SliverChildListDelegate(
+                          [
+                            ListTile(
+                              title: Text(
+                                _jobItemDetails.title.toUpperCase(),
+                                style: const TextStyle(fontSize: 17),
+                              ),
+                              trailing: Container(
+                                  height: 85,
+                                  width: 85,
+                                  decoration: BoxDecoration(
+                                      image: DecorationImage(
+                                    image: NetworkImage(_jobItemDetails.logo),
+                                  ))),
                             ),
-                            trailing: Container(
-                                height: 85,
-                                width: 85,
-                                decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                  image: NetworkImage(_jobItemDetails.logo),
-                                ))),
-                          ),
-                          ListTile(
-                            leading: const ImageIcon(
-                                AssetImage(
-                                    'assets/icons/nav_menu/graduate_cap.png'),
-                                size: 22,
-                                color: Colors.black),
-                            title: Text(
-                              _jobItemDetails.faculties.join(', '),
-                              style: const TextStyle(color: Colors.black),
-                            ),
-                          ),
-                          ListTile(
-                            leading: const ImageIcon(
-                                AssetImage(
-                                    'assets/icons/job_market/hotel-with-three-floors.png'),
-                                size: 20,
-                                color: Colors.black),
-                            title: Text(
-                              _jobItemDetails.company,
-                              style: const TextStyle(color: Colors.black),
-                            ),
-                          ),
-                          ListTile(
-                            leading: const ImageIcon(
-                                AssetImage(
-                                    'assets/icons/job_market/map-placeholder.png'),
-                                size: 20,
-                                color: Colors.black),
-                            title: Text(
-                              _jobItemDetails.country,
-                              style: const TextStyle(color: Colors.black),
-                            ),
-                          ),
-                          ListTile(
-                            leading: const ImageIcon(
-                                AssetImage(
-                                    'assets/icons/job_market/round-account-button-with-user-inside.png'),
-                                size: 20,
-                                color: Colors.black),
-                            title: Text(
-                              '${_jobItemDetails.contactForename} ${_jobItemDetails.contactSurname}\n${_jobItemDetails.contactEmail}',
-                              style: const TextStyle(color: Colors.black),
-                            ),
-                          ),
-                          ListTile(
-                            leading: const ImageIcon(
-                                AssetImage(
-                                    'assets/icons/job_market/internet.png'),
-                                size: 20,
-                                color: Colors.black),
-                            title: Text(_loc.job_item_detail_job_board,
-                                style: const TextStyle(color: Colors.blue)),
-                            onTap: () => launchURL(_jobItemDetails.websiteUrl),
-                          ),
-                          _buildPdfButton(
-                            errorContent: ListTile(
+                            ListTile(
                               leading: const ImageIcon(
                                   AssetImage(
-                                      'assets/icons/job_market/rounded-info-button.png'),
-                                  size: 20,
+                                      'assets/icons/nav_menu/graduate_cap.png'),
+                                  size: 22,
                                   color: Colors.black),
                               title: Text(
-                                _jobItemDetails.text,
+                                _jobItemDetails.faculties.join(', '),
                                 style: const TextStyle(color: Colors.black),
                               ),
                             ),
-                          ),
-                        ],
+                            ListTile(
+                              leading: const ImageIcon(
+                                  AssetImage(
+                                      'assets/icons/job_market/hotel-with-three-floors.png'),
+                                  size: 20,
+                                  color: Colors.black),
+                              title: Text(
+                                _jobItemDetails.company,
+                                style: const TextStyle(color: Colors.black),
+                              ),
+                            ),
+                            ListTile(
+                              leading: const ImageIcon(
+                                  AssetImage(
+                                      'assets/icons/job_market/map-placeholder.png'),
+                                  size: 20,
+                                  color: Colors.black),
+                              title: Text(
+                                _jobItemDetails.country,
+                                style: const TextStyle(color: Colors.black),
+                              ),
+                            ),
+                            ListTile(
+                              leading: const ImageIcon(
+                                  AssetImage(
+                                      'assets/icons/job_market/round-account-button-with-user-inside.png'),
+                                  size: 20,
+                                  color: Colors.black),
+                              title: Text(
+                                '${_jobItemDetails.contactForename} ${_jobItemDetails.contactSurname}\n${_jobItemDetails.contactEmail}',
+                                style: const TextStyle(color: Colors.black),
+                              ),
+                            ),
+                            ListTile(
+                              leading: const ImageIcon(
+                                  AssetImage(
+                                      'assets/icons/job_market/internet.png'),
+                                  size: 20,
+                                  color: Colors.black),
+                              title: Text(_loc.job_item_detail_job_board,
+                                  style: const TextStyle(color: Colors.blue)),
+                              onTap: () async {
+                                await launchURL(_jobItemDetails.websiteUrl);
+                              },
+                            ),
+                            _buildPdfButton(
+                              errorContent: ListTile(
+                                leading: const ImageIcon(
+                                    AssetImage(
+                                        'assets/icons/job_market/rounded-info-button.png'),
+                                    size: 20,
+                                    color: Colors.black),
+                                title: Text(
+                                  _jobItemDetails.text,
+                                  style: const TextStyle(color: Colors.black),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
-              Align(
-                alignment: Alignment.bottomRight,
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 10, bottom: 4),
-                  child: Text(
-                    DateFormat('dd.MM.yyyy')
-                        .format(_jobItemDetails.creationDate),
-                    style: const TextStyle(color: Colors.black38),
+                    ],
                   ),
                 ),
-              )
-            ],
+                const SizedBox(height: 10),
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 10, bottom: 4),
+                    child: Text(
+                      DateFormat('dd.MM.yyyy')
+                          .format(_jobItemDetails.creationDate),
+                      style: const TextStyle(color: Colors.black38),
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
 
   @override
   Widget build(BuildContext context) {

@@ -98,7 +98,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
                   feeds.add(f);
                 }
               }
-              _updateAdditionalSelectedFeeds(feeds);
+              await _updateAdditionalSelectedFeeds(feeds);
 
               if (!mounted) return;
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());

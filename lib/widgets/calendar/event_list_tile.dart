@@ -49,8 +49,10 @@ class EventTile extends StatelessWidget {
 
     event.faculty = faculty;
     return InkWell(
-        onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
-            arguments: event),
+        onTap: () async {
+          await Navigator.pushNamed(context, EventDetailScreen.routeName,
+              arguments: event);
+        },
         child: Padding(
           padding: const EdgeInsets.only(right: 5),
           child: Container(

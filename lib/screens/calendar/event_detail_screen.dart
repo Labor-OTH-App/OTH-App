@@ -37,11 +37,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   List<String> notificationTitle = [];
   bool _isUpdate = false;
 
-  void _showNotificationDialog() {
-    if (_getNotification() != 'keine Benachrichtigung') {
+  Future<void> _showNotificationDialog() async {
+    final notification = _getNotification();
+    if (notification != 'keine Benachrichtigung') {
       _isUpdate = true;
     }
-    showDialog(
+    await showDialog(
         context: context,
         builder: (BuildContext ctx) => NotificationDialog(
             event: widget.event,
@@ -186,8 +187,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     widget.event.organizer.description = description;
   }
 
-  void _openOrganizerPopUp() {
-    showDialog(
+  Future<void> _openOrganizerPopUp() async {
+    await showDialog(
         context: context,
         builder: (context) => AlertDialog(
               title: Text(widget.event.organizer.name),
@@ -271,8 +272,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 ),
               ),
               IconButton(
-                onPressed: () {
-                  add2.Add2Calendar.addEvent2Cal(add2.Event(
+                onPressed: () async {
+                  await add2.Add2Calendar.addEvent2Cal(add2.Event(
                       title: widget.event.name,
                       description: _parseDescription(widget.event.description),
                       location: widget.event.location,
@@ -355,8 +356,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 Icons.edit,
                                 color: Colors.black,
                               ),
-                              onPressed: () {
-                                _showNotificationDialog();
+                              onPressed: () async {
+                                await _showNotificationDialog();
                               },
                             ),
                             _deleteNotificationButton()
@@ -431,7 +432,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   String _getNotification() {
-    _getNotificationNames();
+    Future(_getNotificationNames);
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
         final List<PendingNotificationRequest> r = activeNotifications
@@ -458,8 +459,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         Icons.delete,
         color: Colors.black,
       ),
-      onPressed: () {
-        _deleteNotification();
+      onPressed: () async {
+        await _deleteNotification();
       },
     );
     if (_getNotification() != 'keine Benachrichtigung') {
@@ -598,7 +599,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
             UILocalNotificationDateInterpretation.absoluteTime);
   }
 
-  void _setNotification() {
+  Future<void> _setNotification() async {
     final int earlier = int.parse(_earlier);
     Duration duration;
     switch (_radioValue) {
@@ -676,9 +677,9 @@ class _NotificationDialogState extends State<NotificationDialog> {
                                   _earlier.isEmpty;
                         });
                       },
-                      onSubmitted: (text) {
+                      onSubmitted: (text) async {
                         _earlier = text;
-                        if (!_isButtonDisabled) _setNotification();
+                        if (!_isButtonDisabled) await _setNotification();
                       },
                     ),
                   ),

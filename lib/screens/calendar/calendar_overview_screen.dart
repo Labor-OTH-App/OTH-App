@@ -44,8 +44,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   List<String> notificationTitle;
 
   @override
-  void initState() {
-    _getNotificationNames();
+  Future<void> initState() async {
+    await _getNotificationNames();
     _refreshCompleter = Completer<void>();
     super.initState();
     final DateTime now = DateTime.now();
@@ -54,7 +54,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     notificationTitle = [];
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<CalendarBloc>(context).add(UpdateCalendar());
     return _refreshCompleter.future;
   }
@@ -85,12 +85,12 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     await showSearch(context: context, delegate: CalendarSearchDelegate());
   }
 
-  void _showFilterDialog() {
+  Future<void> _showFilterDialog() async {
     showDialog(
         context: context,
         builder: (BuildContext ctx) => EventCategoryDialog(
-            selectedDate: _selectedDate,
-          ));
+              selectedDate: _selectedDate,
+            ));
   }
 
   void _scrollToOffset([double offset]) {
@@ -218,23 +218,25 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildAppBar() => AppBar(
-      title: Text(_loc.calendar_overview_title),
-      centerTitle: true,
-      actions: <Widget>[
-        IconButton(
-          icon: const Icon(Icons.search),
-          tooltip: _loc.calendar_overview_tooltip_search,
-          onPressed: _openSearchScreen,
-        ),
-        IconButton(
-          icon: const Icon(Icons.filter_list),
-          tooltip: _loc.calendar_overview_tooltip_filter_list,
-          onPressed: () {
-            _showFilterDialog();
-          },
-        )
-      ],
-    );
+        title: Text(_loc.calendar_overview_title),
+        centerTitle: true,
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.search),
+            tooltip: _loc.calendar_overview_tooltip_search,
+            onPressed: () async {
+              await _openSearchScreen();
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.filter_list),
+            tooltip: _loc.calendar_overview_tooltip_filter_list,
+            onPressed: () async {
+              await _showFilterDialog();
+            },
+          )
+        ],
+      );
 
   Widget _buildCardWithEventTiles(List<Event> eventsOfDay) {
     final List<EventTile> eventTiles = [];
@@ -279,76 +281,78 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Widget _buildCardWithNameOfDay(int day) => Padding(
-      padding: const EdgeInsets.only(top: 5.5, left: 7),
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width,
-        height: 42,
-        child: Card(
-          elevation: 5,
-          color: Theme.of(context).primaryColor,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 42, vertical: 7),
-            child: Text(
-              getLocalizedWeekdayByIndex(
-                context,
-                DateTime(_selectedDate.year, _selectedDate.month, day).weekday -
-                    1,
+        padding: const EdgeInsets.only(top: 5.5, left: 7),
+        child: SizedBox(
+          width: MediaQuery.of(context).size.width,
+          height: 42,
+          child: Card(
+            elevation: 5,
+            color: Theme.of(context).primaryColor,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 42, vertical: 7),
+              child: Text(
+                getLocalizedWeekdayByIndex(
+                  context,
+                  DateTime(_selectedDate.year, _selectedDate.month, day)
+                          .weekday -
+                      1,
+                ),
+                style: const TextStyle(
+                    fontSize: 16, letterSpacing: 1.2, color: Colors.white),
               ),
-              style: const TextStyle(
-                  fontSize: 16, letterSpacing: 1.2, color: Colors.white),
             ),
           ),
         ),
-      ),
-    );
+      );
 
   Widget _buildCircleWithDayNumber(int day) => SizedBox(
-      height: 50,
-      width: 50,
-      child: Card(
-        elevation: 5,
-        color: _calendarDayColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
-        child: Align(
-            alignment: Alignment.center,
-            child: Text(
-              day.toString(),
-              semanticsLabel:
-                  '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
-              style: const TextStyle(fontSize: 18),
-            )),
-      ),
-    );
+        height: 50,
+        width: 50,
+        child: Card(
+          elevation: 5,
+          color: _calendarDayColor,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+          child: Align(
+              alignment: Alignment.center,
+              child: Text(
+                day.toString(),
+                semanticsLabel:
+                    '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
+                style: const TextStyle(fontSize: 18),
+              )),
+        ),
+      );
 
   Widget _buildSingleEventBlock(int day, List<Event> eventsOfDay) => Stack(
-      children: <Widget>[
-        // Card with events of day
-        _buildCardWithEventTiles(eventsOfDay),
-        // Divider inform of the day name
-        _buildCardWithNameOfDay(day),
-        // Divider inform of the day
-        _buildCircleWithDayNumber(day)
-      ],
-    );
+        children: <Widget>[
+          // Card with events of day
+          _buildCardWithEventTiles(eventsOfDay),
+          // Divider inform of the day name
+          _buildCardWithNameOfDay(day),
+          // Divider inform of the day
+          _buildCircleWithDayNumber(day)
+        ],
+      );
 
   Widget _buildCalendarLoadingState() => Expanded(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          LoadingIndicator(context).get(),
-          const SizedBox(
-            height: 10,
-          ),
-          Text(
-            _loc.calendar_overview_loading_events,
-            style: const TextStyle(fontSize: 18),
-          ),
-        ],
-      ),
-    );
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            LoadingIndicator(context).get(),
+            const SizedBox(
+              height: 10,
+            ),
+            Text(
+              _loc.calendar_overview_loading_events,
+              style: const TextStyle(fontSize: 18),
+            ),
+          ],
+        ),
+      );
 
   Widget _buildCalendarLoadedState() {
     _setInitialScrollingOffset();
@@ -360,38 +364,38 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
             controller: _scrollController,
             itemCount: entries.length,
             itemBuilder: (ctx, index) => _buildSingleEventBlock(
-                  entries[index].key, entries[index].value)),
+                entries[index].key, entries[index].value)),
       ),
     );
   }
 
   Widget _buildDefaultErrorState() => RefreshIndicator(
-      onRefresh: _refresh,
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-            child: Center(
-              child: Text(
-                _loc.calendar_overview_loading_error,
-                textAlign: TextAlign.center,
+        onRefresh: _refresh,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+              child: Center(
+                child: Text(
+                  _loc.calendar_overview_loading_error,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
-          ),
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: Color(int.parse('0xffcfd1d1')),
-            child: IconButton(
-              icon: const Icon(Icons.refresh_outlined,
-                  size: 30, color: Colors.black),
-              tooltip: _loc.calendar_overview_loading_error_tooltip_refresh,
-              onPressed: _refresh,
-            ),
-          )
-        ]),
-      ),
-    );
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse('0xffcfd1d1')),
+              child: IconButton(
+                icon: const Icon(Icons.refresh_outlined,
+                    size: 30, color: Colors.black),
+                tooltip: _loc.calendar_overview_loading_error_tooltip_refresh,
+                onPressed: _refresh,
+              ),
+            )
+          ]),
+        ),
+      );
 
   Widget buildUiOnState(BuildContext context, CalendarState state) {
     if (state is CalendarLoading) {

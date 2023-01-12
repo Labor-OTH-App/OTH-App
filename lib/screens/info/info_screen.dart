@@ -57,32 +57,31 @@ class InfoScreen extends StatelessWidget {
               const SizedBox(
                 height: 10,
               ),
-              _buildInfosEntry(
-                  loc.info_btn_imprint,
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(CopyrightScreen.routeName)),
+              _buildInfosEntry(loc.info_btn_imprint, textColor, boxColor,
+                  () async {
+                await Navigator.of(context)
+                    .pushNamed(CopyrightScreen.routeName);
+              }),
+              const SizedBox(
+                height: 10,
+              ),
+              _buildInfosEntry(loc.info_btn_privacy_policy, textColor, boxColor,
+                  () async {
+                await Navigator.of(context)
+                    .pushNamed(DsgvoStatementScreen.routeName);
+              }),
               const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
-                  loc.info_btn_privacy_policy,
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(DsgvoStatementScreen.routeName)),
-              const SizedBox(
-                height: 10,
-              ),
-              _buildInfosEntry(
-                  loc.info_btn_acknowledgements,
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(AcknowledgementsScreen.routeName)),
+                  loc.info_btn_acknowledgements, textColor, boxColor, () async {
+                await Navigator.of(context)
+                    .pushNamed(AcknowledgementsScreen.routeName);
+              }),
               _buildInfosEntry(loc.info_btn_help, textColor, boxColor,
-                  () => Navigator.of(context).pushNamed(HelpScreen.routeName)),
+                  () async {
+                await Navigator.of(context).pushNamed(HelpScreen.routeName);
+              }),
               const Divider(
                   color: Colors.black54,
                   thickness: 4,
@@ -94,14 +93,12 @@ class InfoScreen extends StatelessWidget {
                 boxColor,
                 showRatingDialogOrRedirect,
               ),
-              _buildInfosEntry(
-                  loc.info_btn_feedback,
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(FeedbackScreen.routeName)),
+              _buildInfosEntry(loc.info_btn_feedback, textColor, boxColor,
+                  () async {
+                await Navigator.of(context).pushNamed(FeedbackScreen.routeName);
+              }),
               FutureBuilder(
-                future: getVersionNumber(),
+                future: Future(getVersionNumber),
                 builder:
                     (BuildContext context, AsyncSnapshot<String> snapshot) =>
                         Expanded(

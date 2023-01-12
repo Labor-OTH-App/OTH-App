@@ -56,8 +56,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             //height: 370,
             height: 440,
             child: Padding(
-                padding:
-                    const EdgeInsets.only(top: 10, left: 8, right: 8),
+                padding: const EdgeInsets.only(top: 10, left: 8, right: 8),
                 child: Card(
                     elevation: 4,
                     color: const Color.fromRGBO(196, 196, 196, 1),
@@ -147,8 +146,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           )),
         ),
         Padding(
-          padding:
-              const EdgeInsets.only(left: 8, right: 8, top: 8, bottom: 8),
+          padding: const EdgeInsets.only(left: 8, right: 8, top: 8, bottom: 8),
           child: Text(
               //_selectedCat.toString(),
               giveTextback(_selectedCat),
@@ -242,16 +240,21 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Widget _buildSelectedImageButton(
           {@required ImageProvider img, @required int iImg}) =>
       GestureDetector(
-        onLongPress: () => [_showImageDeleteDialog(context, iImg)],
-        onTap: () => [_showImage(context, img, iImg)],
+        onLongPress: () async {
+          await _showImageDeleteDialog(context, iImg);
+        },
+        onTap: () async {
+          await _showImage(context, img, iImg);
+        },
         child: SizedBox(
             width: 48,
             height: 48,
             child: CircleAvatar(radius: 48, backgroundImage: img)),
       );
 
-  void _showImage(BuildContext context, ImageProvider imageProvider, int iImg) {
-    showDialog<bool>(
+  Future<void> _showImage(
+      BuildContext context, ImageProvider imageProvider, int iImg) async {
+    await showDialog<bool>(
         context: context,
         builder: (BuildContext context) {
           if (selectedImages.length <= iImg) {
@@ -309,7 +312,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
-      final XFile img = await ImagePicker().pickImage(source: ImageSource.gallery);
+      final XFile img =
+          await ImagePicker().pickImage(source: ImageSource.gallery);
       if (img != null) {
         selectedImages.add(await img.readAsBytes());
         setState(() {});
@@ -319,8 +323,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     }
   }
 
-  void _showImageMaximumDialog(BuildContext context) {
-    showDialog<bool>(
+  Future<void> _showImageMaximumDialog(BuildContext context) async {
+    await showDialog<bool>(
         context: context,
         builder: (BuildContext context) => AlertDialog(
               title: Text(_loc.feedback_dialog_show_image_maximum_title),
@@ -339,8 +343,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             ));
   }
 
-  void _showImageDeleteDialog(BuildContext context, int iImg) {
-    showDialog<bool>(
+  Future<void> _showImageDeleteDialog(BuildContext context, int iImg) async {
+    await showDialog<bool>(
         context: context,
         builder: (BuildContext context) {
           if (selectedImages.length <= iImg) {
@@ -390,8 +394,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         });
   }
 
-  void _showSendingResponseDialog(BuildContext context, String text) {
-    showDialog<bool>(
+  Future<void> _showSendingResponseDialog(
+      BuildContext context, String text) async {
+    await showDialog<bool>(
         context: context,
         builder: (BuildContext context) => AlertDialog(
               title: Text(text),
@@ -445,7 +450,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       }
 
       if (selectedImages.isNotEmpty) {
-        final imgArray = List.filled(selectedImages.length, '', growable: false);
+        final imgArray =
+            List.filled(selectedImages.length, '', growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
           imgArray[iImg] =
               'data:image/png;base64,${base64Encode(selectedImages.elementAt(iImg))}';
