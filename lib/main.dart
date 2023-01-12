@@ -308,8 +308,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   StreamSubscription<ReceivedNotification> _didReceiveListener;
 
   @override
-  Future<void> initState() async {
-    await initBlocs(context);
+  void initState() {
+    Future(() async => initBlocs(context));
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _didReceiveListener = didReceiveLocalNotificationSubject.stream
@@ -376,10 +376,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   @override
-  Future<void> dispose() async {
+  void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    await _selectListener.cancel();
-    await _didReceiveListener.cancel();
+    Future(() async {
+      await _selectListener.cancel();
+      await _didReceiveListener.cancel();
+    });
     super.dispose();
   }
 

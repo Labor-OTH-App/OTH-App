@@ -54,9 +54,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   @override
-  Future<void> initState() async {
+  void initState() {
     _refreshCompleter = Completer<void>();
-    await _saveLastVisitedDate();
+    Future(_saveLastVisitedDate);
     super.initState();
   }
 

@@ -36,15 +36,17 @@ class _CalendarState extends State<Calendar> {
   List<DateTime> notificationDate;
 
   @override
-  Future<void> initState() async {
+  void initState() {
     notificationDate = [];
-    await _getNotificationDates();
+    Future(_getNotificationDates);
     super.initState();
     _calendarController = CalendarController();
     final DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
-    await _startCalendarDemo();
-    await _loadCalendarVisibleState();
+    Future(() async {
+      await _startCalendarDemo();
+      await _loadCalendarVisibleState();
+    });
   }
 
   @override

@@ -29,9 +29,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   }
 
   @override
-  Future<void> initState() async {
+  void initState() {
     super.initState();
-    await _retrieveCalendars();
+    Future(_retrieveCalendars);
   }
 
   @override

@@ -44,8 +44,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   List<String> notificationTitle;
 
   @override
-  Future<void> initState() async {
-    await _getNotificationNames();
+  void initState() {
+    Future(_getNotificationNames);
     _refreshCompleter = Completer<void>();
     super.initState();
     final DateTime now = DateTime.now();

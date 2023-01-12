@@ -37,13 +37,13 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Completer<void> _refreshCompleter;
 
   @override
-  Future<void> initState() async {
+  void initState() {
     super.initState();
-    await _saveLastVisitedDate();
+    Future(_saveLastVisitedDate);
     _refreshCompleter = Completer<void>();
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
     return _refreshCompleter.future;
   }

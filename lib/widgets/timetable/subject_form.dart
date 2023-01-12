@@ -70,11 +70,13 @@ class _SubjectFormState extends State<SubjectForm> {
   final FocusNode _informationFocus = FocusNode();
 
   @override
-  Future<void> initState() async {
+  void initState() {
     super.initState();
 
-    await _setUsedAndShownColors();
-    await _loadProfessors();
+    Future(() async {
+      await _setUsedAndShownColors();
+      await _loadProfessors();
+    });
 
     _subject = widget.subject;
     if (_subject.color != null) {
@@ -91,7 +93,7 @@ class _SubjectFormState extends State<SubjectForm> {
     FocusScope.of(context).requestFocus(nextFocus);
   }
 
-  Future _setUsedAndShownColors() async {
+  Future<void> _setUsedAndShownColors() async {
     final List<Subject> subjects = await TimetableStore.instance.getAll();
     for (final Subject s in subjects) {
       _usedColors.add(s.color);
@@ -103,7 +105,7 @@ class _SubjectFormState extends State<SubjectForm> {
     setState(() {});
   }
 
-  Future _loadProfessors() async {
+  Future<void> _loadProfessors() async {
     final List<Faculty> faculties = await FacultyStore.instance.getAll();
     for (final Faculty faculty in faculties) {
       if (faculty.professors != null && faculty.professors.isNotEmpty) {
