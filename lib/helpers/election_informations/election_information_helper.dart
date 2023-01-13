@@ -7,10 +7,11 @@ import 'package:http/http.dart' as http;
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/election/election_info.dart';
+import 'package:oth_app/screens/election/election_informations_screen.dart';
 
 ElectionInfo electionInfo;
 
-Future<String> getTextFor(String electionUnit) async {
+Future<String> getTextFor(ElectionType electionUnit) async {
   try {
     const apiUrl = APIConfig.prodApiUrl + APIConfig.apiVersionPath;
     final response = await http.Client().get(
@@ -27,18 +28,18 @@ Future<String> getTextFor(String electionUnit) async {
     }
 
     switch (electionUnit) {
-      case 'Senat':
+      case ElectionType.senate:
         return electionInfo.whatToVoteSenat;
-      case 'Konvent':
+      case ElectionType.convention:
         return electionInfo.whatToVoteKonvent;
-      case 'Fakultätsrat':
+      case ElectionType.faculty_council:
         return electionInfo.whatToVoteFaculty;
       default:
         throw Exception('Unknown electionUnit: $electionUnit');
     }
-  } on Exception catch (error, stacktrace) {
+  } catch (error, stacktrace) {
     AppLogger.e(
-        'Error while getting text for election unit.', error, stacktrace);
+        "Error while getting text for election unit.", error, stacktrace);
     return Future.error(error);
   }
 }

@@ -175,8 +175,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   DateTime _calculateTimeSlotStart(int weekday, int timeSlot) {
-    final int timeSlotStartHour = int.parse(startTimes[timeSlot].split(':').first);
-    final int timeSlotStartMinute = int.parse(startTimes[timeSlot].split(':').last);
+    final int timeSlotStartHour =
+        int.parse(startTimes[timeSlot].split(':').first);
+    final int timeSlotStartMinute =
+        int.parse(startTimes[timeSlot].split(':').last);
     return changeDaysSecure(_startDateOfWeek, weekday)
         .add(Duration(hours: timeSlotStartHour))
         .add(Duration(minutes: timeSlotStartMinute));
@@ -311,7 +313,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
     final DateTime occurrenceEnd = timetableOccurrence.endTime;
     final DateTime lectureStartTime = DateTime(occurrenceStart.year,
         occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
-    final DateTime lectureEndTime = lectureStartTime.add(defaultLectureDuration);
+    final DateTime lectureEndTime =
+        lectureStartTime.add(defaultLectureDuration);
 
     List<double> heights;
     if (occurrenceStart.isAfter(lectureStartTime) &&
@@ -436,7 +439,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.menu, size: 28),
+            icon: const Icon(Icons.school, size: 28),
             tooltip: _loc.timetable_app_bar_subject_overview,
             onPressed: () {
               _openSubjectOverviewScreen();
@@ -635,7 +638,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
         final DateTime holidayEnd = holiday.end
             .add(const Duration(days: 1))
             .subtract(const Duration(seconds: 1));
-        final DateTime weekdayDate = changeDaysSecure(_startDateOfWeek, weekday);
+        final DateTime weekdayDate =
+            changeDaysSecure(_startDateOfWeek, weekday);
         if (weekdayDate.compareTo(holiday.start) >= 0 &&
             weekdayDate.compareTo(holidayEnd) <= 0) {
           holidayOverlays.add(Padding(
