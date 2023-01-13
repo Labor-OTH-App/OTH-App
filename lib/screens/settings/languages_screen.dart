@@ -13,18 +13,35 @@ class LanguagesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(loc.languages_title.toUpperCase())),
       body: Material(
-        child: Padding(
-          padding: const EdgeInsets.all(18.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text('${loc.languages_select}: '),
-              const SizedBox(width: 15),
-              const LanguagesSwitcher()
-            ],
+          child: Padding(
+              padding: const EdgeInsets.all(18.0),
+              child: SizedBox(
+                  width: double.infinity,
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(loc.languages_select),
+                        Divider(
+                          height: 15,
+                          thickness: 3,
+                          color: Theme.of(context).dividerColor,
+                        ),
+                        // const LanguagesSwitcher()
+                        const Expanded(
+                          child: LanguagesSwitcher(),
+                        )
+                      ])))
+          // child: Expanded(
+          //     child: Column(
+          //   mainAxisAlignment: MainAxisAlignment.start,
+          //   crossAxisAlignment: CrossAxisAlignment.center,
+          //   children: [
+          //     Expanded(child: Text('${loc.languages_select}: ')),
+          //     const SizedBox(width: 15),
+          //     const LanguagesSwitcher()
+          //   ],
+          // )),
           ),
-        ),
-      ),
     );
   }
 }
