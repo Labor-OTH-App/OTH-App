@@ -34,7 +34,7 @@ class CalendarService {
 
       // save new delta token
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('deltaToken', newDeltaToken);
+      prefs.setString('deltaToken', newDeltaToken);
 
       final List<Event> parsedEvents = [];
 

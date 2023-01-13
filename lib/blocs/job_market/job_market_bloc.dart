@@ -59,9 +59,9 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
 
         _loadedJobItems = _markFavoriteJobs(jobItems, _favouriteJobItems);
       } else if (event is UpdateFavouriteStatus) {
-        await _updateFavouritesList(event.jobItem);
+        _updateFavouritesList(event.jobItem);
       } else if (event is DeleteFavourites) {
-        await _deleteFavouritesList();
+        _deleteFavouritesList();
       }
       final DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
       final int newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
@@ -75,7 +75,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   Future<List<JobItem>> _loadFavoriteJobItems() async =>
       await _jobMarketFavoriteJobsStore.getAll();
 
-  Future<void> _updateFavouritesList(JobItem jobItem) async {
+  void _updateFavouritesList(JobItem jobItem) {
     final favouritesIndex =
         _favouriteJobItems.indexWhere((cJobItem) => cJobItem.id == jobItem.id);
     final normalIndex =
@@ -92,10 +92,10 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       _favouriteJobItems.add(jobItem);
     }
 
-    await _jobMarketFavoriteJobsStore.update(_favouriteJobItems);
+    _jobMarketFavoriteJobsStore.update(_favouriteJobItems);
   }
 
-  Future<void> _deleteFavouritesList() async {
+  void _deleteFavouritesList() {
     // Set isFavourite = false for each favourite that is still part of the loadedJobItems
     for (final favourite in _favouriteJobItems) {
       final jobItemIndex =
@@ -107,7 +107,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     }
 
     _favouriteJobItems = [];
-    await _jobMarketFavoriteJobsStore.deleteAll();
+    _jobMarketFavoriteJobsStore.deleteAll();
   }
 
   List<JobItem> _markFavoriteJobs(

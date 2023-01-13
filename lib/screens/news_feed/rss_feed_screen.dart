@@ -39,11 +39,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   @override
   void initState() {
     super.initState();
-    Future(_saveLastVisitedDate);
+    _saveLastVisitedDate();
     _refreshCompleter = Completer<void>();
   }
 
-  Future<void> _refresh() async {
+  Future _refresh() async {
     BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
     return _refreshCompleter.future;
   }
@@ -69,8 +69,8 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
           IconButton(
             icon: const Icon(Icons.filter_list),
             tooltip: _loc.rss_feed_tooltip_filter,
-            onPressed: () async {
-              await showDialog(
+            onPressed: () {
+              showDialog(
                   context: context,
                   builder: (BuildContext ctx) => const FacultyFilterDialog());
             },
@@ -79,10 +79,10 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       );
 
   Widget _feedItemsListView() => BlocConsumer(
-        bloc: BlocProvider.of<NewsFeedBloc>(context),
-        builder: buildUiOnState,
-        listener: buildUiOnState,
-      );
+      bloc: BlocProvider.of<NewsFeedBloc>(context),
+      builder: buildUiOnState,
+      listener: buildUiOnState,
+    );
 
   Widget buildUiOnState(BuildContext context, NewsFeedState state) {
     if (state is NewsFeedUninitialized) {
@@ -104,46 +104,46 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   }
 
   Widget _getLoadingContent() => Center(
-        child: LoadingIndicator(context).get(),
-      );
+      child: LoadingIndicator(context).get(),
+    );
 
   Widget _getErrorContent() => RefreshIndicator(
-        onRefresh: _refresh,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-              child: Center(
-                child: Text(
-                  _loc.rss_feed_loading_error,
-                  textAlign: TextAlign.center,
-                ),
+      onRefresh: _refresh,
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+            child: Center(
+              child: Text(
+                _loc.rss_feed_loading_error,
+                textAlign: TextAlign.center,
               ),
             ),
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: Color(int.parse('0xffcfd1d1')),
-              child: IconButton(
-                icon: const Icon(Icons.refresh_outlined,
-                    size: 30, color: Colors.black),
-                tooltip: _loc.rss_feed_tooltip_refresh,
-                onPressed: _refresh,
-              ),
-            )
-          ]),
-        ),
-      );
+          ),
+          CircleAvatar(
+            radius: 28,
+            backgroundColor: Color(int.parse('0xffcfd1d1')),
+            child: IconButton(
+              icon: const Icon(Icons.refresh_outlined,
+                  size: 30, color: Colors.black),
+              tooltip: _loc.rss_feed_tooltip_refresh,
+              onPressed: _refresh,
+            ),
+          )
+        ]),
+      ),
+    );
 
   Widget _getLoadedContent(List<FeedItem> feedItems) => ListView.builder(
-        itemCount: feedItems.length,
-        itemBuilder: (BuildContext context, int index) =>
-            FeedItemWidget(feedItem: feedItems[index]),
-      );
+      itemCount: feedItems.length,
+      itemBuilder: (BuildContext context, int index) =>
+          FeedItemWidget(feedItem: feedItems[index]),
+    );
 
   static Future<void> _saveLastVisitedDate() async {
     final int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('last_visited_news_feed', timestamp);
+    prefs.setInt('last_visited_news_feed', timestamp);
   }
 }

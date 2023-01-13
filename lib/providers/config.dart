@@ -35,7 +35,7 @@ class Config extends ChangeNotifier {
     final configData = json.encode({
       'selectedFaculty': newFaculty,
     });
-    await prefs.setString('configData', configData);
+    prefs.setString('configData', configData);
     _selectedFaculty = newFaculty;
 
     // Updating selectedInFeed of selected Faculty

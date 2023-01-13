@@ -33,7 +33,7 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
         yield CanteenPlanLoaded(food);
       } else if (event is UpdateSelectedCanteen) {
         _selectedCanteen = event.canteen;
-        await _canteenRepository.storeSelectedCanteen(_selectedCanteen);
+        _canteenRepository.storeSelectedCanteen(_selectedCanteen);
 
         final List<Food> food =
             await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);

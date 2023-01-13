@@ -56,7 +56,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   @override
   void initState() {
     _refreshCompleter = Completer<void>();
-    Future(_saveLastVisitedDate);
+    _saveLastVisitedDate();
     super.initState();
   }
 
@@ -139,10 +139,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _jobItemsListView() => BlocConsumer(
-        bloc: BlocProvider.of<JobMarketBloc>(context),
-        listener: buildUiOnState,
-        builder: buildUiOnState,
-      );
+      bloc: BlocProvider.of<JobMarketBloc>(context),
+      listener: buildUiOnState,
+      builder: buildUiOnState,
+    );
 
   Widget _appBarView() => AppBar(
         title: Text(_loc.job_market_title.toUpperCase()),
@@ -150,62 +150,60 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.bookmark),
-            onPressed: () async {
-              await Navigator.pushNamed(
-                  context, JobMarketFavoritesScreen.routeName);
-            },
+            onPressed: () => Navigator.pushNamed(
+                context, JobMarketFavoritesScreen.routeName),
           )
         ],
       );
 
   Widget _getLoadingContent() => Center(
-        child: LoadingIndicator(context).get(),
-      );
+      child: LoadingIndicator(context).get(),
+    );
 
   Widget _getErrorContent() => SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-            child: Center(
-              child: Text(_loc.job_market_loading_error,
-                  textAlign: TextAlign.center),
-            ),
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+          child: Center(
+            child: Text(_loc.job_market_loading_error,
+                textAlign: TextAlign.center),
           ),
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: Color(int.parse('0xffcfd1d1')),
-            child: IconButton(
-              icon: const Icon(Icons.refresh_outlined,
-                  size: 30, color: Colors.black),
-              tooltip: _loc.job_market_tooltip_refresh,
-              onPressed: _refresh,
-            ),
-          )
-        ]),
-      );
+        ),
+        CircleAvatar(
+          radius: 28,
+          backgroundColor: Color(int.parse('0xffcfd1d1')),
+          child: IconButton(
+            icon: const Icon(Icons.refresh_outlined,
+                size: 30, color: Colors.black),
+            tooltip: _loc.job_market_tooltip_refresh,
+            onPressed: _refresh,
+          ),
+        )
+      ]),
+    );
 
   Widget _getNoContent() => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          _loc.job_market_filter_no_results,
-          textAlign: TextAlign.center,
-        ),
-      );
+      padding: const EdgeInsets.all(16),
+      child: Text(
+        _loc.job_market_filter_no_results,
+        textAlign: TextAlign.center,
+      ),
+    );
 
   Widget _getLoadedContent(List<JobItem> jobItems) => ListView.builder(
-        shrinkWrap: true,
-        itemCount: jobItems.length,
-        itemBuilder: (BuildContext context, int index) => JobItemWidget(
-            jobItem: jobItems[index],
-            isFavorite: jobItems[index].isFavorite,
-            showDeleteDialog: false),
-      );
+      shrinkWrap: true,
+      itemCount: jobItems.length,
+      itemBuilder: (BuildContext context, int index) => JobItemWidget(
+          jobItem: jobItems[index],
+          isFavorite: jobItems[index].isFavorite,
+          showDeleteDialog: false),
+    );
 
   Widget _jobMarketSearchWidget() => BlocBuilder(
-        bloc: BlocProvider.of<MetaDataBloc>(context),
-        builder: buildFilterOnState,
-      );
+      bloc: BlocProvider.of<MetaDataBloc>(context),
+      builder: buildFilterOnState,
+    );
 
   Widget buildFilterOnState(BuildContext context, MetaDataState state) {
     if (state is MetaDataUninitialized) {
@@ -224,13 +222,12 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _buildSearchWidget(
-          JobFilterOptions filterOptions, JobFilter selectedFilter) =>
-      JobMarketSearchWidget(
-          filterOptions: filterOptions, selectedFilter: selectedFilter);
+      JobFilterOptions filterOptions, JobFilter selectedFilter) => JobMarketSearchWidget(
+        filterOptions: filterOptions, selectedFilter: selectedFilter);
 
   static Future<void> _saveLastVisitedDate() async {
     final int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('last_visited_job_market', timestamp);
+    prefs.setInt('last_visited_job_market', timestamp);
   }
 }

@@ -28,7 +28,7 @@ class CanteenService {
           '_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_';
       final semiStructuredData = await _baseService.postUrlEncoded(
           APIConfig.openMensaMealPlansApi, postData);
-      await sortFoodInfo(semiStructuredData, foodItems);
+      sortFoodInfo(semiStructuredData, foodItems);
 
       return foodItems;
     } on DioError catch (error, stacktrace) {

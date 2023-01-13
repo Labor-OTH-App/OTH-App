@@ -34,7 +34,7 @@ class BusConnectionPlanBloc
             .fetchBusLinePlan(_selectedBusStartLocation);
       } else if (event is UpdateSelectedBusStartLocation) {
         _selectedBusStartLocation = event.busStartLocation;
-        await _busConnectionRepository
+        _busConnectionRepository
             .storeSelectedBusStartLocation(_selectedBusStartLocation);
         _busLine = await _busConnectionRepository
             .fetchBusLinePlan(_selectedBusStartLocation);

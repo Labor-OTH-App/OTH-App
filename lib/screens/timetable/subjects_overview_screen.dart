@@ -20,8 +20,8 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   AppLocalizations _loc;
   List<Subject> _subjects;
 
-  Future<void> _addSubject() async {
-    await Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
+  void _addSubject() {
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
   }
 
   @override
@@ -38,46 +38,46 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   }
 
   Widget _buildAppBar() => AppBar(
-        title: Text(_loc.timetable_subjects_overview_title.toUpperCase()),
-        centerTitle: true,
-        actions: <Widget>[
-          _getFAB(),
-        ],
-      );
+      title: Text(_loc.timetable_subjects_overview_title.toUpperCase()),
+      centerTitle: true,
+      actions: <Widget>[
+        _getFAB(),
+      ],
+    );
 
   Widget _buildSubjects() => Padding(
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-        child: BlocBuilder<TimetableBloc, TimetableState>(
-            bloc: BlocProvider.of<TimetableBloc>(context),
-            builder: (BuildContext context, TimetableState state) {
-              if (state is TimetableLoading) {
-                return _buildTimetableLoadingState();
-              } else if (state is TimetableLoaded) {
-                _subjects = state.subjects;
-                return _buildTimetableLoadedState();
-              }
-              return _buildDefaultErrorState();
-            }),
-      );
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+      child: BlocBuilder<TimetableBloc, TimetableState>(
+          bloc: BlocProvider.of<TimetableBloc>(context),
+          builder: (BuildContext context, TimetableState state) {
+            if (state is TimetableLoading) {
+              return _buildTimetableLoadingState();
+            } else if (state is TimetableLoaded) {
+              _subjects = state.subjects;
+              return _buildTimetableLoadedState();
+            }
+            return _buildDefaultErrorState();
+          }),
+    );
 
   Widget _buildTimetableLoadingState() => Container();
 
   Widget _buildTimetableLoadedState() => ListView.builder(
-      itemCount: _subjects.length,
-      itemBuilder: (context, index) => SubjectTile(subject: _subjects[index]));
+        itemCount: _subjects.length,
+        itemBuilder: (context, index) => SubjectTile(subject: _subjects[index]));
 
   Widget _buildDefaultErrorState() => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(_loc.timetable_subjects_overview_error),
-      );
+      padding: const EdgeInsets.all(16),
+      child: Text(_loc.timetable_subjects_overview_error),
+    );
 
   Widget _getFAB() => FloatingActionButton(
-        onPressed: _addSubject,
-        tooltip: _loc.timetable_subjects_overview_add_subject,
-        backgroundColor: Theme.of(context).primaryColor,
-        child: const Icon(
-          Icons.add,
-          color: Colors.white,
-        ),
-      );
+      onPressed: _addSubject,
+      tooltip: _loc.timetable_subjects_overview_add_subject,
+      backgroundColor: Theme.of(context).primaryColor,
+      child: const Icon(
+        Icons.add,
+        color: Colors.white,
+      ),
+    );
 }

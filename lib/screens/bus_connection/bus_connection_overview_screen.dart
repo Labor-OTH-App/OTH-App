@@ -275,9 +275,7 @@ class _BusConnectionOverviewScreenState
               dense: true,
               trailing: IconButton(
                 icon: const Icon(Icons.info_outline),
-                onPressed: () async {
-                  await _buildPopupDialog(context, busLine);
-                },
+                onPressed: () => _buildPopupDialog(context, busLine),
                 alignment: Alignment.centerRight,
                 padding: const EdgeInsets.only(right: 0),
               ),

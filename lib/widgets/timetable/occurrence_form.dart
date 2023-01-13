@@ -169,8 +169,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   BoxDecoration _getBoxDecoration() => const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
+        color: Colors.white,
+        borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
 
   bool _newOccurrence() => _occurrence.room == null;
 
@@ -290,8 +290,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       final result = await showDialog(
           context: context,
           builder: (BuildContext ctx) => DaySelectionDialog(
-                selectedWeekday: selectedWeekday,
-              ));
+              selectedWeekday: selectedWeekday,
+            ));
 
       if (!mounted) return;
       if (result != null) {
@@ -300,8 +300,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     });
   }
 
-  Future<void> _openDateSelection() async {
-    await DatePicker.showDatePicker(context,
+  void _openDateSelection() {
+    DatePicker.showDatePicker(context,
         currentTime: DateTime.now(),
         minTime: DateTime.now(), onConfirm: (date) {
       _occurrence.startTime = date;
@@ -311,17 +311,16 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     }, showTitleActions: true, locale: LocaleType.de);
   }
 
-  Future<void> _openTimeSelectionDialog(
-      String selectedTime, bool startTime) async {
+  Future<void> _openTimeSelectionDialog(String selectedTime, bool startTime) async {
     FocusScope.of(context).requestFocus(FocusNode());
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
       final result = await showDialog(
           context: context,
           builder: (BuildContext ctx) => TimeSelectionDialog(
-                selectedTime: selectedTime,
-                startTime: startTime,
-              ));
+              selectedTime: selectedTime,
+              startTime: startTime,
+            ));
       if (result != null) {
         if (startTime) {
           _startTime = result;
@@ -352,8 +351,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       final result = await showDialog(
         context: context,
         builder: (BuildContext ctx) => RepetitionSelectionDialog(
-          selectedRepetition: selectedRepetition,
-        ),
+            selectedRepetition: selectedRepetition,
+          ),
       );
 
       if (!mounted) return;
@@ -374,8 +373,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           // prevents substring on empty string
           if (_dayController.value.text.length >= 2) {
             // get day abbreviation e. g. Mo
-            final String dayAbbreviation =
-                _dayController.value.text.substring(0, 2);
+            final String dayAbbreviation = _dayController.value.text.substring(0, 2);
             // map day abbreviation to day
             for (final Day day in Day.values) {
               if (day.name.contains(dayAbbreviation)) {
@@ -411,298 +409,291 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   Widget _getOccurrenceFields() => Column(
-        children: [
-          Stack(children: [
-            _getOccurrenceCard(),
-            _getDeleteButton(),
-          ]),
-          widget.last ? _getAddButton() : Container(),
-        ],
-      );
+      children: [
+        Stack(children: [
+          _getOccurrenceCard(),
+          _getDeleteButton(),
+        ]),
+        widget.last ? _getAddButton() : Container(),
+      ],
+    );
 
   Widget _getOccurrenceCard() => Padding(
-        padding: const EdgeInsets.only(right: 16, top: 16),
-        child: Container(
-          decoration: const BoxDecoration(
-              color: backgroundColor,
-              borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                  spreadRadius: 0,
-                )
-              ]),
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _getOccurrenceTitle(),
-                _getRepetitionField(),
-                _getDayAndType(),
-                _getReminder(),
-                _getTimesAndRoom(),
-                widget.last
-                    ? const SizedBox(
-                        height: 22,
-                      )
-                    : Container(),
-              ],
-            ),
+      padding: const EdgeInsets.only(right: 16, top: 16),
+      child: Container(
+        decoration: const BoxDecoration(
+            color: backgroundColor,
+            borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 2,
+                spreadRadius: 0,
+              )
+            ]),
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _getOccurrenceTitle(),
+              _getRepetitionField(),
+              _getDayAndType(),
+              _getReminder(),
+              _getTimesAndRoom(),
+              widget.last
+                  ? const SizedBox(
+                      height: 22,
+                    )
+                  : Container(),
+            ],
           ),
         ),
-      );
+      ),
+    );
 
   Widget _getOccurrenceTitle() => Padding(
-        padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
-        child: Text(
-          _loc.timetable_occurrence_form_occurrence_title,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-        ),
-      );
+      padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
+      child: Text(
+        _loc.timetable_occurrence_form_occurrence_title,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      ),
+    );
 
   Widget _getDayAndType() => Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _getDayField(),
-            _getSwitch(
-              _loc.timetable_occurrence_form_lecture_abbr,
-              _loc.timetable_occurrence_form_exercise_abbr,
-              _exerciseValue,
-              (nV) => _exerciseValue = nV,
-            )
-          ],
-        ),
-      );
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _getDayField(),
+          _getSwitch(
+            _loc.timetable_occurrence_form_lecture_abbr,
+            _loc.timetable_occurrence_form_exercise_abbr,
+            _exerciseValue,
+            (nV) => _exerciseValue = nV,
+          )
+        ],
+      ),
+    );
 
   Widget _getReminder() => Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SizedBox(
-              width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
-              child: Text(
-                _loc.timetable_occurrence_form_reminder,
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SizedBox(
+            width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
+            child: Text(
+              _loc.timetable_occurrence_form_reminder,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
-            _getSwitch(
-              _loc.timetable_occurrence_form_reminder_off,
-              _loc.timetable_occurrence_form_reminder_on,
-              _reminderValue,
-              (nV) => _reminderValue = nV,
-            )
-          ],
-        ),
-      );
+          ),
+          _getSwitch(
+            _loc.timetable_occurrence_form_reminder_off,
+            _loc.timetable_occurrence_form_reminder_on,
+            _reminderValue,
+            (nV) => _reminderValue = nV,
+          )
+        ],
+      ),
+    );
 
   Widget _getTimesAndRoom() => Padding(
-        padding: const EdgeInsets.only(top: 5, bottom: 8),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _getStartTimeField(),
-            _getEndTimeField(),
-            _getRoomField(),
-          ],
-        ),
-      );
+      padding: const EdgeInsets.only(top: 5, bottom: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _getStartTimeField(),
+          _getEndTimeField(),
+          _getRoomField(),
+        ],
+      ),
+    );
 
   Widget _getDayField() => InkWell(
-        onTap: () async {
-          if (_repetitionController.value.text == Repetition.weekly.name) {
-            await _openDaySelectionDialog(
-              getIndexByLocalizedString(context, _dayController.text),
-            );
-          } else {
-            await _openDateSelection();
-          }
-        },
-        child: IgnorePointer(
-          child: Container(
-            width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
-            decoration: _getBoxDecoration(),
-            child: SizedBox(
-              height: textFieldHeight,
-              child: TextFormField(
-                decoration: _getInputDecoration(
-                    _repetitionController?.value?.text == Repetition.weekly.name
-                        ? _loc.timetable_occurrence_form_day_field_day
-                        : _loc.timetable_occurrence_form_day_field_date,
-                    dropdown: true),
-                controller: _dayController,
-                validator: _occurrenceDeleted ? _validateNull : _validateDay,
-                onSaved: (_occurrenceDeleted ||
-                        _repetitionController?.value?.text !=
-                            Repetition.weekly.name)
-                    ? null
-                    : _saveDay,
-              ),
+      onTap: () {
+        if (_repetitionController.value.text == Repetition.weekly.name) {
+          _openDaySelectionDialog(
+            getIndexByLocalizedString(context, _dayController.text),
+          );
+        } else {
+          _openDateSelection();
+        }
+      },
+      child: IgnorePointer(
+        child: Container(
+          width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
+          decoration: _getBoxDecoration(),
+          child: SizedBox(
+            height: textFieldHeight,
+            child: TextFormField(
+              decoration: _getInputDecoration(
+                  _repetitionController?.value?.text == Repetition.weekly.name
+                      ? _loc.timetable_occurrence_form_day_field_day
+                      : _loc.timetable_occurrence_form_day_field_date,
+                  dropdown: true),
+              controller: _dayController,
+              validator: _occurrenceDeleted ? _validateNull : _validateDay,
+              onSaved: (_occurrenceDeleted ||
+                      _repetitionController?.value?.text !=
+                          Repetition.weekly.name)
+                  ? null
+                  : _saveDay,
             ),
           ),
         ),
-      );
+      ),
+    );
 
   Widget _getSwitch(String option1, String option2, bool value,
-          ValueChanged<bool> updateValue) =>
-      SizedBox(
-        width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              option1,
-              style: TextStyle(
-                fontWeight: (value != null && value)
-                    ? FontWeight.normal
-                    : FontWeight.bold,
-              ),
+      ValueChanged<bool> updateValue) => SizedBox(
+      width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            option1,
+            style: TextStyle(
+              fontWeight: (value != null && value)
+                  ? FontWeight.normal
+                  : FontWeight.bold,
             ),
-            Transform.scale(
-              scale: 1.2,
-              child: Switch(
-                activeTrackColor: Colors.white,
-                inactiveTrackColor: Colors.white,
-                activeColor: Theme.of(context).primaryColor,
-                inactiveThumbColor: Theme.of(context).primaryColor,
-                value: value,
-                onChanged: (newValue) {
-                  widget.onChanged('');
-                  updateValue(newValue);
+          ),
+          Transform.scale(
+            scale: 1.2,
+            child: Switch(
+              activeTrackColor: Colors.white,
+              inactiveTrackColor: Colors.white,
+              activeColor: Theme.of(context).primaryColor,
+              inactiveThumbColor: Theme.of(context).primaryColor,
+              value: value,
+              onChanged: (newValue) {
+                widget.onChanged('');
+                updateValue(newValue);
 
-                  setState(() {});
-                },
-              ),
+                setState(() {});
+              },
             ),
-            Text(
-              option2,
-              style: TextStyle(
-                fontWeight: (value != null && value)
-                    ? FontWeight.bold
-                    : FontWeight.normal,
-              ),
+          ),
+          Text(
+            option2,
+            style: TextStyle(
+              fontWeight: (value != null && value)
+                  ? FontWeight.bold
+                  : FontWeight.normal,
             ),
-          ],
-        ),
-      );
+          ),
+        ],
+      ),
+    );
 
   Widget _getStartTimeField() => Container(
-      width: (MediaQuery.of(context).size.width - 62) / 3,
-      height: textFieldHeight,
-      decoration: _getBoxDecoration(),
-      child: _getTimeField(_loc.timetable_occurrence_form_start_time));
-
-  Widget _getEndTimeField() => Container(
-      width: (MediaQuery.of(context).size.width - 62) / 3,
-      height: textFieldHeight,
-      decoration: _getBoxDecoration(),
-      child: _getTimeField(_loc.timetable_occurrence_form_end_time));
-
-  Widget _getRoomField() => Container(
         width: (MediaQuery.of(context).size.width - 62) / 3,
         height: textFieldHeight,
         decoration: _getBoxDecoration(),
-        child: BlocBuilder<RoomBloc, RoomState>(
-            bloc: BlocProvider.of<RoomBloc>(context),
-            builder: (BuildContext context, RoomState state) {
-              if (state is RoomLoaded) {
-                _rooms = state.rooms;
-                return _buildTypeAheadFormField();
-              }
-              return _buildDefaultTextFormField();
-            }),
-      );
+        child: _getTimeField(_loc.timetable_occurrence_form_start_time));
+
+  Widget _getEndTimeField() => Container(
+        width: (MediaQuery.of(context).size.width - 62) / 3,
+        height: textFieldHeight,
+        decoration: _getBoxDecoration(),
+        child: _getTimeField(_loc.timetable_occurrence_form_end_time));
+
+  Widget _getRoomField() => Container(
+      width: (MediaQuery.of(context).size.width - 62) / 3,
+      height: textFieldHeight,
+      decoration: _getBoxDecoration(),
+      child: BlocBuilder<RoomBloc, RoomState>(
+          bloc: BlocProvider.of<RoomBloc>(context),
+          builder: (BuildContext context, RoomState state) {
+            if (state is RoomLoaded) {
+              _rooms = state.rooms;
+              return _buildTypeAheadFormField();
+            }
+            return _buildDefaultTextFormField();
+          }),
+    );
 
   Widget _buildTypeAheadFormField() => TypeAheadFormField<UniversityRoom>(
-        itemBuilder: (context, suggestion) => ListTile(
+      itemBuilder: (context, suggestion) => ListTile(
           title: Text(suggestion.name),
         ),
-        suggestionsCallback: _getRoomSuggestions,
-        noItemsFoundBuilder: _getNoItemsFoundWidget,
-        onSuggestionSelected: (suggestion) {
-          _roomController.text = suggestion.name;
+      suggestionsCallback: _getRoomSuggestions,
+      noItemsFoundBuilder: _getNoItemsFoundWidget,
+      onSuggestionSelected: (suggestion) {
+        _roomController.text = suggestion.name;
+      },
+      textFieldConfiguration: TextFieldConfiguration(
+        decoration: _getInputDecoration(_loc.timetable_occurrence_form_room),
+        onChanged: (text) {
+          widget.onChanged(text);
         },
-        textFieldConfiguration: TextFieldConfiguration(
-          decoration: _getInputDecoration(_loc.timetable_occurrence_form_room),
-          onChanged: (text) {
-            widget.onChanged(text);
-          },
-          controller: _roomController,
-        ),
-        onSaved: _occurrenceDeleted ? null : _saveRoom,
-      );
+        controller: _roomController,
+      ),
+      onSaved: _occurrenceDeleted ? null : _saveRoom,
+    );
 
   Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(8),
-        child: Text(
-          _loc.timetable_occurrence_form_no_suggestions_found,
-          style:
-              TextStyle(color: Theme.of(context).disabledColor, fontSize: 16),
-        ),
-      );
+      padding: const EdgeInsets.all(8),
+      child: Text(
+        _loc.timetable_occurrence_form_no_suggestions_found,
+        style:
+            TextStyle(color: Theme.of(context).disabledColor, fontSize: 16),
+      ),
+    );
 
   Widget _buildDefaultTextFormField() => TextFormField(
-        // ignoreError so room field is not drawn in red
-        decoration: _getInputDecoration(
-          _loc.timetable_occurrence_form_default_text_field,
-          ignoreError: true,
-        ),
-        initialValue: _newOccurrence() ? null : _occurrence.room,
-        onChanged: widget.onChanged,
-        onSaved: _occurrenceDeleted ? null : _saveRoom,
-      );
+      // ignoreError so room field is not drawn in red
+      decoration: _getInputDecoration(
+        _loc.timetable_occurrence_form_default_text_field,
+        ignoreError: true,
+      ),
+      initialValue: _newOccurrence() ? null : _occurrence.room,
+      onChanged: widget.onChanged,
+      onSaved: _occurrenceDeleted ? null : _saveRoom,
+    );
 
   Widget _getRepetitionField() => InkWell(
-        onTap: () async {
-          await _openRepetitionSelectionDialog(
-            getIndexByLocalizedRepetition(
-              context,
-              _repetitionController.text,
-            ),
-          );
-        },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: IgnorePointer(
-            child: Container(
-              height: textFieldHeight,
-              decoration: _getBoxDecoration(),
-              child: TextFormField(
-                decoration: _getInputDecoration(
-                  _loc.timetable_occurrence_form_repetition_text_field,
-                  dropdown: true,
-                ),
-                controller: _repetitionController,
-                validator:
-                    _occurrenceDeleted ? _validateNull : _validateRepetition,
-                onSaved: _occurrenceDeleted ? null : _saveRepetition,
+      onTap: () => _openRepetitionSelectionDialog(
+        getIndexByLocalizedRepetition(
+          context,
+          _repetitionController.text,
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: IgnorePointer(
+          child: Container(
+            height: textFieldHeight,
+            decoration: _getBoxDecoration(),
+            child: TextFormField(
+              decoration: _getInputDecoration(
+                _loc.timetable_occurrence_form_repetition_text_field,
+                dropdown: true,
               ),
+              controller: _repetitionController,
+              validator:
+                  _occurrenceDeleted ? _validateNull : _validateRepetition,
+              onSaved: _occurrenceDeleted ? null : _saveRepetition,
             ),
           ),
         ),
-      );
+      ),
+    );
 
   Widget _getTimeField(String hintText) {
-    final bool startTime =
-        hintText == _loc.timetable_occurrence_form_time_text_field;
+    final bool startTime = hintText == _loc.timetable_occurrence_form_time_text_field;
     return InkWell(
-      onTap: () async {
-        await _openTimeSelectionDialog(
-            startTime
-                ? (_startTimeController.text == ''
-                    ? '08:15'
-                    : _startTimeController.text)
-                : (_endTimeController.text == ''
-                    ? '09:45'
-                    : _endTimeController.text),
-            startTime);
-      },
+      onTap: () => _openTimeSelectionDialog(
+          startTime
+              ? (_startTimeController.text == ''
+                  ? '08:15'
+                  : _startTimeController.text)
+              : (_endTimeController.text == ''
+                  ? '09:45'
+                  : _endTimeController.text),
+          startTime),
       child: IgnorePointer(
         child: TextFormField(
           controller: startTime ? _startTimeController : _endTimeController,
@@ -719,59 +710,59 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   Widget _getDeleteButton() => Padding(
-        padding: const EdgeInsets.only(top: 4, right: 8),
-        child: Align(
-          alignment: Alignment.centerRight,
-          child: Container(
-            height: textFieldHeight,
-            width: textFieldHeight,
-            decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius:
-                    BorderRadius.all(Radius.circular(textFieldHeight / 2)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 2,
-                    spreadRadius: 0,
-                  )
-                ]),
-            child: IconButton(
-                icon: Icon(
-                  Icons.clear,
-                  color: Theme.of(context).primaryColor,
-                ),
-                alignment: Alignment.center,
-                splashRadius: 25,
-                tooltip: _loc.timetable_occurrence_form_delete_button,
-                padding: const EdgeInsets.all(0),
-                onPressed: () {
-                  if (widget.last) {
-                    widget.onDeleted(_occurrence, true);
-                  } else {
-                    widget.onDeleted(_occurrence, false);
-                  }
-                  setState(() {
-                    _occurrenceDeleted = true;
-                  });
-                }),
-          ),
+      padding: const EdgeInsets.only(top: 4, right: 8),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Container(
+          height: textFieldHeight,
+          width: textFieldHeight,
+          decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius:
+                  BorderRadius.all(Radius.circular(textFieldHeight / 2)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 2,
+                  spreadRadius: 0,
+                )
+              ]),
+          child: IconButton(
+              icon: Icon(
+                Icons.clear,
+                color: Theme.of(context).primaryColor,
+              ),
+              alignment: Alignment.center,
+              splashRadius: 25,
+              tooltip: _loc.timetable_occurrence_form_delete_button,
+              padding: const EdgeInsets.all(0),
+              onPressed: () {
+                if (widget.last) {
+                  widget.onDeleted(_occurrence, true);
+                } else {
+                  widget.onDeleted(_occurrence, false);
+                }
+                setState(() {
+                  _occurrenceDeleted = true;
+                });
+              }),
         ),
-      );
+      ),
+    );
 
   Widget _getAddButton() => Container(
-        margin: const EdgeInsets.all(15),
-        child: Ink(
-          padding: const EdgeInsets.all(5),
-          decoration: const ShapeDecoration(
-            color: Colors.white,
-            shape: CircleBorder(),
-          ),
-          child: IconButton(
-            icon: Icon(Icons.add, color: Theme.of(context).primaryColor),
-            tooltip: _loc.timetable_occurrence_form_add_button,
-            onPressed: widget.onAdded,
-          ),
+      margin: const EdgeInsets.all(15),
+      child: Ink(
+        padding: const EdgeInsets.all(5),
+        decoration: const ShapeDecoration(
+          color: Colors.white,
+          shape: CircleBorder(),
         ),
-      );
+        child: IconButton(
+          icon: Icon(Icons.add, color: Theme.of(context).primaryColor),
+          tooltip: _loc.timetable_occurrence_form_add_button,
+          onPressed: widget.onAdded,
+        ),
+      ),
+    );
 }

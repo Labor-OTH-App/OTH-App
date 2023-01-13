@@ -30,7 +30,7 @@ class BusConnectionRepository {
       BusStartLocation busStartLocation) async {
     _prefs ??= await SharedPreferences.getInstance();
 
-    await _prefs.setInt(recentSelectedBusStartLocation, busStartLocation.id);
+    _prefs.setInt(recentSelectedBusStartLocation, busStartLocation.id);
   }
 
   Future<BusStartLocation> getStoredBusStartLocation() async {

@@ -182,7 +182,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                       children: <Widget>[
                         _buildText(
                           '${_loc.election_available_votes}:',
-                          const EdgeInsets.only(top: 8, bottom: 8, left: 30),
+                          const EdgeInsets.only(
+                              top: 8, bottom: 8, left: 30),
                         ),
                         const Expanded(child: Text(''))
                       ]),
@@ -190,35 +191,31 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                   _buildVotingInfoComponent(),
                   _buildDivider(),
                   // Finally, the buttons forwarding to the detailed election pages are added
-                  _buildForwardingButton(_loc.election_how_can_you_choose,
-                      () async {
-                    await Navigator.pushNamed(
-                      context,
-                      WebviewScreen.routeName,
-                      arguments: WebViewScreenArguments(
-                        title: _loc.election_information_university_choose,
-                        url: APIConfig.electionGeneralInfoUrl,
-                      ),
-                    );
-                  }),
-                  _buildForwardingButton(_loc.election_what_can_you_choose,
-                      () async {
-                    await Navigator.pushNamed(
-                        context, ElectionInformationScreen.routeName);
-                  }),
+                  _buildForwardingButton(
+                      _loc.election_how_can_you_choose,
+                      () => Navigator.pushNamed(
+                            context,
+                            WebviewScreen.routeName,
+                            arguments: WebViewScreenArguments(
+                              title:
+                                  _loc.election_information_university_choose,
+                              url: APIConfig.electionGeneralInfoUrl,
+                            ),
+                          )),
+                  _buildForwardingButton(
+                      _loc.election_what_can_you_choose,
+                      () => Navigator.pushNamed(
+                          context, ElectionInformationScreen.routeName)),
                   _buildForwardingButton(
                     _loc.election_student_commitment,
-                    () async {
-                      await Navigator.pushNamed(
-                        context,
-                        PdfFromUrlScreen.routeName,
-                        arguments: PdfScreenArguments(
-                            title:
-                                _loc.election_student_commitment.toUpperCase(),
-                            pdfUrl: APIConfig.electionOrganisationInfoUrl,
-                            errorMessage: _loc.election_error.toUpperCase()),
-                      );
-                    },
+                    () => Navigator.pushNamed(
+                      context,
+                      PdfFromUrlScreen.routeName,
+                      arguments: PdfScreenArguments(
+                          title: _loc.election_student_commitment.toUpperCase(),
+                          pdfUrl: APIConfig.electionOrganisationInfoUrl,
+                          errorMessage: _loc.election_error.toUpperCase()),
+                    ),
                   ),
                   const Divider(
                     height: 15,
@@ -284,7 +281,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               _buildColumn(
                   votingInfoMap.entries.map((e) => _buildText(' x')).toList()),
               _buildColumn(votingInfoMap.entries.map((e) => Container(
-                  padding: const EdgeInsets.only(bottom: 5, left: 5, right: 5),
+                  padding:
+                      const EdgeInsets.only(bottom: 5, left: 5, right: 5),
                   child: const ImageIcon(
                       AssetImage('assets/icons/election/vote_checkbox.png'),
                       size: 18)))),
@@ -382,10 +380,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Returns the overarching election overview widget
   Widget _electionOverviewGeneralInfoWidget() {
-    Future<Object> openCandidateOverviewScreen() async =>
-        await Navigator.of(context)
-            .pushNamed(CandidateOverviewScreen.routeName);
-
+    Future<Object> openCandidateOverviewScreen() =>
+        Navigator.of(context).pushNamed(CandidateOverviewScreen.routeName);
     return Stack(
       children: <Widget>[
         _buildBody(),

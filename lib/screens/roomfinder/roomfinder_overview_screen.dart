@@ -55,10 +55,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     final config = Provider.of<Config>(context, listen: false);
     final String selectedFaculty = config.getSelectedFaculty();
     buildingList.sort((a, b) {
-      final bool buildingOne =
-          a.faculties.contains(selectedFaculty) ? true : false;
-      final bool buildingTwo =
-          b.faculties.contains(selectedFaculty) ? true : false;
+      final bool buildingOne = a.faculties.contains(selectedFaculty) ? true : false;
+      final bool buildingTwo = b.faculties.contains(selectedFaculty) ? true : false;
       // Compare if one of the instances contains the selectedFaculty
       if (buildingOne && buildingTwo) {
         return -1;
@@ -84,17 +82,15 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         actions: <Widget>[
           IconButton(
               icon: const Icon(Icons.map),
-              onPressed: () async {
-                await Navigator.pushNamed(
-                  context,
-                  PdfFromUrlScreen.routeName,
-                  arguments: PdfScreenArguments(
-                    title: _loc.roomfinder_overview_pdf_title,
-                    pdfUrl: campusPlanUrl,
-                    errorMessage: _loc.roomfinder_overview_pdf_error,
-                  ),
-                );
-              })
+              onPressed: () => Navigator.pushNamed(
+                    context,
+                    PdfFromUrlScreen.routeName,
+                    arguments: PdfScreenArguments(
+                      title: _loc.roomfinder_overview_pdf_title,
+                      pdfUrl: campusPlanUrl,
+                      errorMessage: _loc.roomfinder_overview_pdf_error,
+                    ),
+                  ))
         ],
         centerTitle: true,
       ),
@@ -120,20 +116,20 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Widget _getLoadedContent() => RefreshIndicator(
-        color: Theme.of(context).primaryColor,
-        onRefresh: _refresh,
-        child: Column(
-          children: <Widget>[
-            FreeRoomsFilter(
-                equipmentFilter: _equipmentFilter,
-                roomTypeFilter: _roomTypeFilter),
-            //get from here all filter infos, give filter var
-            Expanded(
-              child: _freeRoomsItemsListView(),
-            ),
-          ],
-        ),
-      );
+      color: Theme.of(context).primaryColor,
+      onRefresh: _refresh,
+      child: Column(
+        children: <Widget>[
+          FreeRoomsFilter(
+              equipmentFilter: _equipmentFilter,
+              roomTypeFilter: _roomTypeFilter),
+          //get from here all filter infos, give filter var
+          Expanded(
+            child: _freeRoomsItemsListView(),
+          ),
+        ],
+      ),
+    );
 
   Widget _getLoadingContent() => Center(
           child: Column(
@@ -150,37 +146,37 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       ));
 
   Widget _getErrorContent() => RefreshIndicator(
-      onRefresh: _refresh,
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-            child: Center(
-              child: Text(
-                _loc.roomfinder_overview_error,
-                textAlign: TextAlign.center,
+        onRefresh: _refresh,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+              child: Center(
+                child: Text(
+                  _loc.roomfinder_overview_error,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
-          ),
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: Color(int.parse('0xffcfd1d1')),
-            child: IconButton(
-              icon: const Icon(Icons.refresh_outlined,
-                  size: 30, color: Colors.black),
-              tooltip: _loc.roomfinder_overview_refresh,
-              onPressed: _refresh,
-            ),
-          )
-        ]),
-      ));
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse('0xffcfd1d1')),
+              child: IconButton(
+                icon: const Icon(Icons.refresh_outlined,
+                    size: 30, color: Colors.black),
+                tooltip: _loc.roomfinder_overview_refresh,
+                onPressed: _refresh,
+              ),
+            )
+          ]),
+        ));
 
   Widget _freeRoomsItemsListView() => BlocConsumer(
-        bloc: BlocProvider.of<RoomFinderBloc>(context),
-        builder: buildUiOnState,
-        listener: buildUiOnState,
-      );
+      bloc: BlocProvider.of<RoomFinderBloc>(context),
+      builder: buildUiOnState,
+      listener: buildUiOnState,
+    );
 
   Widget buildUiOnState(BuildContext context, RoomFinderState state) {
     if (state is RoomFinderUninitialized) {
@@ -208,13 +204,13 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   }
 
   Widget _getLoadedBuildingsContent() => ListView.builder(
-        primary: false,
-        shrinkWrap: true,
-        itemCount:
-            _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
-        itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
-          buildings:
-              _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
-        ),
-      );
+      primary: false,
+      shrinkWrap: true,
+      itemCount:
+          _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
+      itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
+        buildings:
+            _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
+      ),
+    );
 }

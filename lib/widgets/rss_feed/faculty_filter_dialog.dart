@@ -98,7 +98,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
                   feeds.add(f);
                 }
               }
-              await _updateAdditionalSelectedFeeds(feeds);
+              _updateAdditionalSelectedFeeds(feeds);
 
               if (!mounted) return;
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
@@ -124,7 +124,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     for (final Feed f in additionalFeeds) {
       feeds.add(f.alias);
     }
-    await prefs.setStringList('selected_feeds', feeds);
+    prefs.setStringList('selected_feeds', feeds);
   }
 
   Widget _getErrorContent() => Padding(

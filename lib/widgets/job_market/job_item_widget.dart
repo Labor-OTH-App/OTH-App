@@ -61,156 +61,152 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   }
 
   Widget _getContent() => Padding(
-        padding: const EdgeInsets.all(0),
-        child: Padding(
-          padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
-          child: GestureDetector(
-            onTap: () async {
-              await Navigator.of(context).pushNamed(
-                  JobItemDetailScreen.routeName,
-                  arguments: JobDetailScreenArguments(
-                      jobId: jobItem.id, pdfUrl: jobItem.url));
-            },
-            child: Card(
-              elevation: 5,
-              margin: const EdgeInsets.fromLTRB(0, 0, 0, 2),
-              shadowColor: Colors.black,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                children: <Widget>[
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                  left: 10, top: 7, bottom: 3),
-                              child: Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: Text(
-                                      jobItem.title,
-                                      style: const TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.normal),
-                                    ),
+      padding: const EdgeInsets.all(0),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
+        child: GestureDetector(
+          onTap: () => Navigator.of(context).pushNamed(
+              JobItemDetailScreen.routeName,
+              arguments: JobDetailScreenArguments(
+                  jobId: jobItem.id, pdfUrl: jobItem.url)),
+          child: Card(
+            elevation: 5,
+            margin: const EdgeInsets.fromLTRB(0, 0, 0, 2),
+            shadowColor: Colors.black,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              children: <Widget>[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                left: 10, top: 7, bottom: 3),
+                            child: Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: Text(
+                                    jobItem.title,
+                                    style: const TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.normal),
                                   ),
-                                  IconButton(
-                                    icon: Icon(_isFavourite
-                                        ? Icons.bookmark
-                                        : Icons.bookmark_border),
-                                    iconSize: 30,
-                                    onPressed: () async {
-                                      if (_isFavourite && showDeleteDialog) {
-                                        final ConfirmAction action =
-                                            await _asyncConfirmDialog(context);
+                                ),
+                                IconButton(
+                                  icon: Icon(_isFavourite
+                                      ? Icons.bookmark
+                                      : Icons.bookmark_border),
+                                  iconSize: 30,
+                                  onPressed: () async {
+                                    if (_isFavourite && showDeleteDialog) {
+                                      final ConfirmAction action =
+                                          await _asyncConfirmDialog(context);
 
-                                        setState(() {
-                                          if (action == ConfirmAction.accept) {
-                                            setState(
-                                                () => _isFavourite = false);
-                                            BlocProvider.of<JobMarketBloc>(
-                                                    context)
-                                                .add(UpdateFavouriteStatus(
-                                                    jobItem));
-                                          }
-                                        });
-                                      } else {
-                                        setState(() {
-                                          _isFavourite = !_isFavourite;
+                                      setState(() {
+                                        if (action == ConfirmAction.accept) {
+                                          setState(() => _isFavourite = false);
                                           BlocProvider.of<JobMarketBloc>(
                                                   context)
                                               .add(UpdateFavouriteStatus(
                                                   jobItem));
-                                        });
-                                      }
-                                    },
-                                  ),
-                                ],
-                              ),
+                                        }
+                                      });
+                                    } else {
+                                      setState(() {
+                                        _isFavourite = !_isFavourite;
+                                        BlocProvider.of<JobMarketBloc>(context)
+                                            .add(
+                                                UpdateFavouriteStatus(jobItem));
+                                      });
+                                    }
+                                  },
+                                ),
+                              ],
                             ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 9),
-                              child: Row(
-                                children: <Widget>[
-                                  const ImageIcon(
-                                    AssetImage(
-                                        'assets/icons/job_market/hotel-mit-drei-etagen.png'),
-                                    size: 16,
-                                  ),
-                                  Flexible(
-                                    child: Wrap(
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 9, top: 1),
-                                          child: Text(
-                                            jobItem.company,
-                                          ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 9),
+                            child: Row(
+                              children: <Widget>[
+                                const ImageIcon(
+                                  AssetImage(
+                                      'assets/icons/job_market/hotel-mit-drei-etagen.png'),
+                                  size: 16,
+                                ),
+                                Flexible(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 9, top: 1),
+                                        child: Text(
+                                          jobItem.company,
                                         ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            Padding(
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                left: 9, top: 0, bottom: 0),
+                            child: Row(
+                              children: <Widget>[
+                                const ImageIcon(
+                                  AssetImage(
+                                      'assets/icons/job_market/platzhalter-zuordnen.png'),
+                                  size: 16,
+                                ),
+                                Flexible(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 9, top: 6, bottom: 8),
+                                        child: Text(
+                                          jobItem.country,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: Padding(
                               padding: const EdgeInsets.only(
-                                  left: 9, top: 0, bottom: 0),
-                              child: Row(
-                                children: <Widget>[
-                                  const ImageIcon(
-                                    AssetImage(
-                                        'assets/icons/job_market/platzhalter-zuordnen.png'),
-                                    size: 16,
-                                  ),
-                                  Flexible(
-                                    child: Wrap(
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                              left: 9, top: 6, bottom: 8),
-                                          child: Text(
-                                            jobItem.country,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                  right: 15, bottom: 3),
+                              child: Text(DateFormat('dd.MM.yyyy')
+                                  .format(jobItem.refreshDate)),
                             ),
-                            Align(
-                              alignment: Alignment.topRight,
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.only(right: 15, bottom: 3),
-                                child: Text(DateFormat('dd.MM.yyyy')
-                                    .format(jobItem.refreshDate)),
-                              ),
-                            )
-                          ],
-                        ),
+                          )
+                        ],
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    );
 
-  Future _asyncConfirmDialog(BuildContext context) async => await showDialog(
-        context: context,
-        barrierDismissible: false, // user must tap button for close dialog!
-        builder: (BuildContext context) => AlertDialog(
+  Future _asyncConfirmDialog(BuildContext context) async => showDialog(
+      context: context,
+      barrierDismissible: false, // user must tap button for close dialog!
+      builder: (BuildContext context) => AlertDialog(
           title: Text(_loc.job_market_item_alert_title),
           content: Text(_loc.job_market_item_alert_content),
           actions: [
@@ -228,5 +224,5 @@ class _JobItemWidgetState extends State<JobItemWidget> {
             )
           ],
         ),
-      );
+    );
 }

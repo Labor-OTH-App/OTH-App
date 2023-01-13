@@ -11,32 +11,32 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   CalendarSearchDelegate() : super(searchFieldLabel: 'Suche');
 
   Widget _buildCalendarSearchingState() => Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const CircularProgressIndicator(backgroundColor: Colors.black),
-            const SizedBox(height: 10),
-            Text(
-              _loc.calendar_search_searching,
-              style: const TextStyle(fontSize: 18),
-            ),
-          ],
-        ),
-      );
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          const CircularProgressIndicator(backgroundColor: Colors.black),
+          const SizedBox(height: 10),
+          Text(
+            _loc.calendar_search_searching,
+            style: const TextStyle(fontSize: 18),
+          ),
+        ],
+      ),
+    );
 
   Widget _buildDefaultErrorState() => Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Icon(Icons.error, size: 60),
-            const SizedBox(height: 10),
-            Text(
-              _loc.calendar_search_searching_error,
-              style: const TextStyle(fontSize: 18),
-            ),
-          ],
-        ),
-      );
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          const Icon(Icons.error, size: 60),
+          const SizedBox(height: 10),
+          Text(
+            _loc.calendar_search_searching_error,
+            style: const TextStyle(fontSize: 18),
+          ),
+        ],
+      ),
+    );
 
   Widget _buildCalendarEventsSearchResultsState(List<Event> events) {
     final List<Event> eventsInFuture = [];
@@ -93,33 +93,31 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   }
 
   Widget _buildTitle(String text) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-        child: Text(
-          text,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
-      );
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      ),
+    );
 
   Widget _buildEvents(List<Event> events) => ListView.separated(
-        primary: false,
-        shrinkWrap: true,
-        itemCount: events.length,
-        itemBuilder: (context, index) {
-          final Event event = events[index];
-          return ListTile(
-            isThreeLine: true,
-            title: Text(event.name),
-            subtitle: Text(getFormattedDateString(context, event)),
-            onTap: () async {
-              await Navigator.pushNamed(context, EventDetailScreen.routeName,
-                  arguments: event);
-            },
-          );
-        },
-        separatorBuilder: (context, index) => const Divider(
+      primary: false,
+      shrinkWrap: true,
+      itemCount: events.length,
+      itemBuilder: (context, index) {
+        final Event event = events[index];
+        return ListTile(
+          isThreeLine: true,
+          title: Text(event.name),
+          subtitle: Text(getFormattedDateString(context, event)),
+          onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
+              arguments: event),
+        );
+      },
+      separatorBuilder: (context, index) => const Divider(
           color: Colors.black,
         ),
-      );
+    );
 
   @override
   List<Widget> buildActions(BuildContext context) {
@@ -154,8 +152,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     _loc = AppLocalizations.of(context);
 
     return FutureBuilder(
-      future: Future(
-          () async => await CalendarStore.instance.getSearchedEvents(query)),
+      future: CalendarStore.instance.getSearchedEvents(query),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return _buildCalendarSearchingState();

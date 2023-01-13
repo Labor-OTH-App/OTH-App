@@ -31,7 +31,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   @override
   void initState() {
     super.initState();
-    Future(_retrieveCalendars);
+    _retrieveCalendars();
   }
 
   @override
@@ -75,8 +75,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
               _loc.timetable_dialogs_export_calendar_export,
               style: TextStyle(color: Theme.of(context).primaryColor),
             ),
-            onPressed: () async {
-              await exportCalendar();
+            onPressed: () {
+              exportCalendar();
             })
       ],
     );
@@ -87,7 +87,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       await _addEventsToCalendar();
     } else {
       Navigator.of(context).pop();
-      await showSuccessOrFailureDialog(
+      showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_error_no_calendar,
       );
     }
@@ -113,12 +113,12 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
 
       if (!mounted) return;
       Navigator.of(context).pop();
-      await showSuccessOrFailureDialog(
+      showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_success,
       );
     } else {
       Navigator.of(context).pop();
-      await showSuccessOrFailureDialog(
+      showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_error_no_subjects,
       );
     }
@@ -132,7 +132,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
           if (!mounted) return;
           Navigator.of(context).pop();
-          await showSuccessOrFailureDialog(
+          showSuccessOrFailureDialog(
             _loc.timetable_dialogs_export_calendar_error_permission,
           );
           return;
@@ -155,8 +155,8 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     }
   }
 
-  Future<void> showSuccessOrFailureDialog(String text) async {
-    await showDialog(
+  void showSuccessOrFailureDialog(String text) {
+    showDialog(
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(text),

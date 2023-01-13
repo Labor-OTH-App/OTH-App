@@ -194,7 +194,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _buildJobSpecificFilterMask() {
     final config = Provider.of<Config>(context, listen: false);
-    Future(() async => await config.loadFaculties(context));
+    config.loadFaculties(context);
 
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 10),
@@ -328,8 +328,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                               )
                               ,
                                */
-                                onPressed: () async {
-                                  await _updateJobList();
+                                onPressed: () {
+                                  _updateJobList();
                                 },
                               ),
                             ),
@@ -404,8 +404,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       );
 
   Widget _countryField() => GestureDetector(
-        onTap: () async {
-          await _showCountrySingleChoiceAlertDialog(context);
+        onTap: () {
+          _showCountrySingleChoiceAlertDialog(context);
         },
         child: Container(
           height: textFieldHeight,
@@ -529,8 +529,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       );
 
   Widget _industryDropDownButtonMulti() => GestureDetector(
-      onTap: () async {
-        await _showMultiSelect(context, jobFilterOptions.industries,
+      onTap: () {
+        _showMultiSelect(context, jobFilterOptions.industries,
             _loc.job_market_search_branch);
       },
       child: Container(
@@ -589,8 +589,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           )));
 
   Widget _jobTypeDropDownButtonMulti() => GestureDetector(
-      onTap: () async {
-        await _showMultiSelectJobTypes(
+      onTap: () {
+        _showMultiSelectJobTypes(
           context,
           jobFilterOptions.jobTypes,
           _loc.job_market_search_type_of_employment,
@@ -855,10 +855,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         .add(UpdateSelectedJobFilter(selectedFilter));
   }
 
-  Future<void> _showCountrySingleChoiceAlertDialog(BuildContext context) async {
+  void _showCountrySingleChoiceAlertDialog(BuildContext context) {
     filteredCountries = _filterSearchResults(_filterCountryController.text);
 
-    await showDialog(
+    showDialog(
         context: context,
         builder: (BuildContext context) => StatefulBuilder(
             builder: (context, setState) => AlertDialog(

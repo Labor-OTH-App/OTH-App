@@ -146,7 +146,7 @@ void main() async {
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // restrict the app orientation to portrait
-  await SystemChrome.setPreferredOrientations([
+  SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) => runApp(const OthApp()));
@@ -309,7 +309,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   void initState() {
-    Future(() async => initBlocs(context));
+    initBlocs(context);
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _didReceiveListener = didReceiveLocalNotificationSubject.stream
@@ -329,7 +329,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               child: Text(_loc?.home_received_notification_okay ?? ''),
               onPressed: () async {
                 Navigator.of(context, rootNavigator: true).pop();
-                await goToScreenAfterNotification(receivedNotification.payload);
+                goToScreenAfterNotification(receivedNotification.payload);
               },
             )
           ],
@@ -338,7 +338,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
     _selectListener =
         selectNotificationSubject.stream.listen((String payload) async {
-      await goToScreenAfterNotification(payload);
+      goToScreenAfterNotification(payload);
     });
   }
 
@@ -350,23 +350,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
       if (jsonPayload.containsKey('event')) {
         AppLogger.d('Received Event Payload.');
-        await Future.wait([
-          Navigator.pushNamed(context, CalendarOverviewScreen.routeName),
-          Navigator.pushNamed(context, EventDetailScreen.routeName,
-              arguments: Event.fromJson(jsonPayload['event']))
-        ]);
+        Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
+        Navigator.pushNamed(context, EventDetailScreen.routeName,
+            arguments: Event.fromJson(jsonPayload['event']));
       } else if (jsonPayload.containsKey('timetableOccurrence') &&
           jsonPayload.containsKey('subject')) {
         AppLogger.d('Received TimetableOccurrence Payload.');
-        await Future.wait([
-          Navigator.pushNamed(context, TimetableScreen.routeName),
-          Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
-              arguments:
-                  TimetableOccurrenceScreenArguments.fromJson(jsonPayload))
-        ]);
+        Navigator.pushNamed(context, TimetableScreen.routeName);
+        Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+            arguments:
+                TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
       } else if (jsonPayload.containsKey('elections')) {
         AppLogger.d('Received Election Payload.');
-        await Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
+        Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
       } else {
         AppLogger.d('Unknown payload received:$payload');
       }
@@ -378,10 +374,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    Future(() async {
-      await _selectListener.cancel();
-      await _didReceiveListener.cancel();
-    });
+    _selectListener.cancel();
+    _didReceiveListener.cancel();
     super.dispose();
   }
 
@@ -390,7 +384,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _buildElectionButton() {
     final ElectionRepository electionRepository = ElectionRepository.instance;
     return FutureBuilder(
-        future: Future(electionRepository.fetchElectionInfo),
+        future: electionRepository.fetchElectionInfo(),
         builder: (context, AsyncSnapshot<ElectionInfo> snapshot) {
           if (snapshot.hasData) {
             final DateTime dateNow = DateTime.now();
@@ -409,8 +403,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               // scaling
               final double maxHeight = MediaQuery.of(context).size.height / 8;
               final double maxWidth = MediaQuery.of(context).size.width * 0.9;
-              final double marginLeftRight =
-                  MediaQuery.of(context).size.width * 0.05;
+              final double marginLeftRight = MediaQuery.of(context).size.width * 0.05;
               const double containerHeight = 35;
 
               return Row(
@@ -437,10 +430,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           padding: const EdgeInsets.all(0),
                           minWidth: double.infinity,
                           color: Theme.of(context).colorScheme.secondary,
-                          onPressed: () async {
-                            await Navigator.of(context)
-                                .pushNamed(ElectionOverviewScreen.routeName);
-                          },
+                          onPressed: () => Navigator.of(context)
+                              .pushNamed(ElectionOverviewScreen.routeName),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -512,8 +503,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // FutureBuilder is used because there has to be checked asynchronously whether
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
-      future: Future(
-          Provider.of<Config>(context, listen: false).checkForStoredConfig),
+      future:
+          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done) {
           return !configResultSnapshot.data
@@ -526,17 +517,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       IconButton(
                         icon: const Icon(Icons.settings),
                         tooltip: _loc.main_tooltip_settings,
-                        onPressed: () async {
-                          await Navigator.of(context)
+                        onPressed: () {
+                          Navigator.of(context)
                               .pushNamed(SettingsScreen.routeName);
                         },
                       ),
                       IconButton(
                         icon: const Icon(Icons.info_outline),
                         tooltip: _loc.main_tooltip_informations,
-                        onPressed: () async {
-                          await Navigator.of(context)
-                              .pushNamed(InfoScreen.routeName);
+                        onPressed: () {
+                          Navigator.of(context).pushNamed(InfoScreen.routeName);
                         },
                       ),
                     ],

@@ -32,8 +32,8 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     super.initState();
   }
 
-  Future<void> _editDate() async {
-    await DatePicker.showDatePicker(context, currentTime: _newStartDate,
+  void _editDate() {
+    DatePicker.showDatePicker(context, currentTime: _newStartDate,
         onConfirm: (date) {
       _newStartDate = DateTime(date.year, date.month, date.day,
           _newStartDate.hour, _newStartDate.minute);
@@ -57,10 +57,13 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     final result = await showDialog<DateTime>(
         context: context,
         builder: (BuildContext ctx) => TimeSelectionDialog(
-              selectedTime:
-                  '${_newStartDate.hour.toString().length == 1 ? '0${_newStartDate.hour}' : _newStartDate.hour.toString()}:${_newStartDate.minute.toString().length == 1 ? '0${_newStartDate.minute}' : _newStartDate.minute.toString()}',
-              startTime: true,
-            ));
+            selectedTime: '${_newStartDate.hour.toString().length == 1
+                    ? '0${_newStartDate.hour}'
+                    : _newStartDate.hour.toString()}:${_newStartDate.minute.toString().length == 1
+                    ? '0${_newStartDate.minute}'
+                    : _newStartDate.minute.toString()}',
+            startTime: true,
+          ));
     if (result != null) {
       _newStartDate = DateTime(_newStartDate.year, _newStartDate.month,
           _newStartDate.day, result.hour, result.minute);
@@ -91,10 +94,13 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     final result = await showDialog<DateTime>(
         context: context,
         builder: (BuildContext ctx) => TimeSelectionDialog(
-              selectedTime:
-                  '${_newEndDate.hour.toString().length == 1 ? '0${_newEndDate.hour}' : _newEndDate.hour.toString()}:${_newEndDate.minute.toString().length == 1 ? '0${_newEndDate.minute}' : _newEndDate.minute.toString()}',
-              startTime: false,
-            ));
+            selectedTime: '${_newEndDate.hour.toString().length == 1
+                    ? '0${_newEndDate.hour}'
+                    : _newEndDate.hour.toString()}:${_newEndDate.minute.toString().length == 1
+                    ? '0${_newEndDate.minute}'
+                    : _newEndDate.minute.toString()}',
+            startTime: false,
+          ));
     if (result != null) {
       _newEndDate = DateTime(_newEndDate.year, _newEndDate.month,
           _newEndDate.day, result.hour, result.minute);
@@ -189,51 +195,51 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   }
 
   Widget _getButton(BuildContext context, String text, GestureTapCallback onTap,
-          bool changed) =>
-      InkWell(
-        onTap: onTap,
-        child: Row(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Expanded(
-              child: Container(
-                height: buttonHeight,
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
-                    color: Theme.of(context).primaryColor),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Center(
-                        child: Text(
-                      text,
-                      style: const TextStyle(color: Colors.white, fontSize: 16),
-                      textAlign: TextAlign.center,
-                    )),
-                    _getChangedIcon(changed),
-                  ],
-                ),
+      bool changed) => InkWell(
+      onTap: onTap,
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          Expanded(
+            child: Container(
+              height: buttonHeight,
+              decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  color: Theme.of(context).primaryColor),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Center(
+                      child: Text(
+                    text,
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    textAlign: TextAlign.center,
+                  )),
+                  _getChangedIcon(changed),
+                ],
               ),
             ),
-          ],
-        ),
-      );
+          ),
+        ],
+      ),
+    );
 
   Widget _getChangedIcon(bool changed) => changed
-      ? Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: Container(
-            height: 16,
-            width: 16,
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8), color: Colors.white),
-            child: Center(
-                child: Icon(
-              Icons.check_circle_outline,
-              color: Theme.of(context).primaryColor,
-              size: 16,
-            )),
-          ),
-        )
-      : Container();
+        ? Padding(
+            padding: const EdgeInsets.only(left: 8),
+            child: Container(
+              height: 16,
+              width: 16,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: Colors.white),
+              child: Center(
+                  child: Icon(
+                Icons.check_circle_outline,
+                color: Theme.of(context).primaryColor,
+                size: 16,
+              )),
+            ),
+          )
+        : Container();
 }

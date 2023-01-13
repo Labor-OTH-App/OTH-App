@@ -175,27 +175,25 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   DateTime _calculateTimeSlotStart(int weekday, int timeSlot) {
-    final int timeSlotStartHour =
-        int.parse(startTimes[timeSlot].split(':').first);
-    final int timeSlotStartMinute =
-        int.parse(startTimes[timeSlot].split(':').last);
+    final int timeSlotStartHour = int.parse(startTimes[timeSlot].split(':').first);
+    final int timeSlotStartMinute = int.parse(startTimes[timeSlot].split(':').last);
     return changeDaysSecure(_startDateOfWeek, weekday)
         .add(Duration(hours: timeSlotStartHour))
         .add(Duration(minutes: timeSlotStartMinute));
   }
 
-  Future<void> _openAddingSubjectScreen({DateTime timeSlotStartDate}) async {
-    await Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+  void _openAddingSubjectScreen({DateTime timeSlotStartDate}) {
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
         arguments:
             AddSubjectScreenArguments(timeSlotStartDate: timeSlotStartDate));
   }
 
-  Future<void> _openSubjectOverviewScreen() async {
-    await Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
+  void _openSubjectOverviewScreen() {
+    Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
   }
 
-  Future<void> _addSubject() async {
-    await Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
+  void _addSubject() {
+    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
   }
 
   // When using arrow buttons to change page, set variable state because
@@ -275,7 +273,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Future<void> _openTimetableOccurrenceScreen(
       Subject subject, TimetableOccurrence timetableOccurrence) async {
-    await Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+    Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
         arguments:
             TimetableOccurrenceScreenArguments(subject, timetableOccurrence));
   }
@@ -313,8 +311,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     final DateTime occurrenceEnd = timetableOccurrence.endTime;
     final DateTime lectureStartTime = DateTime(occurrenceStart.year,
         occurrenceStart.month, occurrenceStart.day, startHour, startMinute);
-    final DateTime lectureEndTime =
-        lectureStartTime.add(defaultLectureDuration);
+    final DateTime lectureEndTime = lectureStartTime.add(defaultLectureDuration);
 
     List<double> heights;
     if (occurrenceStart.isAfter(lectureStartTime) &&
@@ -388,8 +385,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return heights;
   }
 
-  Future<void> _showHolidayDialog(BuildContext context) async {
-    await showDialog(
+  void _showHolidayDialog(BuildContext context) {
+    showDialog(
         builder: (context) => AlertDialog(
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8)),
@@ -434,15 +431,15 @@ class _TimetableScreenState extends State<TimetableScreen> {
           IconButton(
             icon: const Icon(Icons.download_rounded, size: 28),
             tooltip: _loc.timetable_app_bar_export,
-            onPressed: () async {
-              await showExportDialog();
+            onPressed: () {
+              showExportDialog();
             },
           ),
           IconButton(
             icon: const Icon(Icons.menu, size: 28),
             tooltip: _loc.timetable_app_bar_subject_overview,
-            onPressed: () async {
-              await _openSubjectOverviewScreen();
+            onPressed: () {
+              _openSubjectOverviewScreen();
             },
           ),
         ],
@@ -638,16 +635,13 @@ class _TimetableScreenState extends State<TimetableScreen> {
         final DateTime holidayEnd = holiday.end
             .add(const Duration(days: 1))
             .subtract(const Duration(seconds: 1));
-        final DateTime weekdayDate =
-            changeDaysSecure(_startDateOfWeek, weekday);
+        final DateTime weekdayDate = changeDaysSecure(_startDateOfWeek, weekday);
         if (weekdayDate.compareTo(holiday.start) >= 0 &&
             weekdayDate.compareTo(holidayEnd) <= 0) {
           holidayOverlays.add(Padding(
             padding: EdgeInsets.only(left: _timeSlotWidth * (weekday + 1)),
             child: GestureDetector(
-              onTap: () async {
-                await _showHolidayDialog(context);
-              },
+              onTap: () => _showHolidayDialog(context),
               child: Container(
                 width: _timeSlotWidth,
                 height: defaultTimeSlotHeight * 7 + breakSlotHeight * 7,
@@ -838,9 +832,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
           ),
         ),
         InkWell(
-          onTap: () async {
-            await _openTimetableOccurrenceScreen(subject, timetableOccurrence);
-          },
+          onTap: () =>
+              _openTimetableOccurrenceScreen(subject, timetableOccurrence),
           child: Container(
             width: width,
             color: _getTimeSlotColor(weekday),
@@ -925,9 +918,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
       );
 
   Widget _getEmptyTimeSlot(DateTime timeSlotStartDate) => InkWell(
-        onTap: () async {
-          await _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate);
-        },
+        onTap: () =>
+            _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
         child: Container(
           width: _timeSlotWidth,
           // in DateTime Monday == 1, in our implementation Monday == 0

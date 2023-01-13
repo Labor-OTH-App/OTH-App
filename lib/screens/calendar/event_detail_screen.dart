@@ -37,12 +37,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   List<String> notificationTitle = [];
   bool _isUpdate = false;
 
-  Future<void> _showNotificationDialog() async {
-    final notification = _getNotification();
-    if (notification != 'keine Benachrichtigung') {
+  void _showNotificationDialog() {
+    if (_getNotification() != 'keine Benachrichtigung') {
       _isUpdate = true;
     }
-    await showDialog(
+    showDialog(
         context: context,
         builder: (BuildContext ctx) => NotificationDialog(
             event: widget.event,
@@ -187,8 +186,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     widget.event.organizer.description = description;
   }
 
-  Future<void> _openOrganizerPopUp() async {
-    await showDialog(
+  void _openOrganizerPopUp() {
+    showDialog(
         context: context,
         builder: (context) => AlertDialog(
               title: Text(widget.event.organizer.name),
@@ -243,7 +242,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Future<bool> _onWillPop() async {
-    await Navigator.pushReplacement(
+    Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => const CalendarOverviewScreen(),
@@ -272,8 +271,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 ),
               ),
               IconButton(
-                onPressed: () async {
-                  await add2.Add2Calendar.addEvent2Cal(add2.Event(
+                onPressed: () {
+                  add2.Add2Calendar.addEvent2Cal(add2.Event(
                       title: widget.event.name,
                       description: _parseDescription(widget.event.description),
                       location: widget.event.location,
@@ -356,8 +355,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 Icons.edit,
                                 color: Colors.black,
                               ),
-                              onPressed: () async {
-                                await _showNotificationDialog();
+                              onPressed: () {
+                                _showNotificationDialog();
                               },
                             ),
                             _deleteNotificationButton()
@@ -432,7 +431,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   String _getNotification() {
-    Future(_getNotificationNames);
+    _getNotificationNames();
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
         final List<PendingNotificationRequest> r = activeNotifications
@@ -459,8 +458,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         Icons.delete,
         color: Colors.black,
       ),
-      onPressed: () async {
-        await _deleteNotification();
+      onPressed: () {
+        _deleteNotification();
       },
     );
     if (_getNotification() != 'keine Benachrichtigung') {
@@ -599,7 +598,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
             UILocalNotificationDateInterpretation.absoluteTime);
   }
 
-  Future<void> _setNotification() async {
+  void _setNotification() {
     final int earlier = int.parse(_earlier);
     Duration duration;
     switch (_radioValue) {
@@ -618,9 +617,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     }
     _date = _event.startTime.subtract(duration);
     _event.isNotificationSet = true;
-    await _scheduleNotification(duration);
-
-    if (!mounted) return;
+    _scheduleNotification(duration);
     Navigator.of(context).pop();
 /*
     widget.scaffoldState.currentState.showSnackBar(SnackBar(
@@ -679,9 +676,9 @@ class _NotificationDialogState extends State<NotificationDialog> {
                                   _earlier.isEmpty;
                         });
                       },
-                      onSubmitted: (text) async {
+                      onSubmitted: (text) {
                         _earlier = text;
-                        if (!_isButtonDisabled) await _setNotification();
+                        if (!_isButtonDisabled) _setNotification();
                       },
                     ),
                   ),

@@ -42,9 +42,9 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
         _candidates =
             _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
       } else if (event is UpdateFavoriteStatus) {
-        await _updateFavoritesList(event.candidate);
+        _updateFavoritesList(event.candidate);
       } else if (event is DeleteFavorites) {
-        await _deleteFavouritesList();
+        _deleteFavouritesList();
       } else if (event is UpdateFilterType) {
         _updateFiltertype(event.type);
       }
@@ -59,7 +59,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   Future<List<Candidate>> _loadFavoriteCandidates() async =>
       await _electionFavoriteStore.getAll();
 
-  Future<void> _updateFavoritesList(Candidate candidate) async {
+  void _updateFavoritesList(Candidate candidate) {
     final favoritesIndex = _favoriteCandidates
         .indexWhere((itCandidate) => itCandidate.id == candidate.id);
     final normalIndex =
@@ -77,14 +77,14 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       _favoriteCandidates.add(candidate);
     }
 
-    await _electionFavoriteStore.update(_favoriteCandidates);
+    _electionFavoriteStore.update(_favoriteCandidates);
   }
 
   void _updateFiltertype(String type) {
     _type = type;
   }
 
-  Future<void> _deleteFavouritesList() async {
+  void _deleteFavouritesList() {
     for (final favorite in _favoriteCandidates) {
       final candidateIndex =
           _candidates.indexWhere((candidate) => candidate.id == favorite.id);
@@ -95,7 +95,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     }
 
     _favoriteCandidates = [];
-    await _electionFavoriteStore.deleteAll();
+    _electionFavoriteStore.deleteAll();
   }
 
   List<Candidate> _markFavoriteCandidates(

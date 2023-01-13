@@ -45,7 +45,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
         jobFilterOptions.faculties = await FacultyStore.instance.getAll();
         _selectedJobFilter = await _loadSelectedFilter();
       } else if (event is UpdateSelectedJobFilter) {
-        await _updateSelectedJobFilter(event.jobFilter);
+        _updateSelectedJobFilter(event.jobFilter);
         _selectedJobFilter = event.jobFilter;
       }
       yield MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter);
@@ -65,7 +65,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     }
   }
 
-  Future<void> _updateSelectedJobFilter(JobFilter jobFilter) async {
-    await _jobMarketSelectedFilterStore.update(jobFilter);
+  void _updateSelectedJobFilter(JobFilter jobFilter) {
+    _jobMarketSelectedFilterStore.update(jobFilter);
   }
 }

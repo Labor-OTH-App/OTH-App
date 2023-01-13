@@ -48,5 +48,5 @@ Future resetStoresAfterNewVersion() async {
     AppLogger.d('cleared events and deltaToken');
   }
 
-  await prefs.setInt('lastBuildNr', buildNr);
+  prefs.setInt('lastBuildNr', buildNr);
 }

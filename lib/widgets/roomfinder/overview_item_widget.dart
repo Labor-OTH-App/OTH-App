@@ -11,8 +11,8 @@ class OverviewItemWidget extends StatelessWidget {
 
   const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
 
-  Future<void> _openFacultyFreeRooms(BuildContext context) async {
-    await Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
+  void _openFacultyFreeRooms(BuildContext context) {
+    Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
         arguments: buildings);
   }
 
@@ -33,9 +33,7 @@ class OverviewItemWidget extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
               child: InkWell(
-                onTap: () async {
-                  await _openFacultyFreeRooms(context);
-                },
+                onTap: () => _openFacultyFreeRooms(context),
                 child: Column(
                   children: <Widget>[
                     Padding(
@@ -99,12 +97,10 @@ class OverviewItemWidget extends StatelessWidget {
                           ),
                           buildings.plans.isNotEmpty
                               ? GestureDetector(
-                                  onTap: () async {
-                                    await showDialog(
-                                        context: context,
-                                        builder: (context) =>
-                                            _buildPlanDialog(context, loc));
-                                  },
+                                  onTap: () => showDialog(
+                                      context: context,
+                                      builder: (context) =>
+                                          _buildPlanDialog(context, loc)),
                                   child: const Icon(Icons.location_on,
                                       size: 25, color: Colors.white))
                               : const SizedBox(),
@@ -152,16 +148,14 @@ class OverviewItemWidget extends StatelessWidget {
                     IconButton(
                       icon: const Icon(Icons.picture_as_pdf,
                           size: 30, color: Colors.black),
-                      onPressed: () async {
-                        await Navigator.pushNamed(
-                          context,
-                          PdfFromUrlScreen.routeName,
-                          arguments: PdfScreenArguments(
-                              title: description,
-                              pdfUrl: plan.url,
-                              errorMessage: loc.overview_item_house_plan_error),
-                        );
-                      },
+                      onPressed: () => Navigator.pushNamed(
+                        context,
+                        PdfFromUrlScreen.routeName,
+                        arguments: PdfScreenArguments(
+                            title: description,
+                            pdfUrl: plan.url,
+                            errorMessage: loc.overview_item_house_plan_error),
+                      ),
                     )
                   ],
                 );

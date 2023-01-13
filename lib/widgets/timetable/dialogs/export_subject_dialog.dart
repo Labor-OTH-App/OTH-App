@@ -29,7 +29,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   @override
   void initState() {
     super.initState();
-    Future(_retrieveCalendars);
+    _retrieveCalendars();
   }
 
   @override
@@ -74,8 +74,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
               style: TextStyle(color: Theme.of(context).primaryColor),
               semanticsLabel: _loc.timetable_dialogs_export_subject_export,
             ),
-            onPressed: () async {
-              await exportCalendar(widget.subject);
+            onPressed: () {
+              exportCalendar(widget.subject);
             })
       ],
     );
@@ -86,8 +86,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       await _addEventToCalendar(subject);
     } else {
       Navigator.of(context).pop();
-      await showSuccessOrFailureDialog(
-          _loc.timetable_dialogs_export_subject_failed);
+      showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_failed);
     }
   }
 
@@ -103,8 +102,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
 
     if (!mounted) return;
     Navigator.of(context).pop();
-    await showSuccessOrFailureDialog(
-        _loc.timetable_dialogs_export_subject_success);
+    showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_success);
   }
 
   Future<void> _retrieveCalendars() async {
@@ -132,8 +130,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
     }
   }
 
-  Future<void> showSuccessOrFailureDialog(String text) async {
-    await showDialog(
+  void showSuccessOrFailureDialog(String text) {
+    showDialog(
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(text),

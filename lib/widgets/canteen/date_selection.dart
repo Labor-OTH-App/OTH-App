@@ -28,15 +28,13 @@ class DateSelection extends StatelessWidget {
     );
   }
 
-  Widget _buildChangeDateButton(
-          Icon icon, String tooltip, Function onPressed) =>
-      IconButton(
-        icon: icon,
-        color: Colors.white,
-        disabledColor: Colors.black,
-        tooltip: tooltip,
-        onPressed: onPressed,
-      );
+  Widget _buildChangeDateButton(Icon icon, String tooltip, Function onPressed) => IconButton(
+      icon: icon,
+      color: Colors.white,
+      disabledColor: Colors.black,
+      tooltip: tooltip,
+      onPressed: onPressed,
+    );
 
   List<Widget> _buildDateNavigationBox(AppLocalizations loc) {
     // Check, if the go-one-day-back button should be enabled
@@ -50,11 +48,8 @@ class DateSelection extends StatelessWidget {
         const Icon(Icons.arrow_back_ios),
         loc.canteen_date_selection_previous,
         selectableDates.contains(yesterday)
-            ? () async {
-                await pageController.previousPage(
-                    duration: const Duration(milliseconds: 250),
-                    curve: Curves.ease);
-              }
+            ? () => pageController.previousPage(
+                duration: const Duration(milliseconds: 250), curve: Curves.ease)
             : null);
 
     final formattedDate = Expanded(
@@ -81,11 +76,8 @@ class DateSelection extends StatelessWidget {
         const Icon(Icons.arrow_forward_ios),
         loc.canteen_date_selection_forward,
         selectableDates.contains(tomorrow)
-            ? () async {
-                await pageController.nextPage(
-                    duration: const Duration(milliseconds: 250),
-                    curve: Curves.ease);
-              }
+            ? () => pageController.nextPage(
+                duration: const Duration(milliseconds: 250), curve: Curves.ease)
             : null);
     return [backwardButton, formattedDate, forwardButton];
   }

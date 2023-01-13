@@ -30,34 +30,34 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     });
   }
 
-  Future<void> _showAlertDialog(
-      BuildContext context, String title, String description) async {
-    await showDialog(
+  void _showAlertDialog(
+      BuildContext context, String title, String description) {
+    showDialog(
         context: context,
         builder: (context) => AlertDialog(
-              title: Text(title),
-              content: Text(
-                description,
-              ),
-              actions: <Widget>[
-                TextButton(
-                  child: Text(_loc.first_config_dialog_okay),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                )
-              ],
-            ));
+            title: Text(title),
+            content: Text(
+              description,
+            ),
+            actions: <Widget>[
+              TextButton(
+                child: Text(_loc.first_config_dialog_okay),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              )
+            ],
+          ));
   }
 
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 1), () async {
+    Future.delayed(const Duration(seconds: 1), () {
       final title = _loc.first_config_title;
       final description = _loc.first_config_description;
 
-      await _showAlertDialog(context, title, description);
+      _showAlertDialog(context, title, description);
     });
   }
 
@@ -104,19 +104,17 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                         if (_newFaculty == null) {
                           final title = _loc.first_config_error;
                           final description = _loc.first_config_dropdown_hint;
-                          await _showAlertDialog(context, title, description);
+                          _showAlertDialog(context, title, description);
                         } else {
                           await config.storeConfigData(_newFaculty);
 
                           if (!mounted) return;
                           BlocProvider.of<LectureBloc>(context)
                               .add(UpdateLecture());
-                          await Future.wait([
-                            loadSelectedFacultyDetails(context),
-                            Navigator.of(context).pushNamedAndRemoveUntil(
-                                HomeScreen.routeName,
-                                (Route<dynamic> route) => false)
-                          ]);
+                          loadSelectedFacultyDetails(context);
+                          Navigator.of(context).pushNamedAndRemoveUntil(
+                              HomeScreen.routeName,
+                              (Route<dynamic> route) => false);
                         }
                       },
                     ),
