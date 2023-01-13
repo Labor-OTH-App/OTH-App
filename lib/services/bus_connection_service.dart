@@ -51,15 +51,10 @@ class BusConnectionService {
           int delay = 0;
 
           try {
-            final tdItemSpan1 = tdItem
-                ?.elementAt(0)
-                ?.getElementsByTagName('"span"')
-                ?.elementAt(0);
-            final tdItemSpan2 =
-                tdItemSpan1?.getElementsByTagName('"span"')?.elementAt(0);
+            final tdItemsDelay = tdItem[0].getElementsByClassName('delay');
 
-            if (tdItemSpan2 != null) {
-              delay = int.parse(tdItemSpan2?.text);
+            if (tdItemsDelay.isNotEmpty) {
+              delay = int.parse(tdItemsDelay[0].text);
             }
           } on Exception {
             delay = 0;
