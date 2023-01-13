@@ -7,7 +7,7 @@ AppLocalizations _loc;
 enum ElectionType {
   senate,
   convention,
-  faculty_council,
+  facultyCouncil,
 }
 
 class ElectionInformationScreen extends StatefulWidget {
@@ -125,18 +125,18 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                   width: (MediaQuery.of(context).size.width - 45) / 3,
                   child: TextButton(
                     style: ButtonStyle(
-                      foregroundColor: type == ElectionType.faculty_council
+                      foregroundColor: type == ElectionType.facultyCouncil
                           ? MaterialStateProperty.all<Color>(Colors.white)
                           : MaterialStateProperty.all<Color>(Colors.black54),
-                      backgroundColor: type == ElectionType.faculty_council
+                      backgroundColor: type == ElectionType.facultyCouncil
                           ? MaterialStateProperty.all<Color>(Colors.black)
                           : MaterialStateProperty.all<Color>(Colors.white),
-                      overlayColor: type == ElectionType.faculty_council
+                      overlayColor: type == ElectionType.facultyCouncil
                           ? MaterialStateProperty.all<Color>(Colors.white)
                           : MaterialStateProperty.all<Color>(Colors.black),
                     ),
                     onPressed: () {
-                      type = ElectionType.faculty_council;
+                      type = ElectionType.facultyCouncil;
                       setState(() {
                         _type = type;
                         _bool = false;

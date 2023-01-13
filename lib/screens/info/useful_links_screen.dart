@@ -38,7 +38,7 @@ class UsefulLinksScreen extends StatelessWidget {
         title: Text(loc.useful_links_title.toUpperCase()),
       ),
       body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        padding: const EdgeInsets.symmetric(vertical: 8),
         children: ListTile.divideTiles(
           context: context,
           tiles: [
@@ -146,18 +146,16 @@ class UsefulLinksScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDivider(String title, BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      child: Text(
-        title,
-        style: TextStyle(
-          fontSize: Theme.of(context).textTheme.headline6.fontSize,
-          color: Theme.of(context).primaryColor,
+  Widget _buildDivider(String title, BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Text(
+          title,
+          style: TextStyle(
+            fontSize: Theme.of(context).textTheme.headline6.fontSize,
+            color: Theme.of(context).primaryColor,
+          ),
         ),
-      ),
-    );
-  }
+      );
 
   Widget _buildListTile(String name, String link, IconData icon) => ListTile(
       leading: Icon(icon, size: 35),

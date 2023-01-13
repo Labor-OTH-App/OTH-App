@@ -32,14 +32,14 @@ Future<String> getTextFor(ElectionType electionUnit) async {
         return electionInfo.whatToVoteSenat;
       case ElectionType.convention:
         return electionInfo.whatToVoteKonvent;
-      case ElectionType.faculty_council:
+      case ElectionType.facultyCouncil:
         return electionInfo.whatToVoteFaculty;
       default:
         throw Exception('Unknown electionUnit: $electionUnit');
     }
-  } catch (error, stacktrace) {
+  } on Exception catch (error, stacktrace) {
     AppLogger.e(
-        "Error while getting text for election unit.", error, stacktrace);
+        'Error while getting text for election unit.', error, stacktrace);
     return Future.error(error);
   }
 }
