@@ -12,7 +12,7 @@ class ExportSubjectDialog extends StatefulWidget {
   const ExportSubjectDialog({Key key, this.subject}) : super(key: key);
 
   @override
-  _ExportSubjectDialogState createState() => _ExportSubjectDialogState();
+  State<ExportSubjectDialog> createState() => _ExportSubjectDialogState();
 }
 
 class _ExportSubjectDialogState extends State<ExportSubjectDialog> {

@@ -24,7 +24,7 @@ class TimetableOccurrenceScreen extends StatefulWidget {
   const TimetableOccurrenceScreen({Key key}) : super(key: key);
 
   @override
-  _TimetableOccurrenceScreenState createState() =>
+  State<TimetableOccurrenceScreen> createState() =>
       _TimetableOccurrenceScreenState();
 }
 
@@ -72,96 +72,101 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     _generalNoteController.text = _subject.generalNote ?? '';
   }
 
-  String _getTitleText() => _timetableOccurrence.name +
-        (_timetableOccurrence.exercise
-            ? ' ${_loc.timetable_occurrence_title_exercise}'
-            : ' ${_loc.timetable_occurrence_title_lecture}');
+  String _getTitleText() =>
+      _timetableOccurrence.name +
+      (_timetableOccurrence.exercise
+          ? ' ${_loc.timetable_occurrence_title_exercise}'
+          : ' ${_loc.timetable_occurrence_title_lecture}');
 
-  InputDecoration _getInputDecoration({bool multiline = false}) => InputDecoration(
-      errorMaxLines: 1,
-      errorText: 'Null',
-      errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: multiline
-          ? const EdgeInsets.only(left: 5, top: 0, bottom: 8)
-          : const EdgeInsets.only(left: 5, top: 0),
-      border: InputBorder.none,
-      hintStyle: const TextStyle(color: textColor),
-    );
+  InputDecoration _getInputDecoration({bool multiline = false}) =>
+      InputDecoration(
+        errorMaxLines: 1,
+        errorText: 'Null',
+        errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
+        contentPadding: multiline
+            ? const EdgeInsets.only(left: 5, top: 0, bottom: 8)
+            : const EdgeInsets.only(left: 5, top: 0),
+        border: InputBorder.none,
+        hintStyle: const TextStyle(color: textColor),
+      );
 
   BoxDecoration _getBoxDecoration() => const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
+      color: Colors.white,
+      borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
 
   Future<void> _deleteTimetableOccurrence() async {
     final result = await showDialog(
         context: context,
         builder: (BuildContext ctx) => DeleteOccurrenceDialog(
-            subject: _subject,
-          ));
+              subject: _subject,
+            ));
     //"Serie" = true
     if (result == true) {
       await showDialog(
           context: context,
           builder: (BuildContext ctx) => OthDeleteDialog(
-              title: _loc.timetable_occurrence_dialog_oth_delete_title,
-              contentText: _loc.timetable_occurrence_dialog_oth_delete_content,
-              onDelete: () async {
-                if (_occurrence.reminder) {
-                  await flutterLocalNotificationsPlugin
-                      .cancel(_timetableOccurrence.id.hashCode);
-                }
-                _occurrence.timetableOccurrences.removeWhere(
-                    (element) => element.id == _timetableOccurrence.id);
+                title: _loc.timetable_occurrence_dialog_oth_delete_title,
+                contentText:
+                    _loc.timetable_occurrence_dialog_oth_delete_content,
+                onDelete: () async {
+                  if (_occurrence.reminder) {
+                    await flutterLocalNotificationsPlugin
+                        .cancel(_timetableOccurrence.id.hashCode);
+                  }
+                  _occurrence.timetableOccurrences.removeWhere(
+                      (element) => element.id == _timetableOccurrence.id);
 
-                await TimetableStore.instance.update(_subject);
+                  await TimetableStore.instance.update(_subject);
 
-                if (!mounted) return;
-                BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-                Navigator.of(context)
-                    .popUntil(ModalRoute.withName(TimetableScreen.routeName));
-              },
-            ));
+                  if (!mounted) return;
+                  BlocProvider.of<TimetableBloc>(context)
+                      .add(UpdateTimetable());
+                  Navigator.of(context)
+                      .popUntil(ModalRoute.withName(TimetableScreen.routeName));
+                },
+              ));
     }
     // Serienelement = false
     else if (result == false) {
       await showDialog(
           context: context,
           builder: (BuildContext ctx) => OthDeleteDialog(
-              title: _loc.timetable_occurrence_dialog_oth_delete_title_series,
-              contentText:
-                  _loc.timetable_occurrence_dialog_oth_delete_content_series,
-              onDelete: () async {
-                bool last = false;
-                final int index = _subject.occurrences
-                    .indexWhere((element) => element.id == _occurrence.id);
-                //if there is only one occurrence --> subject has to be deleted
-                if (_subject.occurrences.length == 1) {
-                  last = true;
-                }
-                //set occurrence to deleted
-                _subject.occurrences[index].isDeleted = true;
-                //delete reminder if set
-                if (_subject.occurrences[index].reminder) {
-                  await flutterLocalNotificationsPlugin
-                      .cancel(_subject.occurrences[index].id.hashCode);
-                }
-                // Remove deleted Occurrences
-                _subject.occurrences = _subject.occurrences
-                    .where((occ) => !(occ.isDeleted ?? false))
-                    .toList();
-                // delete subject if it's last occurrence
-                if (last) {
-                  await TimetableStore.instance.delete(_subject);
-                } else {
-                  await TimetableStore.instance.update(_subject);
-                }
+                title: _loc.timetable_occurrence_dialog_oth_delete_title_series,
+                contentText:
+                    _loc.timetable_occurrence_dialog_oth_delete_content_series,
+                onDelete: () async {
+                  bool last = false;
+                  final int index = _subject.occurrences
+                      .indexWhere((element) => element.id == _occurrence.id);
+                  //if there is only one occurrence --> subject has to be deleted
+                  if (_subject.occurrences.length == 1) {
+                    last = true;
+                  }
+                  //set occurrence to deleted
+                  _subject.occurrences[index].isDeleted = true;
+                  //delete reminder if set
+                  if (_subject.occurrences[index].reminder) {
+                    await flutterLocalNotificationsPlugin
+                        .cancel(_subject.occurrences[index].id.hashCode);
+                  }
+                  // Remove deleted Occurrences
+                  _subject.occurrences = _subject.occurrences
+                      .where((occ) => !(occ.isDeleted ?? false))
+                      .toList();
+                  // delete subject if it's last occurrence
+                  if (last) {
+                    await TimetableStore.instance.delete(_subject);
+                  } else {
+                    await TimetableStore.instance.update(_subject);
+                  }
 
-                if (!mounted) return;
-                BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-                Navigator.of(context)
-                    .popUntil(ModalRoute.withName(TimetableScreen.routeName));
-              },
-            ));
+                  if (!mounted) return;
+                  BlocProvider.of<TimetableBloc>(context)
+                      .add(UpdateTimetable());
+                  Navigator.of(context)
+                      .popUntil(ModalRoute.withName(TimetableScreen.routeName));
+                },
+              ));
     }
   }
 
@@ -169,8 +174,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     final result = await showDialog(
         context: context,
         builder: (BuildContext ctx) => EditOccurrenceDialog(
-            subject: _subject,
-          ));
+              subject: _subject,
+            ));
 
     if (result != null) {
       setState(() {
@@ -192,8 +197,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     final result = await showDialog<List<DateTime>>(
         context: context,
         builder: (BuildContext ctx) => EditOccurrenceDateDialog(
-              oldStartDate: _timetableOccurrence.startTime,
-              oldEndDate: _timetableOccurrence.endTime));
+            oldStartDate: _timetableOccurrence.startTime,
+            oldEndDate: _timetableOccurrence.endTime));
 
     if (!mounted) return;
     if (result != null) {
@@ -278,149 +283,154 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   Widget _buildAppBar() => AppBar(
-      centerTitle: true,
-      title: Text(_timetableOccurrence.name),
-      leading: IconButton(
-        onPressed: () => Navigator.of(context).pop(),
-        icon: const Icon(Icons.arrow_back),
-        tooltip: _loc.timetable_occurrence_back_tooltip,
-      ),
-    );
+        centerTitle: true,
+        title: Text(_timetableOccurrence.name),
+        leading: IconButton(
+          onPressed: () => Navigator.of(context).pop(),
+          icon: const Icon(Icons.arrow_back),
+          tooltip: _loc.timetable_occurrence_back_tooltip,
+        ),
+      );
 
   Widget _getTimetableOccurrenceInfos() => Column(
-      children: [
-        Container(
-          decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                  spreadRadius: 2,
-                )
-              ]),
-          child: Padding(
-            padding: const EdgeInsets.only(top: 44),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  height: 6,
-                  color: darkerColor,
-                ),
-                _getBasicInfoTile(Icons.person, _timetableOccurrence.professor,
-                    darkerColor, _professorController),
-                InkWell(
-                    onTap: _editMode ? _editTimetableOccurrenceDate : null,
-                    child: IgnorePointer(
-                        child: _getBasicInfoTile(
-                            Icons.access_time,
-                            getFormattedDateSpan(
-                              context,
-                              _timetableOccurrence.startTime,
-                              _timetableOccurrence.endTime,
-                            ),
-                            lighterColor,
-                            _dateController))),
-                _getBasicInfoTile(Icons.location_on, _timetableOccurrence.room,
-                    darkerColor, _roomController),
-                _getTimetableOccurrenceNote(),
-                _getGeneralNote(),
-              ],
-            ),
-          ),
-        ),
-        _getEditAndDeleteButton(),
-      ],
-    );
-
-  Widget _getTitleWidget() => Container(
-      height: 50,
-      decoration: BoxDecoration(
-          color: Theme.of(context).primaryColor,
-          borderRadius: const BorderRadius.all(Radius.circular(8))),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _getColorContainer(),
-          _getTitle(),
-        ],
-      ),
-    );
-
-  Widget _getColorContainer() => Container(
-      width: colorContainerWidth,
-      decoration: BoxDecoration(
-          border: Border.all(
-              color: _subject.color, width: 5, style: BorderStyle.solid),
-          borderRadius: const BorderRadius.horizontal(
-            left: Radius.circular(8),
-          ),
-          color: _subject.color),
-    );
-
-  Widget _getTitle() => Expanded(
-        child: AutoSizeText(
-      _getTitleText(),
-      style: const TextStyle(
-          color: Colors.white,
-          fontSize: 18,
-          letterSpacing: 1.2,
-          fontWeight: FontWeight.w500),
-      maxLines: 2,
-      textAlign: TextAlign.center,
-    ));
-
-  Widget _getBasicInfoTile(IconData icon, String text, Color color,
-      TextEditingController controller) => Container(
-      height: basicInfoTileHeight,
-      color: color,
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(left: 8, right: _editMode ? 4.0 : 8.0),
-            child: Icon(icon, color: Theme.of(context).primaryColor),
-          ),
-          _editMode
-              ? _getEditMode(controller: controller)
-              : Expanded(
-                  child: Text(
-                  text,
-                  style: const TextStyle(fontSize: fontSize),
-                ))
-        ],
-      ),
-    );
-
-  Widget _getEditMode(
-      {bool multiline = false, TextEditingController controller}) => Expanded(
-      child: Padding(
-        padding: const EdgeInsets.only(right: 8),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Container(
-              constraints: BoxConstraints(
-                  minHeight: textFieldHeight,
-                  maxHeight: multiline ? double.infinity : textFieldHeight),
-              decoration: _getBoxDecoration(),
-              child: TextFormField(
-                maxLengthEnforcement: multiline
-                    ? MaxLengthEnforcement.enforced
-                    : MaxLengthEnforcement.none,
-                maxLines: multiline ? null : 1,
-                keyboardType:
-                    multiline ? TextInputType.multiline : TextInputType.text,
-                controller: controller,
-                decoration: _getInputDecoration(multiline: multiline),
+          Container(
+            decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 2,
+                    spreadRadius: 2,
+                  )
+                ]),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 44),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    height: 6,
+                    color: darkerColor,
+                  ),
+                  _getBasicInfoTile(
+                      Icons.person,
+                      _timetableOccurrence.professor,
+                      darkerColor,
+                      _professorController),
+                  InkWell(
+                      onTap: _editMode ? _editTimetableOccurrenceDate : null,
+                      child: IgnorePointer(
+                          child: _getBasicInfoTile(
+                              Icons.access_time,
+                              getFormattedDateSpan(
+                                context,
+                                _timetableOccurrence.startTime,
+                                _timetableOccurrence.endTime,
+                              ),
+                              lighterColor,
+                              _dateController))),
+                  _getBasicInfoTile(Icons.location_on,
+                      _timetableOccurrence.room, darkerColor, _roomController),
+                  _getTimetableOccurrenceNote(),
+                  _getGeneralNote(),
+                ],
               ),
             ),
+          ),
+          _getEditAndDeleteButton(),
+        ],
+      );
+
+  Widget _getTitleWidget() => Container(
+        height: 50,
+        decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor,
+            borderRadius: const BorderRadius.all(Radius.circular(8))),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _getColorContainer(),
+            _getTitle(),
           ],
         ),
-      ),
-    );
+      );
+
+  Widget _getColorContainer() => Container(
+        width: colorContainerWidth,
+        decoration: BoxDecoration(
+            border: Border.all(
+                color: _subject.color, width: 5, style: BorderStyle.solid),
+            borderRadius: const BorderRadius.horizontal(
+              left: Radius.circular(8),
+            ),
+            color: _subject.color),
+      );
+
+  Widget _getTitle() => Expanded(
+          child: AutoSizeText(
+        _getTitleText(),
+        style: const TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            letterSpacing: 1.2,
+            fontWeight: FontWeight.w500),
+        maxLines: 2,
+        textAlign: TextAlign.center,
+      ));
+
+  Widget _getBasicInfoTile(IconData icon, String text, Color color,
+          TextEditingController controller) =>
+      Container(
+        height: basicInfoTileHeight,
+        color: color,
+        child: Row(
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(left: 8, right: _editMode ? 4.0 : 8.0),
+              child: Icon(icon, color: Theme.of(context).primaryColor),
+            ),
+            _editMode
+                ? _getEditMode(controller: controller)
+                : Expanded(
+                    child: Text(
+                    text,
+                    style: const TextStyle(fontSize: fontSize),
+                  ))
+          ],
+        ),
+      );
+
+  Widget _getEditMode(
+          {bool multiline = false, TextEditingController controller}) =>
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Container(
+                constraints: BoxConstraints(
+                    minHeight: textFieldHeight,
+                    maxHeight: multiline ? double.infinity : textFieldHeight),
+                decoration: _getBoxDecoration(),
+                child: TextFormField(
+                  maxLengthEnforcement: multiline
+                      ? MaxLengthEnforcement.enforced
+                      : MaxLengthEnforcement.none,
+                  maxLines: multiline ? null : 1,
+                  keyboardType:
+                      multiline ? TextInputType.multiline : TextInputType.text,
+                  controller: controller,
+                  decoration: _getInputDecoration(multiline: multiline),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
 
   Widget _getTimetableOccurrenceNote() {
     String text = _timetableOccurrence.eventNote;
@@ -502,8 +512,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding:
-                                const EdgeInsets.only(right: 6, top: 2),
+                            padding: const EdgeInsets.only(right: 6, top: 2),
                             child: Text(_subject.generalNote,
                                 style: const TextStyle(fontSize: fontSize)),
                           ),
@@ -519,46 +528,47 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   Widget _getEditAndDeleteButton() => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [_getDeleteButton(), _getEditButton()],
-      ),
-    );
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [_getDeleteButton(), _getEditButton()],
+        ),
+      );
 
   Widget _getDeleteButton() => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Container(
+          height: buttonDiameter,
+          width: buttonDiameter,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(buttonDiameter / 2),
+              color: lighterColor),
+          child: IconButton(
+            onPressed: _editMode
+                ? _saveTimetableOccurrence
+                : _deleteTimetableOccurrence,
+            color: lighterColor,
+            icon: Icon(
+              _editMode ? Icons.check : Icons.delete,
+              color: Theme.of(context).primaryColor,
+            ),
+            tooltip: _loc.timetable_occurrence_delete_tooltip,
+          ),
+        ),
+      );
+
+  Widget _getEditButton() => Container(
         height: buttonDiameter,
         width: buttonDiameter,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(buttonDiameter / 2),
             color: lighterColor),
         child: IconButton(
-          onPressed:
-              _editMode ? _saveTimetableOccurrence : _deleteTimetableOccurrence,
+          onPressed: _editMode ? _cancelEditation : _editTimetableOccurrence,
           color: lighterColor,
-          icon: Icon(
-            _editMode ? Icons.check : Icons.delete,
-            color: Theme.of(context).primaryColor,
-          ),
-          tooltip: _loc.timetable_occurrence_delete_tooltip,
+          icon: Icon(_editMode ? Icons.clear : Icons.edit,
+              color: Theme.of(context).primaryColor),
+          tooltip: _loc.timetable_occurrence_edit_tooltip,
         ),
-      ),
-    );
-
-  Widget _getEditButton() => Container(
-      height: buttonDiameter,
-      width: buttonDiameter,
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(buttonDiameter / 2),
-          color: lighterColor),
-      child: IconButton(
-        onPressed: _editMode ? _cancelEditation : _editTimetableOccurrence,
-        color: lighterColor,
-        icon: Icon(_editMode ? Icons.clear : Icons.edit,
-            color: Theme.of(context).primaryColor),
-        tooltip: _loc.timetable_occurrence_edit_tooltip,
-      ),
-    );
+      );
 }

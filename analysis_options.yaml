@@ -40,8 +40,6 @@ linter:
     # "The for, if, and spread elements weren't supported until version 2.3.0,
     #  but this code is required to be able to run on earlier versions."
     prefer_for_elements_to_map_fromIterable: false
-    # Disable library types in public apis because in contradicts the suggested state management pattern
-    library_private_types_in_public_api: false
 
     # Rules recommended by effective darts
     avoid_catches_without_on_clauses: true

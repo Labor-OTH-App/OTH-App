@@ -16,7 +16,7 @@ class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({Key key}) : super(key: key);
 
   @override
-  _FeedbackScreenState createState() => _FeedbackScreenState();
+  State<FeedbackScreen> createState() => _FeedbackScreenState();
 }
 
 class _FeedbackScreenState extends State<FeedbackScreen> {
@@ -56,8 +56,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             //height: 370,
             height: 440,
             child: Padding(
-                padding:
-                    const EdgeInsets.only(top: 10, left: 8, right: 8),
+                padding: const EdgeInsets.only(top: 10, left: 8, right: 8),
                 child: Card(
                     elevation: 4,
                     color: const Color.fromRGBO(196, 196, 196, 1),
@@ -147,8 +146,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           )),
         ),
         Padding(
-          padding:
-              const EdgeInsets.only(left: 8, right: 8, top: 8, bottom: 8),
+          padding: const EdgeInsets.only(left: 8, right: 8, top: 8, bottom: 8),
           child: Text(
               //_selectedCat.toString(),
               giveTextback(_selectedCat),
@@ -309,7 +307,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
-      final XFile img = await ImagePicker().pickImage(source: ImageSource.gallery);
+      final XFile img =
+          await ImagePicker().pickImage(source: ImageSource.gallery);
       if (img != null) {
         selectedImages.add(await img.readAsBytes());
         setState(() {});
@@ -445,7 +444,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       }
 
       if (selectedImages.isNotEmpty) {
-        final imgArray = List.filled(selectedImages.length, '', growable: false);
+        final imgArray =
+            List.filled(selectedImages.length, '', growable: false);
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
           imgArray[iImg] =
               'data:image/png;base64,${base64Encode(selectedImages.elementAt(iImg))}';

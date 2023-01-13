@@ -17,7 +17,7 @@ class FreeRoomsFilter extends StatefulWidget {
       : super(key: key);
 
   @override
-  _FreeRoomsFilter createState() => _FreeRoomsFilter();
+  State<FreeRoomsFilter> createState() => _FreeRoomsFilter();
 }
 
 class _FreeRoomsFilter extends State<FreeRoomsFilter> {

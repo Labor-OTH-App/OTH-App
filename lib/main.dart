@@ -298,7 +298,7 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({Key key}) : super(key: key);
 
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 // ignore: prefer_mixin
@@ -403,7 +403,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               // scaling
               final double maxHeight = MediaQuery.of(context).size.height / 8;
               final double maxWidth = MediaQuery.of(context).size.width * 0.9;
-              final double marginLeftRight = MediaQuery.of(context).size.width * 0.05;
+              final double marginLeftRight =
+                  MediaQuery.of(context).size.width * 0.05;
               const double containerHeight = 35;
 
               return Row(

@@ -17,7 +17,7 @@ class EventCategoryDialog extends StatefulWidget {
       : super(key: key);
 
   @override
-  _EventCategoryDialogState createState() => _EventCategoryDialogState();
+  State<EventCategoryDialog> createState() => _EventCategoryDialogState();
 }
 
 class _EventCategoryDialogState extends State<EventCategoryDialog> {
@@ -99,7 +99,7 @@ class FilterList extends StatefulWidget {
   const FilterList({Key key, @required this.eventCategories}) : super(key: key);
 
   @override
-  _FilterListState createState() => _FilterListState();
+  State<FilterList> createState() => _FilterListState();
 }
 
 class _FilterListState extends State<FilterList> {

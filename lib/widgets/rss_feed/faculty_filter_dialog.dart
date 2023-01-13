@@ -17,7 +17,7 @@ class FacultyFilterDialog extends StatefulWidget {
   const FacultyFilterDialog({Key key}) : super(key: key);
 
   @override
-  _FacultyFilterDialogState createState() => _FacultyFilterDialogState();
+  State<FacultyFilterDialog> createState() => _FacultyFilterDialogState();
 }
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
@@ -142,7 +142,7 @@ class FacultyList extends StatefulWidget {
       : super(key: key);
 
   @override
-  _FacultyListState createState() => _FacultyListState();
+  State<FacultyList> createState() => _FacultyListState();
 }
 
 class _FacultyListState extends State<FacultyList> {

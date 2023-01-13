@@ -19,7 +19,7 @@ class BusConnectionOverviewScreen extends StatefulWidget {
   const BusConnectionOverviewScreen({Key key}) : super(key: key);
 
   @override
-  _BusConnectionOverviewScreenState createState() =>
+  State<BusConnectionOverviewScreen> createState() =>
       _BusConnectionOverviewScreenState();
 }
 

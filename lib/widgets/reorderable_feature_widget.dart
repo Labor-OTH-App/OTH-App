@@ -31,7 +31,7 @@ class RearrangeableFeaturePageview extends StatefulWidget {
       : super(key: key);
 
   @override
-  _RearrangeableFeaturePageviewState createState() =>
+  State<RearrangeableFeaturePageview> createState() =>
       _RearrangeableFeaturePageviewState();
 }
 
@@ -96,35 +96,36 @@ class _RearrangeableFeaturePageviewState
   bool _isUpdatingBeforeAnimation = false;
 
   Widget _buildNotificationIcon(
-      int notificationCount, bool visible, String name) => Visibility(
-        visible: notificationCount > 0 && visible,
-        child: Positioned(
-          right: 0,
-          child: Container(
-            padding: const EdgeInsets.all(3),
-            decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                //borderRadius: BorderRadius.circular(10),
-                color: Colors.deepOrange),
-            constraints: const BoxConstraints(
-              minWidth: 20,
-              minHeight: 20,
+          int notificationCount, bool visible, String name) =>
+      Visibility(
+          visible: notificationCount > 0 && visible,
+          child: Positioned(
+            right: 0,
+            child: Container(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  //borderRadius: BorderRadius.circular(10),
+                  color: Colors.deepOrange),
+              constraints: const BoxConstraints(
+                minWidth: 20,
+                minHeight: 20,
+              ),
+              child: Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    '$notificationCount',
+                    semanticsLabel:
+                        '${_loc.reorderable_feature_notification_count} '
+                        '$name: $notificationCount',
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 16,
+                    ),
+                    // textAlign: TextAlign.center,
+                  )),
             ),
-            child: Align(
-                alignment: Alignment.center,
-                child: Text(
-                  '$notificationCount',
-                  semanticsLabel:
-                      '${_loc.reorderable_feature_notification_count} '
-                      '$name: $notificationCount',
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 16,
-                  ),
-                  // textAlign: TextAlign.center,
-                )),
-          ),
-        ));
+          ));
 
   Widget _buildNotificationBadge(String name) {
     if (name == 'JOBBÖRSE') {
@@ -156,8 +157,8 @@ class _RearrangeableFeaturePageviewState
   // swapping works like homescreen of ios or android; every affected items postion increases or decreases
   // if no animation is wanted, the widgets are swapped instantaniously
   // todo?: use https://pub.dev/packages/reorderables to make animation look more smooth (currently no support for 2 pages)
-  Future<void> _reorderFeatureList(Feature draggedFeature, Feature dragTargetFeature,
-      bool swapAnimation) async {
+  Future<void> _reorderFeatureList(Feature draggedFeature,
+      Feature dragTargetFeature, bool swapAnimation) async {
     setState(() {
       // make dragged feature invisible so it is not seen on previous position before animations are run
       _opacityMap[draggedFeature] = 0.0;
@@ -230,8 +231,10 @@ class _RearrangeableFeaturePageviewState
   }
 
   List<Feature> _buildFeatureListFromStrings(List<String> featureStrings) {
-    final Map<String, Feature> stringToFeature = Map.fromIterable(Feature.values,
-        key: (f) => f.toString(), value: (f) => f);
+    final Map<String, Feature> stringToFeature = Map.fromIterable(
+        Feature.values,
+        key: (f) => f.toString(),
+        value: (f) => f);
     final List<Feature> orderedFeatures = [];
     for (final String featureString in featureStrings) {
       orderedFeatures.add(stringToFeature[featureString]);
@@ -240,8 +243,10 @@ class _RearrangeableFeaturePageviewState
   }
 
   List<String> _buildFeatureStringsFromFeatures(List<Feature> features) {
-    final Map<Feature, String> stringToFeature = Map.fromIterable(Feature.values,
-        key: (f) => f, value: (f) => f.toString());
+    final Map<Feature, String> stringToFeature = Map.fromIterable(
+        Feature.values,
+        key: (f) => f,
+        value: (f) => f.toString());
     final List<String> orderedFeatureStrings = [];
     for (final Feature feature in features) {
       orderedFeatureStrings.add(stringToFeature[feature]);
@@ -250,26 +255,27 @@ class _RearrangeableFeaturePageviewState
   }
 
   Widget _getFeatureButtonContainer(
-      homeScreenButtonSize, homeScreenButtonIconSize, icon, onPressed) => Container(
-        margin: const EdgeInsets.only(bottom: 2),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Theme.of(context).colorScheme.secondary,
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black26,
-              offset: Offset(0, 5),
-              blurRadius: 5,
-            ),
-          ],
-        ),
-        height: homeScreenButtonSize,
-        width: homeScreenButtonSize,
-        child: IconButton(
-            iconSize: homeScreenButtonIconSize,
-            color: Theme.of(context).primaryColor,
-            icon: icon,
-            onPressed: onPressed));
+          homeScreenButtonSize, homeScreenButtonIconSize, icon, onPressed) =>
+      Container(
+          margin: const EdgeInsets.only(bottom: 2),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Theme.of(context).colorScheme.secondary,
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black26,
+                offset: Offset(0, 5),
+                blurRadius: 5,
+              ),
+            ],
+          ),
+          height: homeScreenButtonSize,
+          width: homeScreenButtonSize,
+          child: IconButton(
+              iconSize: homeScreenButtonIconSize,
+              color: Theme.of(context).primaryColor,
+              icon: icon,
+              onPressed: onPressed));
 
   // This function is needed for switching the screen once a feature button has been dragged to the edge
   // of the screen and a new page in that direction exists.
@@ -465,15 +471,18 @@ class _RearrangeableFeaturePageviewState
     final Widget draggableFeatureButton = Expanded(
         child: Opacity(
             opacity: _opacityMap[feature],
-            child: DragTarget(builder: (context, accepted, rejected) => _getAnimatedBuilder(
-                  feature,
-                  featureButton,
-                  homeScreenButtonSize,
-                  homeScreenButtonIconSize,
-                  iconPath,
-                  onPressed), onWillAccept: (data) => true, onAccept: (data) {
-              _reorderFeatureList(data, feature, swapAnimation);
-            })));
+            child: DragTarget(
+                builder: (context, accepted, rejected) => _getAnimatedBuilder(
+                    feature,
+                    featureButton,
+                    homeScreenButtonSize,
+                    homeScreenButtonIconSize,
+                    iconPath,
+                    onPressed),
+                onWillAccept: (data) => true,
+                onAccept: (data) {
+                  _reorderFeatureList(data, feature, swapAnimation);
+                })));
     return draggableFeatureButton;
   }
 
@@ -487,15 +496,18 @@ class _RearrangeableFeaturePageviewState
     final Widget draggableFeatureButton = Flexible(
         child: Opacity(
             opacity: _opacityMap[feature],
-            child: DragTarget(builder: (context, accepted, rejected) => _getAnimatedBuilder(
-                  feature,
-                  featureButton,
-                  homeScreenButtonSize,
-                  homeScreenButtonIconSize,
-                  iconPath,
-                  onPressed), onWillAccept: (data) => true, onAccept: (data) {
-              _reorderFeatureList(data, feature, swapAnimation);
-            })));
+            child: DragTarget(
+                builder: (context, accepted, rejected) => _getAnimatedBuilder(
+                    feature,
+                    featureButton,
+                    homeScreenButtonSize,
+                    homeScreenButtonIconSize,
+                    iconPath,
+                    onPressed),
+                onWillAccept: (data) => true,
+                onAccept: (data) {
+                  _reorderFeatureList(data, feature, swapAnimation);
+                })));
     return draggableFeatureButton;
   }
 
@@ -510,7 +522,8 @@ class _RearrangeableFeaturePageviewState
 
   // Builds and returns a map containing a navigation button for each feature
   HashMap<Feature, Widget> _buildNavButtons() {
-    final HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
+    final HashMap<Feature, Widget> featureButtonMap =
+        HashMap<Feature, Widget>();
     featureButtonMap.putIfAbsent(
         Feature.news_feed,
         () => _buildDraggableFeatureNavButton(
@@ -659,8 +672,8 @@ class _RearrangeableFeaturePageviewState
     return rows;
   }
 
-  int _getTotalPageAmount() => (navButtonList.length / (featureRowsPerPage * featuresPerRow))
-        .ceil();
+  int _getTotalPageAmount() =>
+      (navButtonList.length / (featureRowsPerPage * featuresPerRow)).ceil();
 
   int _getIndexOfLastRowOfPage(int currentIndex, int remaingFeatureAmount) {
     final int rowsNeededForRemainingFeatures =
@@ -701,7 +714,8 @@ class _RearrangeableFeaturePageviewState
           )
         ];
       }
-      final int remainingFeatureAmount = navButtonList.length - i * featuresPerPage;
+      final int remainingFeatureAmount =
+          navButtonList.length - i * featuresPerPage;
       final int indexOfLastRowOfPage =
           _getIndexOfLastRowOfPage(i, remainingFeatureAmount);
       rowsToAdd.addAll(featureRows.getRange(
@@ -774,7 +788,8 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
       : super(parent: parent);
 
   @override
-  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) => CustomPageViewScrollPhysics(parent: buildParent(ancestor));
+  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) =>
+      CustomPageViewScrollPhysics(parent: buildParent(ancestor));
 
   @override
   SpringDescription get spring => const SpringDescription(

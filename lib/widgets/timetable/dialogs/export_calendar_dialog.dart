@@ -13,7 +13,7 @@ class ExportCalendarDialog extends StatefulWidget {
   const ExportCalendarDialog({Key key}) : super(key: key);
 
   @override
-  _ExportCalendarDialogState createState() => _ExportCalendarDialogState();
+  State<ExportCalendarDialog> createState() => _ExportCalendarDialogState();
 }
 
 class _ExportCalendarDialogState extends State<ExportCalendarDialog> {

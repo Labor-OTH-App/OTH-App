@@ -8,7 +8,7 @@ class DaySelectionDialog extends StatefulWidget {
   const DaySelectionDialog({Key key, this.selectedWeekday}) : super(key: key);
 
   @override
-  _DaySelectionDialogState createState() => _DaySelectionDialogState();
+  State<DaySelectionDialog> createState() => _DaySelectionDialogState();
 }
 
 class _DaySelectionDialogState extends State<DaySelectionDialog> {
@@ -34,17 +34,17 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
           primary: true,
           itemCount: 7,
           itemBuilder: (context, index) => RadioListTile(
-              activeColor: Theme.of(context).primaryColor,
-              groupValue: _selectedDay,
-              value: index,
-              title: Text(
-                getLocalizedWeekdayByIndex(context, index),
-              ),
-              onChanged: (newVal) {
-                _selectedDay = newVal;
-                setState(() {});
-              },
+            activeColor: Theme.of(context).primaryColor,
+            groupValue: _selectedDay,
+            value: index,
+            title: Text(
+              getLocalizedWeekdayByIndex(context, index),
             ),
+            onChanged: (newVal) {
+              _selectedDay = newVal;
+              setState(() {});
+            },
+          ),
         ),
       ),
       actions: <Widget>[

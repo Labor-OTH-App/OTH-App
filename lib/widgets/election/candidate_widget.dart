@@ -21,7 +21,7 @@ class CandidateWidget extends StatefulWidget {
       : super(key: key);
 
   @override
-  _CandidateWidgetState createState() => _CandidateWidgetState();
+  State<CandidateWidget> createState() => _CandidateWidgetState();
 }
 
 class _CandidateWidgetState extends State<CandidateWidget> {
@@ -61,102 +61,103 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   }
 
   Widget _getContent() => Padding(
-      padding: const EdgeInsets.all(0),
-      child: Padding(
-        padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
-        child: GestureDetector(
-          onTap: () => Navigator.of(context).pushNamed(
-              CandidateDetailScreen.routeName,
-              arguments: CandidateDetailScreenArguments(candidate: candidate)),
-          child: Card(
-            elevation: 5,
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 2),
-            shadowColor: Colors.black,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Column(
-              children: <Widget>[
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  verticalDirection: VerticalDirection.down,
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 4, 4),
-                      child: CircleAvatar(
-                        radius: 40,
-                        backgroundColor: Colors.grey,
-                        backgroundImage: CachedNetworkImageProvider(
-                            '${getApiUrl()}${APIConfig.electionCandidatesApi}/${candidate.id}/image'),
+        padding: const EdgeInsets.all(0),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
+          child: GestureDetector(
+            onTap: () => Navigator.of(context).pushNamed(
+                CandidateDetailScreen.routeName,
+                arguments:
+                    CandidateDetailScreenArguments(candidate: candidate)),
+            child: Card(
+              elevation: 5,
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 2),
+              shadowColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Column(
+                children: <Widget>[
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    verticalDirection: VerticalDirection.down,
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(8, 8, 4, 4),
+                        child: CircleAvatar(
+                          radius: 40,
+                          backgroundColor: Colors.grey,
+                          backgroundImage: CachedNetworkImageProvider(
+                              '${getApiUrl()}${APIConfig.electionCandidatesApi}/${candidate.id}/image'),
+                        ),
                       ),
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                left: 10, top: 8, bottom: 8),
-                            child: Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
-                                      Text(
-                                          '${candidate.firstName} ${candidate.lastName}',
-                                          style: const TextStyle(
-                                              fontSize: 16,
-                                              color: Colors.black)),
-                                      Text(candidate.course,
-                                          style: const TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.black54)),
-                                      Text(
-                                          '${_loc.election_candidate_widget_semester} ${candidate.term}',
-                                          style: const TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.black54)),
-                                      const Text(''),
-                                      Text(
-                                          (candidate.motto != null &&
-                                                  candidate.motto != '')
-                                              ? '\'${candidate.motto}\''
-                                              : '',
-                                          style: const TextStyle(
-                                              fontSize: 17,
-                                              color: Colors.black54)),
-                                    ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  left: 10, top: 8, bottom: 8),
+                              child: Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisSize: MainAxisSize.max,
+                                      children: [
+                                        Text(
+                                            '${candidate.firstName} ${candidate.lastName}',
+                                            style: const TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.black)),
+                                        Text(candidate.course,
+                                            style: const TextStyle(
+                                                fontSize: 14,
+                                                color: Colors.black54)),
+                                        Text(
+                                            '${_loc.election_candidate_widget_semester} ${candidate.term}',
+                                            style: const TextStyle(
+                                                fontSize: 14,
+                                                color: Colors.black54)),
+                                        const Text(''),
+                                        Text(
+                                            (candidate.motto != null &&
+                                                    candidate.motto != '')
+                                                ? '\'${candidate.motto}\''
+                                                : '',
+                                            style: const TextStyle(
+                                                fontSize: 17,
+                                                color: Colors.black54)),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    IconButton(
-                      icon: Icon(candidate.isFavorite
-                          ? Icons.bookmark
-                          : Icons.bookmark_border),
-                      iconSize: 30,
-                      tooltip: candidate.isFavorite
-                          ? _loc.election_candidate_widget_favorite_delete
-                          : _loc.election_candidate_widget_favorite_add,
-                      onPressed: () async {
-                        BlocProvider.of<CandidateBloc>(context)
-                            .add(UpdateFavoriteStatus(candidate));
-                      },
-                    ),
-                  ],
-                ),
-              ],
+                      IconButton(
+                        icon: Icon(candidate.isFavorite
+                            ? Icons.bookmark
+                            : Icons.bookmark_border),
+                        iconSize: 30,
+                        tooltip: candidate.isFavorite
+                            ? _loc.election_candidate_widget_favorite_delete
+                            : _loc.election_candidate_widget_favorite_add,
+                        onPressed: () async {
+                          BlocProvider.of<CandidateBloc>(context)
+                              .add(UpdateFavoriteStatus(candidate));
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
 }

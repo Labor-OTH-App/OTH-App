@@ -23,7 +23,7 @@ class FoodList extends StatefulWidget {
       : super(key: key);
 
   @override
-  _FoodListState createState() => _FoodListState();
+  State<FoodList> createState() => _FoodListState();
 }
 
 class _FoodListState extends State<FoodList> {
@@ -38,10 +38,10 @@ class _FoodListState extends State<FoodList> {
       controller: widget.pageController,
       onPageChanged: widget.onPageChanged,
       itemBuilder: (context, _) => BlocConsumer(
-          bloc: BlocProvider.of<CanteenPlanBloc>(context),
-          listener: _buildUiOnState,
-          builder: _buildUiOnState,
-        ),
+        bloc: BlocProvider.of<CanteenPlanBloc>(context),
+        listener: _buildUiOnState,
+        builder: _buildUiOnState,
+      ),
       itemCount: widget.selectableDates.length,
     );
   }
@@ -76,14 +76,14 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _getErrorContent() => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Center(
-        child: Text(
-          _loc.canteen_food_list_error,
-          textAlign: TextAlign.center,
+        padding: const EdgeInsets.all(16),
+        child: Center(
+          child: Text(
+            _loc.canteen_food_list_error,
+            textAlign: TextAlign.center,
+          ),
         ),
-      ),
-    );
+      );
 
   List<Widget> _buildFoodListWidgets(Map<dynamic, List<Food>> groupedFood) {
     final widgetList = <Widget>[];
@@ -127,8 +127,8 @@ class _FoodListState extends State<FoodList> {
                   decoration: const BoxDecoration(
                     color: Color(0xffe3e3e3),
                   ),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 15, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
                   child: Text(group,
                       style: TextStyle(
                           color: Theme.of(context).primaryColor,
@@ -185,40 +185,41 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _giveImage(Food food) => food.url != null
-        ? Image.network('https://${food.url}')
-        : foodBackupPictures.containsKey(food.name)
-            ? Image(image: AssetImage(foodBackupPictures[food.name]))
-            : const Image(
-                image: AssetImage(
-                    'assets/icons/mensa_extra/No_image_available.png'));
+      ? Image.network('https://${food.url}')
+      : foodBackupPictures.containsKey(food.name)
+          ? Image(image: AssetImage(foodBackupPictures[food.name]))
+          : const Image(
+              image: AssetImage(
+                  'assets/icons/mensa_extra/No_image_available.png'));
 
   void _showImage(BuildContext context, Image img) {
     if (img != null) {
       showGeneralDialog(
           context: context,
-          pageBuilder: (dialogContex, animation, secondaryAnimation) => GestureDetector(
-                onTap: () {
-                  Navigator.of(context).pop();
-                },
-                child: PhotoView(
-                  imageProvider: img.image,
-                  minScale: PhotoViewComputedScale.contained,
-                  maxScale: 5.0,
-                )));
+          pageBuilder: (dialogContex, animation, secondaryAnimation) =>
+              GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: PhotoView(
+                    imageProvider: img.image,
+                    minScale: PhotoViewComputedScale.contained,
+                    maxScale: 5.0,
+                  )));
     }
   }
 
   Widget _buildTrailingIcon(Food food) => Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: <Widget>[
-        Text(formatFoodPrice(food.foodPrice.student)),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: _buildIngredientIconFor(food),
-        )
-      ],
-    );
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: <Widget>[
+          Text(formatFoodPrice(food.foodPrice.student)),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: _buildIngredientIconFor(food),
+          )
+        ],
+      );
 
   List<IconTheme> _buildIngredientIconFor(Food food) {
     final ingredients = food.ingredients.toSet();

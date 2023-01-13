@@ -23,7 +23,7 @@ class JobMarketSearchWidget extends StatefulWidget {
       : super(key: key);
 
   @override
-  _JobMarketSearchWidgetState createState() => _JobMarketSearchWidgetState();
+  State<JobMarketSearchWidget> createState() => _JobMarketSearchWidgetState();
 }
 
 class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {

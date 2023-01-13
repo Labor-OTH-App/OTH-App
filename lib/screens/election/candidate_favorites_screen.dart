@@ -15,7 +15,7 @@ class CandidateFavoritesScreen extends StatefulWidget {
   const CandidateFavoritesScreen({Key key}) : super(key: key);
 
   @override
-  _CandidateFavoritesScreenState createState() =>
+  State<CandidateFavoritesScreen> createState() =>
       _CandidateFavoritesScreenState();
 }
 
@@ -75,10 +75,10 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       );
 
   Widget _favoriteCandidatesListView() => BlocConsumer(
-      bloc: BlocProvider.of<CandidateBloc>(context),
-      listener: buildUiOnState,
-      builder: buildUiOnState,
-    );
+        bloc: BlocProvider.of<CandidateBloc>(context),
+        listener: buildUiOnState,
+        builder: buildUiOnState,
+      );
 
   Widget buildUiOnState(BuildContext context, CandidateState state) {
     if (state is CandidateUninitialized || state is CandidateLoading) {
@@ -94,38 +94,39 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   }
 
   Widget _getNoContent() => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(
-        _loc.election_candidate_favorites_no_content,
-        textAlign: TextAlign.center,
-      ),
-    );
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          _loc.election_candidate_favorites_no_content,
+          textAlign: TextAlign.center,
+        ),
+      );
 
-  Widget _getLoadedContent(List<Candidate> favoriteCandidates) => ListView.builder(
-      shrinkWrap: true,
-      itemCount: favoriteCandidates.length,
-      itemBuilder: (BuildContext context, int index) => CandidateWidget(
-          key: Key(favoriteCandidates[index].id.toString()),
-          candidate: favoriteCandidates[index],
-          isFavorite: favoriteCandidates[index].isFavorite),
-    );
+  Widget _getLoadedContent(List<Candidate> favoriteCandidates) =>
+      ListView.builder(
+        shrinkWrap: true,
+        itemCount: favoriteCandidates.length,
+        itemBuilder: (BuildContext context, int index) => CandidateWidget(
+            key: Key(favoriteCandidates[index].id.toString()),
+            candidate: favoriteCandidates[index],
+            isFavorite: favoriteCandidates[index].isFavorite),
+      );
 
   Widget _getLoadingContent() => Center(
-      child: LoadingIndicator(context).get(),
-    );
+        child: LoadingIndicator(context).get(),
+      );
 
   Widget _getErrorContent() => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(
-        _loc.election_candidate_favorites_error,
-        textAlign: TextAlign.center,
-      ),
-    );
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          _loc.election_candidate_favorites_error,
+          textAlign: TextAlign.center,
+        ),
+      );
 
   Future _asyncConfirmDialog(BuildContext context) async => showDialog(
-      context: context,
-      barrierDismissible: false, // user must tap button for close dialog!
-      builder: (BuildContext context) => AlertDialog(
+        context: context,
+        barrierDismissible: false, // user must tap button for close dialog!
+        builder: (BuildContext context) => AlertDialog(
           title: Text(_loc.election_candidate_favorites_dialog_title),
           content: Text(_loc.election_candidate_favorites_dialog_content),
           actions: [
@@ -143,5 +144,5 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
             )
           ],
         ),
-    );
+      );
 }

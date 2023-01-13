@@ -15,7 +15,7 @@ class RoomFinderDetailRoomsScreen extends StatefulWidget {
   const RoomFinderDetailRoomsScreen({Key key}) : super(key: key);
 
   @override
-  _RoomFinderDetailRoomsScreenState createState() =>
+  State<RoomFinderDetailRoomsScreen> createState() =>
       _RoomFinderDetailRoomsScreenState();
 }
 
@@ -64,24 +64,24 @@ class _RoomFinderDetailRoomsScreenState
       ));
 
   Widget _getErrorContent() => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Center(
-        child: Text(
-          _loc.roomfinder_detail_rooms_error,
-          textAlign: TextAlign.center,
+        padding: const EdgeInsets.all(16),
+        child: Center(
+          child: Text(
+            _loc.roomfinder_detail_rooms_error,
+            textAlign: TextAlign.center,
+          ),
         ),
-      ),
-    );
+      );
 
   Widget _getLoadedContent() => Scaffold(
-      appBar: _appBarView(),
-      body: ListView(
-        primary: true,
-        children: <Widget>[
-          _roomItemsListView(),
-        ],
-      ),
-    );
+        appBar: _appBarView(),
+        body: ListView(
+          primary: true,
+          children: <Widget>[
+            _roomItemsListView(),
+          ],
+        ),
+      );
 
   Widget _appBarView() => AppBar(
       title:

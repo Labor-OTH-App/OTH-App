@@ -19,7 +19,7 @@ class SubjectForm extends StatefulWidget {
   const SubjectForm({Key key, this.subject, this.onChanged}) : super(key: key);
 
   @override
-  _SubjectFormState createState() => _SubjectFormState();
+  State<SubjectForm> createState() => _SubjectFormState();
 }
 
 class _SubjectFormState extends State<SubjectForm> {
@@ -140,25 +140,25 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   InputDecoration _getInputDecoration(String hintText) => InputDecoration(
-      hintText: hintText,
-      errorMaxLines: 1,
-      errorText: 'Null',
-      errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: hintText == _loc.timetable_subject_form_informations
-          ? const EdgeInsets.only(left: 5, top: 0, bottom: 6)
-          : const EdgeInsets.only(left: 5, top: 0, right: 4),
-      border: InputBorder.none,
-      hintStyle: TextStyle(
-          color: hintText == _loc.timetable_subject_form_informations
-              ? textColor
-              : _error
-                  ? Colors.red.shade700
-                  : textColor),
-    );
+        hintText: hintText,
+        errorMaxLines: 1,
+        errorText: 'Null',
+        errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
+        contentPadding: hintText == _loc.timetable_subject_form_informations
+            ? const EdgeInsets.only(left: 5, top: 0, bottom: 6)
+            : const EdgeInsets.only(left: 5, top: 0, right: 4),
+        border: InputBorder.none,
+        hintStyle: TextStyle(
+            color: hintText == _loc.timetable_subject_form_informations
+                ? textColor
+                : _error
+                    ? Colors.red.shade700
+                    : textColor),
+      );
 
   BoxDecoration _getBoxDecoration() => const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
+      color: Colors.white,
+      borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
 
   void _selectColor(Color color) {
     if (_selectedColor != color) widget.onChanged('_');
@@ -238,194 +238,194 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Widget _getSubjectFormFields() => Padding(
-      padding: const EdgeInsets.all(8),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
-            child: Text(
-              _loc.timetable_subject_form_general_infos,
-              style: const TextStyle(
-                  fontSize: foodSizeFilter, fontWeight: FontWeight.w500),
+        padding: const EdgeInsets.all(8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
+              child: Text(
+                _loc.timetable_subject_form_general_infos,
+                style: const TextStyle(
+                    fontSize: foodSizeFilter, fontWeight: FontWeight.w500),
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 8, bottom: 4),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _getNameField(),
-                _getShortNameField(),
-              ],
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _getNameField(),
+                  _getShortNameField(),
+                ],
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 8, bottom: 4),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _getProfessorField(),
-                _getColorField(),
-              ],
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _getProfessorField(),
+                  _getColorField(),
+                ],
+              ),
             ),
-          ),
-          _getInfoField(),
-        ],
-      ),
-    );
+            _getInfoField(),
+          ],
+        ),
+      );
 
   Widget _getNameField() => Container(
-      width: MediaQuery.of(context).size.width - 132,
-      height: textFieldHeight,
-      decoration: _getBoxDecoration(),
-      child: BlocBuilder<LectureBloc, LectureState>(
-          bloc: BlocProvider.of<LectureBloc>(context),
-          builder: (BuildContext context, LectureState state) {
-            if (state is LectureLoading) {
-              return _buildDefaultTextFormField();
-            } else if (state is LectureLoaded) {
-              _lectures = state.lectures;
-              return _buildTypeAheadFormField();
-            }
-            return _buildDefaultTextFormField();
-          }),
-    );
-
-  Widget _buildDefaultTextFormField() => TextFormField(
-      decoration: _getInputDecoration(_loc.timetable_subject_form_name),
-      initialValue: _subject.name,
-      focusNode: _nameFocus,
-      textInputAction: TextInputAction.next,
-      onFieldSubmitted: (_) {
-        _changeFieldFocus(context, _nameFocus, _shortNameFocus);
-      },
-      validator: _validateName,
-      onChanged: widget.onChanged,
-      onSaved: _saveName,
-    );
-
-  Widget _buildTypeAheadFormField() => TypeAheadFormField<Lecture>(
-      itemBuilder: (context, suggestion) => ListTile(
-          title: Text(suggestion.name),
-        ),
-      suggestionsCallback: _getNameSuggestions,
-      noItemsFoundBuilder: _getNoItemsFoundWidget,
-      onSuggestionSelected: (suggestion) {
-        _nameController.text = suggestion.name;
-        _shortNameController.text = suggestion.shortName;
-        _changeFieldFocus(context, _nameFocus, _professorFocus);
-      },
-      textFieldConfiguration: TextFieldConfiguration(
-        decoration: _getInputDecoration(_loc.timetable_subject_form_name),
-        onChanged: (text) {
-          widget.onChanged(text);
-        },
-        controller: _nameController,
-        focusNode: _nameFocus,
-        textInputAction: TextInputAction.next,
-        onSubmitted: (_) {
-          _changeFieldFocus(context, _nameFocus, _shortNameFocus);
-        },
-      ),
-      validator: _validateName,
-      onSaved: _saveName,
-    );
-
-  Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
-      padding: const EdgeInsets.all(8),
-      child: Text(
-        _loc.timetable_subject_form_no_recommendations,
-        style: TextStyle(
-            color: Theme.of(context).disabledColor, fontSize: foodSizeFilter),
-      ),
-    );
-
-  Widget _getShortNameField() => Container(
-      width: 75,
-      height: textFieldHeight,
-      decoration: _getBoxDecoration(),
-      child: TextFormField(
-        decoration:
-            _getInputDecoration(_loc.timetable_subject_form_abbreviation),
-        controller: _shortNameController,
-        focusNode: _shortNameFocus,
-        textInputAction: TextInputAction.next,
-        onFieldSubmitted: (_) {
-          _changeFieldFocus(context, _shortNameFocus, _professorFocus);
-        },
-        validator: _validateShortName,
-        onChanged: widget.onChanged,
-        onSaved: _saveShortName,
-      ),
-    );
-
-  Widget _getProfessorField() => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Container(
         width: MediaQuery.of(context).size.width - 132,
         height: textFieldHeight,
         decoration: _getBoxDecoration(),
-        child: TypeAheadFormField(
-          itemBuilder: (context, suggestion) => ListTile(
-              title: Text(suggestion),
-            ),
-          suggestionsCallback: _getProfSuggestions,
-          noItemsFoundBuilder: _getNoItemsFoundWidget,
-          onSuggestionSelected: (suggestion) {
-            _professorController.text = suggestion;
-            _changeFieldFocus(context, _professorFocus, _informationFocus);
-          },
-          textFieldConfiguration: TextFieldConfiguration(
-            decoration:
-                _getInputDecoration(_loc.timetable_subject_form_professor),
-            onChanged: (text) {
-              widget.onChanged(text);
-            },
-            controller: _professorController,
-            focusNode: _professorFocus,
-            textInputAction: TextInputAction.next,
-            onSubmitted: (_) {
-              _changeFieldFocus(context, _professorFocus, _informationFocus);
-            },
-          ),
-          validator: _validateProfessorAndColor,
-          onSaved: _saveProfessor,
-        ),
-      ),
-    );
+        child: BlocBuilder<LectureBloc, LectureState>(
+            bloc: BlocProvider.of<LectureBloc>(context),
+            builder: (BuildContext context, LectureState state) {
+              if (state is LectureLoading) {
+                return _buildDefaultTextFormField();
+              } else if (state is LectureLoaded) {
+                _lectures = state.lectures;
+                return _buildTypeAheadFormField();
+              }
+              return _buildDefaultTextFormField();
+            }),
+      );
 
-  Widget _getInfoField() => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Container(
-        height: textFieldHeight * 2,
+  Widget _buildDefaultTextFormField() => TextFormField(
+        decoration: _getInputDecoration(_loc.timetable_subject_form_name),
+        initialValue: _subject.name,
+        focusNode: _nameFocus,
+        textInputAction: TextInputAction.next,
+        onFieldSubmitted: (_) {
+          _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+        },
+        validator: _validateName,
+        onChanged: widget.onChanged,
+        onSaved: _saveName,
+      );
+
+  Widget _buildTypeAheadFormField() => TypeAheadFormField<Lecture>(
+        itemBuilder: (context, suggestion) => ListTile(
+          title: Text(suggestion.name),
+        ),
+        suggestionsCallback: _getNameSuggestions,
+        noItemsFoundBuilder: _getNoItemsFoundWidget,
+        onSuggestionSelected: (suggestion) {
+          _nameController.text = suggestion.name;
+          _shortNameController.text = suggestion.shortName;
+          _changeFieldFocus(context, _nameFocus, _professorFocus);
+        },
+        textFieldConfiguration: TextFieldConfiguration(
+          decoration: _getInputDecoration(_loc.timetable_subject_form_name),
+          onChanged: (text) {
+            widget.onChanged(text);
+          },
+          controller: _nameController,
+          focusNode: _nameFocus,
+          textInputAction: TextInputAction.next,
+          onSubmitted: (_) {
+            _changeFieldFocus(context, _nameFocus, _shortNameFocus);
+          },
+        ),
+        validator: _validateName,
+        onSaved: _saveName,
+      );
+
+  Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
+        padding: const EdgeInsets.all(8),
+        child: Text(
+          _loc.timetable_subject_form_no_recommendations,
+          style: TextStyle(
+              color: Theme.of(context).disabledColor, fontSize: foodSizeFilter),
+        ),
+      );
+
+  Widget _getShortNameField() => Container(
+        width: 75,
+        height: textFieldHeight,
         decoration: _getBoxDecoration(),
         child: TextFormField(
           decoration:
-              _getInputDecoration(_loc.timetable_subject_form_informations),
-          initialValue: _subject.generalNote,
-          focusNode: _informationFocus,
-          textInputAction: TextInputAction.done,
+              _getInputDecoration(_loc.timetable_subject_form_abbreviation),
+          controller: _shortNameController,
+          focusNode: _shortNameFocus,
+          textInputAction: TextInputAction.next,
           onFieldSubmitted: (_) {
-            _changeFieldFocus(context, _informationFocus, FocusNode());
+            _changeFieldFocus(context, _shortNameFocus, _professorFocus);
           },
-          maxLines: null,
-          keyboardType: TextInputType.multiline,
+          validator: _validateShortName,
           onChanged: widget.onChanged,
-          onSaved: _saveGeneralNote,
+          onSaved: _saveShortName,
         ),
-      ),
-    );
+      );
+
+  Widget _getProfessorField() => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Container(
+          width: MediaQuery.of(context).size.width - 132,
+          height: textFieldHeight,
+          decoration: _getBoxDecoration(),
+          child: TypeAheadFormField(
+            itemBuilder: (context, suggestion) => ListTile(
+              title: Text(suggestion),
+            ),
+            suggestionsCallback: _getProfSuggestions,
+            noItemsFoundBuilder: _getNoItemsFoundWidget,
+            onSuggestionSelected: (suggestion) {
+              _professorController.text = suggestion;
+              _changeFieldFocus(context, _professorFocus, _informationFocus);
+            },
+            textFieldConfiguration: TextFieldConfiguration(
+              decoration:
+                  _getInputDecoration(_loc.timetable_subject_form_professor),
+              onChanged: (text) {
+                widget.onChanged(text);
+              },
+              controller: _professorController,
+              focusNode: _professorFocus,
+              textInputAction: TextInputAction.next,
+              onSubmitted: (_) {
+                _changeFieldFocus(context, _professorFocus, _informationFocus);
+              },
+            ),
+            validator: _validateProfessorAndColor,
+            onSaved: _saveProfessor,
+          ),
+        ),
+      );
+
+  Widget _getInfoField() => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Container(
+          height: textFieldHeight * 2,
+          decoration: _getBoxDecoration(),
+          child: TextFormField(
+            decoration:
+                _getInputDecoration(_loc.timetable_subject_form_informations),
+            initialValue: _subject.generalNote,
+            focusNode: _informationFocus,
+            textInputAction: TextInputAction.done,
+            onFieldSubmitted: (_) {
+              _changeFieldFocus(context, _informationFocus, FocusNode());
+            },
+            maxLines: null,
+            keyboardType: TextInputType.multiline,
+            onChanged: widget.onChanged,
+            onSaved: _saveGeneralNote,
+          ),
+        ),
+      );
 
   Widget _getColorField() => SizedBox(
-      width: 75,
-      height: textFieldHeight,
-      child: TextButton(
-          onPressed: () {
-            showDialog(
-              context: context,
-              builder: (BuildContext context) => AlertDialog(
+        width: 75,
+        height: textFieldHeight,
+        child: TextButton(
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (BuildContext context) => AlertDialog(
                   title: Text(_loc.timetable_subject_color_select),
                   content: SingleChildScrollView(
                     child: BlockPicker(
@@ -439,19 +439,19 @@ class _SubjectFormState extends State<SubjectForm> {
                     ),
                   ),
                 ),
-            );
-          },
-          style: TextButton.styleFrom(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(borderRadius),
+              );
+            },
+            style: TextButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(borderRadius),
+              ),
+              backgroundColor: _selectedColor,
             ),
-            backgroundColor: _selectedColor,
-          ),
-          child: Text(_loc.timetable_subject_color,
-              style: TextStyle(
-                  color: _selectedColor == null ||
-                          useWhiteForeground(_selectedColor)
-                      ? const Color(0xffffffff)
-                      : const Color(0xff000000)))),
-    );
+            child: Text(_loc.timetable_subject_color,
+                style: TextStyle(
+                    color: _selectedColor == null ||
+                            useWhiteForeground(_selectedColor)
+                        ? const Color(0xffffffff)
+                        : const Color(0xff000000)))),
+      );
 }

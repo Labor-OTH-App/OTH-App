@@ -15,7 +15,7 @@ class RoomItemWidget extends StatefulWidget {
       : super(key: key);
 
   @override
-  _RoomItemWidgetState createState() => _RoomItemWidgetState();
+  State<RoomItemWidget> createState() => _RoomItemWidgetState();
 }
 
 class _RoomItemWidgetState extends State<RoomItemWidget> {
@@ -93,8 +93,8 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                       ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(
-                          top: 5, right: 10, bottom: 10),
+                      padding:
+                          const EdgeInsets.only(top: 5, right: 10, bottom: 10),
                       child: _timesOfRooms(),
                     ),
                   ],
@@ -163,8 +163,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
 
   Widget _timesOfRooms() {
     for (final element in widget.room.times) {
-      AppLogger.d(
-          '${widget.room.longName}: ${element.start} ${element.end}');
+      AppLogger.d('${widget.room.longName}: ${element.start} ${element.end}');
     }
 
     if (widget.room.times[0].start == 'start' &&
@@ -185,18 +184,12 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         shrinkWrap: true,
         itemCount: widget.room.times.length,
         itemBuilder: (BuildContext context, int index) => Text(
-            '${_loc.room_item_free_from.toUpperCase()} ${widget.room.times[index].start == 'start'
-                    ? _loc.room_item_free_from_now.toUpperCase()
-                    : widget.room.times[index].start}${widget.room.times[index].end == 'end'
-                    ? ' - 20:00'
-                    : ' - ${widget.room.times[index].end}'}',
-            textAlign: TextAlign.right,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                fontSize: 17,
-                color: Colors.black,
-                fontWeight: FontWeight.normal),
-          ),
+          '${_loc.room_item_free_from.toUpperCase()} ${widget.room.times[index].start == 'start' ? _loc.room_item_free_from_now.toUpperCase() : widget.room.times[index].start}${widget.room.times[index].end == 'end' ? ' - 20:00' : ' - ${widget.room.times[index].end}'}',
+          textAlign: TextAlign.right,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+              fontSize: 17, color: Colors.black, fontWeight: FontWeight.normal),
+        ),
       );
     }
   }

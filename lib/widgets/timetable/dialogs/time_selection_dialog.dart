@@ -10,7 +10,7 @@ class TimeSelectionDialog extends StatefulWidget {
       : super(key: key);
 
   @override
-  _TimeSelectionDialogState createState() => _TimeSelectionDialogState();
+  State<TimeSelectionDialog> createState() => _TimeSelectionDialogState();
 }
 
 class _TimeSelectionDialogState extends State<TimeSelectionDialog> {

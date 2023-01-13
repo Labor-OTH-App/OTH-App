@@ -17,7 +17,7 @@ class CandidateOverviewScreen extends StatefulWidget {
   const CandidateOverviewScreen({Key key}) : super(key: key);
 
   @override
-  _CandidateOverviewScreenState createState() =>
+  State<CandidateOverviewScreen> createState() =>
       _CandidateOverviewScreenState();
 }
 

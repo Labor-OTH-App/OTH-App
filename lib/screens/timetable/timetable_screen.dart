@@ -29,7 +29,7 @@ class TimetableScreen extends StatefulWidget {
   const TimetableScreen({Key key}) : super(key: key);
 
   @override
-  _TimetableScreenState createState() => _TimetableScreenState();
+  State<TimetableScreen> createState() => _TimetableScreenState();
 }
 
 class _TimetableScreenState extends State<TimetableScreen> {

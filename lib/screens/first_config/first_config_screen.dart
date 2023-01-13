@@ -16,7 +16,7 @@ class FirstConfigScreen extends StatefulWidget {
   const FirstConfigScreen({Key key}) : super(key: key);
 
   @override
-  _FirstConfigScreenState createState() => _FirstConfigScreenState();
+  State<FirstConfigScreen> createState() => _FirstConfigScreenState();
 }
 
 class _FirstConfigScreenState extends State<FirstConfigScreen> {
@@ -35,19 +35,19 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     showDialog(
         context: context,
         builder: (context) => AlertDialog(
-            title: Text(title),
-            content: Text(
-              description,
-            ),
-            actions: <Widget>[
-              TextButton(
-                child: Text(_loc.first_config_dialog_okay),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              )
-            ],
-          ));
+              title: Text(title),
+              content: Text(
+                description,
+              ),
+              actions: <Widget>[
+                TextButton(
+                  child: Text(_loc.first_config_dialog_okay),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                )
+              ],
+            ));
   }
 
   @override

@@ -30,7 +30,7 @@ class SubjectTile extends StatefulWidget {
   const SubjectTile({Key key, this.subject}) : super(key: key);
 
   @override
-  _SubjectTileState createState() => _SubjectTileState();
+  State<SubjectTile> createState() => _SubjectTileState();
 }
 
 class _SubjectTileState extends State<SubjectTile> {
@@ -44,25 +44,26 @@ class _SubjectTileState extends State<SubjectTile> {
     showDialog(
         context: context,
         builder: (BuildContext ctx) => OthDeleteDialog(
-            title: loc.timetable_subject_tile_dialog_title,
-            contentText: '${loc.timetable_subject_tile_dialog_content_1} '
-                '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
-            onDelete: () async {
-              for (final Occurrence o in widget.subject.occurrences) {
-                if (o.reminder) {
-                  for (final TimetableOccurrence ttOcc in o.timetableOccurrences) {
-                    await flutterLocalNotificationsPlugin
-                        .cancel(ttOcc.id.hashCode);
+              title: loc.timetable_subject_tile_dialog_title,
+              contentText: '${loc.timetable_subject_tile_dialog_content_1} '
+                  '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
+              onDelete: () async {
+                for (final Occurrence o in widget.subject.occurrences) {
+                  if (o.reminder) {
+                    for (final TimetableOccurrence ttOcc
+                        in o.timetableOccurrences) {
+                      await flutterLocalNotificationsPlugin
+                          .cancel(ttOcc.id.hashCode);
+                    }
                   }
                 }
-              }
-              await TimetableStore.instance.delete(selectedSubject);
+                await TimetableStore.instance.delete(selectedSubject);
 
-              if (!mounted) return;
-              BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-              Navigator.of(context).pop();
-            },
-          ));
+                if (!mounted) return;
+                BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+                Navigator.of(context).pop();
+              },
+            ));
   }
 
   @override

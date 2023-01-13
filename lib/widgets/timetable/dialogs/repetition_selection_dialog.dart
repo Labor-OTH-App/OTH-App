@@ -9,7 +9,7 @@ class RepetitionSelectionDialog extends StatefulWidget {
       : super(key: key);
 
   @override
-  _RepetitionSelectionDialogState createState() =>
+  State<RepetitionSelectionDialog> createState() =>
       _RepetitionSelectionDialogState();
 }
 
@@ -36,20 +36,20 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
           primary: true,
           itemCount: 4,
           itemBuilder: (context, index) => RadioListTile(
-              activeColor: Theme.of(context).primaryColor,
-              groupValue: _selectedRepetition,
-              value: index,
-              title: Text(
-                getLocalizedRepetitionIntervalsByIndex(
-                  context,
-                  index,
-                ),
+            activeColor: Theme.of(context).primaryColor,
+            groupValue: _selectedRepetition,
+            value: index,
+            title: Text(
+              getLocalizedRepetitionIntervalsByIndex(
+                context,
+                index,
               ),
-              onChanged: (newVal) {
-                _selectedRepetition = newVal;
-                setState(() {});
-              },
             ),
+            onChanged: (newVal) {
+              _selectedRepetition = newVal;
+              setState(() {});
+            },
+          ),
         ),
       ),
       actions: <Widget>[

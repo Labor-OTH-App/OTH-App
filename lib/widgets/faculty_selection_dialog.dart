@@ -13,7 +13,7 @@ class FacultySelectionDialog extends StatefulWidget {
   const FacultySelectionDialog({Key key}) : super(key: key);
 
   @override
-  _FacultySelectionDialogState createState() => _FacultySelectionDialogState();
+  State<FacultySelectionDialog> createState() => _FacultySelectionDialogState();
 }
 
 class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
