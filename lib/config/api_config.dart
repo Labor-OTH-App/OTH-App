@@ -5,7 +5,7 @@ class APIConfig {
   static const ApiMode apiMode = ApiMode.stg;
 
   static const String prodApiUrl = 'https://im-vm-031.oth-regensburg.de';
-  static const String stgApiUrl = 'https://im-vm-031-staging.hs-regensburg.de';
+  static const String stgApiUrl = 'https://oth6.robertfent.dev';
 
   static const String apiVersionPath = '/v1';
 
