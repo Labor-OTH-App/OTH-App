@@ -204,20 +204,22 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       '${_loc.calendar_event_detail_organizer_contact}: ',
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    widget.event.organizer.email != Organizer.emailNullValue
-                        ? GestureDetector(
-                            child: Text(
-                              widget.event.organizer.email,
-                              style: const TextStyle(
-                                  color: Colors.blue,
-                                  decoration: TextDecoration.underline),
-                            ),
-                            onTap: () => _launchURL(
-                                'mailto:<${widget.event.organizer.email}>?body=\n'
-                                '\n\n\n\n'
-                                '${_loc.calendar_event_detail_organizer_sent}'),
-                          )
-                        : Text(widget.event.organizer.email),
+                    if (widget.event.organizer.email !=
+                        Organizer.emailNullValue)
+                      GestureDetector(
+                        child: Text(
+                          widget.event.organizer.email,
+                          style: const TextStyle(
+                              color: Colors.blue,
+                              decoration: TextDecoration.underline),
+                        ),
+                        onTap: () => _launchURL(
+                            'mailto:<${widget.event.organizer.email}>?body=\n'
+                            '\n\n\n\n'
+                            '${_loc.calendar_event_detail_organizer_sent}'),
+                      )
+                    else
+                      Text(widget.event.organizer.email),
                   ],
                 ),
               ),

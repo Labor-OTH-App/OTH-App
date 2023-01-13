@@ -391,13 +391,14 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               padding: EdgeInsets.only(left: 8, right: _editMode ? 4.0 : 8.0),
               child: Icon(icon, color: Theme.of(context).primaryColor),
             ),
-            _editMode
-                ? _getEditMode(controller: controller)
-                : Expanded(
-                    child: Text(
-                    text,
-                    style: const TextStyle(fontSize: fontSize),
-                  ))
+            if (_editMode)
+              _getEditMode(controller: controller)
+            else
+              Expanded(
+                  child: Text(
+                text,
+                style: const TextStyle(fontSize: fontSize),
+              ))
           ],
         ),
       );
@@ -460,22 +461,22 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                   top: _editMode ? 6.0 : 0.0),
               child: Icon(Icons.info, color: Theme.of(context).primaryColor),
             ),
-            _editMode
-                ? _getEditMode(
-                    controller: _eventNoteController, multiline: true)
-                : Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6, top: 2),
-                          child: Text(text,
-                              style: const TextStyle(fontSize: fontSize)),
-                        ),
-                      ],
+            if (_editMode)
+              _getEditMode(controller: _eventNoteController, multiline: true)
+            else
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6, top: 2),
+                      child: Text(text,
+                          style: const TextStyle(fontSize: fontSize)),
                     ),
-                  )
+                  ],
+                ),
+              )
           ],
         ),
       ),
@@ -503,22 +504,23 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                 child:
                     Icon(Icons.comment, color: Theme.of(context).primaryColor),
               ),
-              _editMode
-                  ? _getEditMode(
-                      controller: _generalNoteController, multiline: true)
-                  : Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(right: 6, top: 2),
-                            child: Text(_subject.generalNote,
-                                style: const TextStyle(fontSize: fontSize)),
-                          ),
-                        ],
+              if (_editMode)
+                _getEditMode(
+                    controller: _generalNoteController, multiline: true)
+              else
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6, top: 2),
+                        child: Text(_subject.generalNote,
+                            style: const TextStyle(fontSize: fontSize)),
                       ),
-                    )
+                    ],
+                  ),
+                )
             ],
           ),
         ),

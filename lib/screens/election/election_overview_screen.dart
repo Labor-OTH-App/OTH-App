@@ -182,8 +182,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                       children: <Widget>[
                         _buildText(
                           '${_loc.election_available_votes}:',
-                          const EdgeInsets.only(
-                              top: 8, bottom: 8, left: 30),
+                          const EdgeInsets.only(top: 8, bottom: 8, left: 30),
                         ),
                         const Expanded(child: Text(''))
                       ]),
@@ -255,7 +254,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   /// Note: this information may be better suited for the API instead of being provided in a static way
   /// as the amount of votes for certain university institutions may vary from time to time
   Map<String, int> _getVotingInformationMap() {
-    final Map<String, int> votingInfoMap = Map();
+    final Map<String, int> votingInfoMap = {};
     votingInfoMap.putIfAbsent('Senat', () => 2);
     votingInfoMap.putIfAbsent('Fakultätsrat', () => 4);
     votingInfoMap.putIfAbsent('Konvent', () => 16);
@@ -281,8 +280,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               _buildColumn(
                   votingInfoMap.entries.map((e) => _buildText(' x')).toList()),
               _buildColumn(votingInfoMap.entries.map((e) => Container(
-                  padding:
-                      const EdgeInsets.only(bottom: 5, left: 5, right: 5),
+                  padding: const EdgeInsets.only(bottom: 5, left: 5, right: 5),
                   child: const ImageIcon(
                       AssetImage('assets/icons/election/vote_checkbox.png'),
                       size: 18)))),

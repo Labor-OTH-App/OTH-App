@@ -35,11 +35,11 @@ linter:
     # https://dart-lang.github.io/linter/lints/prefer_collection_literals.html
     # "If you do need to support older versions of the SDK,
     #  then replace the set literal with code that creates the set without the use of a literal"
-    prefer_collection_literals: false
+    prefer_collection_literals: true
     # Disable prefer elements to map from iterable
     # "The for, if, and spread elements weren't supported until version 2.3.0,
     #  but this code is required to be able to run on earlier versions."
-    prefer_for_elements_to_map_fromIterable: false
+    prefer_for_elements_to_map_fromIterable: true
 
     # Rules recommended by effective darts
     avoid_catches_without_on_clauses: true
@@ -87,7 +87,7 @@ linter:
     prefer_final_in_for_each: true
     prefer_final_locals: true
     prefer_final_parameters: false
-    prefer_if_elements_to_conditional_expressions: false # requires flutter sdk >= 2.3.0
+    prefer_if_elements_to_conditional_expressions: true # requires flutter sdk >= 2.3.0
     prefer_int_literals: true
     prefer_relative_imports: false
     require_trailing_commas: false

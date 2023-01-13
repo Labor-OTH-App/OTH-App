@@ -416,7 +416,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             _getOccurrenceCard(),
             _getDeleteButton(),
           ]),
-          widget.last ? _getAddButton() : Container(),
+          if (widget.last) _getAddButton() else Container(),
         ],
       );
 
@@ -444,11 +444,12 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                 _getDayAndType(),
                 _getReminder(),
                 _getTimesAndRoom(),
-                widget.last
-                    ? const SizedBox(
-                        height: 22,
-                      )
-                    : Container(),
+                if (widget.last)
+                  const SizedBox(
+                    height: 22,
+                  )
+                else
+                  Container(),
               ],
             ),
           ),

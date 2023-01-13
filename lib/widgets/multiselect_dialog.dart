@@ -23,7 +23,7 @@ class MultiSelectDialog<V> extends StatefulWidget {
 
 class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
   AppLocalizations _loc;
-  final _selectedValues = Set<V>();
+  final _selectedValues = <V>{};
 
   @override
   void initState() {

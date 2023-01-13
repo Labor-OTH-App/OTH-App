@@ -20,13 +20,15 @@ class Organizer {
     description = 'keine Beschreibung verfügbar';
   }
 
-  String toJsonString() => '{ "name" : "$name", "email" : "$email", "description" : "$description"}';
+  String toJsonString() =>
+      '{ "name" : "$name", "email" : "$email", "description" : "$description"}';
 
   @override
-  String toString() => 'Organizer{name: $name, email: $email, description: $description}';
+  String toString() =>
+      'Organizer{name: $name, email: $email, description: $description}';
 
   Map<String, dynamic> toMap() {
-    final map = Map<String, dynamic>();
+    final map = <String, dynamic>{};
     map['name'] = name;
     map['email'] = email;
     map['description'] = description;

@@ -127,10 +127,11 @@ String getIconPathFor(String name) {
 }
 
 String formatIngredients(BuildContext context, List<String> ingredients) {
-  final ingredientLabels = Set<String>();
+  final ingredientLabels = <String>{};
   for (final ingredient in ingredients) {
-    final String ingredientLabel = getLabelingIngredients(context)[ingredient] ??
-        getLabelingAllergens(context)[ingredient];
+    final String ingredientLabel =
+        getLabelingIngredients(context)[ingredient] ??
+            getLabelingAllergens(context)[ingredient];
     if (ingredientLabel != null) {
       ingredientLabels.add(ingredientLabel);
     }

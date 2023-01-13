@@ -135,19 +135,20 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          widget.planUrl != null
-                              ? GestureDetector(
-                                  onTap: () => Navigator.pushNamed(
-                                        context,
-                                        PdfFromUrlScreen.routeName,
-                                        arguments: PdfScreenArguments(
-                                            title: _loc.room_item_plan,
-                                            pdfUrl: widget.planUrl,
-                                            errorMessage: _loc.room_item_error),
-                                      ),
-                                  child: const Icon(Icons.location_on,
-                                      size: 25, color: Colors.white))
-                              : const SizedBox(),
+                          if (widget.planUrl != null)
+                            GestureDetector(
+                                onTap: () => Navigator.pushNamed(
+                                      context,
+                                      PdfFromUrlScreen.routeName,
+                                      arguments: PdfScreenArguments(
+                                          title: _loc.room_item_plan,
+                                          pdfUrl: widget.planUrl,
+                                          errorMessage: _loc.room_item_error),
+                                    ),
+                                child: const Icon(Icons.location_on,
+                                    size: 25, color: Colors.white))
+                          else
+                            const SizedBox(),
                         ],
                       ),
                     ],

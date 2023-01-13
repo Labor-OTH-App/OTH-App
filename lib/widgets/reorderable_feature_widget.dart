@@ -231,10 +231,9 @@ class _RearrangeableFeaturePageviewState
   }
 
   List<Feature> _buildFeatureListFromStrings(List<String> featureStrings) {
-    final Map<String, Feature> stringToFeature = Map.fromIterable(
-        Feature.values,
-        key: (f) => f.toString(),
-        value: (f) => f);
+    final Map<String, Feature> stringToFeature = {
+      for (var f in Feature.values) f.toString(): f
+    };
     final List<Feature> orderedFeatures = [];
     for (final String featureString in featureStrings) {
       orderedFeatures.add(stringToFeature[featureString]);
@@ -243,10 +242,9 @@ class _RearrangeableFeaturePageviewState
   }
 
   List<String> _buildFeatureStringsFromFeatures(List<Feature> features) {
-    final Map<Feature, String> stringToFeature = Map.fromIterable(
-        Feature.values,
-        key: (f) => f,
-        value: (f) => f.toString());
+    final Map<Feature, String> stringToFeature = {
+      for (var f in Feature.values) f: f.toString()
+    };
     final List<String> orderedFeatureStrings = [];
     for (final Feature feature in features) {
       orderedFeatureStrings.add(stringToFeature[feature]);

@@ -95,15 +95,16 @@ class OverviewItemWidget extends StatelessWidget {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          buildings.plans.isNotEmpty
-                              ? GestureDetector(
-                                  onTap: () => showDialog(
-                                      context: context,
-                                      builder: (context) =>
-                                          _buildPlanDialog(context, loc)),
-                                  child: const Icon(Icons.location_on,
-                                      size: 25, color: Colors.white))
-                              : const SizedBox(),
+                          if (buildings.plans.isNotEmpty)
+                            GestureDetector(
+                                onTap: () => showDialog(
+                                    context: context,
+                                    builder: (context) =>
+                                        _buildPlanDialog(context, loc)),
+                                child: const Icon(Icons.location_on,
+                                    size: 25, color: Colors.white))
+                          else
+                            const SizedBox(),
                         ])
                   ],
                 ),

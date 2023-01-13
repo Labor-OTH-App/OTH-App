@@ -31,9 +31,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   String dropDownRoomTypeValue;
   String dropDownEquipmentValue;
   List<MultiSelectDialogItem<int>> multiItem = List.empty(growable: true);
-  Set<int> multiSelectedEqKey = Set();
+  Set<int> multiSelectedEqKey = {};
   List<Equipment> multiSelectedEqValues = List.empty(growable: true);
-  Set<int> multiSelectedRoomTypeKey = Set();
+  Set<int> multiSelectedRoomTypeKey = {};
   List<String> multiSelectedRoomTypeValues = List.empty(growable: true);
   MediaQueryData queryData;
 
@@ -207,7 +207,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       });
     } else {
       setState(() {
-        multiSelectedEqKey = Set<int>();
+        multiSelectedEqKey = <int>{};
         multiSelectedEqValues = [];
       });
     }
@@ -239,7 +239,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       });
     } else if (selectedValues.isEmpty) {
       setState(() {
-        multiSelectedRoomTypeKey = Set<int>();
+        multiSelectedRoomTypeKey = <int>{};
         multiSelectedRoomTypeValues = [];
       });
     }
@@ -535,8 +535,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       dropDownRoomTypeValue = null;
       dropDownEquipmentValue = null;
       multiItem = List.empty(growable: true);
-      multiSelectedEqKey = Set();
-      multiSelectedRoomTypeKey = Set();
+      multiSelectedEqKey = <int>{};
+      multiSelectedRoomTypeKey = <int>{};
     });
     _getSearchedRooms();
   }
