@@ -190,7 +190,7 @@ class _CalendarState extends State<Calendar> {
   Widget _buildCalendarDayCircle(int day, Color color, bool border) => Padding(
       padding: EdgeInsets.all(border ? 3.5 : 4.0),
       child: Stack(children: <Widget>[
-        Container(
+        DecoratedBox(
           decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(30),
@@ -199,14 +199,14 @@ class _CalendarState extends State<Calendar> {
                   : const Border()),
           child: Align(
               child: Text(
-                day.toString(),
-                semanticsLabel: '${_loc.calendar_day} $day',
-                style: TextStyle(
-                    fontSize: 14,
-                    color: color == _calendarTodaySelectedDayColor
-                        ? Colors.white
-                        : Colors.black),
-              )),
+            day.toString(),
+            semanticsLabel: '${_loc.calendar_day} $day',
+            style: TextStyle(
+                fontSize: 14,
+                color: color == _calendarTodaySelectedDayColor
+                    ? Colors.white
+                    : Colors.black),
+          )),
         ),
         _buildNotificationIcon(day, color, border)
       ]));
@@ -312,9 +312,7 @@ class _CalendarState extends State<Calendar> {
                 minWidth: 15,
                 minHeight: 15,
               ),
-              child: const Align(
-                
-              ),
+              child: const Align(),
               // textAlign: TextAlign.center,
             ));
       }

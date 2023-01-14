@@ -151,7 +151,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   /// Builds and returns the body widget that depends on the provided info coming from the API
   Widget _getLoadedContent(ElectionInfo info) => Padding(
       padding: const EdgeInsets.only(top: 126, left: 12, right: 12),
-      child: Container(
+      child: DecoratedBox(
         decoration: const BoxDecoration(
           boxShadow: [
             BoxShadow(

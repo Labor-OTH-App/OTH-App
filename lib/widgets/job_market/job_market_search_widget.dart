@@ -140,7 +140,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               }
             });
           },
-          child: Container(
+          child: DecoratedBox(
             decoration: BoxDecoration(
                 color: Theme.of(context).primaryColor,
                 borderRadius: const BorderRadius.all(Radius.circular(8))),

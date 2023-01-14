@@ -266,7 +266,7 @@ class _BusConnectionOverviewScreenState
     widgetList.addAll(busLineList.map((busLine) => Card(
           margin: const EdgeInsets.only(left: 4, right: 4, bottom: 1),
           elevation: 2,
-          child: Container(
+          child: DecoratedBox(
             decoration: const BoxDecoration(color: Colors.white),
             child: ListTile(
               dense: true,

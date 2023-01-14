@@ -212,8 +212,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     if (_startTime == null ||
         _startTime.isBefore(DateTime(
             _startTime.year, _startTime.month, _startTime.day, 8, 15)) ||
-        _startTime.isAfter(DateTime(
-            _startTime.year, _startTime.month, _startTime.day, 19))) {
+        _startTime.isAfter(
+            DateTime(_startTime.year, _startTime.month, _startTime.day, 19))) {
       setState(() {
         _error = true;
       });
@@ -422,7 +422,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   Widget _getOccurrenceCard() => Padding(
         padding: const EdgeInsets.only(right: 16, top: 16),
-        child: Container(
+        child: DecoratedBox(
           decoration: const BoxDecoration(
               color: backgroundColor,
               borderRadius: BorderRadius.all(Radius.circular(borderRadius)),

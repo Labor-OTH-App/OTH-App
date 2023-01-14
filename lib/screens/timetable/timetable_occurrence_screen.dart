@@ -294,7 +294,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
   Widget _getTimetableOccurrenceInfos() => Column(
         children: [
-          Container(
+          DecoratedBox(
             decoration: const BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
                 boxShadow: [
@@ -359,8 +359,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   Widget _getColorContainer() => Container(
         width: colorContainerWidth,
         decoration: BoxDecoration(
-            border: Border.all(
-                color: _subject.color, width: 5),
+            border: Border.all(color: _subject.color, width: 5),
             borderRadius: const BorderRadius.horizontal(
               left: Radius.circular(8),
             ),

@@ -153,6 +153,7 @@ linter:
     unnecessary_to_list_in_spreads: true
     unreachable_from_main: true
     use_colored_box: true # 1 issue
+    use_decorated_box: true # 8 issues
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

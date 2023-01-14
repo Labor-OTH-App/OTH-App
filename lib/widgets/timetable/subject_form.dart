@@ -221,7 +221,7 @@ class _SubjectFormState extends State<SubjectForm> {
 
     return Padding(
       padding: const EdgeInsets.only(right: 16),
-      child: Container(
+      child: DecoratedBox(
         decoration: const BoxDecoration(
             color: backgroundColor,
             borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
