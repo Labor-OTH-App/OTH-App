@@ -46,7 +46,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       } else if (event is DeleteFavorites) {
         _deleteFavouritesList();
       } else if (event is UpdateFilterType) {
-        _updateFiltertype(event.type);
+        _type = event.type;
       }
       // this._candidates = filterCandidatesForType(this._candidates, this._type);
       yield CandidateLoaded(_candidates, _favoriteCandidates, _type);
@@ -78,10 +78,6 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     }
 
     _electionFavoriteStore.update(_favoriteCandidates);
-  }
-
-  void _updateFiltertype(String type) {
-    _type = type;
   }
 
   void _deleteFavouritesList() {

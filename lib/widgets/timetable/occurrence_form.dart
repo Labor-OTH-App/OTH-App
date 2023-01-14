@@ -260,10 +260,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return null;
   }
 
-  void _saveRoom(String room) {
-    _occurrence.room = room;
-  }
-
   String _validateRepetition(String repetition) {
     if (repetition == null || repetition == '') {
       setState(() {
@@ -635,7 +631,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           },
           controller: _roomController,
         ),
-        onSaved: _occurrenceDeleted ? null : _saveRoom,
+        onSaved: _occurrenceDeleted
+            ? null
+            : (String room) => _occurrence.room = room,
       );
 
   Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
@@ -655,7 +653,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
         initialValue: _newOccurrence() ? null : _occurrence.room,
         onChanged: widget.onChanged,
-        onSaved: _occurrenceDeleted ? null : _saveRoom,
+        onSaved: _occurrenceDeleted
+            ? null
+            : (String room) => _occurrence.room = room,
       );
 
   Widget _getRepetitionField() => InkWell(

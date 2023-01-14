@@ -177,10 +177,6 @@ class _SubjectFormState extends State<SubjectForm> {
     return null;
   }
 
-  void _saveName(String name) {
-    _subject.name = name;
-  }
-
   String _validateShortName(String shortName) {
     if (shortName == null || shortName == '') {
       setState(() {
@@ -191,10 +187,6 @@ class _SubjectFormState extends State<SubjectForm> {
     return null;
   }
 
-  void _saveShortName(String shortName) {
-    _subject.shortName = shortName;
-  }
-
   String _validateProfessorAndColor(String professor) {
     if (professor == null || professor == '') {
       setState(() {
@@ -203,10 +195,6 @@ class _SubjectFormState extends State<SubjectForm> {
       return _loc.timetable_subject_form_validate_professor_and_color;
     }
     return null;
-  }
-
-  void _saveProfessor(String professor) {
-    _subject.professor = professor;
   }
 
   void _saveGeneralNote(String note) {
@@ -302,7 +290,7 @@ class _SubjectFormState extends State<SubjectForm> {
         },
         validator: _validateName,
         onChanged: widget.onChanged,
-        onSaved: _saveName,
+        onSaved: (String name) => _subject.name = name,
       );
 
   Widget _buildTypeAheadFormField() => TypeAheadFormField<Lecture>(
@@ -329,7 +317,7 @@ class _SubjectFormState extends State<SubjectForm> {
           },
         ),
         validator: _validateName,
-        onSaved: _saveName,
+        onSaved: (String name) => _subject.name = name,
       );
 
   Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
@@ -356,7 +344,7 @@ class _SubjectFormState extends State<SubjectForm> {
           },
           validator: _validateShortName,
           onChanged: widget.onChanged,
-          onSaved: _saveShortName,
+          onSaved: (String shortName) => _subject.shortName = shortName,
         ),
       );
 
@@ -390,7 +378,7 @@ class _SubjectFormState extends State<SubjectForm> {
               },
             ),
             validator: _validateProfessorAndColor,
-            onSaved: _saveProfessor,
+            onSaved: (String professor) => _subject.professor = professor,
           ),
         ),
       );
