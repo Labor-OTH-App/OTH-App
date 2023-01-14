@@ -42,17 +42,11 @@ Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
       regExpSemiStructuredDataToFoodInfo.allMatches(rawData.data.toString());
   for (final element in unsortedFoodInfo) {
     if (element[0].contains('www')) {
-      listFoodInfo.add(regExpFoodInfoToSortedUrl
-          .stringMatch(element[0].toString())
-          .toString());
+      listFoodInfo.add(regExpFoodInfoToSortedUrl.stringMatch(element[0]));
     } else if (element[0].contains(' <')) {
-      listFoodInfo.add(element[0]
-          .toString()
-          .substring(9, element[0].toString().indexOf(' <')));
+      listFoodInfo.add(element[0].substring(9, element[0].indexOf(' <')));
     } else if (element[0].contains('<')) {
-      listFoodInfo.add(element[0]
-          .toString()
-          .substring(9, element[0].toString().indexOf('<')));
+      listFoodInfo.add(element[0].substring(9, element[0].indexOf('<')));
     } else {
       listFoodInfo.add(null);
     }

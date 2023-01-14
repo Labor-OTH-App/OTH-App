@@ -290,10 +290,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               Padding(
                 padding: const EdgeInsets.only(left: 8),
                 child: _isDateSelected
-                    ? Text(
-                        DateFormat('dd.MM.yyyy')
-                            .format(selectedDate)
-                            .toString(),
+                    ? Text(DateFormat('dd.MM.yyyy').format(selectedDate),
                         textAlign: TextAlign.left)
                     : Text(_loc.freerooms_filter_day,
                         style: const TextStyle(

@@ -93,7 +93,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   Future _addEventToCalendar(Subject subject) async {
     for (final Occurrence occurrence in subject.occurrences) {
       final Event event =
-          createEvent(subject, occurrence, _selectedCalendar.id.toString());
+          createEvent(subject, occurrence, _selectedCalendar.id);
       final createEventResult =
           await _deviceCalendarPlugin.createOrUpdateEvent(event);
       if (!createEventResult.isSuccess &&

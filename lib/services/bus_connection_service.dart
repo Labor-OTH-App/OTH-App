@@ -61,16 +61,11 @@ class BusConnectionService {
             delay = 0;
           }
 
-          final int y =
-              int.parse(jsonLinkData['date'].toString().substring(0, 4));
-          final int m =
-              int.parse(jsonLinkData['date'].toString().substring(4, 6));
-          final int d =
-              int.parse(jsonLinkData['date'].toString().substring(6, 8));
-          final int hour =
-              int.parse(jsonLinkData['time'].toString().substring(0, 2));
-          final int minute =
-              int.parse(jsonLinkData['time'].toString().substring(3, 5));
+          final int y = int.parse(jsonLinkData['date'].substring(0, 4));
+          final int m = int.parse(jsonLinkData['date'].substring(4, 6));
+          final int d = int.parse(jsonLinkData['date'].substring(6, 8));
+          final int hour = int.parse(jsonLinkData['time'].substring(0, 2));
+          final int minute = int.parse(jsonLinkData['time'].substring(3, 5));
 
           final DateTime departureDateTime = DateTime(y, m, d, hour, minute);
 
@@ -85,7 +80,7 @@ class BusConnectionService {
             'Burgw.'
           ];
 
-          String routeDataStr = tdItem[2].innerHtml.toString().trim();
+          String routeDataStr = tdItem[2].innerHtml.trim();
 
           for (final name in removeStringFromRouteData) {
             routeDataStr = routeDataStr.replaceAll(name, '');
@@ -95,7 +90,7 @@ class BusConnectionService {
 
           if (departureDateTime != null &&
               routeData[0].innerHtml != null &&
-              tdItem[2].innerHtml.toString() != null) {
+              tdItem[2].innerHtml != null) {
             busLineItems.add(BusLine(
                 departureDateTime,
                 delay,

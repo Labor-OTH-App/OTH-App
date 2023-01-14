@@ -205,7 +205,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
             (equipment) => equipment.id == eqId,
             orElse: () => null);
 
-        eqItems.add(eq.name.toString());
+        eqItems.add(eq.name);
         count++;
       } else {
         break;

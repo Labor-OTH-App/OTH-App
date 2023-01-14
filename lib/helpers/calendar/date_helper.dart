@@ -131,10 +131,10 @@ String getFormattedDateString(BuildContext context, Event event) {
   final AppLocalizations loc = AppLocalizations.of(context);
 
   if (event.endTime.difference(event.startTime).inDays <= 1) {
-    return '${DateFormat.yMMMEd('de_DE').format(event.startTime)}\n${event.isAllDay ? loc.all_day : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'}';
+    return '${DateFormat.yMMMEd('de_DE').format(event.startTime)}\n${event.isAllDay ? loc.all_day : '${DateFormat.jm("de_DE").format(event.startTime)} - ${DateFormat.jm("de_DE").format(event.endTime)} Uhr'}';
   } else {
-    return '${DateFormat.yMMMEd('de_DE').format(event.startTime)} - ${DateFormat.yMMMEd("de_DE").format(event.endTime).toString()}\n${event.isAllDay ? loc.all_day : '${DateFormat.jm("de_DE").format(event.startTime).toString()} '
-        '- ${DateFormat.jm("de_DE").format(event.endTime).toString()} Uhr'}';
+    return '${DateFormat.yMMMEd('de_DE').format(event.startTime)} - ${DateFormat.yMMMEd("de_DE").format(event.endTime)}\n${event.isAllDay ? loc.all_day : '${DateFormat.jm("de_DE").format(event.startTime)} '
+        '- ${DateFormat.jm("de_DE").format(event.endTime)} Uhr'}';
   }
 }
 
@@ -143,12 +143,12 @@ String getFormattedHourString(BuildContext context, Event event) {
 
   return event.isAllDay
       ? loc.all_day
-      : '${DateFormat.jm("de_DE").format(event.startTime).toString()} - ${DateFormat.jm("de_DE").format(event.endTime).toString()} ${loc.o_clock}';
+      : '${DateFormat.jm("de_DE").format(event.startTime)} - ${DateFormat.jm("de_DE").format(event.endTime)} ${loc.o_clock}';
 }
 
 String getFormattedDateSpan(
     BuildContext context, DateTime startTime, DateTime endTime) {
   final AppLocalizations loc = AppLocalizations.of(context);
 
-  return '${DateFormat.yMMMEd('de_DE').format(startTime)}, ${DateFormat.jm("de_DE").format(startTime).toString()} - ${DateFormat.jm("de_DE").format(endTime).toString()} ${loc.o_clock}';
+  return '${DateFormat.yMMMEd('de_DE').format(startTime)}, ${DateFormat.jm("de_DE").format(startTime)} - ${DateFormat.jm("de_DE").format(endTime)} ${loc.o_clock}';
 }

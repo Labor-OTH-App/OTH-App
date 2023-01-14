@@ -48,9 +48,7 @@ class FeedItemWidget extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.only(right: 8, bottom: 8),
                           child: Text(
-                            DateFormat.yMMMEd('de_DE')
-                                .format(feedItem.date)
-                                .toString(),
+                            DateFormat.yMMMEd('de_DE').format(feedItem.date),
                             textAlign: TextAlign.right,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,

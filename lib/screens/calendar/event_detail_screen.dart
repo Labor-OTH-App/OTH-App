@@ -51,7 +51,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Future<void> _share() => Share.share(
-        ''
         '*${_loc.calendar_event_detail_share_come_by}*\n\n'
         '${_loc.calendar_event_detail_share_what}\n${widget.event.name}\n\n'
         '${_loc.calendar_event_detail_share_when}\n'
@@ -593,7 +592,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     await flutterLocalNotificationsPlugin.zonedSchedule(
         uuid,
         _event.name,
-        'Beginnt am ${DateFormat.yMMMEd("de_DE").format(_event.startTime).toString()} ${_event.isAllDay ? '(ganztägig)' : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime).toString()} Uhr'}',
+        'Beginnt am ${DateFormat.yMMMEd("de_DE").format(_event.startTime)} ${_event.isAllDay ? '(ganztägig)' : 'um ${DateFormat.jm("de_DE").format(widget.event.startTime)} Uhr'}',
         toTZDateTime(_date),
         platformChannelSpecifics,
         androidAllowWhileIdle: true,
