@@ -21,7 +21,7 @@ class LanguagesSwitcher extends StatelessWidget {
           builder: (context, languagesStore, _) => Stack(
                 children: <Widget>[
                   InkWell(
-                    onTap: () async => await languagesStore.toggleLanguage(),
+                    onTap: languagesStore.toggleLanguage,
                     child: Container(
                       height: 30,
                       decoration: BoxDecoration(
@@ -61,7 +61,7 @@ class LanguagesSwitcher extends StatelessWidget {
                     ),
                   ),
                   InkWell(
-                    onTap: () async => await languagesStore.toggleLanguage(),
+                    onTap: languagesStore.toggleLanguage,
                     child: AnimatedAlign(
                       duration: const Duration(milliseconds: 200),
                       curve: Curves.decelerate,

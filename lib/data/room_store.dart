@@ -12,7 +12,7 @@ class RoomStore {
 
   final _roomStore = intMapStoreFactory.store(name);
 
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  Future<Database> get _db async => AppDatabase.instance.database;
 
   factory RoomStore() => _singleton;
   static final _singleton = RoomStore._();

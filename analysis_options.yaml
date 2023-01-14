@@ -142,6 +142,11 @@ linter:
     parameter_assignments: true # 7 issues
     prefer_asserts_in_initializer_lists: true
     prefer_asserts_with_message: true # 5 issues
+    prefer_constructors_over_static_methods: true
+    prefer_foreach: true
+    prefer_null_aware_method_calls: true
+    tighten_type_of_initializing_formals: true
+    unnecessary_await_in_return: true # 27 issues
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

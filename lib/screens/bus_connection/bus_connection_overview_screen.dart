@@ -145,44 +145,44 @@ class _BusConnectionOverviewScreenState
       SingleChildScrollView(
           child: FittedBox(
               child: DataTable(
-            columnSpacing: 10,
-            horizontalMargin: 5,
-            columns: [
-              DataColumn(
-                label: Text(
-                  _loc.bus_connection_station,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+        columnSpacing: 10,
+        horizontalMargin: 5,
+        columns: [
+          DataColumn(
+            label: Text(
+              _loc.bus_connection_station,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+          DataColumn(
+            label: Text(
+              _loc.bus_connection_arrival,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+          DataColumn(
+            label: Text(
+              _loc.bus_connection_departure,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+        rows: busLineInfo
+            .map(
+              (element) => DataRow(cells: [
+                DataCell(
+                  Text(element.station),
                 ),
-              ),
-              DataColumn(
-                label: Text(
-                  _loc.bus_connection_arrival,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                DataCell(
+                  Text(element.arrival, textAlign: TextAlign.right),
                 ),
-              ),
-              DataColumn(
-                label: Text(
-                  _loc.bus_connection_departure,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                DataCell(
+                  Text(element.departure, textAlign: TextAlign.right),
                 ),
-              ),
-            ],
-            rows: busLineInfo
-                .map(
-                  (element) => DataRow(cells: [
-                    DataCell(
-                      Text(element.station),
-                    ),
-                    DataCell(
-                      Text(element.arrival, textAlign: TextAlign.right),
-                    ),
-                    DataCell(
-                      Text(element.departure, textAlign: TextAlign.right),
-                    ),
-                  ]),
-                )
-                .toList(),
-          )));
+              ]),
+            )
+            .toList(),
+      )));
 
   Future<Widget> _buildPopupDialog(
       BuildContext context, BusLine busLine) async {
@@ -258,9 +258,7 @@ class _BusConnectionOverviewScreenState
         ),
         Card(
           elevation: 4,
-          child: Row(
-            
-          ),
+          child: Row(),
         ),
       ],
     ));
@@ -274,8 +272,7 @@ class _BusConnectionOverviewScreenState
               dense: true,
               trailing: IconButton(
                 icon: const Icon(Icons.info_outline),
-                onPressed: () async =>
-                    await _buildPopupDialog(context, busLine),
+                onPressed: () async => _buildPopupDialog(context, busLine),
                 alignment: Alignment.centerRight,
                 padding: const EdgeInsets.only(),
               ),

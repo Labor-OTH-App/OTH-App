@@ -73,7 +73,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   }
 
   Future<List<JobItem>> _loadFavoriteJobItems() async =>
-      await _jobMarketFavoriteJobsStore.getAll();
+      _jobMarketFavoriteJobsStore.getAll();
 
   void _updateFavouritesList(JobItem jobItem) {
     final favouritesIndex =

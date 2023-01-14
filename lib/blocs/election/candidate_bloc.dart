@@ -57,7 +57,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   }
 
   Future<List<Candidate>> _loadFavoriteCandidates() async =>
-      await _electionFavoriteStore.getAll();
+      _electionFavoriteStore.getAll();
 
   void _updateFavoritesList(Candidate candidate) {
     final favoritesIndex = _favoriteCandidates

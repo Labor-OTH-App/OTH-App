@@ -80,7 +80,7 @@ class CalendarService {
       if (error is DioError) {
         if (error.response.statusCode == 400) {
           await CalendarStore.instance.deleteAll();
-          return await getEvents();
+          return getEvents();
         }
       }
       return Future.error(error);

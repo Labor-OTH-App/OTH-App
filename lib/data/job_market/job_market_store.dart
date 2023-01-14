@@ -12,7 +12,7 @@ class JobMarketStore {
 
   final _jobStore = intMapStoreFactory.store(name);
 
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  Future<Database> get _db async => AppDatabase.instance.database;
 
   factory JobMarketStore() => _singleton;
   static final _singleton = JobMarketStore._();

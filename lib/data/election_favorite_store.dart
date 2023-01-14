@@ -12,7 +12,7 @@ class ElectionFavoriteStore {
 
   final _favoriteCandidateStore = intMapStoreFactory.store(name);
 
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  Future<Database> get _db async => AppDatabase.instance.database;
 
   factory ElectionFavoriteStore() => _singleton;
   static final _singleton = ElectionFavoriteStore._();

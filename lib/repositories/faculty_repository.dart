@@ -14,11 +14,13 @@ class FacultyRepository {
   static final FacultyRepository instance = FacultyRepository._();
 
   Future<List<Faculty>> getAll() async {
-    final List<Faculty> networkFaculties = await _facultyService.getAllFaculties();
+    final List<Faculty> networkFaculties =
+        await _facultyService.getAllFaculties();
 
     await _facultyStore.update(networkFaculties, saveFeedSelection: true);
     return networkFaculties;
   }
 
-  Future<Faculty> getFacultyById(String id) async => await _facultyService.getFacultyById(id);
+  Future<Faculty> getFacultyById(String id) async =>
+      _facultyService.getFacultyById(id);
 }

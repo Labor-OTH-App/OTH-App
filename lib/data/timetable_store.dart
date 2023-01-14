@@ -12,7 +12,7 @@ class TimetableStore {
 
   final _timetableStore = intMapStoreFactory.store(name);
 
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  Future<Database> get _db async => AppDatabase.instance.database;
 
   factory TimetableStore() => _singleton;
   static final _singleton = TimetableStore._();

@@ -10,7 +10,7 @@ class CalendarStore {
 
   final _calendarStore = intMapStoreFactory.store(name);
 
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  Future<Database> get _db async => AppDatabase.instance.database;
 
   static final instance = CalendarStore._();
 
@@ -63,10 +63,11 @@ class CalendarStore {
   }
 
   Future<List<Event>> getSearchedEvents(String searchTerm) async {
-    final finder = Finder(filter: Filter.custom((snapshot) => Event.fromJson(snapshot.value)
-          .name
-          .toLowerCase()
-          .contains(searchTerm.toLowerCase())));
+    final finder = Finder(
+        filter: Filter.custom((snapshot) => Event.fromJson(snapshot.value)
+            .name
+            .toLowerCase()
+            .contains(searchTerm.toLowerCase())));
     final recordSnapshots =
         await _calendarStore.find(await _db, finder: finder);
 

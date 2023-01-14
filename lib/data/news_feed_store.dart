@@ -12,7 +12,7 @@ class NewsFeedStore {
 
   final _feedStore = intMapStoreFactory.store(name);
 
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  Future<Database> get _db async => AppDatabase.instance.database;
 
   factory NewsFeedStore() => _singleton;
   static final _singleton = NewsFeedStore._();

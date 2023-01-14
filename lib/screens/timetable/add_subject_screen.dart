@@ -69,7 +69,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if (_changed ||
         (_existingOccurrences != _subject.occurrences.length &&
             _subject.occurrences.isNotEmpty)) {
-      return await _showNotSavedDialog();
+      return _showNotSavedDialog();
     } else {
       for (final Occurrence occ in _subject.occurrences) {
         occ.isDeleted = false;
@@ -78,7 +78,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
   }
 
-  Future<bool> _showNotSavedDialog() async => await showDialog<bool>(
+  Future<bool> _showNotSavedDialog() async => showDialog<bool>(
       context: context,
       barrierDismissible: false,
       builder: (BuildContext ctx) => AlertDialog(
