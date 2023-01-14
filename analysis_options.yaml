@@ -162,5 +162,9 @@ linter:
     use_string_in_part_of_directives: true
     use_test_throw_matchers: true
 
+    # Additional pub rules
+    secure_pubspec_urls: true
+    sort_pub_dependencies: true
+
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
