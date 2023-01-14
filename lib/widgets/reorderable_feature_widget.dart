@@ -113,16 +113,16 @@ class _RearrangeableFeaturePageviewState
               ),
               child: Align(
                   child: Text(
-                    '$notificationCount',
-                    semanticsLabel:
-                        '${_loc.reorderable_feature_notification_count} '
-                        '$name: $notificationCount',
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 16,
-                    ),
-                    // textAlign: TextAlign.center,
-                  )),
+                '$notificationCount',
+                semanticsLabel:
+                    '${_loc.reorderable_feature_notification_count} '
+                    '$name: $notificationCount',
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 16,
+                ),
+                // textAlign: TextAlign.center,
+              )),
             ),
           ));
 
@@ -179,7 +179,7 @@ class _RearrangeableFeaturePageviewState
           final Feature nextFeature = featureOrder[i + 1];
           featureOrder[i] = nextFeature;
           // swap one right
-          if (i % 2 == 0) {
+          if (i.isEven) {
             _animationDirectionsMap[nextFeature][0] = -1;
             await _swapAnimationControllersMap[nextFeature][0].forward();
             _swapAnimationControllersMap[nextFeature][0].reset();
@@ -197,7 +197,7 @@ class _RearrangeableFeaturePageviewState
           final Feature previousFeature = featureOrder[i - 1];
           featureOrder[i] = previousFeature;
           // swap one left
-          if (i % 2 == 1) {
+          if (i.isOdd) {
             _animationDirectionsMap[previousFeature][0] = 1;
             await _swapAnimationControllersMap[previousFeature][0].forward();
             _swapAnimationControllersMap[previousFeature][0].reset();

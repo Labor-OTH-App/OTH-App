@@ -243,7 +243,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       // Rounded corners for last event tile
       roundedCorners = i + 1 == eventsOfDay.length;
       // different color for every 2nd event
-      if (i % 2 == 1 && activeNotifications != null) {
+      if (i.isOdd && activeNotifications != null) {
         if (notificationTitle.contains(eventsOfDay[i].eventId)) {
           eventsOfDay[i].isNotificationSet = true;
         }
@@ -316,11 +316,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
           child: Align(
               child: Text(
-                day.toString(),
-                semanticsLabel:
-                    '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
-                style: const TextStyle(fontSize: 18),
-              )),
+            day.toString(),
+            semanticsLabel:
+                '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
+            style: const TextStyle(fontSize: 18),
+          )),
         ),
       );
 

@@ -271,7 +271,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Color _getTimeSlotColor(int index) =>
-      index % 2 == 0 ? darkerColor : lighterColor;
+      index.isEven ? darkerColor : lighterColor;
 
   Future<void> _openTimetableOccurrenceScreen(
       Subject subject, TimetableOccurrence timetableOccurrence) async {
