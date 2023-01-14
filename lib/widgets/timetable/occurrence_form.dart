@@ -117,8 +117,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               ? null
               : DateFormat('HH:mm').format(_endTime));
       _endTimeController.addListener(() => widget.onChanged(''));
-      _exerciseValue = _newOccurrence() ? false : _occurrence.exercise;
-      _reminderValue = _newOccurrence() ? false : _occurrence.reminder ?? false;
+      _exerciseValue = !_newOccurrence() && _occurrence.exercise;
+      _reminderValue = !_newOccurrence() && (_occurrence.reminder ?? false);
       _roomController = TextEditingController(
           text: _newOccurrence() ? null : _occurrence.room);
 

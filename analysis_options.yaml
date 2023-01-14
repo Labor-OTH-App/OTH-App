@@ -67,6 +67,7 @@ linter:
     # Rules with a quick-fix
     always_declare_return_types: true
     always_put_control_body_on_new_line: false
+    always_put_required_named_parameters_first: false
     always_specify_types: false
     always_use_package_imports: true
     avoid_annotating_with_dynamic: false
@@ -116,6 +117,9 @@ linter:
     throw_in_finally: true
     unnecessary_statements: true
     unsafe_html: true
+
+    # Additional style rules
+    avoid_bool_literals_in_conditional_expressions: true
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

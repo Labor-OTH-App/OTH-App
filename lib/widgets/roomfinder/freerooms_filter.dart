@@ -423,7 +423,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       // Disables sundays, since OTH is not open then
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(const Duration(days: 6)),
-      selectableDayPredicate: (date) => date.weekday == 7 ? false : true,
+      selectableDayPredicate: (date) => !(date.weekday == 7),
       locale: const Locale('de', 'DE'),
       builder: (context, child) => Theme(
         data: ThemeData.dark(), // This will change to light theme.

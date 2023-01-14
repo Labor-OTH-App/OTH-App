@@ -55,10 +55,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     final config = Provider.of<Config>(context, listen: false);
     final String selectedFaculty = config.getSelectedFaculty();
     buildingList.sort((a, b) {
-      final bool buildingOne =
-          a.faculties.contains(selectedFaculty) ? true : false;
-      final bool buildingTwo =
-          b.faculties.contains(selectedFaculty) ? true : false;
+      final bool buildingOne = a.faculties.contains(selectedFaculty);
+      final bool buildingTwo = b.faculties.contains(selectedFaculty);
       // Compare if one of the instances contains the selectedFaculty
       if (buildingOne && buildingTwo) {
         return -1;

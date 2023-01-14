@@ -241,7 +241,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     bool roundedCorners;
     for (int i = 0; i < eventsOfDay.length; i++) {
       // Rounded corners for last event tile
-      roundedCorners = i + 1 == eventsOfDay.length ? true : false;
+      roundedCorners = i + 1 == eventsOfDay.length;
       // different color for every 2nd event
       if (i % 2 == 1 && activeNotifications != null) {
         if (notificationTitle.contains(eventsOfDay[i].eventId)) {
