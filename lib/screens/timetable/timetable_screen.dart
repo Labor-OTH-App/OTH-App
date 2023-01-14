@@ -849,9 +849,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     color: _getBackgroundColorForSubjectAndOccurrence(
                         subject, timetableOccurrence),
                     border: timetableOccurrence.exercise
-                        ? Border.all(
-                            color: subject.color,
-                            width: 4)
+                        ? Border.all(color: subject.color, width: 4)
                         : null,
                     borderRadius: const BorderRadius.all(Radius.circular(12))),
                 child: heights[1] >= 36
@@ -944,7 +942,7 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
     this.timeSlotHeight,
     this.breakHeight,
     this.week,
-  })  : assert(controller != null),
+  })  : assert(controller != null, 'Scroll controller must not be null'),
         _paint = Paint()..color = Colors.black;
 
   final ScrollController controller;
@@ -1003,8 +1001,7 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
             .isAfter(DateTime(time.year, time.month, time.day, 13, 15)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 13, 30))) {
       return 3;
-    } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 15)) &&
+    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 15)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 15, 15))) {
       return 4;
     } else if (time

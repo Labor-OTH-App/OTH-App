@@ -140,6 +140,8 @@ linter:
     noop_primitive_operations: true # 30 issues
     only_throw_errors: true # 3 issues
     parameter_assignments: true # 7 issues
+    prefer_asserts_in_initializer_lists: true
+    prefer_asserts_with_message: true # 5 issues
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

@@ -93,7 +93,7 @@ class CalendarService {
           requestCount: requestCount);
       final data = res.data;
 
-      assert(data is List);
+      assert(data is List, 'The response data must be a list');
 
       final List<EventCategory> categories = [];
       for (final v in res.data) {

@@ -180,7 +180,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
 
   @override
   ThemeData appBarTheme(BuildContext context) {
-    assert(context != null);
+    assert(context != null, 'context must not be null');
     final newTextTheme = Theme.of(context)
         .textTheme
         .apply(bodyColor: Colors.white, displayColor: Colors.white);
@@ -191,7 +191,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
                 .textTheme
                 .headline6
                 .copyWith(color: Colors.white70)));
-    assert(theme != null);
+    assert(theme != null, 'Theme must not be null');
     return theme;
   }
 }
