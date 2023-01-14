@@ -56,10 +56,11 @@ class Event {
   }
 
   String toJsonString() {
-    String jsonCategories = '';
+    final StringBuffer jsonCategoriesBuffer = StringBuffer();
     for (final category in categories) {
-      jsonCategories += '"$category",';
+      jsonCategoriesBuffer.write('"$category",');
     }
+    final String jsonCategories = jsonCategoriesBuffer.toString();
 
     String jsonDescription = '';
     description.split('\n').forEach(

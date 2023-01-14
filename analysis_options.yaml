@@ -158,6 +158,7 @@ linter:
     use_is_even_rather_than_modulo: true # 4 issues
     use_late_for_private_fields_and_variables: true
     use_named_constants: true # 11 issues
+    use_string_buffers: true # 1 issue
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
