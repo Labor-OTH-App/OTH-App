@@ -159,6 +159,8 @@ linter:
     use_late_for_private_fields_and_variables: true
     use_named_constants: true # 11 issues
     use_string_buffers: true # 1 issue
+    use_string_in_part_of_directives: true
+    use_test_throw_matchers: true
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
