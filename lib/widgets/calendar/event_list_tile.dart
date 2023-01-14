@@ -108,17 +108,18 @@ class EventTile extends StatelessWidget {
 
   Widget getNotificationIcon() {
     try {
-      final List<PendingNotificationRequest> r = activeNotifications
-          .where((element) =>
-              (Event.fromJson(jsonDecode(element.payload)['event']).eventId ==
-                  event.eventId) &&
-              Event.fromJson(jsonDecode(element.payload)['event']).startTime ==
-                  event.startTime)
-          .toList();
+      final List<PendingNotificationRequest> r =
+          activeNotifications.where((element) {
+        final jsonEvent =
+            Map<String, dynamic>.from(jsonDecode(element.payload));
+        return (Event.fromJson(jsonEvent['event']).eventId == event.eventId) &&
+            Event.fromJson(jsonEvent['event']).startTime == event.startTime;
+      }).toList();
+      final jsonFirstEvent =
+          Map<String, dynamic>.from(jsonDecode(r.first.payload));
       if (r != null &&
-          Event.fromJson(jsonDecode(r.first.payload)['event']).eventId ==
-              event.eventId &&
-          Event.fromJson(jsonDecode(r.first.payload)['event']).startTime ==
+          Event.fromJson(jsonFirstEvent['event']).eventId == event.eventId &&
+          Event.fromJson(jsonFirstEvent['event']).startTime ==
               event.startTime) {
         return Container(
           padding: const EdgeInsets.all(3),

@@ -227,7 +227,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       );
 
   Widget _buildImageUploadButton({@required Function onTap}) => GestureDetector(
-        onTap: () => onTap(),
+        onTap: onTap,
         child: Container(
           width: 48,
           height: 48,

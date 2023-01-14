@@ -54,12 +54,12 @@ class JobItemDetails {
     text = data['text'];
     logo = data['logo'];
     company = data['company'];
-    industries = data['industries'].toList().cast<int>();
+    industries = List<int>.from(data['industries']);
     url = data['url'];
     websiteUrl = data['websiteUrl'];
     creationDate = DateTime.parse(data['creationDate']);
     expiryDate = DateTime.parse(data['expiryDate']);
-    faculties = data['faculties'].toList().cast<String>();
+    faculties = List<String>.from(data['faculties']);
     lat = data['lat'];
     lng = data['lng'];
     country = data['country'];

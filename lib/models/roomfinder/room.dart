@@ -15,8 +15,8 @@ class Room {
     name = data['name'];
     longName = data['longName'];
     type = data['type'];
-    equipmentIds = data['equipment'].toList().cast<int>();
-    times = data['times']
+    equipmentIds = List<int>.from(data['equipment']);
+    times = List<dynamic>.of(data['times'])
         .map<RoomTime>((times) => RoomTime.fromJson(times))
         .toList();
     floor = data['floor'];

@@ -26,7 +26,7 @@ class Subject {
     professor = data['professor'];
     color = Color(data['color']);
     generalNote = data['generalNote'] ?? '';
-    occurrences = data['occurrences']
+    occurrences = List<dynamic>.from(data['occurrences'])
         .map<Occurrence>((occurrence) => Occurrence.fromJson(occurrence))
         .toList();
   }

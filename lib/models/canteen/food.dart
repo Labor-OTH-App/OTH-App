@@ -11,14 +11,18 @@ class Food {
 
   Food(this.name, this.category, this.foodPrice, this.ingredients, this.url);
 
-  factory Food.fromJson(Map<String, dynamic> json) => Food(
-        json['name'],
-        json['category'],
-        FoodPrice(json['prices']['students'], json['prices']['employees'],
-            json['prices']['pupils'], json['prices']['other']),
-        List.from(json['notes']),
-        json['url'],
-      );
+  factory Food.fromJson(Map<String, dynamic> json) {
+    final jsonPrices = Map<String, double>.from(json['prices']);
+
+    return Food(
+      json['name'],
+      json['category'],
+      FoodPrice(jsonPrices['students'], jsonPrices['employees'],
+          jsonPrices['pupils'], jsonPrices['other']),
+      List.from(json['notes']),
+      json['url'],
+    );
+  }
 }
 
 Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {

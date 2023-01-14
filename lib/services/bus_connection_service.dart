@@ -39,7 +39,8 @@ class BusConnectionService {
               .map((e) => e.attributes['data-stopseq_linkdata'])
               .toList();
 
-          final jsonLinkData = json.decode(linkData[0]);
+          final jsonLinkData =
+              Map<String, String>.from(json.decode(linkData[0]));
 
           final BusLineData busLineData = BusLineData(
               jsonLinkData['line'],

@@ -508,7 +508,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done) {
-          return !configResultSnapshot.data
+          return !configResultSnapshot.hasData
               ? const FirstConfigScreen()
               : Scaffold(
                   appBar: AppBar(

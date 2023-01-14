@@ -26,10 +26,10 @@ class BaseService {
       receiveTimeout: 220000,
     );
 
+    // Currently uses default settings, 'The main responsibility of
+    // ConnectionManager is to implement a connection reuse strategy for http2.'
     dio.httpClientAdapter = Http2Adapter(
-      ConnectionManager(
-          // currently uses default settings, 'The main responsibility of ConnectionManager is to implement a connection reuse strategy for http2.'
-          ),
+      ConnectionManager(),
     );
 
     return dio;
@@ -76,7 +76,7 @@ class BaseService {
     }
   }
 
-  dynamic _parseError(error, stacktrace) {
+  dynamic _parseError(Exception error, stacktrace) {
     if (error is DioError) {
       if (error.type == DioErrorType.response) {
         return error;
@@ -86,7 +86,8 @@ class BaseService {
         return ResponseError.timeout;
       } else if (error.type == DioErrorType.other) {
         if (error.error is SocketException) {
-          if (error.error.osError.errorCode == 7) {
+          final SocketException socketException = error.error;
+          if (socketException.osError.errorCode == 7) {
             return ResponseError.timeout;
           }
         }

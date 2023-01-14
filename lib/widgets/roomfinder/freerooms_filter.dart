@@ -373,7 +373,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           @required Icon icon,
           @required Function onTap}) =>
       GestureDetector(
-        onTap: () => onTap(),
+        onTap: onTap,
         child: Container(
           width: queryData.size.width * 0.30,
           height: fieldHeightFilter,

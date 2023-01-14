@@ -12,15 +12,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 class Config extends ChangeNotifier {
   List<Map<String, String>> _faculties = [];
 
-  var _selectedFaculty = '';
+  String _selectedFaculty = '';
 
-  final backendUrl = 'https://im-vm-031.oth-regensburg.de/';
+  final backendUrl = 'https://im-vm-103-production.hs-regensburg.de/';
 
   Future<bool> checkForStoredConfig() async {
     final prefs = await SharedPreferences.getInstance();
 
     if (prefs.containsKey('configData')) {
-      final extractedConfigData = json.decode(prefs.getString('configData'));
+      final extractedConfigData =
+          Map<String, dynamic>.from(json.decode(prefs.getString('configData')));
 
       _selectedFaculty = extractedConfigData['selectedFaculty'];
 

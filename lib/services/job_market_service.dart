@@ -57,7 +57,7 @@ class JobMarketService {
       final response = await _baseService.post(
           apiUrl + APIConfig.jobMarketListJobs, payload);
 
-      final List rawJobs = List.from(response.data);
+      final List<dynamic> rawJobs = List.from(response.data);
 
       final List<JobItem> jobItems =
           rawJobs.map((job) => JobItem.fromJson(job)).toList();

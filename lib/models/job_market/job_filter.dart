@@ -29,12 +29,14 @@ class JobFilter {
         jobTitle: json['jobtitle'],
         industries: json['industries'] == null
             ? List.empty(growable: true)
-            : List<JobIndustry>.from(
-                json['industries'].map((x) => JobIndustry.fromJson(x))),
+            : List<dynamic>.of(json['industries'])
+                .map<JobIndustry>((x) => JobIndustry.fromJson(x))
+                .toList(),
         jobTypes: json['jobtypes'] == null
             ? List.empty(growable: true)
-            : List<JobType>.from(
-                json['jobtypes'].map((x) => JobType.fromJson(x))),
+            : List<dynamic>.of(json['jobtypes'])
+                .map<JobType>((x) => JobType.fromJson(x))
+                .toList(),
         country: json['country'],
         faculty:
             json['faculty'] == null ? null : Faculty.fromJson(json['faculty']),

@@ -24,19 +24,21 @@ class JobFilterOptions {
 
   factory JobFilterOptions.fromJson(Map<String, dynamic> json) =>
       JobFilterOptions(
-        industries: List<JobIndustry>.from(
-            json['industries'].map((x) => JobIndustry.fromJson(x))),
-        jobTypes: List<JobType>.from(
-            json['jobtypes'].map((x) => JobType.fromJson(x))),
-        countries: List<String>.from(json['countries'].map((x) => x)),
-        companies: List<String>.from(json['companies'].map((x) => x)),
+        industries: List<dynamic>.of(json['industries'])
+            .map<JobIndustry>((x) => JobIndustry.fromJson(x))
+            .toList(),
+        jobTypes: List<dynamic>.of(json['jobtypes'])
+            .map<JobType>((x) => JobType.fromJson(x))
+            .toList(),
+        countries: List<String>.from(json['countries']),
+        companies: List<String>.from(json['companies']),
       );
 
   Map<String, dynamic> toJson() => {
         'industries': List<dynamic>.from(industries.map((x) => x.toJson())),
         'jobtypes': List<dynamic>.from(jobTypes.map((x) => x.toJson())),
-        'countries': List<dynamic>.from(countries.map((x) => x)),
-        'companies': List<dynamic>.from(companies.map((x) => x)),
+        'countries': List<dynamic>.from(countries),
+        'companies': List<dynamic>.from(companies),
       };
 }
 

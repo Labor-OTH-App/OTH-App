@@ -104,6 +104,7 @@ linter:
     use_super_parameters: true
 
     # Additional error rules
+    avoid_dynamic_calls: true
     avoid_slow_async_io: true
     avoid_type_to_string: true
     cancel_subscriptions: true

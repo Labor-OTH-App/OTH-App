@@ -25,12 +25,15 @@ class CalendarService {
         });
       }
 
-      final res = await _baseService.get(APIConfig.calendarEvent,
-          query: queryParameters, requestCount: requestCount);
+      final Response<dynamic> res = await _baseService.get(
+          APIConfig.calendarEvent,
+          query: queryParameters,
+          requestCount: requestCount);
 
       // get events and deltaToken
-      final List rawEvents = List.from(res.data['events']);
-      final String newDeltaToken = res.data['deltaToken'];
+      final responseData = Map<String, dynamic>.from(res.data);
+      final rawEvents = List.from(responseData['events']);
+      final String newDeltaToken = responseData['deltaToken'];
 
       // save new delta token
       final prefs = await SharedPreferences.getInstance();
@@ -40,32 +43,32 @@ class CalendarService {
 
       if (rawEvents.isNotEmpty) {
         for (int i = 0; i < rawEvents.length; i++) {
-          final event = rawEvents[i];
-          switch (event['eventType']) {
+          final mappedEvent = Map<String, dynamic>.from(rawEvents[i]);
+          switch (mappedEvent['eventType']) {
             case 'occurrence':
               {
-                final Event master = parsedEvents.firstWhere((master) => master.eventId == event['masterId']);
+                final Event master = parsedEvents.firstWhere(
+                    (master) => master.eventId == mappedEvent['masterId']);
                 final Map<String, dynamic> mappedMaster = master.toMap();
-                mappedMaster['eventType'] = event['eventType'];
-                mappedMaster['startTime'] = event['startTime'];
-                mappedMaster['endTime'] = event['endTime'];
-                mappedMaster.addAll({'masterId': event['masterId']});
+                mappedMaster['eventType'] = mappedEvent['eventType'];
+                mappedMaster['startTime'] = mappedEvent['startTime'];
+                mappedMaster['endTime'] = mappedEvent['endTime'];
+                mappedMaster.addAll({'masterId': mappedEvent['masterId']});
                 parsedEvents.add(Event.fromJson(mappedMaster));
                 break;
               }
             case 'exception':
               {
-                final mappedEvent = Map<String, dynamic>.from(event);
                 parsedEvents.add(Event.fromJson(mappedEvent));
                 break;
               }
             case 'delete':
               {
-                await CalendarStore.instance.delete(event['eventId']);
+                await CalendarStore.instance.delete(mappedEvent['eventId']);
                 break;
               }
             default:
-              parsedEvents.add(Event.fromJson(event));
+              parsedEvents.add(Event.fromJson(mappedEvent));
               break;
           }
         }

@@ -29,7 +29,7 @@ class Occurrence {
     startTime = DateTime.parse(data['startTime']);
     endTime = DateTime.parse(data['endTime']);
     repetition = enumDecode(repetitionEnumMap, data['repetition']);
-    timetableOccurrences = data['timetableOccurrences']
+    timetableOccurrences = List<dynamic>.of(data['timetableOccurrences'])
         .map<TimetableOccurrence>(
             (event) => TimetableOccurrence.fromJson(event))
         .toList();
