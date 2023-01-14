@@ -56,7 +56,7 @@ class PushNotificationBloc
 
         yield PushNotificationLoaded(List.unmodifiable(event.topics));
       } else {
-        throw 'Event not supported $event';
+        throw Exception('Event not supported $event');
       }
     } on Exception catch (error, stacktrace) {
       AppLogger.e(

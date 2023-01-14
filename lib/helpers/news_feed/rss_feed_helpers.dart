@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart';
@@ -46,7 +47,7 @@ class RssFeedHelpers {
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
     final httpClient = HttpClient();
     final List<FeedItem> result = [];
-    String error;
+
     try {
       final request = await httpClient.getUrl(Uri.parse(rssFeedUrl));
       final response = await request.close();
@@ -56,13 +57,12 @@ class RssFeedHelpers {
             XmlDocument.parse(rawOut).findAllElements('item');
         xmlOut.map((node) => parseFeedItem(node, color)).forEach(result.add);
       } else {
-        error = 'Error getting URL:\nHttp status ${response.statusCode}';
+        throw Exception(
+            'Error getting URL:\nHttp status ${response.statusCode}');
       }
-    } on Exception catch (exception) {
-      error = 'Error getting URL: $exception';
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while getting feed-url.', error, stacktrace);
     }
-
-    if (error != null) throw error;
 
     return result;
   }
