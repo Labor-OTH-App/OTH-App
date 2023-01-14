@@ -132,7 +132,8 @@ linter:
     deprecated_consistency: true
     do_not_use_environment: true
     enable_null_safety: true
-    flutter_style_todos: true
+    flutter_style_todos: true # 4 issues
+    join_return_with_assignment: true # 5 issues
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

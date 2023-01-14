@@ -33,9 +33,7 @@ class CalendarRepository {
       await _calendarStore.insert(events);
     }
 
-    events = await _calendarStore.getAll();
-
-    return events;
+    return events = await _calendarStore.getAll();
   }
 
   Future<List<EventCategory>> getAllCategories() async {

@@ -17,12 +17,7 @@ class JobMarketService {
   Future<JobFilterOptions> getJobMarketInformation() async {
     try {
       final response = await _baseService.get(apiUrl + APIConfig.jobMarketInfo);
-
-      JobFilterOptions filter;
-
-      filter = JobFilterOptions.fromJson(response.data);
-
-      return filter;
+      return JobFilterOptions.fromJson(response.data);
     } on Exception catch (error, stacktrace) {
       AppLogger.e(
           'Error while getting job market information.', error, stacktrace);

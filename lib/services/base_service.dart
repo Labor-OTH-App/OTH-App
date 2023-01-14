@@ -104,10 +104,9 @@ class BaseService {
         receiveTimeout: 100000,
       ));
 
-      Response response;
       final postData = utf8.encode(data);
 
-      response = await dio.post(
+      return await dio.post(
         '/post',
         data: Stream.fromIterable([postData]),
         // Send data with "application/x-www-form-urlencoded" format
@@ -116,7 +115,6 @@ class BaseService {
           HttpHeaders.contentLengthHeader: postData.length,
         }, contentType: Headers.formUrlEncodedContentType),
       );
-      return response;
     } catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);
       if (error is ResponseError) {
