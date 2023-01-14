@@ -8,7 +8,7 @@ import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// TODO: restructure config to use faculty bloc and service
+// TODO(unknown): restructure config to use faculty bloc and service
 class Config extends ChangeNotifier {
   List<Map<String, String>> _faculties = [];
 

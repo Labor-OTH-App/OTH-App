@@ -190,7 +190,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     // set new item count
     var newItemCount = 0;
     for (final item in feedItems) {
-      //TODO: clarify if items should have a date in the future and not the upload date!?
+      // TODO(unknown): clarify if items should have a date in the future and not the upload date!?
       if (item.date.isAfter(lastDate) && !item.date.isAfter(DateTime.now())) {
         newItemCount++;
       }
