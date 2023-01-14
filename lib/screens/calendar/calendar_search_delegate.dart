@@ -51,8 +51,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     }
     eventsInPast.sort((e1, e2) =>
         e2.startTime.difference(now).compareTo(e1.startTime.difference(now)));
-    events = eventsInFuture + eventsInPast;
-    if (events.isNotEmpty) {
+    if (eventsInPast.isNotEmpty && eventsInFuture.isNotEmpty) {
       return ListView(
         primary: true,
         children: [

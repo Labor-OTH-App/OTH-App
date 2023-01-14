@@ -66,8 +66,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   Widget _getLoadedContent(ElectionType type) => Column(
         children: [
           Padding(
-            padding:
-                const EdgeInsets.only(top: 12, left: 6, right: 6),
+            padding: const EdgeInsets.only(top: 12, left: 6, right: 6),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -87,9 +86,8 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                           : MaterialStateProperty.all<Color>(Colors.black),
                     ),
                     onPressed: () {
-                      type = ElectionType.senate;
                       setState(() {
-                        _type = type;
+                        _type = ElectionType.senate;
                         _bool = false;
                       });
                     },
@@ -111,9 +109,8 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                           : MaterialStateProperty.all<Color>(Colors.black),
                     ),
                     onPressed: () {
-                      type = ElectionType.convention;
                       setState(() {
-                        _type = type;
+                        _type = ElectionType.convention;
                         _bool = false;
                       });
                     },
@@ -135,9 +132,8 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                           : MaterialStateProperty.all<Color>(Colors.black),
                     ),
                     onPressed: () {
-                      type = ElectionType.facultyCouncil;
                       setState(() {
-                        _type = type;
+                        _type = ElectionType.facultyCouncil;
                         _bool = false;
                       });
                     },
