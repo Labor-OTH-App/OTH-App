@@ -134,6 +134,8 @@ linter:
     enable_null_safety: true
     flutter_style_todos: true # 4 issues
     join_return_with_assignment: true # 5 issues
+    missing_whitespace_between_adjacent_strings: true
+    no_default_cases: true # 3 issues
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

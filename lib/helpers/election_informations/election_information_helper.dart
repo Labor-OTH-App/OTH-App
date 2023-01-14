@@ -34,9 +34,8 @@ Future<String> getTextFor(ElectionType electionUnit) async {
         return electionInfo.whatToVoteKonvent;
       case ElectionType.facultyCouncil:
         return electionInfo.whatToVoteFaculty;
-      default:
-        throw Exception('Unknown electionUnit: $electionUnit');
     }
+    throw Exception('Unknown electionUnit: $electionUnit');
   } on Exception catch (error, stacktrace) {
     AppLogger.e(
         'Error while getting text for election unit.', error, stacktrace);

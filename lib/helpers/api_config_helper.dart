@@ -17,7 +17,6 @@ String _getApiUrlForMode(ApiMode apiMode) {
       return APIConfig.prodApiUrl + APIConfig.apiVersionPath;
     case ApiMode.stg:
       return APIConfig.stgApiUrl + APIConfig.apiVersionPath;
-    default:
-      return APIConfig.prodApiUrl + APIConfig.apiVersionPath;
   }
+  return APIConfig.prodApiUrl + APIConfig.apiVersionPath;
 }
