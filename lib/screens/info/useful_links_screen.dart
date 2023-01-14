@@ -103,10 +103,6 @@ class UsefulLinksScreen extends StatelessWidget {
                 'https://www.oth-regensburg.de/studium/service-und-beratung/gender-und-diversity/sexuelle-belaestigung-und-diskriminierung.html#panel-19429-0',
                 Icons.group_outlined),
             _buildListTile(
-                loc.useful_links_btn_connecta,
-                'https://connecta-regensburg.de/downloads/',
-                Icons.calendar_month),
-            _buildListTile(
                 loc.useful_links_btn_family_office,
                 'https://www.oth-regensburg.de/studium/service-und-beratung/familienbuero.html',
                 Icons.family_restroom),
@@ -138,6 +134,10 @@ class UsefulLinksScreen extends StatelessWidget {
                 loc.useful_links_btn_urwalking,
                 'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur',
                 Icons.directions_walk),
+            _buildListTile(
+                loc.useful_links_btn_societies,
+                'https://stuv.othr.de/dein-studienguide/studentische-vereine-und-hochschulgruppen/',
+                Icons.groups),
             _buildListTile(loc.useful_links_btn_virtual_nanny,
                 'https://virtualnanny.de/home', Icons.child_care),
           ],
