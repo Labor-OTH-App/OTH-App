@@ -671,7 +671,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     int timeSlot = -1;
     _scrollController = ScrollController();
 
-    widgets.add(Container(
+    widgets.add(ColoredBox(
       color: Colors.white,
       child: CustomPaint(
           foregroundPainter: CurrentTimeIndicatorPainter(

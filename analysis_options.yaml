@@ -147,6 +147,12 @@ linter:
     prefer_null_aware_method_calls: true
     tighten_type_of_initializing_formals: true
     unnecessary_await_in_return: true # 27 issues
+    unnecessary_breaks: true
+    unnecessary_null_aware_operator_on_extension_on_nullable: true
+    unnecessary_null_checks: true
+    unnecessary_to_list_in_spreads: true
+    unreachable_from_main: true
+    use_colored_box: true # 1 issue
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
