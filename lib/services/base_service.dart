@@ -21,7 +21,6 @@ class BaseService {
     dio.options = BaseOptions(
       baseUrl: getApiUrl(),
       contentType: ContentType.json.toString(),
-      responseType: ResponseType.json,
       connectTimeout: 220000,
       receiveTimeout: 220000,
     );

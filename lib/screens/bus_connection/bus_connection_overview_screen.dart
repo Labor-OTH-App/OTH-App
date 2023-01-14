@@ -143,7 +143,6 @@ class _BusConnectionOverviewScreenState
   Widget setupAlertDialogContainer(
           BuildContext context, List<BusLineInfo> busLineInfo) =>
       SingleChildScrollView(
-          scrollDirection: Axis.vertical,
           child: FittedBox(
               child: DataTable(
             columnSpacing: 10,
@@ -260,7 +259,7 @@ class _BusConnectionOverviewScreenState
         Card(
           elevation: 4,
           child: Row(
-            mainAxisSize: MainAxisSize.max,
+            
           ),
         ),
       ],
@@ -278,7 +277,7 @@ class _BusConnectionOverviewScreenState
                 onPressed: () async =>
                     await _buildPopupDialog(context, busLine),
                 alignment: Alignment.centerRight,
-                padding: const EdgeInsets.only(right: 0),
+                padding: const EdgeInsets.only(),
               ),
               title: Text(
                   '${dateFormat.format(busLine.departure)}     ${busLine.line}',
@@ -291,7 +290,7 @@ class _BusConnectionOverviewScreenState
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 0),
+                        padding: const EdgeInsets.only(),
                         child: Text(
                             ((busLine.delay > 0) ? ' +' : '') +
                                 ((busLine.delay < 0) ? ' -' : '') +
@@ -316,7 +315,7 @@ class _BusConnectionOverviewScreenState
                       ),
                       Flexible(
                         child: Container(
-                          padding: const EdgeInsets.only(left: 0),
+                          padding: const EdgeInsets.only(),
                           child: Text(' ${busLine.to} ',
                               style: const TextStyle(fontSize: 15),
                               overflow: TextOverflow.visible,

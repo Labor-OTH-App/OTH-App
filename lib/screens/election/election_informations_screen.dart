@@ -67,11 +67,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
         children: [
           Padding(
             padding:
-                const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
+                const EdgeInsets.only(top: 12, left: 6, right: 6),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              mainAxisSize: MainAxisSize.max,
               children: [
                 SizedBox(
                   width: (MediaQuery.of(context).size.width - 45) / 3,
@@ -162,7 +161,6 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
-                        verticalDirection: VerticalDirection.down,
                         children: <Widget>[
                           Expanded(
                             child: Column(
@@ -177,7 +175,6 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                                         child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize.max,
                                           children: [Text(_whatTo)],
                                         ),
                                       ),

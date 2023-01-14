@@ -84,8 +84,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         errorText: 'Null',
         errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
         contentPadding: multiline
-            ? const EdgeInsets.only(left: 5, top: 0, bottom: 8)
-            : const EdgeInsets.only(left: 5, top: 0),
+            ? const EdgeInsets.only(left: 5, bottom: 8)
+            : const EdgeInsets.only(left: 5),
         border: InputBorder.none,
         hintStyle: const TextStyle(color: textColor),
       );
@@ -360,7 +360,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         width: colorContainerWidth,
         decoration: BoxDecoration(
             border: Border.all(
-                color: _subject.color, width: 5, style: BorderStyle.solid),
+                color: _subject.color, width: 5),
             borderRadius: const BorderRadius.horizontal(
               left: Radius.circular(8),
             ),
@@ -385,7 +385,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         height: basicInfoTileHeight,
         color: color,
         child: Row(
-          mainAxisSize: MainAxisSize.max,
           children: [
             Padding(
               padding: EdgeInsets.only(left: 8, right: _editMode ? 4.0 : 8.0),
@@ -410,7 +409,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           padding: const EdgeInsets.only(right: 8),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.max,
             children: [
               Container(
                 constraints: BoxConstraints(

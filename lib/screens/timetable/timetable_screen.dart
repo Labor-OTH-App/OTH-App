@@ -121,7 +121,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   void _setStartDateOfWeekAndLectures() {
     final DateTime now = DateTime.now();
-    _today = DateTime(now.year, now.month, now.day, 0, 0);
+    _today = DateTime(now.year, now.month, now.day);
     final int weekday = _today.weekday;
     if (weekday == 1) {
       _startDateOfWeek = _today;
@@ -851,8 +851,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                     border: timetableOccurrence.exercise
                         ? Border.all(
                             color: subject.color,
-                            width: 4,
-                            style: BorderStyle.solid)
+                            width: 4)
                         : null,
                     borderRadius: const BorderRadius.all(Radius.circular(12))),
                 child: heights[1] >= 36
@@ -994,7 +993,7 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
 
   int _isInBreakSlot(DateTime time) {
     if (time.isAfter(DateTime(time.year, time.month, time.day, 9, 45)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 10, 00))) {
+        time.isBefore(DateTime(time.year, time.month, time.day, 10))) {
       return 1;
     } else if (time
             .isAfter(DateTime(time.year, time.month, time.day, 11, 30)) &&
@@ -1005,12 +1004,12 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
         time.isBefore(DateTime(time.year, time.month, time.day, 13, 30))) {
       return 3;
     } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 15, 00)) &&
+            .isAfter(DateTime(time.year, time.month, time.day, 15)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 15, 15))) {
       return 4;
     } else if (time
             .isAfter(DateTime(time.year, time.month, time.day, 16, 45)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 17, 00))) {
+        time.isBefore(DateTime(time.year, time.month, time.day, 17))) {
       return 5;
     } else if (time
             .isAfter(DateTime(time.year, time.month, time.day, 18, 30)) &&
@@ -1032,7 +1031,7 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
     } else if (time.isAfter(DateTime(time.year, time.month, time.day, 9, 59)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 11, 31))) {
       return time
-                  .difference(DateTime(time.year, time.month, time.day, 10, 00))
+                  .difference(DateTime(time.year, time.month, time.day, 10))
                   .inMinutes *
               (timeSlotHeight / 90) +
           timeSlotHeight +
@@ -1068,7 +1067,7 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
             .isAfter(DateTime(time.year, time.month, time.day, 16, 59)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 18, 31))) {
       return time
-                  .difference(DateTime(time.year, time.month, time.day, 17, 00))
+                  .difference(DateTime(time.year, time.month, time.day, 17))
                   .inMinutes *
               (timeSlotHeight / 90) +
           timeSlotHeight * 5 +

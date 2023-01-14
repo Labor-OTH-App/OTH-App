@@ -160,7 +160,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                             ),
                             Padding(
                               padding: const EdgeInsets.only(
-                                  left: 9, top: 0, bottom: 0),
+                                  left: 9),
                               child: Row(
                                 children: <Widget>[
                                   const ImageIcon(

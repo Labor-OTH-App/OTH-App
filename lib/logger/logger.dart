@@ -3,11 +3,8 @@ import 'package:logger/logger.dart';
 class AppLogger {
   static final _logger = Logger(
     printer: PrettyPrinter(
-        methodCount: 2,
-        errorMethodCount: 8,
         lineLength: 90,
         colors: false,
-        printEmojis: true,
         printTime: true),
   );
 

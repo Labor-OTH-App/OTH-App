@@ -145,8 +145,8 @@ class _SubjectFormState extends State<SubjectForm> {
         errorText: 'Null',
         errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
         contentPadding: hintText == _loc.timetable_subject_form_informations
-            ? const EdgeInsets.only(left: 5, top: 0, bottom: 6)
-            : const EdgeInsets.only(left: 5, top: 0, right: 4),
+            ? const EdgeInsets.only(left: 5, bottom: 6)
+            : const EdgeInsets.only(left: 5, right: 4),
         border: InputBorder.none,
         hintStyle: TextStyle(
             color: hintText == _loc.timetable_subject_form_informations
@@ -229,7 +229,6 @@ class _SubjectFormState extends State<SubjectForm> {
               BoxShadow(
                 color: Colors.black12,
                 blurRadius: 2,
-                spreadRadius: 0,
               )
             ]),
         child: _getSubjectFormFields(),

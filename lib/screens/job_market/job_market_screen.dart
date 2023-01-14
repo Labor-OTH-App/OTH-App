@@ -33,7 +33,7 @@ class JobMarketScreen extends StatefulWidget {
       final DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
       return dateTime;
     } else {
-      return DateTime.utc(2000, 1, 1);
+      return DateTime.utc(2000);
     }
   }
 }
@@ -49,8 +49,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         jobTitle: '',
         industries: List.empty(growable: true),
         jobTypes: List.empty(growable: true),
-        country: '',
-        faculty: null);
+        country: '');
   }
 
   @override

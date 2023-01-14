@@ -108,7 +108,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           decoration: BoxDecoration(
               color: Colors.white, borderRadius: BorderRadius.circular(8)),
           child: Row(
-            mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Flexible(
@@ -152,7 +151,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           decoration: BoxDecoration(
               color: Colors.white, borderRadius: BorderRadius.circular(8)),
           child: Row(
-            mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Flexible(
@@ -287,7 +285,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           decoration: BoxDecoration(
               color: Colors.white, borderRadius: BorderRadius.circular(8)),
           child: Row(
-            mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Padding(
@@ -317,7 +314,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         width: queryData.size.width * 0.415,
         height: fieldHeightFilter,
         child: Row(
-          mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             GestureDetector(
@@ -380,7 +376,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           decoration: BoxDecoration(
               color: Colors.black, borderRadius: BorderRadius.circular(8)),
           child: Row(
-            mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Padding(

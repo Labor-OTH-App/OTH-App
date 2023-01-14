@@ -42,8 +42,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       jobTypes: List.empty(growable: true),
       jobTitle: '',
       industries: List.empty(growable: true),
-      country: '',
-      faculty: null);
+      country: '');
   JobFilter savedFilter;
 
   static const textFieldHeight = 48.0;
@@ -206,7 +205,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               const Padding(
                 padding: EdgeInsets.only(top: 8),
                 child: Align(
-                  alignment: Alignment.center,
                   child: ImageIcon(
                     AssetImage(
                         'assets/icons/job_market/aktentasche-arbeiten.png'),
@@ -364,7 +362,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           Expanded(
             child: TextField(
               controller: controller,
-              maxLines: 1,
               style: const TextStyle(
                 fontSize: foodSizeFilter,
                 color: Colors.black,
@@ -394,7 +391,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     : Colors.black,
                 size: 28,
               ),
-              alignment: Alignment.center,
               padding: const EdgeInsets.only(left: 4),
               onPressed: () {
                 setState(_jobTitleController.clear);
@@ -450,7 +446,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       color: Colors.black,
                       size: 28,
                     ),
-                    alignment: Alignment.center,
                     padding: const EdgeInsets.only(left: 4),
                     onPressed: () {
                       setState(() {
@@ -474,7 +469,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               padding: const EdgeInsets.only(left: 8),
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<Faculty>(
-                  underline: null,
                   value: selectedFilter.faculty,
                   onChanged: (Faculty value) {
                     setState(() {
@@ -517,7 +511,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   color: Colors.black,
                   size: 28,
                 ),
-                alignment: Alignment.center,
                 padding: const EdgeInsets.only(left: 4),
                 onPressed: () {
                   setState(() {
@@ -542,7 +535,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               color: Colors.white,
               borderRadius: BorderRadius.all(Radius.circular(8))),
           child: Row(
-            mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Expanded(
@@ -578,7 +570,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       color: Colors.black,
                       size: 28,
                     ),
-                    alignment: Alignment.center,
                     padding: const EdgeInsets.only(left: 4),
                     onPressed: () {
                       setState(() {
@@ -606,7 +597,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               color: Colors.white,
               borderRadius: BorderRadius.all(Radius.circular(8))),
           child: Row(
-            mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Expanded(
@@ -646,7 +636,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           : Colors.black,
                       size: 28,
                     ),
-                    alignment: Alignment.center,
                     padding: const EdgeInsets.only(left: 4),
                     onPressed: () {
                       setState(() {
@@ -667,7 +656,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         industries: List.empty(growable: true),
         jobTypes: List.empty(growable: true),
         country: '',
-        faculty: null,
       );
       _filterCountryController.text = '';
       selectedFilter.country = _filterCountryController.text;
@@ -912,7 +900,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                       color: Colors.black,
                                       size: 24,
                                     ),
-                                    alignment: Alignment.center,
                                     padding: const EdgeInsets.only(left: 4),
                                     onPressed: () {
                                       setState(() {
@@ -948,7 +935,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     width: MediaQuery.of(context).size.width,
                     child: ListView.builder(
                       itemExtent: 50,
-                      shrinkWrap: false,
                       itemCount: filteredCountries == null
                           ? 0
                           : filteredCountries.length,

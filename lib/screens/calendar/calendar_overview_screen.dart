@@ -315,7 +315,6 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
           child: Align(
-              alignment: Alignment.center,
               child: Text(
                 day.toString(),
                 semanticsLabel:

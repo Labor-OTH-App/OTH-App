@@ -51,7 +51,6 @@ class _SelectTopicsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-      mainAxisAlignment: MainAxisAlignment.start,
       children: _topics.map((topic) => CheckboxListTile(
           controlAffinity: ListTileControlAffinity.leading,
           title: Text(
@@ -77,7 +76,6 @@ class _Error extends StatelessWidget {
     final AppLocalizations loc = AppLocalizations.of(context);
 
     return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(

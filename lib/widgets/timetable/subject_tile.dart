@@ -84,7 +84,6 @@ class _SubjectTileState extends State<SubjectTile> {
                 BoxShadow(
                   color: Colors.black12,
                   blurRadius: 2,
-                  spreadRadius: 0,
                 )
               ]),
           child: Row(
@@ -97,8 +96,7 @@ class _SubjectTileState extends State<SubjectTile> {
                     decoration: BoxDecoration(
                       border: Border.all(
                           color: widget.subject.color,
-                          width: SubjectTile.colorContainerWidth / 2,
-                          style: BorderStyle.solid),
+                          width: SubjectTile.colorContainerWidth / 2),
                       borderRadius: const BorderRadius.horizontal(
                         left: Radius.circular(
                             SubjectTile.subjectTileBorderRadius),

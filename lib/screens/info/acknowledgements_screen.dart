@@ -18,7 +18,6 @@ class AcknowledgementsScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(15),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
               Image.asset('assets/images/studv_logo.png'),
               const SizedBox(

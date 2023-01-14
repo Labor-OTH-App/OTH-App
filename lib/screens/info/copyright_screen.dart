@@ -18,7 +18,6 @@ class CopyrightScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(15),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
               Text(loc.imprint_1),
               Align(

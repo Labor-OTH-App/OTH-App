@@ -58,7 +58,7 @@ class _RearrangeableFeaturePageviewState
   List<Widget> navButtonList;
   List<Feature> featureOrder;
   HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
-  PageController controller = PageController(initialPage: 0);
+  PageController controller = PageController();
 
   static const featureRowsPerPage = 3;
 
@@ -112,7 +112,6 @@ class _RearrangeableFeaturePageviewState
                 minHeight: 20,
               ),
               child: Align(
-                  alignment: Alignment.center,
                   child: Text(
                     '$notificationCount',
                     semanticsLabel:
@@ -724,7 +723,6 @@ class _RearrangeableFeaturePageviewState
           Flexible(
             fit: FlexFit.tight,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: rowsToAdd,
             ),
           ),
@@ -757,7 +755,6 @@ class _RearrangeableFeaturePageviewState
     final List<Widget> columns = _buildColumns();
 
     return PageIndicatorContainer(
-      align: IndicatorAlign.bottom,
       length: 2,
       indicatorSpace: 10,
       padding: EdgeInsets.fromLTRB(
@@ -770,10 +767,9 @@ class _RearrangeableFeaturePageviewState
               1.1),
       indicatorColor: Colors.grey,
       indicatorSelectorColor: Colors.black,
-      shape: IndicatorShape.circle(size: 12),
+      shape: IndicatorShape.circle(),
       child: PageView(
           allowImplicitScrolling: true,
-          scrollDirection: Axis.horizontal,
           physics: const CustomPageViewScrollPhysics(),
           controller: controller,
           children: columns),

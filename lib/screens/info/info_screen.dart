@@ -52,7 +52,6 @@ class InfoScreen extends StatelessWidget {
           height: MediaQuery.of(context).size.height * 0.85,
           width: MediaQuery.of(context).size.width * 0.9,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
               const SizedBox(
                 height: 10,

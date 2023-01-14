@@ -191,7 +191,6 @@ class OthApp extends StatelessWidget {
         child: Consumer<LanguagesStore>(
             builder: (context, languageStore, _) => MaterialApp(
                   title: (loc?.main_title ?? '').toUpperCase(),
-                  showSemanticsDebugger: false,
                   theme: ThemeData(
                     primaryColor: ColorsHelper.primaryColor,
                     colorScheme: ColorScheme.fromSwatch(
@@ -434,7 +433,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           onPressed: () => Navigator.of(context)
                               .pushNamed(ElectionOverviewScreen.routeName),
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Container(
                                 decoration: BoxDecoration(
@@ -445,7 +443,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceAround,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     ImageIcon(
                                       const AssetImage(

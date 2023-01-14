@@ -104,11 +104,10 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   Widget _getLoadedContent(List<Candidate> candidates, String type) =>
       Column(children: [
         Padding(
-          padding: const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
+          padding: const EdgeInsets.only(top: 12, left: 6, right: 6),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            mainAxisSize: MainAxisSize.max,
             children: [
               SizedBox(
                 width: (MediaQuery.of(context).size.width - 45) / 3,

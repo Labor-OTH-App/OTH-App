@@ -81,7 +81,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
-                    verticalDirection: VerticalDirection.down,
                     children: <Widget>[
                       Padding(
                         padding: const EdgeInsets.fromLTRB(8, 8, 4, 4),
@@ -105,7 +104,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                      mainAxisSize: MainAxisSize.max,
                                       children: [
                                         Text(
                                             '${candidate.firstName} ${candidate.lastName}',

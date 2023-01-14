@@ -426,7 +426,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 2,
-                    spreadRadius: 0,
                   )
                 ]),
             child: IconButton(

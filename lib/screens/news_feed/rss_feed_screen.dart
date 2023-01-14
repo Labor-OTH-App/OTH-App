@@ -27,7 +27,7 @@ class RssFeedScreen extends StatefulWidget {
       final DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
       return dateTime;
     } else {
-      return DateTime.utc(2000, 1, 1);
+      return DateTime.utc(2000);
     }
   }
 }

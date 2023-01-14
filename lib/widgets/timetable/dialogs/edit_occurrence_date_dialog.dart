@@ -193,7 +193,6 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
       InkWell(
         onTap: onTap,
         child: Row(
-          mainAxisSize: MainAxisSize.max,
           children: [
             Expanded(
               child: Container(

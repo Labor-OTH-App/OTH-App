@@ -120,7 +120,6 @@ class _FoodListState extends State<FoodList> {
         Card(
           elevation: 4,
           child: Row(
-            mainAxisSize: MainAxisSize.max,
             children: [
               Expanded(
                 child: Container(

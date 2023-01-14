@@ -671,7 +671,6 @@ class _NotificationDialogState extends State<NotificationDialog> {
                       cursorColor: Theme.of(context).primaryColor,
                       decoration:
                           const InputDecoration(icon: Icon(Icons.access_alarm)),
-                      maxLines: 1,
                       onChanged: (text) {
                         _earlier = text;
                         setState(() {

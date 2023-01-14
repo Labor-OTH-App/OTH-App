@@ -198,7 +198,6 @@ class _CalendarState extends State<Calendar> {
                   ? Border.all(color: _calendarTodaySelectedDayColor, width: 2)
                   : const Border()),
           child: Align(
-              alignment: Alignment.center,
               child: Text(
                 day.toString(),
                 semanticsLabel: '${_loc.calendar_day} $day',
@@ -314,7 +313,7 @@ class _CalendarState extends State<Calendar> {
                 minHeight: 15,
               ),
               child: const Align(
-                alignment: Alignment.center,
+                
               ),
               // textAlign: TextAlign.center,
             ));

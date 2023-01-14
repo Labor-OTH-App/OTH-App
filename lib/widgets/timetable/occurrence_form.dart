@@ -151,7 +151,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
       contentPadding: dropdown
           ? const EdgeInsets.only(left: 4, top: 23, bottom: 6)
-          : const EdgeInsets.only(left: 4, top: 0),
+          : const EdgeInsets.only(left: 4),
       border: InputBorder.none,
       hintStyle: TextStyle(color: error ? Colors.red.shade700 : textColor),
       suffixIcon: dropdown
@@ -213,7 +213,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         _startTime.isBefore(DateTime(
             _startTime.year, _startTime.month, _startTime.day, 8, 15)) ||
         _startTime.isAfter(DateTime(
-            _startTime.year, _startTime.month, _startTime.day, 19, 00))) {
+            _startTime.year, _startTime.month, _startTime.day, 19))) {
       setState(() {
         _error = true;
       });
@@ -430,7 +430,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                 BoxShadow(
                   color: Colors.black12,
                   blurRadius: 2,
-                  spreadRadius: 0,
                 )
               ]),
           child: Padding(
@@ -730,7 +729,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 2,
-                    spreadRadius: 0,
                   )
                 ]),
             child: IconButton(
@@ -738,7 +736,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                   Icons.clear,
                   color: Theme.of(context).primaryColor,
                 ),
-                alignment: Alignment.center,
                 splashRadius: 25,
                 tooltip: _loc.timetable_occurrence_form_delete_button,
                 padding: const EdgeInsets.all(0),

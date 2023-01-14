@@ -68,7 +68,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                       ],
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
                       children: <Widget>[
                         SizedBox(
                           width: 100,
@@ -123,7 +122,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                   child: Column(
                     children: <Widget>[
                       Row(
-                        mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
                           Text(

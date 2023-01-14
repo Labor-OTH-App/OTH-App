@@ -171,7 +171,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         height: 48,
         child: TextField(
           controller: controller,
-          maxLines: 1,
           style: const TextStyle(
             fontSize: 15,
             color: Colors.black,
@@ -445,7 +444,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
       if (selectedImages.isNotEmpty) {
         final imgArray =
-            List.filled(selectedImages.length, '', growable: false);
+            List.filled(selectedImages.length, '');
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
           imgArray[iImg] =
               'data:image/png;base64,${base64Encode(selectedImages.elementAt(iImg))}';

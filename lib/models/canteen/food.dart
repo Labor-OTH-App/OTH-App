@@ -31,13 +31,11 @@ Future<void> sortFoodInfo(Response rawData, List<Food> foodItems) async {
   final RegExp regExpSemiStructuredDataToFoodInfo = RegExp(
     'artikel\'>(.+?)<',
     caseSensitive: false,
-    multiLine: false,
   );
 
   final RegExp regExpFoodInfoToSortedUrl = RegExp(
     r'www(.+?)\.jpg',
     caseSensitive: false,
-    multiLine: false,
   );
 
   final unsortedFoodInfo =

@@ -55,7 +55,6 @@ class DeleteOccurrenceDialog extends StatelessWidget {
       BuildContext context, String text, GestureTapCallback onTap) => InkWell(
       onTap: onTap,
       child: Row(
-        mainAxisSize: MainAxisSize.max,
         children: [
           Expanded(
             child: Container(
