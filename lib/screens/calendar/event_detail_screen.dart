@@ -43,7 +43,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     }
     showDialog(
         context: context,
-        builder: (BuildContext ctx) => NotificationDialog(
+        builder: (ctx) => NotificationDialog(
             event: widget.event,
             scaffoldState: _scaffoldKey,
             isUpdate: _isUpdate,

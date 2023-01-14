@@ -76,7 +76,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   Widget _buildIngredientPopupMenu() => PopupMenuButton(
         icon: const Icon(Icons.info_outline),
         tooltip: _loc.canteen_ingredients,
-        itemBuilder: (BuildContext context) {
+        itemBuilder: (context) {
           final List<PopupMenuEntry> popupMenuEntries = [];
 
           // Add nonAllergens to PopupMenu

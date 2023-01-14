@@ -269,7 +269,7 @@ class _SubjectFormState extends State<SubjectForm> {
         decoration: _getBoxDecoration(),
         child: BlocBuilder<LectureBloc, LectureState>(
             bloc: BlocProvider.of<LectureBloc>(context),
-            builder: (BuildContext context, LectureState state) {
+            builder: (context, state) {
               if (state is LectureLoading) {
                 return _buildDefaultTextFormField();
               } else if (state is LectureLoaded) {
@@ -290,7 +290,7 @@ class _SubjectFormState extends State<SubjectForm> {
         },
         validator: _validateName,
         onChanged: widget.onChanged,
-        onSaved: (String name) => _subject.name = name,
+        onSaved: (name) => _subject.name = name,
       );
 
   Widget _buildTypeAheadFormField() => TypeAheadFormField<Lecture>(
@@ -317,7 +317,7 @@ class _SubjectFormState extends State<SubjectForm> {
           },
         ),
         validator: _validateName,
-        onSaved: (String name) => _subject.name = name,
+        onSaved: (name) => _subject.name = name,
       );
 
   Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
@@ -344,7 +344,7 @@ class _SubjectFormState extends State<SubjectForm> {
           },
           validator: _validateShortName,
           onChanged: widget.onChanged,
-          onSaved: (String shortName) => _subject.shortName = shortName,
+          onSaved: (shortName) => _subject.shortName = shortName,
         ),
       );
 
@@ -378,7 +378,7 @@ class _SubjectFormState extends State<SubjectForm> {
               },
             ),
             validator: _validateProfessorAndColor,
-            onSaved: (String professor) => _subject.professor = professor,
+            onSaved: (professor) => _subject.professor = professor,
           ),
         ),
       );
@@ -412,7 +412,7 @@ class _SubjectFormState extends State<SubjectForm> {
             onPressed: () {
               showDialog(
                 context: context,
-                builder: (BuildContext context) => AlertDialog(
+                builder: (context) => AlertDialog(
                   title: Text(_loc.timetable_subject_color_select),
                   content: SingleChildScrollView(
                     child: BlockPicker(

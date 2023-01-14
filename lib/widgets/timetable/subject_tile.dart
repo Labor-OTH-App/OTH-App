@@ -43,7 +43,7 @@ class _SubjectTileState extends State<SubjectTile> {
       AppLocalizations loc) async {
     showDialog(
         context: context,
-        builder: (BuildContext ctx) => OthDeleteDialog(
+        builder: (ctx) => OthDeleteDialog(
               title: loc.timetable_subject_tile_dialog_title,
               contentText: '${loc.timetable_subject_tile_dialog_content_1} '
                   '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
@@ -188,6 +188,6 @@ class _SubjectTileState extends State<SubjectTile> {
   Future<void> showExportDialog(Subject subject, BuildContext context) async {
     await showDialog(
         context: context,
-        builder: (BuildContext ctx) => ExportSubjectDialog(subject: subject));
+        builder: (ctx) => ExportSubjectDialog(subject: subject));
   }
 }

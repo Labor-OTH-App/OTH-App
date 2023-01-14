@@ -34,7 +34,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
 
     return BlocConsumer(
         bloc: BlocProvider.of<CandidateBloc>(context),
-        listener: (BuildContext context, CandidateState state) {
+        listener: (context, state) {
           if (state is CandidateLoaded) {
             setState(() {
               candidate.isFavorite = state.candidates
@@ -43,7 +43,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
             });
           }
         },
-        builder: (BuildContext context, CandidateState state) => Scaffold(
+        builder: (context, state) => Scaffold(
               appBar: _appBarView(),
               body: state is CandidateLoaded
                   ? _buildContent()
@@ -147,8 +147,8 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                 itemCount: candidate.goals != null
                                     ? candidate.goals.length
                                     : 0,
-                                itemBuilder: (BuildContext context,
-                                        int index) =>
+                                itemBuilder: (context,
+                                        index) =>
                                     Padding(
                                       padding: const EdgeInsets.only(left: 16),
                                       child: Text(

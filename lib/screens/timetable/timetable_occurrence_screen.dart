@@ -97,14 +97,14 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   Future<void> _deleteTimetableOccurrence() async {
     final result = await showDialog(
         context: context,
-        builder: (BuildContext ctx) => DeleteOccurrenceDialog(
+        builder: (ctx) => DeleteOccurrenceDialog(
               subject: _subject,
             ));
     //"Serie" = true
     if (result == true) {
       await showDialog(
           context: context,
-          builder: (BuildContext ctx) => OthDeleteDialog(
+          builder: (ctx) => OthDeleteDialog(
                 title: _loc.timetable_occurrence_dialog_oth_delete_title,
                 contentText:
                     _loc.timetable_occurrence_dialog_oth_delete_content,
@@ -130,7 +130,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     else if (result == false) {
       await showDialog(
           context: context,
-          builder: (BuildContext ctx) => OthDeleteDialog(
+          builder: (ctx) => OthDeleteDialog(
                 title: _loc.timetable_occurrence_dialog_oth_delete_title_series,
                 contentText:
                     _loc.timetable_occurrence_dialog_oth_delete_content_series,
@@ -173,7 +173,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   Future<void> _editTimetableOccurrence() async {
     final result = await showDialog(
         context: context,
-        builder: (BuildContext ctx) => EditOccurrenceDialog(
+        builder: (ctx) => EditOccurrenceDialog(
               subject: _subject,
             ));
 
@@ -196,7 +196,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   Future<void> _editTimetableOccurrenceDate() async {
     final result = await showDialog<List<DateTime>>(
         context: context,
-        builder: (BuildContext ctx) => EditOccurrenceDateDialog(
+        builder: (ctx) => EditOccurrenceDateDialog(
             oldStartDate: _timetableOccurrence.startTime,
             oldEndDate: _timetableOccurrence.endTime));
 

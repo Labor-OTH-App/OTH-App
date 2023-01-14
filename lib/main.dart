@@ -130,7 +130,7 @@ void main() async {
   // iOS initialization settings of local notifications
   final initializationSettingsIOS = IOSInitializationSettings(
       onDidReceiveLocalNotification:
-          (int id, String title, String body, String payload) async {
+          (id, title, body, payload) async {
     didReceiveLocalNotificationSubject.add(ReceivedNotification(
         id: id, title: title, body: body, payload: payload));
   });
@@ -139,7 +139,7 @@ void main() async {
   final initializationSettings = InitializationSettings(
       android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
   await flutterLocalNotificationsPlugin.initialize(initializationSettings,
-      onSelectNotification: (String payload) async {
+      onSelectNotification: (payload) async {
     selectNotificationSubject.add(payload);
   });
 
@@ -312,10 +312,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _didReceiveListener = didReceiveLocalNotificationSubject.stream
-        .listen((ReceivedNotification receivedNotification) async {
+        .listen((receivedNotification) async {
       await showDialog(
         context: context,
-        builder: (BuildContext context) => CupertinoAlertDialog(
+        builder: (context) => CupertinoAlertDialog(
           title: receivedNotification.title != null
               ? Text(receivedNotification.title)
               : null,
@@ -336,7 +336,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       );
     });
     _selectListener =
-        selectNotificationSubject.stream.listen((String payload) async {
+        selectNotificationSubject.stream.listen((payload) async {
       goToScreenAfterNotification(payload);
     });
   }
@@ -384,7 +384,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final ElectionRepository electionRepository = ElectionRepository.instance;
     return FutureBuilder(
         future: electionRepository.fetchElectionInfo(),
-        builder: (context, AsyncSnapshot<ElectionInfo> snapshot) {
+        builder: (context, snapshot) {
           if (snapshot.hasData) {
             final DateTime dateNow = DateTime.now();
             final ElectionInfo electionInfo = snapshot.data;

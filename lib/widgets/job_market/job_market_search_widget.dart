@@ -467,7 +467,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<Faculty>(
                   value: selectedFilter.faculty,
-                  onChanged: (Faculty value) {
+                  onChanged: (value) {
                     setState(() {
                       selectedFilter.faculty = value;
                     });
@@ -486,7 +486,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   iconSize: dropdownIconSize,
                   isExpanded: true,
                   items: jobFilterOptions.faculties
-                      .map((Faculty item) => DropdownMenuItem<Faculty>(
+                      .map((item) => DropdownMenuItem<Faculty>(
                             value: item,
                             child: Text(
                               item.name,
@@ -720,7 +720,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
-      builder: (BuildContext context) => MultiSelectDialog(
+      builder: (context) => MultiSelectDialog(
         items: items,
         initialSelectedValues: jobIndustryListToKeyList(
                 selectedFilter.industries, jobFilterOptions.industries)
@@ -774,7 +774,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
-      builder: (BuildContext context) => MultiSelectDialog(
+      builder: (context) => MultiSelectDialog(
         items: items,
         initialSelectedValues: jobTypeListToKeyList(
                 selectedFilter.jobTypes, jobFilterOptions.jobTypes)
@@ -850,7 +850,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     showDialog(
         context: context,
-        builder: (BuildContext context) => StatefulBuilder(
+        builder: (context) => StatefulBuilder(
             builder: (context, setState) => AlertDialog(
                   title: Column(
                     children: [
@@ -935,7 +935,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       itemCount: filteredCountries == null
                           ? 0
                           : filteredCountries.length,
-                      itemBuilder: (BuildContext context, int index) => Ink(
+                      itemBuilder: (context, index) => Ink(
                         child: InkWell(
                           onTap: () {
                             setState(() {

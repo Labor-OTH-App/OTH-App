@@ -56,7 +56,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   Future<void> _editStartTime() async {
     final result = await showDialog<DateTime>(
         context: context,
-        builder: (BuildContext ctx) => TimeSelectionDialog(
+        builder: (ctx) => TimeSelectionDialog(
               selectedTime:
                   '${_newStartDate.hour.toString().length == 1 ? '0${_newStartDate.hour}' : _newStartDate.hour.toString()}:${_newStartDate.minute.toString().length == 1 ? '0${_newStartDate.minute}' : _newStartDate.minute.toString()}',
               startTime: true,
@@ -90,7 +90,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
   Future<void> _editEndTime() async {
     final result = await showDialog<DateTime>(
         context: context,
-        builder: (BuildContext ctx) => TimeSelectionDialog(
+        builder: (ctx) => TimeSelectionDialog(
               selectedTime:
                   '${_newEndDate.hour.toString().length == 1 ? '0${_newEndDate.hour}' : _newEndDate.hour.toString()}:${_newEndDate.minute.toString().length == 1 ? '0${_newEndDate.minute}' : _newEndDate.minute.toString()}',
               startTime: false,

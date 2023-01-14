@@ -72,7 +72,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
             onPressed: () {
               showDialog(
                   context: context,
-                  builder: (BuildContext ctx) => const FacultyFilterDialog());
+                  builder: (ctx) => const FacultyFilterDialog());
             },
           )
         ],
@@ -137,7 +137,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
 
   Widget _getLoadedContent(List<FeedItem> feedItems) => ListView.builder(
         itemCount: feedItems.length,
-        itemBuilder: (BuildContext context, int index) =>
+        itemBuilder: (context, index) =>
             FeedItemWidget(feedItem: feedItems[index]),
       );
 

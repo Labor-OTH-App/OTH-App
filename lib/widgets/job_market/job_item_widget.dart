@@ -47,7 +47,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
 
     return BlocConsumer(
         bloc: BlocProvider.of<JobMarketBloc>(context),
-        listener: (BuildContext context, JobMarketState state) {
+        listener: (context, state) {
           if (state is JobMarketLoaded) {
             setState(() {
               jobItem.isFavorite = state.jobItems
@@ -57,7 +57,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
             });
           }
         },
-        builder: (BuildContext context, JobMarketState state) => _getContent());
+        builder: (context, state) => _getContent());
   }
 
   Widget _getContent() => Padding(
@@ -207,7 +207,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   Future _asyncConfirmDialog(BuildContext context) async => showDialog(
         context: context,
         barrierDismissible: false, // user must tap button for close dialog!
-        builder: (BuildContext context) => AlertDialog(
+        builder: (context) => AlertDialog(
           title: Text(_loc.job_market_item_alert_title),
           content: Text(_loc.job_market_item_alert_content),
           actions: [

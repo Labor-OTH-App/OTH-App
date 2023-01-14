@@ -49,7 +49,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
         padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
         child: BlocBuilder<TimetableBloc, TimetableState>(
             bloc: BlocProvider.of<TimetableBloc>(context),
-            builder: (BuildContext context, TimetableState state) {
+            builder: (context, state) {
               if (state is TimetableLoading) {
                 return _buildTimetableLoadingState();
               } else if (state is TimetableLoaded) {

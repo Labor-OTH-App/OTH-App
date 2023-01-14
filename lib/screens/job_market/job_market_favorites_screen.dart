@@ -63,7 +63,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
 
   Widget _jobItemsListView() => BlocBuilder(
         bloc: BlocProvider.of<JobMarketBloc>(context),
-        builder: (BuildContext context, JobMarketState state) {
+        builder: (context, state) {
           if (state is JobMarketUninitialized) {
             return _getLoadingContent();
           } else if (state is JobMarketLoading) {
@@ -81,7 +81,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   Widget _getLoadedContent(List<JobItem> favoriteJobItems) => ListView.builder(
         key: Key(favoriteJobItems.length.toString()),
         itemCount: favoriteJobItems.length,
-        itemBuilder: (BuildContext context, int index) => JobItemWidget(
+        itemBuilder: (context, index) => JobItemWidget(
             jobItem: favoriteJobItems[index],
             isFavorite: favoriteJobItems[index].isFavorite,
             showDeleteDialog: true),
@@ -103,7 +103,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
   Future _asyncConfirmDialog(BuildContext context) async => showDialog(
         context: context,
         barrierDismissible: false, // user must tap button for close dialog!
-        builder: (BuildContext context) => AlertDialog(
+        builder: (context) => AlertDialog(
           title: Text(_loc.job_market_favorites_alert_remove_title),
           content: Text(_loc.job_market_favorites_alert_remove_content),
           actions: [

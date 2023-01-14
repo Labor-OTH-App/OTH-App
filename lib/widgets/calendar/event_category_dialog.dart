@@ -32,7 +32,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
       title: Text(_loc.event_category_title),
       content: BlocBuilder(
         bloc: BlocProvider.of<DataBloc>(context),
-        builder: (BuildContext context, DataState state) {
+        builder: (context, state) {
           if (state is DataUninitialized) {
             return _getLoadingContent();
           } else if (state is DataLoading) {

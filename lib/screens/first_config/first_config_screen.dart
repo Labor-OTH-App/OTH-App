@@ -114,7 +114,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                           loadSelectedFacultyDetails(context);
                           Navigator.of(context).pushNamedAndRemoveUntil(
                               HomeScreen.routeName,
-                              (Route<dynamic> route) => false);
+                              (route) => false);
                         }
                       },
                     ),

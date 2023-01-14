@@ -33,7 +33,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       title: Text(_loc.rss_feed_faculty_filter_dialog_title),
       content: BlocBuilder(
         bloc: BlocProvider.of<NewsFeedBloc>(context),
-        builder: (BuildContext context, NewsFeedState state) {
+        builder: (context, state) {
           if (state is NewsFeedUninitialized) {
             return _getLoadingContent();
           } else if (state is NewsFeedLoading) {

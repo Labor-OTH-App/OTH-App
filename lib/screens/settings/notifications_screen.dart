@@ -19,27 +19,28 @@ class NotificationsScreen extends StatelessWidget {
       appBar: AppBar(title: Text(loc.notifications_title.toUpperCase())),
       body: BlocBuilder(
           bloc: BlocProvider.of<PushNotificationBloc>(context),
-          builder: (context, PushNotificationState state) => Column(
-              children: [
-                Visibility(
-                  maintainSize: true,
-                  maintainAnimation: true,
-                  maintainState: true,
-                  visible: state is PushNotificationLoading,
-                  child: const LinearProgressIndicator(
-                    backgroundColor: Colors.grey,
+          builder: (context, state) => Column(
+                children: [
+                  Visibility(
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    visible: state is PushNotificationLoading,
+                    child: const LinearProgressIndicator(
+                      backgroundColor: Colors.grey,
+                    ),
                   ),
-                ),
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(30),
-                    child: state is PushNotificationLoadingError
-                        ? _Error(state.message)
-                        : _SelectTopicsWidget(state.topics),
-                  ),
-                )
-              ],
-            )),
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(30),
+                      child: state is PushNotificationLoadingError
+                          ? _Error(state.message)
+                          : _SelectTopicsWidget(
+                              (state as PushNotificationState).topics),
+                    ),
+                  )
+                ],
+              )),
     );
   }
 }
@@ -51,19 +52,22 @@ class _SelectTopicsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-      children: _topics.map((topic) => CheckboxListTile(
-          controlAffinity: ListTileControlAffinity.leading,
-          title: Text(
-              PushNotificationTopic.getLocalizedTopicByKey(context, topic.key)),
-          value: topic.subscribed,
-          activeColor: Colors.grey,
-          checkColor: Colors.white,
-          onChanged: (bool value) {
-            BlocProvider.of<PushNotificationBloc>(context).add(UpdateTopic(
-                PushNotificationTopic.from(topic, subscribed: value)));
-          },
-        )).toList(),
-    );
+        children: _topics
+            .map((topic) => CheckboxListTile(
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(PushNotificationTopic.getLocalizedTopicByKey(
+                      context, topic.key)),
+                  value: topic.subscribed,
+                  activeColor: Colors.grey,
+                  checkColor: Colors.white,
+                  onChanged: (value) {
+                    BlocProvider.of<PushNotificationBloc>(context).add(
+                        UpdateTopic(PushNotificationTopic.from(topic,
+                            subscribed: value)));
+                  },
+                ))
+            .toList(),
+      );
 }
 
 class _Error extends StatelessWidget {

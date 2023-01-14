@@ -188,7 +188,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
-      builder: (BuildContext context) => MultiSelectDialog(
+      builder: (context) => MultiSelectDialog(
         items: items,
         initialSelectedValues: multiSelectedEqKey,
         title: title,
@@ -220,7 +220,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
     final selectedValues = await showDialog<Set<int>>(
       context: context,
-      builder: (BuildContext context) => MultiSelectDialog(
+      builder: (context) => MultiSelectDialog(
         items: items,
         initialSelectedValues: multiSelectedRoomTypeKey,
         title: title,
@@ -437,7 +437,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       value = await showTimePicker(
           context: context,
           initialTime: initialTime,
-          builder: (BuildContext context, Widget child) => Theme(
+          builder: (context, child) => Theme(
                 data: ThemeData.dark(),
                 child: MediaQuery(
                   data: MediaQuery.of(context)

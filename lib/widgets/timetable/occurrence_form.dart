@@ -285,7 +285,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     await Future.delayed(const Duration(milliseconds: 80), () async {
       final result = await showDialog(
           context: context,
-          builder: (BuildContext ctx) => DaySelectionDialog(
+          builder: (ctx) => DaySelectionDialog(
                 selectedWeekday: selectedWeekday,
               ));
 
@@ -314,7 +314,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     await Future.delayed(const Duration(milliseconds: 80), () async {
       final result = await showDialog(
           context: context,
-          builder: (BuildContext ctx) => TimeSelectionDialog(
+          builder: (ctx) => TimeSelectionDialog(
                 selectedTime: selectedTime,
                 startTime: startTime,
               ));
@@ -347,7 +347,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     await Future.delayed(const Duration(milliseconds: 80), () async {
       final result = await showDialog(
         context: context,
-        builder: (BuildContext ctx) => RepetitionSelectionDialog(
+        builder: (ctx) => RepetitionSelectionDialog(
           selectedRepetition: selectedRepetition,
         ),
       );
@@ -606,7 +606,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         decoration: _getBoxDecoration(),
         child: BlocBuilder<RoomBloc, RoomState>(
             bloc: BlocProvider.of<RoomBloc>(context),
-            builder: (BuildContext context, RoomState state) {
+            builder: (context, state) {
               if (state is RoomLoaded) {
                 _rooms = state.rooms;
                 return _buildTypeAheadFormField();
@@ -633,7 +633,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
         onSaved: _occurrenceDeleted
             ? null
-            : (String room) => _occurrence.room = room,
+            : (room) => _occurrence.room = room,
       );
 
   Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
@@ -655,7 +655,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         onChanged: widget.onChanged,
         onSaved: _occurrenceDeleted
             ? null
-            : (String room) => _occurrence.room = room,
+            : (room) => _occurrence.room = room,
       );
 
   Widget _getRepetitionField() => InkWell(

@@ -102,7 +102,7 @@ class InfoScreen extends StatelessWidget {
               FutureBuilder(
                 future: getVersionNumber(),
                 builder:
-                    (BuildContext context, AsyncSnapshot<String> snapshot) =>
+                    (context, snapshot) =>
                         Expanded(
                   child: Align(
                     alignment: Alignment.bottomCenter,

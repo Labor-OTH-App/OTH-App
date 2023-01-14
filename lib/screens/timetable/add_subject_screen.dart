@@ -81,7 +81,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Future<bool> _showNotSavedDialog() async => showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (BuildContext ctx) => AlertDialog(
+      builder: (ctx) => AlertDialog(
             title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
             content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
             actions: [
@@ -202,7 +202,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   void _showMissingDialog(String title, String content) {
     showDialog(
         context: context,
-        builder: (BuildContext ctx) => AlertDialog(
+        builder: (ctx) => AlertDialog(
               title: Text(title),
               content: Text(content),
               actions: [

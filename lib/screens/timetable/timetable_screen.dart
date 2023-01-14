@@ -620,7 +620,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Widget _getTimetableForDays(int week) =>
       BlocBuilder<TimetableBloc, TimetableState>(
           bloc: BlocProvider.of<TimetableBloc>(context),
-          builder: (BuildContext context, TimetableState state) {
+          builder: (context, state) {
             if (state is TimetableLoading) {
               return _buildTimetableLoadingState();
             } else if (state is TimetableLoaded) {
@@ -931,7 +931,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Future<void> showExportDialog() async {
     await showDialog(
         context: context,
-        builder: (BuildContext ctx) => const ExportCalendarDialog());
+        builder: (ctx) => const ExportCalendarDialog());
   }
 }
 

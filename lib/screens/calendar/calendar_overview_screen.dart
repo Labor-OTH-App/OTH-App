@@ -88,7 +88,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   void _showFilterDialog() {
     showDialog(
         context: context,
-        builder: (BuildContext ctx) => EventCategoryDialog(
+        builder: (ctx) => EventCategoryDialog(
               selectedDate: _selectedDate,
             ));
   }

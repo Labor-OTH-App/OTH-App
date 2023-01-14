@@ -96,7 +96,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       ),
       body: BlocBuilder(
         bloc: BlocProvider.of<MetaDataBloc>(context),
-        builder: (BuildContext context, MetaDataState state) {
+        builder: (context, state) {
           if (state is MetaDataUninitialized) {
             return _getLoadingContent();
           } else if (state is MetaDataLoading) {
@@ -208,7 +208,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         shrinkWrap: true,
         itemCount:
             _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
-        itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
+        itemBuilder: (context, index) => OverviewItemWidget(
           buildings:
               _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
         ),

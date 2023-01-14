@@ -105,7 +105,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       ListView.builder(
         shrinkWrap: true,
         itemCount: favoriteCandidates.length,
-        itemBuilder: (BuildContext context, int index) => CandidateWidget(
+        itemBuilder: (context, index) => CandidateWidget(
             key: Key(favoriteCandidates[index].id.toString()),
             candidate: favoriteCandidates[index],
             isFavorite: favoriteCandidates[index].isFavorite),
@@ -126,7 +126,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   Future _asyncConfirmDialog(BuildContext context) async => showDialog(
         context: context,
         barrierDismissible: false, // user must tap button for close dialog!
-        builder: (BuildContext context) => AlertDialog(
+        builder: (context) => AlertDialog(
           title: Text(_loc.election_candidate_favorites_dialog_title),
           content: Text(_loc.election_candidate_favorites_dialog_content),
           actions: [

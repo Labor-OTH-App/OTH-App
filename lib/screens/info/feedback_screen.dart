@@ -132,11 +132,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               ),
               overflow: TextOverflow.ellipsis,
             ),
-            onChanged: (String newCat) {
+            onChanged: (newCat) {
               setState(() => _selectedCat = newCat);
             },
             items: categoryTypes
-                .map((String value) => DropdownMenuItem<String>(
+                .map((value) => DropdownMenuItem<String>(
                       value: value,
                       child: Text(value,
                           style: const TextStyle(
@@ -244,7 +244,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   void _showImage(BuildContext context, ImageProvider imageProvider, int iImg) {
     showDialog<bool>(
         context: context,
-        builder: (BuildContext context) {
+        builder: (context) {
           if (selectedImages.length <= iImg) {
             return AlertDialog(
                 title: Text(_loc.feedback_alert_show_image_title),
@@ -314,7 +314,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   void _showImageMaximumDialog(BuildContext context) {
     showDialog<bool>(
         context: context,
-        builder: (BuildContext context) => AlertDialog(
+        builder: (context) => AlertDialog(
               title: Text(_loc.feedback_dialog_show_image_maximum_title),
               //content: Text(message),
               actions: <Widget>[
@@ -334,7 +334,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   void _showImageDeleteDialog(BuildContext context, int iImg) {
     showDialog<bool>(
         context: context,
-        builder: (BuildContext context) {
+        builder: (context) {
           if (selectedImages.length <= iImg) {
             return AlertDialog(
                 title:
@@ -385,7 +385,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   void _showSendingResponseDialog(BuildContext context, String text) {
     showDialog<bool>(
         context: context,
-        builder: (BuildContext context) => AlertDialog(
+        builder: (context) => AlertDialog(
               title: Text(text),
               //content: Text(message),
               actions: <Widget>[

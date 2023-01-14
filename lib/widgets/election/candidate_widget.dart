@@ -48,7 +48,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
 
     return BlocConsumer(
         bloc: BlocProvider.of<CandidateBloc>(context),
-        listener: (BuildContext context, CandidateState state) {
+        listener: (context, state) {
           if (state is CandidateLoaded) {
             setState(() {
               candidate.isFavorite = state.candidates
@@ -57,7 +57,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
             });
           }
         },
-        builder: (BuildContext context, CandidateState state) => _getContent());
+        builder: (context, state) => _getContent());
   }
 
   Widget _getContent() => Padding(

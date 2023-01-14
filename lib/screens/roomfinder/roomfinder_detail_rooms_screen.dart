@@ -32,7 +32,7 @@ class _RoomFinderDetailRoomsScreenState
 
     return BlocBuilder(
       bloc: BlocProvider.of<MetaDataBloc>(context),
-      builder: (BuildContext context, MetaDataState state) {
+      builder: (context, state) {
         if (state is MetaDataUninitialized) {
           return _getLoadingContent();
         } else if (state is MetaDataLoading) {
@@ -93,7 +93,7 @@ class _RoomFinderDetailRoomsScreenState
       primary: false,
       shrinkWrap: true,
       itemCount: buldings.rooms.length,
-      itemBuilder: (BuildContext context, int index) {
+      itemBuilder: (context, index) {
         final Room room = buldings.rooms[index];
         final plan = buldings.plans
             .firstWhere((plan) => plan.floor == room.floor, orElse: () => null);

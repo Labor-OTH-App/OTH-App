@@ -193,7 +193,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   Widget _getLoadedContent(List<JobItem> jobItems) => ListView.builder(
         shrinkWrap: true,
         itemCount: jobItems.length,
-        itemBuilder: (BuildContext context, int index) => JobItemWidget(
+        itemBuilder: (context, index) => JobItemWidget(
             jobItem: jobItems[index],
             isFavorite: jobItems[index].isFavorite,
             showDeleteDialog: false),

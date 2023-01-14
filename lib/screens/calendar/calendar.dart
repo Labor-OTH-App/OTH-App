@@ -244,7 +244,7 @@ class _CalendarState extends State<Calendar> {
               calendarController: _calendarController,
               initialSelectedDay: _selectedDate,
               onDaySelected:
-                  (DateTime date, List<dynamic> list, List<dynamic> list2) =>
+                  (date, list, list2) =>
                       _onDaySelected(date),
               builders: CalendarBuilders(
                 dayBuilder: (context, date, _) =>

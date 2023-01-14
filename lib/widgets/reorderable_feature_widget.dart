@@ -130,7 +130,7 @@ class _RearrangeableFeaturePageviewState
     if (name == 'JOBBÖRSE') {
       return BlocBuilder<JobMarketBloc, JobMarketState>(
           bloc: BlocProvider.of<JobMarketBloc>(context),
-          builder: (BuildContext context, JobMarketState state) {
+          builder: (context, state) {
             var notificationCount = 0;
             if (state is JobMarketLoaded) {
               notificationCount = state.newItemCount;
@@ -140,7 +140,7 @@ class _RearrangeableFeaturePageviewState
     } else if (name == 'NEUIGKEITEN') {
       return BlocBuilder<NewsFeedBloc, NewsFeedState>(
           bloc: BlocProvider.of<NewsFeedBloc>(context),
-          builder: (BuildContext context, NewsFeedState state) {
+          builder: (context, state) {
             var notificationCount = 0;
             if (state is NewsFeedLoaded) {
               notificationCount = state.newItemCount;
@@ -421,7 +421,7 @@ class _RearrangeableFeaturePageviewState
                   childWhenDragging: Container(),
                   child: featureButton,
                 ),
-                builder: (BuildContext context, Widget child) {
+                builder: (context, child) {
                   // shaking animation
                   final dx = sin(
                       _shakeAnimationControllersMap[feature].value * 15 * pi);
@@ -430,7 +430,7 @@ class _RearrangeableFeaturePageviewState
                     child: child,
                   );
                 }),
-            builder: (BuildContext context, Widget child) {
+            builder: (context, child) {
               // move on x axis animation to the right side
               final dx = _swapAnimationControllersMap[feature][0].value *
                   screenWidth /
@@ -441,7 +441,7 @@ class _RearrangeableFeaturePageviewState
                 child: child,
               );
             }),
-        builder: (BuildContext context, Widget child) {
+        builder: (context, child) {
           // move on y axis and x axis animation
           final dx = _swapAnimationControllersMap[feature][1].value *
               screenWidth /
@@ -738,7 +738,7 @@ class _RearrangeableFeaturePageviewState
 
     return BlocBuilder(
       bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
-      builder: (BuildContext context, FeatureButtonOrderState state) {
+      builder: (context, state) {
         if (!_isUpdatingBeforeAnimation) {
           if (state is FeatureButtonOrderLoaded) {
             final List<String> featureStrings = state.featureStrings ??

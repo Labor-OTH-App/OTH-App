@@ -178,7 +178,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
             // provide the type as key, so the list is updated correctly
             key: Key(type),
             itemCount: candidates != null ? candidates.length : 0,
-            itemBuilder: (BuildContext context, int index) => CandidateWidget(
+            itemBuilder: (context, index) => CandidateWidget(
                 key: Key(candidates[index].id.toString()),
                 candidate: candidates[index],
                 isFavorite: candidates[index].isFavorite),
