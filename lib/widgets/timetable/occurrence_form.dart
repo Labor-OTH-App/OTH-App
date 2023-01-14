@@ -738,7 +738,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                 ),
                 splashRadius: 25,
                 tooltip: _loc.timetable_occurrence_form_delete_button,
-                padding: const EdgeInsets.all(0),
+                padding: EdgeInsets.zero,
                 onPressed: () {
                   if (widget.last) {
                     widget.onDeleted(_occurrence, true);

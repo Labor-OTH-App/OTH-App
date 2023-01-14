@@ -61,7 +61,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   }
 
   Widget _getContent() => Padding(
-        padding: const EdgeInsets.all(0),
+        padding: EdgeInsets.zero,
         child: Padding(
           padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
           child: GestureDetector(
@@ -159,8 +159,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(
-                                  left: 9),
+                              padding: const EdgeInsets.only(left: 9),
                               child: Row(
                                 children: <Widget>[
                                   const ImageIcon(

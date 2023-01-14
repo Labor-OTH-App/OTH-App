@@ -274,7 +274,7 @@ class _BusConnectionOverviewScreenState
                 icon: const Icon(Icons.info_outline),
                 onPressed: () async => _buildPopupDialog(context, busLine),
                 alignment: Alignment.centerRight,
-                padding: const EdgeInsets.only(),
+                padding: EdgeInsets.zero,
               ),
               title: Text(
                   '${dateFormat.format(busLine.departure)}     ${busLine.line}',
@@ -287,7 +287,7 @@ class _BusConnectionOverviewScreenState
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(),
+                        padding: EdgeInsets.zero,
                         child: Text(
                             ((busLine.delay > 0) ? ' +' : '') +
                                 ((busLine.delay < 0) ? ' -' : '') +
@@ -312,7 +312,7 @@ class _BusConnectionOverviewScreenState
                       ),
                       Flexible(
                         child: Container(
-                          padding: const EdgeInsets.only(),
+                          padding: EdgeInsets.zero,
                           child: Text(' ${busLine.to} ',
                               style: const TextStyle(fontSize: 15),
                               overflow: TextOverflow.visible,

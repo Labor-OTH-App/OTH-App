@@ -234,7 +234,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                         child: _facultyDropDownButton(), // Fakultät
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(),
+                        padding: EdgeInsets.zero,
                         child: _industryDropDownButtonMulti(), // Branche
                       ),
                     ],
@@ -376,10 +376,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     borderRadius: BorderRadius.all(
                       Radius.circular(8),
                     ),
-                    borderSide: BorderSide(
-                      width: 0,
-                      style: BorderStyle.none,
-                    )),
+                    borderSide: BorderSide.none),
               ),
             ),
           ),

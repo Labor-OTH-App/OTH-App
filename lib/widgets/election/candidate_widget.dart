@@ -61,7 +61,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   }
 
   Widget _getContent() => Padding(
-        padding: const EdgeInsets.all(0),
+        padding: EdgeInsets.zero,
         child: Padding(
           padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
           child: GestureDetector(

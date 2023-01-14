@@ -186,10 +186,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 borderRadius: BorderRadius.all(
                   Radius.circular(8),
                 ),
-                borderSide: BorderSide(
-                  width: 0,
-                  style: BorderStyle.none,
-                )),
+                borderSide: BorderSide.none),
           ),
         ),
       );
@@ -217,10 +214,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 borderRadius: BorderRadius.all(
                   Radius.circular(8),
                 ),
-                borderSide: BorderSide(
-                  width: 0,
-                  style: BorderStyle.none,
-                )),
+                borderSide: BorderSide.none),
           ),
         ),
       );
@@ -443,8 +437,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       }
 
       if (selectedImages.isNotEmpty) {
-        final imgArray =
-            List.filled(selectedImages.length, '');
+        final imgArray = List.filled(selectedImages.length, '');
         for (var iImg = 0; iImg < selectedImages.length; iImg++) {
           imgArray[iImg] =
               'data:image/png;base64,${base64Encode(selectedImages.elementAt(iImg))}';

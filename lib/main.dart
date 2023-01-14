@@ -427,7 +427,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           left: marginLeftRight, right: marginLeftRight),
                       child: Semantics(
                         child: MaterialButton(
-                          padding: const EdgeInsets.all(0),
+                          padding: EdgeInsets.zero,
                           minWidth: double.infinity,
                           color: Theme.of(context).colorScheme.secondary,
                           onPressed: () => Navigator.of(context)
