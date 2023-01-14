@@ -4,9 +4,10 @@ class APIConfig {
   ///
   static const ApiMode API_MODE = ApiMode.Stg;
 
-  static const String PROD_API_URL = "https://im-vm-031.oth-regensburg.de";
+  static const String PROD_API_URL =
+      "https://im-vm-103-production.hs-regensburg.de";
   static const String STG_API_URL =
-      "https://im-vm-031-staging.hs-regensburg.de";
+      "https://im-vm-103-staging.hs-regensburg.de";
 
   static const String API_VERSION_PATH = "/v1";
 
