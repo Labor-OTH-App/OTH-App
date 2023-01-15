@@ -68,12 +68,13 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
           ),
         ),
         TextButton(
-            child: Text(
-              _loc.timetable_dialogs_export_subject_export,
-              style: TextStyle(color: Theme.of(context).primaryColor),
-              semanticsLabel: _loc.timetable_dialogs_export_subject_export,
-            ),
-            onPressed: () async => exportCalendar(widget.subject))
+          child: Text(
+            _loc.timetable_dialogs_export_subject_export,
+            style: TextStyle(color: Theme.of(context).primaryColor),
+            semanticsLabel: _loc.timetable_dialogs_export_subject_export,
+          ),
+          onPressed: () async => exportCalendar(widget.subject),
+        )
       ],
     );
   }
@@ -83,8 +84,11 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       await _addEventToCalendar(subject);
     } else {
       Navigator.of(context).pop();
-      unawaited(showSuccessOrFailureDialog(
-          _loc.timetable_dialogs_export_subject_failed));
+      unawaited(
+        showSuccessOrFailureDialog(
+          _loc.timetable_dialogs_export_subject_failed,
+        ),
+      );
     }
   }
 
@@ -100,8 +104,11 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
 
     if (!mounted) return;
     Navigator.of(context).pop();
-    unawaited(showSuccessOrFailureDialog(
-        _loc.timetable_dialogs_export_subject_success));
+    unawaited(
+      showSuccessOrFailureDialog(
+        _loc.timetable_dialogs_export_subject_success,
+      ),
+    );
   }
 
   Future<void> _retrieveCalendars() async {
@@ -121,7 +128,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
         } else {
           Navigator.of(context).pop();
           showSuccessOrFailureDialog(
-              _loc.timetable_dialogs_export_subject_failed);
+            _loc.timetable_dialogs_export_subject_failed,
+          );
         }
       });
     } on Exception catch (error, stacktrace) {
@@ -135,8 +143,9 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
           title: Text(text),
           actions: <Widget>[
             TextButton(
-                onPressed: Navigator.of(context).pop,
-                child: Text(_loc.timetable_dialogs_export_subject_okay)),
+              onPressed: Navigator.of(context).pop,
+              child: Text(_loc.timetable_dialogs_export_subject_okay),
+            ),
           ],
         ),
       );

@@ -9,8 +9,12 @@ class SettingsScreen extends StatelessWidget {
 
   const SettingsScreen({Key key}) : super(key: key);
 
-  Widget _buildSettingsEntry(String title, Color textColor,
-          Color backgroundColor, Function onPressed) =>
+  Widget _buildSettingsEntry(
+    String title,
+    Color textColor,
+    Color backgroundColor,
+    Function onPressed,
+  ) =>
       Semantics(
         label: title,
         child: Card(
@@ -37,44 +41,49 @@ class SettingsScreen extends StatelessWidget {
     final textColor = Theme.of(context).colorScheme.secondary;
 
     return Scaffold(
-        appBar: AppBar(
-          title: Text(loc.settings_title.toUpperCase()),
-        ),
-        body: Center(
-          child: SizedBox(
-            height: MediaQuery.of(context).size.height * 0.85,
-            width: MediaQuery.of(context).size.width * 0.9,
-            child: Column(
-              children: <Widget>[
-                const SizedBox(height: 5),
-                _buildSettingsEntry(
-                    loc.settings_faculty_selection,
-                    textColor,
-                    boxColor,
-                    () async => showDialog(
-                        context: context,
-                        builder: (context) => const FacultySelectionDialog())),
-                const SizedBox(
-                  height: 10,
+      appBar: AppBar(
+        title: Text(loc.settings_title.toUpperCase()),
+      ),
+      body: Center(
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.85,
+          width: MediaQuery.of(context).size.width * 0.9,
+          child: Column(
+            children: <Widget>[
+              const SizedBox(height: 5),
+              _buildSettingsEntry(
+                loc.settings_faculty_selection,
+                textColor,
+                boxColor,
+                () async => showDialog(
+                  context: context,
+                  builder: (context) => const FacultySelectionDialog(),
                 ),
-                _buildSettingsEntry(
-                    loc.settings_notifications,
-                    textColor,
-                    boxColor,
-                    () async => Navigator.of(context)
-                        .pushNamed(NotificationsScreen.routeName)),
-                const SizedBox(
-                  height: 10,
-                ),
-                _buildSettingsEntry(
-                    loc.settings_language_settings,
-                    textColor,
-                    boxColor,
-                    () async => Navigator.of(context)
-                        .pushNamed(LanguagesScreen.routeName)),
-              ],
-            ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              _buildSettingsEntry(
+                loc.settings_notifications,
+                textColor,
+                boxColor,
+                () async => Navigator.of(context)
+                    .pushNamed(NotificationsScreen.routeName),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              _buildSettingsEntry(
+                loc.settings_language_settings,
+                textColor,
+                boxColor,
+                () async =>
+                    Navigator.of(context).pushNamed(LanguagesScreen.routeName),
+              ),
+            ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 }

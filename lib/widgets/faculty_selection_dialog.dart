@@ -39,7 +39,9 @@ class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
     return AlertDialog(
       title: Text(loc.faculty_selection_title),
       content: FacultySelection(
-          newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
+        newFaculty: _newFaculty,
+        setNewFaculty: _setNewFaculty,
+      ),
       actions: <Widget>[
         Consumer<Config>(
           builder: (ctx, config, _) => TextButton(

@@ -45,8 +45,10 @@ class CanteenRepository {
     if (_prefs.containsKey(recentSelectedCanteen)) {
       final storedCanteenId = _prefs.getInt(recentSelectedCanteen);
 
-      return canteens.firstWhere((canteen) => canteen.id == storedCanteenId,
-          orElse: () => canteens.first);
+      return canteens.firstWhere(
+        (canteen) => canteen.id == storedCanteenId,
+        orElse: () => canteens.first,
+      );
     } else {
       return canteens.first;
     }

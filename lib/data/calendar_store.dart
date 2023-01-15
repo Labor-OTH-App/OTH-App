@@ -56,25 +56,32 @@ class CalendarStore {
   Future<List<Event>> getAll() async {
     final recordSnapshots = await _calendarStore.find(await _db);
 
-    return _sortEvents(recordSnapshots.map((snapshot) {
-      final event = Event.fromJson(snapshot.value);
-      return event;
-    }).toList());
+    return _sortEvents(
+      recordSnapshots.map((snapshot) {
+        final event = Event.fromJson(snapshot.value);
+        return event;
+      }).toList(),
+    );
   }
 
   Future<List<Event>> getSearchedEvents(String searchTerm) async {
     final finder = Finder(
-        filter: Filter.custom((snapshot) => Event.fromJson(snapshot.value)
+      filter: Filter.custom(
+        (snapshot) => Event.fromJson(snapshot.value)
             .name
             .toLowerCase()
-            .contains(searchTerm.toLowerCase())));
+            .contains(searchTerm.toLowerCase()),
+      ),
+    );
     final recordSnapshots =
         await _calendarStore.find(await _db, finder: finder);
 
-    return _sortEvents(recordSnapshots.map((snapshot) {
-      final event = Event.fromJson(snapshot.value);
-      return event;
-    }).toList());
+    return _sortEvents(
+      recordSnapshots.map((snapshot) {
+        final event = Event.fromJson(snapshot.value);
+        return event;
+      }).toList(),
+    );
   }
 
   List<Event> _sortEvents(List<Event> events) {

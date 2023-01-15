@@ -11,5 +11,9 @@ class BusLineInfo {
       '(station: $station, arrival: $arrival, departure: $departure, platform: $platform)';
 
   factory BusLineInfo.fromJson(Map<String, dynamic> json) => BusLineInfo(
-      json['station'], json['arrival'], json['departure'], json['platform']);
+        json['station'],
+        json['arrival'],
+        json['departure'],
+        json['platform'],
+      );
 }

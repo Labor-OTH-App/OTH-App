@@ -81,16 +81,17 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         title: Text(_loc.roomfinder_overview_title.toUpperCase()),
         actions: <Widget>[
           IconButton(
-              icon: const Icon(Icons.map),
-              onPressed: () async => Navigator.pushNamed(
-                    context,
-                    PdfFromUrlScreen.routeName,
-                    arguments: PdfScreenArguments(
-                      title: _loc.roomfinder_overview_pdf_title,
-                      pdfUrl: campusPlanUrl,
-                      errorMessage: _loc.roomfinder_overview_pdf_error,
-                    ),
-                  ))
+            icon: const Icon(Icons.map),
+            onPressed: () async => Navigator.pushNamed(
+              context,
+              PdfFromUrlScreen.routeName,
+              arguments: PdfScreenArguments(
+                title: _loc.roomfinder_overview_pdf_title,
+                pdfUrl: campusPlanUrl,
+                errorMessage: _loc.roomfinder_overview_pdf_error,
+              ),
+            ),
+          )
         ],
         centerTitle: true,
       ),
@@ -121,8 +122,9 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         child: Column(
           children: <Widget>[
             FreeRoomsFilter(
-                equipmentFilter: _equipmentFilter,
-                roomTypeFilter: _roomTypeFilter),
+              equipmentFilter: _equipmentFilter,
+              roomTypeFilter: _roomTypeFilter,
+            ),
             //get from here all filter infos, give filter var
             Expanded(
               child: _freeRoomsItemsListView(),
@@ -132,45 +134,53 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       );
 
   Widget _getLoadingContent() => Center(
-          child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          LoadingIndicator(context).get(),
-          const SizedBox(height: 8),
-          Text(
-            _loc.roomfinder_overview_loading,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20),
-          ),
-        ],
-      ));
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            LoadingIndicator(context).get(),
+            const SizedBox(height: 8),
+            Text(
+              _loc.roomfinder_overview_loading,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20),
+            ),
+          ],
+        ),
+      );
 
   Widget _getErrorContent() => RefreshIndicator(
-      onRefresh: _refresh,
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-            child: Center(
-              child: Text(
-                _loc.roomfinder_overview_error,
-                textAlign: TextAlign.center,
+        onRefresh: _refresh,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+                child: Center(
+                  child: Text(
+                    _loc.roomfinder_overview_error,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
-            ),
+              CircleAvatar(
+                radius: 28,
+                backgroundColor: Color(int.parse('0xffcfd1d1')),
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.refresh_outlined,
+                    size: 30,
+                    color: Colors.black,
+                  ),
+                  tooltip: _loc.roomfinder_overview_refresh,
+                  onPressed: _refresh,
+                ),
+              )
+            ],
           ),
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: Color(int.parse('0xffcfd1d1')),
-            child: IconButton(
-              icon: const Icon(Icons.refresh_outlined,
-                  size: 30, color: Colors.black),
-              tooltip: _loc.roomfinder_overview_refresh,
-              onPressed: _refresh,
-            ),
-          )
-        ]),
-      ));
+        ),
+      );
 
   Widget _freeRoomsItemsListView() => BlocConsumer(
         bloc: BlocProvider.of<RoomFinderBloc>(context),

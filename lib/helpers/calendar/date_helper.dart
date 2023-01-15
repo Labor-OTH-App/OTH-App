@@ -53,8 +53,9 @@ int getIndexByLocalizedString(
   final days = _getDaysMap(context);
 
   return days.keys.firstWhere(
-      (i) => days.entries.elementAt(i).value == localizedDay,
-      orElse: () => 0);
+    (i) => days.entries.elementAt(i).value == localizedDay,
+    orElse: () => 0,
+  );
 }
 
 /// Returns localized weekday by index (0-6)
@@ -101,8 +102,9 @@ int getIndexByLocalizedRepetition(
   final repetition = _getRepetitionMap(context);
 
   return repetition.keys.firstWhere(
-      (i) => repetition.entries.elementAt(i).value == localizedRepetition,
-      orElse: () => 1);
+    (i) => repetition.entries.elementAt(i).value == localizedRepetition,
+    orElse: () => 1,
+  );
 }
 
 /// Returns localized repetition intervals (0-3)
@@ -114,7 +116,9 @@ String getLocalizedRepetitionIntervalsByIndex(BuildContext context, int index) {
 
 /// Returns localized repetition intervals by Repetition (enum)
 String getLocalizedRepetitionIntervalsByRepetition(
-    BuildContext context, Repetition rep) {
+  BuildContext context,
+  Repetition rep,
+) {
   final AppLocalizations loc = AppLocalizations.of(context);
 
   final repetitions = {
@@ -147,7 +151,10 @@ String getFormattedHourString(BuildContext context, Event event) {
 }
 
 String getFormattedDateSpan(
-    BuildContext context, DateTime startTime, DateTime endTime) {
+  BuildContext context,
+  DateTime startTime,
+  DateTime endTime,
+) {
   final AppLocalizations loc = AppLocalizations.of(context);
 
   return '${DateFormat.yMMMEd('de_DE').format(startTime)}, ${DateFormat.jm("de_DE").format(startTime)} - ${DateFormat.jm("de_DE").format(endTime)} ${loc.o_clock}';

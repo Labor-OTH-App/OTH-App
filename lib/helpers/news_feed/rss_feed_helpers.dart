@@ -58,7 +58,8 @@ class RssFeedHelpers {
         xmlOut.map((node) => parseFeedItem(node, color)).forEach(result.add);
       } else {
         throw Exception(
-            'Error getting URL:\nHttp status ${response.statusCode}');
+          'Error getting URL:\nHttp status ${response.statusCode}',
+        );
       }
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting feed-url.', error, stacktrace);

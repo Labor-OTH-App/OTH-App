@@ -3,9 +3,10 @@ import 'package:logger/logger.dart';
 class AppLogger {
   static final _logger = Logger(
     printer: PrettyPrinter(
-        lineLength: 90,
-        colors: false,
-        printTime: true),
+      lineLength: 90,
+      colors: false,
+      printTime: true,
+    ),
   );
 
   static void v(dynamic message, [dynamic error, StackTrace stackTrace]) {

@@ -7,9 +7,13 @@ class OthDeleteDialog extends StatelessWidget {
   final VoidCallback onCancel;
   final VoidCallback onDelete;
 
-  const OthDeleteDialog(
-      {Key key, this.title, this.contentText, this.onCancel, this.onDelete})
-      : super(key: key);
+  const OthDeleteDialog({
+    Key key,
+    this.title,
+    this.contentText,
+    this.onCancel,
+    this.onDelete,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

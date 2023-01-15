@@ -8,14 +8,22 @@ import 'package:oth_app/models/timetable/subject.dart';
 RecurrenceRule getRecurrenceRule(Occurrence occurrence) {
   final Repetition rep = occurrence.repetition;
   if ('Repetition.weekly' == rep.toString()) {
-    return RecurrenceRule(RecurrenceFrequency.Weekly,
-        endDate: occurrence.timetableOccurrences.last.endTime);
+    return RecurrenceRule(
+      RecurrenceFrequency.Weekly,
+      endDate: occurrence.timetableOccurrences.last.endTime,
+    );
   } else if ('Repetition.twoWeekly' == rep.toString()) {
-    return RecurrenceRule(RecurrenceFrequency.Weekly,
-        interval: 2, endDate: occurrence.timetableOccurrences.last.endTime);
+    return RecurrenceRule(
+      RecurrenceFrequency.Weekly,
+      interval: 2,
+      endDate: occurrence.timetableOccurrences.last.endTime,
+    );
   }
-  return RecurrenceRule(RecurrenceFrequency.Weekly,
-      interval: 4, endDate: occurrence.timetableOccurrences.last.endTime);
+  return RecurrenceRule(
+    RecurrenceFrequency.Weekly,
+    interval: 4,
+    endDate: occurrence.timetableOccurrences.last.endTime,
+  );
 }
 
 Event createEvent(Subject subject, Occurrence occurrence, String calendarId) {

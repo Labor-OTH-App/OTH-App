@@ -58,8 +58,11 @@ class BaseService {
     }
   }
 
-  Future<Response> post(String path, Map<String, dynamic> data,
-      {int requestCount = 0}) async {
+  Future<Response> post(
+    String path,
+    Map<String, dynamic> data, {
+    int requestCount = 0,
+  }) async {
     try {
       return await _getDio().post(path, data: data);
     } catch (error, stacktrace) {
@@ -97,14 +100,19 @@ class BaseService {
     return error;
   }
 
-  Future<Response> postUrlEncoded(String path, String data,
-      {int requestCount = 0}) async {
+  Future<Response> postUrlEncoded(
+    String path,
+    String data, {
+    int requestCount = 0,
+  }) async {
     try {
-      final dio = Dio(BaseOptions(
-        baseUrl: path,
-        connectTimeout: 5000,
-        receiveTimeout: 100000,
-      ));
+      final dio = Dio(
+        BaseOptions(
+          baseUrl: path,
+          connectTimeout: 5000,
+          receiveTimeout: 100000,
+        ),
+      );
 
       final postData = utf8.encode(data);
 
@@ -112,10 +120,13 @@ class BaseService {
         '/post',
         data: Stream.fromIterable([postData]),
         // Send data with "application/x-www-form-urlencoded" format
-        options: Options(headers: {
-          // Set content-length
-          HttpHeaders.contentLengthHeader: postData.length,
-        }, contentType: Headers.formUrlEncodedContentType),
+        options: Options(
+          headers: {
+            // Set content-length
+            HttpHeaders.contentLengthHeader: postData.length,
+          },
+          contentType: Headers.formUrlEncodedContentType,
+        ),
       );
     } catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);

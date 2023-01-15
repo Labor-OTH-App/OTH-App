@@ -17,7 +17,8 @@ class FeatureButtonOrderBloc
 
   @override
   Stream<FeatureButtonOrderState> mapEventToState(
-      FeatureButtonOrderEvent event) async* {
+    FeatureButtonOrderEvent event,
+  ) async* {
     try {
       yield FeatureButtonOrderLoading();
       if (event is InitFeatureButtonOrder) {
@@ -31,12 +32,16 @@ class FeatureButtonOrderBloc
         featureStrings = event.featureStrings;
         final SharedPreferences pref = await SharedPreferences.getInstance();
         unawaited(
-            pref.setStringList('featureButtonOrder', event.featureStrings));
+          pref.setStringList('featureButtonOrder', event.featureStrings),
+        );
       }
       yield FeatureButtonOrderLoaded(featureStrings);
     } on Exception catch (error, stacktrace) {
       AppLogger.e(
-          'Error while processing FeatureButtonOrderEvent.', error, stacktrace);
+        'Error while processing FeatureButtonOrderEvent.',
+        error,
+        stacktrace,
+      );
       yield FeatureButtonOrderLoadingError();
     }
   }

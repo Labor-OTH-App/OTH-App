@@ -22,7 +22,8 @@ class PushNotificationBloc
 
   @override
   Stream<PushNotificationState> mapEventToState(
-      PushNotificationEvent event) async* {
+    PushNotificationEvent event,
+  ) async* {
     try {
       yield PushNotificationLoading(topics: state.topics);
       if (event is InitPushNotification) {
@@ -60,7 +61,10 @@ class PushNotificationBloc
       }
     } on Exception catch (error, stacktrace) {
       AppLogger.e(
-          'Error occured while processing event $event', error, stacktrace);
+        'Error occured while processing event $event',
+        error,
+        stacktrace,
+      );
       yield PushNotificationLoadingError(error.toString());
     }
   }
@@ -73,14 +77,19 @@ class PushNotificationBloc
         .map((t) => storedTopics.firstWhere((st) => st == t, orElse: () => t))
         .toList();
 
-    final updatingSupported = Future.wait(supportedTopics
-        .map((t) => _pushNotificationService.updateTopicSubscription(t)));
+    final updatingSupported = Future.wait(
+      supportedTopics
+          .map((t) => _pushNotificationService.updateTopicSubscription(t)),
+    );
 
     final unsupportedTopics = storedTopics.where(
-        (st) => !PushNotificationTopic.getSupportedTopics().contains(st));
+      (st) => !PushNotificationTopic.getSupportedTopics().contains(st),
+    );
 
-    await Future.wait(unsupportedTopics
-        .map((t) => _pushNotificationService.unsubscribeFromTopic(t.key)));
+    await Future.wait(
+      unsupportedTopics
+          .map((t) => _pushNotificationService.unsubscribeFromTopic(t.key)),
+    );
     await updatingSupported;
 
     return supportedTopics;

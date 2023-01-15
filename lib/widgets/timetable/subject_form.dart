@@ -88,7 +88,10 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   void _changeFieldFocus(
-      BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
+    BuildContext context,
+    FocusNode currentFocus,
+    FocusNode nextFocus,
+  ) {
     currentFocus.unfocus();
     FocusScope.of(context).requestFocus(nextFocus);
   }
@@ -99,8 +102,9 @@ class _SubjectFormState extends State<SubjectForm> {
       _usedColors.add(s.color);
     }
     _selectedColor ??= defaultColors.firstWhere(
-        (element) => !_usedColors.contains(element),
-        orElse: () => defaultColors.first);
+      (element) => !_usedColors.contains(element),
+      orElse: () => defaultColors.first,
+    );
 
     setState(() {});
   }
@@ -151,16 +155,18 @@ class _SubjectFormState extends State<SubjectForm> {
             : const EdgeInsets.only(left: 5, right: 4),
         border: InputBorder.none,
         hintStyle: TextStyle(
-            color: hintText == _loc.timetable_subject_form_informations
-                ? textColor
-                : _error
-                    ? Colors.red.shade700
-                    : textColor),
+          color: hintText == _loc.timetable_subject_form_informations
+              ? textColor
+              : _error
+                  ? Colors.red.shade700
+                  : textColor,
+        ),
       );
 
   BoxDecoration _getBoxDecoration() => const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
+        color: Colors.white,
+        borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
+      );
 
   void _selectColor(Color color) {
     if (_selectedColor != color) widget.onChanged('_');
@@ -213,14 +219,15 @@ class _SubjectFormState extends State<SubjectForm> {
       padding: const EdgeInsets.only(right: 16),
       child: DecoratedBox(
         decoration: const BoxDecoration(
-            color: backgroundColor,
-            borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 2,
-              )
-            ]),
+          color: backgroundColor,
+          borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 2,
+            )
+          ],
+        ),
         child: _getSubjectFormFields(),
       ),
     );
@@ -237,7 +244,9 @@ class _SubjectFormState extends State<SubjectForm> {
               child: Text(
                 _loc.timetable_subject_form_general_infos,
                 style: const TextStyle(
-                    fontSize: foodSizeFilter, fontWeight: FontWeight.w500),
+                  fontSize: foodSizeFilter,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
             Padding(
@@ -270,16 +279,17 @@ class _SubjectFormState extends State<SubjectForm> {
         height: textFieldHeight,
         decoration: _getBoxDecoration(),
         child: BlocBuilder<LectureBloc, LectureState>(
-            bloc: BlocProvider.of<LectureBloc>(context),
-            builder: (context, state) {
-              if (state is LectureLoading) {
-                return _buildDefaultTextFormField();
-              } else if (state is LectureLoaded) {
-                _lectures = state.lectures;
-                return _buildTypeAheadFormField();
-              }
+          bloc: BlocProvider.of<LectureBloc>(context),
+          builder: (context, state) {
+            if (state is LectureLoading) {
               return _buildDefaultTextFormField();
-            }),
+            } else if (state is LectureLoaded) {
+              _lectures = state.lectures;
+              return _buildTypeAheadFormField();
+            }
+            return _buildDefaultTextFormField();
+          },
+        ),
       );
 
   Widget _buildDefaultTextFormField() => TextFormField(
@@ -327,7 +337,9 @@ class _SubjectFormState extends State<SubjectForm> {
         child: Text(
           _loc.timetable_subject_form_no_recommendations,
           style: TextStyle(
-              color: Theme.of(context).disabledColor, fontSize: foodSizeFilter),
+            color: Theme.of(context).disabledColor,
+            fontSize: foodSizeFilter,
+          ),
         ),
       );
 
@@ -411,34 +423,37 @@ class _SubjectFormState extends State<SubjectForm> {
         width: 75,
         height: textFieldHeight,
         child: TextButton(
-            onPressed: () async => showDialog(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: Text(_loc.timetable_subject_color_select),
-                    content: SingleChildScrollView(
-                      child: BlockPicker(
-                        pickerColor: _selectedColor,
-                        onColorChanged: (color) {
-                          _selectColor(color);
-                          Navigator.of(context, rootNavigator: true)
-                              .pop('dialog');
-                        },
-                        availableColors: defaultColors,
-                      ),
-                    ),
-                  ),
+          onPressed: () async => showDialog(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(_loc.timetable_subject_color_select),
+              content: SingleChildScrollView(
+                child: BlockPicker(
+                  pickerColor: _selectedColor,
+                  onColorChanged: (color) {
+                    _selectColor(color);
+                    Navigator.of(context, rootNavigator: true).pop('dialog');
+                  },
+                  availableColors: defaultColors,
                 ),
-            style: TextButton.styleFrom(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(borderRadius),
               ),
-              backgroundColor: _selectedColor,
             ),
-            child: Text(_loc.timetable_subject_color,
-                style: TextStyle(
-                    color: _selectedColor == null ||
-                            useWhiteForeground(_selectedColor)
-                        ? const Color(0xffffffff)
-                        : const Color(0xff000000)))),
+          ),
+          style: TextButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(borderRadius),
+            ),
+            backgroundColor: _selectedColor,
+          ),
+          child: Text(
+            _loc.timetable_subject_color,
+            style: TextStyle(
+              color:
+                  _selectedColor == null || useWhiteForeground(_selectedColor)
+                      ? const Color(0xffffffff)
+                      : const Color(0xff000000),
+            ),
+          ),
+        ),
       );
 }

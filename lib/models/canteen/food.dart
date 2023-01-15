@@ -17,8 +17,12 @@ class Food {
     return Food(
       json['name'],
       json['category'],
-      FoodPrice(jsonPrices['students'], jsonPrices['employees'],
-          jsonPrices['pupils'], jsonPrices['other']),
+      FoodPrice(
+        jsonPrices['students'],
+        jsonPrices['employees'],
+        jsonPrices['pupils'],
+        jsonPrices['other'],
+      ),
       List.from(json['notes']),
       json['url'],
     );

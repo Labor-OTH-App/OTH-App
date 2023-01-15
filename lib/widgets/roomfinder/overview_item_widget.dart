@@ -12,8 +12,11 @@ class OverviewItemWidget extends StatelessWidget {
   const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
 
   Future<void> _openFacultyFreeRooms(BuildContext context) async =>
-      Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
-          arguments: buildings);
+      Navigator.pushNamed(
+        context,
+        RoomFinderDetailRoomsScreen.routeName,
+        arguments: buildings,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -47,14 +50,18 @@ class OverviewItemWidget extends StatelessWidget {
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                                fontSize: 17,
-                                color: Colors.black,
-                                fontWeight: FontWeight.normal),
+                              fontSize: 17,
+                              color: Colors.black,
+                              fontWeight: FontWeight.normal,
+                            ),
                           ),
                           const Padding(
                             padding: EdgeInsets.only(left: 8),
-                            child: Icon(Icons.arrow_forward_ios,
-                                color: Colors.black87, size: 20),
+                            child: Icon(
+                              Icons.arrow_forward_ios,
+                              color: Colors.black87,
+                              size: 20,
+                            ),
                           ),
                         ],
                       ),
@@ -82,28 +89,35 @@ class OverviewItemWidget extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          Text(
-                            '${buildings.letter} ${loc.overview_item_house}',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                fontSize: 20,
-                                letterSpacing: 1.2,
-                                color: Colors.white),
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          '${buildings.letter} ${loc.overview_item_house}',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            letterSpacing: 1.2,
+                            color: Colors.white,
                           ),
-                          if (buildings.plans.isNotEmpty)
-                            GestureDetector(
-                                onTap: () async => showDialog(
-                                    context: context,
-                                    builder: (context) =>
-                                        _buildPlanDialog(context, loc)),
-                                child: const Icon(Icons.location_on,
-                                    size: 25, color: Colors.white))
-                          else
-                            const SizedBox(),
-                        ])
+                        ),
+                        if (buildings.plans.isNotEmpty)
+                          GestureDetector(
+                            onTap: () async => showDialog(
+                              context: context,
+                              builder: (context) =>
+                                  _buildPlanDialog(context, loc),
+                            ),
+                            child: const Icon(
+                              Icons.location_on,
+                              size: 25,
+                              color: Colors.white,
+                            ),
+                          )
+                        else
+                          const SizedBox(),
+                      ],
+                    )
                   ],
                 ),
               ),
@@ -145,15 +159,19 @@ class OverviewItemWidget extends StatelessWidget {
                       style: const TextStyle(fontSize: 18),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.picture_as_pdf,
-                          size: 30, color: Colors.black),
+                      icon: const Icon(
+                        Icons.picture_as_pdf,
+                        size: 30,
+                        color: Colors.black,
+                      ),
                       onPressed: () async => Navigator.pushNamed(
                         context,
                         PdfFromUrlScreen.routeName,
                         arguments: PdfScreenArguments(
-                            title: description,
-                            pdfUrl: plan.url,
-                            errorMessage: loc.overview_item_house_plan_error),
+                          title: description,
+                          pdfUrl: plan.url,
+                          errorMessage: loc.overview_item_house_plan_error,
+                        ),
                       ),
                     )
                   ],

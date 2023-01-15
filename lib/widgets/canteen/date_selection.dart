@@ -7,9 +7,12 @@ class DateSelection extends StatelessWidget {
   final DateTime selectedDate;
   final PageController pageController;
 
-  const DateSelection(
-      {Key key, this.selectableDates, this.selectedDate, this.pageController})
-      : super(key: key);
+  const DateSelection({
+    Key key,
+    this.selectableDates,
+    this.selectedDate,
+    this.pageController,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +32,10 @@ class DateSelection extends StatelessWidget {
   }
 
   Widget _buildChangeDateButton(
-          Icon icon, String tooltip, Function onPressed) =>
+    Icon icon,
+    String tooltip,
+    Function onPressed,
+  ) =>
       IconButton(
         icon: icon,
         color: Colors.white,
@@ -47,22 +53,26 @@ class DateSelection extends StatelessWidget {
     }
 
     final backwardButton = _buildChangeDateButton(
-        const Icon(Icons.arrow_back_ios),
-        loc.canteen_date_selection_previous,
-        selectableDates.contains(yesterday)
-            ? () async => pageController.previousPage(
-                duration: const Duration(milliseconds: 250), curve: Curves.ease)
-            : null);
+      const Icon(Icons.arrow_back_ios),
+      loc.canteen_date_selection_previous,
+      selectableDates.contains(yesterday)
+          ? () async => pageController.previousPage(
+                duration: const Duration(milliseconds: 250),
+                curve: Curves.ease,
+              )
+          : null,
+    );
 
     final formattedDate = Expanded(
       child: Text(
         selectedDate == null ? '' : formatDate(selectedDate),
         textAlign: TextAlign.center,
         style: const TextStyle(
-            color: Colors.white,
-            letterSpacing: 1.5,
-            fontSize: 18,
-            fontWeight: FontWeight.normal),
+          color: Colors.white,
+          letterSpacing: 1.5,
+          fontSize: 18,
+          fontWeight: FontWeight.normal,
+        ),
       ),
     );
 
@@ -75,12 +85,15 @@ class DateSelection extends StatelessWidget {
     }
 
     final forwardButton = _buildChangeDateButton(
-        const Icon(Icons.arrow_forward_ios),
-        loc.canteen_date_selection_forward,
-        selectableDates.contains(tomorrow)
-            ? () async => pageController.nextPage(
-                duration: const Duration(milliseconds: 250), curve: Curves.ease)
-            : null);
+      const Icon(Icons.arrow_forward_ios),
+      loc.canteen_date_selection_forward,
+      selectableDates.contains(tomorrow)
+          ? () async => pageController.nextPage(
+                duration: const Duration(milliseconds: 250),
+                curve: Curves.ease,
+              )
+          : null,
+    );
     return [backwardButton, formattedDate, forwardButton];
   }
 }

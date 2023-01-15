@@ -16,8 +16,10 @@ class CalendarService {
   static const int _fetchMaxMonthBack = 1;
   static const int _fetchMaxMonthForward = 4;
 
-  Future<List<Event>> getEvents(
-      {String deltaToken = '', int requestCount = 0}) async {
+  Future<List<Event>> getEvents({
+    String deltaToken = '',
+    int requestCount = 0,
+  }) async {
     try {
       final queryParameters = _getQueryParameters();
 
@@ -28,9 +30,10 @@ class CalendarService {
       }
 
       final Response<dynamic> res = await _baseService.get(
-          APIConfig.calendarEvent,
-          query: queryParameters,
-          requestCount: requestCount);
+        APIConfig.calendarEvent,
+        query: queryParameters,
+        requestCount: requestCount,
+      );
 
       // get events and deltaToken
       final responseData = Map<String, dynamic>.from(res.data);
@@ -50,7 +53,8 @@ class CalendarService {
             case 'occurrence':
               {
                 final Event master = parsedEvents.firstWhere(
-                    (master) => master.eventId == mappedEvent['masterId']);
+                  (master) => master.eventId == mappedEvent['masterId'],
+                );
                 final Map<String, dynamic> mappedMaster = master.toMap();
                 mappedMaster['eventType'] = mappedEvent['eventType'];
                 mappedMaster['startTime'] = mappedEvent['startTime'];
@@ -91,8 +95,10 @@ class CalendarService {
 
   Future<List<EventCategory>> getAllCategories({int requestCount = 0}) async {
     try {
-      final res = await _baseService.get(APIConfig.calendarCategory,
-          requestCount: requestCount);
+      final res = await _baseService.get(
+        APIConfig.calendarCategory,
+        requestCount: requestCount,
+      );
       final data = res.data;
 
       assert(data is List, 'The response data must be a list');
@@ -114,9 +120,11 @@ class CalendarService {
 
     final currentDate = DateTime.now();
     final formattedMinStartDate = dateFormat.format(
-        DateTime(currentDate.year, currentDate.month - _fetchMaxMonthBack));
+      DateTime(currentDate.year, currentDate.month - _fetchMaxMonthBack),
+    );
     final formattedMaxStartDate = dateFormat.format(
-        DateTime(currentDate.year, currentDate.month + _fetchMaxMonthForward));
+      DateTime(currentDate.year, currentDate.month + _fetchMaxMonthForward),
+    );
 
     return {
       'minStartDate': formattedMinStartDate,

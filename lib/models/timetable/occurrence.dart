@@ -11,16 +11,17 @@ class Occurrence {
   bool isDeleted;
   bool reminder;
 
-  Occurrence(
-      {this.id,
-      this.exercise,
-      this.room,
-      this.startTime,
-      this.endTime,
-      this.repetition,
-      this.timetableOccurrences,
-      this.isDeleted,
-      this.reminder});
+  Occurrence({
+    this.id,
+    this.exercise,
+    this.room,
+    this.startTime,
+    this.endTime,
+    this.repetition,
+    this.timetableOccurrences,
+    this.isDeleted,
+    this.reminder,
+  });
 
   Occurrence.fromJson(Map<String, dynamic> data) {
     id = data['id'];
@@ -31,7 +32,8 @@ class Occurrence {
     repetition = enumDecode(repetitionEnumMap, data['repetition']);
     timetableOccurrences = List<dynamic>.of(data['timetableOccurrences'])
         .map<TimetableOccurrence>(
-            (event) => TimetableOccurrence.fromJson(event))
+          (event) => TimetableOccurrence.fromJson(event),
+        )
         .toList();
     isDeleted = data['isDeleted'];
     reminder = data['reminder'];

@@ -9,9 +9,12 @@ class MultiSelectDialogItem<V> {
 }
 
 class MultiSelectDialog<V> extends StatefulWidget {
-  const MultiSelectDialog(
-      {Key key, this.items, this.initialSelectedValues, this.title})
-      : super(key: key);
+  const MultiSelectDialog({
+    Key key,
+    this.items,
+    this.initialSelectedValues,
+    this.title,
+  }) : super(key: key);
 
   final List<MultiSelectDialogItem<V>> items;
   final Set<V> initialSelectedValues;

@@ -17,13 +17,13 @@ class EventTile extends StatelessWidget {
   final bool roundedCorners;
   final List<PendingNotificationRequest> activeNotifications;
 
-  const EventTile(
-      {Key key,
-      this.event,
-      this.color,
-      this.roundedCorners,
-      this.activeNotifications})
-      : super(key: key);
+  const EventTile({
+    Key key,
+    this.event,
+    this.color,
+    this.roundedCorners,
+    this.activeNotifications,
+  }) : super(key: key);
 
   double get _listTileHeight => 68;
 
@@ -50,60 +50,64 @@ class EventTile extends StatelessWidget {
 
     event.faculty = faculty;
     return InkWell(
-        onTap: () async => Navigator.pushNamed(
-            context, EventDetailScreen.routeName,
-            arguments: event),
-        child: Padding(
-          padding: const EdgeInsets.only(right: 5),
-          child: Container(
-            decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(roundedCorners ? 8.0 : 0.0),
-                  bottomRight: Radius.circular(roundedCorners ? 8.0 : 0.0),
-                )),
-            height: _listTileHeight,
-            child: Row(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 6, bottom: 4),
-                  child: Container(
-                    width: 5,
-                    height: _listTileHeight,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4),
-                        color: faculty != null
-                            ? faculty.color
-                            : Colors.transparent),
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 42, right: 8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          event.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.subtitle1,
-                        ),
-                        Text(
-                          getFormattedHourString(context, event),
-                          style: Theme.of(context).textTheme.bodyText2.copyWith(
-                              color: Theme.of(context).textTheme.caption.color),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                getNotificationIcon()
-              ],
+      onTap: () async => Navigator.pushNamed(
+        context,
+        EventDetailScreen.routeName,
+        arguments: event,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(right: 5),
+        child: Container(
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(roundedCorners ? 8.0 : 0.0),
+              bottomRight: Radius.circular(roundedCorners ? 8.0 : 0.0),
             ),
           ),
-        ));
+          height: _listTileHeight,
+          child: Row(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 6, bottom: 4),
+                child: Container(
+                  width: 5,
+                  height: _listTileHeight,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    color: faculty != null ? faculty.color : Colors.transparent,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 42, right: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        event.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.subtitle1,
+                      ),
+                      Text(
+                        getFormattedHourString(context, event),
+                        style: Theme.of(context).textTheme.bodyText2.copyWith(
+                              color: Theme.of(context).textTheme.caption.color,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              getNotificationIcon()
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget getNotificationIcon() {
@@ -124,9 +128,10 @@ class EventTile extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.all(3),
           decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              //borderRadius: BorderRadius.circular(10),
-              color: Colors.deepOrange),
+            shape: BoxShape.circle,
+            //borderRadius: BorderRadius.circular(10),
+            color: Colors.deepOrange,
+          ),
           constraints: const BoxConstraints(
             minWidth: 13,
             minHeight: 13,

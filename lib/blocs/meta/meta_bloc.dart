@@ -27,10 +27,11 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     _jobMarketSelectedFilterStore = JobMarketSelectedFilterStore.instance;
 
     _selectedJobFilter = JobFilter(
-        jobTitle: '',
-        jobTypes: List<JobType>.empty(growable: true),
-        country: '',
-        industries: List<JobIndustry>.empty(growable: true));
+      jobTitle: '',
+      jobTypes: List<JobType>.empty(growable: true),
+      country: '',
+      industries: List<JobIndustry>.empty(growable: true),
+    );
   }
 
   @override

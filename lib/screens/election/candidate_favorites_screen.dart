@@ -104,9 +104,10 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
         shrinkWrap: true,
         itemCount: favoriteCandidates.length,
         itemBuilder: (context, index) => CandidateWidget(
-            key: Key(favoriteCandidates[index].id.toString()),
-            candidate: favoriteCandidates[index],
-            isFavorite: favoriteCandidates[index].isFavorite),
+          key: Key(favoriteCandidates[index].id.toString()),
+          candidate: favoriteCandidates[index],
+          isFavorite: favoriteCandidates[index].isFavorite,
+        ),
       );
 
   Widget _getLoadingContent() => Center(

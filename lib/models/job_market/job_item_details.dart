@@ -29,24 +29,25 @@ class JobItemDetails {
   String contactEmail;
 
   JobItemDetails(
-      this.id,
-      this.title,
-      this.text,
-      this.logo,
-      this.company,
-      this.industries,
-      this.url,
-      this.websiteUrl,
-      this.creationDate,
-      this.expiryDate,
-      this.faculties,
-      this.lat,
-      this.lng,
-      this.country,
-      this.contactTitle,
-      this.contactForename,
-      this.contactSurname,
-      this.contactEmail);
+    this.id,
+    this.title,
+    this.text,
+    this.logo,
+    this.company,
+    this.industries,
+    this.url,
+    this.websiteUrl,
+    this.creationDate,
+    this.expiryDate,
+    this.faculties,
+    this.lat,
+    this.lng,
+    this.country,
+    this.contactTitle,
+    this.contactForename,
+    this.contactSurname,
+    this.contactEmail,
+  );
 
   JobItemDetails.fromJson(Map<String, dynamic> data) {
     id = data['id'];

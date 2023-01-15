@@ -14,12 +14,12 @@ class JobItemWidget extends StatefulWidget {
   final bool isFavorite;
   final bool showDeleteDialog;
 
-  const JobItemWidget(
-      {Key key,
-      @required this.jobItem,
-      @required this.isFavorite,
-      @required this.showDeleteDialog})
-      : super(key: key);
+  const JobItemWidget({
+    Key key,
+    @required this.jobItem,
+    @required this.isFavorite,
+    @required this.showDeleteDialog,
+  }) : super(key: key);
 
   @override
   State<JobItemWidget> createState() => _JobItemWidgetState();
@@ -46,18 +46,19 @@ class _JobItemWidgetState extends State<JobItemWidget> {
     _loc = AppLocalizations.of(context);
 
     return BlocConsumer(
-        bloc: BlocProvider.of<JobMarketBloc>(context),
-        listener: (context, state) {
-          if (state is JobMarketLoaded) {
-            setState(() {
-              jobItem.isFavorite = state.jobItems
-                  .firstWhere((cJobItem) => cJobItem.id == jobItem.id)
-                  .isFavorite;
-              _isFavourite = jobItem.isFavorite;
-            });
-          }
-        },
-        builder: (context, state) => _getContent());
+      bloc: BlocProvider.of<JobMarketBloc>(context),
+      listener: (context, state) {
+        if (state is JobMarketLoaded) {
+          setState(() {
+            jobItem.isFavorite = state.jobItems
+                .firstWhere((cJobItem) => cJobItem.id == jobItem.id)
+                .isFavorite;
+            _isFavourite = jobItem.isFavorite;
+          });
+        }
+      },
+      builder: (context, state) => _getContent(),
+    );
   }
 
   Widget _getContent() => Padding(
@@ -66,9 +67,12 @@ class _JobItemWidgetState extends State<JobItemWidget> {
           padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
           child: GestureDetector(
             onTap: () async => Navigator.of(context).pushNamed(
-                JobItemDetailScreen.routeName,
-                arguments: JobDetailScreenArguments(
-                    jobId: jobItem.id, pdfUrl: jobItem.url)),
+              JobItemDetailScreen.routeName,
+              arguments: JobDetailScreenArguments(
+                jobId: jobItem.id,
+                pdfUrl: jobItem.url,
+              ),
+            ),
             child: Card(
               elevation: 5,
               margin: const EdgeInsets.fromLTRB(0, 0, 0, 2),
@@ -87,22 +91,28 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                           children: <Widget>[
                             Padding(
                               padding: const EdgeInsets.only(
-                                  left: 10, top: 7, bottom: 3),
+                                left: 10,
+                                top: 7,
+                                bottom: 3,
+                              ),
                               child: Row(
                                 children: <Widget>[
                                   Expanded(
                                     child: Text(
                                       jobItem.title,
                                       style: const TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.normal),
+                                        fontSize: 16,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.normal,
+                                      ),
                                     ),
                                   ),
                                   IconButton(
-                                    icon: Icon(_isFavourite
-                                        ? Icons.bookmark
-                                        : Icons.bookmark_border),
+                                    icon: Icon(
+                                      _isFavourite
+                                          ? Icons.bookmark
+                                          : Icons.bookmark_border,
+                                    ),
                                     iconSize: 30,
                                     onPressed: () async {
                                       if (_isFavourite && showDeleteDialog) {
@@ -112,20 +122,27 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                         setState(() {
                                           if (action == ConfirmAction.accept) {
                                             setState(
-                                                () => _isFavourite = false);
+                                              () => _isFavourite = false,
+                                            );
                                             BlocProvider.of<JobMarketBloc>(
-                                                    context)
-                                                .add(UpdateFavouriteStatus(
-                                                    jobItem));
+                                              context,
+                                            ).add(
+                                              UpdateFavouriteStatus(
+                                                jobItem,
+                                              ),
+                                            );
                                           }
                                         });
                                       } else {
                                         setState(() {
                                           _isFavourite = !_isFavourite;
                                           BlocProvider.of<JobMarketBloc>(
-                                                  context)
-                                              .add(UpdateFavouriteStatus(
-                                                  jobItem));
+                                            context,
+                                          ).add(
+                                            UpdateFavouriteStatus(
+                                              jobItem,
+                                            ),
+                                          );
                                         });
                                       }
                                     },
@@ -139,7 +156,8 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                 children: <Widget>[
                                   const ImageIcon(
                                     AssetImage(
-                                        'assets/icons/job_market/hotel-mit-drei-etagen.png'),
+                                      'assets/icons/job_market/hotel-mit-drei-etagen.png',
+                                    ),
                                     size: 16,
                                   ),
                                   Flexible(
@@ -147,7 +165,9 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
-                                              left: 9, top: 1),
+                                            left: 9,
+                                            top: 1,
+                                          ),
                                           child: Text(
                                             jobItem.company,
                                           ),
@@ -164,7 +184,8 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                 children: <Widget>[
                                   const ImageIcon(
                                     AssetImage(
-                                        'assets/icons/job_market/platzhalter-zuordnen.png'),
+                                      'assets/icons/job_market/platzhalter-zuordnen.png',
+                                    ),
                                     size: 16,
                                   ),
                                   Flexible(
@@ -172,7 +193,10 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
-                                              left: 9, top: 6, bottom: 8),
+                                            left: 9,
+                                            top: 6,
+                                            bottom: 8,
+                                          ),
                                           child: Text(
                                             jobItem.country,
                                           ),
@@ -188,8 +212,10 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                               child: Padding(
                                 padding:
                                     const EdgeInsets.only(right: 15, bottom: 3),
-                                child: Text(DateFormat('dd.MM.yyyy')
-                                    .format(jobItem.refreshDate)),
+                                child: Text(
+                                  DateFormat('dd.MM.yyyy')
+                                      .format(jobItem.refreshDate),
+                                ),
                               ),
                             )
                           ],

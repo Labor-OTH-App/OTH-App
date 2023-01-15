@@ -47,23 +47,25 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   Widget _buildSubjects() => Padding(
         padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
         child: BlocBuilder<TimetableBloc, TimetableState>(
-            bloc: BlocProvider.of<TimetableBloc>(context),
-            builder: (context, state) {
-              if (state is TimetableLoading) {
-                return _buildTimetableLoadingState();
-              } else if (state is TimetableLoaded) {
-                _subjects = state.subjects;
-                return _buildTimetableLoadedState();
-              }
-              return _buildDefaultErrorState();
-            }),
+          bloc: BlocProvider.of<TimetableBloc>(context),
+          builder: (context, state) {
+            if (state is TimetableLoading) {
+              return _buildTimetableLoadingState();
+            } else if (state is TimetableLoaded) {
+              _subjects = state.subjects;
+              return _buildTimetableLoadedState();
+            }
+            return _buildDefaultErrorState();
+          },
+        ),
       );
 
   Widget _buildTimetableLoadingState() => Container();
 
   Widget _buildTimetableLoadedState() => ListView.builder(
-      itemCount: _subjects.length,
-      itemBuilder: (context, index) => SubjectTile(subject: _subjects[index]));
+        itemCount: _subjects.length,
+        itemBuilder: (context, index) => SubjectTile(subject: _subjects[index]),
+      );
 
   Widget _buildDefaultErrorState() => Padding(
         padding: const EdgeInsets.all(16),

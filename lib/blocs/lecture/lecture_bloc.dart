@@ -33,7 +33,10 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
         if (lectures.isNotEmpty) yield LectureLoaded(lectures);
       } on Exception catch (error, stacktrace) {
         AppLogger.e(
-            'Error while loading lectures from store.', error, stacktrace);
+          'Error while loading lectures from store.',
+          error,
+          stacktrace,
+        );
       }
       try {
         final List<Faculty> faculties = await _facultyStore.getAll();
@@ -41,7 +44,8 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
         for (final Faculty f in faculties) {
           if (f.selectedInFeed) {
             lectures.addAll(
-                await _lectureService.getLecturesOfFaculty(f.identifier));
+              await _lectureService.getLecturesOfFaculty(f.identifier),
+            );
           }
         }
         await _lectureStore.update(lectures);
@@ -59,7 +63,8 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
         for (final Faculty f in faculties) {
           if (f.selectedInFeed) {
             lectures.addAll(
-                await _lectureService.getLecturesOfFaculty(f.identifier));
+              await _lectureService.getLecturesOfFaculty(f.identifier),
+            );
           }
         }
         await _lectureStore.update(lectures);

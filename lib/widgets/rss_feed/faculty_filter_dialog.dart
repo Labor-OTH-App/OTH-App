@@ -43,8 +43,9 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
           } else if (state is NewsFeedLoaded) {
             for (final Faculty f in state.faculties) {
               if (_faculties.singleWhere(
-                      (element) => element.identifier == f.identifier,
-                      orElse: () => null) ==
+                    (element) => element.identifier == f.identifier,
+                    orElse: () => null,
+                  ) ==
                   null) {
                 _faculties.add(Faculty.fromJson(f.toMap()));
               }
@@ -118,7 +119,8 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       );
 
   Future<void> _updateAdditionalSelectedFeeds(
-      List<Feed> additionalFeeds) async {
+    List<Feed> additionalFeeds,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     final List<String> feeds = [];
     for (final Feed f in additionalFeeds) {
@@ -129,8 +131,10 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
 
   Widget _getErrorContent() => Padding(
         padding: const EdgeInsets.all(16),
-        child: Text(_loc.rss_feed_faculty_filter_error,
-            textAlign: TextAlign.center),
+        child: Text(
+          _loc.rss_feed_faculty_filter_error,
+          textAlign: TextAlign.center,
+        ),
       );
 }
 
@@ -185,59 +189,60 @@ class _FacultyListState extends State<FacultyList> {
     final List<Feed> additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
 
     return SizedBox(
-        width: MediaQuery.of(context).size.width * 0.9,
-        height: MediaQuery.of(context).size.height * 0.9,
-        child: Scrollbar(
-          thumbVisibility: true,
-          child: ListView.builder(
-            shrinkWrap: true,
-            primary: true,
-            itemCount: _faculties.length + _additionalFeeds.length + 1,
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return CheckboxListTile(
-                  activeColor: Theme.of(context).primaryColor,
-                  value: _faculties
-                      .every((faculty) => faculty.selectedInFeed == true),
-                  onChanged: _handleAllSelected,
-                  title: Text(_loc.rss_feed_faculty_filter_select_all),
-                );
-              } else if (index > _faculties.length) {
-                return CheckboxListTile(
-                  activeColor: Theme.of(context).primaryColor,
-                  value:
-                      _additionalFeeds[index - _faculties.length - 1].selected,
-                  onChanged: (changedValue) async {
-                    setState(() {
-                      _additionalFeeds[index - _faculties.length - 1].selected =
-                          changedValue;
-                    });
-                  },
-                  title: Text(
-                      additionalFeeds[index - _faculties.length - 1].alias),
-                );
-              } else if (![''].contains(_faculties[index - 1].identifier)) {
-                return CheckboxListTile(
-                  activeColor: _faculties[index - 1].color ??
-                      Theme.of(context).primaryColor,
-                  value: _faculties[index - 1].selectedInFeed,
-                  onChanged: (changedValue) async {
-                    setState(() {
-                      _faculties[index - 1].selectedInFeed = changedValue;
-                    });
-                  },
-                  title: Text(_faculties[index - 1].name),
-                );
-              } else {
-                return CheckboxListTile(
-                  onChanged: null,
-                  activeColor: Theme.of(context).primaryColor,
-                  value: _faculties[index - 1].selectedInFeed,
-                  title: Text(_faculties[index - 1].name),
-                );
-              }
-            },
-          ),
-        ));
+      width: MediaQuery.of(context).size.width * 0.9,
+      height: MediaQuery.of(context).size.height * 0.9,
+      child: Scrollbar(
+        thumbVisibility: true,
+        child: ListView.builder(
+          shrinkWrap: true,
+          primary: true,
+          itemCount: _faculties.length + _additionalFeeds.length + 1,
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return CheckboxListTile(
+                activeColor: Theme.of(context).primaryColor,
+                value: _faculties
+                    .every((faculty) => faculty.selectedInFeed == true),
+                onChanged: _handleAllSelected,
+                title: Text(_loc.rss_feed_faculty_filter_select_all),
+              );
+            } else if (index > _faculties.length) {
+              return CheckboxListTile(
+                activeColor: Theme.of(context).primaryColor,
+                value: _additionalFeeds[index - _faculties.length - 1].selected,
+                onChanged: (changedValue) async {
+                  setState(() {
+                    _additionalFeeds[index - _faculties.length - 1].selected =
+                        changedValue;
+                  });
+                },
+                title: Text(
+                  additionalFeeds[index - _faculties.length - 1].alias,
+                ),
+              );
+            } else if (![''].contains(_faculties[index - 1].identifier)) {
+              return CheckboxListTile(
+                activeColor: _faculties[index - 1].color ??
+                    Theme.of(context).primaryColor,
+                value: _faculties[index - 1].selectedInFeed,
+                onChanged: (changedValue) async {
+                  setState(() {
+                    _faculties[index - 1].selectedInFeed = changedValue;
+                  });
+                },
+                title: Text(_faculties[index - 1].name),
+              );
+            } else {
+              return CheckboxListTile(
+                onChanged: null,
+                activeColor: Theme.of(context).primaryColor,
+                value: _faculties[index - 1].selectedInFeed,
+                title: Text(_faculties[index - 1].name),
+              );
+            }
+          },
+        ),
+      ),
+    );
   }
 }

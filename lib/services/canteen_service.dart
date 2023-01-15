@@ -29,7 +29,9 @@ class CanteenService {
       final String postData =
           '_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_';
       final semiStructuredData = await _baseService.postUrlEncoded(
-          APIConfig.openMensaMealPlansApi, postData);
+        APIConfig.openMensaMealPlansApi,
+        postData,
+      );
       unawaited(sortFoodInfo(semiStructuredData, foodItems));
 
       return foodItems;

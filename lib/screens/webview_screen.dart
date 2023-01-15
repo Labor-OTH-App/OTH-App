@@ -22,5 +22,6 @@ class WebviewScreen extends StatelessWidget {
     );
   }
 
-  WebViewScreenArguments _getArguments(BuildContext context) => ModalRoute.of(context).settings.arguments;
+  WebViewScreenArguments _getArguments(BuildContext context) =>
+      ModalRoute.of(context).settings.arguments;
 }

@@ -46,10 +46,11 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   _JobMarketScreenState() {
     _selectedFilter ??= JobFilter(
-        jobTitle: '',
-        industries: List.empty(growable: true),
-        jobTypes: List.empty(growable: true),
-        country: '');
+      jobTitle: '',
+      industries: List.empty(growable: true),
+      jobTypes: List.empty(growable: true),
+      country: '',
+    );
   }
 
   @override
@@ -60,20 +61,22 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Future<void> _refresh() async {
-    BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(
-      jobTitle: _selectedFilter.jobTitle ?? '',
-      type: _selectedFilter.jobTypes == null
-          ? null
-          : jobTypeListToIdList(_selectedFilter.jobTypes),
-      faculty: _selectedFilter.faculty == null
-          ? ''
-          : _selectedFilter.faculty.identifier,
-      industries: _selectedFilter.industries == null
-          ? null
-          : jobIndustryListToIdList(_selectedFilter.industries),
-      //_selectedFilter.industries.toList(),
-      country: _selectedFilter.country ?? '',
-    ));
+    BlocProvider.of<JobMarketBloc>(context).add(
+      UpdateJobMarket(
+        jobTitle: _selectedFilter.jobTitle ?? '',
+        type: _selectedFilter.jobTypes == null
+            ? null
+            : jobTypeListToIdList(_selectedFilter.jobTypes),
+        faculty: _selectedFilter.faculty == null
+            ? ''
+            : _selectedFilter.faculty.identifier,
+        industries: _selectedFilter.industries == null
+            ? null
+            : jobIndustryListToIdList(_selectedFilter.industries),
+        //_selectedFilter.industries.toList(),
+        country: _selectedFilter.country ?? '',
+      ),
+    );
 
     return _refreshCompleter.future;
   }
@@ -148,7 +151,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
           IconButton(
             icon: const Icon(Icons.bookmark),
             onPressed: () async => Navigator.pushNamed(
-                context, JobMarketFavoritesScreen.routeName),
+              context,
+              JobMarketFavoritesScreen.routeName,
+            ),
           )
         ],
       );
@@ -159,25 +164,33 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Widget _getErrorContent() => SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-            child: Center(
-              child: Text(_loc.job_market_loading_error,
-                  textAlign: TextAlign.center),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+              child: Center(
+                child: Text(
+                  _loc.job_market_loading_error,
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ),
-          ),
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: Color(int.parse('0xffcfd1d1')),
-            child: IconButton(
-              icon: const Icon(Icons.refresh_outlined,
-                  size: 30, color: Colors.black),
-              tooltip: _loc.job_market_tooltip_refresh,
-              onPressed: _refresh,
-            ),
-          )
-        ]),
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse('0xffcfd1d1')),
+              child: IconButton(
+                icon: const Icon(
+                  Icons.refresh_outlined,
+                  size: 30,
+                  color: Colors.black,
+                ),
+                tooltip: _loc.job_market_tooltip_refresh,
+                onPressed: _refresh,
+              ),
+            )
+          ],
+        ),
       );
 
   Widget _getNoContent() => Padding(
@@ -192,9 +205,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         shrinkWrap: true,
         itemCount: jobItems.length,
         itemBuilder: (context, index) => JobItemWidget(
-            jobItem: jobItems[index],
-            isFavorite: jobItems[index].isFavorite,
-            showDeleteDialog: false),
+          jobItem: jobItems[index],
+          isFavorite: jobItems[index].isFavorite,
+          showDeleteDialog: false,
+        ),
       );
 
   Widget _jobMarketSearchWidget() => BlocBuilder(
@@ -219,9 +233,13 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _buildSearchWidget(
-          JobFilterOptions filterOptions, JobFilter selectedFilter) =>
+    JobFilterOptions filterOptions,
+    JobFilter selectedFilter,
+  ) =>
       JobMarketSearchWidget(
-          filterOptions: filterOptions, selectedFilter: selectedFilter);
+        filterOptions: filterOptions,
+        selectedFilter: selectedFilter,
+      );
 
   static Future<void> _saveLastVisitedDate() async {
     final int timestamp = DateTime.now().millisecondsSinceEpoch;

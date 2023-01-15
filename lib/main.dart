@@ -91,11 +91,12 @@ class ReceivedNotification {
   final String body;
   final String payload;
 
-  ReceivedNotification(
-      {@required this.id,
-      @required this.title,
-      @required this.body,
-      @required this.payload});
+  ReceivedNotification({
+    @required this.id,
+    @required this.title,
+    @required this.body,
+    @required this.payload,
+  });
 }
 
 class CustomPageViewScrollPhysics extends ScrollPhysics {
@@ -129,18 +130,29 @@ void main() async {
 
   // iOS initialization settings of local notifications
   final initializationSettingsIOS = IOSInitializationSettings(
-      onDidReceiveLocalNotification: (id, title, body, payload) async {
-    didReceiveLocalNotificationSubject.add(ReceivedNotification(
-        id: id, title: title, body: body, payload: payload));
-  });
+    onDidReceiveLocalNotification: (id, title, body, payload) async {
+      didReceiveLocalNotificationSubject.add(
+        ReceivedNotification(
+          id: id,
+          title: title,
+          body: body,
+          payload: payload,
+        ),
+      );
+    },
+  );
 
   // initialize the settings
   final initializationSettings = InitializationSettings(
-      android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
-  await flutterLocalNotificationsPlugin.initialize(initializationSettings,
-      onSelectNotification: (payload) async {
-    selectNotificationSubject.add(payload);
-  });
+    android: initializationSettingsAndroid,
+    iOS: initializationSettingsIOS,
+  );
+  await flutterLocalNotificationsPlugin.initialize(
+    initializationSettings,
+    onSelectNotification: (payload) async {
+      selectNotificationSubject.add(payload);
+    },
+  );
 
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -174,117 +186,115 @@ class OthApp extends StatelessWidget {
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
         BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()),
         BlocProvider<BusConnectionPlanBloc>(
-            create: (context) => BusConnectionPlanBloc()),
+          create: (context) => BusConnectionPlanBloc(),
+        ),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
         BlocProvider<FeatureButtonOrderBloc>(
-            create: (context) => FeatureButtonOrderBloc()),
+          create: (context) => FeatureButtonOrderBloc(),
+        ),
         BlocProvider<PushNotificationBloc>(
-            create: (_) => PushNotificationBloc()),
+          create: (_) => PushNotificationBloc(),
+        ),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
           LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
         },
         child: Consumer<LanguagesStore>(
-            builder: (context, languageStore, _) => MaterialApp(
-                  title: (loc?.main_title ?? '').toUpperCase(),
-                  theme: ThemeData(
-                    primaryColor: ColorsHelper.primaryColor,
-                    colorScheme: ColorScheme.fromSwatch(
-                            primarySwatch: ColorsHelper.primarySwatch)
-                        .copyWith(secondary: ColorsHelper.secondaryColor),
-                    buttonTheme: ButtonThemeData(
-                      buttonColor: Theme.of(context).colorScheme.secondary,
-                      textTheme: ButtonTextTheme.primary,
-                    ),
-                    canvasColor: ColorsHelper.canvasColor,
-                    focusColor: ColorsHelper.focusColor,
-                    fontFamily: 'ABeeZee',
-                  ),
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
-                  supportedLocales: AppLocalizations.supportedLocales,
-                  locale: Locale(languageStore.getLanguage().name),
-                  home: const HomeScreen(),
-                  onGenerateRoute: (settings) {
-                    final arguments = settings.arguments;
-                    switch (settings.name) {
-                      case EventDetailScreen.routeName:
-                        if (arguments is Event) {
-                          return MaterialPageRoute(
-                            builder: (context) => EventDetailScreen(
-                              event: arguments,
-                            ),
-                          );
-                        } else {
-                          // TODO(unknown): throw error
-                          return null;
-                        }
-                        break;
-                      default:
-                        return null;
-                    }
-                  },
-                  routes: {
-                    HomeScreen.routeName: (ctx) => const HomeScreen(),
-                    CalendarOverviewScreen.routeName: (ctx) =>
-                        const CalendarOverviewScreen(),
-                    BusConnectionOverviewScreen.routeName: (ctx) =>
-                        const BusConnectionOverviewScreen(),
-                    CanteenOverviewScreen.routeName: (ctx) =>
-                        const CanteenOverviewScreen(),
-                    FirstConfigScreen.routeName: (ctx) =>
-                        const FirstConfigScreen(),
-                    CopyrightScreen.routeName: (ctx) => const CopyrightScreen(),
-                    DsgvoStatementScreen.routeName: (ctx) =>
-                        const DsgvoStatementScreen(),
-                    AcknowledgementsScreen.routeName: (ctx) =>
-                        const AcknowledgementsScreen(),
-                    HelpScreen.routeName: (ctx) => const HelpScreen(),
-                    NotificationsScreen.routeName: (ctx) =>
-                        const NotificationsScreen(),
-                    LanguagesScreen.routeName: (ctx) => const LanguagesScreen(),
-                    FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
-                    SettingsScreen.routeName: (ctx) => const SettingsScreen(),
-                    RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
-                    WebviewScreen.routeName: (ctx) => const WebviewScreen(),
-                    RoomFinderOverviewScreen.routeName: (ctx) =>
-                        const RoomFinderOverviewScreen(),
-                    RoomFinderDetailRoomsScreen.routeName: (ctx) =>
-                        const RoomFinderDetailRoomsScreen(),
-                    JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
-                    JobMarketFavoritesScreen.routeName: (ctx) =>
-                        const JobMarketFavoritesScreen(),
-                    JobItemDetailScreen.routeName: (ctx) =>
-                        const JobItemDetailScreen(),
-                    PdfFromUrlScreen.routeName: (ctx) =>
-                        const PdfFromUrlScreen(),
-                    PdfFromDataScreen.routeName: (ctx) =>
-                        const PdfFromDataScreen(),
-                    TimetableScreen.routeName: (ctx) => const TimetableScreen(),
-                    SubjectsOverviewScreen.routeName: (ctx) =>
-                        const SubjectsOverviewScreen(),
-                    AddSubjectScreen.routeName: (ctx) =>
-                        const AddSubjectScreen(),
-                    TimetableOccurrenceScreen.routeName: (ctx) =>
-                        const TimetableOccurrenceScreen(),
-                    InfoScreen.routeName: (ctx) => const InfoScreen(),
-                    UsefulLinksScreen.routeName: (ctx) =>
-                        const UsefulLinksScreen(),
-                    ElectionOverviewScreen.routeName: (ctx) =>
-                        const ElectionOverviewScreen(),
-                    ElectionInformationScreen.routeName: (ctx) =>
-                        const ElectionInformationScreen(),
-                    CandidateOverviewScreen.routeName: (ctx) =>
-                        const CandidateOverviewScreen(),
-                    CandidateFavoritesScreen.routeName: (ctx) =>
-                        const CandidateFavoritesScreen(),
-                    CandidateDetailScreen.routeName: (ctx) =>
-                        const CandidateDetailScreen(),
-                  },
-                )),
+          builder: (context, languageStore, _) => MaterialApp(
+            title: (loc?.main_title ?? '').toUpperCase(),
+            theme: ThemeData(
+              primaryColor: ColorsHelper.primaryColor,
+              colorScheme: ColorScheme.fromSwatch(
+                primarySwatch: ColorsHelper.primarySwatch,
+              ).copyWith(secondary: ColorsHelper.secondaryColor),
+              buttonTheme: ButtonThemeData(
+                buttonColor: Theme.of(context).colorScheme.secondary,
+                textTheme: ButtonTextTheme.primary,
+              ),
+              canvasColor: ColorsHelper.canvasColor,
+              focusColor: ColorsHelper.focusColor,
+              fontFamily: 'ABeeZee',
+            ),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: Locale(languageStore.getLanguage().name),
+            home: const HomeScreen(),
+            onGenerateRoute: (settings) {
+              final arguments = settings.arguments;
+              switch (settings.name) {
+                case EventDetailScreen.routeName:
+                  if (arguments is Event) {
+                    return MaterialPageRoute(
+                      builder: (context) => EventDetailScreen(
+                        event: arguments,
+                      ),
+                    );
+                  } else {
+                    // TODO(unknown): throw error
+                    return null;
+                  }
+                  break;
+                default:
+                  return null;
+              }
+            },
+            routes: {
+              HomeScreen.routeName: (ctx) => const HomeScreen(),
+              CalendarOverviewScreen.routeName: (ctx) =>
+                  const CalendarOverviewScreen(),
+              BusConnectionOverviewScreen.routeName: (ctx) =>
+                  const BusConnectionOverviewScreen(),
+              CanteenOverviewScreen.routeName: (ctx) =>
+                  const CanteenOverviewScreen(),
+              FirstConfigScreen.routeName: (ctx) => const FirstConfigScreen(),
+              CopyrightScreen.routeName: (ctx) => const CopyrightScreen(),
+              DsgvoStatementScreen.routeName: (ctx) =>
+                  const DsgvoStatementScreen(),
+              AcknowledgementsScreen.routeName: (ctx) =>
+                  const AcknowledgementsScreen(),
+              HelpScreen.routeName: (ctx) => const HelpScreen(),
+              NotificationsScreen.routeName: (ctx) =>
+                  const NotificationsScreen(),
+              LanguagesScreen.routeName: (ctx) => const LanguagesScreen(),
+              FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
+              SettingsScreen.routeName: (ctx) => const SettingsScreen(),
+              RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
+              WebviewScreen.routeName: (ctx) => const WebviewScreen(),
+              RoomFinderOverviewScreen.routeName: (ctx) =>
+                  const RoomFinderOverviewScreen(),
+              RoomFinderDetailRoomsScreen.routeName: (ctx) =>
+                  const RoomFinderDetailRoomsScreen(),
+              JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
+              JobMarketFavoritesScreen.routeName: (ctx) =>
+                  const JobMarketFavoritesScreen(),
+              JobItemDetailScreen.routeName: (ctx) =>
+                  const JobItemDetailScreen(),
+              PdfFromUrlScreen.routeName: (ctx) => const PdfFromUrlScreen(),
+              PdfFromDataScreen.routeName: (ctx) => const PdfFromDataScreen(),
+              TimetableScreen.routeName: (ctx) => const TimetableScreen(),
+              SubjectsOverviewScreen.routeName: (ctx) =>
+                  const SubjectsOverviewScreen(),
+              AddSubjectScreen.routeName: (ctx) => const AddSubjectScreen(),
+              TimetableOccurrenceScreen.routeName: (ctx) =>
+                  const TimetableOccurrenceScreen(),
+              InfoScreen.routeName: (ctx) => const InfoScreen(),
+              UsefulLinksScreen.routeName: (ctx) => const UsefulLinksScreen(),
+              ElectionOverviewScreen.routeName: (ctx) =>
+                  const ElectionOverviewScreen(),
+              ElectionInformationScreen.routeName: (ctx) =>
+                  const ElectionInformationScreen(),
+              CandidateOverviewScreen.routeName: (ctx) =>
+                  const CandidateOverviewScreen(),
+              CandidateFavoritesScreen.routeName: (ctx) =>
+                  const CandidateFavoritesScreen(),
+              CandidateDetailScreen.routeName: (ctx) =>
+                  const CandidateDetailScreen(),
+            },
+          ),
+        ),
       ),
     );
   }
@@ -310,28 +320,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     unawaited(initBlocs(context));
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _didReceiveListener = didReceiveLocalNotificationSubject.stream
-        .listen((receivedNotification) async => showDialog(
-              context: context,
-              builder: (context) => CupertinoAlertDialog(
-                title: receivedNotification.title != null
-                    ? Text(receivedNotification.title)
-                    : null,
-                content: receivedNotification.body != null
-                    ? Text(receivedNotification.body)
-                    : null,
-                actions: [
-                  CupertinoDialogAction(
-                    isDefaultAction: true,
-                    child: Text(_loc?.home_received_notification_okay ?? ''),
-                    onPressed: () {
-                      Navigator.of(context, rootNavigator: true).pop();
-                      goToScreenAfterNotification(receivedNotification.payload);
-                    },
-                  )
-                ],
-              ),
-            ));
+    _didReceiveListener = didReceiveLocalNotificationSubject.stream.listen(
+      (receivedNotification) async => showDialog(
+        context: context,
+        builder: (context) => CupertinoAlertDialog(
+          title: receivedNotification.title != null
+              ? Text(receivedNotification.title)
+              : null,
+          content: receivedNotification.body != null
+              ? Text(receivedNotification.body)
+              : null,
+          actions: [
+            CupertinoDialogAction(
+              isDefaultAction: true,
+              child: Text(_loc?.home_received_notification_okay ?? ''),
+              onPressed: () {
+                Navigator.of(context, rootNavigator: true).pop();
+                goToScreenAfterNotification(receivedNotification.payload);
+              },
+            )
+          ],
+        ),
+      ),
+    );
     _selectListener =
         selectNotificationSubject.stream.listen(goToScreenAfterNotification);
   }
@@ -345,21 +356,31 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (jsonPayload.containsKey('event')) {
         AppLogger.d('Received Event Payload.');
         unawaited(
-            Navigator.pushNamed(context, CalendarOverviewScreen.routeName));
-        unawaited(Navigator.pushNamed(context, EventDetailScreen.routeName,
-            arguments: Event.fromJson(jsonPayload['event'])));
+          Navigator.pushNamed(context, CalendarOverviewScreen.routeName),
+        );
+        unawaited(
+          Navigator.pushNamed(
+            context,
+            EventDetailScreen.routeName,
+            arguments: Event.fromJson(jsonPayload['event']),
+          ),
+        );
       } else if (jsonPayload.containsKey('timetableOccurrence') &&
           jsonPayload.containsKey('subject')) {
         AppLogger.d('Received TimetableOccurrence Payload.');
         unawaited(Navigator.pushNamed(context, TimetableScreen.routeName));
-        unawaited(Navigator.pushNamed(
-            context, TimetableOccurrenceScreen.routeName,
-            arguments:
-                TimetableOccurrenceScreenArguments.fromJson(jsonPayload)));
+        unawaited(
+          Navigator.pushNamed(
+            context,
+            TimetableOccurrenceScreen.routeName,
+            arguments: TimetableOccurrenceScreenArguments.fromJson(jsonPayload),
+          ),
+        );
       } else if (jsonPayload.containsKey('elections')) {
         AppLogger.d('Received Election Payload.');
         unawaited(
-            Navigator.pushNamed(context, ElectionOverviewScreen.routeName));
+          Navigator.pushNamed(context, ElectionOverviewScreen.routeName),
+        );
       } else {
         AppLogger.d('Unknown payload received:$payload');
       }
@@ -382,116 +403,126 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final ElectionRepository electionRepository = ElectionRepository.instance;
 
     return FutureBuilder(
-        // ignore: discarded_futures
-        future: electionRepository.fetchElectionInfo(),
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            final DateTime dateNow = DateTime.now();
-            final ElectionInfo electionInfo = snapshot.data;
+      // ignore: discarded_futures
+      future: electionRepository.fetchElectionInfo(),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          final DateTime dateNow = DateTime.now();
+          final ElectionInfo electionInfo = snapshot.data;
 
-            if (isElectionInTime(electionInfo, dateNow) ||
-                (activeElectionScreenInDebug(isReleaseMode: kReleaseMode))) {
-              // format text for button
-              final DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
-              final String date =
-                  '${formatter.format(electionInfo.electionStart)} - ${formatter.format(electionInfo.electionEnd)}';
-              // get year for heading
-              final String heading =
-                  '${_loc.main_election_heading} ${DateFormat("yyyy").format(electionInfo.electionStart)}';
+          if (isElectionInTime(electionInfo, dateNow) ||
+              (activeElectionScreenInDebug(isReleaseMode: kReleaseMode))) {
+            // format text for button
+            final DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
+            final String date =
+                '${formatter.format(electionInfo.electionStart)} - ${formatter.format(electionInfo.electionEnd)}';
+            // get year for heading
+            final String heading =
+                '${_loc.main_election_heading} ${DateFormat("yyyy").format(electionInfo.electionStart)}';
 
-              // scaling
-              final double maxHeight = MediaQuery.of(context).size.height / 8;
-              final double maxWidth = MediaQuery.of(context).size.width * 0.9;
-              final double marginLeftRight =
-                  MediaQuery.of(context).size.width * 0.05;
-              const double containerHeight = 35;
+            // scaling
+            final double maxHeight = MediaQuery.of(context).size.height / 8;
+            final double maxWidth = MediaQuery.of(context).size.width * 0.9;
+            final double marginLeftRight =
+                MediaQuery.of(context).size.width * 0.05;
+            const double containerHeight = 35;
 
-              return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: <Widget>[
-                    Container(
-                      height: containerHeight * 2,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Colors.black26,
-                            offset: Offset(0, 5),
-                            blurRadius: 5,
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: <Widget>[
+                Container(
+                  height: containerHeight * 2,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(5),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black26,
+                        offset: Offset(0, 5),
+                        blurRadius: 5,
+                      ),
+                    ],
+                  ),
+                  constraints: BoxConstraints(
+                    maxHeight: maxHeight,
+                    maxWidth: maxWidth,
+                  ),
+                  margin: EdgeInsets.only(
+                    left: marginLeftRight,
+                    right: marginLeftRight,
+                  ),
+                  child: Semantics(
+                    child: MaterialButton(
+                      padding: EdgeInsets.zero,
+                      minWidth: double.infinity,
+                      color: Theme.of(context).colorScheme.secondary,
+                      onPressed: () async => Navigator.of(context)
+                          .pushNamed(ElectionOverviewScreen.routeName),
+                      child: Column(
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(5),
+                              color: Theme.of(context).primaryColor,
+                            ),
+                            height: containerHeight,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                ImageIcon(
+                                  const AssetImage(
+                                    'assets/icons/election/dropping-vote-in-box.png',
+                                  ),
+                                  size: 30,
+                                  color:
+                                      Theme.of(context).colorScheme.secondary,
+                                ),
+                                Text(
+                                  heading,
+                                  style: TextStyle(
+                                    color:
+                                        Theme.of(context).colorScheme.secondary,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.arrow_forward_ios,
+                                  color:
+                                      Theme.of(context).colorScheme.secondary,
+                                  size: 24,
+                                )
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            height: containerHeight,
+                            child: Center(
+                              child: Text(
+                                date,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
-                      constraints: BoxConstraints(
-                          maxHeight: maxHeight, maxWidth: maxWidth),
-                      margin: EdgeInsets.only(
-                          left: marginLeftRight, right: marginLeftRight),
-                      child: Semantics(
-                        child: MaterialButton(
-                          padding: EdgeInsets.zero,
-                          minWidth: double.infinity,
-                          color: Theme.of(context).colorScheme.secondary,
-                          onPressed: () async => Navigator.of(context)
-                              .pushNamed(ElectionOverviewScreen.routeName),
-                          child: Column(
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(5),
-                                  color: Theme.of(context).primaryColor,
-                                ),
-                                height: containerHeight,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    ImageIcon(
-                                      const AssetImage(
-                                          'assets/icons/election/dropping-vote-in-box.png'),
-                                      size: 30,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                    ),
-                                    Text(heading,
-                                        style: TextStyle(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .secondary,
-                                            fontSize: 18)),
-                                    Icon(Icons.arrow_forward_ios,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .secondary,
-                                        size: 24)
-                                  ],
-                                ),
-                              ),
-                              SizedBox(
-                                height: containerHeight,
-                                child: Center(
-                                  child: Text(
-                                    date,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                        fontSize: 16, color: Colors.black),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                     ),
-                  ]);
-            } else {
-              return Container();
-            }
+                  ),
+                ),
+              ],
+            );
           } else {
-            // is also called when ElectionInfo == null
-            // this happens e. g. when API responds with code 404
             return Container();
           }
-        });
+        } else {
+          // is also called when ElectionInfo == null
+          // this happens e. g. when API responds with code 404
+          return Container();
+        }
+      },
+    );
   }
 
   @override
@@ -528,7 +559,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ],
                   ),
                   body: RearrangeableFeaturePageview(
-                      electionButton: _buildElectionButton()));
+                    electionButton: _buildElectionButton(),
+                  ),
+                );
         } else {
           return const Scaffold();
         }

@@ -26,15 +26,18 @@ class BusConnectionRepository {
       ];
 
   Future<List<BusLine>> fetchBusLinePlan(
-          BusStartLocation busStartLocation) async =>
+    BusStartLocation busStartLocation,
+  ) async =>
       _busConnectionService.fetchBusLinePlan(busStartLocation);
 
   Future<void> storeSelectedBusStartLocation(
-      BusStartLocation busStartLocation) async {
+    BusStartLocation busStartLocation,
+  ) async {
     _prefs ??= await SharedPreferences.getInstance();
 
     unawaited(
-        _prefs.setInt(recentSelectedBusStartLocation, busStartLocation.id));
+      _prefs.setInt(recentSelectedBusStartLocation, busStartLocation.id),
+    );
   }
 
   Future<BusStartLocation> getStoredBusStartLocation() async {
@@ -47,8 +50,9 @@ class BusConnectionRepository {
           _prefs.getInt(recentSelectedBusStartLocation);
 
       return busStartLocations.firstWhere(
-          (busStartLocation) => busStartLocation.id == storedBusStartLocationId,
-          orElse: () => busStartLocations.first);
+        (busStartLocation) => busStartLocation.id == storedBusStartLocationId,
+        orElse: () => busStartLocations.first,
+      );
     } else {
       return busStartLocations.first;
     }

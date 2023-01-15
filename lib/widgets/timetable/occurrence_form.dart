@@ -26,16 +26,16 @@ class OccurrenceForm extends StatefulWidget {
   final bool last;
   final DateTime timeSlotStartDate;
 
-  const OccurrenceForm(
-      {Key key,
-      this.occurrence,
-      this.onSaved,
-      this.onChanged,
-      this.onDeleted,
-      this.onAdded,
-      this.last,
-      this.timeSlotStartDate})
-      : super(key: key);
+  const OccurrenceForm({
+    Key key,
+    this.occurrence,
+    this.onSaved,
+    this.onChanged,
+    this.onDeleted,
+    this.onAdded,
+    this.last,
+    this.timeSlotStartDate,
+  }) : super(key: key);
 
   @override
   State<OccurrenceForm> createState() => _OccurrenceFormState();
@@ -98,31 +98,37 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           text: _occurrence.startTime == null
               ? null
               : getLocalizedWeekdayByIndex(
-                  context, _occurrence.startTime.weekday - 1),
+                  context,
+                  _occurrence.startTime.weekday - 1,
+                ),
         );
       } else {
         _dayController = TextEditingController(
-            text: _occurrence.startTime == null
-                ? null
-                : DateFormat.MMMEd('de_DE').format(_occurrence.startTime));
+          text: _occurrence.startTime == null
+              ? null
+              : DateFormat.MMMEd('de_DE').format(_occurrence.startTime),
+        );
       }
       _dayController.addListener(() => widget.onChanged(''));
       _startTime = _occurrence.startTime;
       _endTime = _occurrence.endTime;
       _startTimeController = TextEditingController(
-          text: _occurrence.startTime == null
-              ? null
-              : DateFormat('HH:mm').format(_startTime));
+        text: _occurrence.startTime == null
+            ? null
+            : DateFormat('HH:mm').format(_startTime),
+      );
       _startTimeController.addListener(() => widget.onChanged(''));
       _endTimeController = TextEditingController(
-          text: _occurrence.endTime == null
-              ? null
-              : DateFormat('HH:mm').format(_endTime));
+        text: _occurrence.endTime == null
+            ? null
+            : DateFormat('HH:mm').format(_endTime),
+      );
       _endTimeController.addListener(() => widget.onChanged(''));
       _exerciseValue = !_newOccurrence() && _occurrence.exercise;
       _reminderValue = !_newOccurrence() && (_occurrence.reminder ?? false);
       _roomController = TextEditingController(
-          text: _newOccurrence() ? null : _occurrence.room);
+        text: _newOccurrence() ? null : _occurrence.room,
+      );
 
       if (mounted) {
         setState(() {});
@@ -140,8 +146,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     return rooms;
   }
 
-  InputDecoration _getInputDecoration(String hintText,
-      {bool dropdown = false, bool ignoreError = false}) {
+  InputDecoration _getInputDecoration(
+    String hintText, {
+    bool dropdown = false,
+    bool ignoreError = false,
+  }) {
     // makes it possible to ignore error, so color is not changed to red
     bool error = _error;
     if (ignoreError) error = false;
@@ -171,8 +180,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   BoxDecoration _getBoxDecoration() => const BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
+        color: Colors.white,
+        borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
+      );
 
   bool _newOccurrence() => _occurrence.room == null;
 
@@ -212,10 +222,18 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   String _validateStartTime(String _) {
     if (_startTime == null ||
-        _startTime.isBefore(DateTime(
-            _startTime.year, _startTime.month, _startTime.day, 8, 15)) ||
+        _startTime.isBefore(
+          DateTime(
+            _startTime.year,
+            _startTime.month,
+            _startTime.day,
+            8,
+            15,
+          ),
+        ) ||
         _startTime.isAfter(
-            DateTime(_startTime.year, _startTime.month, _startTime.day, 19))) {
+          DateTime(_startTime.year, _startTime.month, _startTime.day, 19),
+        )) {
       setState(() {
         _error = true;
       });
@@ -226,16 +244,23 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   void _saveStartTime(String _) {
     final DateTime savedStartTime = _occurrence.startTime;
-    _occurrence.startTime = DateTime(savedStartTime.year, savedStartTime.month,
-        savedStartTime.day, _startTime.hour, _startTime.minute);
+    _occurrence.startTime = DateTime(
+      savedStartTime.year,
+      savedStartTime.month,
+      savedStartTime.day,
+      _startTime.hour,
+      _startTime.minute,
+    );
   }
 
   String _validateEndTime(String _) {
     if (_endTime == null ||
         _endTime.isBefore(
-            DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45)) ||
+          DateTime(_endTime.year, _endTime.month, _endTime.day, 9, 45),
+        ) ||
         _endTime.isAfter(
-            DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 30))) {
+          DateTime(_endTime.year, _endTime.month, _endTime.day, 20, 30),
+        )) {
       setState(() {
         _error = true;
       });
@@ -246,8 +271,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   void _saveEndTime(String _) {
     final DateTime savedEndTime = _occurrence.endTime;
-    _occurrence.endTime = DateTime(savedEndTime.year, savedEndTime.month,
-        savedEndTime.day, _endTime.hour, _endTime.minute);
+    _occurrence.endTime = DateTime(
+      savedEndTime.year,
+      savedEndTime.month,
+      savedEndTime.day,
+      _endTime.hour,
+      _endTime.minute,
+    );
   }
 
   // UNUSED
@@ -286,10 +316,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
       final result = await showDialog<int>(
-          context: context,
-          builder: (ctx) => DaySelectionDialog(
-                selectedWeekday: selectedWeekday,
-              ));
+        context: context,
+        builder: (ctx) => DaySelectionDialog(
+          selectedWeekday: selectedWeekday,
+        ),
+      );
 
       if (!mounted) return;
       if (result != null) {
@@ -298,26 +329,34 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     });
   }
 
-  Future<void> _openDateSelection() async => DatePicker.showDatePicker(context,
-          currentTime: DateTime.now(),
-          minTime: DateTime.now(), onConfirm: (date) {
-        _occurrence.startTime = date;
-        _occurrence.endTime = date;
-        _dayController.text =
-            DateFormat.MMMEd('de_DE').format(_occurrence.startTime);
-      }, showTitleActions: true, locale: LocaleType.de);
+  Future<void> _openDateSelection() async => DatePicker.showDatePicker(
+        context,
+        currentTime: DateTime.now(),
+        minTime: DateTime.now(),
+        onConfirm: (date) {
+          _occurrence.startTime = date;
+          _occurrence.endTime = date;
+          _dayController.text =
+              DateFormat.MMMEd('de_DE').format(_occurrence.startTime);
+        },
+        showTitleActions: true,
+        locale: LocaleType.de,
+      );
 
   Future<void> _openTimeSelectionDialog(
-      String selectedTime, bool startTime) async {
+    String selectedTime,
+    bool startTime,
+  ) async {
     FocusScope.of(context).requestFocus(FocusNode());
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
       final result = await showDialog<DateTime>(
-          context: context,
-          builder: (ctx) => TimeSelectionDialog(
-                selectedTime: selectedTime,
-                startTime: startTime,
-              ));
+        context: context,
+        builder: (ctx) => TimeSelectionDialog(
+          selectedTime: selectedTime,
+          startTime: startTime,
+        ),
+      );
       if (result != null) {
         if (startTime) {
           _startTime = result;
@@ -362,8 +401,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
       if (repetition != Repetition.weekly.name) {
         if (Repetition.values.firstWhere(
-                (e) => e.name == _dayController.value.text,
-                orElse: () => null) !=
+              (e) => e.name == _dayController.value.text,
+              orElse: () => null,
+            ) !=
             null) {
           _dayController.clear();
         } else {
@@ -382,8 +422,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           }
 
           if (Repetition.values.firstWhere(
-                  (e) => e.name == _dayController.value.text,
-                  orElse: () => null) ==
+                (e) => e.name == _dayController.value.text,
+                orElse: () => null,
+              ) ==
               null) {
             _dayController.clear();
           }
@@ -408,10 +449,12 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   Widget _getOccurrenceFields() => Column(
         children: [
-          Stack(children: [
-            _getOccurrenceCard(),
-            _getDeleteButton(),
-          ]),
+          Stack(
+            children: [
+              _getOccurrenceCard(),
+              _getDeleteButton(),
+            ],
+          ),
           if (widget.last) _getAddButton() else Container(),
         ],
       );
@@ -420,14 +463,15 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         padding: const EdgeInsets.only(right: 16, top: 16),
         child: DecoratedBox(
           decoration: const BoxDecoration(
-              color: backgroundColor,
-              borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                )
-              ]),
+            color: backgroundColor,
+            borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 2,
+              )
+            ],
+          ),
           child: Padding(
             padding: const EdgeInsets.all(8),
             child: Column(
@@ -514,7 +558,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         onTap: () async =>
             (_repetitionController.value.text == Repetition.weekly.name)
                 ? _openDaySelectionDialog(
-                    getIndexByLocalizedString(context, _dayController.text))
+                    getIndexByLocalizedString(context, _dayController.text),
+                  )
                 : _openDateSelection(),
         child: IgnorePointer(
           child: Container(
@@ -524,10 +569,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               height: textFieldHeight,
               child: TextFormField(
                 decoration: _getInputDecoration(
-                    _repetitionController?.value?.text == Repetition.weekly.name
-                        ? _loc.timetable_occurrence_form_day_field_day
-                        : _loc.timetable_occurrence_form_day_field_date,
-                    dropdown: true),
+                  _repetitionController?.value?.text == Repetition.weekly.name
+                      ? _loc.timetable_occurrence_form_day_field_day
+                      : _loc.timetable_occurrence_form_day_field_date,
+                  dropdown: true,
+                ),
                 controller: _dayController,
                 validator: _occurrenceDeleted ? _validateNull : _validateDay,
                 onSaved: (_occurrenceDeleted ||
@@ -541,8 +587,12 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
       );
 
-  Widget _getSwitch(String option1, String option2, bool value,
-          ValueChanged<bool> updateValue) =>
+  Widget _getSwitch(
+    String option1,
+    String option2,
+    bool value,
+    ValueChanged<bool> updateValue,
+  ) =>
       SizedBox(
         width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
         child: Row(
@@ -585,30 +635,33 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       );
 
   Widget _getStartTimeField() => Container(
-      width: (MediaQuery.of(context).size.width - 62) / 3,
-      height: textFieldHeight,
-      decoration: _getBoxDecoration(),
-      child: _getTimeField(_loc.timetable_occurrence_form_start_time));
+        width: (MediaQuery.of(context).size.width - 62) / 3,
+        height: textFieldHeight,
+        decoration: _getBoxDecoration(),
+        child: _getTimeField(_loc.timetable_occurrence_form_start_time),
+      );
 
   Widget _getEndTimeField() => Container(
-      width: (MediaQuery.of(context).size.width - 62) / 3,
-      height: textFieldHeight,
-      decoration: _getBoxDecoration(),
-      child: _getTimeField(_loc.timetable_occurrence_form_end_time));
+        width: (MediaQuery.of(context).size.width - 62) / 3,
+        height: textFieldHeight,
+        decoration: _getBoxDecoration(),
+        child: _getTimeField(_loc.timetable_occurrence_form_end_time),
+      );
 
   Widget _getRoomField() => Container(
         width: (MediaQuery.of(context).size.width - 62) / 3,
         height: textFieldHeight,
         decoration: _getBoxDecoration(),
         child: BlocBuilder<RoomBloc, RoomState>(
-            bloc: BlocProvider.of<RoomBloc>(context),
-            builder: (context, state) {
-              if (state is RoomLoaded) {
-                _rooms = state.rooms;
-                return _buildTypeAheadFormField();
-              }
-              return _buildDefaultTextFormField();
-            }),
+          bloc: BlocProvider.of<RoomBloc>(context),
+          builder: (context, state) {
+            if (state is RoomLoaded) {
+              _rooms = state.rooms;
+              return _buildTypeAheadFormField();
+            }
+            return _buildDefaultTextFormField();
+          },
+        ),
       );
 
   Widget _buildTypeAheadFormField() => TypeAheadFormField<UniversityRoom>(
@@ -683,14 +736,15 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         hintText == _loc.timetable_occurrence_form_time_text_field;
     return InkWell(
       onTap: () async => _openTimeSelectionDialog(
-          startTime
-              ? (_startTimeController.text == ''
-                  ? '08:15'
-                  : _startTimeController.text)
-              : (_endTimeController.text == ''
-                  ? '09:45'
-                  : _endTimeController.text),
-          startTime),
+        startTime
+            ? (_startTimeController.text == ''
+                ? '08:15'
+                : _startTimeController.text)
+            : (_endTimeController.text == ''
+                ? '09:45'
+                : _endTimeController.text),
+        startTime,
+      ),
       child: IgnorePointer(
         child: TextFormField(
           controller: startTime ? _startTimeController : _endTimeController,
@@ -714,33 +768,35 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             height: textFieldHeight,
             width: textFieldHeight,
             decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius:
-                    BorderRadius.all(Radius.circular(textFieldHeight / 2)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 2,
-                  )
-                ]),
+              color: Colors.white,
+              borderRadius:
+                  BorderRadius.all(Radius.circular(textFieldHeight / 2)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 2,
+                )
+              ],
+            ),
             child: IconButton(
-                icon: Icon(
-                  Icons.clear,
-                  color: Theme.of(context).primaryColor,
-                ),
-                splashRadius: 25,
-                tooltip: _loc.timetable_occurrence_form_delete_button,
-                padding: EdgeInsets.zero,
-                onPressed: () {
-                  if (widget.last) {
-                    widget.onDeleted(_occurrence, true);
-                  } else {
-                    widget.onDeleted(_occurrence, false);
-                  }
-                  setState(() {
-                    _occurrenceDeleted = true;
-                  });
-                }),
+              icon: Icon(
+                Icons.clear,
+                color: Theme.of(context).primaryColor,
+              ),
+              splashRadius: 25,
+              tooltip: _loc.timetable_occurrence_form_delete_button,
+              padding: EdgeInsets.zero,
+              onPressed: () {
+                if (widget.last) {
+                  widget.onDeleted(_occurrence, true);
+                } else {
+                  widget.onDeleted(_occurrence, false);
+                }
+                setState(() {
+                  _occurrenceDeleted = true;
+                });
+              },
+            ),
           ),
         ),
       );

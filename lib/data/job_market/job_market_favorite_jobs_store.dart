@@ -55,7 +55,10 @@ class JobMarketFavoriteJobsStore {
   Future<void> updateFavoriteJob(JobItem favoriteJobItem) async {
     final finder =
         Finder(filter: Filter.matches('id', favoriteJobItem.id.toString()));
-    await _favoriteJobStore.update(await _db, favoriteJobItem.toMap(),
-        finder: finder);
+    await _favoriteJobStore.update(
+      await _db,
+      favoriteJobItem.toMap(),
+      finder: finder,
+    );
   }
 }

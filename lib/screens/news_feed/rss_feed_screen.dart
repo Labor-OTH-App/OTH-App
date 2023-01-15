@@ -70,8 +70,9 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
             icon: const Icon(Icons.filter_list),
             tooltip: _loc.rss_feed_tooltip_filter,
             onPressed: () async => showDialog(
-                context: context,
-                builder: (ctx) => const FacultyFilterDialog()),
+              context: context,
+              builder: (ctx) => const FacultyFilterDialog(),
+            ),
           )
         ],
       );
@@ -109,27 +110,33 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
         onRefresh: _refresh,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-              child: Center(
-                child: Text(
-                  _loc.rss_feed_loading_error,
-                  textAlign: TextAlign.center,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+                child: Center(
+                  child: Text(
+                    _loc.rss_feed_loading_error,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
-            ),
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: Color(int.parse('0xffcfd1d1')),
-              child: IconButton(
-                icon: const Icon(Icons.refresh_outlined,
-                    size: 30, color: Colors.black),
-                tooltip: _loc.rss_feed_tooltip_refresh,
-                onPressed: _refresh,
-              ),
-            )
-          ]),
+              CircleAvatar(
+                radius: 28,
+                backgroundColor: Color(int.parse('0xffcfd1d1')),
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.refresh_outlined,
+                    size: 30,
+                    color: Colors.black,
+                  ),
+                  tooltip: _loc.rss_feed_tooltip_refresh,
+                  onPressed: _refresh,
+                ),
+              )
+            ],
+          ),
         ),
       );
 

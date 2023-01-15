@@ -38,10 +38,14 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     _loc = AppLocalizations.of(context);
 
     if (mounted && _bool == false) {
-      unawaited(getTextFor(_type).then((val) => setState(() {
+      unawaited(
+        getTextFor(_type).then(
+          (val) => setState(() {
             _whatTo = val;
             _bool = true;
-          })));
+          }),
+        ),
+      );
     }
 
     return Scaffold(
@@ -51,14 +55,15 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
       body: GestureDetector(
         onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
         child: SingleChildScrollView(
-            child: SizedBox(
-          // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
-          height: MediaQuery.of(context).size.height -
-              AppBar().preferredSize.height -
-              MediaQuery.of(context).padding.top,
-          width: MediaQuery.of(context).size.width,
-          child: _getLoadedContent(_type),
-        )),
+          child: SizedBox(
+            // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
+            height: MediaQuery.of(context).size.height -
+                AppBar().preferredSize.height -
+                MediaQuery.of(context).padding.top,
+            width: MediaQuery.of(context).size.width,
+            child: _getLoadedContent(_type),
+          ),
+        ),
       ),
     );
   }
@@ -144,7 +149,8 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                 margin: const EdgeInsets.all(15),
                 shadowColor: Colors.black,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 child: SingleChildScrollView(
                   child: Column(
                     children: <Widget>[
@@ -158,7 +164,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                               children: <Widget>[
                                 Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 10, top: 8, bottom: 8),
+                                    left: 10,
+                                    top: 8,
+                                    bottom: 8,
+                                  ),
                                   child: Row(
                                     children: <Widget>[
                                       Expanded(

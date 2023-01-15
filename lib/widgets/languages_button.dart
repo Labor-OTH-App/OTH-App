@@ -18,71 +18,23 @@ class LanguagesSwitcher extends StatelessWidget {
       width: 200,
       height: 30,
       child: Consumer<LanguagesStore>(
-          builder: (context, languagesStore, _) => Stack(
-                children: <Widget>[
-                  InkWell(
-                    onTap: languagesStore.toggleLanguage,
-                    child: Container(
-                      height: 30,
-                      decoration: BoxDecoration(
-                        color: backgroundColor,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Center(
-                                child: Text(
-                                  loc.languages_button_english,
-                                  style: TextStyle(
-                                    fontFamily: 'Open Sans',
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: textColor,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: Center(
-                                child: Text(
-                                  loc.languages_button_german,
-                                  style: TextStyle(
-                                    fontFamily: 'Open Sans',
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: textColor,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ]),
-                    ),
-                  ),
-                  InkWell(
-                    onTap: languagesStore.toggleLanguage,
-                    child: AnimatedAlign(
-                      duration: const Duration(milliseconds: 200),
-                      curve: Curves.decelerate,
-                      alignment:
-                          Localizations.localeOf(context).languageCode == 'en'
-                              ? Alignment.centerLeft
-                              : Alignment.centerRight,
-                      child: Container(
-                        width: 100,
-                        height: 30,
-                        decoration: ShapeDecoration(
-                          color: buttonColor,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        alignment: Alignment.center,
+        builder: (context, languagesStore, _) => Stack(
+          children: <Widget>[
+            InkWell(
+              onTap: languagesStore.toggleLanguage,
+              child: Container(
+                height: 30,
+                decoration: BoxDecoration(
+                  color: backgroundColor,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Center(
                         child: Text(
-                          Localizations.localeOf(context).languageCode == 'en'
-                              ? loc.languages_button_english
-                              : loc.languages_button_german,
+                          loc.languages_button_english,
                           style: TextStyle(
                             fontFamily: 'Open Sans',
                             fontSize: 16,
@@ -92,9 +44,58 @@ class LanguagesSwitcher extends StatelessWidget {
                         ),
                       ),
                     ),
-                  )
-                ],
-              )),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          loc.languages_button_german,
+                          style: TextStyle(
+                            fontFamily: 'Open Sans',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: textColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            InkWell(
+              onTap: languagesStore.toggleLanguage,
+              child: AnimatedAlign(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.decelerate,
+                alignment: Localizations.localeOf(context).languageCode == 'en'
+                    ? Alignment.centerLeft
+                    : Alignment.centerRight,
+                child: Container(
+                  width: 100,
+                  height: 30,
+                  decoration: ShapeDecoration(
+                    color: buttonColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    Localizations.localeOf(context).languageCode == 'en'
+                        ? loc.languages_button_english
+                        : loc.languages_button_german,
+                    style: TextStyle(
+                      fontFamily: 'Open Sans',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: textColor,
+                    ),
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
     );
   }
 }

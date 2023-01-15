@@ -20,21 +20,25 @@ class JobMarketService {
       return JobFilterOptions.fromJson(response.data);
     } on Exception catch (error, stacktrace) {
       AppLogger.e(
-          'Error while getting job market information.', error, stacktrace);
+        'Error while getting job market information.',
+        error,
+        stacktrace,
+      );
       return Future.error(error);
     }
   }
 
-  Future<List<JobItem>> getJobs(
-      {String faculty = '',
-      List<int> type,
-      List<int> industry,
-      String text = '',
-      String country = '',
-      String company = '',
-      JobLocation location,
-      DateTime since,
-      int max = 20}) async {
+  Future<List<JobItem>> getJobs({
+    String faculty = '',
+    List<int> type,
+    List<int> industry,
+    String text = '',
+    String country = '',
+    String company = '',
+    JobLocation location,
+    DateTime since,
+    int max = 20,
+  }) async {
     try {
       final Map<String, dynamic> payload = {'max': max};
 
@@ -50,7 +54,9 @@ class JobMarketService {
       if (since != null) payload['since'] = dateFormat.format(since);
 
       final response = await _baseService.post(
-          apiUrl + APIConfig.jobMarketListJobs, payload);
+        apiUrl + APIConfig.jobMarketListJobs,
+        payload,
+      );
 
       final List<dynamic> rawJobs = List.from(response.data);
 
@@ -86,7 +92,10 @@ class JobMarketService {
       return response.data;
     } on Exception catch (error, stacktrace) {
       AppLogger.e(
-          'Error while getting new jobs since $since.', error, stacktrace);
+        'Error while getting new jobs since $since.',
+        error,
+        stacktrace,
+      );
       return Future.error(error);
     }
   }

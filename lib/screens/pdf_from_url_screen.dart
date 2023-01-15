@@ -9,7 +9,8 @@ class PdfFromUrlScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final PdfScreenArguments arguments = ModalRoute.of(context).settings.arguments;
+    final PdfScreenArguments arguments =
+        ModalRoute.of(context).settings.arguments;
 
     return Scaffold(
       appBar: AppBar(

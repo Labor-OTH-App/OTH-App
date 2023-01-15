@@ -28,22 +28,25 @@ class DeleteOccurrenceDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(loc.timetable_dialogs_delete_occurrence_dialog_title),
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8))),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+      ),
       content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             _getButton(
-                context,
-                loc.timetable_dialogs_delete_occurrence_dialog_element,
-                () async => _deleteOccurrence(context)),
+              context,
+              loc.timetable_dialogs_delete_occurrence_dialog_element,
+              () async => _deleteOccurrence(context),
+            ),
             Padding(
               padding: const EdgeInsets.only(top: 16),
               child: _getButton(
-                  context,
-                  loc.timetable_dialogs_delete_occurrence_dialog_row,
-                  () => _deleteMaster(context)),
+                context,
+                loc.timetable_dialogs_delete_occurrence_dialog_row,
+                () => _deleteMaster(context),
+              ),
             ),
           ],
         ),
@@ -52,7 +55,10 @@ class DeleteOccurrenceDialog extends StatelessWidget {
   }
 
   Widget _getButton(
-          BuildContext context, String text, GestureTapCallback onTap) =>
+    BuildContext context,
+    String text,
+    GestureTapCallback onTap,
+  ) =>
       InkWell(
         onTap: onTap,
         child: Row(
@@ -61,14 +67,16 @@ class DeleteOccurrenceDialog extends StatelessWidget {
               child: Container(
                 height: buttonHeight,
                 decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
-                    color: Theme.of(context).primaryColor),
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  color: Theme.of(context).primaryColor,
+                ),
                 child: Center(
-                    child: Text(
-                  text,
-                  style: const TextStyle(color: Colors.white, fontSize: 16),
-                  textAlign: TextAlign.center,
-                )),
+                  child: Text(
+                    text,
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
             ),
           ],

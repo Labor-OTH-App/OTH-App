@@ -86,8 +86,10 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
 
   Widget _getErrorContent() => Padding(
         padding: const EdgeInsets.all(16),
-        child: Text(_loc.event_category_loading_error,
-            textAlign: TextAlign.center),
+        child: Text(
+          _loc.event_category_loading_error,
+          textAlign: TextAlign.center,
+        ),
       );
 }
 
@@ -132,38 +134,39 @@ class _FilterListState extends State<FilterList> {
 
     _eventCategories.sort((c1, c2) => c1.name.compareTo(c2.name));
     return SizedBox(
-        width: MediaQuery.of(context).size.width * 0.9,
-        height: MediaQuery.of(context).size.height * 0.9,
-        child: Scrollbar(
-          thumbVisibility: true,
-          child: ListView.builder(
-            shrinkWrap: true,
-            primary: true,
-            itemCount: _eventCategories.length + 1,
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return CheckboxListTile(
-                  activeColor: Theme.of(context).primaryColor,
-                  value: _eventCategories
-                      .every((value) => value.isSelected == true),
-                  onChanged: _handleAllSelected,
-                  title: Text(_loc.filter_list_select_all),
-                );
-              } else {
-                return CheckboxListTile(
-                  activeColor: _eventCategories[index - 1].color ??
-                      Theme.of(context).primaryColor,
-                  value: _eventCategories[index - 1].isSelected,
-                  onChanged: (changedValue) {
-                    setState(() {
-                      _eventCategories[index - 1].isSelected = changedValue;
-                    });
-                  },
-                  title: Text(_eventCategories[index - 1].name),
-                );
-              }
-            },
-          ),
-        ));
+      width: MediaQuery.of(context).size.width * 0.9,
+      height: MediaQuery.of(context).size.height * 0.9,
+      child: Scrollbar(
+        thumbVisibility: true,
+        child: ListView.builder(
+          shrinkWrap: true,
+          primary: true,
+          itemCount: _eventCategories.length + 1,
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return CheckboxListTile(
+                activeColor: Theme.of(context).primaryColor,
+                value:
+                    _eventCategories.every((value) => value.isSelected == true),
+                onChanged: _handleAllSelected,
+                title: Text(_loc.filter_list_select_all),
+              );
+            } else {
+              return CheckboxListTile(
+                activeColor: _eventCategories[index - 1].color ??
+                    Theme.of(context).primaryColor,
+                value: _eventCategories[index - 1].isSelected,
+                onChanged: (changedValue) {
+                  setState(() {
+                    _eventCategories[index - 1].isSelected = changedValue;
+                  });
+                },
+                title: Text(_eventCategories[index - 1].name),
+              );
+            }
+          },
+        ),
+      ),
+    );
   }
 }

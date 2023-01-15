@@ -9,16 +9,17 @@ class TimetableOccurrence {
   String eventNote;
   bool exercise;
 
-  TimetableOccurrence(
-      {this.id,
-      this.name,
-      this.shortName,
-      this.professor,
-      this.startTime,
-      this.endTime,
-      this.room,
-      this.eventNote,
-      this.exercise});
+  TimetableOccurrence({
+    this.id,
+    this.name,
+    this.shortName,
+    this.professor,
+    this.startTime,
+    this.endTime,
+    this.room,
+    this.eventNote,
+    this.exercise,
+  });
 
   TimetableOccurrence.fromJson(Map<String, dynamic> data) {
     id = data['id'];

@@ -11,13 +11,14 @@ class RoomFinderService {
 
   final BaseService _baseService = BaseService();
 
-  Future<List<Building>> getAllBuildings(
-      {DateTime date,
-      RoomTime roomTime,
-      String buildingLetter,
-      List<Equipment> equipment,
-      List<String> roomTypes,
-      int requestCount = 20}) async {
+  Future<List<Building>> getAllBuildings({
+    DateTime date,
+    RoomTime roomTime,
+    String buildingLetter,
+    List<Equipment> equipment,
+    List<String> roomTypes,
+    int requestCount = 20,
+  }) async {
     try {
       // Setting up query parameters
       final Map<String, dynamic> queryParameters = {};

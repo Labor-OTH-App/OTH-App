@@ -7,8 +7,10 @@ class FacultyService {
 
   Future<List<Faculty>> getAllFaculties({int requestCount = 0}) async {
     try {
-      final res = await _baseService.get(APIConfig.facultyPath,
-          requestCount: requestCount);
+      final res = await _baseService.get(
+        APIConfig.facultyPath,
+        requestCount: requestCount,
+      );
       final data = res.data;
 
       assert(data is List, 'The response data must be a list');

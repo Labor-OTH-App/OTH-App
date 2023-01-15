@@ -8,8 +8,14 @@ class Room {
   List<RoomTime> times;
   int floor;
 
-  Room(this.name, this.longName, this.type, this.equipmentIds, this.times,
-      this.floor);
+  Room(
+    this.name,
+    this.longName,
+    this.type,
+    this.equipmentIds,
+    this.times,
+    this.floor,
+  );
 
   Room.fromJson(Map<String, dynamic> data) {
     name = data['name'];

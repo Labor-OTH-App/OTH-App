@@ -13,7 +13,9 @@ List<int> jobIndustryListToIdList(List<JobIndustry> list) {
 }
 
 List<int> jobIndustryListToKeyList(
-    List<JobIndustry> list, List<JobIndustry> allIndustries) {
+  List<JobIndustry> list,
+  List<JobIndustry> allIndustries,
+) {
   final keyList = List<int>.empty(growable: true);
 
   for (int i = 0; i < list.length; i++) {

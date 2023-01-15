@@ -111,7 +111,9 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   }
 
   List<JobItem> _markFavoriteJobs(
-      List<JobItem> jobs, List<JobItem> favoriteJobs) {
+    List<JobItem> jobs,
+    List<JobItem> favoriteJobs,
+  ) {
     for (int i = 0; i < jobs.length; i++) {
       for (int k = 0; k < favoriteJobs.length; k++) {
         if (jobs[i].id == favoriteJobs[k].id) {

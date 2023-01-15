@@ -12,12 +12,13 @@ JobFilter jobFilterFromMap(String str) => JobFilter.fromMap(json.decode(str));
 String jobFilterToMap(JobFilter data) => json.encode(data.toMap());
 
 class JobFilter {
-  JobFilter(
-      {this.jobTitle,
-      this.jobTypes,
-      this.faculty,
-      this.industries,
-      this.country});
+  JobFilter({
+    this.jobTitle,
+    this.jobTypes,
+    this.faculty,
+    this.industries,
+    this.country,
+  });
 
   String jobTitle;
   List<JobType> jobTypes;

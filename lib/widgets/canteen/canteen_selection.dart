@@ -58,24 +58,25 @@ class _CanteenSelectionState extends State<CanteenSelection> {
             child: Row(
               children: <Widget>[
                 IconButton(
-                    icon: const Icon(Icons.filter_list),
-                    color: Colors.transparent,
-                    tooltip: _loc.canteen_selection_choose_canteen,
-                    onPressed: () async => showDialog(
-                          context: context,
-                          builder: (ctx) =>
-                              createCanteenSelectionDialog(canteens),
-                        )),
+                  icon: const Icon(Icons.filter_list),
+                  color: Colors.transparent,
+                  tooltip: _loc.canteen_selection_choose_canteen,
+                  onPressed: () async => showDialog(
+                    context: context,
+                    builder: (ctx) => createCanteenSelectionDialog(canteens),
+                  ),
+                ),
                 Expanded(
                   child: Text(
                     _selectedCanteen == null ? '' : _selectedCanteen.name,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        color: Colors.white,
-                        letterSpacing: 1.5,
-                        fontSize: 18,
-                        fontWeight: FontWeight.normal),
+                      color: Colors.white,
+                      letterSpacing: 1.5,
+                      fontSize: 18,
+                      fontWeight: FontWeight.normal,
+                    ),
                   ),
                 ),
                 IconButton(

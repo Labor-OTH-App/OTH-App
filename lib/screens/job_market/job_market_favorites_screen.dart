@@ -82,9 +82,10 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
         key: Key(favoriteJobItems.length.toString()),
         itemCount: favoriteJobItems.length,
         itemBuilder: (context, index) => JobItemWidget(
-            jobItem: favoriteJobItems[index],
-            isFavorite: favoriteJobItems[index].isFavorite,
-            showDeleteDialog: true),
+          jobItem: favoriteJobItems[index],
+          isFavorite: favoriteJobItems[index].isFavorite,
+          showDeleteDialog: true,
+        ),
       );
 
   Widget _getLoadingContent() => Center(
@@ -92,13 +93,14 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
       );
 
   Widget _getErrorContent() => Center(
-          child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          _loc.job_market_favorites_loading_error,
-          textAlign: TextAlign.center,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            _loc.job_market_favorites_loading_error,
+            textAlign: TextAlign.center,
+          ),
         ),
-      ));
+      );
 
   Future<ConfirmAction> _asyncConfirmDialog(BuildContext context) async =>
       showDialog<ConfirmAction>(

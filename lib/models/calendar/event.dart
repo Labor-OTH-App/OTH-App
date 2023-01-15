@@ -16,19 +16,20 @@ class Event {
   bool isNotificationSet;
   Faculty faculty;
 
-  Event(
-      {this.eventId,
-      this.eventType,
-      this.categories,
-      this.name,
-      this.startTime,
-      this.endTime,
-      this.location,
-      this.organizer,
-      this.description,
-      this.isAllDay,
-      this.isNotificationSet,
-      this.masterId = 'noMaster'});
+  Event({
+    this.eventId,
+    this.eventType,
+    this.categories,
+    this.name,
+    this.startTime,
+    this.endTime,
+    this.location,
+    this.organizer,
+    this.description,
+    this.isAllDay,
+    this.isNotificationSet,
+    this.masterId = 'noMaster',
+  });
 
   Event.fromJson(Map<String, dynamic> data) {
     eventId = data['eventId'];
@@ -64,7 +65,8 @@ class Event {
 
     String jsonDescription = '';
     description.split('\n').forEach(
-        (string) => jsonDescription += string.replaceAll('"', r'\"').trim());
+          (string) => jsonDescription += string.replaceAll('"', r'\"').trim(),
+        );
     return '{"eventId" : "$eventId", "eventType" : "$eventType", '
         '"categories" : [${jsonCategories.substring(0, jsonCategories.length - 1)}], '
         '"name" : "$name", "startTime" : "$startTime", "endTime" : "$endTime", "isAllDay" : "$isAllDay", '

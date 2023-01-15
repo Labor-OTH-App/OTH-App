@@ -16,15 +16,16 @@ class ElectionInfo {
   String whatToVoteFaculty;
 
   ElectionInfo(
-      this.electionStart,
-      this.electionEnd,
-      this.startShowElectionInfo,
-      this.endShowElectionInfo,
-      this.howToVoteShort,
-      this.howToVoteLong,
-      this.whatToVoteSenat,
-      this.whatToVoteKonvent,
-      this.whatToVoteFaculty);
+    this.electionStart,
+    this.electionEnd,
+    this.startShowElectionInfo,
+    this.endShowElectionInfo,
+    this.howToVoteShort,
+    this.howToVoteLong,
+    this.whatToVoteSenat,
+    this.whatToVoteKonvent,
+    this.whatToVoteFaculty,
+  );
 
   ElectionInfo.fromJson(Map<String, dynamic> data) {
     electionStart = DateTime.parse(data['electionStart']);

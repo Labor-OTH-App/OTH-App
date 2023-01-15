@@ -15,8 +15,9 @@ Future<String> getTextFor(ElectionType electionUnit) async {
   try {
     const apiUrl = APIConfig.prodApiUrl + APIConfig.apiVersionPath;
     final response = await http.Client().get(
-        Uri.parse(apiUrl + APIConfig.electionInfoApi),
-        headers: <String, String>{'Content-Type': 'application/json'});
+      Uri.parse(apiUrl + APIConfig.electionInfoApi),
+      headers: <String, String>{'Content-Type': 'application/json'},
+    );
     //body: json.encode(payload));
     if (response.statusCode == 200) {
       electionInfo =
@@ -38,7 +39,10 @@ Future<String> getTextFor(ElectionType electionUnit) async {
     throw Exception('Unknown electionUnit: $electionUnit');
   } on Exception catch (error, stacktrace) {
     AppLogger.e(
-        'Error while getting text for election unit.', error, stacktrace);
+      'Error while getting text for election unit.',
+      error,
+      stacktrace,
+    );
     return Future.error(error);
   }
 }

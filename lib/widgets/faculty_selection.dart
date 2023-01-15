@@ -10,9 +10,11 @@ class FacultySelection extends StatelessWidget {
   final String newFaculty;
   final ValueChanged<String> setNewFaculty;
 
-  const FacultySelection(
-      {Key key, @required this.newFaculty, @required this.setNewFaculty})
-      : super(key: key);
+  const FacultySelection({
+    Key key,
+    @required this.newFaculty,
+    @required this.setNewFaculty,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -45,20 +47,23 @@ class FacultySelection extends StatelessWidget {
                     elevation: 2,
                     color: Theme.of(context).colorScheme.secondary,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15)),
+                      borderRadius: BorderRadius.circular(15),
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: DropdownButton<String>(
                         isExpanded: true,
                         hint: Text(loc.faculty_selection_hint),
                         items: config.faculties
-                            .map((faculty) => DropdownMenuItem<String>(
-                                  value: faculty['id'],
-                                  child: Text(
-                                    faculty['name'],
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ))
+                            .map(
+                              (faculty) => DropdownMenuItem<String>(
+                                value: faculty['id'],
+                                child: Text(
+                                  faculty['name'],
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            )
                             .toList(),
                         onChanged: setNewFaculty,
                         value: newFaculty,

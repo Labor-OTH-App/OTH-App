@@ -33,21 +33,25 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
   }
 
   Future<void> _showAlertDialog(
-          BuildContext context, String title, String description) async =>
+    BuildContext context,
+    String title,
+    String description,
+  ) async =>
       showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-                title: Text(title),
-                content: Text(
-                  description,
-                ),
-                actions: <Widget>[
-                  TextButton(
-                    onPressed: Navigator.of(context).pop,
-                    child: Text(_loc.first_config_dialog_okay),
-                  )
-                ],
-              ));
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(title),
+          content: Text(
+            description,
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: Navigator.of(context).pop,
+              child: Text(_loc.first_config_dialog_okay),
+            )
+          ],
+        ),
+      );
 
   @override
   void initState() {
@@ -70,10 +74,16 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Image.asset('assets/images/othr_logo.png',
-                height: 250, width: 250, semanticLabel: 'OTH Logo'),
+            Image.asset(
+              'assets/images/othr_logo.png',
+              height: 250,
+              width: 250,
+              semanticLabel: 'OTH Logo',
+            ),
             FacultySelection(
-                newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
+              newFaculty: _newFaculty,
+              setNewFaculty: _setNewFaculty,
+            ),
             const SizedBox(height: 45),
             const LanguagesSwitcher(),
             const SizedBox(height: 45),
@@ -104,7 +114,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                           final title = _loc.first_config_error;
                           final description = _loc.first_config_dropdown_hint;
                           unawaited(
-                              _showAlertDialog(context, title, description));
+                            _showAlertDialog(context, title, description),
+                          );
                         } else {
                           await config.storeConfigData(_newFaculty);
 
@@ -112,9 +123,12 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                           BlocProvider.of<LectureBloc>(context)
                               .add(UpdateLecture());
                           unawaited(loadSelectedFacultyDetails(context));
-                          unawaited(Navigator.of(context)
-                              .pushNamedAndRemoveUntil(
-                                  HomeScreen.routeName, (route) => false));
+                          unawaited(
+                            Navigator.of(context).pushNamedAndRemoveUntil(
+                              HomeScreen.routeName,
+                              (route) => false,
+                            ),
+                          );
                         }
                       },
                     ),

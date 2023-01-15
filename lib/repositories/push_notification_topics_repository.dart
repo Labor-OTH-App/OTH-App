@@ -12,7 +12,8 @@ class PushNotificationTopicsRepository {
 
   Future<void> setTopic(PushNotificationTopic topic) => _store.update(topic);
 
-  Future<void> setTopics(List<PushNotificationTopic> topics) => _store.updateAll(topics);
+  Future<void> setTopics(List<PushNotificationTopic> topics) =>
+      _store.updateAll(topics);
 
   Future<PushNotificationTopic> getTopic(String key) => _store.getByKey(key);
 

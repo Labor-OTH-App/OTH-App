@@ -56,7 +56,10 @@ class ElectionFavoriteStore {
   Future<void> updateFavoriteCandidate(Candidate favoriteCandidate) async {
     final finder =
         Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
-    await _favoriteCandidateStore.update(await _db, favoriteCandidate.toMap(),
-        finder: finder);
+    await _favoriteCandidateStore.update(
+      await _db,
+      favoriteCandidate.toMap(),
+      finder: finder,
+    );
   }
 }

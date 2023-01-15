@@ -26,7 +26,8 @@ class CalendarRepository {
     List<Event> events = [];
     if (prefs.containsKey('deltaToken')) {
       events = await _calendarService.getEvents(
-          deltaToken: prefs.getString('deltaToken'));
+        deltaToken: prefs.getString('deltaToken'),
+      );
     } else {
       events = await _calendarService.getEvents();
     }
@@ -43,7 +44,8 @@ class CalendarRepository {
         await _calendarService.getAllCategories();
 
     unawaited(
-        _calendarCategoriesStore.update(eventCategories, saveSelection: true));
+      _calendarCategoriesStore.update(eventCategories, saveSelection: true),
+    );
 
     return eventCategories;
   }

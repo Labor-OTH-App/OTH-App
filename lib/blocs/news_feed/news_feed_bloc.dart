@@ -43,7 +43,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         final int newItemCount = _calcNewItemCount(feedItems, lastDate);
         if (faculties.isNotEmpty || feedItems.isNotEmpty) {
           yield NewsFeedLoaded(
-              faculties, additionalFeeds, feedItems, newItemCount);
+            faculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          );
         }
       } on Exception catch (error, stacktrace) {
         yield NewsFeedLoading();
@@ -58,7 +62,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         final int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
-            faculties, additionalFeeds, feedItems, newItemCount);
+          faculties,
+          additionalFeeds,
+          feedItems,
+          newItemCount,
+        );
       } on Exception catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
@@ -74,7 +82,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         final int newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
-            faculties, additionalFeeds, feedItems, newItemCount);
+          faculties,
+          additionalFeeds,
+          feedItems,
+          newItemCount,
+        );
         final List<Faculty> detailedFaculties = [];
         for (final Faculty f in faculties) {
           if (f.selectedInFeed) {
@@ -96,7 +108,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
-            detailedFaculties, additionalFeeds, feedItems, newItemCount);
+          detailedFaculties,
+          additionalFeeds,
+          feedItems,
+          newItemCount,
+        );
       } on Exception catch (error, stacktrace) {
         yield NewsFeedLoading();
         yield NewsFeedFailed();
@@ -110,7 +126,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         final int newItemCount = _calcNewItemCount(tmpItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
-            tmpFaculties, tmpAdditionalFeeds, tmpItems, newItemCount);
+          tmpFaculties,
+          tmpAdditionalFeeds,
+          tmpItems,
+          newItemCount,
+        );
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating news feed.', error, stacktrace);
         yield NewsFeedLoading();
@@ -120,7 +140,9 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   }
 
   Future<List<FeedItem>> _loadFeedItems(
-      List<Faculty> faculties, List<Feed> additionalFeeds) async {
+    List<Faculty> faculties,
+    List<Feed> additionalFeeds,
+  ) async {
     List<FeedItem> feedItems = [];
     for (final Faculty f in faculties) {
       if (f.selectedInFeed) {
@@ -133,8 +155,10 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     for (final Faculty f in faculties) {
       if (f.name != 'Alumni') {
         if (f.selectedInFeed) {
-          feedItems.addAll(await RssFeedHelpers()
-              .getFeed(RssFeedHelpers.studiumUrl, Colors.black));
+          feedItems.addAll(
+            await RssFeedHelpers()
+                .getFeed(RssFeedHelpers.studiumUrl, Colors.black),
+          );
           break;
         }
       }

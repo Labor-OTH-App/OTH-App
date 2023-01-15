@@ -52,7 +52,11 @@ class Config extends ChangeNotifier {
     } else {
       await FacultyStore.instance.insert([
         Faculty(
-            identifier: newFaculty, selectedInFeed: true, name: '', feeds: [])
+          identifier: newFaculty,
+          selectedInFeed: true,
+          name: '',
+          feeds: [],
+        )
       ]);
     }
   }

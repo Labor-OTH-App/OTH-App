@@ -9,7 +9,8 @@ String buildPathFromQueryParameters(Map<String, dynamic> queryParameters) {
       url += '$key=$value';
     } else {
       throw Exception(
-          "Each 'value' of the map must be one of the following types: 'string', 'list'");
+        "Each 'value' of the map must be one of the following types: 'string', 'list'",
+      );
     }
     url += '&';
   });

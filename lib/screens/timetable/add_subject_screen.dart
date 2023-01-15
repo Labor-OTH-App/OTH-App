@@ -54,12 +54,13 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
     if (_subject == null) {
       _subject = Subject(
-          id: const Uuid().v1(),
-          name: '',
-          shortName: '',
-          professor: '',
-          generalNote: '',
-          occurrences: []);
+        id: const Uuid().v1(),
+        name: '',
+        shortName: '',
+        professor: '',
+        generalNote: '',
+        occurrences: [],
+      );
       _newOccurrences = 1;
     } else {
       _existingOccurrences = _subject.occurrences.length;
@@ -81,32 +82,35 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<bool> _showNotSavedDialog() async => showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-            title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
-            content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
-            actions: [
-              TextButton(
-                child: Text(
-                  _loc.timetable_add_subject_dialog_not_saved_cancel,
-                  style: TextStyle(color: Theme.of(context).primaryColor),
-                ),
-                onPressed: () => Navigator.of(context).pop(false),
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => AlertDialog(
+          title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
+          content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
+          actions: [
+            TextButton(
+              child: Text(
+                _loc.timetable_add_subject_dialog_not_saved_cancel,
+                style: TextStyle(color: Theme.of(context).primaryColor),
               ),
-              TextButton(
-                child: Text(_loc.timetable_add_subject_dialog_not_saved_leave,
-                    style: TextStyle(color: Theme.of(context).primaryColor)),
-                onPressed: () {
-                  for (final Occurrence occ in _subject.occurrences) {
-                    occ.isDeleted = false;
-                  }
-                  Navigator.of(context).pop(true);
-                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                },
-              )
-            ],
-          ));
+              onPressed: () => Navigator.of(context).pop(false),
+            ),
+            TextButton(
+              child: Text(
+                _loc.timetable_add_subject_dialog_not_saved_leave,
+                style: TextStyle(color: Theme.of(context).primaryColor),
+              ),
+              onPressed: () {
+                for (final Occurrence occ in _subject.occurrences) {
+                  occ.isDeleted = false;
+                }
+                Navigator.of(context).pop(true);
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              },
+            )
+          ],
+        ),
+      );
 
   void _addOccurrence() {
     setState(() {
@@ -199,20 +203,21 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   Future<void> _showMissingDialog(String title, String content) async =>
       showDialog(
-          context: context,
-          builder: (ctx) => AlertDialog(
-                title: Text(title),
-                content: Text(content),
-                actions: [
-                  TextButton(
-                    onPressed: Navigator.of(context).pop,
-                    child: Text(
-                      _loc.timetable_add_subject_dialog_missing_okay,
-                      style: TextStyle(color: Theme.of(context).primaryColor),
-                    ),
-                  )
-                ],
-              ));
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(title),
+          content: Text(content),
+          actions: [
+            TextButton(
+              onPressed: Navigator.of(context).pop,
+              child: Text(
+                _loc.timetable_add_subject_dialog_missing_okay,
+                style: TextStyle(color: Theme.of(context).primaryColor),
+              ),
+            )
+          ],
+        ),
+      );
 
   Future<void> _saveTimetableOccurrences() async {
     final Subject originalSubject =
@@ -304,25 +309,31 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       }
     }
 
-    return periods.firstWhere((period) =>
-        period.start.isBefore(DateTime.now()) &&
-        period.end.isAfter(DateTime.now()));
+    return periods.firstWhere(
+      (period) =>
+          period.start.isBefore(DateTime.now()) &&
+          period.end.isAfter(DateTime.now()),
+    );
   }
 
-  Future<void> addTimetableOccurrences(int repeatingDays, Occurrence newOcc,
-      SemesterPeriod currentPeriod) async {
+  Future<void> addTimetableOccurrences(
+    int repeatingDays,
+    Occurrence newOcc,
+    SemesterPeriod currentPeriod,
+  ) async {
     newOcc.timetableOccurrences = [];
     int i = 0;
     do {
       final TimetableOccurrence newTtOcc = TimetableOccurrence(
-          id: const Uuid().v1(),
-          room: newOcc.room,
-          name: _subject.name,
-          shortName: _subject.shortName,
-          exercise: newOcc.exercise,
-          professor: _subject.professor,
-          startTime: changeDaysSecure(newOcc.startTime, i * repeatingDays),
-          endTime: changeDaysSecure(newOcc.endTime, i * repeatingDays));
+        id: const Uuid().v1(),
+        room: newOcc.room,
+        name: _subject.name,
+        shortName: _subject.shortName,
+        exercise: newOcc.exercise,
+        professor: _subject.professor,
+        startTime: changeDaysSecure(newOcc.startTime, i * repeatingDays),
+        endTime: changeDaysSecure(newOcc.endTime, i * repeatingDays),
+      );
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if (newOcc.reminder) {
@@ -367,10 +378,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   List<Widget> _getListView() {
     final List<Widget> basic = [];
 
-    basic.add(SubjectForm(
-      subject: _subject,
-      onChanged: _onChanged,
-    ));
+    basic.add(
+      SubjectForm(
+        subject: _subject,
+        onChanged: _onChanged,
+      ),
+    );
 
     bool last = false;
 
@@ -380,26 +393,30 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         last = true;
       }
 
-      basic.add(OccurrenceForm(
-        occurrence: _subject.occurrences[i],
-        onSaved: _saveOccurrences,
-        onChanged: _onChanged,
-        onDeleted: _onDeleted,
-        onAdded: _addOccurrence,
-        last: last,
-      ));
+      basic.add(
+        OccurrenceForm(
+          occurrence: _subject.occurrences[i],
+          onSaved: _saveOccurrences,
+          onChanged: _onChanged,
+          onDeleted: _onDeleted,
+          onAdded: _addOccurrence,
+          last: last,
+        ),
+      );
     }
 
     for (int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
       if (i + 1 == (_newOccurrences - _hiddenOccurrences)) last = true;
-      basic.add(OccurrenceForm(
-        timeSlotStartDate: _timeSlotStartDate,
-        onSaved: _saveOccurrences,
-        onChanged: _onChanged,
-        onDeleted: _onDeleted,
-        onAdded: _addOccurrence,
-        last: last,
-      ));
+      basic.add(
+        OccurrenceForm(
+          timeSlotStartDate: _timeSlotStartDate,
+          onSaved: _saveOccurrences,
+          onChanged: _onChanged,
+          onDeleted: _onDeleted,
+          onAdded: _addOccurrence,
+          last: last,
+        ),
+      );
     }
 
     if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0) {
@@ -417,20 +434,22 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             height: 56,
             width: 56,
             decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(28)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 2,
-                  )
-                ]),
+              color: Colors.white,
+              borderRadius: BorderRadius.all(Radius.circular(28)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 2,
+                )
+              ],
+            ),
             child: IconButton(
-                icon: Icon(
-                  Icons.add,
-                  color: Theme.of(context).primaryColor,
-                ),
-                onPressed: _addOccurrence),
+              icon: Icon(
+                Icons.add,
+                color: Theme.of(context).primaryColor,
+              ),
+              onPressed: _addOccurrence,
+            ),
           ),
         ),
       );

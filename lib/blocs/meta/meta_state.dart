@@ -19,7 +19,11 @@ class MetaDataLoaded extends MetaDataState {
   final JobFilterOptions jobFilterOptions;
   final JobFilter selectedFilter;
 
-  const MetaDataLoaded(this.metaData, this.jobFilterOptions, this.selectedFilter);
+  const MetaDataLoaded(
+    this.metaData,
+    this.jobFilterOptions,
+    this.selectedFilter,
+  );
 
   @override
   List<Object> get props => [metaData, jobFilterOptions, selectedFilter];

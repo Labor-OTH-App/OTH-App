@@ -16,26 +16,28 @@ class JobMarketRepository {
   Future<JobFilterOptions> getJobMarketInformation() async =>
       _jobMarketService.getJobMarketInformation();
 
-  Future<List<JobItem>> getJobs(
-          {String faculty = '',
-          List<int> type,
-          List<int> industry,
-          String text = '',
-          String country = '',
-          String company = '',
-          JobLocation location,
-          DateTime since,
-          int max = 20}) async =>
+  Future<List<JobItem>> getJobs({
+    String faculty = '',
+    List<int> type,
+    List<int> industry,
+    String text = '',
+    String country = '',
+    String company = '',
+    JobLocation location,
+    DateTime since,
+    int max = 20,
+  }) async =>
       _jobMarketService.getJobs(
-          faculty: faculty,
-          type: type,
-          industry: industry,
-          text: text,
-          country: country,
-          company: company,
-          location: location,
-          since: since,
-          max: max);
+        faculty: faculty,
+        type: type,
+        industry: industry,
+        text: text,
+        country: country,
+        company: company,
+        location: location,
+        since: since,
+        max: max,
+      );
 
   Future<JobItemDetails> getJobById(int jobId) async {
     if (jobId > 0) {

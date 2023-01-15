@@ -35,36 +35,43 @@ class SubjectTile extends StatefulWidget {
 
 class _SubjectTileState extends State<SubjectTile> {
   Future<void> _editSubject(
-          Subject selectedSubject, BuildContext context) async =>
-      Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
-          arguments: AddSubjectScreenArguments(subject: selectedSubject));
+    Subject selectedSubject,
+    BuildContext context,
+  ) async =>
+      Navigator.of(context).pushNamed(
+        AddSubjectScreen.routeName,
+        arguments: AddSubjectScreenArguments(subject: selectedSubject),
+      );
 
-  Future<void> _deleteSubject(Subject selectedSubject, BuildContext context,
-          AppLocalizations loc) async =>
+  Future<void> _deleteSubject(
+    Subject selectedSubject,
+    BuildContext context,
+    AppLocalizations loc,
+  ) async =>
       showDialog(
-          context: context,
-          builder: (ctx) => OthDeleteDialog(
-                title: loc.timetable_subject_tile_dialog_title,
-                contentText: '${loc.timetable_subject_tile_dialog_content_1} '
-                    '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
-                onDelete: () async {
-                  for (final Occurrence o in widget.subject.occurrences) {
-                    if (o.reminder) {
-                      for (final TimetableOccurrence ttOcc
-                          in o.timetableOccurrences) {
-                        await flutterLocalNotificationsPlugin
-                            .cancel(ttOcc.id.hashCode);
-                      }
-                    }
-                  }
-                  await TimetableStore.instance.delete(selectedSubject);
+        context: context,
+        builder: (ctx) => OthDeleteDialog(
+          title: loc.timetable_subject_tile_dialog_title,
+          contentText: '${loc.timetable_subject_tile_dialog_content_1} '
+              '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
+          onDelete: () async {
+            for (final Occurrence o in widget.subject.occurrences) {
+              if (o.reminder) {
+                for (final TimetableOccurrence ttOcc
+                    in o.timetableOccurrences) {
+                  await flutterLocalNotificationsPlugin
+                      .cancel(ttOcc.id.hashCode);
+                }
+              }
+            }
+            await TimetableStore.instance.delete(selectedSubject);
 
-                  if (!mounted) return;
-                  BlocProvider.of<TimetableBloc>(context)
-                      .add(UpdateTimetable());
-                  Navigator.of(context).pop();
-                },
-              ));
+            if (!mounted) return;
+            BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+            Navigator.of(context).pop();
+          },
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -77,15 +84,17 @@ class _SubjectTileState extends State<SubjectTile> {
         child: Container(
           height: SubjectTile.subjectTileHeight,
           decoration: const BoxDecoration(
-              color: SubjectTile.subjectTileColor,
-              borderRadius: BorderRadius.all(
-                  Radius.circular(SubjectTile.subjectTileBorderRadius)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                )
-              ]),
+            color: SubjectTile.subjectTileColor,
+            borderRadius: BorderRadius.all(
+              Radius.circular(SubjectTile.subjectTileBorderRadius),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 2,
+              )
+            ],
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -95,11 +104,13 @@ class _SubjectTileState extends State<SubjectTile> {
                     width: SubjectTile.colorContainerWidth,
                     decoration: BoxDecoration(
                       border: Border.all(
-                          color: widget.subject.color,
-                          width: SubjectTile.colorContainerWidth / 2),
+                        color: widget.subject.color,
+                        width: SubjectTile.colorContainerWidth / 2,
+                      ),
                       borderRadius: const BorderRadius.horizontal(
                         left: Radius.circular(
-                            SubjectTile.subjectTileBorderRadius),
+                          SubjectTile.subjectTileBorderRadius,
+                        ),
                       ),
                     ),
                   ),
@@ -118,16 +129,20 @@ class _SubjectTileState extends State<SubjectTile> {
                           AutoSizeText(
                             widget.subject.name,
                             style: const TextStyle(
-                                fontSize: SubjectTile.nameFontSize),
+                              fontSize: SubjectTile.nameFontSize,
+                            ),
                             maxLines: 2,
                             minFontSize: 16,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          AutoSizeText(widget.subject.professor,
-                              style: const TextStyle(
-                                  fontSize: SubjectTile.profFontSize),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis),
+                          AutoSizeText(
+                            widget.subject.professor,
+                            style: const TextStyle(
+                              fontSize: SubjectTile.profFontSize,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ],
                       ),
                     ),
@@ -140,19 +155,23 @@ class _SubjectTileState extends State<SubjectTile> {
                   width: SubjectTile.buttonContainerWidth,
                   child: Center(
                     child: Container(
-                        height: SubjectTile.buttonWidth,
-                        width: SubjectTile.buttonWidth,
-                        decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                                Radius.circular(SubjectTile.buttonWidth / 2)),
-                            color: Colors.white),
-                        child: Center(
-                            child: Icon(
+                      height: SubjectTile.buttonWidth,
+                      width: SubjectTile.buttonWidth,
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(SubjectTile.buttonWidth / 2),
+                        ),
+                        color: Colors.white,
+                      ),
+                      child: Center(
+                        child: Icon(
                           Icons.download_rounded,
                           color: Theme.of(context).primaryColor,
                           semanticLabel:
                               loc.timetable_subject_tile_export_subject,
-                        ))),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -162,19 +181,23 @@ class _SubjectTileState extends State<SubjectTile> {
                   width: SubjectTile.buttonContainerWidth,
                   child: Center(
                     child: Container(
-                        height: SubjectTile.buttonWidth,
-                        width: SubjectTile.buttonWidth,
-                        decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                                Radius.circular(SubjectTile.buttonWidth / 2)),
-                            color: Colors.white),
-                        child: Center(
-                            child: Icon(
+                      height: SubjectTile.buttonWidth,
+                      width: SubjectTile.buttonWidth,
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(SubjectTile.buttonWidth / 2),
+                        ),
+                        color: Colors.white,
+                      ),
+                      child: Center(
+                        child: Icon(
                           Icons.delete,
                           color: Theme.of(context).primaryColor,
                           semanticLabel:
                               loc.timetable_subject_tile_delete_subject,
-                        ))),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               )
@@ -187,6 +210,7 @@ class _SubjectTileState extends State<SubjectTile> {
 
   Future<void> showExportDialog(Subject subject, BuildContext context) async =>
       showDialog(
-          context: context,
-          builder: (ctx) => ExportSubjectDialog(subject: subject));
+        context: context,
+        builder: (ctx) => ExportSubjectDialog(subject: subject),
+      );
 }

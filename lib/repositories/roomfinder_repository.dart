@@ -15,18 +15,21 @@ class RoomFinderRepository {
 
   static final RoomFinderRepository instance = RoomFinderRepository._();
 
-  Future<List<Building>> getBuildings(
-      {DateTime date,
-      RoomTime roomTime,
-      String buildingLetter,
-      List<Equipment> equipment,
-      List<String> roomTypes}) async {
-    final List<Building> networkFreeRooms = await _roomFinderService.getAllBuildings(
-        date: date,
-        roomTime: roomTime,
-        buildingLetter: buildingLetter,
-        equipment: equipment,
-        roomTypes: roomTypes);
+  Future<List<Building>> getBuildings({
+    DateTime date,
+    RoomTime roomTime,
+    String buildingLetter,
+    List<Equipment> equipment,
+    List<String> roomTypes,
+  }) async {
+    final List<Building> networkFreeRooms =
+        await _roomFinderService.getAllBuildings(
+      date: date,
+      roomTime: roomTime,
+      buildingLetter: buildingLetter,
+      equipment: equipment,
+      roomTypes: roomTypes,
+    );
 
     await _roomFinderStore.update(networkFreeRooms);
     return networkFreeRooms;

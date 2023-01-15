@@ -19,7 +19,11 @@ class JobMarketLoaded extends JobMarketState {
 
   final int newItemCount;
 
-  const JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.newItemCount);
+  const JobMarketLoaded(
+    this.jobItems,
+    this.favoriteJobItems,
+    this.newItemCount,
+  );
 
   @override
   String toString() =>

@@ -15,9 +15,17 @@ class Candidate {
 
   bool isFavorite = false;
 
-  Candidate(this.id, this.firstName, this.lastName, this.course, this.term,
-      this.offices, this.goals, this.faculty,
-      [this.motto]);
+  Candidate(
+    this.id,
+    this.firstName,
+    this.lastName,
+    this.course,
+    this.term,
+    this.offices,
+    this.goals,
+    this.faculty, [
+    this.motto,
+  ]);
 
   Candidate.fromJson(Map<String, dynamic> data) {
     id = data['id'];

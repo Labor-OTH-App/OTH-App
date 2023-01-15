@@ -95,7 +95,9 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   }
 
   List<Candidate> _markFavoriteCandidates(
-      List<Candidate> candidates, List<Candidate> favoriteJobs) {
+    List<Candidate> candidates,
+    List<Candidate> favoriteJobs,
+  ) {
     for (int i = 0; i < candidates.length; i++) {
       for (int k = 0; k < favoriteJobs.length; k++) {
         if (candidates[i].id == favoriteJobs[k].id) {

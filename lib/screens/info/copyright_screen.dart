@@ -52,11 +52,12 @@ class CopyrightScreen extends StatelessWidget {
                 child: Text(loc.imprint_12 + loc.imprint_13),
               ),
               Align(
-                  alignment: Alignment.topLeft,
-                  child: Text(
-                    loc.imprint_14,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  )),
+                alignment: Alignment.topLeft,
+                child: Text(
+                  loc.imprint_14,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
               Text(loc.imprint_15 + loc.imprint_16),
               Align(
                 alignment: Alignment.topLeft,

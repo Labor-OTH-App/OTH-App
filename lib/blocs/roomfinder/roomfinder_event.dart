@@ -18,10 +18,11 @@ class UpdateRoomFinder extends RoomFinderEvent {
   final List<Equipment> equipment;
   final List<String> roomTypes;
 
-  const UpdateRoomFinder(
-      {this.buildingLetter,
-      this.roomTypes,
-      this.equipment,
-      this.date,
-      this.roomTime});
+  const UpdateRoomFinder({
+    this.buildingLetter,
+    this.roomTypes,
+    this.equipment,
+    this.date,
+    this.roomTime,
+  });
 }

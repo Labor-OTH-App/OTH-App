@@ -9,8 +9,13 @@ class MetaData {
   List<Equipment> equipments;
   List<String> roomTypes;
 
-  MetaData(this.holidays, this.semesterPeriods, this.buildingLetters,
-      this.equipments, this.roomTypes);
+  MetaData(
+    this.holidays,
+    this.semesterPeriods,
+    this.buildingLetters,
+    this.equipments,
+    this.roomTypes,
+  );
 
   MetaData.fromJson(Map<String, dynamic> data) {
     holidays = List<dynamic>.of(data['holidays'])
@@ -18,7 +23,8 @@ class MetaData {
         .toList();
     semesterPeriods = List<dynamic>.of(data['semesterPeriods'])
         .map<SemesterPeriod>(
-            (semesterPeriod) => SemesterPeriod.fromJson(semesterPeriod))
+          (semesterPeriod) => SemesterPeriod.fromJson(semesterPeriod),
+        )
         .toList();
 
     final roomFinderFilterData =

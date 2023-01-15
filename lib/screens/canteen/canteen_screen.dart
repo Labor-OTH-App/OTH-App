@@ -58,15 +58,17 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           Container(
             margin: const EdgeInsets.only(top: 10, right: 10, left: 10),
             child: DateSelection(
-                selectableDates: selectableDates,
-                selectedDate: selectedDate,
-                pageController: _pageController),
+              selectableDates: selectableDates,
+              selectedDate: selectedDate,
+              pageController: _pageController,
+            ),
           ),
           Expanded(
             child: FoodList(
-                selectableDates: selectableDates,
-                onPageChanged: _updateDateFrom,
-                pageController: _pageController),
+              selectableDates: selectableDates,
+              onPageChanged: _updateDateFrom,
+              pageController: _pageController,
+            ),
           )
         ],
       ),
@@ -103,32 +105,45 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
           ]);
 
           return popupMenuEntries;
-        });
+        },
+      );
 
   Widget _buildIngredientPopupMenuItem(
-      String ingredientName, String ingredientLabel,
-      [isNonAllergen = false]) {
+    String ingredientName,
+    String ingredientLabel, [
+    isNonAllergen = false,
+  ]) {
     final primaryColorOfTheme = Theme.of(context).primaryColor;
 
     return PopupMenuItem(
       value: ingredientName,
       enabled: false,
-      child: Row(children: <Widget>[
-        Container(
-          margin: const EdgeInsets.only(right: 8),
-          child: isNonAllergen
-              ? IconTheme(
-                  data: IconThemeData(color: primaryColorOfTheme),
-                  child: ImageIcon(AssetImage(getIconPathFor(ingredientLabel))),
-                )
-              : Text(ingredientLabel,
-                  style: TextStyle(
-                      color: primaryColorOfTheme, fontWeight: FontWeight.bold)),
-        ),
-        Expanded(
-            child: Text(ingredientName,
-                style: TextStyle(color: primaryColorOfTheme)))
-      ]),
+      child: Row(
+        children: <Widget>[
+          Container(
+            margin: const EdgeInsets.only(right: 8),
+            child: isNonAllergen
+                ? IconTheme(
+                    data: IconThemeData(color: primaryColorOfTheme),
+                    child:
+                        ImageIcon(AssetImage(getIconPathFor(ingredientLabel))),
+                  )
+                : Text(
+                    ingredientLabel,
+                    style: TextStyle(
+                      color: primaryColorOfTheme,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+          ),
+          Expanded(
+            child: Text(
+              ingredientName,
+              style: TextStyle(color: primaryColorOfTheme),
+            ),
+          )
+        ],
+      ),
     );
   }
 }

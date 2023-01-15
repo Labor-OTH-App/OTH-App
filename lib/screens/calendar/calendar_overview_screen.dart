@@ -86,10 +86,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   }
 
   Future<void> _showFilterDialog() async => showDialog(
-      context: context,
-      builder: (ctx) => EventCategoryDialog(
-            selectedDate: _selectedDate,
-          ));
+        context: context,
+        builder: (ctx) => EventCategoryDialog(
+          selectedDate: _selectedDate,
+        ),
+      );
 
   void _scrollToOffset([double offset]) {
     // check if offset is given
@@ -243,20 +244,26 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         if (notificationTitle.contains(eventsOfDay[i].eventId)) {
           eventsOfDay[i].isNotificationSet = true;
         }
-        eventTiles.add(EventTile(
+        eventTiles.add(
+          EventTile(
             color: _secondEventTileColor,
             event: eventsOfDay[i],
             roundedCorners: roundedCorners,
-            activeNotifications: activeNotifications));
+            activeNotifications: activeNotifications,
+          ),
+        );
       } else if (activeNotifications != null) {
         if (notificationTitle.contains(eventsOfDay[i].eventId)) {
           eventsOfDay[i].isNotificationSet = true;
         }
-        eventTiles.add(EventTile(
+        eventTiles.add(
+          EventTile(
             color: Colors.white,
             event: eventsOfDay[i],
             roundedCorners: roundedCorners,
-            activeNotifications: activeNotifications));
+            activeNotifications: activeNotifications,
+          ),
+        );
       }
     }
     return Padding(
@@ -295,7 +302,10 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                       1,
                 ),
                 style: const TextStyle(
-                    fontSize: 16, letterSpacing: 1.2, color: Colors.white),
+                  fontSize: 16,
+                  letterSpacing: 1.2,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
@@ -311,12 +321,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
           child: Align(
-              child: Text(
-            day.toString(),
-            semanticsLabel:
-                '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
-            style: const TextStyle(fontSize: 18),
-          )),
+            child: Text(
+              day.toString(),
+              semanticsLabel:
+                  '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
+              style: const TextStyle(fontSize: 18),
+            ),
+          ),
         ),
       );
 
@@ -354,10 +365,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       child: Padding(
         padding: const EdgeInsets.only(top: 5),
         child: ListView.builder(
-            controller: _scrollController,
-            itemCount: entries.length,
-            itemBuilder: (ctx, index) => _buildSingleEventBlock(
-                entries[index].key, entries[index].value)),
+          controller: _scrollController,
+          itemCount: entries.length,
+          itemBuilder: (ctx, index) => _buildSingleEventBlock(
+            entries[index].key,
+            entries[index].value,
+          ),
+        ),
       ),
     );
   }
@@ -366,27 +380,33 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         onRefresh: _refresh,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-              child: Center(
-                child: Text(
-                  _loc.calendar_overview_loading_error,
-                  textAlign: TextAlign.center,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+                child: Center(
+                  child: Text(
+                    _loc.calendar_overview_loading_error,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
-            ),
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: Color(int.parse('0xffcfd1d1')),
-              child: IconButton(
-                icon: const Icon(Icons.refresh_outlined,
-                    size: 30, color: Colors.black),
-                tooltip: _loc.calendar_overview_loading_error_tooltip_refresh,
-                onPressed: _refresh,
-              ),
-            )
-          ]),
+              CircleAvatar(
+                radius: 28,
+                backgroundColor: Color(int.parse('0xffcfd1d1')),
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.refresh_outlined,
+                    size: 30,
+                    color: Colors.black,
+                  ),
+                  tooltip: _loc.calendar_overview_loading_error_tooltip_refresh,
+                  onPressed: _refresh,
+                ),
+              )
+            ],
+          ),
         ),
       );
 
@@ -442,27 +462,29 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _loc = AppLocalizations.of(context);
 
     return WillPopScope(
-        onWillPop: _onWillPop,
-        child: Scaffold(
-          appBar: _buildAppBar(),
-          body: Padding(
-              padding: const EdgeInsets.fromLTRB(5, 5, 5, 0),
-              child: RefreshIndicator(
-                onRefresh: _refresh,
-                child: Column(
-                  children: <Widget>[
-                    Calendar(
-                      scrollToOffset: _scrollToOffset,
-                      selectedDateCallback: _setNewDate,
-                    ),
-                    BlocConsumer(
-                      bloc: BlocProvider.of<CalendarBloc>(context),
-                      builder: buildUiOnState,
-                      listener: buildUiOnState,
-                    ),
-                  ],
+      onWillPop: _onWillPop,
+      child: Scaffold(
+        appBar: _buildAppBar(),
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(5, 5, 5, 0),
+          child: RefreshIndicator(
+            onRefresh: _refresh,
+            child: Column(
+              children: <Widget>[
+                Calendar(
+                  scrollToOffset: _scrollToOffset,
+                  selectedDateCallback: _setNewDate,
                 ),
-              )),
-        ));
+                BlocConsumer(
+                  bloc: BlocProvider.of<CalendarBloc>(context),
+                  builder: buildUiOnState,
+                  listener: buildUiOnState,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

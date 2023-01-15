@@ -15,8 +15,12 @@ class InfoScreen extends StatelessWidget {
 
   const InfoScreen({Key key}) : super(key: key);
 
-  Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor,
-          Function onPressed) =>
+  Widget _buildInfosEntry(
+    String title,
+    Color textColor,
+    Color backgroundColor,
+    Function onPressed,
+  ) =>
       Semantics(
         label: title,
         child: Card(
@@ -59,40 +63,45 @@ class InfoScreen extends StatelessWidget {
                 height: 10,
               ),
               _buildInfosEntry(
-                  loc.info_btn_imprint,
-                  textColor,
-                  boxColor,
-                  () async => Navigator.of(context)
-                      .pushNamed(CopyrightScreen.routeName)),
+                loc.info_btn_imprint,
+                textColor,
+                boxColor,
+                () async =>
+                    Navigator.of(context).pushNamed(CopyrightScreen.routeName),
+              ),
               const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
-                  loc.info_btn_privacy_policy,
-                  textColor,
-                  boxColor,
-                  () async => Navigator.of(context)
-                      .pushNamed(DsgvoStatementScreen.routeName)),
+                loc.info_btn_privacy_policy,
+                textColor,
+                boxColor,
+                () async => Navigator.of(context)
+                    .pushNamed(DsgvoStatementScreen.routeName),
+              ),
               const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
-                  loc.info_btn_acknowledgements,
-                  textColor,
-                  boxColor,
-                  () async => Navigator.of(context)
-                      .pushNamed(AcknowledgementsScreen.routeName)),
+                loc.info_btn_acknowledgements,
+                textColor,
+                boxColor,
+                () async => Navigator.of(context)
+                    .pushNamed(AcknowledgementsScreen.routeName),
+              ),
               _buildInfosEntry(
-                  loc.info_btn_help,
-                  textColor,
-                  boxColor,
-                  () async =>
-                      Navigator.of(context).pushNamed(HelpScreen.routeName)),
+                loc.info_btn_help,
+                textColor,
+                boxColor,
+                () async =>
+                    Navigator.of(context).pushNamed(HelpScreen.routeName),
+              ),
               const Divider(
-                  color: Colors.black54,
-                  thickness: 4,
-                  indent: 20,
-                  endIndent: 20),
+                color: Colors.black54,
+                thickness: 4,
+                indent: 20,
+                endIndent: 20,
+              ),
               _buildInfosEntry(
                 loc.info_btn_rate_app,
                 textColor,
@@ -100,11 +109,12 @@ class InfoScreen extends StatelessWidget {
                 showRatingDialogOrRedirect,
               ),
               _buildInfosEntry(
-                  loc.info_btn_feedback,
-                  textColor,
-                  boxColor,
-                  () async => Navigator.of(context)
-                      .pushNamed(FeedbackScreen.routeName)),
+                loc.info_btn_feedback,
+                textColor,
+                boxColor,
+                () async =>
+                    Navigator.of(context).pushNamed(FeedbackScreen.routeName),
+              ),
               FutureBuilder(
                 // ignore: discarded_futures
                 future: getVersionNumber(),
@@ -147,9 +157,11 @@ class InfoScreen extends StatelessWidget {
     if (await inAppReview.isAvailable()) {
       unawaited(inAppReview.requestReview());
     } else {
-      unawaited(inAppReview.openStoreListing(
-        appStoreId: '1524480890',
-      ));
+      unawaited(
+        inAppReview.openStoreListing(
+          appStoreId: '1524480890',
+        ),
+      );
     }
   }
 }

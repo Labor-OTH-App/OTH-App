@@ -51,8 +51,13 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
 
   DateTime _getDateTimeFromString(String time) {
     final DateTime now = DateTime.now();
-    return DateTime(now.year, now.month, now.day,
-        int.parse(time.split(':').first), int.parse(time.split(':').last));
+    return DateTime(
+      now.year,
+      now.month,
+      now.day,
+      int.parse(time.split(':').first),
+      int.parse(time.split(':').last),
+    );
   }
 
   @override
@@ -91,17 +96,20 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
                 value: index,
                 title: Text(_loc.timetable_dialogs_time_selection_manual),
                 toggleable: true,
-                onChanged: (newVal) async => DatePicker.showTimePicker(context,
-                    currentTime: DateTime.now(), onConfirm: (date) {
-                  _selectedTime = date;
-                  setState(() {
-                    _selectedValue = newVal;
-                  });
-                  Navigator.of(context).pop(_selectedTime);
-                },
-                    showSecondsColumn: false,
-                    showTitleActions: true,
-                    locale: LocaleType.de),
+                onChanged: (newVal) async => DatePicker.showTimePicker(
+                  context,
+                  currentTime: DateTime.now(),
+                  onConfirm: (date) {
+                    _selectedTime = date;
+                    setState(() {
+                      _selectedValue = newVal;
+                    });
+                    Navigator.of(context).pop(_selectedTime);
+                  },
+                  showSecondsColumn: false,
+                  showTitleActions: true,
+                  locale: LocaleType.de,
+                ),
               );
             }
           },

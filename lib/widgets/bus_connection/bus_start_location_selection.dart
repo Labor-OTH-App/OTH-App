@@ -34,7 +34,8 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
           if (!snapshot.hasError) {
             _selectedBusStartLocation = snapshot.data;
             return buildLoadedContent(
-                _busStartLocationRepository.getBusStartLocations());
+              _busStartLocationRepository.getBusStartLocations(),
+            );
           } else {
             return Text(_loc.bus_start_location_selection_loading_error);
           }
@@ -65,10 +66,11 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        color: Colors.white,
-                        letterSpacing: 1.5,
-                        fontSize: 18,
-                        fontWeight: FontWeight.normal),
+                      color: Colors.white,
+                      letterSpacing: 1.5,
+                      fontSize: 18,
+                      fontWeight: FontWeight.normal,
+                    ),
                   ),
                 ),
                 const Icon(
@@ -87,7 +89,8 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
       );
 
   Widget createSelectedBusConnectionDialog(
-          List<BusStartLocation> busStartLocations) =>
+    List<BusStartLocation> busStartLocations,
+  ) =>
       AlertDialog(
         title: Text(_loc.bus_start_location_selection_dialog_title),
         content: SingleChildScrollView(
@@ -100,8 +103,10 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                 title: Text(busStartLocations[index].name),
                 activeColor: Colors.black,
                 value: busStartLocations[index],
-                groupValue: busStartLocations.firstWhere((busStartLocation) =>
-                    busStartLocation.id == _selectedBusStartLocation.id),
+                groupValue: busStartLocations.firstWhere(
+                  (busStartLocation) =>
+                      busStartLocation.id == _selectedBusStartLocation.id,
+                ),
                 onChanged: _selectBusStartLocation,
                 controlAffinity: ListTileControlAffinity.trailing,
               ),
@@ -119,8 +124,10 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
   void _selectBusStartLocation(BusStartLocation busStartLocation) {
     setState(() => _selectedBusStartLocation = busStartLocation);
     BlocProvider.of<BusConnectionPlanBloc>(context).add(
-        UpdateSelectedBusStartLocation(
-            busStartLocation: _selectedBusStartLocation));
+      UpdateSelectedBusStartLocation(
+        busStartLocation: _selectedBusStartLocation,
+      ),
+    );
     Navigator.of(context).pop();
   }
 }

@@ -66,7 +66,8 @@ class PushNotificationService {
         final arguments =
             _argumentsProvider.getRouteArguments('/$route', message.data);
         unawaited(
-            Navigator.pushNamed(context, '/$route', arguments: arguments));
+          Navigator.pushNamed(context, '/$route', arguments: arguments),
+        );
       }
     }
   }

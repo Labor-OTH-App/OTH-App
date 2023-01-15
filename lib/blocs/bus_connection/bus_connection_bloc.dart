@@ -26,7 +26,8 @@ class BusConnectionPlanBloc
 
   @override
   Stream<BusConnectionPlanState> mapEventToState(
-      BusConnectionPlanEvent event) async* {
+    BusConnectionPlanEvent event,
+  ) async* {
     try {
       yield BusConnectionPlanLoading();
       if (event is InitBusConnectionPlan) {
@@ -36,8 +37,10 @@ class BusConnectionPlanBloc
             .fetchBusLinePlan(_selectedBusStartLocation);
       } else if (event is UpdateSelectedBusStartLocation) {
         _selectedBusStartLocation = event.busStartLocation;
-        unawaited(_busConnectionRepository
-            .storeSelectedBusStartLocation(_selectedBusStartLocation));
+        unawaited(
+          _busConnectionRepository
+              .storeSelectedBusStartLocation(_selectedBusStartLocation),
+        );
         _busLine = await _busConnectionRepository
             .fetchBusLinePlan(_selectedBusStartLocation);
       }

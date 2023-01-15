@@ -4,9 +4,9 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PushNotificationTopic extends Equatable {
   static List<PushNotificationTopic> getSupportedTopics() => const [
-      PushNotificationTopic('JOB_MARKET', 'Jobbörse', subscribed: true),
-      PushNotificationTopic('NEWS', 'Neuigkeiten', subscribed: true),
-    ];
+        PushNotificationTopic('JOB_MARKET', 'Jobbörse', subscribed: true),
+        PushNotificationTopic('NEWS', 'Neuigkeiten', subscribed: true),
+      ];
 
   static String getLocalizedTopicByKey(BuildContext context, String topic) {
     final AppLocalizations loc = AppLocalizations.of(context);

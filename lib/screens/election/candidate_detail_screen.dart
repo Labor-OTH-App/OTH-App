@@ -33,22 +33,21 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
     _loc = AppLocalizations.of(context);
 
     return BlocConsumer(
-        bloc: BlocProvider.of<CandidateBloc>(context),
-        listener: (context, state) {
-          if (state is CandidateLoaded) {
-            setState(() {
-              candidate.isFavorite = state.candidates
-                  .firstWhere((itCandidate) => itCandidate.id == candidate.id)
-                  .isFavorite;
-            });
-          }
-        },
-        builder: (context, state) => Scaffold(
-              appBar: _appBarView(),
-              body: state is CandidateLoaded
-                  ? _buildContent()
-                  : _buildErrorContent(),
-            ));
+      bloc: BlocProvider.of<CandidateBloc>(context),
+      listener: (context, state) {
+        if (state is CandidateLoaded) {
+          setState(() {
+            candidate.isFavorite = state.candidates
+                .firstWhere((itCandidate) => itCandidate.id == candidate.id)
+                .isFavorite;
+          });
+        }
+      },
+      builder: (context, state) => Scaffold(
+        appBar: _appBarView(),
+        body: state is CandidateLoaded ? _buildContent() : _buildErrorContent(),
+      ),
+    );
   }
 
   @override
@@ -68,9 +67,15 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
             children: <Widget>[
               Card(
                 child: Padding(
-                    padding: const EdgeInsets.only(
-                        left: 8, bottom: 10, right: 4, top: 4),
-                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  padding: const EdgeInsets.only(
+                    left: 8,
+                    bottom: 10,
+                    right: 4,
+                    top: 4,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -80,7 +85,8 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                 radius: 40,
                                 backgroundColor: Colors.grey,
                                 backgroundImage: CachedNetworkImageProvider(
-                                    '${getApiUrl()}${APIConfig.electionCandidatesApi}/${candidate.id}/image'),
+                                  '${getApiUrl()}${APIConfig.electionCandidatesApi}/${candidate.id}/image',
+                                ),
                               ),
                             ],
                           ),
@@ -91,32 +97,47 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                      '${candidate.firstName} ${candidate.lastName}',
-                                      style: const TextStyle(
-                                          fontSize: 16, color: Colors.black)),
-                                  Text(candidate.course,
-                                      style: const TextStyle(
-                                          fontSize: 15, color: Colors.black54)),
+                                    '${candidate.firstName} ${candidate.lastName}',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.black,
+                                    ),
+                                  ),
                                   Text(
-                                      '${_loc.election_candidate_semester} ${candidate.term.toString()}',
-                                      style: const TextStyle(
-                                          fontSize: 15, color: Colors.black54)),
+                                    candidate.course,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.black54,
+                                    ),
+                                  ),
+                                  Text(
+                                    '${_loc.election_candidate_semester} ${candidate.term.toString()}',
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.black54,
+                                    ),
+                                  ),
                                   const Text(''),
                                   Text(
-                                      (candidate.motto != null &&
-                                              candidate.motto != '')
-                                          ? '"${candidate.motto}"'
-                                          : '',
-                                      style: const TextStyle(
-                                          fontSize: 17, color: Colors.black54)),
+                                    (candidate.motto != null &&
+                                            candidate.motto != '')
+                                        ? '"${candidate.motto}"'
+                                        : '',
+                                    style: const TextStyle(
+                                      fontSize: 17,
+                                      color: Colors.black54,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
                           ),
                           IconButton(
-                            icon: Icon(candidate.isFavorite
-                                ? Icons.bookmark
-                                : Icons.bookmark_border),
+                            icon: Icon(
+                              candidate.isFavorite
+                                  ? Icons.bookmark
+                                  : Icons.bookmark_border,
+                            ),
                             iconSize: 30,
                             tooltip: candidate.isFavorite
                                 ? _loc.election_candidate_favorite_delete
@@ -128,34 +149,44 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                         ],
                       ),
                       const Divider(
-                          color: Colors.grey,
-                          thickness: 2,
-                          indent: 5,
-                          endIndent: 10),
+                        color: Colors.grey,
+                        thickness: 2,
+                        indent: 5,
+                        endIndent: 10,
+                      ),
                       Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(''),
-                            Text(
-                                '  ${_loc.election_candidate_election_targets}: \n',
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(''),
+                          Text(
+                            '  ${_loc.election_candidate_election_targets}: \n',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              color: Colors.black,
+                            ),
+                          ),
+                          ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: candidate.goals != null
+                                ? candidate.goals.length
+                                : 0,
+                            itemBuilder: (context, index) => Padding(
+                              padding: const EdgeInsets.only(left: 16),
+                              child: Text(
+                                '\u2022 ${candidate.goals[index]}',
                                 style: const TextStyle(
-                                    fontSize: 15, color: Colors.black)),
-                            ListView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemCount: candidate.goals != null
-                                    ? candidate.goals.length
-                                    : 0,
-                                itemBuilder: (context, index) => Padding(
-                                      padding: const EdgeInsets.only(left: 16),
-                                      child: Text(
-                                          '\u2022 ${candidate.goals[index]}',
-                                          style: const TextStyle(
-                                              fontSize: 15,
-                                              color: Colors.black)),
-                                    )),
-                          ])
-                    ])),
+                                  fontSize: 15,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
               ),
             ],
           ),

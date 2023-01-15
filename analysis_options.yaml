@@ -92,7 +92,7 @@ linter:
     prefer_if_elements_to_conditional_expressions: true # requires flutter sdk >= 2.3.0
     prefer_int_literals: true
     prefer_relative_imports: false
-    require_trailing_commas: false
+    require_trailing_commas: true
     sort_constructors_first: false
     sort_unnamed_constructors_first: false
     unawaited_futures: true

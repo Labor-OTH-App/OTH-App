@@ -13,9 +13,11 @@ class FeedItemWidget extends StatelessWidget {
   double get _feedTitleHeight => 62;
 
   Future<void> _openFeedItem(BuildContext context) async => Navigator.pushNamed(
-      context, WebviewScreen.routeName,
-      arguments:
-          WebViewScreenArguments(title: feedItem.title, url: feedItem.link));
+        context,
+        WebviewScreen.routeName,
+        arguments:
+            WebViewScreenArguments(title: feedItem.title, url: feedItem.link),
+      );
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -48,9 +50,10 @@ class FeedItemWidget extends StatelessWidget {
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                                fontSize: 14,
-                                color: Colors.black54,
-                                fontWeight: FontWeight.normal),
+                              fontSize: 14,
+                              color: Colors.black54,
+                              fontWeight: FontWeight.normal,
+                            ),
                           ),
                         ),
                       ),
@@ -70,15 +73,22 @@ class FeedItemWidget extends StatelessWidget {
                   ),
                   child: Container(
                     padding: const EdgeInsets.only(
-                        top: 5.5, left: 4, right: 4, bottom: 4),
+                      top: 5.5,
+                      left: 4,
+                      right: 4,
+                      bottom: 4,
+                    ),
                     width: MediaQuery.of(context).size.width,
                     height: _feedTitleHeight,
                     decoration: BoxDecoration(
-                        border: Border(
-                            left: BorderSide(
-                                color: feedItem.color ??
-                                    Theme.of(context).primaryColor,
-                                width: 5))),
+                      border: Border(
+                        left: BorderSide(
+                          color:
+                              feedItem.color ?? Theme.of(context).primaryColor,
+                          width: 5,
+                        ),
+                      ),
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
                       child: Text(
@@ -86,9 +96,10 @@ class FeedItemWidget extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 15,
-                            letterSpacing: 1.2,
-                            color: Colors.white),
+                          fontSize: 15,
+                          letterSpacing: 1.2,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),

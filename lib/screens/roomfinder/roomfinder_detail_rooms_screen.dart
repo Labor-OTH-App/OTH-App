@@ -50,18 +50,19 @@ class _RoomFinderDetailRoomsScreenState
   }
 
   Widget _getLoadingContent() => Center(
-          child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          LoadingIndicator(context).get(),
-          const SizedBox(height: 8),
-          Text(
-            _loc.roomfinder_detail_rooms_loading,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20),
-          ),
-        ],
-      ));
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            LoadingIndicator(context).get(),
+            const SizedBox(height: 8),
+            Text(
+              _loc.roomfinder_detail_rooms_loading,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20),
+            ),
+          ],
+        ),
+      );
 
   Widget _getErrorContent() => Padding(
         padding: const EdgeInsets.all(16),
@@ -84,21 +85,27 @@ class _RoomFinderDetailRoomsScreenState
       );
 
   Widget _appBarView() => AppBar(
-      title:
-          Text('${buldings.letter} ${_loc.roomfinder_detail_rooms_building}'),
-      //freeRooms.faculties.join(',').toString()
-      centerTitle: true);
+        title:
+            Text('${buldings.letter} ${_loc.roomfinder_detail_rooms_building}'),
+        //freeRooms.faculties.join(',').toString()
+        centerTitle: true,
+      );
 
   Widget _roomItemsListView() => ListView.builder(
-      primary: false,
-      shrinkWrap: true,
-      itemCount: buldings.rooms.length,
-      itemBuilder: (context, index) {
-        final Room room = buldings.rooms[index];
-        final plan = buldings.plans
-            .firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
-        final planUrl = plan?.url;
-        return RoomItemWidget(
-            room: room, equipments: _equipments, planUrl: planUrl);
-      });
+        primary: false,
+        shrinkWrap: true,
+        itemCount: buldings.rooms.length,
+        itemBuilder: (context, index) {
+          final Room room = buldings.rooms[index];
+          final plan = buldings.plans.firstWhere(
+              (plan) => plan.floor == room.floor,
+              orElse: () => null);
+          final planUrl = plan?.url;
+          return RoomItemWidget(
+            room: room,
+            equipments: _equipments,
+            planUrl: planUrl,
+          );
+        },
+      );
 }

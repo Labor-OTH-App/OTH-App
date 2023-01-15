@@ -128,22 +128,28 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                                fontSize: 20,
-                                letterSpacing: 1.2,
-                                color: Colors.white),
+                              fontSize: 20,
+                              letterSpacing: 1.2,
+                              color: Colors.white,
+                            ),
                           ),
                           if (widget.planUrl != null)
                             GestureDetector(
-                                onTap: () async => Navigator.pushNamed(
-                                      context,
-                                      PdfFromUrlScreen.routeName,
-                                      arguments: PdfScreenArguments(
-                                          title: _loc.room_item_plan,
-                                          pdfUrl: widget.planUrl,
-                                          errorMessage: _loc.room_item_error),
-                                    ),
-                                child: const Icon(Icons.location_on,
-                                    size: 25, color: Colors.white))
+                              onTap: () async => Navigator.pushNamed(
+                                context,
+                                PdfFromUrlScreen.routeName,
+                                arguments: PdfScreenArguments(
+                                  title: _loc.room_item_plan,
+                                  pdfUrl: widget.planUrl,
+                                  errorMessage: _loc.room_item_error,
+                                ),
+                              ),
+                              child: const Icon(
+                                Icons.location_on,
+                                size: 25,
+                                color: Colors.white,
+                              ),
+                            )
                           else
                             const SizedBox(),
                         ],
@@ -186,7 +192,10 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
           textAlign: TextAlign.right,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-              fontSize: 17, color: Colors.black, fontWeight: FontWeight.normal),
+            fontSize: 17,
+            color: Colors.black,
+            fontWeight: FontWeight.normal,
+          ),
         ),
       );
     }
@@ -201,8 +210,9 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
       if (count <= 6) {
         // Match the current eqId given in room.equipmentIds with the actual equipment
         final Equipment eq = widget.equipments.firstWhere(
-            (equipment) => equipment.id == eqId,
-            orElse: () => null);
+          (equipment) => equipment.id == eqId,
+          orElse: () => null,
+        );
 
         eqItems.add(eq.name);
         count++;

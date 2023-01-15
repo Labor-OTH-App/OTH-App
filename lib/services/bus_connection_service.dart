@@ -11,7 +11,8 @@ import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 
 class BusConnectionService {
   Future<List<BusLine>> fetchBusLinePlan(
-      BusStartLocation busStartLocation) async {
+    BusStartLocation busStartLocation,
+  ) async {
     final List<BusLine> busLineItems = [];
 
     try {
@@ -34,8 +35,10 @@ class BusConnectionService {
 
           final linkData = tdItem[1]
               .getElementsByTagName('a')
-              .where((element) =>
-                  element.attributes.containsKey('data-stopseq_linkdata'))
+              .where(
+                (element) =>
+                    element.attributes.containsKey('data-stopseq_linkdata'),
+              )
               .map((e) => e.attributes['data-stopseq_linkdata'])
               .toList();
 
@@ -43,11 +46,12 @@ class BusConnectionService {
               Map<String, String>.from(json.decode(linkData[0]));
 
           final BusLineData busLineData = BusLineData(
-              jsonLinkData['line'],
-              jsonLinkData['stop'],
-              jsonLinkData['tripCode'],
-              jsonLinkData['date'],
-              jsonLinkData['time']);
+            jsonLinkData['line'],
+            jsonLinkData['stop'],
+            jsonLinkData['tripCode'],
+            jsonLinkData['date'],
+            jsonLinkData['time'],
+          );
 
           int delay = 0;
 
@@ -91,12 +95,15 @@ class BusConnectionService {
           if (departureDateTime != null &&
               routeData[0].innerHtml != null &&
               tdItem[2].innerHtml != null) {
-            busLineItems.add(BusLine(
+            busLineItems.add(
+              BusLine(
                 departureDateTime,
                 delay,
                 'Linie ${routeData[0].innerHtml}',
                 routeDataStr.trim(),
-                busLineData));
+                busLineData,
+              ),
+            );
           }
         }
       } else {
@@ -119,11 +126,15 @@ class BusConnectionService {
   }
 
   static Future<List<BusLineInfo>> fetchBusLineInfo(
-      BusLineData busLineData) async {
+    BusLineData busLineData,
+  ) async {
     final List<BusLineInfo> busLineInfoItems = [];
 
     String trimAndRemoveStationName(
-        String busLineInfoData, int trimLength, int trimChar) {
+      String busLineInfoData,
+      int trimLength,
+      int trimChar,
+    ) {
       final List<String> removeStringFromRouteData = [
         'Regensburg,',
         'Regensburg-',
@@ -196,11 +207,14 @@ class BusConnectionService {
         for (final element in resultTables) {
           final busLineInfoData = element.getElementsByTagName('td').toList();
 
-          busLineInfoItems.add(BusLineInfo(
+          busLineInfoItems.add(
+            BusLineInfo(
               trimAndRemoveStationName(busLineInfoData[0].text, 18, 10),
               trimArrivalDeparture(busLineInfoData[1].text),
               trimArrivalDeparture(busLineInfoData[2].text),
-              busLineInfoData[3].text));
+              busLineInfoData[3].text,
+            ),
+          );
         }
       } else {
         throw Exception();

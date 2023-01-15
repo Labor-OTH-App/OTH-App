@@ -49,8 +49,10 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         eventsInFuture.add(e);
       }
     }
-    eventsInPast.sort((e1, e2) =>
-        e2.startTime.difference(now).compareTo(e1.startTime.difference(now)));
+    eventsInPast.sort(
+      (e1, e2) =>
+          e2.startTime.difference(now).compareTo(e1.startTime.difference(now)),
+    );
     if (eventsInPast.isNotEmpty && eventsInFuture.isNotEmpty) {
       return ListView(
         primary: true,
@@ -116,8 +118,10 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
             title: Text(event.name),
             subtitle: Text(getFormattedDateString(context, event)),
             onTap: () async => Navigator.pushNamed(
-                context, EventDetailScreen.routeName,
-                arguments: event),
+              context,
+              EventDetailScreen.routeName,
+              arguments: event,
+            ),
           );
         },
         separatorBuilder: (context, index) => const Divider(
@@ -148,7 +152,9 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     return IconButton(
       tooltip: _loc.calendar_search_back,
       icon: AnimatedIcon(
-          icon: AnimatedIcons.menu_arrow, progress: transitionAnimation),
+        icon: AnimatedIcons.menu_arrow,
+        progress: transitionAnimation,
+      ),
       onPressed: () => close(context, null),
     );
   }
@@ -186,12 +192,14 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         .textTheme
         .apply(bodyColor: Colors.white, displayColor: Colors.white);
     final ThemeData theme = Theme.of(context).copyWith(
-        textTheme: newTextTheme,
-        inputDecorationTheme: InputDecorationTheme(
-            hintStyle: Theme.of(context)
-                .textTheme
-                .headline6
-                .copyWith(color: Colors.white70)));
+      textTheme: newTextTheme,
+      inputDecorationTheme: InputDecorationTheme(
+        hintStyle: Theme.of(context)
+            .textTheme
+            .headline6
+            .copyWith(color: Colors.white70),
+      ),
+    );
     assert(theme != null, 'Theme must not be null');
     return theme;
   }

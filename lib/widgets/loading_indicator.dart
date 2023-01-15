@@ -12,16 +12,18 @@ class LoadingIndicator {
 
   void showV2() {
     _hasPopped = false;
-    unawaited(showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (c) => WillPopScope(
-        onWillPop: _setHasPopped,
-        child: Center(
-          child: get(),
+    unawaited(
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (c) => WillPopScope(
+          onWillPop: _setHasPopped,
+          child: Center(
+            child: get(),
+          ),
         ),
       ),
-    ));
+    );
   }
 
   Future<bool> _setHasPopped() async {

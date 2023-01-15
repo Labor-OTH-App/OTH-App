@@ -70,11 +70,12 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
           ),
         ),
         TextButton(
-            onPressed: exportCalendar,
-            child: Text(
-              _loc.timetable_dialogs_export_calendar_export,
-              style: TextStyle(color: Theme.of(context).primaryColor),
-            ))
+          onPressed: exportCalendar,
+          child: Text(
+            _loc.timetable_dialogs_export_calendar_export,
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
+        )
       ],
     );
   }
@@ -84,9 +85,11 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       await _addEventsToCalendar();
     } else {
       Navigator.of(context).pop();
-      unawaited(showSuccessOrFailureDialog(
-        _loc.timetable_dialogs_export_calendar_error_no_calendar,
-      ));
+      unawaited(
+        showSuccessOrFailureDialog(
+          _loc.timetable_dialogs_export_calendar_error_no_calendar,
+        ),
+      );
     }
   }
 
@@ -110,14 +113,18 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
 
       if (!mounted) return;
       Navigator.of(context).pop();
-      unawaited(showSuccessOrFailureDialog(
-        _loc.timetable_dialogs_export_calendar_success,
-      ));
+      unawaited(
+        showSuccessOrFailureDialog(
+          _loc.timetable_dialogs_export_calendar_success,
+        ),
+      );
     } else {
       Navigator.of(context).pop();
-      unawaited(showSuccessOrFailureDialog(
-        _loc.timetable_dialogs_export_calendar_error_no_subjects,
-      ));
+      unawaited(
+        showSuccessOrFailureDialog(
+          _loc.timetable_dialogs_export_calendar_error_no_subjects,
+        ),
+      );
     }
   }
 
@@ -129,9 +136,11 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
           if (!mounted) return;
           Navigator.of(context).pop();
-          unawaited(showSuccessOrFailureDialog(
-            _loc.timetable_dialogs_export_calendar_error_permission,
-          ));
+          unawaited(
+            showSuccessOrFailureDialog(
+              _loc.timetable_dialogs_export_calendar_error_permission,
+            ),
+          );
           return;
         }
       }
@@ -158,9 +167,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
           title: Text(text),
           actions: <Widget>[
             TextButton(
-                onPressed: Navigator.of(context).pop,
-                child:
-                    Text(_loc.timetable_dialogs_export_calendar_dialog_okay)),
+              onPressed: Navigator.of(context).pop,
+              child: Text(_loc.timetable_dialogs_export_calendar_dialog_okay),
+            ),
           ],
         ),
       );

@@ -8,8 +8,14 @@ class FeedItem {
   String content;
   Color color;
 
-  FeedItem(this.title, this.description, this.link, this.date, this.content,
-      this.color);
+  FeedItem(
+    this.title,
+    this.description,
+    this.link,
+    this.date,
+    this.content,
+    this.color,
+  );
 
   FeedItem.fromJson(Map<String, dynamic> data) {
     title = data['title'];
@@ -17,9 +23,8 @@ class FeedItem {
     link = data['link'];
     date = data['date'] != null ? DateTime.parse(data['date']) : null;
     content = data['content'];
-    color = data['color'] != null
-        ? Color(int.parse('0xff${data['color']}'))
-        : null;
+    color =
+        data['color'] != null ? Color(int.parse('0xff${data['color']}')) : null;
   }
 
   Map<String, dynamic> toMap() => {

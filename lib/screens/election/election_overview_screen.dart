@@ -41,19 +41,24 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     _loc = AppLocalizations.of(context);
 
     return Scaffold(
-        appBar: _appBarView(),
-        body: RefreshIndicator(
-            color: Theme.of(context).primaryColor,
-            onRefresh: _refresh,
-            child: SizedBox(
-                // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
-                height: MediaQuery.of(context).size.height -
-                    AppBar().preferredSize.height -
-                    MediaQuery.of(context).padding.top,
-                width: MediaQuery.of(context).size.width,
-                child: Column(children: <Widget>[
-                  Container(child: _electionOverviewGeneralInfoWidget()),
-                ]))));
+      appBar: _appBarView(),
+      body: RefreshIndicator(
+        color: Theme.of(context).primaryColor,
+        onRefresh: _refresh,
+        child: SizedBox(
+          // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
+          height: MediaQuery.of(context).size.height -
+              AppBar().preferredSize.height -
+              MediaQuery.of(context).padding.top,
+          width: MediaQuery.of(context).size.width,
+          child: Column(
+            children: <Widget>[
+              Container(child: _electionOverviewGeneralInfoWidget()),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   int _getCurrentYear() {
@@ -72,17 +77,27 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   /// Builds a header widget which is used as both the candidates forwarding button / box
   /// as well as the header for the election information overview. As such, in case of the
   /// candidates header, a function forwarding to the detailed candidates page may be provided
-  Widget _buildHeaderBox(String text, double height, double paddingTop,
-          double paddingBottom, Widget leftIcon, Widget rightIcon,
-          [Function onPressed]) =>
+  Widget _buildHeaderBox(
+    String text,
+    double height,
+    double paddingTop,
+    double paddingBottom,
+    Widget leftIcon,
+    Widget rightIcon, [
+    Function onPressed,
+  ]) =>
       Padding(
         padding: EdgeInsets.only(
-            top: paddingTop, left: 14, right: 14, bottom: paddingBottom),
+          top: paddingTop,
+          left: 14,
+          right: 14,
+          bottom: paddingBottom,
+        ),
         child: InkWell(
-            // Set the onTap property to the optional forwarding function
-            onTap: onPressed ?? () {},
-            child: IgnorePointer(
-                child: Container(
+          // Set the onTap property to the optional forwarding function
+          onTap: onPressed ?? () {},
+          child: IgnorePointer(
+            child: Container(
               height: height,
               decoration: BoxDecoration(
                 color: Theme.of(context).primaryColor,
@@ -100,26 +115,33 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                 children: <Widget>[
                   leftIcon,
                   Expanded(
-                      child: Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: Text(text,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: Text(
+                        text,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                            fontSize: 16,
-                            color: Colors.white,
-                            fontWeight: FontWeight.normal,
-                            letterSpacing: 1.2)),
-                  )),
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.normal,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                    ),
+                  ),
                   rightIcon,
                 ],
               ),
-            ))),
+            ),
+          ),
+        ),
       );
 
   Widget _buildBody() => BlocConsumer(
-      bloc: BlocProvider.of<ElectionBloc>(context),
-      builder: buildUionState,
-      listener: buildUionState);
+        bloc: BlocProvider.of<ElectionBloc>(context),
+        builder: buildUionState,
+        listener: buildUionState,
+      );
 
   Widget buildUionState(BuildContext context, ElectionState state) {
     if (state is ElectionUninitialized) {
@@ -143,77 +165,84 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
       );
 
   Widget _getErrorContent() => Padding(
-      padding: const EdgeInsets.all(16),
-      child: Center(
-        child: Text(_loc.election_error, textAlign: TextAlign.center),
-      ));
+        padding: const EdgeInsets.all(16),
+        child: Center(
+          child: Text(_loc.election_error, textAlign: TextAlign.center),
+        ),
+      );
 
   /// Builds and returns the body widget that depends on the provided info coming from the API
   Widget _getLoadedContent(ElectionInfo info) => Padding(
-      padding: const EdgeInsets.only(top: 126, left: 12, right: 12),
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black26,
-              offset: Offset(0, 5),
-              blurRadius: 5,
-            ),
-          ],
-        ),
-        child: Card(
-          elevation: 4,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
+        padding: const EdgeInsets.only(top: 126, left: 12, right: 12),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black26,
+                offset: Offset(0, 5),
+                blurRadius: 5,
+              ),
+            ],
           ),
-          child: Padding(
+          child: Card(
+            elevation: 4,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8)),
+            ),
+            child: Padding(
               padding: const EdgeInsets.only(top: 15),
               child: Column(
                 children: <Widget>[
                   // Create text components displaying general election information
                   _buildText(
-                      '${_loc.election_period}: ${_dateToString(info.electionStart)} ${_loc.election_until} ${_dateToString(info.electionEnd)}'),
+                    '${_loc.election_period}: ${_dateToString(info.electionStart)} ${_loc.election_until} ${_dateToString(info.electionEnd)}',
+                  ),
                   _buildText(info.howToVoteShort ?? ''),
                   // Build divider which separates the area displaying the short general explanation for the election
                   // from the information about the amount of votes
                   _buildDivider(),
                   Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        _buildText(
-                          '${_loc.election_available_votes}:',
-                          const EdgeInsets.only(top: 8, bottom: 8, left: 30),
-                        ),
-                        const Expanded(child: Text(''))
-                      ]),
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      _buildText(
+                        '${_loc.election_available_votes}:',
+                        const EdgeInsets.only(top: 8, bottom: 8, left: 30),
+                      ),
+                      const Expanded(child: Text(''))
+                    ],
+                  ),
                   // Next the information about the votes is displayed
                   _buildVotingInfoComponent(),
                   _buildDivider(),
                   // Finally, the buttons forwarding to the detailed election pages are added
                   _buildForwardingButton(
-                      _loc.election_how_can_you_choose,
-                      () async => Navigator.pushNamed(
-                            context,
-                            WebviewScreen.routeName,
-                            arguments: WebViewScreenArguments(
-                              title:
-                                  _loc.election_information_university_choose,
-                              url: APIConfig.electionGeneralInfoUrl,
-                            ),
-                          )),
+                    _loc.election_how_can_you_choose,
+                    () async => Navigator.pushNamed(
+                      context,
+                      WebviewScreen.routeName,
+                      arguments: WebViewScreenArguments(
+                        title: _loc.election_information_university_choose,
+                        url: APIConfig.electionGeneralInfoUrl,
+                      ),
+                    ),
+                  ),
                   _buildForwardingButton(
-                      _loc.election_what_can_you_choose,
-                      () async => Navigator.pushNamed(
-                          context, ElectionInformationScreen.routeName)),
+                    _loc.election_what_can_you_choose,
+                    () async => Navigator.pushNamed(
+                      context,
+                      ElectionInformationScreen.routeName,
+                    ),
+                  ),
                   _buildForwardingButton(
                     _loc.election_student_commitment,
                     () async => Navigator.pushNamed(
                       context,
                       PdfFromUrlScreen.routeName,
                       arguments: PdfScreenArguments(
-                          title: _loc.election_student_commitment.toUpperCase(),
-                          pdfUrl: APIConfig.electionOrganisationInfoUrl,
-                          errorMessage: _loc.election_error.toUpperCase()),
+                        title: _loc.election_student_commitment.toUpperCase(),
+                        pdfUrl: APIConfig.electionOrganisationInfoUrl,
+                        errorMessage: _loc.election_error.toUpperCase(),
+                      ),
                     ),
                   ),
                   const Divider(
@@ -224,9 +253,11 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     color: Colors.transparent,
                   ),
                 ],
-              )),
+              ),
+            ),
+          ),
         ),
-      ));
+      );
 
   /// Returns a formatted string for the given date
   String _dateToString(DateTime date) {
@@ -238,10 +269,12 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   Widget _buildColumn(Iterable<Widget> widgets) {
     final List<Row> rows = <Row>[];
     for (final Widget widget in widgets) {
-      rows.add(Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[widget],
-      ));
+      rows.add(
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[widget],
+        ),
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,28 +300,48 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     return Row(
       children: <Widget>[
         Expanded(
-            // Build the columns making up this component
-            child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-              _buildColumn(votingInfoMap.entries
-                  .map(
-                    (e) => _buildText(e.value.toString(),
-                        const EdgeInsets.only(bottom: 5, left: 13)),
-                  )
-                  .toList()),
+          // Build the columns making up this component
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
               _buildColumn(
-                  votingInfoMap.entries.map((e) => _buildText(' x')).toList()),
-              _buildColumn(votingInfoMap.entries.map((e) => Container(
-                  padding: const EdgeInsets.only(bottom: 5, left: 5, right: 5),
-                  child: const ImageIcon(
+                votingInfoMap.entries
+                    .map(
+                      (e) => _buildText(
+                        e.value.toString(),
+                        const EdgeInsets.only(bottom: 5, left: 13),
+                      ),
+                    )
+                    .toList(),
+              ),
+              _buildColumn(
+                votingInfoMap.entries.map((e) => _buildText(' x')).toList(),
+              ),
+              _buildColumn(
+                votingInfoMap.entries.map(
+                  (e) => Container(
+                    padding:
+                        const EdgeInsets.only(bottom: 5, left: 5, right: 5),
+                    child: const ImageIcon(
                       AssetImage('assets/icons/election/vote_checkbox.png'),
-                      size: 18)))),
-              _buildColumn(votingInfoMap.entries
-                  .map((e) => _buildText(
-                      e.key, const EdgeInsets.only(bottom: 5, left: 5)))
-                  .toList())
-            ])),
+                      size: 18,
+                    ),
+                  ),
+                ),
+              ),
+              _buildColumn(
+                votingInfoMap.entries
+                    .map(
+                      (e) => _buildText(
+                        e.key,
+                        const EdgeInsets.only(bottom: 5, left: 5),
+                      ),
+                    )
+                    .toList(),
+              )
+            ],
+          ),
+        ),
         // Add another (empty) expanded text component which fills up the right side of the widget
         const Expanded(child: Text(''))
       ],
@@ -296,20 +349,23 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   Widget _buildDivider() => const Padding(
-      padding: EdgeInsets.only(top: 4, bottom: 4),
-      child: Divider(
+        padding: EdgeInsets.only(top: 4, bottom: 4),
+        child: Divider(
           height: 5,
           thickness: 3,
           indent: 8,
           endIndent: 8,
-          color: Colors.grey));
+          color: Colors.grey,
+        ),
+      );
 
   /// Returns a padding with a default bottom padding containing the provided text.
   /// In addition, a custom padding may be provided
   Widget _buildText(String text, [EdgeInsetsGeometry padding]) => Padding(
-      // Text used in Allgemeine Informationen
-      padding: padding ?? const EdgeInsets.only(bottom: 5),
-      child: Text(text, style: const TextStyle(fontSize: 15)));
+        // Text used in Allgemeine Informationen
+        padding: padding ?? const EdgeInsets.only(bottom: 5),
+        child: Text(text, style: const TextStyle(fontSize: 15)),
+      );
 
   /// Function for building the buttons forwarding to the detailed election information pages.
   /// The forwarding logic is provided via the onPressed argument
@@ -322,47 +378,51 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               child: InkWell(
                 onTap: onPressed,
                 child: IgnorePointer(
-                    child: Container(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor,
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black26,
-                        offset: Offset(0, 5),
-                        blurRadius: 5,
-                      ),
-                    ],
-                  ),
-                  height: 48,
-                  child: Row(
-                    children: <Widget>[
-                      IconButton(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor,
+                      borderRadius: const BorderRadius.all(Radius.circular(8)),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black26,
+                          offset: Offset(0, 5),
+                          blurRadius: 5,
+                        ),
+                      ],
+                    ),
+                    height: 48,
+                    child: Row(
+                      children: <Widget>[
+                        IconButton(
                           icon: const Icon(Icons.arrow_forward_ios),
                           color: Colors.transparent,
                           onPressed: onPressed,
-                          tooltip: buttonText),
-                      Expanded(
-                        child: Text(
-                          buttonText,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          tooltip: buttonText,
+                        ),
+                        Expanded(
+                          child: Text(
+                            buttonText,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
                               color: Colors.white,
                               letterSpacing: 1,
                               fontSize: 16,
-                              fontWeight: FontWeight.normal),
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
                         ),
-                      ),
-                      IconButton(
+                        IconButton(
                           icon: const Icon(Icons.arrow_forward_ios),
                           padding: const EdgeInsets.only(left: 20),
                           color: Colors.white,
                           tooltip: buttonText,
-                          onPressed: onPressed)
-                    ],
+                          onPressed: onPressed,
+                        )
+                      ],
+                    ),
                   ),
-                )),
+                ),
               ),
             ),
           ),
@@ -370,11 +430,15 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
       );
 
   /// Returns a padding which may wrap an optional icon
-  Widget _getPaddingForIcon(double leftPadding, double rightPadding,
-          [StatelessWidget icon]) =>
+  Widget _getPaddingForIcon(
+    double leftPadding,
+    double rightPadding, [
+    StatelessWidget icon,
+  ]) =>
       Padding(
-          padding: EdgeInsets.only(left: leftPadding, right: rightPadding),
-          child: icon);
+        padding: EdgeInsets.only(left: leftPadding, right: rightPadding),
+        child: icon,
+      );
 
   /// Returns the overarching election overview widget
   Widget _electionOverviewGeneralInfoWidget() {
@@ -384,40 +448,49 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
       children: <Widget>[
         _buildBody(),
         _buildHeaderBox(
-            _loc.election_candidates_for_the_committees,
-            53,
-            20,
+          _loc.election_candidates_for_the_committees,
+          53,
+          20,
+          0,
+          _getPaddingForIcon(
+            10,
             0,
-            _getPaddingForIcon(
-                10,
-                0,
-                const ImageIcon(
-                    AssetImage('assets/icons/election/candidates.png'),
-                    size: 27,
-                    color: Colors.white)),
-            _getPaddingForIcon(
-                0,
-                0,
-                IconButton(
-                    icon: const Icon(Icons.arrow_forward_ios),
-                    padding: const EdgeInsets.only(top: 2, left: 20, bottom: 2),
-                    color: Colors.white,
-                    tooltip: _loc.election_candidates_for_the_committees,
-                    onPressed: openCandidateOverviewScreen)),
-            openCandidateOverviewScreen),
-        _buildHeaderBox(
-            _loc.election_candiates_general_informations,
-            45,
-            90,
-            0,
-            _getPaddingForIcon(
-                10, 0, const Icon(Icons.info, size: 30, color: Colors.white)),
-            _getPaddingForIcon(
-              0,
-              10,
-              const Icon(Icons.info, size: 30, color: Colors.transparent),
+            const ImageIcon(
+              AssetImage('assets/icons/election/candidates.png'),
+              size: 27,
+              color: Colors.white,
             ),
-            () => {})
+          ),
+          _getPaddingForIcon(
+            0,
+            0,
+            IconButton(
+              icon: const Icon(Icons.arrow_forward_ios),
+              padding: const EdgeInsets.only(top: 2, left: 20, bottom: 2),
+              color: Colors.white,
+              tooltip: _loc.election_candidates_for_the_committees,
+              onPressed: openCandidateOverviewScreen,
+            ),
+          ),
+          openCandidateOverviewScreen,
+        ),
+        _buildHeaderBox(
+          _loc.election_candiates_general_informations,
+          45,
+          90,
+          0,
+          _getPaddingForIcon(
+            10,
+            0,
+            const Icon(Icons.info, size: 30, color: Colors.white),
+          ),
+          _getPaddingForIcon(
+            0,
+            10,
+            const Icon(Icons.info, size: 30, color: Colors.transparent),
+          ),
+          () => {},
+        )
       ],
     );
   }

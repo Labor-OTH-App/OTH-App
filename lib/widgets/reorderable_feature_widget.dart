@@ -97,23 +97,27 @@ class _RearrangeableFeaturePageviewState
   bool _isUpdatingBeforeAnimation = false;
 
   Widget _buildNotificationIcon(
-          int notificationCount, bool visible, String name) =>
+    int notificationCount,
+    bool visible,
+    String name,
+  ) =>
       Visibility(
-          visible: notificationCount > 0 && visible,
-          child: Positioned(
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.all(3),
-              decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  //borderRadius: BorderRadius.circular(10),
-                  color: Colors.deepOrange),
-              constraints: const BoxConstraints(
-                minWidth: 20,
-                minHeight: 20,
-              ),
-              child: Align(
-                  child: Text(
+        visible: notificationCount > 0 && visible,
+        child: Positioned(
+          right: 0,
+          child: Container(
+            padding: const EdgeInsets.all(3),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              //borderRadius: BorderRadius.circular(10),
+              color: Colors.deepOrange,
+            ),
+            constraints: const BoxConstraints(
+              minWidth: 20,
+              minHeight: 20,
+            ),
+            child: Align(
+              child: Text(
                 '$notificationCount',
                 semanticsLabel:
                     '${_loc.reorderable_feature_notification_count} '
@@ -123,31 +127,35 @@ class _RearrangeableFeaturePageviewState
                   fontSize: 16,
                 ),
                 // textAlign: TextAlign.center,
-              )),
+              ),
             ),
-          ));
+          ),
+        ),
+      );
 
   Widget _buildNotificationBadge(String name) {
     if (name == 'JOBBÖRSE') {
       return BlocBuilder<JobMarketBloc, JobMarketState>(
-          bloc: BlocProvider.of<JobMarketBloc>(context),
-          builder: (context, state) {
-            var notificationCount = 0;
-            if (state is JobMarketLoaded) {
-              notificationCount = state.newItemCount;
-            }
-            return _buildNotificationIcon(notificationCount, true, name);
-          });
+        bloc: BlocProvider.of<JobMarketBloc>(context),
+        builder: (context, state) {
+          var notificationCount = 0;
+          if (state is JobMarketLoaded) {
+            notificationCount = state.newItemCount;
+          }
+          return _buildNotificationIcon(notificationCount, true, name);
+        },
+      );
     } else if (name == 'NEUIGKEITEN') {
       return BlocBuilder<NewsFeedBloc, NewsFeedState>(
-          bloc: BlocProvider.of<NewsFeedBloc>(context),
-          builder: (context, state) {
-            var notificationCount = 0;
-            if (state is NewsFeedLoaded) {
-              notificationCount = state.newItemCount;
-            }
-            return _buildNotificationIcon(notificationCount, true, name);
-          });
+        bloc: BlocProvider.of<NewsFeedBloc>(context),
+        builder: (context, state) {
+          var notificationCount = 0;
+          if (state is NewsFeedLoaded) {
+            notificationCount = state.newItemCount;
+          }
+          return _buildNotificationIcon(notificationCount, true, name);
+        },
+      );
     } else {
       return Visibility(visible: false, child: Container());
     }
@@ -157,8 +165,11 @@ class _RearrangeableFeaturePageviewState
   // swapping works like homescreen of ios or android; every affected items postion increases or decreases
   // if no animation is wanted, the widgets are swapped instantaniously
   // todo?: use https://pub.dev/packages/reorderables to make animation look more smooth (currently no support for 2 pages)
-  Future<void> _reorderFeatureList(Feature draggedFeature,
-      Feature dragTargetFeature, bool swapAnimation) async {
+  Future<void> _reorderFeatureList(
+    Feature draggedFeature,
+    Feature dragTargetFeature,
+    bool swapAnimation,
+  ) async {
     setState(() {
       // make dragged feature invisible so it is not seen on previous position before animations are run
       _opacityMap[draggedFeature] = 0.0;
@@ -225,8 +236,10 @@ class _RearrangeableFeaturePageviewState
       // set to false to update feature list before building again
       _isUpdatingBeforeAnimation = false;
       BlocProvider.of<FeatureButtonOrderBloc>(context).add(
-          UpdateFeatureButtonOrder(
-              _buildFeatureStringsFromFeatures(featureOrder)));
+        UpdateFeatureButtonOrder(
+          _buildFeatureStringsFromFeatures(featureOrder),
+        ),
+      );
     });
   }
 
@@ -253,27 +266,33 @@ class _RearrangeableFeaturePageviewState
   }
 
   Widget _getFeatureButtonContainer(
-          homeScreenButtonSize, homeScreenButtonIconSize, icon, onPressed) =>
+    homeScreenButtonSize,
+    homeScreenButtonIconSize,
+    icon,
+    onPressed,
+  ) =>
       Container(
-          margin: const EdgeInsets.only(bottom: 2),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Theme.of(context).colorScheme.secondary,
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                offset: Offset(0, 5),
-                blurRadius: 5,
-              ),
-            ],
-          ),
-          height: homeScreenButtonSize,
-          width: homeScreenButtonSize,
-          child: IconButton(
-              iconSize: homeScreenButtonIconSize,
-              color: Theme.of(context).primaryColor,
-              icon: icon,
-              onPressed: onPressed));
+        margin: const EdgeInsets.only(bottom: 2),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Theme.of(context).colorScheme.secondary,
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black26,
+              offset: Offset(0, 5),
+              blurRadius: 5,
+            ),
+          ],
+        ),
+        height: homeScreenButtonSize,
+        width: homeScreenButtonSize,
+        child: IconButton(
+          iconSize: homeScreenButtonIconSize,
+          color: Theme.of(context).primaryColor,
+          icon: icon,
+          onPressed: onPressed,
+        ),
+      );
 
   // This function is needed for switching the screen once a feature button has been dragged to the edge
   // of the screen and a new page in that direction exists.
@@ -290,19 +309,31 @@ class _RearrangeableFeaturePageviewState
     // Check if a switch to the next page is necessary or else if a switch to the previous page is necessary
     if (controller.page < _getTotalPageAmount() - 1 &&
         maxScreenWidthOffsetRatio >= 1.0 - rightScreenSwitchRationThreshold) {
-      unawaited(controller.animateToPage(controller.page.toInt() + 1,
+      unawaited(
+        controller.animateToPage(
+          controller.page.toInt() + 1,
           curve: Curves.fastLinearToSlowEaseIn,
-          duration: const Duration(milliseconds: 600)));
+          duration: const Duration(milliseconds: 600),
+        ),
+      );
     } else if (controller.page > 0 &&
         maxScreenWidthOffsetRatio <= leftScreenSwitchRatioThreshold) {
-      unawaited(controller.animateToPage(controller.page.toInt() - 1,
+      unawaited(
+        controller.animateToPage(
+          controller.page.toInt() - 1,
           curve: Curves.fastLinearToSlowEaseIn,
-          duration: const Duration(milliseconds: 600)));
+          duration: const Duration(milliseconds: 600),
+        ),
+      );
     }
   }
 
   Widget _buildDraggableFeatureNavButton(
-      String iconPath, String text, Function onPressed, Feature feature) {
+    String iconPath,
+    String text,
+    Function onPressed,
+    Feature feature,
+  ) {
     final double homeScreenButtonSize = (MediaQuery.of(context).size.height -
             MediaQuery.of(context).padding.top) /
         7;
@@ -319,14 +350,17 @@ class _RearrangeableFeaturePageviewState
       margin: EdgeInsets.symmetric(vertical: homeScreenButtonMargin),
       child: Column(
         children: <Widget>[
-          Stack(children: <Widget>[
-            _getFeatureButtonContainer(
+          Stack(
+            children: <Widget>[
+              _getFeatureButtonContainer(
                 homeScreenButtonSize,
                 homeScreenButtonIconSize,
                 ImageIcon(AssetImage(iconPath)),
-                onPressed),
-            _buildNotificationBadge(text)
-          ]),
+                onPressed,
+              ),
+              _buildNotificationBadge(text)
+            ],
+          ),
           // Aligns the buttons with each other because the text had different lengths
           Container(
             constraints: BoxConstraints(
@@ -340,7 +374,8 @@ class _RearrangeableFeaturePageviewState
               elevation: 4,
               color: Theme.of(context).colorScheme.secondary,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(25)),
+                borderRadius: BorderRadius.circular(25),
+              ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Text(
@@ -356,11 +391,23 @@ class _RearrangeableFeaturePageviewState
     );
 
     if (featureOrder.indexOf(feature) == 8) {
-      return _getDraggableFeatureButtonFlexible(feature, featureButton,
-          homeScreenButtonSize, homeScreenButtonIconSize, iconPath, onPressed);
+      return _getDraggableFeatureButtonFlexible(
+        feature,
+        featureButton,
+        homeScreenButtonSize,
+        homeScreenButtonIconSize,
+        iconPath,
+        onPressed,
+      );
     } else {
-      return _getDraggableFeatureButtonExpanded(feature, featureButton,
-          homeScreenButtonSize, homeScreenButtonIconSize, iconPath, onPressed);
+      return _getDraggableFeatureButtonExpanded(
+        feature,
+        featureButton,
+        homeScreenButtonSize,
+        homeScreenButtonIconSize,
+        iconPath,
+        onPressed,
+      );
     }
   }
 
@@ -391,119 +438,136 @@ class _RearrangeableFeaturePageviewState
   }
 
   AnimatedBuilder _getAnimatedBuilder(
-      Feature feature,
-      Container featureButton,
-      double homeScreenButtonSize,
-      double homeScreenButtonIconSize,
-      String iconPath,
-      Function onPressed) {
+    Feature feature,
+    Container featureButton,
+    double homeScreenButtonSize,
+    double homeScreenButtonIconSize,
+    String iconPath,
+    Function onPressed,
+  ) {
     // get screen values
     final double screenWidth = MediaQuery.of(context).size.width;
     final double screenHeight = MediaQuery.of(context).size.height;
     return AnimatedBuilder(
-        animation: _swapAnimationControllersMap[feature][1],
+      animation: _swapAnimationControllersMap[feature][1],
+      child: AnimatedBuilder(
+        animation: _swapAnimationControllersMap[feature][0],
         child: AnimatedBuilder(
-            animation: _swapAnimationControllersMap[feature][0],
-            child: AnimatedBuilder(
-                animation: _shakeAnimationControllersMap[feature],
-                child: LongPressDraggable(
-                  onDragStarted: _onDragStarted,
-                  onDragUpdate: _onDragUpdate,
-                  onDragEnd: _onDragEnd,
-                  data: feature,
-                  feedback: Material(
-                      borderRadius: BorderRadius.circular(homeScreenButtonSize),
-                      child: _getFeatureButtonContainer(
-                          homeScreenButtonSize,
-                          homeScreenButtonIconSize,
-                          ImageIcon(AssetImage(iconPath)),
-                          onPressed)),
-                  // leaves blank part on screen when elem is dragged (like on homescreen of iOS/android)
-                  childWhenDragging: Container(),
-                  child: featureButton,
-                ),
-                builder: (context, child) {
-                  // shaking animation
-                  final dx = sin(
-                      _shakeAnimationControllersMap[feature].value * 15 * pi);
-                  return Transform.translate(
-                    offset: Offset(dx, 0),
-                    child: child,
-                  );
-                }),
-            builder: (context, child) {
-              // move on x axis animation to the right side
-              final dx = _swapAnimationControllersMap[feature][0].value *
-                  screenWidth /
-                  2 *
-                  _animationDirectionsMap[feature][0];
-              return Transform.translate(
-                offset: Offset(dx, 0),
-                child: child,
-              );
-            }),
+          animation: _shakeAnimationControllersMap[feature],
+          child: LongPressDraggable(
+            onDragStarted: _onDragStarted,
+            onDragUpdate: _onDragUpdate,
+            onDragEnd: _onDragEnd,
+            data: feature,
+            feedback: Material(
+              borderRadius: BorderRadius.circular(homeScreenButtonSize),
+              child: _getFeatureButtonContainer(
+                homeScreenButtonSize,
+                homeScreenButtonIconSize,
+                ImageIcon(AssetImage(iconPath)),
+                onPressed,
+              ),
+            ),
+            // leaves blank part on screen when elem is dragged (like on homescreen of iOS/android)
+            childWhenDragging: Container(),
+            child: featureButton,
+          ),
+          builder: (context, child) {
+            // shaking animation
+            final dx = sin(
+              _shakeAnimationControllersMap[feature].value * 15 * pi,
+            );
+            return Transform.translate(
+              offset: Offset(dx, 0),
+              child: child,
+            );
+          },
+        ),
         builder: (context, child) {
-          // move on y axis and x axis animation
-          final dx = _swapAnimationControllersMap[feature][1].value *
+          // move on x axis animation to the right side
+          final dx = _swapAnimationControllersMap[feature][0].value *
               screenWidth /
               2 *
               _animationDirectionsMap[feature][0];
-          final dy = _swapAnimationControllersMap[feature][1].value *
-              screenHeight /
-              4.3 *
-              _animationDirectionsMap[feature][1];
           return Transform.translate(
-            offset: Offset(dx, dy),
+            offset: Offset(dx, 0),
             child: child,
           );
-        });
+        },
+      ),
+      builder: (context, child) {
+        // move on y axis and x axis animation
+        final dx = _swapAnimationControllersMap[feature][1].value *
+            screenWidth /
+            2 *
+            _animationDirectionsMap[feature][0];
+        final dy = _swapAnimationControllersMap[feature][1].value *
+            screenHeight /
+            4.3 *
+            _animationDirectionsMap[feature][1];
+        return Transform.translate(
+          offset: Offset(dx, dy),
+          child: child,
+        );
+      },
+    );
   }
 
   Widget _getDraggableFeatureButtonExpanded(
-      Feature feature,
-      Container featureButton,
-      double homeScreenButtonSize,
-      double homeScreenButtonIconSize,
-      String iconPath,
-      Function onPressed) {
+    Feature feature,
+    Container featureButton,
+    double homeScreenButtonSize,
+    double homeScreenButtonIconSize,
+    String iconPath,
+    Function onPressed,
+  ) {
     final Widget draggableFeatureButton = Expanded(
-        child: Opacity(
-            opacity: _opacityMap[feature],
-            child: DragTarget(
-                builder: (context, accepted, rejected) => _getAnimatedBuilder(
-                    feature,
-                    featureButton,
-                    homeScreenButtonSize,
-                    homeScreenButtonIconSize,
-                    iconPath,
-                    onPressed),
-                onWillAccept: (data) => true,
-                onAccept: (data) async =>
-                    _reorderFeatureList(data, feature, swapAnimation))));
+      child: Opacity(
+        opacity: _opacityMap[feature],
+        child: DragTarget(
+          builder: (context, accepted, rejected) => _getAnimatedBuilder(
+            feature,
+            featureButton,
+            homeScreenButtonSize,
+            homeScreenButtonIconSize,
+            iconPath,
+            onPressed,
+          ),
+          onWillAccept: (data) => true,
+          onAccept: (data) async =>
+              _reorderFeatureList(data, feature, swapAnimation),
+        ),
+      ),
+    );
     return draggableFeatureButton;
   }
 
   Widget _getDraggableFeatureButtonFlexible(
-      Feature feature,
-      Container featureButton,
-      double homeScreenButtonSize,
-      double homeScreenButtonIconSize,
-      String iconPath,
-      Function onPressed) {
+    Feature feature,
+    Container featureButton,
+    double homeScreenButtonSize,
+    double homeScreenButtonIconSize,
+    String iconPath,
+    Function onPressed,
+  ) {
     final Widget draggableFeatureButton = Flexible(
-        child: Opacity(
-            opacity: _opacityMap[feature],
-            child: DragTarget(
-                builder: (context, accepted, rejected) => _getAnimatedBuilder(
-                    feature,
-                    featureButton,
-                    homeScreenButtonSize,
-                    homeScreenButtonIconSize,
-                    iconPath,
-                    onPressed),
-                onWillAccept: (data) => true,
-                onAccept: (data) async =>
-                    _reorderFeatureList(data, feature, swapAnimation))));
+      child: Opacity(
+        opacity: _opacityMap[feature],
+        child: DragTarget(
+          builder: (context, accepted, rejected) => _getAnimatedBuilder(
+            feature,
+            featureButton,
+            homeScreenButtonSize,
+            homeScreenButtonIconSize,
+            iconPath,
+            onPressed,
+          ),
+          onWillAccept: (data) => true,
+          onAccept: (data) async =>
+              _reorderFeatureList(data, feature, swapAnimation),
+        ),
+      ),
+    );
     return draggableFeatureButton;
   }
 
@@ -521,89 +585,103 @@ class _RearrangeableFeaturePageviewState
     final HashMap<Feature, Widget> featureButtonMap =
         HashMap<Feature, Widget>();
     featureButtonMap.putIfAbsent(
+      Feature.news_feed,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/news.png',
+        _loc.reorderable_feature_nav_news.toUpperCase(),
+        () async => Navigator.pushNamed(context, RssFeedScreen.routeName),
         Feature.news_feed,
-        () => _buildDraggableFeatureNavButton(
-              'assets/icons/nav_menu/news.png',
-              _loc.reorderable_feature_nav_news.toUpperCase(),
-              () async => Navigator.pushNamed(context, RssFeedScreen.routeName),
-              Feature.news_feed,
-            ));
+      ),
+    );
     featureButtonMap.putIfAbsent(
+      Feature.timetable,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/graduate_cap.png',
+        _loc.reorderable_feature_nav_timetable.toUpperCase(),
+        () async => Navigator.pushNamed(context, TimetableScreen.routeName),
         Feature.timetable,
-        () => _buildDraggableFeatureNavButton(
-              'assets/icons/nav_menu/graduate_cap.png',
-              _loc.reorderable_feature_nav_timetable.toUpperCase(),
-              () async =>
-                  Navigator.pushNamed(context, TimetableScreen.routeName),
-              Feature.timetable,
-            ));
+      ),
+    );
     featureButtonMap.putIfAbsent(
+      Feature.calendar,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/calendar.png',
+        _loc.reorderable_feature_nav_calendar.toUpperCase(),
+        () async => Navigator.pushNamed(
+          context,
+          CalendarOverviewScreen.routeName,
+        ),
         Feature.calendar,
-        () => _buildDraggableFeatureNavButton(
-              'assets/icons/nav_menu/calendar.png',
-              _loc.reorderable_feature_nav_calendar.toUpperCase(),
-              () async => Navigator.pushNamed(
-                  context, CalendarOverviewScreen.routeName),
-              Feature.calendar,
-            ));
+      ),
+    );
     featureButtonMap.putIfAbsent(
+      Feature.roomfinder,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/office_desk.png',
+        _loc.reorderable_feature_nav_search_learning_space.toUpperCase(),
+        () async => Navigator.pushNamed(
+          context,
+          RoomFinderOverviewScreen.routeName,
+        ),
         Feature.roomfinder,
-        () => _buildDraggableFeatureNavButton(
-              'assets/icons/nav_menu/office_desk.png',
-              _loc.reorderable_feature_nav_search_learning_space.toUpperCase(),
-              () async => Navigator.pushNamed(
-                  context, RoomFinderOverviewScreen.routeName),
-              Feature.roomfinder,
-            ));
+      ),
+    );
     featureButtonMap.putIfAbsent(
+      Feature.canteen,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/mensa.png',
+        _loc.reorderable_feature_nav_canteen_plan.toUpperCase(),
+        () async =>
+            Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
         Feature.canteen,
-        () => _buildDraggableFeatureNavButton(
-              'assets/icons/nav_menu/mensa.png',
-              _loc.reorderable_feature_nav_canteen_plan.toUpperCase(),
-              () async =>
-                  Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
-              Feature.canteen,
-            ));
+      ),
+    );
     featureButtonMap.putIfAbsent(
+      Feature.job_market,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/work_briefcase.png',
+        _loc.reorderable_feature_nav_job_market.toUpperCase(),
+        () async => Navigator.pushNamed(context, JobMarketScreen.routeName),
         Feature.job_market,
-        () => _buildDraggableFeatureNavButton(
-              'assets/icons/nav_menu/work_briefcase.png',
-              _loc.reorderable_feature_nav_job_market.toUpperCase(),
-              () async =>
-                  Navigator.pushNamed(context, JobMarketScreen.routeName),
-              Feature.job_market,
-            ));
+      ),
+    );
     featureButtonMap.putIfAbsent(
+      Feature.busplans,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/bus.png',
+        _loc.reorderable_feature_nav_bus_schedule.toUpperCase(),
+        () async => Navigator.pushNamed(
+          context,
+          BusConnectionOverviewScreen.routeName,
+        ),
         Feature.busplans,
-        () => _buildDraggableFeatureNavButton(
-            'assets/icons/nav_menu/bus.png',
-            _loc.reorderable_feature_nav_bus_schedule.toUpperCase(),
-            () async => Navigator.pushNamed(
-                context, BusConnectionOverviewScreen.routeName),
-            Feature.busplans));
+      ),
+    );
     featureButtonMap.putIfAbsent(
+      Feature.useful_links,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/link.png',
+        _loc.reorderable_feature_nav_useful_links.toUpperCase(),
+        () async => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
         Feature.useful_links,
-        () => _buildDraggableFeatureNavButton(
-            'assets/icons/nav_menu/link.png',
-            _loc.reorderable_feature_nav_useful_links.toUpperCase(),
-            () async =>
-                Navigator.pushNamed(context, UsefulLinksScreen.routeName),
-            Feature.useful_links));
+      ),
+    );
     featureButtonMap.putIfAbsent(
+      Feature.ur_walking,
+      () => _buildDraggableFeatureNavButton(
+        'assets/icons/nav_menu/walking.png',
+        _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
+        () async => Navigator.pushNamed(
+          context,
+          WebviewScreen.routeName,
+          arguments: WebViewScreenArguments(
+            title: _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
+            url: APIConfig.urWalkingUrl,
+          ),
+        ),
         Feature.ur_walking,
-        () => _buildDraggableFeatureNavButton(
-            'assets/icons/nav_menu/walking.png',
-            _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
-            () async => Navigator.pushNamed(
-                  context,
-                  WebviewScreen.routeName,
-                  arguments: WebViewScreenArguments(
-                    title: _loc.reorderable_feature_nav_campus_navigation
-                        .toUpperCase(),
-                    url: APIConfig.urWalkingUrl,
-                  ),
-                ),
-            Feature.ur_walking));
+      ),
+    );
     return featureButtonMap;
   }
 
@@ -612,20 +690,28 @@ class _RearrangeableFeaturePageviewState
     for (final Feature feature in Feature.values) {
       // map animations to features
       _shakeAnimationControllersMap.putIfAbsent(
-          feature,
-          () => AnimationController(
-              vsync: this, duration: const Duration(seconds: 2)));
+        feature,
+        () => AnimationController(
+          vsync: this,
+          duration: const Duration(seconds: 2),
+        ),
+      );
 
       _swapAnimationControllersMap.putIfAbsent(
-          feature,
-          () => [
-                // x-axis
-                AnimationController(
-                    vsync: this, duration: const Duration(milliseconds: 150)),
-                // y-axis
-                AnimationController(
-                    vsync: this, duration: const Duration(milliseconds: 150))
-              ]);
+        feature,
+        () => [
+          // x-axis
+          AnimationController(
+            vsync: this,
+            duration: const Duration(milliseconds: 150),
+          ),
+          // y-axis
+          AnimationController(
+            vsync: this,
+            duration: const Duration(milliseconds: 150),
+          )
+        ],
+      );
       // set moving direction of each features x and y axis
       _animationDirectionsMap.putIfAbsent(feature, () => [1, 1]);
 
@@ -664,9 +750,12 @@ class _RearrangeableFeaturePageviewState
           features.add(navButtonList.elementAt(i + 1 + j));
         }
       }
-      rows.add(Row(
+      rows.add(
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: features));
+          children: features,
+        ),
+      );
     }
     return rows;
   }
@@ -717,19 +806,25 @@ class _RearrangeableFeaturePageviewState
           navButtonList.length - i * featuresPerPage;
       final int indexOfLastRowOfPage =
           _getIndexOfLastRowOfPage(i, remainingFeatureAmount);
-      rowsToAdd.addAll(featureRows.getRange(
-          i * featureRowsPerPage, indexOfLastRowOfPage + 1));
-      columns.add(Column(
-        children: <Widget>[
-          const Padding(padding: EdgeInsets.only(top: 10)),
-          Flexible(
-            fit: FlexFit.tight,
-            child: Column(
-              children: rowsToAdd,
+      rowsToAdd.addAll(
+        featureRows.getRange(
+          i * featureRowsPerPage,
+          indexOfLastRowOfPage + 1,
+        ),
+      );
+      columns.add(
+        Column(
+          children: <Widget>[
+            const Padding(padding: EdgeInsets.only(top: 10)),
+            Flexible(
+              fit: FlexFit.tight,
+              child: Column(
+                children: rowsToAdd,
+              ),
             ),
-          ),
-        ],
-      ));
+          ],
+        ),
+      );
     }
     return columns;
   }
@@ -760,21 +855,23 @@ class _RearrangeableFeaturePageviewState
       length: 2,
       indicatorSpace: 10,
       padding: EdgeInsets.fromLTRB(
-          10,
-          10,
-          10,
-          ((MediaQuery.of(context).size.height -
-                      MediaQuery.of(context).padding.top) /
-                  50) *
-              1.1),
+        10,
+        10,
+        10,
+        ((MediaQuery.of(context).size.height -
+                    MediaQuery.of(context).padding.top) /
+                50) *
+            1.1,
+      ),
       indicatorColor: Colors.grey,
       indicatorSelectorColor: Colors.black,
       shape: IndicatorShape.circle(),
       child: PageView(
-          allowImplicitScrolling: true,
-          physics: const CustomPageViewScrollPhysics(),
-          controller: controller,
-          children: columns),
+        allowImplicitScrolling: true,
+        physics: const CustomPageViewScrollPhysics(),
+        controller: controller,
+        children: columns,
+      ),
     );
   }
 }

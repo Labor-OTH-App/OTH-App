@@ -14,11 +14,11 @@ class Calendar extends StatefulWidget {
   final ScrollToOffsetCallback scrollToOffset;
   final Function(DateTime) selectedDateCallback;
 
-  const Calendar(
-      {Key key,
-      @required this.scrollToOffset,
-      @required this.selectedDateCallback})
-      : super(key: key);
+  const Calendar({
+    Key key,
+    @required this.scrollToOffset,
+    @required this.selectedDateCallback,
+  }) : super(key: key);
 
   @override
   State<Calendar> createState() => _CalendarState();
@@ -111,14 +111,16 @@ class _CalendarState extends State<Calendar> {
                       : _selectedDate.year,
                   _selectedDate.month == 1 ? 12 : _selectedDate.month - 1,
                   1,
-                  12)
+                  12,
+                )
               : DateTime(
                   _selectedDate.month == 12
                       ? _selectedDate.year + 1
                       : _selectedDate.year,
                   _selectedDate.month == 12 ? 1 : _selectedDate.month + 1,
                   1,
-                  12);
+                  12,
+                );
 
           _calendarController.setSelectedDay(newDate);
           widget.selectedDateCallback(newDate);
@@ -130,10 +132,11 @@ class _CalendarState extends State<Calendar> {
           child: Text(
             '${getLocalizedMonthName(context, _selectedDate.month)} ${_selectedDate.year}',
             style: const TextStyle(
-                color: Colors.white,
-                letterSpacing: 1.5,
-                fontSize: 16,
-                fontWeight: FontWeight.normal),
+              color: Colors.white,
+              letterSpacing: 1.5,
+              fontSize: 16,
+              fontWeight: FontWeight.normal,
+            ),
           ),
           onPressed: () {
             setState(() {
@@ -149,8 +152,9 @@ class _CalendarState extends State<Calendar> {
         child: Container(
           height: 48,
           decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor,
-              borderRadius: const BorderRadius.all(Radius.circular(8))),
+            color: Theme.of(context).primaryColor,
+            borderRadius: const BorderRadius.all(Radius.circular(8)),
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
@@ -169,7 +173,10 @@ class _CalendarState extends State<Calendar> {
       );
 
   void _handleHorizontalSwipeInCalendar(
-      DateTime first, DateTime last, CalendarFormat format) {
+    DateTime first,
+    DateTime last,
+    CalendarFormat format,
+  ) {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
     widget.selectedDateCallback(_selectedDate);
     // update selected day of calendar to the first of the month
@@ -181,36 +188,47 @@ class _CalendarState extends State<Calendar> {
   }
 
   Widget _buildCalendarWeekdayText(
-          BuildContext context, String day, Color color) =>
+    BuildContext context,
+    String day,
+    Color color,
+  ) =>
       Center(
-          child: Text(
-        day,
-        style: TextStyle(color: color, fontWeight: FontWeight.w500),
-      ));
+        child: Text(
+          day,
+          style: TextStyle(color: color, fontWeight: FontWeight.w500),
+        ),
+      );
 
   Widget _buildCalendarDayCircle(int day, Color color, bool border) => Padding(
-      padding: EdgeInsets.all(border ? 3.5 : 4.0),
-      child: Stack(children: <Widget>[
-        DecoratedBox(
-          decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(30),
-              border: border
-                  ? Border.all(color: _calendarTodaySelectedDayColor, width: 2)
-                  : const Border()),
-          child: Align(
-              child: Text(
-            day.toString(),
-            semanticsLabel: '${_loc.calendar_day} $day',
-            style: TextStyle(
-                fontSize: 14,
-                color: color == _calendarTodaySelectedDayColor
-                    ? Colors.white
-                    : Colors.black),
-          )),
+        padding: EdgeInsets.all(border ? 3.5 : 4.0),
+        child: Stack(
+          children: <Widget>[
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(30),
+                border: border
+                    ? Border.all(
+                        color: _calendarTodaySelectedDayColor, width: 2)
+                    : const Border(),
+              ),
+              child: Align(
+                child: Text(
+                  day.toString(),
+                  semanticsLabel: '${_loc.calendar_day} $day',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: color == _calendarTodaySelectedDayColor
+                        ? Colors.white
+                        : Colors.black,
+                  ),
+                ),
+              ),
+            ),
+            _buildNotificationIcon(day, color, border)
+          ],
         ),
-        _buildNotificationIcon(day, color, border)
-      ]));
+      );
 
   void _onDaySelected(DateTime date) {
     setState(() {
@@ -250,13 +268,22 @@ class _CalendarState extends State<Calendar> {
                     _buildCalendarDayCircle(date.day, _calendarDayColor, false),
                 selectedDayBuilder: (context, date, _) =>
                     _buildCalendarDayCircle(
-                        date.day, _calendarTodaySelectedDayColor, true),
+                  date.day,
+                  _calendarTodaySelectedDayColor,
+                  true,
+                ),
                 todayDayBuilder: (context, date, _) =>
                     _buildCalendarDayCircle(date.day, _calendarDayColor, true),
                 dowWeekendBuilder: (context, day) => _buildCalendarWeekdayText(
-                    context, day, _calendarTodaySelectedDayColor),
+                  context,
+                  day,
+                  _calendarTodaySelectedDayColor,
+                ),
                 dowWeekdayBuilder: (context, day) => _buildCalendarWeekdayText(
-                    context, day, Theme.of(context).primaryColor),
+                  context,
+                  day,
+                  Theme.of(context).primaryColor,
+                ),
                 markersBuilder: (context, date, events, holidays) => [],
               ),
             ),
@@ -300,20 +327,22 @@ class _CalendarState extends State<Calendar> {
           check == false) {
         check = true;
         bd = Positioned(
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.all(3),
-              decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  //borderRadius: BorderRadius.circular(10),
-                  color: Colors.deepOrange),
-              constraints: const BoxConstraints(
-                minWidth: 15,
-                minHeight: 15,
-              ),
-              child: const Align(),
-              // textAlign: TextAlign.center,
-            ));
+          right: 0,
+          child: Container(
+            padding: const EdgeInsets.all(3),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              //borderRadius: BorderRadius.circular(10),
+              color: Colors.deepOrange,
+            ),
+            constraints: const BoxConstraints(
+              minWidth: 15,
+              minHeight: 15,
+            ),
+            child: const Align(),
+            // textAlign: TextAlign.center,
+          ),
+        );
       }
     }
 

@@ -18,9 +18,12 @@ class FoodList extends StatefulWidget {
   final Function(int) onPageChanged;
   final PageController pageController;
 
-  const FoodList(
-      {Key key, this.selectableDates, this.onPageChanged, this.pageController})
-      : super(key: key);
+  const FoodList({
+    Key key,
+    this.selectableDates,
+    this.onPageChanged,
+    this.pageController,
+  }) : super(key: key);
 
   @override
   State<FoodList> createState() => _FoodListState();
@@ -65,11 +68,11 @@ class _FoodListState extends State<FoodList> {
   Widget _buildLoadedContent(List<Food> food) {
     if (food.isNotEmpty) {
       return Container(
-          margin: const EdgeInsets.only(left: 10, right: 10),
-          child: ListView(
-            children:
-                _buildFoodListWidgets(groupBy(food, (val) => val.category)),
-          ));
+        margin: const EdgeInsets.only(left: 10, right: 10),
+        child: ListView(
+          children: _buildFoodListWidgets(groupBy(food, (val) => val.category)),
+        ),
+      );
     } else {
       return Center(child: Text(_loc.canteen_food_list_empty));
     }
@@ -106,41 +109,50 @@ class _FoodListState extends State<FoodList> {
   //7+8 einmal für jedes Gericht
 
   List<Widget> _buildFoodGroup(
-      String group, Map<dynamic, List<Food>> foodList) {
+    String group,
+    Map<dynamic, List<Food>> foodList,
+  ) {
     final widgetList = <Widget>[];
-    widgetList.add(Stack(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
-          child: Container(
-            height: 34,
-            color: Colors.white,
+    widgetList.add(
+      Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
+            child: Container(
+              height: 34,
+              color: Colors.white,
+            ),
           ),
-        ),
-        Card(
-          elevation: 4,
-          child: Row(
-            children: [
-              Expanded(
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: Color(0xffe3e3e3),
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
-                  child: Text(group,
+          Card(
+            elevation: 4,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Color(0xffe3e3e3),
+                    ),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
+                    child: Text(
+                      group,
                       style: TextStyle(
-                          color: Theme.of(context).primaryColor,
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal)),
+                        color: Theme.of(context).primaryColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ],
-    ));
-    widgetList.addAll(foodList[group].map((food) => InkWell(
+        ],
+      ),
+    );
+    widgetList.addAll(
+      foodList[group].map(
+        (food) => InkWell(
           // this enables us to focus the item and make the food list navigable via keyboard/dpad
           onTap: () {},
           child: Card(
@@ -150,35 +162,46 @@ class _FoodListState extends State<FoodList> {
               decoration: const BoxDecoration(color: Colors.white),
               child: ListTile(
                 dense: true,
-                title: Text(food.name,
-                    style: TextStyle(
-                        color: Theme.of(context).primaryColor,
-                        fontSize: 16,
-                        fontWeight: FontWeight.normal)),
-                subtitle: Text(formatIngredients(context, food.ingredients),
-                    style: const TextStyle(
-                        color: Colors.grey,
-                        fontSize: 14,
-                        fontWeight: FontWeight.normal)),
+                title: Text(
+                  food.name,
+                  style: TextStyle(
+                    color: Theme.of(context).primaryColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+                subtitle: Text(
+                  formatIngredients(context, food.ingredients),
+                  style: const TextStyle(
+                    color: Colors.grey,
+                    fontSize: 14,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
                 trailing: _buildTrailingIcon(food),
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
                 leading: GestureDetector(
                   onTap: () async => _showImage(
-                      context, _giveImage(food)), //_giveImage(food)),
+                    context,
+                    _giveImage(food),
+                  ), //_giveImage(food)),
                   child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        minWidth: 72,
-                        minHeight: 44,
-                        maxWidth: 92,
-                        maxHeight: 92,
-                      ),
-                      child: _giveImage(food)),
+                    constraints: const BoxConstraints(
+                      minWidth: 72,
+                      minHeight: 44,
+                      maxWidth: 92,
+                      maxHeight: 92,
+                    ),
+                    child: _giveImage(food),
+                  ),
                 ),
               ),
             ),
           ),
-        )));
+        ),
+      ),
+    );
     //_showImage();
     return widgetList;
   }
@@ -189,7 +212,9 @@ class _FoodListState extends State<FoodList> {
           ? Image(image: AssetImage(foodBackupPictures[food.name]))
           : const Image(
               image: AssetImage(
-                  'assets/icons/mensa_extra/No_image_available.png'));
+                'assets/icons/mensa_extra/No_image_available.png',
+              ),
+            );
 
   Future<void> _showImage(BuildContext context, Image img) async =>
       (img != null)
@@ -197,12 +222,14 @@ class _FoodListState extends State<FoodList> {
               context: context,
               pageBuilder: (dialogContex, animation, secondaryAnimation) =>
                   GestureDetector(
-                      onTap: Navigator.of(context).pop,
-                      child: PhotoView(
-                        imageProvider: img.image,
-                        minScale: PhotoViewComputedScale.contained,
-                        maxScale: 5.0,
-                      )))
+                onTap: Navigator.of(context).pop,
+                child: PhotoView(
+                  imageProvider: img.image,
+                  minScale: PhotoViewComputedScale.contained,
+                  maxScale: 5.0,
+                ),
+              ),
+            )
           : () => {};
 
   Widget _buildTrailingIcon(Food food) => Column(
@@ -228,10 +255,12 @@ class _FoodListState extends State<FoodList> {
         ingredients.where((ingredient) => !isAllergen(context, ingredient));
 
     return filteredIngredients
-        .map((ingredient) => IconTheme(
-              data: IconThemeData(color: Theme.of(context).primaryColor),
-              child: ImageIcon(AssetImage(getIconPathFor(ingredient))),
-            ))
+        .map(
+          (ingredient) => IconTheme(
+            data: IconThemeData(color: Theme.of(context).primaryColor),
+            child: ImageIcon(AssetImage(getIconPathFor(ingredient))),
+          ),
+        )
         .toList();
   }
 }
