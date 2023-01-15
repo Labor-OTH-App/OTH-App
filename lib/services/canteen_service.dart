@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
@@ -28,7 +30,7 @@ class CanteenService {
           '_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_';
       final semiStructuredData = await _baseService.postUrlEncoded(
           APIConfig.openMensaMealPlansApi, postData);
-      sortFoodInfo(semiStructuredData, foodItems);
+      unawaited(sortFoodInfo(semiStructuredData, foodItems));
 
       return foodItems;
     } on DioError catch (error, stacktrace) {

@@ -77,7 +77,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       _favoriteCandidates.add(candidate);
     }
 
-    _electionFavoriteStore.update(_favoriteCandidates);
+    unawaited(_electionFavoriteStore.update(_favoriteCandidates));
   }
 
   void _deleteFavouritesList() {
@@ -91,7 +91,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     }
 
     _favoriteCandidates = [];
-    _electionFavoriteStore.deleteAll();
+    unawaited(_electionFavoriteStore.deleteAll());
   }
 
   List<Candidate> _markFavoriteCandidates(

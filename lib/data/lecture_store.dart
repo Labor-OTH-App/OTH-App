@@ -17,13 +17,13 @@ class LectureStore {
   factory LectureStore() => _singleton;
   static final _singleton = LectureStore._();
 
-  Future insert(List<Lecture> lectures) async {
+  Future<void> insert(List<Lecture> lectures) async {
     for (final Lecture lecture in lectures) {
       await _lectureStore.add(await _db, lecture.toMap());
     }
   }
 
-  Future update(List<Lecture> lectures) async {
+  Future<void> update(List<Lecture> lectures) async {
     final Database db = await _db;
     await db.transaction((txn) async {
       await _lectureStore.delete(txn);
@@ -34,12 +34,12 @@ class LectureStore {
     });
   }
 
-  Future delete(Lecture lecture) async {
+  Future<void> delete(Lecture lecture) async {
     final finder = Finder(filter: Filter.matches('name', lecture.name));
     await _lectureStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _lectureStore.delete(await _db);
   }
 

@@ -12,17 +12,16 @@ class FeedItemWidget extends StatelessWidget {
 
   double get _feedTitleHeight => 62;
 
-  void _openFeedItem(BuildContext context) {
-    Navigator.pushNamed(context, WebviewScreen.routeName,
-        arguments:
-            WebViewScreenArguments(title: feedItem.title, url: feedItem.link));
-  }
+  Future<void> _openFeedItem(BuildContext context) async => Navigator.pushNamed(
+      context, WebviewScreen.routeName,
+      arguments:
+          WebViewScreenArguments(title: feedItem.title, url: feedItem.link));
 
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: InkWell(
-          onTap: () => _openFeedItem(context),
+          onTap: () async => _openFeedItem(context),
           child: Stack(
             children: <Widget>[
               // Card with description/content and date
@@ -36,11 +35,7 @@ class FeedItemWidget extends StatelessWidget {
                         child: HtmlWidget(
                           feedItem.description + feedItem.content,
                           hyperlinkColor: Colors.black,
-                          onTapUrl: (link) async {
-                            {
-                              _openFeedItem(context);
-                            }
-                          },
+                          onTapUrl: (link) async => _openFeedItem(context),
                         ),
                       ),
                       Align(

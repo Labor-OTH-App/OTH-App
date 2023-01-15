@@ -17,13 +17,13 @@ class TimetableStore {
   factory TimetableStore() => _singleton;
   static final _singleton = TimetableStore._();
 
-  Future insert(List<Subject> subjects) async {
+  Future<void> insert(List<Subject> subjects) async {
     for (final Subject subject in subjects) {
       await _timetableStore.add(await _db, subject.toMap());
     }
   }
 
-  Future update(Subject subject) async {
+  Future<void> update(Subject subject) async {
     final List<Subject> storedSubjects = await getAll();
     if (storedSubjects.any((element) => element.id == subject.id)) {
       final int index =
@@ -42,12 +42,12 @@ class TimetableStore {
     });
   }
 
-  Future delete(Subject subject) async {
+  Future<void> delete(Subject subject) async {
     final finder = Finder(filter: Filter.matches('id', subject.id));
     await _timetableStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _timetableStore.delete(await _db);
   }
 

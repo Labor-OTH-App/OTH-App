@@ -25,6 +25,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
     _loc = AppLocalizations.of(context);
 
     return FutureBuilder<Canteen>(
+      // ignore: discarded_futures
       future: _canteenRepository.getStoredCanteen(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
@@ -42,7 +43,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
   }
 
   Widget buildLoadedContent(List<Canteen> canteens) => InkWell(
-        onTap: () => showDialog(
+        onTap: () async => showDialog(
           context: context,
           builder: (ctx) => createCanteenSelectionDialog(canteens),
         ),
@@ -57,16 +58,14 @@ class _CanteenSelectionState extends State<CanteenSelection> {
             child: Row(
               children: <Widget>[
                 IconButton(
-                  icon: const Icon(Icons.filter_list),
-                  color: Colors.transparent,
-                  tooltip: _loc.canteen_selection_choose_canteen,
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (ctx) => createCanteenSelectionDialog(canteens),
-                    );
-                  },
-                ),
+                    icon: const Icon(Icons.filter_list),
+                    color: Colors.transparent,
+                    tooltip: _loc.canteen_selection_choose_canteen,
+                    onPressed: () async => showDialog(
+                          context: context,
+                          builder: (ctx) =>
+                              createCanteenSelectionDialog(canteens),
+                        )),
                 Expanded(
                   child: Text(
                     _selectedCanteen == null ? '' : _selectedCanteen.name,
@@ -83,12 +82,10 @@ class _CanteenSelectionState extends State<CanteenSelection> {
                   icon: const Icon(Icons.filter_list),
                   color: Colors.white,
                   tooltip: _loc.canteen_selection_choose_canteen,
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (ctx) => createCanteenSelectionDialog(canteens),
-                    );
-                  },
+                  onPressed: () async => showDialog(
+                    context: context,
+                    builder: (ctx) => createCanteenSelectionDialog(canteens),
+                  ),
                 )
               ],
             ),
@@ -118,11 +115,11 @@ class _CanteenSelectionState extends State<CanteenSelection> {
         ),
         actions: <Widget>[
           TextButton(
+            onPressed: Navigator.of(context).pop,
             child: Text(
               _loc.canteen_selection_okay,
               style: const TextStyle(color: Colors.black),
             ),
-            onPressed: () => Navigator.of(context).pop(),
           ),
         ],
       );

@@ -21,10 +21,7 @@ class OthDeleteDialog extends StatelessWidget {
       content: Text(contentText),
       actions: [
         TextButton(
-          onPressed: onCancel ??
-              () {
-                Navigator.of(context).pop();
-              },
+          onPressed: onCancel ?? Navigator.of(context).pop,
           child: Text(
             loc.dialog_oth_delete_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),

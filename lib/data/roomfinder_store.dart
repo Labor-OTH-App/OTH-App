@@ -17,13 +17,13 @@ class RoomFinderStore {
   factory RoomFinderStore() => _singleton;
   static final _singleton = RoomFinderStore._();
 
-  Future insert(List<Building> freeRoomsItems) async {
+  Future<void> insert(List<Building> freeRoomsItems) async {
     for (final Building freeRoom in freeRoomsItems) {
       await _roomFinderStore.add(await _db, freeRoom.toMap());
     }
   }
 
-  Future update(List<Building> freeRoomsItems) async {
+  Future<void> update(List<Building> freeRoomsItems) async {
     final Database db = await _db;
     await db.transaction((txn) async {
       await _roomFinderStore.delete(txn);
@@ -34,12 +34,12 @@ class RoomFinderStore {
     });
   }
 
-  Future delete(Building freeRooms) async {
+  Future<void> delete(Building freeRooms) async {
     final finder = Finder(filter: Filter.matches('Letter', freeRooms.letter));
     await _roomFinderStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _roomFinderStore.delete(await _db);
   }
 

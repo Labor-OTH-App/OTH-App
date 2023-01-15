@@ -55,11 +55,11 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   @override
   void initState() {
     _refreshCompleter = Completer<void>();
-    _saveLastVisitedDate();
+    unawaited(_saveLastVisitedDate());
     super.initState();
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(
       jobTitle: _selectedFilter.jobTitle ?? '',
       type: _selectedFilter.jobTypes == null
@@ -85,9 +85,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return Scaffold(
       appBar: _appBarView(),
       body: GestureDetector(
-        onTap: () {
-          FocusScope.of(context).requestFocus(FocusNode());
-        },
+        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
         child: SingleChildScrollView(
           child: SizedBox(
             // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
@@ -149,7 +147,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.bookmark),
-            onPressed: () => Navigator.pushNamed(
+            onPressed: () async => Navigator.pushNamed(
                 context, JobMarketFavoritesScreen.routeName),
           )
         ],
@@ -228,6 +226,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   static Future<void> _saveLastVisitedDate() async {
     final int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited_job_market', timestamp);
+    unawaited(prefs.setInt('last_visited_job_market', timestamp));
   }
 }

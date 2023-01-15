@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -283,7 +285,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     FocusScope.of(context).requestFocus(FocusNode());
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
-      final result = await showDialog(
+      final result = await showDialog<int>(
           context: context,
           builder: (ctx) => DaySelectionDialog(
                 selectedWeekday: selectedWeekday,
@@ -296,23 +298,21 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     });
   }
 
-  void _openDateSelection() {
-    DatePicker.showDatePicker(context,
-        currentTime: DateTime.now(),
-        minTime: DateTime.now(), onConfirm: (date) {
-      _occurrence.startTime = date;
-      _occurrence.endTime = date;
-      _dayController.text =
-          DateFormat.MMMEd('de_DE').format(_occurrence.startTime);
-    }, showTitleActions: true, locale: LocaleType.de);
-  }
+  Future<void> _openDateSelection() async => DatePicker.showDatePicker(context,
+          currentTime: DateTime.now(),
+          minTime: DateTime.now(), onConfirm: (date) {
+        _occurrence.startTime = date;
+        _occurrence.endTime = date;
+        _dayController.text =
+            DateFormat.MMMEd('de_DE').format(_occurrence.startTime);
+      }, showTitleActions: true, locale: LocaleType.de);
 
   Future<void> _openTimeSelectionDialog(
       String selectedTime, bool startTime) async {
     FocusScope.of(context).requestFocus(FocusNode());
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
-      final result = await showDialog(
+      final result = await showDialog<DateTime>(
           context: context,
           builder: (ctx) => TimeSelectionDialog(
                 selectedTime: selectedTime,
@@ -345,7 +345,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     FocusScope.of(context).requestFocus(FocusNode());
 
     await Future.delayed(const Duration(milliseconds: 80), () async {
-      final result = await showDialog(
+      final result = await showDialog<int>(
         context: context,
         builder: (ctx) => RepetitionSelectionDialog(
           selectedRepetition: selectedRepetition,
@@ -511,15 +511,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       );
 
   Widget _getDayField() => InkWell(
-        onTap: () {
-          if (_repetitionController.value.text == Repetition.weekly.name) {
-            _openDaySelectionDialog(
-              getIndexByLocalizedString(context, _dayController.text),
-            );
-          } else {
-            _openDateSelection();
-          }
-        },
+        onTap: () async =>
+            (_repetitionController.value.text == Repetition.weekly.name)
+                ? _openDaySelectionDialog(
+                    getIndexByLocalizedString(context, _dayController.text))
+                : _openDateSelection(),
         child: IgnorePointer(
           child: Container(
             width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
@@ -631,9 +627,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           },
           controller: _roomController,
         ),
-        onSaved: _occurrenceDeleted
-            ? null
-            : (room) => _occurrence.room = room,
+        onSaved: _occurrenceDeleted ? null : (room) => _occurrence.room = room,
       );
 
   Widget _getNoItemsFoundWidget(BuildContext context) => Padding(
@@ -653,13 +647,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
         initialValue: _newOccurrence() ? null : _occurrence.room,
         onChanged: widget.onChanged,
-        onSaved: _occurrenceDeleted
-            ? null
-            : (room) => _occurrence.room = room,
+        onSaved: _occurrenceDeleted ? null : (room) => _occurrence.room = room,
       );
 
   Widget _getRepetitionField() => InkWell(
-        onTap: () => _openRepetitionSelectionDialog(
+        onTap: () async => _openRepetitionSelectionDialog(
           getIndexByLocalizedRepetition(
             context,
             _repetitionController.text,
@@ -690,7 +682,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     final bool startTime =
         hintText == _loc.timetable_occurrence_form_time_text_field;
     return InkWell(
-      onTap: () => _openTimeSelectionDialog(
+      onTap: () async => _openTimeSelectionDialog(
           startTime
               ? (_startTimeController.text == ''
                   ? '08:15'

@@ -10,24 +10,25 @@ class SettingsScreen extends StatelessWidget {
   const SettingsScreen({Key key}) : super(key: key);
 
   Widget _buildSettingsEntry(String title, Color textColor,
-      Color backgroundColor, Function onPressed) => Semantics(
-      label: title,
-      child: Card(
-        elevation: 4,
-        child: MaterialButton(
-          minWidth: double.infinity,
-          height: 48,
-          onPressed: onPressed,
-          color: backgroundColor,
-          textColor: textColor,
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20),
+          Color backgroundColor, Function onPressed) =>
+      Semantics(
+        label: title,
+        child: Card(
+          elevation: 4,
+          child: MaterialButton(
+            minWidth: double.infinity,
+            height: 48,
+            onPressed: onPressed,
+            color: backgroundColor,
+            textColor: textColor,
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20),
+            ),
           ),
         ),
-      ),
-    );
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +51,7 @@ class SettingsScreen extends StatelessWidget {
                     loc.settings_faculty_selection,
                     textColor,
                     boxColor,
-                    () => showDialog(
+                    () async => showDialog(
                         context: context,
                         builder: (context) => const FacultySelectionDialog())),
                 const SizedBox(
@@ -60,7 +61,7 @@ class SettingsScreen extends StatelessWidget {
                     loc.settings_notifications,
                     textColor,
                     boxColor,
-                    () => Navigator.of(context)
+                    () async => Navigator.of(context)
                         .pushNamed(NotificationsScreen.routeName)),
                 const SizedBox(
                   height: 10,
@@ -69,7 +70,7 @@ class SettingsScreen extends StatelessWidget {
                     loc.settings_language_settings,
                     textColor,
                     boxColor,
-                    () => Navigator.of(context)
+                    () async => Navigator.of(context)
                         .pushNamed(LanguagesScreen.routeName)),
               ],
             ),

@@ -2,6 +2,8 @@
 
 library data_helper;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
@@ -54,7 +56,7 @@ Future<void> initBlocs(BuildContext context) async {
   _initElection(context);
   _initFeatureButtonOrderBloc(context);
   _initPushNotificationBloc(context);
-  loadSelectedFacultyDetails(context);
+  unawaited(loadSelectedFacultyDetails(context));
 }
 
 void _initData(BuildContext context) {

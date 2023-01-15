@@ -17,13 +17,13 @@ class NewsFeedStore {
   factory NewsFeedStore() => _singleton;
   static final _singleton = NewsFeedStore._();
 
-  Future insert(List<FeedItem> feedItems) async {
+  Future<void> insert(List<FeedItem> feedItems) async {
     for (final FeedItem feedItem in feedItems) {
       await _feedStore.add(await _db, feedItem.toMap());
     }
   }
 
-  Future update(List<FeedItem> feedItems) async {
+  Future<void> update(List<FeedItem> feedItems) async {
     final Database db = await _db;
     await db.transaction((txn) async {
       await _feedStore.delete(txn);
@@ -34,12 +34,12 @@ class NewsFeedStore {
     });
   }
 
-  Future delete(FeedItem feedItem) async {
+  Future<void> delete(FeedItem feedItem) async {
     final finder = Finder(filter: Filter.matches('link', feedItem.link));
     await _feedStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _feedStore.delete(await _db);
   }
 

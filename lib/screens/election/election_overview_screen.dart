@@ -80,7 +80,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             top: paddingTop, left: 14, right: 14, bottom: paddingBottom),
         child: InkWell(
             // Set the onTap property to the optional forwarding function
-            onTap: onPressed ?? () => {},
+            onTap: onPressed ?? () {},
             child: IgnorePointer(
                 child: Container(
               height: height,
@@ -133,7 +133,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     }
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<ElectionBloc>(context).add(UpdateElection());
     return _refreshCompleter.future;
   }
@@ -192,7 +192,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                   // Finally, the buttons forwarding to the detailed election pages are added
                   _buildForwardingButton(
                       _loc.election_how_can_you_choose,
-                      () => Navigator.pushNamed(
+                      () async => Navigator.pushNamed(
                             context,
                             WebviewScreen.routeName,
                             arguments: WebViewScreenArguments(
@@ -203,11 +203,11 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                           )),
                   _buildForwardingButton(
                       _loc.election_what_can_you_choose,
-                      () => Navigator.pushNamed(
+                      () async => Navigator.pushNamed(
                           context, ElectionInformationScreen.routeName)),
                   _buildForwardingButton(
                     _loc.election_student_commitment,
-                    () => Navigator.pushNamed(
+                    () async => Navigator.pushNamed(
                       context,
                       PdfFromUrlScreen.routeName,
                       arguments: PdfScreenArguments(
@@ -378,7 +378,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Returns the overarching election overview widget
   Widget _electionOverviewGeneralInfoWidget() {
-    Future<Object> openCandidateOverviewScreen() =>
+    Future<Object> openCandidateOverviewScreen() async =>
         Navigator.of(context).pushNamed(CandidateOverviewScreen.routeName);
     return Stack(
       children: <Widget>[

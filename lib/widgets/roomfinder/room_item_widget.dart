@@ -118,7 +118,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                 child: InkWell(
-                  //onTap: () => _openFeedItem(context),
                   child: Column(
                     children: <Widget>[
                       Row(
@@ -135,7 +134,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           ),
                           if (widget.planUrl != null)
                             GestureDetector(
-                                onTap: () => Navigator.pushNamed(
+                                onTap: () async => Navigator.pushNamed(
                                       context,
                                       PdfFromUrlScreen.routeName,
                                       arguments: PdfScreenArguments(

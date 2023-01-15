@@ -32,26 +32,25 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     super.initState();
   }
 
-  void _editDate() {
-    DatePicker.showDatePicker(context, currentTime: _newStartDate,
-        onConfirm: (date) {
-      _newStartDate = DateTime(date.year, date.month, date.day,
-          _newStartDate.hour, _newStartDate.minute);
-      _newEndDate = DateTime(date.year, date.month, date.day, _newEndDate.hour,
-          _newEndDate.minute);
-      if (_newStartDate.year == widget.oldStartDate.year &&
-          _newStartDate.month == widget.oldStartDate.month &&
-          _newStartDate.day == widget.oldStartDate.day) {
-        setState(() {
-          _dateChanged = false;
-        });
-      } else if (!_dateChanged) {
-        setState(() {
-          _dateChanged = true;
-        });
-      }
-    }, showTitleActions: true, locale: LocaleType.de);
-  }
+  Future<void> _editDate() async =>
+      DatePicker.showDatePicker(context, currentTime: _newStartDate,
+          onConfirm: (date) {
+        _newStartDate = DateTime(date.year, date.month, date.day,
+            _newStartDate.hour, _newStartDate.minute);
+        _newEndDate = DateTime(date.year, date.month, date.day,
+            _newEndDate.hour, _newEndDate.minute);
+        if (_newStartDate.year == widget.oldStartDate.year &&
+            _newStartDate.month == widget.oldStartDate.month &&
+            _newStartDate.day == widget.oldStartDate.day) {
+          setState(() {
+            _dateChanged = false;
+          });
+        } else if (!_dateChanged) {
+          setState(() {
+            _dateChanged = true;
+          });
+        }
+      }, showTitleActions: true, locale: LocaleType.de);
 
   Future<void> _editStartTime() async {
     final result = await showDialog<DateTime>(
@@ -163,26 +162,23 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
       ),
       actions: [
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.timetable_dialogs_edit_occurrence_date_dialog_cancel,
             style: TextStyle(
               color: Theme.of(context).primaryColor,
             ),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
+          onPressed: () =>
+              Navigator.of(context).pop([_newStartDate, _newEndDate]),
           child: Text(
             _loc.timetable_dialogs_edit_occurrence_date_dialog_okay,
             style: TextStyle(
               color: Theme.of(context).primaryColor,
             ),
           ),
-          onPressed: () {
-            Navigator.of(context).pop([_newStartDate, _newEndDate]);
-          },
         )
       ],
     );

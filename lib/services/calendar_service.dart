@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
@@ -37,7 +39,7 @@ class CalendarService {
 
       // save new delta token
       final prefs = await SharedPreferences.getInstance();
-      prefs.setString('deltaToken', newDeltaToken);
+      unawaited(prefs.setString('deltaToken', newDeltaToken));
 
       final List<Event> parsedEvents = [];
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:in_app_review/in_app_review.dart';
@@ -60,7 +62,7 @@ class InfoScreen extends StatelessWidget {
                   loc.info_btn_imprint,
                   textColor,
                   boxColor,
-                  () => Navigator.of(context)
+                  () async => Navigator.of(context)
                       .pushNamed(CopyrightScreen.routeName)),
               const SizedBox(
                 height: 10,
@@ -69,7 +71,7 @@ class InfoScreen extends StatelessWidget {
                   loc.info_btn_privacy_policy,
                   textColor,
                   boxColor,
-                  () => Navigator.of(context)
+                  () async => Navigator.of(context)
                       .pushNamed(DsgvoStatementScreen.routeName)),
               const SizedBox(
                 height: 10,
@@ -78,10 +80,14 @@ class InfoScreen extends StatelessWidget {
                   loc.info_btn_acknowledgements,
                   textColor,
                   boxColor,
-                  () => Navigator.of(context)
+                  () async => Navigator.of(context)
                       .pushNamed(AcknowledgementsScreen.routeName)),
-              _buildInfosEntry(loc.info_btn_help, textColor, boxColor,
-                  () => Navigator.of(context).pushNamed(HelpScreen.routeName)),
+              _buildInfosEntry(
+                  loc.info_btn_help,
+                  textColor,
+                  boxColor,
+                  () async =>
+                      Navigator.of(context).pushNamed(HelpScreen.routeName)),
               const Divider(
                   color: Colors.black54,
                   thickness: 4,
@@ -97,17 +103,16 @@ class InfoScreen extends StatelessWidget {
                   loc.info_btn_feedback,
                   textColor,
                   boxColor,
-                  () => Navigator.of(context)
+                  () async => Navigator.of(context)
                       .pushNamed(FeedbackScreen.routeName)),
               FutureBuilder(
+                // ignore: discarded_futures
                 future: getVersionNumber(),
-                builder:
-                    (context, snapshot) =>
-                        Expanded(
+                builder: (context, snapshot) => Expanded(
                   child: Align(
                     alignment: Alignment.bottomCenter,
                     child: MaterialButton(
-                      onPressed: () => {},
+                      onPressed: () {},
                       child: Text(
                         snapshot.hasData
                             ? '${loc.info_app_version} ${snapshot.data}'
@@ -140,11 +145,11 @@ class InfoScreen extends StatelessWidget {
     final InAppReview inAppReview = InAppReview.instance;
 
     if (await inAppReview.isAvailable()) {
-      inAppReview.requestReview();
+      unawaited(inAppReview.requestReview());
     } else {
-      inAppReview.openStoreListing(
+      unawaited(inAppReview.openStoreListing(
         appStoreId: '1524480890',
-      );
+      ));
     }
   }
 }

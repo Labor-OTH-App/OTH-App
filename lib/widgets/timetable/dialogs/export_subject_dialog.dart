@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -29,7 +31,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   @override
   void initState() {
     super.initState();
-    _retrieveCalendars();
+    unawaited(_retrieveCalendars());
   }
 
   @override
@@ -43,8 +45,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
         width: MediaQuery.of(context).size.height * 0.5,
         child: ListView.builder(
           itemCount: _calendars?.length ?? 0,
-          itemBuilder: (context, index) =>
-              RadioListTile<Calendar>(
+          itemBuilder: (context, index) => RadioListTile<Calendar>(
             title: Text(_calendars[index].name),
             activeColor: Color(_calendars[index].color),
             value: _calendars[index],
@@ -60,13 +61,11 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.timetable_dialogs_export_subject_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
             child: Text(
@@ -74,9 +73,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
               style: TextStyle(color: Theme.of(context).primaryColor),
               semanticsLabel: _loc.timetable_dialogs_export_subject_export,
             ),
-            onPressed: () {
-              exportCalendar(widget.subject);
-            })
+            onPressed: () async => exportCalendar(widget.subject))
       ],
     );
   }
@@ -86,11 +83,12 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       await _addEventToCalendar(subject);
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_failed);
+      unawaited(showSuccessOrFailureDialog(
+          _loc.timetable_dialogs_export_subject_failed));
     }
   }
 
-  Future _addEventToCalendar(Subject subject) async {
+  Future<void> _addEventToCalendar(Subject subject) async {
     for (final Occurrence occurrence in subject.occurrences) {
       final Event event =
           createEvent(subject, occurrence, _selectedCalendar.id);
@@ -102,7 +100,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
 
     if (!mounted) return;
     Navigator.of(context).pop();
-    showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_success);
+    unawaited(showSuccessOrFailureDialog(
+        _loc.timetable_dialogs_export_subject_success));
   }
 
   Future<void> _retrieveCalendars() async {
@@ -130,19 +129,15 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
     }
   }
 
-  void showSuccessOrFailureDialog(String text) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(text),
-        actions: <Widget>[
-          TextButton(
-              child: Text(_loc.timetable_dialogs_export_subject_okay),
-              onPressed: () {
-                Navigator.of(context).pop();
-              }),
-        ],
-      ),
-    );
-  }
+  Future<void> showSuccessOrFailureDialog(String text) async => showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(text),
+          actions: <Widget>[
+            TextButton(
+                onPressed: Navigator.of(context).pop,
+                child: Text(_loc.timetable_dialogs_export_subject_okay)),
+          ],
+        ),
+      );
 }

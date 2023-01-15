@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/blocs/canteen/canteen_state.dart';
@@ -33,7 +35,7 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
         yield CanteenPlanLoaded(food);
       } else if (event is UpdateSelectedCanteen) {
         _selectedCanteen = event.canteen;
-        _canteenRepository.storeSelectedCanteen(_selectedCanteen);
+        unawaited(_canteenRepository.storeSelectedCanteen(_selectedCanteen));
 
         final List<Food> food =
             await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);

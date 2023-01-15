@@ -115,7 +115,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
             isThreeLine: true,
             title: Text(event.name),
             subtitle: Text(getFormattedDateString(context, event)),
-            onTap: () => Navigator.pushNamed(
+            onTap: () async => Navigator.pushNamed(
                 context, EventDetailScreen.routeName,
                 arguments: event),
           );
@@ -158,6 +158,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     _loc = AppLocalizations.of(context);
 
     return FutureBuilder(
+      // ignore: discarded_futures
       future: CalendarStore.instance.getSearchedEvents(query),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {

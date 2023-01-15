@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/services/canteen_service.dart';
@@ -26,12 +28,13 @@ class CanteenRepository {
         Canteen(id: 319, name: 'Cafeteria Sport Regensburg')
       ];
 
-  Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async => _canteenService.fetchFood(canteen, date);
+  Future<List<Food>> fetchFood(Canteen canteen, DateTime date) async =>
+      _canteenService.fetchFood(canteen, date);
 
   Future<void> storeSelectedCanteen(Canteen canteen) async {
     _prefs ??= await SharedPreferences.getInstance();
 
-    _prefs.setInt(recentSelectedCanteen, canteen.id);
+    unawaited(_prefs.setInt(recentSelectedCanteen, canteen.id));
   }
 
   Future<Canteen> getStoredCanteen() async {

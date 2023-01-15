@@ -84,7 +84,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   ),
                   const Spacer(),
                   _deleteButton(),
-                  //_buildFilterButton(text: 'Löschen', icon: Icon(Icons.delete, size: 20, color: Colors.white), onTap: _resetFilter,),
                 ],
               ),
             ],
@@ -95,13 +94,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Widget _multiSelectRoomType() => GestureDetector(
-      onTap: () {
-        _showMultiSelectRoomType(
-          context,
-          widget.roomTypeFilter,
-          _loc.freerooms_filter_type,
-        );
-      },
+      onTap: () async => _showMultiSelectRoomType(
+            context,
+            widget.roomTypeFilter,
+            _loc.freerooms_filter_type,
+          ),
       child: Container(
           width: queryData.size.width * 0.41,
           height: fieldHeightFilter,
@@ -138,13 +135,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           )));
 
   Widget _multiSelectEquipment() => GestureDetector(
-      onTap: () {
-        _showMultiSelectEq(
-          context,
-          widget.equipmentFilter,
-          _loc.freerooms_filter_equipment,
-        );
-      },
+      onTap: () async => _showMultiSelectEq(
+            context,
+            widget.equipmentFilter,
+            _loc.freerooms_filter_equipment,
+          ),
       child: Container(
           width: queryData.size.width * 0.415,
           height: fieldHeightFilter,
@@ -278,7 +273,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Widget _datePickerButton() => GestureDetector(
-      onTap: () => _selectDate(context),
+      onTap: () async => _selectDate(context),
       child: Container(
           width: queryData.size.width * 0.41,
           height: fieldHeightFilter,
@@ -314,7 +309,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             GestureDetector(
-              onTap: () => _selectStartTime(context),
+              onTap: () async => _selectStartTime(context),
               child: Container(
                   width: queryData.size.width * 0.2,
                   height: fieldHeightFilter,
@@ -336,7 +331,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   )),
             ),
             GestureDetector(
-              onTap: () => _selectEndTime(context),
+              onTap: () async => _selectEndTime(context),
               child: Container(
                   width: queryData.size.width * 0.2,
                   height: fieldHeightFilter,
@@ -464,12 +459,12 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   ),
                   actions: [
                     TextButton(
+                      onPressed: Navigator.of(context).pop,
                       child: Text(
                         _loc.freerooms_filter_dialog_ok,
                         style: const TextStyle(
                             fontSize: 15, color: Colors.black87),
                       ),
-                      onPressed: () => Navigator.of(context).pop(),
                     ),
                   ],
                 ));

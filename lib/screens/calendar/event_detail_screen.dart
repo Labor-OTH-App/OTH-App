@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
@@ -41,13 +42,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     if (_getNotification() != 'keine Benachrichtigung') {
       _isUpdate = true;
     }
-    showDialog(
+    unawaited(showDialog(
         context: context,
         builder: (ctx) => NotificationDialog(
             event: widget.event,
             scaffoldState: _scaffoldKey,
             isUpdate: _isUpdate,
-            updateNotification: activeNotifications));
+            updateNotification: activeNotifications)));
   }
 
   Future<void> _share() => Share.share(
@@ -185,54 +186,51 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     widget.event.organizer.description = description;
   }
 
-  void _openOrganizerPopUp() {
-    showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: Text(widget.event.organizer.name),
-              content: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(widget.event.organizer.description),
-                    const SizedBox(
-                      height: 18,
-                    ),
-                    Text(
-                      '${_loc.calendar_event_detail_organizer_contact}: ',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    if (widget.event.organizer.email !=
-                        Organizer.emailNullValue)
-                      GestureDetector(
-                        child: Text(
-                          widget.event.organizer.email,
-                          style: const TextStyle(
-                              color: Colors.blue,
-                              decoration: TextDecoration.underline),
-                        ),
-                        onTap: () => _launchURL(
-                            'mailto:<${widget.event.organizer.email}>?body=\n'
-                            '\n\n\n\n'
-                            '${_loc.calendar_event_detail_organizer_sent}'),
-                      )
-                    else
-                      Text(widget.event.organizer.email),
-                  ],
-                ),
-              ),
-              actions: <Widget>[
-                TextButton(
-                  child: Text(
-                    _loc.calendar_event_detail_okay,
-                    style: TextStyle(color: Theme.of(context).primaryColor),
+  Future<void> _openOrganizerPopUp() async => showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+            title: Text(widget.event.organizer.name),
+            content: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(widget.event.organizer.description),
+                  const SizedBox(
+                    height: 18,
                   ),
-                  onPressed: () => Navigator.of(context).pop(),
-                )
-              ],
-            ));
-  }
+                  Text(
+                    '${_loc.calendar_event_detail_organizer_contact}: ',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  if (widget.event.organizer.email != Organizer.emailNullValue)
+                    GestureDetector(
+                      child: Text(
+                        widget.event.organizer.email,
+                        style: const TextStyle(
+                            color: Colors.blue,
+                            decoration: TextDecoration.underline),
+                      ),
+                      onTap: () async => _launchURL(
+                          'mailto:<${widget.event.organizer.email}>?body=\n'
+                          '\n\n\n\n'
+                          '${_loc.calendar_event_detail_organizer_sent}'),
+                    )
+                  else
+                    Text(widget.event.organizer.email),
+                ],
+              ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: Navigator.of(context).pop,
+                child: Text(
+                  _loc.calendar_event_detail_okay,
+                  style: TextStyle(color: Theme.of(context).primaryColor),
+                ),
+              )
+            ],
+          ));
 
   Future<void> _launchURL(String url) async {
     if (await canLaunchUrlString(url)) {
@@ -243,12 +241,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Future<bool> _onWillPop() async {
-    Navigator.pushReplacement(
+    unawaited(Navigator.pushReplacement(
       context,
       MaterialPageRoute(
         builder: (context) => const CalendarOverviewScreen(),
       ),
-    );
+    ));
     return true;
   }
 
@@ -272,15 +270,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 ),
               ),
               IconButton(
-                onPressed: () {
-                  add2.Add2Calendar.addEvent2Cal(add2.Event(
-                      title: widget.event.name,
-                      description: _parseDescription(widget.event.description),
-                      location: widget.event.location,
-                      startDate: widget.event.startTime,
-                      endDate: widget.event.endTime,
-                      allDay: widget.event.isAllDay));
-                },
+                onPressed: () async => add2.Add2Calendar.addEvent2Cal(
+                    add2.Event(
+                        title: widget.event.name,
+                        description:
+                            _parseDescription(widget.event.description),
+                        location: widget.event.location,
+                        startDate: widget.event.startTime,
+                        endDate: widget.event.endTime,
+                        allDay: widget.event.isAllDay)),
                 icon: const Icon(
                   Icons.download_rounded,
                   color: Colors.white,
@@ -356,9 +354,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 Icons.edit,
                                 color: Colors.black,
                               ),
-                              onPressed: () {
-                                _showNotificationDialog();
-                              },
+                              onPressed: _showNotificationDialog,
                             ),
                             _deleteNotificationButton()
                           ]),
@@ -432,7 +428,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   String _getNotification() {
-    _getNotificationNames();
+    unawaited(_getNotificationNames());
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
         final List<PendingNotificationRequest> r =
@@ -460,9 +456,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         Icons.delete,
         color: Colors.black,
       ),
-      onPressed: () {
-        _deleteNotification();
-      },
+      onPressed: _deleteNotification,
     );
     if (_getNotification() != 'keine Benachrichtigung') {
       return ib;
@@ -620,7 +614,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     }
     _date = _event.startTime.subtract(duration);
     _event.isNotificationSet = true;
-    _scheduleNotification(duration);
+    unawaited(_scheduleNotification(duration));
     Navigator.of(context).pop();
 /*
     widget.scaffoldState.currentState.showSnackBar(SnackBar(
@@ -639,7 +633,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
           _loc.calendar_event_detail_notification_dialog_set_snackbar_content),
       duration: const Duration(seconds: 3),
       action: SnackBarAction(
-        onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
+        onPressed: () async => flutterLocalNotificationsPlugin.cancel(uuid),
         label: _loc.calendar_event_detail_notification_dialog_set_snackbar_undo,
       ),
     ));
@@ -724,11 +718,11 @@ class _NotificationDialogState extends State<NotificationDialog> {
             ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.calendar_event_detail_notification_dialog_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () => Navigator.of(context).pop(),
         ),
         TextButton(
           onPressed: _isButtonDisabled

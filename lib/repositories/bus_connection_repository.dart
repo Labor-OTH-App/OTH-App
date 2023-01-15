@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:oth_app/models/bus_connection/bus_line.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/services/bus_connection_service.dart';
@@ -24,13 +26,15 @@ class BusConnectionRepository {
       ];
 
   Future<List<BusLine>> fetchBusLinePlan(
-      BusStartLocation busStartLocation) async => _busConnectionService.fetchBusLinePlan(busStartLocation);
+          BusStartLocation busStartLocation) async =>
+      _busConnectionService.fetchBusLinePlan(busStartLocation);
 
   Future<void> storeSelectedBusStartLocation(
       BusStartLocation busStartLocation) async {
     _prefs ??= await SharedPreferences.getInstance();
 
-    _prefs.setInt(recentSelectedBusStartLocation, busStartLocation.id);
+    unawaited(
+        _prefs.setInt(recentSelectedBusStartLocation, busStartLocation.id));
   }
 
   Future<BusStartLocation> getStoredBusStartLocation() async {

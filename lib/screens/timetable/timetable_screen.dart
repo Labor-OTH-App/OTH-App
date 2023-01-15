@@ -184,19 +184,16 @@ class _TimetableScreenState extends State<TimetableScreen> {
         .add(Duration(minutes: timeSlotStartMinute));
   }
 
-  void _openAddingSubjectScreen({DateTime timeSlotStartDate}) {
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
-        arguments:
-            AddSubjectScreenArguments(timeSlotStartDate: timeSlotStartDate));
-  }
+  Future<void> _openAddingSubjectScreen({DateTime timeSlotStartDate}) async =>
+      Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+          arguments:
+              AddSubjectScreenArguments(timeSlotStartDate: timeSlotStartDate));
 
-  void _openSubjectOverviewScreen() {
-    Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
-  }
+  Future<void> _openSubjectOverviewScreen() async =>
+      Navigator.of(context).pushNamed(SubjectsOverviewScreen.routeName);
 
-  void _addSubject() {
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
-  }
+  Future<void> _addSubject() async =>
+      Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
 
   // When using arrow buttons to change page, set variable state because
   // _pageViewController.previousPage triggers the _onPageChanged function
@@ -274,11 +271,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
       index.isEven ? darkerColor : lighterColor;
 
   Future<void> _openTimetableOccurrenceScreen(
-      Subject subject, TimetableOccurrence timetableOccurrence) async {
-    Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
-        arguments:
-            TimetableOccurrenceScreenArguments(subject, timetableOccurrence));
-  }
+          Subject subject, TimetableOccurrence timetableOccurrence) async =>
+      Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+          arguments:
+              TimetableOccurrenceScreenArguments(subject, timetableOccurrence));
 
   bool _isLongSlot(int currentLectureIndex) {
     final int startHour =
@@ -388,25 +384,21 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return heights;
   }
 
-  void _showHolidayDialog(BuildContext context) {
-    showDialog(
-        builder: (context) => AlertDialog(
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8)),
-              title: Text(_loc.timetable_alert_dialog_title),
-              content: Text(_loc.timetable_alert_dialog_content),
-              actions: [
-                TextButton(
-                  child: Text(_loc.timetable_alert_dialog_okay,
-                      style: const TextStyle(color: Colors.black)),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                ),
-              ],
-            ),
-        context: context);
-  }
+  Future<void> _showHolidayDialog(BuildContext context) async => showDialog(
+      builder: (context) => AlertDialog(
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            title: Text(_loc.timetable_alert_dialog_title),
+            content: Text(_loc.timetable_alert_dialog_content),
+            actions: [
+              TextButton(
+                onPressed: Navigator.of(context).pop,
+                child: Text(_loc.timetable_alert_dialog_okay,
+                    style: const TextStyle(color: Colors.black)),
+              ),
+            ],
+          ),
+      context: context);
 
   @override
   Widget build(BuildContext context) {
@@ -434,16 +426,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
           IconButton(
             icon: const Icon(Icons.download_rounded, size: 28),
             tooltip: _loc.timetable_app_bar_export,
-            onPressed: () {
-              showExportDialog();
-            },
+            onPressed: showExportDialog,
           ),
           IconButton(
             icon: const Icon(Icons.school, size: 28),
             tooltip: _loc.timetable_app_bar_subject_overview,
-            onPressed: () {
-              _openSubjectOverviewScreen();
-            },
+            onPressed: _openSubjectOverviewScreen,
           ),
         ],
       );
@@ -645,7 +633,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           holidayOverlays.add(Padding(
             padding: EdgeInsets.only(left: _timeSlotWidth * (weekday + 1)),
             child: GestureDetector(
-              onTap: () => _showHolidayDialog(context),
+              onTap: () async => _showHolidayDialog(context),
               child: Container(
                 width: _timeSlotWidth,
                 height: defaultTimeSlotHeight * 7 + breakSlotHeight * 7,
@@ -836,7 +824,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           ),
         ),
         InkWell(
-          onTap: () =>
+          onTap: () async =>
               _openTimetableOccurrenceScreen(subject, timetableOccurrence),
           child: Container(
             width: width,
@@ -919,7 +907,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       );
 
   Widget _getEmptyTimeSlot(DateTime timeSlotStartDate) => InkWell(
-        onTap: () =>
+        onTap: () async =>
             _openAddingSubjectScreen(timeSlotStartDate: timeSlotStartDate),
         child: Container(
           width: _timeSlotWidth,
@@ -928,11 +916,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
         ),
       );
 
-  Future<void> showExportDialog() async {
-    await showDialog(
-        context: context,
-        builder: (ctx) => const ExportCalendarDialog());
-  }
+  Future<void> showExportDialog() async => showDialog(
+      context: context, builder: (ctx) => const ExportCalendarDialog());
 }
 
 class CurrentTimeIndicatorPainter extends CustomPainter {

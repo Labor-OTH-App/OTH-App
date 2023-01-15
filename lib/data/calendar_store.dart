@@ -16,7 +16,7 @@ class CalendarStore {
 
   CalendarStore._();
 
-  Future insert(List<Event> events) async {
+  Future<void> insert(List<Event> events) async {
     for (final Event event in events) {
       if (event.eventType == 'seriesMaster') {
         // delete all events of master
@@ -31,7 +31,7 @@ class CalendarStore {
     AppLogger.d('inserted ${events.length} events into db');
   }
 
-  Future update(List<Event> events) async {
+  Future<void> update(List<Event> events) async {
     final Database db = await _db;
     await db.transaction((txn) async {
       await _calendarStore.delete(txn);
@@ -42,14 +42,14 @@ class CalendarStore {
     });
   }
 
-  Future delete(String eventId) async {
+  Future<void> delete(String eventId) async {
     final finder = Finder(filter: Filter.matches('eventId', eventId));
     await _calendarStore.delete(await _db, finder: finder);
     final masterFinder = Finder(filter: Filter.matches('masterId', eventId));
     await _calendarStore.delete(await _db, finder: masterFinder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _calendarStore.delete(await _db);
   }
 

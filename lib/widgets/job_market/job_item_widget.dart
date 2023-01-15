@@ -65,7 +65,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
         child: Padding(
           padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
           child: GestureDetector(
-            onTap: () => Navigator.of(context).pushNamed(
+            onTap: () async => Navigator.of(context).pushNamed(
                 JobItemDetailScreen.routeName,
                 arguments: JobDetailScreenArguments(
                     jobId: jobItem.id, pdfUrl: jobItem.url)),
@@ -204,7 +204,8 @@ class _JobItemWidgetState extends State<JobItemWidget> {
         ),
       );
 
-  Future _asyncConfirmDialog(BuildContext context) async => showDialog(
+  Future<ConfirmAction> _asyncConfirmDialog(BuildContext context) async =>
+      showDialog<ConfirmAction>(
         context: context,
         barrierDismissible: false, // user must tap button for close dialog!
         builder: (context) => AlertDialog(
@@ -212,16 +213,12 @@ class _JobItemWidgetState extends State<JobItemWidget> {
           content: Text(_loc.job_market_item_alert_content),
           actions: [
             TextButton(
+              onPressed: () => Navigator.of(context).pop(ConfirmAction.cancel),
               child: Text(_loc.job_market_item_alert_cancel),
-              onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.cancel);
-              },
             ),
             TextButton(
+              onPressed: () => Navigator.of(context).pop(ConfirmAction.accept),
               child: Text(_loc.job_market_item_alert_okay),
-              onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.accept);
-              },
             )
           ],
         ),

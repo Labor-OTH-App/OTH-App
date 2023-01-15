@@ -14,7 +14,8 @@ class CalendarCategoriesStore {
 
   CalendarCategoriesStore._();
 
-  Future update(List<EventCategory> categories, {bool saveSelection}) async {
+  Future<void> update(List<EventCategory> categories,
+      {bool saveSelection}) async {
     if (saveSelection) {
       final List<EventCategory> savedCategories = await getAll();
       for (final EventCategory category in savedCategories) {
@@ -38,7 +39,7 @@ class CalendarCategoriesStore {
     });
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _calendarCategoriesStore.delete(await _db);
   }
 

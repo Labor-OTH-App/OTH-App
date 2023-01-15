@@ -51,19 +51,13 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.event_category_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
-          child: Text(
-            _loc.event_category_okay,
-            style: TextStyle(color: Theme.of(context).primaryColor),
-          ),
           onPressed: () async {
             if (_eventCategories.isNotEmpty) {
               await CalendarCategoriesStore.instance
@@ -77,6 +71,10 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
             if (!mounted) return;
             Navigator.of(context).pop();
           },
+          child: Text(
+            _loc.event_category_okay,
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
         )
       ],
     );

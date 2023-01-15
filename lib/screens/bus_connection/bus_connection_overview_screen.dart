@@ -42,7 +42,7 @@ class _BusConnectionOverviewScreenState
     super.initState();
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<BusConnectionPlanBloc>(context)
         .add(InitBusConnectionPlan());
     return _refreshCompleter.future;
@@ -189,7 +189,7 @@ class _BusConnectionOverviewScreenState
     final List<BusLineInfo> busLineInfo =
         await BusConnectionService.fetchBusLineInfo(busLine.data);
     if (busLineInfo != null && busLineInfo.isNotEmpty) {
-      return showDialog(
+      return showDialog<Widget>(
           context: context,
           builder: (context) => AlertDialog(
                 title: Text(
@@ -206,9 +206,7 @@ class _BusConnectionOverviewScreenState
                     child: setupAlertDialogContainer(context, busLineInfo)),
                 actions: <Widget>[
                   TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
+                    onPressed: Navigator.of(context).pop,
                     child: Text(
                       _loc.bus_connection_dialog_travel_information_close,
                     ),
@@ -216,7 +214,7 @@ class _BusConnectionOverviewScreenState
                 ],
               ));
     } else {
-      return showDialog(
+      return showDialog<Widget>(
           context: context,
           builder: (context) => AlertDialog(
                 title: Text(
@@ -233,9 +231,7 @@ class _BusConnectionOverviewScreenState
                 ),
                 actions: <Widget>[
                   TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
+                    onPressed: Navigator.of(context).pop,
                     child: Text(
                       _loc.bus_connection_dialog_travel_information_close,
                     ),

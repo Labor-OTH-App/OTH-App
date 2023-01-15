@@ -121,10 +121,9 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                             tooltip: candidate.isFavorite
                                 ? _loc.election_candidate_favorite_delete
                                 : _loc.election_candidate_favorite_add,
-                            onPressed: () async {
-                              BlocProvider.of<CandidateBloc>(context)
-                                  .add(UpdateFavoriteStatus(candidate));
-                            },
+                            onPressed: () =>
+                                BlocProvider.of<CandidateBloc>(context)
+                                    .add(UpdateFavoriteStatus(candidate)),
                           ),
                         ],
                       ),
@@ -147,9 +146,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                 itemCount: candidate.goals != null
                                     ? candidate.goals.length
                                     : 0,
-                                itemBuilder: (context,
-                                        index) =>
-                                    Padding(
+                                itemBuilder: (context, index) => Padding(
                                       padding: const EdgeInsets.only(left: 16),
                                       child: Text(
                                           '\u2022 ${candidate.goals[index]}',

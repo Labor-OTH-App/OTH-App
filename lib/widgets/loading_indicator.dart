@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/cupertino.dart';
@@ -11,16 +12,16 @@ class LoadingIndicator {
 
   void showV2() {
     _hasPopped = false;
-    showDialog(
+    unawaited(showDialog(
       context: context,
       barrierDismissible: false,
       builder: (c) => WillPopScope(
-          onWillPop: _setHasPopped,
-          child: Center(
-            child: get(),
-          ),
+        onWillPop: _setHasPopped,
+        child: Center(
+          child: get(),
         ),
-    );
+      ),
+    ));
   }
 
   Future<bool> _setHasPopped() async {
@@ -34,15 +35,13 @@ class LoadingIndicator {
     }
   }
 
-  void show(BuildContext context) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (c) => Center(
-        child: get(),
-      ),
-    );
-  }
+  Future<void> show(BuildContext context) async => showDialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (c) => Center(
+          child: get(),
+        ),
+      );
 
   Widget get() {
     final bool isAndroid = Platform.isAndroid;

@@ -37,7 +37,9 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
     // Start loading the data and the pdf as early as possible
     final JobDetailScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
+    // ignore: discarded_futures
     _jobItemDetailFuture = jobMarketRepo.getJobById(arguments.jobId);
+    // ignore: discarded_futures
     _pdfFuture = PDFDocument.fromURL(arguments.pdfUrl);
   }
 
@@ -55,7 +57,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                   _loc.job_item_detail_show_more_details,
                   style: const TextStyle(color: Colors.blue),
                 ),
-                onTap: () => Navigator.of(context).pushNamed(
+                onTap: () async => Navigator.of(context).pushNamed(
                     PdfFromDataScreen.routeName,
                     arguments: PdfDataScreenArguments(
                         pdf: snapshot.data, pdfUrl: _jobItemDetails.url)),
@@ -152,7 +154,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                                   color: Colors.black),
                               title: Text(_loc.job_item_detail_job_board,
                                   style: const TextStyle(color: Colors.blue)),
-                              onTap: () =>
+                              onTap: () async =>
                                   launchURL(_jobItemDetails.websiteUrl),
                             ),
                             _buildPdfButton(

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_state.dart';
@@ -34,8 +36,8 @@ class BusConnectionPlanBloc
             .fetchBusLinePlan(_selectedBusStartLocation);
       } else if (event is UpdateSelectedBusStartLocation) {
         _selectedBusStartLocation = event.busStartLocation;
-        _busConnectionRepository
-            .storeSelectedBusStartLocation(_selectedBusStartLocation);
+        unawaited(_busConnectionRepository
+            .storeSelectedBusStartLocation(_selectedBusStartLocation));
         _busLine = await _busConnectionRepository
             .fetchBusLinePlan(_selectedBusStartLocation);
       }

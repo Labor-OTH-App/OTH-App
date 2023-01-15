@@ -20,10 +20,6 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   AppLocalizations _loc;
   List<Subject> _subjects;
 
-  void _addSubject() {
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
-  }
-
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
@@ -36,6 +32,9 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
       ),
     );
   }
+
+  Future<void> _addSubject() async =>
+      Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
 
   Widget _buildAppBar() => AppBar(
         title: Text(_loc.timetable_subjects_overview_title.toUpperCase()),

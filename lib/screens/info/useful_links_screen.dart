@@ -160,7 +160,8 @@ class UsefulLinksScreen extends StatelessWidget {
   Widget _buildListTile(String name, String link, IconData icon) => ListTile(
       leading: Icon(icon, size: 35),
       title: Text(name),
-      onTap: () => launchUrlString(link, mode: LaunchMode.externalApplication));
+      onTap: () async =>
+          launchUrlString(link, mode: LaunchMode.externalApplication));
 
   Widget _buildListTileForModuleHandBooks(
       AppLocalizations loc, BuildContext context) {

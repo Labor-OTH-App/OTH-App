@@ -17,11 +17,11 @@ class JobMarketSelectedFilterStore {
   factory JobMarketSelectedFilterStore() => _singleton;
   static final _singleton = JobMarketSelectedFilterStore._();
 
-  Future insert(JobFilter jobFilter) async {
+  Future<void> insert(JobFilter jobFilter) async {
     await _jobFilterStore.add(await _db, jobFilter.toMap());
   }
 
-  Future update(JobFilter jobFilter) async {
+  Future<void> update(JobFilter jobFilter) async {
     final Database db = await _db;
     await db.transaction((txn) async {
       await _jobFilterStore.delete(txn);
@@ -30,11 +30,11 @@ class JobMarketSelectedFilterStore {
     });
   }
 
-  Future delete(JobFilter jobFilter) async {
+  Future<void> delete(JobFilter jobFilter) async {
     await _jobFilterStore.delete(await _db);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _jobFilterStore.delete(await _db);
   }
 

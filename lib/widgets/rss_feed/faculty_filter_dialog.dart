@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -75,13 +77,11 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.rss_feed_faculty_filter_dialog_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
           child: Text(
@@ -98,7 +98,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
                   feeds.add(f);
                 }
               }
-              _updateAdditionalSelectedFeeds(feeds);
+              unawaited(_updateAdditionalSelectedFeeds(feeds));
 
               if (!mounted) return;
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
@@ -124,7 +124,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     for (final Feed f in additionalFeeds) {
       feeds.add(f.alias);
     }
-    prefs.setStringList('selected_feeds', feeds);
+    unawaited(prefs.setStringList('selected_feeds', feeds));
   }
 
   Widget _getErrorContent() => Padding(

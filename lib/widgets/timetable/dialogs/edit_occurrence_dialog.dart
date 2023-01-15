@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
@@ -18,8 +20,8 @@ class EditOccurrenceDialog extends StatelessWidget {
   void _editMaster(BuildContext context) {
     // pop EditOccurrenceDialog
     Navigator.of(context).pop();
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
-        arguments: AddSubjectScreenArguments(subject: subject));
+    unawaited(Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
+        arguments: AddSubjectScreenArguments(subject: subject)));
   }
 
   @override
@@ -55,25 +57,26 @@ class EditOccurrenceDialog extends StatelessWidget {
   }
 
   Widget _getButton(
-      BuildContext context, String text, GestureTapCallback onTap) => InkWell(
-      onTap: onTap,
-      child: Row(
-        children: [
-          Expanded(
-            child: Container(
-              height: buttonHeight,
-              decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  color: Theme.of(context).primaryColor),
-              child: Center(
-                  child: Text(
-                text,
-                style: const TextStyle(color: Colors.white, fontSize: 16),
-                textAlign: TextAlign.center,
-              )),
+          BuildContext context, String text, GestureTapCallback onTap) =>
+      InkWell(
+        onTap: onTap,
+        child: Row(
+          children: [
+            Expanded(
+              child: Container(
+                height: buttonHeight,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    color: Theme.of(context).primaryColor),
+                child: Center(
+                    child: Text(
+                  text,
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                  textAlign: TextAlign.center,
+                )),
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+          ],
+        ),
+      );
 }

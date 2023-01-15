@@ -31,9 +31,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
     return Scaffold(
       appBar: _appBarView(),
       body: GestureDetector(
-        onTap: () {
-          FocusScope.of(context).requestFocus(FocusNode());
-        },
+        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
         child: SingleChildScrollView(
           child: SizedBox(
             // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
@@ -123,7 +121,8 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
         ),
       );
 
-  Future _asyncConfirmDialog(BuildContext context) async => showDialog(
+  Future<ConfirmAction> _asyncConfirmDialog(BuildContext context) async =>
+      showDialog<ConfirmAction>(
         context: context,
         barrierDismissible: false, // user must tap button for close dialog!
         builder: (context) => AlertDialog(
@@ -132,15 +131,11 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
           actions: [
             TextButton(
               child: Text(_loc.election_candidate_favorites_dialog_cancel),
-              onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.cancel);
-              },
+              onPressed: () => Navigator.of(context).pop(ConfirmAction.cancel),
             ),
             TextButton(
               child: Text(_loc.job_market_item_alert_okay),
-              onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.accept);
-              },
+              onPressed: () => Navigator.of(context).pop(ConfirmAction.accept),
             )
           ],
         ),

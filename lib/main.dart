@@ -129,8 +129,7 @@ void main() async {
 
   // iOS initialization settings of local notifications
   final initializationSettingsIOS = IOSInitializationSettings(
-      onDidReceiveLocalNotification:
-          (id, title, body, payload) async {
+      onDidReceiveLocalNotification: (id, title, body, payload) async {
     didReceiveLocalNotificationSubject.add(ReceivedNotification(
         id: id, title: title, body: body, payload: payload));
   });
@@ -146,7 +145,7 @@ void main() async {
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // restrict the app orientation to portrait
-  SystemChrome.setPreferredOrientations([
+  await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) => runApp(const OthApp()));
@@ -308,40 +307,36 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   void initState() {
-    initBlocs(context);
+    unawaited(initBlocs(context));
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _didReceiveListener = didReceiveLocalNotificationSubject.stream
-        .listen((receivedNotification) async {
-      await showDialog(
-        context: context,
-        builder: (context) => CupertinoAlertDialog(
-          title: receivedNotification.title != null
-              ? Text(receivedNotification.title)
-              : null,
-          content: receivedNotification.body != null
-              ? Text(receivedNotification.body)
-              : null,
-          actions: [
-            CupertinoDialogAction(
-              isDefaultAction: true,
-              child: Text(_loc?.home_received_notification_okay ?? ''),
-              onPressed: () async {
-                Navigator.of(context, rootNavigator: true).pop();
-                goToScreenAfterNotification(receivedNotification.payload);
-              },
-            )
-          ],
-        ),
-      );
-    });
+        .listen((receivedNotification) async => showDialog(
+              context: context,
+              builder: (context) => CupertinoAlertDialog(
+                title: receivedNotification.title != null
+                    ? Text(receivedNotification.title)
+                    : null,
+                content: receivedNotification.body != null
+                    ? Text(receivedNotification.body)
+                    : null,
+                actions: [
+                  CupertinoDialogAction(
+                    isDefaultAction: true,
+                    child: Text(_loc?.home_received_notification_okay ?? ''),
+                    onPressed: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                      goToScreenAfterNotification(receivedNotification.payload);
+                    },
+                  )
+                ],
+              ),
+            ));
     _selectListener =
-        selectNotificationSubject.stream.listen((payload) async {
-      goToScreenAfterNotification(payload);
-    });
+        selectNotificationSubject.stream.listen(goToScreenAfterNotification);
   }
 
-  Future<void> goToScreenAfterNotification(String payload) async {
+  void goToScreenAfterNotification(String payload) {
     if (payload != null && payload != '') {
       final Map<String, dynamic> jsonPayload = json.decode(payload);
 
@@ -349,19 +344,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
       if (jsonPayload.containsKey('event')) {
         AppLogger.d('Received Event Payload.');
-        Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
-        Navigator.pushNamed(context, EventDetailScreen.routeName,
-            arguments: Event.fromJson(jsonPayload['event']));
+        unawaited(
+            Navigator.pushNamed(context, CalendarOverviewScreen.routeName));
+        unawaited(Navigator.pushNamed(context, EventDetailScreen.routeName,
+            arguments: Event.fromJson(jsonPayload['event'])));
       } else if (jsonPayload.containsKey('timetableOccurrence') &&
           jsonPayload.containsKey('subject')) {
         AppLogger.d('Received TimetableOccurrence Payload.');
-        Navigator.pushNamed(context, TimetableScreen.routeName);
-        Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
+        unawaited(Navigator.pushNamed(context, TimetableScreen.routeName));
+        unawaited(Navigator.pushNamed(
+            context, TimetableOccurrenceScreen.routeName,
             arguments:
-                TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
+                TimetableOccurrenceScreenArguments.fromJson(jsonPayload)));
       } else if (jsonPayload.containsKey('elections')) {
         AppLogger.d('Received Election Payload.');
-        Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
+        unawaited(
+            Navigator.pushNamed(context, ElectionOverviewScreen.routeName));
       } else {
         AppLogger.d('Unknown payload received:$payload');
       }
@@ -373,8 +371,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _selectListener.cancel();
-    _didReceiveListener.cancel();
+    unawaited(_selectListener.cancel());
+    unawaited(_didReceiveListener.cancel());
     super.dispose();
   }
 
@@ -382,7 +380,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Note: In debug mode you can (de)activate the election button in the debug_config.dart
   Widget _buildElectionButton() {
     final ElectionRepository electionRepository = ElectionRepository.instance;
+
     return FutureBuilder(
+        // ignore: discarded_futures
         future: electionRepository.fetchElectionInfo(),
         builder: (context, snapshot) {
           if (snapshot.hasData) {
@@ -430,7 +430,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           padding: EdgeInsets.zero,
                           minWidth: double.infinity,
                           color: Theme.of(context).colorScheme.secondary,
-                          onPressed: () => Navigator.of(context)
+                          onPressed: () async => Navigator.of(context)
                               .pushNamed(ElectionOverviewScreen.routeName),
                           child: Column(
                             children: [
@@ -502,6 +502,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // there is already configuration stored on the device (with shared_preferences)
     return FutureBuilder(
       future:
+          // ignore: discarded_futures
           Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done) {
@@ -515,17 +516,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       IconButton(
                         icon: const Icon(Icons.settings),
                         tooltip: _loc.main_tooltip_settings,
-                        onPressed: () {
-                          Navigator.of(context)
-                              .pushNamed(SettingsScreen.routeName);
-                        },
+                        onPressed: () async => Navigator.of(context)
+                            .pushNamed(SettingsScreen.routeName),
                       ),
                       IconButton(
                         icon: const Icon(Icons.info_outline),
                         tooltip: _loc.main_tooltip_informations,
-                        onPressed: () {
-                          Navigator.of(context).pushNamed(InfoScreen.routeName);
-                        },
+                        onPressed: () async => Navigator.of(context)
+                            .pushNamed(InfoScreen.routeName),
                       ),
                     ],
                   ),

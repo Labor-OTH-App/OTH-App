@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 import 'dart:math';
 
@@ -289,14 +290,14 @@ class _RearrangeableFeaturePageviewState
     // Check if a switch to the next page is necessary or else if a switch to the previous page is necessary
     if (controller.page < _getTotalPageAmount() - 1 &&
         maxScreenWidthOffsetRatio >= 1.0 - rightScreenSwitchRationThreshold) {
-      controller.animateToPage(controller.page.toInt() + 1,
+      unawaited(controller.animateToPage(controller.page.toInt() + 1,
           curve: Curves.fastLinearToSlowEaseIn,
-          duration: const Duration(milliseconds: 600));
+          duration: const Duration(milliseconds: 600)));
     } else if (controller.page > 0 &&
         maxScreenWidthOffsetRatio <= leftScreenSwitchRatioThreshold) {
-      controller.animateToPage(controller.page.toInt() - 1,
+      unawaited(controller.animateToPage(controller.page.toInt() - 1,
           curve: Curves.fastLinearToSlowEaseIn,
-          duration: const Duration(milliseconds: 600));
+          duration: const Duration(milliseconds: 600)));
     }
   }
 
@@ -367,7 +368,7 @@ class _RearrangeableFeaturePageviewState
   Future<void> _onDragStarted() async {
     // start every shaking widget with a little delay
     for (final Feature feature in _shakeAnimationControllersMap.keys) {
-      _shakeAnimationControllersMap[feature].repeat();
+      unawaited(_shakeAnimationControllersMap[feature].repeat());
       await Future.delayed(const Duration(milliseconds: shakeAnimationOffset));
     }
     // true when all futures are awaited -> every widget shaking
@@ -477,9 +478,8 @@ class _RearrangeableFeaturePageviewState
                     iconPath,
                     onPressed),
                 onWillAccept: (data) => true,
-                onAccept: (data) {
-                  _reorderFeatureList(data, feature, swapAnimation);
-                })));
+                onAccept: (data) async =>
+                    _reorderFeatureList(data, feature, swapAnimation))));
     return draggableFeatureButton;
   }
 
@@ -502,9 +502,8 @@ class _RearrangeableFeaturePageviewState
                     iconPath,
                     onPressed),
                 onWillAccept: (data) => true,
-                onAccept: (data) {
-                  _reorderFeatureList(data, feature, swapAnimation);
-                })));
+                onAccept: (data) async =>
+                    _reorderFeatureList(data, feature, swapAnimation))));
     return draggableFeatureButton;
   }
 
@@ -526,7 +525,7 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/news.png',
               _loc.reorderable_feature_nav_news.toUpperCase(),
-              () => Navigator.pushNamed(context, RssFeedScreen.routeName),
+              () async => Navigator.pushNamed(context, RssFeedScreen.routeName),
               Feature.news_feed,
             ));
     featureButtonMap.putIfAbsent(
@@ -534,7 +533,8 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/graduate_cap.png',
               _loc.reorderable_feature_nav_timetable.toUpperCase(),
-              () => Navigator.pushNamed(context, TimetableScreen.routeName),
+              () async =>
+                  Navigator.pushNamed(context, TimetableScreen.routeName),
               Feature.timetable,
             ));
     featureButtonMap.putIfAbsent(
@@ -542,7 +542,7 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/calendar.png',
               _loc.reorderable_feature_nav_calendar.toUpperCase(),
-              () => Navigator.pushNamed(
+              () async => Navigator.pushNamed(
                   context, CalendarOverviewScreen.routeName),
               Feature.calendar,
             ));
@@ -551,7 +551,7 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/office_desk.png',
               _loc.reorderable_feature_nav_search_learning_space.toUpperCase(),
-              () => Navigator.pushNamed(
+              () async => Navigator.pushNamed(
                   context, RoomFinderOverviewScreen.routeName),
               Feature.roomfinder,
             ));
@@ -560,7 +560,7 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/mensa.png',
               _loc.reorderable_feature_nav_canteen_plan.toUpperCase(),
-              () =>
+              () async =>
                   Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
               Feature.canteen,
             ));
@@ -569,7 +569,8 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
               'assets/icons/nav_menu/work_briefcase.png',
               _loc.reorderable_feature_nav_job_market.toUpperCase(),
-              () => Navigator.pushNamed(context, JobMarketScreen.routeName),
+              () async =>
+                  Navigator.pushNamed(context, JobMarketScreen.routeName),
               Feature.job_market,
             ));
     featureButtonMap.putIfAbsent(
@@ -577,7 +578,7 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
             'assets/icons/nav_menu/bus.png',
             _loc.reorderable_feature_nav_bus_schedule.toUpperCase(),
-            () => Navigator.pushNamed(
+            () async => Navigator.pushNamed(
                 context, BusConnectionOverviewScreen.routeName),
             Feature.busplans));
     featureButtonMap.putIfAbsent(
@@ -585,14 +586,15 @@ class _RearrangeableFeaturePageviewState
         () => _buildDraggableFeatureNavButton(
             'assets/icons/nav_menu/link.png',
             _loc.reorderable_feature_nav_useful_links.toUpperCase(),
-            () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
+            () async =>
+                Navigator.pushNamed(context, UsefulLinksScreen.routeName),
             Feature.useful_links));
     featureButtonMap.putIfAbsent(
         Feature.ur_walking,
         () => _buildDraggableFeatureNavButton(
             'assets/icons/nav_menu/walking.png',
             _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
-            () => Navigator.pushNamed(
+            () async => Navigator.pushNamed(
                   context,
                   WebviewScreen.routeName,
                   arguments: WebViewScreenArguments(

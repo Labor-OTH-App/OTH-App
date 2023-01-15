@@ -95,7 +95,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       borderRadius: BorderRadius.all(Radius.circular(borderRadius)));
 
   Future<void> _deleteTimetableOccurrence() async {
-    final result = await showDialog(
+    final result = await showDialog<bool>(
         context: context,
         builder: (ctx) => DeleteOccurrenceDialog(
               subject: _subject,
@@ -171,7 +171,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   }
 
   Future<void> _editTimetableOccurrence() async {
-    final result = await showDialog(
+    final result = await showDialog<dynamic>(
         context: context,
         builder: (ctx) => EditOccurrenceDialog(
               subject: _subject,
@@ -286,7 +286,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         centerTitle: true,
         title: Text(_timetableOccurrence.name),
         leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: Navigator.of(context).pop,
           icon: const Icon(Icons.arrow_back),
           tooltip: _loc.timetable_occurrence_back_tooltip,
         ),

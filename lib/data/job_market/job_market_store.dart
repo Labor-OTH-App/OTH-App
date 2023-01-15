@@ -17,13 +17,13 @@ class JobMarketStore {
   factory JobMarketStore() => _singleton;
   static final _singleton = JobMarketStore._();
 
-  Future insert(List<JobItem> jobItems) async {
+  Future<void> insert(List<JobItem> jobItems) async {
     for (final JobItem jobItem in jobItems) {
       await _jobStore.add(await _db, jobItem.toMap());
     }
   }
 
-  Future update(List<JobItem> jobItems) async {
+  Future<void> update(List<JobItem> jobItems) async {
     final Database db = await _db;
     await db.transaction((txn) async {
       await _jobStore.delete(txn);
@@ -34,12 +34,12 @@ class JobMarketStore {
     });
   }
 
-  Future delete(JobItem jobItem) async {
+  Future<void> delete(JobItem jobItem) async {
     final finder = Finder(filter: Filter.matches('url', jobItem.url));
     await _jobStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _jobStore.delete(await _db);
   }
 

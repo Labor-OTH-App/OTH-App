@@ -65,7 +65,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
         child: Padding(
           padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
           child: GestureDetector(
-            onTap: () => Navigator.of(context).pushNamed(
+            onTap: () async => Navigator.of(context).pushNamed(
                 CandidateDetailScreen.routeName,
                 arguments:
                     CandidateDetailScreenArguments(candidate: candidate)),
@@ -145,10 +145,8 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                         tooltip: candidate.isFavorite
                             ? _loc.election_candidate_widget_favorite_delete
                             : _loc.election_candidate_widget_favorite_add,
-                        onPressed: () async {
-                          BlocProvider.of<CandidateBloc>(context)
-                              .add(UpdateFavoriteStatus(candidate));
-                        },
+                        onPressed: () => BlocProvider.of<CandidateBloc>(context)
+                            .add(UpdateFavoriteStatus(candidate)),
                       ),
                     ],
                   ),

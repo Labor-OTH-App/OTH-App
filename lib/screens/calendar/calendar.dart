@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -38,13 +39,13 @@ class _CalendarState extends State<Calendar> {
   @override
   void initState() {
     notificationDate = [];
-    _getNotificationDates();
+    unawaited(_getNotificationDates());
     super.initState();
     _calendarController = CalendarController();
     final DateTime now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
-    _startCalendarDemo();
-    _loadCalendarVisibleState();
+    unawaited(_startCalendarDemo());
+    unawaited(_loadCalendarVisibleState());
   }
 
   @override
@@ -82,7 +83,7 @@ class _CalendarState extends State<Calendar> {
 
   Future<void> _disableCalendarDemo() async {
     final prefs = await SharedPreferences.getInstance();
-    prefs.setBool('disableDemo', true);
+    unawaited(prefs.setBool('disableDemo', true));
   }
 
   Future<bool> _checkCalendarDemoDisabled() async {
@@ -138,7 +139,7 @@ class _CalendarState extends State<Calendar> {
             setState(() {
               _calendarVisible = !_calendarVisible;
             });
-            _disableCalendarDemo();
+            unawaited(_disableCalendarDemo());
           },
         ),
       );
@@ -243,9 +244,7 @@ class _CalendarState extends State<Calendar> {
               onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
               calendarController: _calendarController,
               initialSelectedDay: _selectedDate,
-              onDaySelected:
-                  (date, list, list2) =>
-                      _onDaySelected(date),
+              onDaySelected: (date, list, list2) => _onDaySelected(date),
               builders: CalendarBuilders(
                 dayBuilder: (context, date, _) =>
                     _buildCalendarDayCircle(date.day, _calendarDayColor, false),

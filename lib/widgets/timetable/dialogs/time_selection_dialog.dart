@@ -91,19 +91,17 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
                 value: index,
                 title: Text(_loc.timetable_dialogs_time_selection_manual),
                 toggleable: true,
-                onChanged: (newVal) async {
-                  DatePicker.showTimePicker(context,
-                      currentTime: DateTime.now(), onConfirm: (date) {
-                    _selectedTime = date;
-                    setState(() {
-                      _selectedValue = newVal;
-                    });
-                    Navigator.of(context).pop(_selectedTime);
-                  },
-                      showSecondsColumn: false,
-                      showTitleActions: true,
-                      locale: LocaleType.de);
+                onChanged: (newVal) async => DatePicker.showTimePicker(context,
+                    currentTime: DateTime.now(), onConfirm: (date) {
+                  _selectedTime = date;
+                  setState(() {
+                    _selectedValue = newVal;
+                  });
+                  Navigator.of(context).pop(_selectedTime);
                 },
+                    showSecondsColumn: false,
+                    showTitleActions: true,
+                    locale: LocaleType.de),
               );
             }
           },
@@ -111,19 +109,13 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.timetable_dialogs_time_selection_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
-          child: Text(
-            _loc.timetable_dialogs_time_selection_okay,
-            style: TextStyle(color: Theme.of(context).primaryColor),
-          ),
           onPressed: () {
             if (_selectedValue != 8) {
               _selectedTime = _startTime
@@ -132,6 +124,10 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
             }
             Navigator.of(context).pop(_selectedTime);
           },
+          child: Text(
+            _loc.timetable_dialogs_time_selection_okay,
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
         )
       ],
     );

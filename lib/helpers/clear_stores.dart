@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 const alwaysClearStores = false;
 const buildNrAfterWhichToClearStores = 0;
 
-Future clearData({
+Future<void> clearData({
   bool calendarCategories = false,
   bool calendarEvents = false,
   bool faculties = false,
@@ -35,7 +35,7 @@ Future clearData({
   }
 }
 
-Future resetStoresAfterNewVersion() async {
+Future<void> resetStoresAfterNewVersion() async {
   final PackageInfo packageInfo = await PackageInfo.fromPlatform();
   final SharedPreferences prefs = await SharedPreferences.getInstance();
 
@@ -48,5 +48,5 @@ Future resetStoresAfterNewVersion() async {
     AppLogger.d('cleared events and deltaToken');
   }
 
-  prefs.setInt('lastBuildNr', buildNr);
+  unawaited(prefs.setInt('lastBuildNr', buildNr));
 }

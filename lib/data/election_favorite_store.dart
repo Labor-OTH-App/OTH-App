@@ -17,13 +17,13 @@ class ElectionFavoriteStore {
   factory ElectionFavoriteStore() => _singleton;
   static final _singleton = ElectionFavoriteStore._();
 
-  Future insert(List<Candidate> favoriteCandidates) async {
+  Future<void> insert(List<Candidate> favoriteCandidates) async {
     for (final Candidate candidate in favoriteCandidates) {
       await _favoriteCandidateStore.add(await _db, candidate.toMap());
     }
   }
 
-  Future update(List<Candidate> favoriteCandidates) async {
+  Future<void> update(List<Candidate> favoriteCandidates) async {
     final Database db = await _db;
     await db.transaction((txn) async {
       await _favoriteCandidateStore.delete(txn);
@@ -34,13 +34,13 @@ class ElectionFavoriteStore {
     });
   }
 
-  Future delete(Candidate favoriteCandidate) async {
+  Future<void> delete(Candidate favoriteCandidate) async {
     final finder =
         Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
     await _favoriteCandidateStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _favoriteCandidateStore.delete(await _db);
   }
 
@@ -53,7 +53,7 @@ class ElectionFavoriteStore {
     }).toList();
   }
 
-  Future updateFavoriteCandidate(Candidate favoriteCandidate) async {
+  Future<void> updateFavoriteCandidate(Candidate favoriteCandidate) async {
     final finder =
         Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
     await _favoriteCandidateStore.update(await _db, favoriteCandidate.toMap(),

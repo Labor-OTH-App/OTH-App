@@ -39,9 +39,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
     return Scaffold(
       appBar: _appBarView(),
       body: GestureDetector(
-          onTap: () {
-            FocusScope.of(context).requestFocus(FocusNode());
-          },
+          onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
           child: SingleChildScrollView(
             child: SizedBox(
               // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
@@ -62,7 +60,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
           IconButton(
             icon: const Icon(Icons.bookmark),
             tooltip: _loc.candidate_overview_show_favorites,
-            onPressed: () => Navigator.pushNamed(
+            onPressed: () async => Navigator.pushNamed(
                 context, CandidateFavoritesScreen.routeName),
           )
         ],
@@ -123,9 +121,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
-                  onPressed: () {
-                    setStateForFilterType('Senat');
-                  },
+                  onPressed: () => setStateForFilterType('Senat'),
                   child: Text(_loc.candidate_overview_senate),
                 ),
               ),
@@ -143,9 +139,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
-                  onPressed: () {
-                    setStateForFilterType('Studentischer Konvent');
-                  },
+                  onPressed: () =>
+                      setStateForFilterType('Studentischer Konvent'),
                   child: Text(_loc.candidate_overview_convention),
                 ),
               ),
@@ -163,9 +158,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
                         ? MaterialStateProperty.all<Color>(Colors.white)
                         : MaterialStateProperty.all<Color>(Colors.black),
                   ),
-                  onPressed: () {
-                    setStateForFilterType('Fakultaetsrat');
-                  },
+                  onPressed: () => setStateForFilterType('Fakultaetsrat'),
                   child: Text(_loc.candidate_overview_faculty_council),
                 ),
               ),

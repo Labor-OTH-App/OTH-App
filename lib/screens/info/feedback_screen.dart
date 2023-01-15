@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -233,69 +234,49 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Widget _buildSelectedImageButton(
           {@required ImageProvider img, @required int iImg}) =>
       GestureDetector(
-        onLongPress: () => [_showImageDeleteDialog(context, iImg)],
-        onTap: () => [_showImage(context, img, iImg)],
+        onLongPress: () async => [_showImageDeleteDialog(context, iImg)],
+        onTap: () async => [_showImage(context, img, iImg)],
         child: SizedBox(
             width: 48,
             height: 48,
             child: CircleAvatar(radius: 48, backgroundImage: img)),
       );
 
-  void _showImage(BuildContext context, ImageProvider imageProvider, int iImg) {
-    showDialog<bool>(
-        context: context,
-        builder: (context) {
-          if (selectedImages.length <= iImg) {
-            return AlertDialog(
-                title: Text(_loc.feedback_alert_show_image_title),
-                //content: Text(message),
-                actions: <Widget>[
-                  TextButton(
-                    child: Text(
-                      _loc.feedback_dialog_show_image_maximum_action_ok,
-                      style: TextStyle(color: Theme.of(context).primaryColor),
-                    ),
-                    onPressed: () {
-                      Navigator.of(context, rootNavigator: true).pop();
-                    },
-                  )
-                ]);
-          } else {
-            return GestureDetector(
-                onTap: () {
-                  Navigator.of(context, rootNavigator: true).pop();
-                },
-                child: PhotoView(
-                  imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
-                  minScale: PhotoViewComputedScale.contained,
-                  maxScale: 5.0,
-                ));
-          }
-        });
-  }
+  Future<void> _showImage(
+          BuildContext context, ImageProvider imageProvider, int iImg) async =>
+      showDialog(
+          context: context,
+          builder: (context) {
+            if (selectedImages.length <= iImg) {
+              return AlertDialog(
+                  title: Text(_loc.feedback_alert_show_image_title),
+                  //content: Text(message),
+                  actions: <Widget>[
+                    TextButton(
+                      onPressed: Navigator.of(context, rootNavigator: true).pop,
+                      child: Text(
+                        _loc.feedback_dialog_show_image_maximum_action_ok,
+                        style: TextStyle(color: Theme.of(context).primaryColor),
+                      ),
+                    )
+                  ]);
+            } else {
+              return GestureDetector(
+                  onTap: Navigator.of(context, rootNavigator: true).pop,
+                  child: PhotoView(
+                    imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
+                    minScale: PhotoViewComputedScale.contained,
+                    maxScale: 5.0,
+                  ));
+            }
+          });
 
   Widget _buildSendButton({@required String text, @required Function onTap}) =>
-      //return GestureDetector(
       FloatingActionButton.extended(
-        //onTap: () => onTap(),
         onPressed: onTap,
         label: Text(text),
         icon: const Icon(Icons.forward_to_inbox),
         backgroundColor: Colors.black,
-/*      child: Container(
-        //width: queryData.size.width * 0.21,
-        width: 20,
-        height: 48,
-        decoration: BoxDecoration(
-            color: Colors.black, borderRadius: BorderRadius.circular(8)),
-        child: Padding(
-          padding: const EdgeInsets.only(left: 6.0, right: 6.0, top: 12.0),
-          child: Text(text,
-              style: const TextStyle(color: Colors.white, fontSize: 18.0),
-              textAlign: TextAlign.center,
-              maxLines: 1),
-        ),
-      ),*/
       );
 
   Future<void> _uploadImage() async {
@@ -307,38 +288,48 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         setState(() {});
       }
     } else {
-      _showImageMaximumDialog(context);
+      unawaited(_showImageMaximumDialog(context));
     }
   }
 
-  void _showImageMaximumDialog(BuildContext context) {
-    showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: Text(_loc.feedback_dialog_show_image_maximum_title),
-              //content: Text(message),
-              actions: <Widget>[
-                TextButton(
-                  child: Text(
-                    'Ok',
-                    style: TextStyle(color: Theme.of(context).primaryColor),
+  Future<void> _showImageMaximumDialog(BuildContext context) async =>
+      showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+                title: Text(_loc.feedback_dialog_show_image_maximum_title),
+                //content: Text(message),
+                actions: <Widget>[
+                  TextButton(
+                    onPressed: Navigator.of(context, rootNavigator: true).pop,
+                    child: Text(
+                      'Ok',
+                      style: TextStyle(color: Theme.of(context).primaryColor),
+                    ),
                   ),
-                  onPressed: () {
-                    Navigator.of(context, rootNavigator: true).pop();
-                  },
-                ),
-              ],
-            ));
-  }
+                ],
+              ));
 
-  void _showImageDeleteDialog(BuildContext context, int iImg) {
-    showDialog<bool>(
-        context: context,
-        builder: (context) {
-          if (selectedImages.length <= iImg) {
-            return AlertDialog(
-                title:
-                    Text(_loc.feedback_dialog_show_image_delete_title_no_image),
+  Future<void> _showImageDeleteDialog(BuildContext context, int iImg) async =>
+      showDialog(
+          context: context,
+          builder: (context) {
+            if (selectedImages.length <= iImg) {
+              return AlertDialog(
+                  title: Text(
+                      _loc.feedback_dialog_show_image_delete_title_no_image),
+                  //content: Text(message),
+                  actions: <Widget>[
+                    TextButton(
+                      onPressed: Navigator.of(context, rootNavigator: true).pop,
+                      child: Text(
+                        _loc.feedback_dialog_show_image_delete_action_ok,
+                        style: TextStyle(color: Theme.of(context).primaryColor),
+                      ),
+                    )
+                  ]);
+            } else {
+              return AlertDialog(
+                title: Text(_loc.feedback_dialog_show_image_delete_title),
                 //content: Text(message),
                 actions: <Widget>[
                   TextButton(
@@ -347,62 +338,44 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                       style: TextStyle(color: Theme.of(context).primaryColor),
                     ),
                     onPressed: () {
+                      selectedImages.removeAt(iImg);
+                      setState(() {});
                       Navigator.of(context, rootNavigator: true).pop();
                     },
-                  )
-                ]);
-          } else {
-            return AlertDialog(
-              title: Text(_loc.feedback_dialog_show_image_delete_title),
-              //content: Text(message),
-              actions: <Widget>[
-                TextButton(
-                  child: Text(
-                    _loc.feedback_dialog_show_image_delete_action_ok,
-                    style: TextStyle(color: Theme.of(context).primaryColor),
                   ),
-                  onPressed: () {
-                    selectedImages.removeAt(iImg);
-                    setState(() {});
-                    Navigator.of(context, rootNavigator: true).pop();
-                  },
-                ),
-                TextButton(
-                  child: Text(
-                    _loc.feedback_dialog_show_image_delete_action_cancel,
-                    style: TextStyle(color: Theme.of(context).primaryColor),
+                  TextButton(
+                    onPressed: Navigator.of(context, rootNavigator: true).pop,
+                    child: Text(
+                      _loc.feedback_dialog_show_image_delete_action_cancel,
+                      style: TextStyle(color: Theme.of(context).primaryColor),
+                    ),
                   ),
-                  onPressed: () {
-                    Navigator.of(context, rootNavigator: true).pop();
-                  },
-                ),
-              ],
-            );
-          }
-        });
-  }
+                ],
+              );
+            }
+          });
 
-  void _showSendingResponseDialog(BuildContext context, String text) {
-    showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: Text(text),
-              //content: Text(message),
-              actions: <Widget>[
-                TextButton(
-                  child: Text(
-                    _loc.feedback_dialog_sending_response_ok,
-                    style: TextStyle(color: Theme.of(context).primaryColor),
+  Future<void> _showSendingResponseDialog(
+          BuildContext context, String text) async =>
+      showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+                title: Text(text),
+                //content: Text(message),
+                actions: <Widget>[
+                  TextButton(
+                    child: Text(
+                      _loc.feedback_dialog_sending_response_ok,
+                      style: TextStyle(color: Theme.of(context).primaryColor),
+                    ),
+                    onPressed: () {
+                      FocusManager.instance.primaryFocus
+                          ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
+                      Navigator.of(context).popUntil((route) => route.isFirst);
+                    },
                   ),
-                  onPressed: () {
-                    FocusManager.instance.primaryFocus
-                        ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
-                    Navigator.of(context).popUntil((route) => route.isFirst);
-                  },
-                ),
-              ],
-            ));
-  }
+                ],
+              ));
 
   Future<void> _sendFeedback() async {
     _msgEmpty = false;
@@ -457,8 +430,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       } else {
         throw Exception('FeedbackFailed');
       }
-      _showSendingResponseDialog(
-          context, _loc.feedback_dialog_sending_response_success);
+      unawaited(_showSendingResponseDialog(
+          context, _loc.feedback_dialog_sending_response_success));
       //reset screen
       selectedImages.clear();
       _catMissing = false;
@@ -468,8 +441,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       _messageController.clear();
       setState(() {});
     } on Exception catch (error, stacktrace) {
-      _showSendingResponseDialog(
-          context, _loc.feedback_dialog_sending_response_error);
+      unawaited(_showSendingResponseDialog(
+          context, _loc.feedback_dialog_sending_response_error));
       AppLogger.e('Error while sending feedback.', error, stacktrace);
       return Future.error(error);
     }

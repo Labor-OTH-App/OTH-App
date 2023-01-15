@@ -17,13 +17,13 @@ class JobMarketFavoriteJobsStore {
   factory JobMarketFavoriteJobsStore() => _singleton;
   static final _singleton = JobMarketFavoriteJobsStore._();
 
-  Future insert(List<JobItem> favoriteJobItems) async {
+  Future<void> insert(List<JobItem> favoriteJobItems) async {
     for (final JobItem jobItem in favoriteJobItems) {
       await _favoriteJobStore.add(await _db, jobItem.toMap());
     }
   }
 
-  Future update(List<JobItem> favoriteJobItems) async {
+  Future<void> update(List<JobItem> favoriteJobItems) async {
     final Database db = await _db;
     await db.transaction((txn) async {
       await _favoriteJobStore.delete(txn);
@@ -34,12 +34,12 @@ class JobMarketFavoriteJobsStore {
     });
   }
 
-  Future delete(JobItem favoriteJobItem) async {
+  Future<void> delete(JobItem favoriteJobItem) async {
     final finder = Finder(filter: Filter.matches('url', favoriteJobItem.url));
     await _favoriteJobStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _favoriteJobStore.delete(await _db);
   }
 
@@ -52,7 +52,7 @@ class JobMarketFavoriteJobsStore {
     }).toList();
   }
 
-  Future updateFavoriteJob(JobItem favoriteJobItem) async {
+  Future<void> updateFavoriteJob(JobItem favoriteJobItem) async {
     final finder =
         Finder(filter: Filter.matches('id', favoriteJobItem.id.toString()));
     await _favoriteJobStore.update(await _db, favoriteJobItem.toMap(),

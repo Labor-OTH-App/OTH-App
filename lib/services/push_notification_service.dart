@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -25,7 +26,7 @@ class PushNotificationService {
       final settings = await fcm.requestPermission();
       AppLogger.d('permissions requested: ${settings.authorizationStatus}');
       // ignore: use_build_context_synchronously
-      _checkInitialMessage(context);
+      unawaited(_checkInitialMessage(context));
     }
     final token = await fcm.getToken();
     AppLogger.d('My FCM Token:\n$token');
@@ -64,7 +65,8 @@ class PushNotificationService {
       for (final String route in routes) {
         final arguments =
             _argumentsProvider.getRouteArguments('/$route', message.data);
-        Navigator.pushNamed(context, '/$route', arguments: arguments);
+        unawaited(
+            Navigator.pushNamed(context, '/$route', arguments: arguments));
       }
     }
   }

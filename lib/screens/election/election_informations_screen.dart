@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
@@ -36,10 +38,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     _loc = AppLocalizations.of(context);
 
     if (mounted && _bool == false) {
-      getTextFor(_type).then((val) => setState(() {
+      unawaited(getTextFor(_type).then((val) => setState(() {
             _whatTo = val;
             _bool = true;
-          }));
+          })));
     }
 
     return Scaffold(
@@ -47,9 +49,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
         title: Text(_loc.election_informations_title.toUpperCase()),
       ),
       body: GestureDetector(
-        onTap: () {
-          FocusScope.of(context).requestFocus(FocusNode());
-        },
+        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
         child: SingleChildScrollView(
             child: SizedBox(
           // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
@@ -85,12 +85,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                           ? MaterialStateProperty.all<Color>(Colors.white)
                           : MaterialStateProperty.all<Color>(Colors.black),
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _type = ElectionType.senate;
-                        _bool = false;
-                      });
-                    },
+                    onPressed: () => setState(() {
+                      _type = ElectionType.senate;
+                      _bool = false;
+                    }),
                     child: Text(_loc.election_informations_senate),
                   ),
                 ),
@@ -108,12 +106,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                           ? MaterialStateProperty.all<Color>(Colors.white)
                           : MaterialStateProperty.all<Color>(Colors.black),
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _type = ElectionType.convention;
-                        _bool = false;
-                      });
-                    },
+                    onPressed: () => setState(() {
+                      _type = ElectionType.convention;
+                      _bool = false;
+                    }),
                     child: Text(_loc.election_informations_convention),
                   ),
                 ),
@@ -131,12 +127,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                           ? MaterialStateProperty.all<Color>(Colors.white)
                           : MaterialStateProperty.all<Color>(Colors.black),
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _type = ElectionType.facultyCouncil;
-                        _bool = false;
-                      });
-                    },
+                    onPressed: () => setState(() {
+                      _type = ElectionType.facultyCouncil;
+                      _bool = false;
+                    }),
                     child: Text(_loc.election_informations_faculty_council),
                   ),
                 ),

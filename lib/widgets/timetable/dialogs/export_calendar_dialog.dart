@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,7 +33,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   @override
   void initState() {
     super.initState();
-    _retrieveCalendars();
+    unawaited(_retrieveCalendars());
   }
 
   @override
@@ -45,8 +47,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         width: MediaQuery.of(context).size.height * 0.5,
         child: ListView.builder(
           itemCount: _calendars?.length ?? 0,
-          itemBuilder: (context, index) =>
-              RadioListTile<Calendar>(
+          itemBuilder: (context, index) => RadioListTile<Calendar>(
             title: Text(_calendars[index].name),
             activeColor: Color(_calendars[index].color),
             value: _calendars[index],
@@ -62,22 +63,18 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.timetable_dialogs_export_calendar_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
+            onPressed: exportCalendar,
             child: Text(
               _loc.timetable_dialogs_export_calendar_export,
               style: TextStyle(color: Theme.of(context).primaryColor),
-            ),
-            onPressed: () {
-              exportCalendar();
-            })
+            ))
       ],
     );
   }
@@ -87,13 +84,13 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       await _addEventsToCalendar();
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(
+      unawaited(showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_error_no_calendar,
-      );
+      ));
     }
   }
 
-  Future _addEventsToCalendar() async {
+  Future<void> _addEventsToCalendar() async {
     final TimetableState state = BlocProvider.of<TimetableBloc>(context).state;
     if (state is TimetableLoaded) {
       _subjects = state.subjects;
@@ -113,14 +110,14 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
 
       if (!mounted) return;
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(
+      unawaited(showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_success,
-      );
+      ));
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(
+      unawaited(showSuccessOrFailureDialog(
         _loc.timetable_dialogs_export_calendar_error_no_subjects,
-      );
+      ));
     }
   }
 
@@ -132,9 +129,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
           if (!mounted) return;
           Navigator.of(context).pop();
-          showSuccessOrFailureDialog(
+          unawaited(showSuccessOrFailureDialog(
             _loc.timetable_dialogs_export_calendar_error_permission,
-          );
+          ));
           return;
         }
       }
@@ -155,19 +152,16 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     }
   }
 
-  void showSuccessOrFailureDialog(String text) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(text),
-        actions: <Widget>[
-          TextButton(
-              child: Text(_loc.timetable_dialogs_export_calendar_dialog_okay),
-              onPressed: () {
-                Navigator.of(context).pop();
-              }),
-        ],
-      ),
-    );
-  }
+  Future<void> showSuccessOrFailureDialog(String text) async => showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(text),
+          actions: <Widget>[
+            TextButton(
+                onPressed: Navigator.of(context).pop,
+                child:
+                    Text(_loc.timetable_dialogs_export_calendar_dialog_okay)),
+          ],
+        ),
+      );
 }

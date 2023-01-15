@@ -11,10 +11,9 @@ class OverviewItemWidget extends StatelessWidget {
 
   const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
 
-  void _openFacultyFreeRooms(BuildContext context) {
-    Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
-        arguments: buildings);
-  }
+  Future<void> _openFacultyFreeRooms(BuildContext context) async =>
+      Navigator.pushNamed(context, RoomFinderDetailRoomsScreen.routeName,
+          arguments: buildings);
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +32,7 @@ class OverviewItemWidget extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
               child: InkWell(
-                onTap: () => _openFacultyFreeRooms(context),
+                onTap: () async => _openFacultyFreeRooms(context),
                 child: Column(
                   children: <Widget>[
                     Padding(
@@ -96,7 +95,7 @@ class OverviewItemWidget extends StatelessWidget {
                           ),
                           if (buildings.plans.isNotEmpty)
                             GestureDetector(
-                                onTap: () => showDialog(
+                                onTap: () async => showDialog(
                                     context: context,
                                     builder: (context) =>
                                         _buildPlanDialog(context, loc)),
@@ -148,7 +147,7 @@ class OverviewItemWidget extends StatelessWidget {
                     IconButton(
                       icon: const Icon(Icons.picture_as_pdf,
                           size: 30, color: Colors.black),
-                      onPressed: () => Navigator.pushNamed(
+                      onPressed: () async => Navigator.pushNamed(
                         context,
                         PdfFromUrlScreen.routeName,
                         arguments: PdfScreenArguments(

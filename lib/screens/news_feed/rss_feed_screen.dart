@@ -39,11 +39,11 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   @override
   void initState() {
     super.initState();
-    _saveLastVisitedDate();
+    unawaited(_saveLastVisitedDate());
     _refreshCompleter = Completer<void>();
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
     return _refreshCompleter.future;
   }
@@ -69,11 +69,9 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
           IconButton(
             icon: const Icon(Icons.filter_list),
             tooltip: _loc.rss_feed_tooltip_filter,
-            onPressed: () {
-              showDialog(
-                  context: context,
-                  builder: (ctx) => const FacultyFilterDialog());
-            },
+            onPressed: () async => showDialog(
+                context: context,
+                builder: (ctx) => const FacultyFilterDialog()),
           )
         ],
       );
@@ -144,6 +142,6 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   static Future<void> _saveLastVisitedDate() async {
     final int timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
-    prefs.setInt('last_visited_news_feed', timestamp);
+    unawaited(prefs.setInt('last_visited_news_feed', timestamp));
   }
 }

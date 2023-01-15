@@ -54,22 +54,18 @@ class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.timetable_dialogs_repetition_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
+          onPressed: () => Navigator.of(context).pop(_selectedRepetition),
           child: Text(
             _loc.timetable_dialogs_repetition_okay,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop(_selectedRepetition);
-          },
         )
       ],
     );

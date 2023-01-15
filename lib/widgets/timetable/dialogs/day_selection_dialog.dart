@@ -49,22 +49,18 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.timetable_dialogs_day_selection_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
           child: Text(
             _loc.timetable_dialogs_day_selection_okay,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop(_selectedDay);
-          },
+          onPressed: () => Navigator.of(context).pop(_selectedDay),
         )
       ],
     );

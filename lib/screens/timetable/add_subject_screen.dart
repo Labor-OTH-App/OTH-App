@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -158,12 +160,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       _formKey.currentState.save();
 
       if (_subject.color == null) {
-        _showMissingInformationDialog();
+        unawaited(_showMissingInformationDialog());
         return;
       }
 
       if (_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
-        _showMissingOccurrenceDialog();
+        unawaited(_showMissingOccurrenceDialog());
         return;
       }
 
@@ -181,43 +183,38 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       if (editMode) Navigator.of(context).pop();
       Navigator.of(context).pop();
     } else {
-      _showMissingInformationDialog();
+      unawaited(_showMissingInformationDialog());
     }
   }
 
-  void _showMissingOccurrenceDialog() {
-    _showMissingDialog(
-      _loc.timetable_add_subject_dialog_missing_occurrence_title,
-      _loc.timetable_add_subject_dialog_missing_occurrence_content,
-    );
-  }
+  Future<void> _showMissingOccurrenceDialog() async => _showMissingDialog(
+        _loc.timetable_add_subject_dialog_missing_occurrence_title,
+        _loc.timetable_add_subject_dialog_missing_occurrence_content,
+      );
 
-  void _showMissingInformationDialog() {
-    _showMissingDialog(
-      _loc.timetable_add_subject_dialog_missing_informations_title,
-      _loc.timetable_add_subject_dialog_missing_informations_content,
-    );
-  }
+  Future<void> _showMissingInformationDialog() async => _showMissingDialog(
+        _loc.timetable_add_subject_dialog_missing_informations_title,
+        _loc.timetable_add_subject_dialog_missing_informations_content,
+      );
 
-  void _showMissingDialog(String title, String content) {
-    showDialog(
-        context: context,
-        builder: (ctx) => AlertDialog(
-              title: Text(title),
-              content: Text(content),
-              actions: [
-                TextButton(
-                  child: Text(
-                    _loc.timetable_add_subject_dialog_missing_okay,
-                    style: TextStyle(color: Theme.of(context).primaryColor),
-                  ),
-                  onPressed: () => Navigator.of(context).pop(),
-                )
-              ],
-            ));
-  }
+  Future<void> _showMissingDialog(String title, String content) async =>
+      showDialog(
+          context: context,
+          builder: (ctx) => AlertDialog(
+                title: Text(title),
+                content: Text(content),
+                actions: [
+                  TextButton(
+                    onPressed: Navigator.of(context).pop,
+                    child: Text(
+                      _loc.timetable_add_subject_dialog_missing_okay,
+                      style: TextStyle(color: Theme.of(context).primaryColor),
+                    ),
+                  )
+                ],
+              ));
 
-  Future _saveTimetableOccurrences() async {
+  Future<void> _saveTimetableOccurrences() async {
     final Subject originalSubject =
         await TimetableStore.instance.get(_subject.id);
 
@@ -289,7 +286,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       periods = state.metaData.semesterPeriods;
     } else {
       final LoadingIndicator loading = LoadingIndicator(context);
-      loading.show(context);
+      unawaited(loading.show(context));
       try {
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
       } on Exception catch (error, stacktrace) {

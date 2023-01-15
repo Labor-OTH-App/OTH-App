@@ -100,7 +100,8 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
         ),
       ));
 
-  Future _asyncConfirmDialog(BuildContext context) async => showDialog(
+  Future<ConfirmAction> _asyncConfirmDialog(BuildContext context) async =>
+      showDialog<ConfirmAction>(
         context: context,
         barrierDismissible: false, // user must tap button for close dialog!
         builder: (context) => AlertDialog(
@@ -108,16 +109,12 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
           content: Text(_loc.job_market_favorites_alert_remove_content),
           actions: [
             TextButton(
+              onPressed: () => Navigator.of(context).pop(ConfirmAction.cancel),
               child: Text(_loc.job_market_favorites_alert_remove_cancel),
-              onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.cancel);
-              },
             ),
             TextButton(
+              onPressed: () => Navigator.of(context).pop(ConfirmAction.accept),
               child: Text(_loc.job_market_favorites_alert_remove_okay),
-              onPressed: () {
-                Navigator.of(context).pop(ConfirmAction.accept);
-              },
             )
           ],
         ),

@@ -142,7 +142,7 @@ class _FoodListState extends State<FoodList> {
     ));
     widgetList.addAll(foodList[group].map((food) => InkWell(
           // this enables us to focus the item and make the food list navigable via keyboard/dpad
-          onTap: () => {},
+          onTap: () {},
           child: Card(
             margin: const EdgeInsets.only(left: 4, right: 4, bottom: 1),
             elevation: 2,
@@ -164,7 +164,7 @@ class _FoodListState extends State<FoodList> {
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
                 leading: GestureDetector(
-                  onTap: () => _showImage(
+                  onTap: () async => _showImage(
                       context, _giveImage(food)), //_giveImage(food)),
                   child: ConstrainedBox(
                       constraints: const BoxConstraints(
@@ -191,22 +191,19 @@ class _FoodListState extends State<FoodList> {
               image: AssetImage(
                   'assets/icons/mensa_extra/No_image_available.png'));
 
-  void _showImage(BuildContext context, Image img) {
-    if (img != null) {
-      showGeneralDialog(
-          context: context,
-          pageBuilder: (dialogContex, animation, secondaryAnimation) =>
-              GestureDetector(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: PhotoView(
-                    imageProvider: img.image,
-                    minScale: PhotoViewComputedScale.contained,
-                    maxScale: 5.0,
-                  )));
-    }
-  }
+  Future<void> _showImage(BuildContext context, Image img) async =>
+      (img != null)
+          ? showGeneralDialog(
+              context: context,
+              pageBuilder: (dialogContex, animation, secondaryAnimation) =>
+                  GestureDetector(
+                      onTap: Navigator.of(context).pop,
+                      child: PhotoView(
+                        imageProvider: img.image,
+                        minScale: PhotoViewComputedScale.contained,
+                        maxScale: 5.0,
+                      )))
+          : () => {};
 
   Widget _buildTrailingIcon(Food food) => Column(
         crossAxisAlignment: CrossAxisAlignment.end,

@@ -92,7 +92,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       _favouriteJobItems.add(jobItem);
     }
 
-    _jobMarketFavoriteJobsStore.update(_favouriteJobItems);
+    unawaited(_jobMarketFavoriteJobsStore.update(_favouriteJobItems));
   }
 
   void _deleteFavouritesList() {
@@ -107,7 +107,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     }
 
     _favouriteJobItems = [];
-    _jobMarketFavoriteJobsStore.deleteAll();
+    unawaited(_jobMarketFavoriteJobsStore.deleteAll());
   }
 
   List<JobItem> _markFavoriteJobs(

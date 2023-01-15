@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -40,7 +42,8 @@ class CalendarRepository {
     final List<EventCategory> eventCategories =
         await _calendarService.getAllCategories();
 
-    _calendarCategoriesStore.update(eventCategories, saveSelection: true);
+    unawaited(
+        _calendarCategoriesStore.update(eventCategories, saveSelection: true));
 
     return eventCategories;
   }

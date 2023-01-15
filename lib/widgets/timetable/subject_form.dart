@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
@@ -73,8 +75,8 @@ class _SubjectFormState extends State<SubjectForm> {
   void initState() {
     super.initState();
 
-    _setUsedAndShownColors();
-    _loadProfessors();
+    unawaited(_setUsedAndShownColors());
+    unawaited(_loadProfessors());
 
     _subject = widget.subject;
     if (_subject.color != null) {
@@ -91,7 +93,7 @@ class _SubjectFormState extends State<SubjectForm> {
     FocusScope.of(context).requestFocus(nextFocus);
   }
 
-  Future _setUsedAndShownColors() async {
+  Future<void> _setUsedAndShownColors() async {
     final List<Subject> subjects = await TimetableStore.instance.getAll();
     for (final Subject s in subjects) {
       _usedColors.add(s.color);
@@ -103,7 +105,7 @@ class _SubjectFormState extends State<SubjectForm> {
     setState(() {});
   }
 
-  Future _loadProfessors() async {
+  Future<void> _loadProfessors() async {
     final List<Faculty> faculties = await FacultyStore.instance.getAll();
     for (final Faculty faculty in faculties) {
       if (faculty.professors != null && faculty.professors.isNotEmpty) {
@@ -409,25 +411,23 @@ class _SubjectFormState extends State<SubjectForm> {
         width: 75,
         height: textFieldHeight,
         child: TextButton(
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: Text(_loc.timetable_subject_color_select),
-                  content: SingleChildScrollView(
-                    child: BlockPicker(
-                      pickerColor: _selectedColor,
-                      onColorChanged: (color) {
-                        _selectColor(color);
-                        Navigator.of(context, rootNavigator: true)
-                            .pop('dialog');
-                      },
-                      availableColors: defaultColors,
+            onPressed: () async => showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(_loc.timetable_subject_color_select),
+                    content: SingleChildScrollView(
+                      child: BlockPicker(
+                        pickerColor: _selectedColor,
+                        onColorChanged: (color) {
+                          _selectColor(color);
+                          Navigator.of(context, rootNavigator: true)
+                              .pop('dialog');
+                        },
+                        availableColors: defaultColors,
+                      ),
                     ),
                   ),
                 ),
-              );
-            },
             style: TextButton.styleFrom(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(borderRadius),

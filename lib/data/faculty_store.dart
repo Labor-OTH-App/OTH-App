@@ -17,13 +17,13 @@ class FacultyStore {
   factory FacultyStore() => _singleton;
   static final _singleton = FacultyStore._();
 
-  Future insert(List<Faculty> faculties) async {
+  Future<void> insert(List<Faculty> faculties) async {
     for (final Faculty faculty in faculties) {
       await _facultyStore.add(await _db, faculty.toMap());
     }
   }
 
-  Future update(List<Faculty> faculties, {bool saveFeedSelection}) async {
+  Future<void> update(List<Faculty> faculties, {bool saveFeedSelection}) async {
     if (saveFeedSelection) {
       final List<Faculty> savedFaculties = await getAll();
       for (final Faculty faculty in savedFaculties) {
@@ -48,13 +48,13 @@ class FacultyStore {
     });
   }
 
-  Future delete(Faculty faculty) async {
+  Future<void> delete(Faculty faculty) async {
     final finder =
         Finder(filter: Filter.matches('identifier', faculty.identifier));
     await _facultyStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _facultyStore.delete(await _db);
   }
 

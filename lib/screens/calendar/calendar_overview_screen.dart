@@ -45,7 +45,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   @override
   void initState() {
-    _getNotificationNames();
+    unawaited(_getNotificationNames());
     _refreshCompleter = Completer<void>();
     super.initState();
     final DateTime now = DateTime.now();
@@ -54,7 +54,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     notificationTitle = [];
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<CalendarBloc>(context).add(UpdateCalendar());
     return _refreshCompleter.future;
   }
@@ -85,13 +85,11 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     await showSearch(context: context, delegate: CalendarSearchDelegate());
   }
 
-  void _showFilterDialog() {
-    showDialog(
-        context: context,
-        builder: (ctx) => EventCategoryDialog(
-              selectedDate: _selectedDate,
-            ));
-  }
+  Future<void> _showFilterDialog() async => showDialog(
+      context: context,
+      builder: (ctx) => EventCategoryDialog(
+            selectedDate: _selectedDate,
+          ));
 
   void _scrollToOffset([double offset]) {
     // check if offset is given
@@ -229,9 +227,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           IconButton(
             icon: const Icon(Icons.filter_list),
             tooltip: _loc.calendar_overview_tooltip_filter_list,
-            onPressed: () {
-              _showFilterDialog();
-            },
+            onPressed: _showFilterDialog,
           )
         ],
       );

@@ -27,6 +27,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
     _loc = AppLocalizations.of(context);
 
     return FutureBuilder<BusStartLocation>(
+      // ignore: discarded_futures
       future: _busStartLocationRepository.getStoredBusStartLocation(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
@@ -77,7 +78,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
               ],
             ),
           ),
-          onTap: () => showDialog(
+          onTap: () async => showDialog(
             context: context,
             builder: (ctx) =>
                 createSelectedBusConnectionDialog(busStartLocations),
@@ -109,8 +110,8 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
         ),
         actions: <Widget>[
           TextButton(
+            onPressed: Navigator.of(context).pop,
             child: Text(_loc.bus_start_location_selection_dialog_okay),
-            onPressed: () => Navigator.of(context).pop(),
           ),
         ],
       );

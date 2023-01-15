@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_event.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
@@ -65,6 +67,6 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
   }
 
   void _updateSelectedJobFilter(JobFilter jobFilter) {
-    _jobMarketSelectedFilterStore.update(jobFilter);
+    unawaited(_jobMarketSelectedFilterStore.update(jobFilter));
   }
 }

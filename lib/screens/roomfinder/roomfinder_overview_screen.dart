@@ -67,7 +67,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     });
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<RoomFinderBloc>(context).add(const UpdateRoomFinder());
     return _refreshCompleter.future;
   }
@@ -82,7 +82,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         actions: <Widget>[
           IconButton(
               icon: const Icon(Icons.map),
-              onPressed: () => Navigator.pushNamed(
+              onPressed: () async => Navigator.pushNamed(
                     context,
                     PdfFromUrlScreen.routeName,
                     arguments: PdfScreenArguments(

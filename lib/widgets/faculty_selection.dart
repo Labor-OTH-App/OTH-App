@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/providers/config.dart';
@@ -17,7 +19,7 @@ class FacultySelection extends StatelessWidget {
     final AppLocalizations loc = AppLocalizations.of(context);
 
     final config = Provider.of<Config>(context, listen: false);
-    config.loadFaculties(context);
+    unawaited(config.loadFaculties(context));
 
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.7 > 250

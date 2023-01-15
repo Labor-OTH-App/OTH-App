@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -131,15 +133,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   Widget _buildFilterTitle() => Padding(
         padding: const EdgeInsets.only(left: 10, right: 10, top: 10),
         child: GestureDetector(
-          onTap: () {
-            setState(() {
-              if (_isExpanded == true) {
-                _isExpanded = false;
-              } else {
-                _isExpanded = true;
-              }
-            });
-          },
+          onTap: () => setState(() {
+            _isExpanded = !_isExpanded;
+          }),
           child: DecoratedBox(
             decoration: BoxDecoration(
                 color: Theme.of(context).primaryColor,
@@ -150,15 +146,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                 IconButton(
                   icon: const Icon(Icons.expand_more),
                   color: Colors.transparent,
-                  onPressed: () {
-                    setState(() {
-                      if (_isExpanded == true) {
-                        _isExpanded = false;
-                      } else {
-                        _isExpanded = true;
-                      }
-                    });
-                  },
+                  onPressed: () => setState(() {
+                    _isExpanded = !_isExpanded;
+                  }),
                 ),
                 Expanded(
                   child: Text(
@@ -171,20 +161,15 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   ),
                 ),
                 IconButton(
-                    icon: Icon(
-                      _isExpanded ? Icons.expand_less : Icons.expand_more,
-                      size: dropdownIconSize,
-                    ),
-                    color: Colors.white,
-                    onPressed: () {
-                      setState(() {
-                        if (_isExpanded == true) {
-                          _isExpanded = false;
-                        } else {
-                          _isExpanded = true;
-                        }
-                      });
-                    }),
+                  icon: Icon(
+                    _isExpanded ? Icons.expand_less : Icons.expand_more,
+                    size: dropdownIconSize,
+                  ),
+                  color: Colors.white,
+                  onPressed: () => setState(() {
+                    _isExpanded = !_isExpanded;
+                  }),
+                ),
               ],
             ),
           ),
@@ -193,7 +178,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   Widget _buildJobSpecificFilterMask() {
     final config = Provider.of<Config>(context, listen: false);
-    config.loadFaculties(context);
+    unawaited(config.loadFaculties(context));
 
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 10),
@@ -295,7 +280,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                     shape: RoundedRectangleBorder(
                                         borderRadius:
                                             BorderRadius.circular(8))),
-                                //color: Colors.black,
+                                onPressed: _updateJobList,
                                 child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
@@ -316,19 +301,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                     ),
                                   ],
                                 ),
-                                /*
-                              shape: OutlineInputBorder(
-                                borderSide: BorderSide(
-                                    style: BorderStyle.none,
-                                    width: 0.0,
-                                    color: Colors.black),
-                                borderRadius: new BorderRadius.circular(8.0),
-                              )
-                              ,
-                               */
-                                onPressed: () {
-                                  _updateJobList();
-                                },
                               ),
                             ),
                           ),
@@ -397,9 +369,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       );
 
   Widget _countryField() => GestureDetector(
-        onTap: () {
-          _showCountrySingleChoiceAlertDialog(context);
-        },
+        onTap: () => _showCountrySingleChoiceAlertDialog(context),
         child: Container(
           height: textFieldHeight,
           decoration: _getBoxDecoration(),
@@ -444,12 +414,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       size: 28,
                     ),
                     padding: const EdgeInsets.only(left: 4),
-                    onPressed: () {
-                      setState(() {
-                        selectedFilter.country = '';
-                        _filterCountryController.text = '';
-                      });
-                    })
+                    onPressed: () => setState(() {
+                          selectedFilter.country = '';
+                          _filterCountryController.text = '';
+                        }))
             ],
           ),
         ),
@@ -509,11 +477,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   size: 28,
                 ),
                 padding: const EdgeInsets.only(left: 4),
-                onPressed: () {
-                  setState(() {
-                    selectedFilter.faculty = null;
-                  });
-                })
+                onPressed: () => setState(() {
+                      selectedFilter.faculty = null;
+                    }))
           else
             const Padding(
               padding: EdgeInsets.only(left: 8),
@@ -522,10 +488,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
       );
 
   Widget _industryDropDownButtonMulti() => GestureDetector(
-      onTap: () {
-        _showMultiSelect(context, jobFilterOptions.industries,
-            _loc.job_market_search_branch);
-      },
+      onTap: () async => _showMultiSelect(
+          context, jobFilterOptions.industries, _loc.job_market_search_branch),
       child: Container(
           height: textFieldHeight,
           decoration: const BoxDecoration(
@@ -568,11 +532,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       size: 28,
                     ),
                     padding: const EdgeInsets.only(left: 4),
-                    onPressed: () {
-                      setState(() {
-                        selectedFilter.industries.clear();
-                      });
-                    })
+                    onPressed: () => setState(selectedFilter.industries.clear))
               else
                 const Padding(
                   padding: EdgeInsets.only(left: 8),
@@ -581,13 +541,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
           )));
 
   Widget _jobTypeDropDownButtonMulti() => GestureDetector(
-      onTap: () {
-        _showMultiSelectJobTypes(
-          context,
-          jobFilterOptions.jobTypes,
-          _loc.job_market_search_type_of_employment,
-        );
-      },
+      onTap: () async => _showMultiSelectJobTypes(
+            context,
+            jobFilterOptions.jobTypes,
+            _loc.job_market_search_type_of_employment,
+          ),
       child: Container(
           height: textFieldHeight,
           decoration: const BoxDecoration(
@@ -848,7 +806,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   void _showCountrySingleChoiceAlertDialog(BuildContext context) {
     filteredCountries = _filterSearchResults(_filterCountryController.text);
 
-    showDialog(
+    unawaited(showDialog(
         context: context,
         builder: (context) => StatefulBuilder(
             builder: (context, setState) => AlertDialog(
@@ -898,14 +856,13 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                                       size: 24,
                                     ),
                                     padding: const EdgeInsets.only(left: 4),
-                                    onPressed: () {
-                                      setState(() {
-                                        _filterCountryController.text = '';
-                                        filteredCountries =
-                                            _filterSearchResults(
-                                                _filterCountryController.text);
-                                      });
-                                    })
+                                    onPressed: () => setState(() {
+                                          _filterCountryController.text = '';
+                                          filteredCountries =
+                                              _filterSearchResults(
+                                                  _filterCountryController
+                                                      .text);
+                                        }))
                               else
                                 Container()
                             ],
@@ -918,13 +875,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: TextButton(
+                        onPressed: Navigator.of(context).pop,
                         child: Text(
                           _loc.job_market_search_alert_cancel,
                           textAlign: TextAlign.left,
                         ),
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
                       ),
                     )
                   ],
@@ -937,12 +892,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                           : filteredCountries.length,
                       itemBuilder: (context, index) => Ink(
                         child: InkWell(
-                          onTap: () {
-                            setState(() {
-                              _setSelectedCountry(filteredCountries[index]);
-                              Navigator.pop(context);
-                            });
-                          },
+                          onTap: () => setState(() {
+                            _setSelectedCountry(filteredCountries[index]);
+                            Navigator.pop(context);
+                          }),
                           child: ListTile(
                             title: Text(filteredCountries[index]),
                           ),
@@ -950,7 +903,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                       ),
                     ),
                   ),
-                )));
+                ))));
   }
 
   void _setSelectedCountry(String country) {

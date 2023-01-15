@@ -46,7 +46,7 @@ class PdfFromDataScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.share),
-            onPressed: () => _sharePdf(context, arguments.pdf, loc),
+            onPressed: () async => _sharePdf(context, arguments.pdf, loc),
           )
         ],
       ),

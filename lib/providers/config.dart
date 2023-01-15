@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -36,7 +37,7 @@ class Config extends ChangeNotifier {
     final configData = json.encode({
       'selectedFaculty': newFaculty,
     });
-    prefs.setString('configData', configData);
+    unawaited(prefs.setString('configData', configData));
     _selectedFaculty = newFaculty;
 
     // Updating selectedInFeed of selected Faculty
