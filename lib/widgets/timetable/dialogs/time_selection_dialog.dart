@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -11,6 +12,13 @@ class TimeSelectionDialog extends StatefulWidget {
 
   @override
   State<TimeSelectionDialog> createState() => _TimeSelectionDialogState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(StringProperty('selectedTime', selectedTime));
+    properties.add(DiagnosticsProperty<bool>('startTime', startTime));
+  }
 }
 
 class _TimeSelectionDialogState extends State<TimeSelectionDialog> {

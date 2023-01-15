@@ -1,4 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -1026,6 +1027,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
         context: context,
         builder: (ctx) => const ExportCalendarDialog(),
       );
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+        .add(DiagnosticsProperty<bool>('calendarSelected', calendarSelected));
+    properties.add(StringProperty('selectedCalendar', selectedCalendar));
+  }
 }
 
 class CurrentTimeIndicatorPainter extends CustomPainter {

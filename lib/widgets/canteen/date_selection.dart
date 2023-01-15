@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
@@ -95,5 +96,16 @@ class DateSelection extends StatelessWidget {
           : null,
     );
     return [backwardButton, formattedDate, forwardButton];
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+        .add(IterableProperty<DateTime>('selectableDates', selectableDates));
+    properties.add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate));
+    properties.add(
+      DiagnosticsProperty<PageController>('pageController', pageController),
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/providers/config.dart';
@@ -74,6 +75,18 @@ class FacultySelection extends StatelessWidget {
                   ),
           )
         ],
+      ),
+    );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(StringProperty('newFaculty', newFaculty));
+    properties.add(
+      ObjectFlagProperty<ValueChanged<String>>.has(
+        'setNewFaculty',
+        setNewFaculty,
       ),
     );
   }

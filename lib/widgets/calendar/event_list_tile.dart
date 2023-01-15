@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -144,5 +145,19 @@ class EventTile extends StatelessWidget {
       AppLogger.e('Error while getting notification icon.', error, stacktrace);
       return Container();
     }
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Event>('event', event));
+    properties.add(ColorProperty('color', color));
+    properties.add(DiagnosticsProperty<bool>('roundedCorners', roundedCorners));
+    properties.add(
+      IterableProperty<PendingNotificationRequest>(
+        'activeNotifications',
+        activeNotifications,
+      ),
+    );
   }
 }

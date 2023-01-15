@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -22,6 +23,16 @@ class MultiSelectDialog<V> extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() => _MultiSelectDialogState<V>();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IterableProperty<MultiSelectDialogItem<V>>('items', items));
+    properties.add(
+      IterableProperty<V>('initialSelectedValues', initialSelectedValues),
+    );
+    properties.add(StringProperty('title', title));
+  }
 }
 
 class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {

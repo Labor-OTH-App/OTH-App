@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -201,4 +202,13 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
         centerTitle: true,
         actions: const <Widget>[],
       );
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      DiagnosticsProperty<ElectionRepository>('electionRepo', electionRepo),
+    );
+    properties.add(DiagnosticsProperty<Candidate>('candidate', candidate));
+  }
 }

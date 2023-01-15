@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -18,6 +19,12 @@ class EventCategoryDialog extends StatefulWidget {
 
   @override
   State<EventCategoryDialog> createState() => _EventCategoryDialogState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate));
+  }
 }
 
 class _EventCategoryDialogState extends State<EventCategoryDialog> {
@@ -100,6 +107,13 @@ class FilterList extends StatefulWidget {
 
   @override
   State<FilterList> createState() => _FilterListState();
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      IterableProperty<EventCategory>('eventCategories', eventCategories),
+    );
+  }
 }
 
 class _FilterListState extends State<FilterList> {

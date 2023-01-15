@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -147,6 +148,13 @@ class FacultyList extends StatefulWidget {
 
   @override
   State<FacultyList> createState() => _FacultyListState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IterableProperty<Faculty>('faculties', faculties));
+    properties.add(IterableProperty<Feed>('additionalFeeds', additionalFeeds));
+  }
 }
 
 class _FacultyListState extends State<FacultyList> {

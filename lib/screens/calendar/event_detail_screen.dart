@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -28,6 +29,12 @@ class EventDetailScreen extends StatefulWidget {
 
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Event>('event', event));
+  }
 }
 
 class _EventDetailScreenState extends State<EventDetailScreen> {
@@ -525,6 +532,19 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     });
     setState(() {});
   }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      IterableProperty<PendingNotificationRequest>(
+        'activeNotifications',
+        activeNotifications,
+      ),
+    );
+    properties
+        .add(IterableProperty<String>('notificationTitle', notificationTitle));
+  }
 }
 
 class NotificationDialog extends StatefulWidget {
@@ -543,6 +563,25 @@ class NotificationDialog extends StatefulWidget {
 
   @override
   State<NotificationDialog> createState() => _NotificationDialogState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Event>('event', event));
+    properties.add(
+      DiagnosticsProperty<GlobalKey<ScaffoldState>>(
+        'scaffoldState',
+        scaffoldState,
+      ),
+    );
+    properties.add(DiagnosticsProperty<bool>('isUpdate', isUpdate));
+    properties.add(
+      IterableProperty<PendingNotificationRequest>(
+        'updateNotification',
+        updateNotification,
+      ),
+    );
+  }
 }
 
 class _NotificationDialogState extends State<NotificationDialog> {
@@ -767,6 +806,12 @@ class _NotificationDialogState extends State<NotificationDialog> {
         )
       ],
     );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IntProperty('uuid', uuid));
   }
 }
 

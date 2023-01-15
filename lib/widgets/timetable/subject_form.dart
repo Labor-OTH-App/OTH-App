@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
@@ -22,6 +23,15 @@ class SubjectForm extends StatefulWidget {
 
   @override
   State<SubjectForm> createState() => _SubjectFormState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Subject>('subject', subject));
+    properties.add(
+      ObjectFlagProperty<Function(String p1)>.has('onChanged', onChanged),
+    );
+  }
 }
 
 class _SubjectFormState extends State<SubjectForm> {

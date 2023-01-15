@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -873,6 +874,20 @@ class _RearrangeableFeaturePageviewState
         children: columns,
       ),
     );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IterableProperty<Feature>('featureOrder', featureOrder));
+    properties.add(
+      DiagnosticsProperty<HashMap<Feature, Widget>>(
+        'featureButtonMap',
+        featureButtonMap,
+      ),
+    );
+    properties
+        .add(DiagnosticsProperty<PageController>('controller', controller));
   }
 }
 

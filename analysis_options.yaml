@@ -79,7 +79,7 @@ linter:
     cascade_invocations: false
     combinators_ordering: true
     dangling_library_doc_comments: true
-    diagnostic_describe_all_properties: false
+    diagnostic_describe_all_properties: true
     discarded_futures: true
     eol_at_end_of_file: true
     implicit_call_tearoffs: true

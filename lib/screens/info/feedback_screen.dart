@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:http/http.dart' as http;
@@ -511,5 +511,15 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       AppLogger.e('Error while sending feedback.', error, stacktrace);
       return Future.error(error);
     }
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<MediaQueryData>('queryData', queryData));
+    properties.add(IterableProperty<String>('categoryTypes', categoryTypes));
+    properties
+        .add(IterableProperty<Uint8List>('selectedImages', selectedImages));
+    properties.add(DiagnosticsProperty<AssetImage>('emptyImg', emptyImg));
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
@@ -251,6 +252,14 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
           },
         ),
       ),
+    );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      DiagnosticsProperty<JobMarketRepository>('jobMarketRepo', jobMarketRepo),
     );
   }
 }

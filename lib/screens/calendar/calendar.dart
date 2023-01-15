@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -22,6 +23,23 @@ class Calendar extends StatefulWidget {
 
   @override
   State<Calendar> createState() => _CalendarState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      ObjectFlagProperty<ScrollToOffsetCallback>.has(
+        'scrollToOffset',
+        scrollToOffset,
+      ),
+    );
+    properties.add(
+      ObjectFlagProperty<Function(DateTime p1)>.has(
+        'selectedDateCallback',
+        selectedDateCallback,
+      ),
+    );
+  }
 }
 
 class _CalendarState extends State<Calendar> {
@@ -362,6 +380,19 @@ class _CalendarState extends State<Calendar> {
       onWillPop: _saveCalendarVisibleState,
       child: _buildCalendarWidget(),
     );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      IterableProperty<PendingNotificationRequest>(
+        'activeNotifications',
+        activeNotifications,
+      ),
+    );
+    properties
+        .add(IterableProperty<DateTime>('notificationDate', notificationDate));
   }
 }
 

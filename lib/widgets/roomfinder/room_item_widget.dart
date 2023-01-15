@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/logger/logger.dart';
@@ -16,6 +17,14 @@ class RoomItemWidget extends StatefulWidget {
 
   @override
   State<RoomItemWidget> createState() => _RoomItemWidgetState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IterableProperty<Equipment>('equipments', equipments));
+    properties.add(DiagnosticsProperty<Room>('room', room));
+    properties.add(StringProperty('planUrl', planUrl));
+  }
 }
 
 class _RoomItemWidgetState extends State<RoomItemWidget> {
@@ -221,5 +230,12 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
       }
     }
     return eqItems.isNotEmpty ? eqItems.join(', ') : _loc.room_item_none;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IterableProperty<String>('eqItems', eqItems));
+    properties.add(DiagnosticsProperty<MediaQueryData>('queryData', queryData));
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:device_calendar/device_calendar.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
@@ -15,6 +16,12 @@ class ExportSubjectDialog extends StatefulWidget {
 
   @override
   State<ExportSubjectDialog> createState() => _ExportSubjectDialogState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Subject>('subject', subject));
+  }
 }
 
 class _ExportSubjectDialogState extends State<ExportSubjectDialog> {

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
@@ -11,6 +12,12 @@ class RepetitionSelectionDialog extends StatefulWidget {
   @override
   State<RepetitionSelectionDialog> createState() =>
       _RepetitionSelectionDialogState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IntProperty('selectedRepetition', selectedRepetition));
+  }
 }
 
 class _RepetitionSelectionDialogState extends State<RepetitionSelectionDialog> {

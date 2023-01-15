@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -28,6 +29,16 @@ class JobMarketSearchWidget extends StatefulWidget {
 
   @override
   State<JobMarketSearchWidget> createState() => _JobMarketSearchWidgetState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      DiagnosticsProperty<JobFilterOptions>('filterOptions', filterOptions),
+    );
+    properties
+        .add(DiagnosticsProperty<JobFilter>('selectedFilter', selectedFilter));
+  }
 }
 
 class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
@@ -995,5 +1006,36 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     matches.retainWhere((s) => s.toLowerCase().startsWith(query.toLowerCase()));
     return matches;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      IterableProperty<MultiSelectDialogItem<int>>('multiItem', multiItem),
+    );
+    properties.add(
+      IterableProperty<int>(
+        'multiSelectedJobIndustryKey',
+        multiSelectedJobIndustryKey,
+      ),
+    );
+    properties.add(
+      IterableProperty<JobIndustry>(
+        'multiSelectedJobIndustriesValues',
+        multiSelectedJobIndustriesValues,
+      ),
+    );
+    properties
+        .add(IterableProperty<String>('filteredCountries', filteredCountries));
+    properties.add(
+      DiagnosticsProperty<JobFilterOptions>(
+        'jobFilterOptions',
+        jobFilterOptions,
+      ),
+    );
+    properties
+        .add(DiagnosticsProperty<JobFilter>('selectedFilter', selectedFilter));
+    properties.add(DiagnosticsProperty<JobFilter>('savedFilter', savedFilter));
   }
 }

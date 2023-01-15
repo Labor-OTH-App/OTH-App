@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -18,6 +19,14 @@ class FreeRoomsFilter extends StatefulWidget {
 
   @override
   State<FreeRoomsFilter> createState() => _FreeRoomsFilter();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IterableProperty<String>('roomTypeFilter', roomTypeFilter));
+    properties
+        .add(IterableProperty<Equipment>('equipmentFilter', equipmentFilter));
+  }
 }
 
 class _FreeRoomsFilter extends State<FreeRoomsFilter> {
@@ -599,5 +608,46 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       multiSelectedRoomTypeKey = <int>{};
     });
     _getSearchedRooms();
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate));
+    properties.add(
+      DiagnosticsProperty<TimeOfDay>('selectedStartTime', selectedStartTime),
+    );
+    properties.add(
+      DiagnosticsProperty<TimeOfDay>('selectedEndTime', selectedEndTime),
+    );
+    properties
+        .add(StringProperty('dropDownRoomTypeValue', dropDownRoomTypeValue));
+    properties
+        .add(StringProperty('dropDownEquipmentValue', dropDownEquipmentValue));
+    properties.add(
+      IterableProperty<MultiSelectDialogItem<int>>('multiItem', multiItem),
+    );
+    properties
+        .add(IterableProperty<int>('multiSelectedEqKey', multiSelectedEqKey));
+    properties.add(
+      IterableProperty<Equipment>(
+        'multiSelectedEqValues',
+        multiSelectedEqValues,
+      ),
+    );
+    properties.add(
+      IterableProperty<int>(
+        'multiSelectedRoomTypeKey',
+        multiSelectedRoomTypeKey,
+      ),
+    );
+    properties.add(
+      IterableProperty<String>(
+        'multiSelectedRoomTypeValues',
+        multiSelectedRoomTypeValues,
+      ),
+    );
+    properties.add(DiagnosticsProperty<MediaQueryData>('queryData', queryData));
+    properties.add(StringProperty('buildingLetter', buildingLetter));
   }
 }

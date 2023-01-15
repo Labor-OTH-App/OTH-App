@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -23,6 +24,15 @@ class JobItemWidget extends StatefulWidget {
 
   @override
   State<JobItemWidget> createState() => _JobItemWidgetState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<JobItem>('jobItem', jobItem));
+    properties.add(DiagnosticsProperty<bool>('isFavorite', isFavorite));
+    properties
+        .add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
+  }
 }
 
 enum ConfirmAction { cancel, accept }
@@ -249,4 +259,12 @@ class _JobItemWidgetState extends State<JobItemWidget> {
           ],
         ),
       );
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<JobItem>('jobItem', jobItem));
+    properties
+        .add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -24,6 +25,13 @@ class CandidateWidget extends StatefulWidget {
 
   @override
   State<CandidateWidget> createState() => _CandidateWidgetState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Candidate>('candidate', candidate));
+    properties.add(DiagnosticsProperty<bool>('isFavorite', isFavorite));
+  }
 }
 
 class _CandidateWidgetState extends State<CandidateWidget> {
@@ -174,4 +182,15 @@ class _CandidateWidgetState extends State<CandidateWidget> {
           ),
         ),
       );
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+      DiagnosticsProperty<ElectionRepository>('electionRepo', electionRepo),
+    );
+    properties.add(DiagnosticsProperty<Candidate>('candidate', candidate));
+    properties
+        .add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
+  }
 }

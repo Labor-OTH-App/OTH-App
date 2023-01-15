@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -13,6 +14,13 @@ class EditOccurrenceDateDialog extends StatefulWidget {
   @override
   State<EditOccurrenceDateDialog> createState() =>
       _EditOccurrenceDateDialogState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<DateTime>('oldStartDate', oldStartDate));
+    properties.add(DiagnosticsProperty<DateTime>('oldEndDate', oldEndDate));
+  }
 }
 
 class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,6 +40,32 @@ class OccurrenceForm extends StatefulWidget {
 
   @override
   State<OccurrenceForm> createState() => _OccurrenceFormState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Occurrence>('occurrence', occurrence));
+    properties.add(
+      ObjectFlagProperty<Function(Occurrence p1, bool p2)>.has(
+        'onSaved',
+        onSaved,
+      ),
+    );
+    properties.add(
+      ObjectFlagProperty<Function(String p1)>.has('onChanged', onChanged),
+    );
+    properties.add(
+      ObjectFlagProperty<Function(Occurrence p1, bool p2)>.has(
+        'onDeleted',
+        onDeleted,
+      ),
+    );
+    properties.add(DiagnosticsProperty<Function>('onAdded', onAdded));
+    properties.add(DiagnosticsProperty<bool>('last', last));
+    properties.add(
+      DiagnosticsProperty<DateTime>('timeSlotStartDate', timeSlotStartDate),
+    );
+  }
 }
 
 class _OccurrenceFormState extends State<OccurrenceForm> {
