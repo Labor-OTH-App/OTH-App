@@ -32,7 +32,7 @@ class CanteenService {
         APIConfig.openMensaMealPlansApi,
         postData,
       );
-      unawaited(sortFoodInfo(semiStructuredData, foodItems));
+      sortFoodInfo(semiStructuredData, foodItems);
 
       return foodItems;
     } on DioError catch (error, stacktrace) {

@@ -209,7 +209,9 @@ class _CalendarState extends State<Calendar> {
                 borderRadius: BorderRadius.circular(30),
                 border: border
                     ? Border.all(
-                        color: _calendarTodaySelectedDayColor, width: 2)
+                        color: _calendarTodaySelectedDayColor,
+                        width: 2,
+                      )
                     : const Border(),
               ),
               child: Align(
@@ -303,7 +305,6 @@ class _CalendarState extends State<Calendar> {
   Future<void> _getPendingNotifications() async {
     activeNotifications =
         await flutterLocalNotificationsPlugin.pendingNotificationRequests();
-    //return;
   }
 
   Future<void> _getNotificationDates() async {

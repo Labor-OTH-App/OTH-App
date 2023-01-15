@@ -98,8 +98,9 @@ class _RoomFinderDetailRoomsScreenState
         itemBuilder: (context, index) {
           final Room room = buldings.rooms[index];
           final plan = buldings.plans.firstWhere(
-              (plan) => plan.floor == room.floor,
-              orElse: () => null);
+            (plan) => plan.floor == room.floor,
+            orElse: () => null,
+          );
           final planUrl = plan?.url;
           return RoomItemWidget(
             room: room,

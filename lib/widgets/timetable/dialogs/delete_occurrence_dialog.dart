@@ -10,7 +10,7 @@ class DeleteOccurrenceDialog extends StatelessWidget {
   const DeleteOccurrenceDialog({Key key, this.subject}) : super(key: key);
 
   //after clicked on Serienelement löschen
-  Future<void> _deleteOccurrence(BuildContext context) async {
+  void _deleteOccurrence(BuildContext context) {
     //"Serienelement"
     Navigator.of(context).pop(true);
   }
@@ -38,7 +38,7 @@ class DeleteOccurrenceDialog extends StatelessWidget {
             _getButton(
               context,
               loc.timetable_dialogs_delete_occurrence_dialog_element,
-              () async => _deleteOccurrence(context),
+              () => _deleteOccurrence(context),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 16),

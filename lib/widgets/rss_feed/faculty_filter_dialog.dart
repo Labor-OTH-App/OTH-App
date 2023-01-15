@@ -210,7 +210,7 @@ class _FacultyListState extends State<FacultyList> {
               return CheckboxListTile(
                 activeColor: Theme.of(context).primaryColor,
                 value: _additionalFeeds[index - _faculties.length - 1].selected,
-                onChanged: (changedValue) async {
+                onChanged: (changedValue) {
                   setState(() {
                     _additionalFeeds[index - _faculties.length - 1].selected =
                         changedValue;
@@ -225,7 +225,7 @@ class _FacultyListState extends State<FacultyList> {
                 activeColor: _faculties[index - 1].color ??
                     Theme.of(context).primaryColor,
                 value: _faculties[index - 1].selectedInFeed,
-                onChanged: (changedValue) async {
+                onChanged: (changedValue) {
                   setState(() {
                     _faculties[index - 1].selectedInFeed = changedValue;
                   });

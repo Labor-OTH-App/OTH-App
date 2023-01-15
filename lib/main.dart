@@ -130,16 +130,15 @@ void main() async {
 
   // iOS initialization settings of local notifications
   final initializationSettingsIOS = IOSInitializationSettings(
-    onDidReceiveLocalNotification: (id, title, body, payload) async {
-      didReceiveLocalNotificationSubject.add(
-        ReceivedNotification(
-          id: id,
-          title: title,
-          body: body,
-          payload: payload,
-        ),
-      );
-    },
+    onDidReceiveLocalNotification: (id, title, body, payload) =>
+        didReceiveLocalNotificationSubject.add(
+      ReceivedNotification(
+        id: id,
+        title: title,
+        body: body,
+        payload: payload,
+      ),
+    ),
   );
 
   // initialize the settings
@@ -149,9 +148,7 @@ void main() async {
   );
   await flutterLocalNotificationsPlugin.initialize(
     initializationSettings,
-    onSelectNotification: (payload) async {
-      selectNotificationSubject.add(payload);
-    },
+    onSelectNotification: selectNotificationSubject.add,
   );
 
   // initialize firebase app (necessary for push notifications)

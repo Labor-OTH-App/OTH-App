@@ -644,16 +644,6 @@ class _NotificationDialogState extends State<NotificationDialog> {
     _event.isNotificationSet = true;
     unawaited(_scheduleNotification(duration));
     Navigator.of(context).pop();
-/*
-    widget.scaffoldState.currentState.showSnackBar(SnackBar(
-      content: Text('Benachrichtigung gesetzt'),
-      duration: Duration(seconds: 3),
-      action: SnackBarAction(
-        onPressed: () => flutterLocalNotificationsPlugin.cancel(uuid),
-        label: 'Rückgängig',
-      ),
-    ));
-    */
 
     ScaffoldMessenger.of(widget.scaffoldState.currentState.context)
         .showSnackBar(

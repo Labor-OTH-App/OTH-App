@@ -848,7 +848,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     return selectedMultiList;
   }
 
-  Future<void> _updateJobList() async {
+  void _updateJobList() {
     selectedFilter.jobTitle = _jobTitleController.text;
 
     BlocProvider.of<JobMarketBloc>(context).add(
@@ -863,7 +863,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         industries: selectedFilter.industries == null
             ? null
             : jobIndustryListToIdList(selectedFilter.industries),
-        //[selectedFilter.industries.id],
         country: selectedFilter.country,
       ),
     );
