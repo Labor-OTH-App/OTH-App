@@ -4,6 +4,7 @@ import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ExportSubjectDialog extends StatefulWidget {
   final Subject subject;
@@ -15,11 +16,8 @@ class ExportSubjectDialog extends StatefulWidget {
 }
 
 class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
+  AppLocalizations _loc;
   DeviceCalendarPlugin _deviceCalendarPlugin;
-
-  String exportFailedNoCalendar =
-      'Konnte nicht exportiert werden, da kein Kalenderprofil auf dem Gerät gefunden wurde.';
-  String exportSuccess = 'Fach erfolgreich exportiert.';
 
   List<Calendar> _calendars;
   Calendar _selectedCalendar;
@@ -36,8 +34,10 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text("Wähle deinen Kalender zum Exportieren"),
+      title: Text(_loc.timetable_dialogs_export_subject_title),
       content: SizedBox(
         height: MediaQuery.of(context).size.height * 0.6,
         width: MediaQuery.of(context).size.height * 0.5,
@@ -62,9 +62,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       actions: <Widget>[
         TextButton(
           child: Text(
-            'Abbrechen',
+            _loc.timetable_dialogs_export_subject_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
-            semanticsLabel: "Abbrechen",
           ),
           onPressed: () {
             Navigator.of(context).pop();
@@ -72,9 +71,9 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
         ),
         TextButton(
             child: Text(
-              'Exportieren',
+              _loc.timetable_dialogs_export_subject_export,
               style: TextStyle(color: Theme.of(context).primaryColor),
-              semanticsLabel: "Exportieren",
+              semanticsLabel: _loc.timetable_dialogs_export_subject_export,
             ),
             onPressed: () {
               exportCalendar(widget.subject);
@@ -88,7 +87,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
       await _addEventToCalendar(subject);
     } else {
       Navigator.of(context).pop();
-      showSuccessOrFailureDialog(exportFailedNoCalendar);
+      showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_failed);
     }
   }
 
@@ -102,7 +101,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
           (createEventResult.data?.isNotEmpty ?? true)) {}
     }
     Navigator.of(context).pop();
-    showSuccessOrFailureDialog(exportSuccess);
+    showSuccessOrFailureDialog(_loc.timetable_dialogs_export_subject_success);
   }
 
   void _retrieveCalendars() async {
@@ -121,11 +120,12 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
           _selectedCalendar = _calendars[0];
         } else {
           Navigator.of(context).pop();
-          showSuccessOrFailureDialog(exportFailedNoCalendar);
+          showSuccessOrFailureDialog(
+              _loc.timetable_dialogs_export_subject_failed);
         }
       });
     } catch (error, stacktrace) {
-      AppLogger.e("Error while retrieving calendars.", error, stacktrace);
+      AppLogger.e('Error while retrieving calendars.', error, stacktrace);
     }
   }
 
@@ -137,7 +137,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
           title: Text(text),
           actions: <Widget>[
             TextButton(
-                child: const Text('OK'),
+                child: Text(_loc.timetable_dialogs_export_subject_okay),
                 onPressed: () {
                   Navigator.of(context).pop();
                 }),

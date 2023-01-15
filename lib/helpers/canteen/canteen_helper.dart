@@ -1,80 +1,95 @@
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CanteenHelper {
-  static const nonAllergens = {
-    "Schweinefleisch": "Schwein",
-    "Rindfleisch": "Rind",
-    "Geflügel": "Geflügel",
-    "Lamm": "Lamm",
-    "Wild": "Wild",
-    "Fisch": "Meerestier",
-    "Alkohol": "Alkohol",
-    "Mensa Vital": "Mensa Vital",
-    "Aktionsgericht": "Aktionsgericht",
-    "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen":
-        "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen",
-    "vegetarisch": "Vegetarisch",
-    "vegan": "Vegan",
-  };
+  static Map<String, String> getNonAllergens(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
 
-  static const labelingIngredients = {
-    "mit Farbstoff": "1",
-    "mit Konservierungsstoff": "2",
-    "mit Antioxidationsmittel": "3",
-    "mit Geschmacksverstärker": "4",
-    "geschwefelt": "5",
-    "geschwärzt": "6",
-    "gewachst": "7",
-    "mit Phosphat": "8",
-    "mit Süssungsmittel Saccharin": "9",
-    "mit Süssungsmittel Aspartam, enth. Phenylalaninquelle": "10",
-    "mit Süssungsmittel Cyclamat": "11",
-    "mit Süssungsmittel Acesulfam": "12",
-    "chininhaltig": "13",
-    "coffeinhaltig": "14",
-    "gentechnisch verändert": "15",
-    "enthält Sulfite": "16",
-    "enthält Phenylalanin": "17"
-  };
+    return {
+      "Schweinefleisch": loc.non_allergens_pork,
+      "Rindfleisch": loc.non_allergens_beef,
+      "Geflügel": loc.non_allergens_poultry,
+      "Lamm": loc.non_allergens_lamb,
+      "Wild": loc.non_allergens_wild,
+      "Fisch": loc.non_allergens_fish,
+      "Alkohol": loc.non_allergens_alcohol,
+      "Mensa Vital": loc.non_allergens_mensa_vital,
+      "Aktionsgericht": loc.non_allergens_special_dish,
+      "DE-ÖKO-006 mit ausschließlich biologisch erzeugten Rohstoffen":
+          loc.non_allergens_bio,
+      "vegetarisch": loc.non_allergens_vegetarian,
+      "vegan": loc.non_allergens_vegan,
+    };
+  }
 
-  static const labelingAllergens = {
-    "Gluten": "A",
-    "Weizen": "AA",
-    "Roggen": "AB",
-    "Gerste": "AC",
-    "Hafer": "AD",
-    "Dinkel": "AE",
-    "Kamut": "AF",
-    "Krebstiere": "B",
-    "Eier": "C",
-    "Fisch": "D",
-    "Erdnüsse": "E",
-    "Soja": "F",
-    "Milch und Milchprodukte": "G",
-    "Schalenfrüchte": "H",
-    "Mandel": "HA",
-    "Haselnuss": "HB",
-    "Walnuss": "HC",
-    "Cashew": "HD",
-    "Pecannuss": "HE",
-    "Paranuss": "HF",
-    "Pistazie": "HG",
-    "Macadamianuss": "HH",
-    "Queenslandnuss": "HI",
-    "Sellerie": "I",
-    "Senf": "J",
-    "Sesamsamen": "K",
-    "Schwefeldioxid und Sulfite": "L",
-    "Lupinen": "M",
-    "Weichtiere": "N",
-    "Nitrat": "O",
-    "Nitritpökelsalz": "P"
-  };
+  static Map<String, String> getLabelingIngredients(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
+    return {
+      loc.ingredients_dye: "1",
+      loc.ingredients_preservative: "2",
+      loc.ingredients_antioxidant: "3",
+      loc.ingredients_flavor_enhancer: "4",
+      loc.ingredients_sulphurated: "5",
+      loc.ingredients_blackened: "6",
+      loc.ingredients_waxed: "7",
+      loc.ingredients_phosphate: "8",
+      loc.ingredients_sweetener_saccharin: "9",
+      loc.ingredients_sweetener_aspartam: "10",
+      loc.ingredients_sweetener_cyclamat: "11",
+      loc.ingredients_sweetener_acesulfam: "12",
+      loc.ingredients_quinine: "13",
+      loc.ingredients_caffeinated: "14",
+      loc.ingredients_genetically_modified: "15",
+      loc.ingredients_contains_sulfites: "16",
+      loc.ingredients_contains_phenylalanine: "17"
+    };
+  }
+
+  static Map<String, String> getLabelingAllergens(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
+
+    return {
+      loc.allergens_gluten: "A",
+      loc.allergens_wheat: "AA",
+      loc.allergens_rye: "AB",
+      loc.allergens_barley: "AC",
+      loc.allergens_oats: "AD",
+      loc.allergens_spelt: "AE",
+      loc.allergens_kamut: "AF",
+      loc.allergens_crustaceans: "B",
+      loc.allergens_eggs: "C",
+      loc.allergens_fish: "D",
+      loc.allergens_peanuts: "E",
+      loc.allergens_soy: "F",
+      loc.allergens_milk: "G",
+      loc.allergens_nuts: "H",
+      loc.allergens_almond: "HA",
+      loc.allergens_hazelnut: "HB",
+      loc.allergens_walnut: "HC",
+      loc.allergens_cashew: "HD",
+      loc.allergens_pecan: "HE",
+      loc.allergens_brazil_nut: "HF",
+      loc.allergens_pistachio: "HG",
+      loc.allergens_macadamia_nut: "HH",
+      loc.allergens_queensland_nut: "HI",
+      loc.allergens_celery: "I",
+      loc.allergens_mustard: "J",
+      loc.allergens_sesame_seeds: "K",
+      loc.allergens_sulfur_dioxide_and_sulfites: "L",
+      loc.allergens_lupines: "M",
+      loc.allergens_molluscs: "N",
+      loc.allergens_nitrate: "O",
+      loc.allergens_nitrite_curing_salt: "P"
+    };
+  }
 
   static final dateFormat = DateFormat.EEEE("de").add_MMMd();
 
   // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
-  static bool isAllergen(String allergen) => !nonAllergens.containsKey(allergen);
+  static bool isAllergen(BuildContext context, String allergen) =>
+      !getNonAllergens(context).containsKey(allergen);
 
   static String getIconPathFor(String name) {
     switch (name) {
@@ -110,11 +125,12 @@ class CanteenHelper {
     }
   }
 
-  static String formatIngredients(List<String> ingredients) {
-    var  ingredientLabels = Set<String>();
+  static String formatIngredients(
+      BuildContext context, List<String> ingredients) {
+    var ingredientLabels = Set<String>();
     for (var ingredient in ingredients) {
-      String ingredientLabel =
-          labelingIngredients[ingredient] ?? labelingAllergens[ingredient];
+      String ingredientLabel = getLabelingIngredients(context)[ingredient] ??
+          getLabelingAllergens(context)[ingredient];
       if (ingredientLabel != null) {
         ingredientLabels.add(ingredientLabel);
       }

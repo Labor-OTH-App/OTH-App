@@ -6,26 +6,15 @@ import 'package:http2/transport.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // TODO: restructure config to use faculty bloc and service
 class Config with ChangeNotifier {
   List<Map<String, String>> _faculties = [];
-  final _defaultFaculties = [
-    {'id': 'ANK', 'name': 'Angewandte Natur- und Kulturwissenschaften'},
-    {'id': 'ARC', 'name': 'Architektur'},
-    {'id': 'BAU', 'name': 'Bauingenieurwesen'},
-    {'id': 'BW', 'name': 'Betriebswirtschaft'},
-    {'id': 'EI', 'name': 'Elektro- und Informationstechnik'},
-    {'id': 'MB', 'name': 'Maschinenbau'},
-    {'id': 'ASG', 'name': 'Angewandte Sozial- und Gesundheitswissenschaften'},
-    {'id': 'IM', 'name': 'Informatik und Mathematik'},
-    {'id': 'AL', 'name': 'Alumni'},
-    {'id': 'EXT', 'name': 'Extern'}
-  ];
 
   var _selectedFaculty = "";
 
-  final backendUrl = "https://im-vm-031.oth-regensburg.de/";
+  final backendUrl = "https://im-vm-103-production.hs-regensburg.de/";
 
   Future<bool> checkForStoredConfig() async {
     final prefs = await SharedPreferences.getInstance();
@@ -74,7 +63,24 @@ class Config with ChangeNotifier {
     return _faculties;
   }
 
-  Future<void> loadFaculties() async {
+  Future<void> loadFaculties(BuildContext context) async {
+    AppLocalizations loc = AppLocalizations.of(context);
+    final defaultFaculties = [
+      {
+        'id': 'ANK',
+        'name': loc.faculty_applied_natural_sciences_and_cultural_studies
+      },
+      {'id': 'ARC', 'name': loc.faculty_architecture},
+      {'id': 'BAU', 'name': loc.faculty_civil_engineering},
+      {'id': 'BW', 'name': loc.faculty_civil_business_studies},
+      {'id': 'EI', 'name': loc.faculty_civil_electrical_engineering},
+      {'id': 'MB', 'name': loc.faculty_civil_mechanical_engineering},
+      {'id': 'ASG', 'name': loc.faculty_civil_social_and_health_care},
+      {'id': 'IM', 'name': loc.faculty_civil_computer_science},
+      {'id': 'AL', 'name': loc.faculty_civil_alumni},
+      {'id': 'EXT', 'name': loc.faculty_civil_extern}
+    ];
+
     try {
       var uri = Uri.parse(backendUrl + "v1/faculty");
 
@@ -126,14 +132,14 @@ class Config with ChangeNotifier {
             _faculties.add({"id": "EXT", "name": "Extern"});
           } else {
             // An error occurred, setting _faculties do hardcoded default
-            _faculties = _defaultFaculties;
+            _faculties = defaultFaculties;
           }
         }
       }
       await transport.finish();
     } catch (error) {
       // An error occurred, setting _faculties do hardcoded default
-      _faculties = _defaultFaculties;
+      _faculties = defaultFaculties;
     } finally {
       notifyListeners();
     }

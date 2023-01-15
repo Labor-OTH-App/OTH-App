@@ -10,10 +10,8 @@ import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../services/languages_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FacultyFilterDialog extends StatefulWidget {
   const FacultyFilterDialog({Key key}) : super(key: key);
@@ -23,13 +21,16 @@ class FacultyFilterDialog extends StatefulWidget {
 }
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
+  AppLocalizations _loc;
   final List<Faculty> _faculties = [];
   List<Feed> _additionalFeeds = [];
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Auswahl der Neuigkeiten"): const Text("News selection"),
+      title: Text(_loc.rss_feed_faculty_filter_dialog_title),
       content: BlocBuilder(
         bloc: BlocProvider.of<NewsFeedBloc>(context),
         builder: (BuildContext context, NewsFeedState state) {
@@ -75,7 +76,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       actions: <Widget>[
         TextButton(
           child: Text(
-            Provider.of<LanguagesService>(context).isGermanOn ? 'Abbrechen': 'Cancel',
+            _loc.rss_feed_faculty_filter_dialog_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () {
@@ -84,7 +85,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
         ),
         TextButton(
           child: Text(
-            'Ok',
+            _loc.rss_feed_faculty_filter_dialog_okay,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
           onPressed: () async {
@@ -126,9 +127,8 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   Widget _getErrorContent() {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Text(
-          Provider.of<LanguagesService>(context).isGermanOn ? "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal." : "Oops! Sorry, an error has occurred.\nTry again later",
-          textAlign: TextAlign.center),
+      child:
+          Text(_loc.rss_feed_faculty_filter_error, textAlign: TextAlign.center),
     );
   }
 }
@@ -145,6 +145,7 @@ class FacultyList extends StatefulWidget {
 }
 
 class _FacultyListState extends State<FacultyList> {
+  AppLocalizations _loc;
   List<Faculty> _faculties;
   List<Feed> _additionalFeeds;
 
@@ -179,7 +180,9 @@ class _FacultyListState extends State<FacultyList> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
     List<Feed> additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
+
     return SizedBox(
         width: MediaQuery.of(context).size.width * 0.9,
         height: MediaQuery.of(context).size.height * 0.9,
@@ -197,7 +200,7 @@ class _FacultyListState extends State<FacultyList> {
                     return faculty.selectedInFeed == true;
                   }),
                   onChanged: (allSelected) => _handleAllSelected(allSelected),
-                  title: const Text('Alle auswählen'),
+                  title: Text(_loc.rss_feed_faculty_filter_select_all),
                 );
               } else if (index > _faculties.length) {
                 return CheckboxListTile(
@@ -213,9 +216,10 @@ class _FacultyListState extends State<FacultyList> {
                   title: Text(
                       additionalFeeds[index - _faculties.length - 1].alias),
                 );
-              } else if (![""].contains(_faculties[index - 1].identifier)) {
+              } else if (![''].contains(_faculties[index - 1].identifier)) {
                 return CheckboxListTile(
-                  activeColor: _faculties[index - 1].color ?? Theme.of(context).primaryColor,
+                  activeColor: _faculties[index - 1].color ??
+                      Theme.of(context).primaryColor,
                   value: _faculties[index - 1].selectedInFeed,
                   onChanged: (changedValue) async {
                     setState(() {

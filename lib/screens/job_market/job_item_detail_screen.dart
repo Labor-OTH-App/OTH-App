@@ -9,6 +9,7 @@ import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/models/job_market/job_item_details.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobItemDetailScreen extends StatefulWidget {
   static const routeName = "/job_item_detail_screen";
@@ -20,6 +21,7 @@ class JobItemDetailScreen extends StatefulWidget {
 }
 
 class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
+  AppLocalizations _loc;
   final jobMarketRepo = JobMarketRepository.instance;
 
   JobItemDetails _jobItemDetails;
@@ -45,10 +47,14 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
         if (snapshot.connectionState == ConnectionState.done) {
           if (!snapshot.hasError && snapshot.hasData) {
             return ListTile(
-              leading: const ImageIcon(AssetImage("assets/icons/job_market/pdf.png"),
-                  size: 22, color: Colors.black),
-              title: const Text("Weitere Details anzeigen",
-                  style: TextStyle(color: Colors.blue)),
+              leading: const ImageIcon(
+                  AssetImage("assets/icons/job_market/pdf.png"),
+                  size: 22,
+                  color: Colors.black),
+              title: Text(
+                _loc.job_item_detail_show_more_details,
+                style: const TextStyle(color: Colors.blue),
+              ),
               onTap: () => Navigator.of(context).pushNamed(
                   PdfFromDataScreen.routeName,
                   arguments: PdfDataScreenArguments(
@@ -146,8 +152,8 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                                     "assets/icons/job_market/internet.png"),
                                 size: 20,
                                 color: Colors.black),
-                            title: const Text("Website Jobbörse",
-                                style: TextStyle(color: Colors.blue)),
+                            title: Text(_loc.job_item_detail_job_board,
+                                style: const TextStyle(color: Colors.blue)),
                             onTap: () => launchURL(_jobItemDetails.websiteUrl),
                           ),
                           _buildPdfButton(
@@ -190,10 +196,12 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text("DETAILS"),
+        title: Text(_loc.job_item_detail_title.toUpperCase()),
       ),
       body: Center(
           child: FutureBuilder(
@@ -207,13 +215,11 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Text(
-                      "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+                      _loc.job_item_detail_loading_error,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 18,
-                      ),
+                      style: const TextStyle(fontSize: 18),
                     ),
                   ],
                 ),

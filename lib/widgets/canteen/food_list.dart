@@ -6,9 +6,11 @@ import 'package:oth_app/blocs/canteen/canteen_state.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:provider/provider.dart';
-
-import '../../services/languages_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'food_backup_images.dart';
+//import 'package:oth_app/screens/canteen/canteen_screen.dart';
+import 'dart:typed_data';
+import 'package:photo_view/photo_view.dart';
 
 class FoodList extends StatefulWidget {
   final List<DateTime> selectableDates;
@@ -24,8 +26,13 @@ class FoodList extends StatefulWidget {
 }
 
 class _FoodListState extends State<FoodList> {
+  AppLocalizations _loc;
+  List<Uint8List> selectedImages = [];
+
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return PageView.builder(
       controller: widget.pageController,
       onPageChanged: widget.onPageChanged,
@@ -67,7 +74,7 @@ class _FoodListState extends State<FoodList> {
                 _buildFoodListWidgets(groupBy(food, (val) => val.category)),
           ));
     } else {
-      return Center(child: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Mensaplan (noch) nicht verfügbar"): const Text("Mensaplan not (yet) available"));
+      return Center(child: Text(_loc.canteen_food_list_empty));
     }
   }
 
@@ -75,10 +82,10 @@ class _FoodListState extends State<FoodList> {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Center(
-        child: Provider.of<LanguagesService>(context).isGermanOn ? const Text(
-          "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+        child: Text(
+          _loc.canteen_food_list_error,
           textAlign: TextAlign.center,
-        ) : const Text("Ups! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise please try again later.", textAlign: TextAlign.center,),
+        ),
       ),
     );
   }
@@ -101,7 +108,7 @@ class _FoodListState extends State<FoodList> {
   }
 
   //5+6 erstellt die Gruppe Suppe
-    //7+8 einmal für jedes Gericht
+  //7+8 einmal für jedes Gericht
 
   List<Widget> _buildFoodGroup(
       String group, Map<dynamic, List<Food>> foodList) {
@@ -155,7 +162,7 @@ class _FoodListState extends State<FoodList> {
                         fontSize: 16,
                         fontWeight: FontWeight.normal)),
                 subtitle: Text(
-                    CanteenHelper.formatIngredients(food.ingredients),
+                    CanteenHelper.formatIngredients(context, food.ingredients),
                     style: const TextStyle(
                         color: Colors.grey,
                         fontSize: 14,
@@ -163,58 +170,52 @@ class _FoodListState extends State<FoodList> {
                 trailing: _buildTrailingIcon(food),
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 15.0, vertical: 3.0),
-                leading: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: 72,
-                    minHeight: 44,
-                    maxWidth: 92,
-                    maxHeight: 92,
-                  ),
-                  //child: food.url != null ? Image.network('https://${food.url}') : null, //Bilder einfügen
-                  child: food.url != null
-                      ? Image.network('https://${food.url}')
-                      : food.name == 'Curry Kokos Suppe'
-                          ? const Image(
-                              image: AssetImage(
-                                  'assets/icons/mensa_extra/curry-kokos-suppe.jpg'))
-                          : food.name == 'Gemischter Salat'
-                              ? const Image(
-                                  image: AssetImage(
-                                      'assets/icons/mensa_extra/salat.jpg'))
-                              : food.name == 'Pommes frites'
-                                  ? const Image(
-                                      image: AssetImage(
-                                          'assets/icons/mensa_extra/pommes.jpg'))
-                                  : food.name == 'Mediterran Wedges'
-                                      ? const Image(
-                                          image: AssetImage(
-                                              'assets/icons/mensa_extra/wedges.jpg'))
-                                      : food.name == 'Tiramisu im Glas'
-                                          ? const Image(
-                                              image: AssetImage(
-                                                  'assets/icons/mensa_extra/tiramisu.jpg'))
-                                          : food.name == 'Heidelbeerquark'
-                                              ? const Image(
-                                                  image: AssetImage(
-                                                      'assets/icons/mensa_extra/heidelbeerquark.jpg'))
-                                              : food.name ==
-                                                      'Moccapudding - vegan'
-                                                  ? const Image(
-                                                      image: AssetImage(
-                                                          'assets/icons/mensa_extra/pudding_dark.jpg'))
-                                                  :
-                                                  //food.name == 'Mediterran Wedges' ? const Image(image: AssetImage('assets/icons/mensa_extra/wedges.jpg')) :
-
-                                                  const Image(
-                                                      image: AssetImage(
-                                                          'assets/icons/mensa_extra/No_image_available.png')),
-                  //color: Theme.of(context).colorScheme.secondary,)
-                ), //Bilder einfügen
+                leading: GestureDetector(
+                  onTap: () => _showImage(
+                      context, _giveImage(food)), //_giveImage(food)),
+                  child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: 72,
+                        minHeight: 44,
+                        maxWidth: 92,
+                        maxHeight: 92,
+                      ),
+                      child: _giveImage(food)),
+                ),
               ),
             ),
           ),
         )));
+    //_showImage();
     return widgetList;
+  }
+
+  Widget _giveImage(Food food) {
+    return food.url != null
+        ? Image.network('https://${food.url}')
+        : FoodBackupPictures.containsKey(food.name)
+            ? Image(image: AssetImage(FoodBackupPictures[food.name]))
+            : const Image(
+                image: AssetImage(
+                    'assets/icons/mensa_extra/No_image_available.png'));
+  }
+
+  void _showImage(BuildContext context, Image img) {
+    if (img != null) {
+      showGeneralDialog(
+          context: context,
+          pageBuilder: (dialogContex, animation, secondaryAnimation) {
+            return GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pop();
+                },
+                child: PhotoView(
+                  imageProvider: img.image,
+                  minScale: PhotoViewComputedScale.contained,
+                  maxScale: 5.0,
+                ));
+          });
+    }
   }
 
   Widget _buildTrailingIcon(Food food) {
@@ -239,7 +240,7 @@ class _FoodListState extends State<FoodList> {
 
     // Filter allergens, since those are going to be displayed differently
     var filteredIngredients = ingredients
-        .where((ingredient) => !CanteenHelper.isAllergen(ingredient));
+        .where((ingredient) => !CanteenHelper.isAllergen(context, ingredient));
 
     return filteredIngredients
         .map((ingredient) => IconTheme(

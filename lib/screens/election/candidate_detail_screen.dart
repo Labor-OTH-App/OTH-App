@@ -9,6 +9,7 @@ import 'package:oth_app/helpers/api_config_helper.dart';
 import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/models/election/candidate_detail_screen_arguments.dart';
 import 'package:oth_app/repositories/election_repository.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateDetailScreen extends StatefulWidget {
   static const routeName = "/candidate_detail_screen";
@@ -20,6 +21,8 @@ class CandidateDetailScreen extends StatefulWidget {
 }
 
 class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
+  AppLocalizations _loc;
+
   _CandidateDetailScreenState();
 
   final electionRepo = ElectionRepository.instance;
@@ -27,6 +30,8 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return BlocConsumer(
         bloc: BlocProvider.of<CandidateBloc>(context),
         listener: (BuildContext context, CandidateState state) {
@@ -43,8 +48,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
               body: state is CandidateLoaded
                   ? _buildContent()
                   : _buildErrorContent(),
-            )
-    );
+            ));
   }
 
   @override
@@ -79,9 +83,9 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                               backgroundImage: CachedNetworkImageProvider(
                                   ApiConfigHelper.getApiUrl() +
                                       APIConfig.ELECTION_CANDIDATES_API +
-                                      "/" +
+                                      '/' +
                                       candidate.id.toString() +
-                                      "/image"),
+                                      '/image'),
                             ),
                           ],
                         ),
@@ -93,22 +97,23 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                               children: [
                                 Text(
                                     candidate.firstName +
-                                        " " +
+                                        ' ' +
                                         candidate.lastName,
                                     style: const TextStyle(
                                         fontSize: 16, color: Colors.black)),
                                 Text(candidate.course,
                                     style: const TextStyle(
                                         fontSize: 15, color: Colors.black54)),
-                                Text("Semester " + candidate.term.toString(),
+                                Text(
+                                    '${_loc.election_candidate_semester} ${candidate.term.toString()}',
                                     style: const TextStyle(
                                         fontSize: 15, color: Colors.black54)),
-                                const Text(""),
+                                const Text(''),
                                 Text(
                                     (candidate.motto != null &&
-                                            candidate.motto != "")
-                                        ? "\"" + candidate.motto + "\""
-                                        : "",
+                                            candidate.motto != '')
+                                        ? '"' + candidate.motto + '"'
+                                        : '',
                                     style: const TextStyle(
                                         fontSize: 17, color: Colors.black54)),
                               ],
@@ -121,8 +126,8 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                               : Icons.bookmark_border),
                           iconSize: 30,
                           tooltip: candidate.isFavorite
-                              ? "Von Favoriten entfernen"
-                              : "Zu Favoriten hinzufügen",
+                              ? _loc.election_candidate_favorite_delete
+                              : _loc.election_candidate_favorite_add,
                           onPressed: () async {
                             BlocProvider.of<CandidateBloc>(context)
                                 .add(UpdateFavoriteStatus(candidate));
@@ -138,10 +143,11 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                     Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(""),
-                          const Text("  Wahlziele: \n",
-                              style:
-                                  TextStyle(fontSize: 15, color: Colors.black)),
+                          const Text(''),
+                          Text(
+                              '  ${_loc.election_candidate_election_targets}: \n',
+                              style: const TextStyle(
+                                  fontSize: 15, color: Colors.black)),
                           ListView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
@@ -152,7 +158,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(left: 16),
                                     child: Text(
-                                        "\u2022 " +
+                                        '\u2022 ' +
                                             candidate.goals[index].toString(),
                                         style: const TextStyle(
                                             fontSize: 15, color: Colors.black)),
@@ -171,7 +177,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: const Text("KANDIDAT:INNEN"),
+        title: Text(_loc.election_candidate_title.toUpperCase()),
         centerTitle: true,
         actions: const <Widget>[],
       );

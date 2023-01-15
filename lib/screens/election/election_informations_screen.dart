@@ -1,5 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+AppLocalizations _loc;
+
+enum ElectionType {
+  senate,
+  convention,
+  faculty_council,
+}
 
 class ElectionInformationScreen extends StatefulWidget {
   static const routeName = "/election_information_screen";
@@ -11,13 +20,11 @@ class ElectionInformationScreen extends StatefulWidget {
 }
 
 class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
-  String _type = "Senat";
-  String _whatTo = "";
+  ElectionType _type = ElectionType.senate;
+  String _whatTo = '';
   bool _bool = false;
 
-  _ElectionInformationScreenState() {
-    //
-  }
+  _ElectionInformationScreenState();
 
   @override
   void initState() {
@@ -26,9 +33,10 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     if (mounted && _bool == false) {
-      ElectionInformationHelper.getTextFor(_type).then((val) =>
-          setState(() {
+      ElectionInformationHelper.getTextFor(_type).then((val) => setState(() {
             _whatTo = val;
             _bool = true;
           }));
@@ -36,7 +44,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('WAS KÖNNT IHR WÄHLEN?'),
+        title: Text(_loc.election_informations_title.toUpperCase()),
       ),
       body: GestureDetector(
         onTap: () {
@@ -55,100 +63,102 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     );
   }
 
-  Widget _getLoadedContent(String type) {
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            SizedBox(
-              width: (MediaQuery.of(context).size.width - 45) / 3,
-              child: TextButton(
-                style: ButtonStyle(
-                  foregroundColor: type == "Senat"
-                      ? MaterialStateProperty.all<Color>(Colors.white)
-                      : MaterialStateProperty.all<Color>(Colors.black54),
-                  backgroundColor: type == "Senat"
-                      ? MaterialStateProperty.all<Color>(Colors.black)
-                      : MaterialStateProperty.all<Color>(Colors.white),
-                  overlayColor: type == "Senat"
-                      ? MaterialStateProperty.all<Color>(Colors.white)
-                      : MaterialStateProperty.all<Color>(Colors.black),
+  Widget _getLoadedContent(ElectionType type) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 12, left: 6, right: 6, bottom: 0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              SizedBox(
+                width: (MediaQuery.of(context).size.width - 45) / 3,
+                child: TextButton(
+                  style: ButtonStyle(
+                    foregroundColor: type == ElectionType.senate
+                        ? MaterialStateProperty.all<Color>(Colors.white)
+                        : MaterialStateProperty.all<Color>(Colors.black54),
+                    backgroundColor: type == ElectionType.senate
+                        ? MaterialStateProperty.all<Color>(Colors.black)
+                        : MaterialStateProperty.all<Color>(Colors.white),
+                    overlayColor: type == ElectionType.senate
+                        ? MaterialStateProperty.all<Color>(Colors.white)
+                        : MaterialStateProperty.all<Color>(Colors.black),
+                  ),
+                  onPressed: () {
+                    type = ElectionType.senate;
+                    setState(() {
+                      _type = type;
+                      _bool = false;
+                    });
+                  },
+                  child: Text(_loc.election_informations_senate),
                 ),
-                onPressed: () {
-                  type = "Senat";
-                  setState(() {
-                    _type = type;
-                    _bool = false;
-                  });
-                },
-                child: const Text('Senat'),
               ),
-            ),
-            SizedBox(
-              width: (MediaQuery.of(context).size.width - 45) / 3,
-              child: TextButton(
-                style: ButtonStyle(
-                  foregroundColor: type == "Konvent"
-                      ? MaterialStateProperty.all<Color>(Colors.white)
-                      : MaterialStateProperty.all<Color>(Colors.black54),
-                  backgroundColor: type == "Konvent"
-                      ? MaterialStateProperty.all<Color>(Colors.black)
-                      : MaterialStateProperty.all<Color>(Colors.white),
-                  overlayColor: type == "Konvent"
-                      ? MaterialStateProperty.all<Color>(Colors.white)
-                      : MaterialStateProperty.all<Color>(Colors.black),
+              SizedBox(
+                width: (MediaQuery.of(context).size.width - 45) / 3,
+                child: TextButton(
+                  style: ButtonStyle(
+                    foregroundColor: type == ElectionType.convention
+                        ? MaterialStateProperty.all<Color>(Colors.white)
+                        : MaterialStateProperty.all<Color>(Colors.black54),
+                    backgroundColor: type == ElectionType.convention
+                        ? MaterialStateProperty.all<Color>(Colors.black)
+                        : MaterialStateProperty.all<Color>(Colors.white),
+                    overlayColor: type == ElectionType.convention
+                        ? MaterialStateProperty.all<Color>(Colors.white)
+                        : MaterialStateProperty.all<Color>(Colors.black),
+                  ),
+                  onPressed: () {
+                    type = ElectionType.convention;
+                    setState(() {
+                      _type = type;
+                      _bool = false;
+                    });
+                  },
+                  child: Text(_loc.election_informations_convention),
                 ),
-                onPressed: () {
-                  type = "Konvent";
-                  setState(() {
-                    _type = type;
-                    _bool = false;
-                  });
-                },
-                child: const Text('Konvent'),
               ),
-            ),
-            SizedBox(
-              width: (MediaQuery.of(context).size.width - 45) / 3,
-              child: TextButton(
-                style: ButtonStyle(
-                  foregroundColor: type == "Fakultätsrat"
-                      ? MaterialStateProperty.all<Color>(Colors.white)
-                      : MaterialStateProperty.all<Color>(Colors.black54),
-                  backgroundColor: type == "Fakultätsrat"
-                      ? MaterialStateProperty.all<Color>(Colors.black)
-                      : MaterialStateProperty.all<Color>(Colors.white),
-                  overlayColor: type == "Fakultätsrat"
-                      ? MaterialStateProperty.all<Color>(Colors.white)
-                      : MaterialStateProperty.all<Color>(Colors.black),
+              SizedBox(
+                width: (MediaQuery.of(context).size.width - 45) / 3,
+                child: TextButton(
+                  style: ButtonStyle(
+                    foregroundColor: type == ElectionType.faculty_council
+                        ? MaterialStateProperty.all<Color>(Colors.white)
+                        : MaterialStateProperty.all<Color>(Colors.black54),
+                    backgroundColor: type == ElectionType.faculty_council
+                        ? MaterialStateProperty.all<Color>(Colors.black)
+                        : MaterialStateProperty.all<Color>(Colors.white),
+                    overlayColor: type == ElectionType.faculty_council
+                        ? MaterialStateProperty.all<Color>(Colors.white)
+                        : MaterialStateProperty.all<Color>(Colors.black),
+                  ),
+                  onPressed: () {
+                    type = ElectionType.faculty_council;
+                    setState(() {
+                      _type = type;
+                      _bool = false;
+                    });
+                  },
+                  child: Text(_loc.election_informations_faculty_council),
                 ),
-                onPressed: () {
-                  type = "Fakultätsrat";
-                  setState(() {
-                    _type = type;
-                    _bool = false;
-                  });
-                },
-                child: const Text('Fakultätsrat'),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-      Expanded(
+        Expanded(
           child: GestureDetector(
-              child: Card(
-                  elevation: 5,
-                  margin: const EdgeInsets.all(15.0),
-                  shadowColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.0)),
-                  child: SingleChildScrollView(
-                      child: Column(children: <Widget>[
+            child: Card(
+              elevation: 5,
+              margin: const EdgeInsets.all(15.0),
+              shadowColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.0)),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: <Widget>[
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -179,7 +189,13 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                         )
                       ],
                     ),
-                  ])))))
-    ]);
+                  ],
+                ),
+              ),
+            ),
+          ),
+        )
+      ],
+    );
   }
 }

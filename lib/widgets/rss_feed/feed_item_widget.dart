@@ -48,7 +48,7 @@ class FeedItemWidget extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(right: 8.0, bottom: 8.0),
                         child: Text(
-                          DateFormat.yMMMEd("de_DE")
+                          DateFormat.yMMMEd('de_DE')
                               .format(feedItem.date)
                               .toString(),
                           textAlign: TextAlign.right,
@@ -90,12 +90,15 @@ class FeedItemWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                       border: Border(
                           left: BorderSide(
-                              color: (feedItem.color ?? Theme.of(context).primaryColor),
+                              color: (feedItem.color ??
+                                  Theme.of(context).primaryColor),
                               width: 5))),
                 ),
                 clipper: ShapeBorderClipper(
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(2))),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
               ),
             ),
           ],

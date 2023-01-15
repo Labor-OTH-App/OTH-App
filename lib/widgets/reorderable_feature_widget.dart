@@ -22,9 +22,7 @@ import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
-import 'package:provider/provider.dart';
-
-import '../services/languages_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
   final Widget electionButton;
@@ -51,6 +49,8 @@ enum Feature {
 
 class _RearrangeableFeaturePageviewState
     extends State<RearrangeableFeaturePageview> with TickerProviderStateMixin {
+  AppLocalizations _loc;
+
   List<Widget> navButtonList;
   List<Feature> featureOrder;
   HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
@@ -111,10 +111,9 @@ class _RearrangeableFeaturePageviewState
                 alignment: Alignment.center,
                 child: Text(
                   '$notificationCount',
-                  semanticsLabel: "Benachrichtigungsanzahl für " +
-                      name +
-                      ": " +
-                      '$notificationCount',
+                  semanticsLabel:
+                      '${_loc.reorderable_feature_notification_count} '
+                      '$name: $notificationCount',
                   style: const TextStyle(
                     color: Colors.black,
                     fontSize: 16,
@@ -526,24 +525,24 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.news_feed,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/news.png",
-          Provider.of<LanguagesService>(context).isGermanOn ? "NEUIGKEITEN" : "News",
+              'assets/icons/nav_menu/news.png',
+              _loc.reorderable_feature_nav_news.toUpperCase(),
               () => Navigator.pushNamed(context, RssFeedScreen.routeName),
               Feature.news_feed,
             ));
     featureButtonMap.putIfAbsent(
         Feature.timetable,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/graduate_cap.png",
-          Provider.of<LanguagesService>(context).isGermanOn ? "STUNDENPLAN" : "Timetable",
+              'assets/icons/nav_menu/graduate_cap.png',
+              _loc.reorderable_feature_nav_timetable.toUpperCase(),
               () => Navigator.pushNamed(context, TimetableScreen.routeName),
               Feature.timetable,
             ));
     featureButtonMap.putIfAbsent(
         Feature.calendar,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/calendar.png",
-          Provider.of<LanguagesService>(context).isGermanOn ? "KALENDER" : "Calendar",
+              'assets/icons/nav_menu/calendar.png',
+              _loc.reorderable_feature_nav_calendar.toUpperCase(),
               () => Navigator.pushNamed(
                   context, CalendarOverviewScreen.routeName),
               Feature.calendar,
@@ -551,8 +550,8 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.roomfinder,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/office_desk.png",
-          Provider.of<LanguagesService>(context).isGermanOn ? "LERNRAUMSUCHE" : "Search learning space",
+              'assets/icons/nav_menu/office_desk.png',
+              _loc.reorderable_feature_nav_search_learning_space.toUpperCase(),
               () => Navigator.pushNamed(
                   context, RoomFinderOverviewScreen.routeName),
               Feature.roomfinder,
@@ -560,8 +559,8 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.canteen,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/mensa.png",
-          Provider.of<LanguagesService>(context).isGermanOn ? "MENSAPLAN" : "Canteen plan",
+              'assets/icons/nav_menu/mensa.png',
+              _loc.reorderable_feature_nav_canteen_plan.toUpperCase(),
               () =>
                   Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
               Feature.canteen,
@@ -569,34 +568,40 @@ class _RearrangeableFeaturePageviewState
     featureButtonMap.putIfAbsent(
         Feature.job_market,
         () => _buildDraggableFeatureNavButton(
-              "assets/icons/nav_menu/work_briefcase.png",
-          Provider.of<LanguagesService>(context).isGermanOn ? "JOBBÖRSE" : "Job market",
+              'assets/icons/nav_menu/work_briefcase.png',
+              _loc.reorderable_feature_nav_job_market.toUpperCase(),
               () => Navigator.pushNamed(context, JobMarketScreen.routeName),
               Feature.job_market,
             ));
     featureButtonMap.putIfAbsent(
         Feature.busplans,
         () => _buildDraggableFeatureNavButton(
-            "assets/icons/nav_menu/bus.png",
-            Provider.of<LanguagesService>(context).isGermanOn ? "FAHRPLÄNE" : "Bus schedule",
+            'assets/icons/nav_menu/bus.png',
+            _loc.reorderable_feature_nav_bus_schedule.toUpperCase(),
             () => Navigator.pushNamed(
                 context, BusConnectionOverviewScreen.routeName),
             Feature.busplans));
     featureButtonMap.putIfAbsent(
         Feature.useful_links,
         () => _buildDraggableFeatureNavButton(
-            "assets/icons/nav_menu/link.png",
-            Provider.of<LanguagesService>(context).isGermanOn ? "NÜTZLICHE LINKS" : "Useful links",
+            'assets/icons/nav_menu/link.png',
+            _loc.reorderable_feature_nav_useful_links.toUpperCase(),
             () => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
             Feature.useful_links));
     featureButtonMap.putIfAbsent(
         Feature.ur_walking,
         () => _buildDraggableFeatureNavButton(
-            "assets/icons/nav_menu/walking.png",
-                Provider.of<LanguagesService>(context).isGermanOn ? "CAMPUS NAVIGATION": "Campus navigation",
-            () => Navigator.pushNamed(context, WebviewScreen.routeName,
-                arguments: WebViewScreenArguments(
-                    title: "Campus Navigation", url: APIConfig.UR_WALKING_URL)),
+            'assets/icons/nav_menu/walking.png',
+            _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
+            () => Navigator.pushNamed(
+                  context,
+                  WebviewScreen.routeName,
+                  arguments: WebViewScreenArguments(
+                    title: _loc.reorderable_feature_nav_campus_navigation
+                        .toUpperCase(),
+                    url: APIConfig.UR_WALKING_URL,
+                  ),
+                ),
             Feature.ur_walking));
     return featureButtonMap;
   }
@@ -732,18 +737,21 @@ class _RearrangeableFeaturePageviewState
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return BlocBuilder(
-        bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
-        builder: (BuildContext context, FeatureButtonOrderState state) {
-          if (!_isUpdatingBeforeAnimation) {
-            if (state is FeatureButtonOrderLoaded) {
-              List<String> featureStrings = state.featureStrings ??
-                  _buildFeatureStringsFromFeatures(Feature.values);
-              featureOrder = _buildFeatureListFromStrings(featureStrings);
-            }
+      bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
+      builder: (BuildContext context, FeatureButtonOrderState state) {
+        if (!_isUpdatingBeforeAnimation) {
+          if (state is FeatureButtonOrderLoaded) {
+            List<String> featureStrings = state.featureStrings ??
+                _buildFeatureStringsFromFeatures(Feature.values);
+            featureOrder = _buildFeatureListFromStrings(featureStrings);
           }
-          return _getContent();
-        });
+        }
+        return _getContent();
+      },
+    );
   }
 
   Widget _getContent() {

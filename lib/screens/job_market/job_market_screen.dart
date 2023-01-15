@@ -15,6 +15,7 @@ import 'package:oth_app/widgets/job_market/job_item_widget.dart';
 import 'package:oth_app/widgets/job_market/job_market_search_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class JobMarketScreen extends StatefulWidget {
   static const routeName = "/job_market_screen";
@@ -39,17 +40,18 @@ class JobMarketScreen extends StatefulWidget {
 }
 
 class _JobMarketScreenState extends State<JobMarketScreen> {
+  AppLocalizations _loc;
   Completer<void> _refreshCompleter;
 
   JobFilter _selectedFilter;
 
   _JobMarketScreenState() {
     _selectedFilter ??= JobFilter(
-          jobTitle: "",
-          industries: List.empty(growable: true),
-          jobTypes: List.empty(growable: true),
-          country: "",
-          faculty: null);
+        jobTitle: '',
+        industries: List.empty(growable: true),
+        jobTypes: List.empty(growable: true),
+        country: '',
+        faculty: null);
   }
 
   @override
@@ -61,19 +63,18 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Future _refresh() async {
     BlocProvider.of<JobMarketBloc>(context).add(UpdateJobMarket(
-      jobTitle:
-          _selectedFilter.jobTitle ?? "",
+      jobTitle: _selectedFilter.jobTitle ?? '',
       type: _selectedFilter.jobTypes == null
           ? null
           : JobMarketHelper.jobTypeListToIdList(_selectedFilter.jobTypes),
       faculty: _selectedFilter.faculty == null
-          ? ""
+          ? ''
           : _selectedFilter.faculty.identifier,
       industries: _selectedFilter.industries == null
           ? null
           : JobMarketHelper.jobIndustryListToIdList(_selectedFilter.industries),
       //_selectedFilter.industries.toList(),
-      country: _selectedFilter.country ?? "",
+      country: _selectedFilter.country ?? '',
     ));
 
     return _refreshCompleter.future;
@@ -81,6 +82,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _appBarView(),
       body: GestureDetector(
@@ -145,7 +148,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: const Text("JOBBÖRSE"),
+        title: Text(_loc.job_market_title.toUpperCase()),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
@@ -166,11 +169,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
           child: Center(
-            child: Text(
-                'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
+            child: Text(_loc.job_market_loading_error,
                 textAlign: TextAlign.center),
           ),
         ),
@@ -178,8 +180,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
           radius: 28,
           backgroundColor: Color(int.parse("0xffcfd1d1")),
           child: IconButton(
-            icon: const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-            tooltip: 'Refresh',
+            icon: const Icon(Icons.refresh_outlined,
+                size: 30, color: Colors.black),
+            tooltip: _loc.job_market_tooltip_refresh,
             onPressed: _refresh,
           ),
         )
@@ -188,10 +191,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   }
 
   Widget _getNoContent() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Text(
-        "Es wurden keine Jobs für den ausgewählten Filter gefunden.",
+        _loc.job_market_filter_no_results,
         textAlign: TextAlign.center,
       ),
     );

@@ -7,6 +7,7 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/widgets/election/candidate_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CandidateFavoritesScreen extends StatefulWidget {
   static const routeName = "/candidate_favorites_screen";
@@ -20,11 +21,14 @@ class CandidateFavoritesScreen extends StatefulWidget {
 }
 
 class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
+  AppLocalizations _loc;
+
   _CandidateFavoritesScreenState();
 
   @override
   Widget build(BuildContext context) {
-    //_refresh();
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _appBarView(),
       body: GestureDetector(
@@ -52,12 +56,12 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   }
 
   Widget _appBarView() => AppBar(
-        title: const Text("KANDIDAT:INNEN"),
+        title: Text(_loc.election_candidate_favorites_title.toUpperCase()),
         centerTitle: true,
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.delete),
-            tooltip: "Alle Favoriten löschen",
+            tooltip: _loc.election_candidate_favorites_delete_all,
             onPressed: () async {
               final ConfirmAction action = await _asyncConfirmDialog(context);
               setState(() {
@@ -93,10 +97,10 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   }
 
   Widget _getNoContent() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Text(
-        "Keine Kandidat:innen zu Favoriten hinzugefügt.",
+        _loc.election_candidate_favorites_no_content,
         textAlign: TextAlign.center,
       ),
     );
@@ -120,11 +124,12 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   }
 
   Widget _getErrorContent() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
-          textAlign: TextAlign.center),
+        _loc.election_candidate_favorites_error,
+        textAlign: TextAlign.center,
+      ),
     );
   }
 
@@ -134,17 +139,17 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
       barrierDismissible: false, // user must tap button for close dialog!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Favoriten löschen?'),
-          content: const Text('Sollen alle Favoriten gelöscht werden?'),
+          title: Text(_loc.election_candidate_favorites_dialog_title),
+          content: Text(_loc.election_candidate_favorites_dialog_content),
           actions: [
             TextButton(
-              child: const Text('ABBRECHEN'),
+              child: Text(_loc.election_candidate_favorites_dialog_cancel),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.CANCEL);
               },
             ),
             TextButton(
-              child: const Text('OK'),
+              child: Text(_loc.job_market_item_alert_okay),
               onPressed: () {
                 Navigator.of(context).pop(ConfirmAction.ACCEPT);
               },

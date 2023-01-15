@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/screens/settings/languages_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
-import 'package:provider/provider.dart';
-
-import '../../services/languages_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SettingsScreen extends StatelessWidget {
   static const routeName = "/settings-screen";
@@ -35,12 +33,13 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations loc = AppLocalizations.of(context);
     var boxColor = Theme.of(context).primaryColor;
     var textColor = Theme.of(context).colorScheme.secondary;
 
     return Scaffold(
         appBar: AppBar(
-          title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Einstellungen"): const Text("Settings"),
+          title: Text(loc.settings_title.toUpperCase()),
         ),
         body: Center(
           child: SizedBox(
@@ -49,11 +48,9 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                const SizedBox(
-                  height: 5,
-                ),
+                const SizedBox(height: 5),
                 _buildSettingsEntry(
-                    Provider.of<LanguagesService>(context).isGermanOn ? "Fakultätsauswahl": "Faculty Selection",
+                    loc.settings_faculty_selection,
                     textColor,
                     boxColor,
                     () => showDialog(
@@ -65,20 +62,20 @@ class SettingsScreen extends StatelessWidget {
                   height: 10,
                 ),
                 _buildSettingsEntry(
-                    Provider.of<LanguagesService>(context).isGermanOn ? "Benachrichtigungen": "Notifications",
+                    loc.settings_notifications,
                     textColor,
                     boxColor,
                     () => Navigator.of(context)
-                        .pushNamed(NotificationsScreen.routeName)),const SizedBox(
+                        .pushNamed(NotificationsScreen.routeName)),
+                const SizedBox(
                   height: 10,
                 ),
                 _buildSettingsEntry(
-                    Provider.of<LanguagesService>(context).isGermanOn ? "Spracheinstellungen": "Language settings",
+                    loc.settings_language_settings,
                     textColor,
                     boxColor,
-                        () => Navigator.of(context)
+                    () => Navigator.of(context)
                         .pushNamed(LanguagesScreen.routeName)),
-
               ],
             ),
           ),

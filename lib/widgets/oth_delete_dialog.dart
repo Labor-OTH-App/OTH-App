@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OthDeleteDialog extends StatelessWidget {
   final String title;
@@ -12,6 +13,8 @@ class OthDeleteDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations _loc = AppLocalizations.of(context);
+
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
       title: Text(title),
@@ -19,17 +22,18 @@ class OthDeleteDialog extends StatelessWidget {
       actions: [
         TextButton(
           child: Text(
-            'Abbrechen',
+            _loc.dialog_oth_delete_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: onCancel ?? () {
-                  Navigator.of(context).pop();
-                },
+          onPressed: onCancel ??
+              () {
+                Navigator.of(context).pop();
+              },
         ),
         TextButton(
-          child: const Text(
-            'Löschen',
-            style: TextStyle(color: Colors.red),
+          child: Text(
+            _loc.dialog_oth_delete_delete,
+            style: const TextStyle(color: Colors.red),
           ),
           onPressed: onDelete,
         )

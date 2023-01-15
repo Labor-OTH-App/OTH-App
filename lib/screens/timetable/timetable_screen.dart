@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:intl/intl.dart';
@@ -7,6 +8,7 @@ import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
+import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 import 'package:oth_app/models/meta/holiday.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
@@ -19,6 +21,7 @@ import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:oth_app/widgets/timetable/dialogs/export_calendar_dialog.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimetableScreen extends StatefulWidget {
   static const routeName = '/timetable-screen';
@@ -30,38 +33,23 @@ class TimetableScreen extends StatefulWidget {
 }
 
 class _TimetableScreenState extends State<TimetableScreen> {
-  static const DAYS = ["M", "D", "M", "D", "F", "S"];
-  static const MONTHS = [
-    'JANUAR',
-    'FEBRUAR',
-    'MÄRZ',
-    'APRIL',
-    'MAI',
-    'JUNI',
-    'JULI',
-    'AUGUST',
-    'SEPTEMBER',
-    'OKTOBER',
-    'NOVEMBER',
-    'DEZEMBER'
-  ];
   static const START_TIMES = [
-    "8:15",
-    "10:00",
-    "11:45",
-    "13:45",
-    "15:30",
-    "17:15",
-    "19:00"
+    '8:15',
+    '10:00',
+    '11:45',
+    '13:45',
+    '15:30',
+    '17:15',
+    '19:00'
   ];
   static const END_TIMES = [
-    "9:45",
-    "11:30",
-    "13:30",
-    "15:15",
-    "17:00",
-    "18:45",
-    "20:30"
+    '9:45',
+    '11:30',
+    '13:30',
+    '15:15',
+    '17:00',
+    '18:45',
+    '20:30'
   ];
   static const LECTURE_DURATION = Duration(hours: 1, minutes: 30);
   static const LONG_LECTURE_DURATION = Duration(hours: 1, minutes: 45);
@@ -72,6 +60,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   static const TITLE_FONT_SIZE = 18.0;
   static const LIGHTER_COLOR = Color.fromRGBO(242, 242, 242, 1);
   static const DARKER_COLOR = Color.fromRGBO(224, 224, 224, 1);
+
+  AppLocalizations _loc;
+
   double _timeSlotWidth;
   PageController _pageViewController;
   DateTime _today;
@@ -84,19 +75,24 @@ class _TimetableScreenState extends State<TimetableScreen> {
   ScrollController _scrollController;
   final List<Holiday> _holidays = [];
   bool calendarSelected = false;
-  String selectedCalendar = "";
-  String calendarSelectionText = 'Kalender für Stundenplan-Export auswählen.';
+  String selectedCalendar = '';
   int _currentWeekOfYear;
 
   @override
   void initState() {
     _setHolidays();
     super.initState();
+
     _usedPrevNextButton = false;
     _pageViewController = PageController(initialPage: 999);
     _setStartDateOfWeekAndLectures();
-    _currentMonth = MONTHS[_startDateOfWeek.month - 1];
-    _currentWeekOfYear = calculateWeekNumber(_startDateOfWeek);
+
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _currentMonth =
+          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month);
+      _currentWeekOfYear = calculateWeekNumber(_startDateOfWeek);
+      setState(() {});
+    });
   }
 
   @override
@@ -115,7 +111,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
   /// Calculates week number from a date as per https://en.wikipedia.org/wiki/ISO_week_date#Calculation
   int calculateWeekNumber(DateTime date) {
     int dayOfYear = int.parse(DateFormat("D").format(date));
-    int woy =  ((dayOfYear - date.weekday + 10) / 7).floor();
+    int woy = ((dayOfYear - date.weekday + 10) / 7).floor();
     if (woy < 1) {
       woy = numOfWeeks(date.year - 1);
     } else if (woy > numOfWeeks(date.year)) {
@@ -181,9 +177,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   DateTime _calculateTimeSlotStart(int weekday, int timeSlot) {
-    int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(":").first));
-    int timeSlotStartMinute = int.parse((START_TIMES[timeSlot].split(":").last));
-    return changeDaysSecure(_startDateOfWeek,weekday)
+    int timeSlotStartHour = int.parse((START_TIMES[timeSlot].split(':').first));
+    int timeSlotStartMinute =
+        int.parse((START_TIMES[timeSlot].split(':').last));
+    return changeDaysSecure(_startDateOfWeek, weekday)
         .add(Duration(hours: timeSlotStartHour))
         .add(Duration(minutes: timeSlotStartMinute));
   }
@@ -212,10 +209,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _setCurrentMonthText() {
-    if (_currentMonth != MONTHS[_startDateOfWeek.month - 1]) {
-      setState(() {
-        _currentMonth = MONTHS[_startDateOfWeek.month - 1];
-      });
+    if (_currentMonth !=
+        DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month)) {
+      _currentMonth =
+          DateHelper.getLocalizedMonthName(context, _startDateOfWeek.month);
+      setState(() {});
     }
   }
 
@@ -287,9 +285,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   bool _isLongSlot(int currentLectureIndex) {
     int startHour =
-        int.parse((START_TIMES[currentLectureIndex].split(":").first));
+        int.parse((START_TIMES[currentLectureIndex].split(':').first));
     int startMinute =
-        int.parse((START_TIMES[currentLectureIndex].split(":").last));
+        int.parse((START_TIMES[currentLectureIndex].split(':').last));
 
     if (startHour == 11 && startMinute == 45) {
       return true;
@@ -300,9 +298,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<double> _calculateHeights(
       int currentLectureIndex, TimetableOccurrence timetableOccurrence) {
     int startHour =
-        int.parse((START_TIMES[currentLectureIndex].split(":").first));
+        int.parse((START_TIMES[currentLectureIndex].split(':').first));
     int startMinute =
-        int.parse((START_TIMES[currentLectureIndex].split(":").last));
+        int.parse((START_TIMES[currentLectureIndex].split(':').last));
 
     if (_isLongSlot(currentLectureIndex)) {
       return _calculateHeightsForLongSlot(
@@ -397,15 +395,12 @@ class _TimetableScreenState extends State<TimetableScreen> {
         builder: (context) => AlertDialog(
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0)),
-              title: const Text("Vorlesungsfrei"),
-              content: const Text(
-                  "An diesem Tag finden offiziell keine Vorlesungen oder Übungen statt."),
+              title: Text(_loc.timetable_alert_dialog_title),
+              content: Text(_loc.timetable_alert_dialog_content),
               actions: [
                 TextButton(
-                  child: const Text('Okay',
-                      style: TextStyle(
-                        color: Colors.black,
-                      )),
+                  child: Text(_loc.timetable_alert_dialog_okay,
+                      style: const TextStyle(color: Colors.black)),
                   onPressed: () {
                     Navigator.of(context).pop();
                   },
@@ -417,6 +412,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
@@ -434,19 +431,19 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Text('STUNDENPLAN'),
+      title: Text(_loc.timetable_title.toUpperCase()),
       centerTitle: true,
       actions: <Widget>[
         IconButton(
-        icon: const Icon(Icons.download_rounded, size: 28),
-        tooltip: 'Stundenplan exportieren',
-        onPressed: () {
-          showExportDialog();
-        },
-      ),
+          icon: const Icon(Icons.download_rounded, size: 28),
+          tooltip: _loc.timetable_app_bar_export,
+          onPressed: () {
+            showExportDialog();
+          },
+        ),
         IconButton(
-          icon: const Icon(Icons.menu, size: 28),
-          tooltip: 'Fächerübersicht',
+          icon: const Icon(Icons.school, size: 28),
+          tooltip: _loc.timetable_app_bar_subject_overview,
           onPressed: () {
             _openSubjectOverviewScreen();
           },
@@ -476,25 +473,25 @@ class _TimetableScreenState extends State<TimetableScreen> {
     widgets.add(
       InkWell(
           onTap: _openPreviousPage,
-          child: const Icon(
+          child: Icon(
             Icons.navigate_before,
             size: 32,
             color: Colors.white,
-            semanticLabel: "Vorherige Woche",
+            semanticLabel: _loc.timetable_previous_week,
           )),
     );
     widgets.add(Text(
-      _currentMonth,
+      _currentMonth ?? '',
       style: const TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),
     ));
     widgets.add(
       InkWell(
           onTap: _openNextPage,
-          child: const Icon(
+          child: Icon(
             Icons.navigate_next,
             size: 32,
             color: Colors.white,
-            semanticLabel: "Nächste Woche",
+            semanticLabel: _loc.timetable_next_week,
           )),
     );
     return widgets;
@@ -522,28 +519,27 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _getDays() {
     return Container(
-      height: 64,
-      decoration: BoxDecoration(
-          color: Theme.of(context).primaryColor,
-          borderRadius: const BorderRadius.all(Radius.circular(8))),
-      child: Row(
-        children: [
-          _getCalendarWeek(),
-          const VerticalDivider(
-            color: Colors.grey,
-            thickness: 1,
-            indent: 0,
-            endIndent: 0,
-            width: 0,
-          ),
-          _getDaysOfWeek()
-        ],
-      )
-    );
+        height: 64,
+        decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor,
+            borderRadius: const BorderRadius.all(Radius.circular(8))),
+        child: Row(
+          children: [
+            _getCalendarWeek(),
+            const VerticalDivider(
+              color: Colors.grey,
+              thickness: 1,
+              indent: 0,
+              endIndent: 0,
+              width: 0,
+            ),
+            _getDaysOfWeek()
+          ],
+        ));
   }
 
-  Widget _getDaysOfWeek(){
-    return  Padding(
+  Widget _getDaysOfWeek() {
+    return Padding(
       padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
       child: Row(
         children: _getTextForDay(),
@@ -551,30 +547,35 @@ class _TimetableScreenState extends State<TimetableScreen> {
     );
   }
 
-  Widget _getCalendarWeek(){
+  Widget _getCalendarWeek() {
     return Container(
       padding: const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 8.0),
       width: _timeSlotWidth,
-      child:
-      Column(
+      child: Column(
         children: [
-          const Text(
-            'KW',
+          Text(
+            _loc.timetable_cw_abbr,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: TITLE_FONT_SIZE,
+            ),
           ),
           Container(
-              height: 24,
-              width: 24,
-              padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-              decoration: BoxDecoration(
-                  color: Colors.black, borderRadius: BorderRadius.circular(12)),
-              child: Center(
-                  child: Text(_currentWeekOfYear.toString(),
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: TITLE_FONT_SIZE - 4)))),
+            height: 24,
+            width: 24,
+            padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
+            decoration: BoxDecoration(
+                color: Colors.black, borderRadius: BorderRadius.circular(12)),
+            child: Center(
+              child: Text(
+                _currentWeekOfYear.toString(),
+                style: const TextStyle(
+                    color: Colors.white, fontSize: TITLE_FONT_SIZE - 4),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -583,7 +584,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<Widget> _getTextForDay() {
     return List.generate(6, (index) {
       DateTime date = changeDaysSecure(_startDateOfWeek, index);
-      if(date.day == _today.day && date.month == _today.month && date.year == _today.year) {
+      if (date.day == _today.day &&
+          date.month == _today.month &&
+          date.year == _today.year) {
         return _getDayWidget(index, date);
       } else {
         return _getTodayWidget(index, date);
@@ -597,8 +600,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(DAYS[index],
-              style: const TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+          Text(
+              DateHelper.getLocalizedWeekdayByIndex(context, index)[0]
+                  .toUpperCase(),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: TITLE_FONT_SIZE)),
           Container(
               height: 24,
               width: 24,
@@ -620,8 +626,11 @@ class _TimetableScreenState extends State<TimetableScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(DAYS[index],
-              style: const TextStyle(color: Colors.white, fontSize: TITLE_FONT_SIZE)),
+          Text(
+              DateHelper.getLocalizedWeekdayByIndex(context, index)[0]
+                  .toUpperCase(),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: TITLE_FONT_SIZE)),
           Padding(
             padding: const EdgeInsets.only(bottom: 4.0),
             child: Text(date.day.toString(),
@@ -652,8 +661,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
     for (int weekday in [0, 1, 2, 3, 4, 5]) {
       for (Holiday holiday in _holidays) {
-        DateTime holidayEnd = holiday.end.add(const Duration(days: 1)).subtract(
-            const Duration(seconds: 1));
+        DateTime holidayEnd = holiday.end
+            .add(const Duration(days: 1))
+            .subtract(const Duration(seconds: 1));
         DateTime weekdayDate = changeDaysSecure(_startDateOfWeek, weekday);
         if (weekdayDate.compareTo(holiday.start) >= 0 &&
             weekdayDate.compareTo(holidayEnd) <= 0) {
@@ -800,10 +810,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   Widget _buildDefaultErrorState() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
-      child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text(_loc.timetable_error),
     );
   }
 
@@ -941,7 +950,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         color: Colors.white,
       ),
       backgroundColor: Theme.of(context).primaryColor,
-      tooltip: "Neues Fach anlegen",
+      tooltip: _loc.timetable_add_subject,
     );
   }
 
@@ -1025,19 +1034,24 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
     if (time.isAfter(DateTime(time.year, time.month, time.day, 9, 45)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 10, 00))) {
       return 1;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 11, 30)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 11, 30)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 11, 45))) {
       return 2;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 13, 15)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 13, 15)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 13, 30))) {
       return 3;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 15, 00)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 15, 00)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 15, 15))) {
       return 4;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 16, 45)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 16, 45)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 17, 00))) {
       return 5;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 18, 30)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 18, 30)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 18, 45))) {
       return 6;
     } else {
@@ -1061,7 +1075,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight +
           breakHeight * 2;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 11, 44)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 11, 44)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 13, 16))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 11, 45))
@@ -1069,7 +1084,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight * 2 +
           breakHeight * 3;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 13, 29)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 13, 29)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 15, 01))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 13, 30))
@@ -1077,7 +1093,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight * 3 +
           breakHeight * 4;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 15, 14)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 15, 14)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 16, 46))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 15, 15))
@@ -1085,7 +1102,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight * 4 +
           breakHeight * 5;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 16, 59)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 16, 59)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 18, 31))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 17, 00))
@@ -1093,7 +1111,8 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
               (timeSlotHeight / 90) +
           timeSlotHeight * 5 +
           breakHeight * 6;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 18, 44)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 18, 44)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 20, 16))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 18, 45))

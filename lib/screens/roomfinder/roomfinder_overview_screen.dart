@@ -16,6 +16,7 @@ import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:oth_app/providers/config.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomFinderOverviewScreen extends StatefulWidget {
   static const routeName = "/roomfinder_overview_screen";
@@ -28,6 +29,8 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 }
 
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
+  AppLocalizations _loc;
+
   // PDF Url for the campus plan
   static const String campusPlanUrl =
       "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
@@ -35,8 +38,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
   List<Building>
-      _searchedFreeRooms; //go through all freeRoomsItems and their rooms to find filtered rooms
-  final bool _searching = false; //true, wenn Eingabe vorhanden
+      _searchedFreeRooms; // go through all freeRoomsItems and their rooms to find filtered rooms
+  final bool _searching = false; // true, wenn Eingabe vorhanden
 
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
@@ -44,8 +47,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   @override
   void initState() {
     super.initState();
-    //SchedulerBinding.instance
-    //    .addPostFrameCallback((_) => _showDeactivateMessageDialog(context));
     _refreshCompleter = Completer<void>();
   }
 
@@ -73,9 +74,11 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("LERNRAUMSUCHE"),
+        title: Text(_loc.roomfinder_overview_title.toUpperCase()),
         actions: <Widget>[
           IconButton(
               icon: const Icon(Icons.map),
@@ -83,12 +86,11 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
                     context,
                     PdfFromUrlScreen.routeName,
                     arguments: PdfScreenArguments(
-                        title: "Campus Plan",
-                        pdfUrl: campusPlanUrl,
-                        errorMessage:
-                            "Ups, der Campus Plan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?"),
-                  )
-              )
+                      title: _loc.roomfinder_overview_pdf_title,
+                      pdfUrl: campusPlanUrl,
+                      errorMessage: _loc.roomfinder_overview_pdf_error,
+                    ),
+                  ))
         ],
         centerTitle: true,
       ),
@@ -137,10 +139,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         children: <Widget>[
           LoadingIndicator(context).get(),
           const SizedBox(height: 8.0),
-          const Text(
-            "Daten werden geladen..",
+          Text(
+            _loc.roomfinder_overview_loading,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20),
+            style: const TextStyle(fontSize: 20),
           ),
         ],
       ));
@@ -150,21 +152,22 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
               child: Center(
                 child: Text(
-                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.',
-                    textAlign: TextAlign.center),
+                  _loc.roomfinder_overview_error,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
             CircleAvatar(
               radius: 28,
               backgroundColor: Color(int.parse("0xffcfd1d1")),
               child: IconButton(
-                icon:
-                    const Icon(Icons.refresh_outlined, size: 30, color: Colors.black),
-                tooltip: 'Refresh',
+                icon: const Icon(Icons.refresh_outlined,
+                    size: 30, color: Colors.black),
+                tooltip: _loc.roomfinder_overview_refresh,
                 onPressed: _refresh,
               ),
             )
@@ -213,47 +216,9 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       itemCount:
           _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
       itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
-        buildings: (_searching ? _searchedFreeRooms[index] : _freeRoomsItems[index]),
+        buildings:
+            (_searching ? _searchedFreeRooms[index] : _freeRoomsItems[index]),
       ),
     );
-  }
-
-  // CURRENTLY UNUSED
-  // ignore: unused_element
-  void _showDeactivateMessageDialog(BuildContext context) {
-    String message =
-        "Auf Grund der aktuellen Corona Situation stehen die Lernräume derzeit nicht zur Verfügung. "
-        "Ihr könnt die Lernraumsuche trotzdem schonmal ausprobieren, um euch einen Überblick zu verschaffen.";
-
-    showDialog<bool>(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            title: const Text("Lernraumsuche zurzeit deaktiviert"),
-            content: Text(message),
-            actions: <Widget>[
-              TextButton(
-                child: Text(
-                  'Zurück',
-                  style: TextStyle(color: Theme.of(context).primaryColor),
-                  semanticsLabel: "Zurück",
-                ),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  Navigator.of(context).pop();
-                },
-              ),
-              TextButton(
-                  child: Text(
-                    'Lernraumsuche testen',
-                    style: TextStyle(color: Theme.of(context).primaryColor),
-                    semanticsLabel: "Lernraumsuche testen",
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  })
-            ],
-          );
-        });
   }
 }

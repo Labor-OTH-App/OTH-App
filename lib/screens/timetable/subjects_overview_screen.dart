@@ -5,6 +5,7 @@ import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/timetable/subject_tile.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SubjectsOverviewScreen extends StatefulWidget {
   static const routeName = '/subjects-overview-screen';
@@ -16,6 +17,7 @@ class SubjectsOverviewScreen extends StatefulWidget {
 }
 
 class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
+  AppLocalizations _loc;
   List<Subject> _subjects;
 
   void _addSubject() {
@@ -24,6 +26,8 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: _buildAppBar(),
       body: Padding(
@@ -35,7 +39,7 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
 
   Widget _buildAppBar() {
     return AppBar(
-      title: const Text('Fächer'),
+      title: Text(_loc.timetable_subjects_overview_title.toUpperCase()),
       centerTitle: true,
       actions: <Widget>[
         _getFAB(),
@@ -73,17 +77,16 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   }
 
   Widget _buildDefaultErrorState() {
-    return const Padding(
-      padding: EdgeInsets.all(16),
-      child: Text(
-          "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal."),
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Text(_loc.timetable_subjects_overview_error),
     );
   }
 
   Widget _getFAB() {
     return FloatingActionButton(
       onPressed: _addSubject,
-      tooltip: "Fach hinzufügen",
+      tooltip: _loc.timetable_subjects_overview_add_subject,
       child: const Icon(
         Icons.add,
         color: Colors.white,

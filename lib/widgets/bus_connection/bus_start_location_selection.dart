@@ -5,9 +5,7 @@ import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/repositories/bus_connection_repository.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
-import 'package:provider/provider.dart';
-
-import '../../services/languages_service.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BusStartLocationSelection extends StatefulWidget {
   const BusStartLocationSelection({Key key}) : super(key: key);
@@ -18,6 +16,7 @@ class BusStartLocationSelection extends StatefulWidget {
 }
 
 class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
+  AppLocalizations _loc;
   final BusConnectionRepository _busStartLocationRepository =
       BusConnectionRepository.instance;
 
@@ -25,6 +24,8 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return FutureBuilder<BusStartLocation>(
       future: _busStartLocationRepository.getStoredBusStartLocation(),
       builder: (context, snapshot) {
@@ -34,8 +35,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
             return buildLoadedContent(
                 _busStartLocationRepository.getBusStartLocations());
           } else {
-            return Provider.of<LanguagesService>(context).isGermanOn ? const Text(
-                "Es ist ein Fehler aufgetreten. Bitte versuche es später nochmal.") : const Text("An error has occurred. Please try again later.");
+            return Text(_loc.bus_start_location_selection_loading_error);
           }
         } else {
           return LoadingIndicator(context).get();
@@ -60,7 +60,8 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
                 child: Text(
                   _selectedBusStartLocation == null
                       ? ''
-                      : Provider.of<LanguagesService>(context).isGermanOn ? 'Von: ' : 'From: ' + _selectedBusStartLocation.name,
+                      : '${_loc.bus_start_location_selection_from}: ' +
+                          _selectedBusStartLocation.name,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
@@ -89,7 +90,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
   Widget createSelectedBusConnectionDialog(
       List<BusStartLocation> busStartLocations) {
     return AlertDialog(
-      title: Provider.of<LanguagesService>(context).isGermanOn ? const Text("Wähle deinen Standort"): const Text("Choose your location"),
+      title: Text(_loc.bus_start_location_selection_dialog_title),
       content: SingleChildScrollView(
         child: SizedBox(
           height: MediaQuery.of(context).size.height * 0.3,
@@ -112,7 +113,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
       ),
       actions: <Widget>[
         TextButton(
-          child: const Text("Ok"),
+          child: Text(_loc.bus_start_location_selection_dialog_okay),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ],

@@ -10,6 +10,7 @@ import 'package:oth_app/models/meta/professor.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SubjectForm extends StatefulWidget {
   final Subject subject;
@@ -22,6 +23,8 @@ class SubjectForm extends StatefulWidget {
 }
 
 class _SubjectFormState extends State<SubjectForm> {
+  AppLocalizations _loc;
+
   // @formatter:off
   static var defaultColors = [
     Colors.red,
@@ -94,8 +97,8 @@ class _SubjectFormState extends State<SubjectForm> {
       _usedColors.add(s.color);
     }
     _selectedColor ??= defaultColors.firstWhere(
-          (element) => !_usedColors.contains(element),
-          orElse: () => defaultColors.first);
+        (element) => !_usedColors.contains(element),
+        orElse: () => defaultColors.first);
 
     setState(() {});
   }
@@ -115,7 +118,7 @@ class _SubjectFormState extends State<SubjectForm> {
     List<String> matches = List.empty(growable: true);
     for (Professor prof in _professors) {
       if ((prof.foreName + prof.longName).length > 8) {
-        matches.add("${prof.longName} ${prof.foreName}");
+        matches.add('${prof.longName} ${prof.foreName}');
       }
     }
 
@@ -140,14 +143,14 @@ class _SubjectFormState extends State<SubjectForm> {
     return InputDecoration(
       hintText: hintText,
       errorMaxLines: 1,
-      errorText: "Null",
+      errorText: 'Null',
       errorStyle: const TextStyle(fontSize: 0, color: Colors.transparent),
-      contentPadding: hintText == "Informationen (optional)"
+      contentPadding: hintText == _loc.timetable_subject_form_informations
           ? const EdgeInsets.only(left: 5.0, top: 0, bottom: 6.0)
           : const EdgeInsets.only(left: 5.0, top: 0, right: 4.0),
       border: InputBorder.none,
       hintStyle: TextStyle(
-          color: hintText == "Informationen (optional)"
+          color: hintText == _loc.timetable_subject_form_informations
               ? TEXT_COLOR
               : _error
                   ? Colors.red.shade700
@@ -162,18 +165,18 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   void _selectColor(Color color) {
-    if (_selectedColor != color) widget.onChanged("_");
+    if (_selectedColor != color) widget.onChanged('_');
     setState(() {
       _selectedColor = color;
     });
   }
 
   String _validateName(String name) {
-    if (name == null || name == "") {
+    if (name == null || name == '') {
       setState(() {
         _error = true;
       });
-      return "Du musst den Namen der Veranstaltung angeben.";
+      return _loc.timetable_subject_form_validate_name;
     }
     return null;
   }
@@ -183,11 +186,11 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   String _validateShortName(String shortName) {
-    if (shortName == null || shortName == "") {
+    if (shortName == null || shortName == '') {
       setState(() {
         _error = true;
       });
-      return "Du musst ein Kürzel angeben.";
+      return _loc.timetable_subject_form_validate_short_name;
     }
     return null;
   }
@@ -197,11 +200,11 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   String _validateProfessorAndColor(String professor) {
-    if (professor == null || professor == "") {
+    if (professor == null || professor == '') {
       setState(() {
         _error = true;
       });
-      return "Du musst einen Professor angeben.";
+      return _loc.timetable_subject_form_validate_professor_and_color;
     }
     return null;
   }
@@ -218,13 +221,14 @@ class _SubjectFormState extends State<SubjectForm> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
     return Padding(
       padding: const EdgeInsets.only(right: 16.0),
       child: Container(
         decoration: const BoxDecoration(
             color: BACKGROUND_COLOR,
-            borderRadius:
-                BorderRadius.all(Radius.circular(BORDER_RADIUS)),
+            borderRadius: BorderRadius.all(Radius.circular(BORDER_RADIUS)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black12,
@@ -244,11 +248,11 @@ class _SubjectFormState extends State<SubjectForm> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+          Padding(
+            padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
             child: Text(
-              "Allgemeine Infos",
-              style: TextStyle(
+              _loc.timetable_subject_form_general_infos,
+              style: const TextStyle(
                   fontSize: FONT_SIZE_FILTER, fontWeight: FontWeight.w500),
             ),
           ),
@@ -299,7 +303,7 @@ class _SubjectFormState extends State<SubjectForm> {
 
   Widget _buildDefaultTextFormField() {
     return TextFormField(
-      decoration: _getInputDecoration("Name"),
+      decoration: _getInputDecoration(_loc.timetable_subject_form_name),
       initialValue: _subject.name,
       focusNode: _nameFocus,
       textInputAction: TextInputAction.next,
@@ -327,7 +331,7 @@ class _SubjectFormState extends State<SubjectForm> {
         _changeFieldFocus(context, _nameFocus, _professorFocus);
       },
       textFieldConfiguration: TextFieldConfiguration(
-        decoration: _getInputDecoration("Name"),
+        decoration: _getInputDecoration(_loc.timetable_subject_form_name),
         onChanged: (text) {
           widget.onChanged(text);
         },
@@ -347,7 +351,7 @@ class _SubjectFormState extends State<SubjectForm> {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Text(
-        "Keine Vorschläge gefunden...",
+        _loc.timetable_subject_form_no_recommendations,
         style: TextStyle(
             color: Theme.of(context).disabledColor, fontSize: FONT_SIZE_FILTER),
       ),
@@ -360,7 +364,8 @@ class _SubjectFormState extends State<SubjectForm> {
       height: TEXT_FIELD_HEIGHT,
       decoration: _getBoxDecoration(),
       child: TextFormField(
-        decoration: _getInputDecoration("Kürzel"),
+        decoration:
+            _getInputDecoration(_loc.timetable_subject_form_abbreviation),
         controller: _shortNameController,
         focusNode: _shortNameFocus,
         textInputAction: TextInputAction.next,
@@ -394,7 +399,8 @@ class _SubjectFormState extends State<SubjectForm> {
             _changeFieldFocus(context, _professorFocus, _informationFocus);
           },
           textFieldConfiguration: TextFieldConfiguration(
-            decoration: _getInputDecoration("Professor"),
+            decoration:
+                _getInputDecoration(_loc.timetable_subject_form_professor),
             onChanged: (text) {
               widget.onChanged(text);
             },
@@ -419,7 +425,8 @@ class _SubjectFormState extends State<SubjectForm> {
         height: TEXT_FIELD_HEIGHT * 2,
         decoration: _getBoxDecoration(),
         child: TextFormField(
-          decoration: _getInputDecoration("Informationen (optional)"),
+          decoration:
+              _getInputDecoration(_loc.timetable_subject_form_informations),
           initialValue: _subject.generalNote,
           focusNode: _informationFocus,
           textInputAction: TextInputAction.done,
@@ -445,7 +452,7 @@ class _SubjectFormState extends State<SubjectForm> {
               context: context,
               builder: (BuildContext context) {
                 return AlertDialog(
-                  title: const Text('Farbe auswählen'),
+                  title: Text(_loc.timetable_subject_color_select),
                   content: SingleChildScrollView(
                     child: BlockPicker(
                       pickerColor: _selectedColor,
@@ -461,7 +468,7 @@ class _SubjectFormState extends State<SubjectForm> {
               },
             );
           },
-          child: Text('Farbe',
+          child: Text(_loc.timetable_subject_color,
               style: TextStyle(
                   color: _selectedColor == null ||
                           useWhiteForeground(_selectedColor)

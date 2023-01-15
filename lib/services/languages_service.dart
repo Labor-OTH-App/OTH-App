@@ -1,33 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class LanguagesService extends ChangeNotifier{
-  bool isGermanOn = true;
-
-  void changeLanguages(){
-    isGermanOn = !isGermanOn;
-    LanguagesStore.setLanguage(isGermanOn);
-    notifyListeners();
-  }
-  bool loadLanguages(){
-    isGermanOn = LanguagesStore.getLanguage() ?? true;
-    notifyListeners();
-    return isGermanOn;
-
-  }
-  void setLanguages(bool language){
-    isGermanOn = language;
-    notifyListeners();
-  }
-
+enum AppLanguage {
+  en,
+  de,
 }
 
-class LanguagesStore {
-  static const _keyLanguage = 'setLanguage';
-  static SharedPreferences _preferences;
-  static Future init() async => _preferences = await SharedPreferences.getInstance();
-  static Future setLanguage(bool selectedLanguage) async => await _preferences.setBool(_keyLanguage, selectedLanguage);
-  static bool getLanguage()  => _preferences.getBool(_keyLanguage);
+class LanguagesStore extends ChangeNotifier {
+  static const _keyLanguage = 'language';
+  SharedPreferences _preferences;
 
+  LanguagesStore() {
+    init();
+  }
 
+  Future init() async {
+    _preferences = await SharedPreferences.getInstance();
+    notifyListeners();
+  }
+
+  Future setLanguage(AppLanguage language) async {
+    await _preferences?.setInt(_keyLanguage, language.index);
+    notifyListeners();
+  }
+
+  AppLanguage getLanguage() => AppLanguage.values
+      .elementAt(_preferences?.getInt(_keyLanguage) ?? AppLanguage.de.index);
+
+  Future<void> toggleLanguage() async {
+    if (getLanguage() == AppLanguage.de) {
+      await setLanguage(AppLanguage.en);
+    } else {
+      await setLanguage(AppLanguage.de);
+    }
+  }
 }
