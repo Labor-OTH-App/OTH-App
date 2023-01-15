@@ -26,17 +26,15 @@
 	<true/>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Zugriff auf den Kalendar ist notwendig, damit der Eventkalender der OTH App funktioniert. Bitte erlaube der App den Zugriff.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app needs access to location when in use.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Zugriff auf deine Fotos wird benötigt, um Fotos für das Feedback hochzuladen.</string>
+	<string>Access to your photos is needed to upload photos for feedback.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access to location when in use.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Zugriff auf deine Fotos wird benötigt, um Fotos für das Feedback hochzuladen.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

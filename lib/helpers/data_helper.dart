@@ -16,8 +16,6 @@ import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dar
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_event.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_event.dart';
-import 'package:oth_app/blocs/location/location_bloc.dart';
-import 'package:oth_app/blocs/location/location_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
@@ -56,7 +54,7 @@ class DataHelper {
     _initElection(context);
     _initFeatureButtonOrderBloc(context);
     _initPushNotificationBloc(context);
-    _initLocation(context);
+    //_initLocation(context);
     loadSelectedFacultyDetails(context);
   }
 
@@ -93,9 +91,9 @@ class DataHelper {
         .add(InitNearestRoomFinder());
   }
 
-  static void _initLocation(BuildContext context) {
-    BlocProvider.of<LocationBloc>(context).add(InitLocation());
-  }
+  //static void _initLocation(BuildContext context) {
+   // BlocProvider.of<LocationBloc>(context).add(InitLocation());
+  //}
 
   static void _initCanteenPlan(BuildContext context) {
     BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());

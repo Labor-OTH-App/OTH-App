@@ -1,26 +1,22 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/location/location_bloc.dart';
-import 'package:oth_app/blocs/location/location_state.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
-
-import '../../blocs/location/location_event.dart';
+import 'package:geolocator/geolocator.dart';
 import '../../blocs/roomfinder/nearestroomfinder_bloc.dart';
 import '../../blocs/roomfinder/nearestroomfinder_event.dart';
 import '../../blocs/roomfinder/nearestroomfinder_state.dart';
+import '../../services/location_service.dart';
 import '../../widgets/loading_indicator.dart';
 
 class RoomFinderNearestRoomsScreen extends StatefulWidget {
   static const routeName = '/roomfinder_nearest_rooms_screen';
   const RoomFinderNearestRoomsScreen({Key key}) : super(key: key);
-
   @override
   State<RoomFinderNearestRoomsScreen> createState() =>
       _RoomFinderNearestRoomsScreenState();
@@ -28,25 +24,42 @@ class RoomFinderNearestRoomsScreen extends StatefulWidget {
 
 class _RoomFinderNearestRoomsScreenState
     extends State<RoomFinderNearestRoomsScreen> {
-  Completer<void> _refreshCompleter;
-
-  List<Room> _nearestFreeRoomsItems = List<Room>.empty(growable: true);
-  List<int> _floors = List<int>.empty(growable: true);
+  List<Room> _nearestFreeRoomsItems = [];
+  List<int> _floors = [];
+  Position position;
   double _latitude, _longitude;
+  LocationService _locationService;
+  PermissionType permission;
 
   List<Equipment> _equipments;
   // start at floor zero
   int currentFloor = 0;
-
   @override
   void initState() {
+    initLocation();
+
     super.initState();
-    _refreshCompleter = Completer<void>();
   }
 
   Future _refresh() async {
-    BlocProvider.of<LocationBloc>(context).add(GetLocation());
-    return _refreshCompleter.future;
+    await getLocation();
+  }
+
+  Future initLocation() async {
+    _locationService = LocationService();
+    permission = await _locationService.initLocationService();
+    if (permission == PermissionType.accepted) {
+      await getLocation();
+    }
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  Future getLocation() async {
+    position = await _locationService.getLocation();
+    _latitude = position.latitude;
+    _longitude = position.longitude;
   }
 
   @override
@@ -58,22 +71,16 @@ class _RoomFinderNearestRoomsScreenState
       // this screen is not accessable without internet connection
       _equipments = [];
     }
-
-    return BlocBuilder(
-        bloc: BlocProvider.of<LocationBloc>(context),
-        builder: (BuildContext context, LocationState state) {
-          if (state is LocationUninitialized) {
-            return _getLocationUninitializedContent();
-          } else if (state is LocationLoading) {
-            return _getLocationLoadingContent();
-          } else if (state is LocationLoaded) {
-            _latitude = state.latitude;
-            _longitude = state.longitude;
-            return _getLocationLoadedContent();
-          } else {
-            return _getLocationLoadingErrorContent();
-          }
-        });
+    if (permission == null) {
+      return _getLocationLoadingContent();
+    } else if (permission == PermissionType.accepted && position != null) {
+      return _getLocationLoadedContent();
+    } else if (permission == PermissionType.not_asked ||
+        permission == PermissionType.denied) {
+      return _getLocationUninitializedContent();
+    } else {
+      return _getLocationLoadingErrorContent();
+    }
   }
 
   Widget _getLocationUninitializedContent() => Scaffold(
@@ -83,7 +90,6 @@ class _RoomFinderNearestRoomsScreenState
               'Standort noch nicht aktiviert oder noch keine Erlaubnis auf Zugriff erteilt'),
         ),
       );
-
   Widget _getLocationLoadingContent() {
     return Scaffold(
       appBar: _appBar(),
@@ -100,7 +106,6 @@ class _RoomFinderNearestRoomsScreenState
         longitude: _longitude,
         floor: currentFloor,
         numberOfRooms: 5));
-
     return Scaffold(
       appBar: _appBar(),
       body: RefreshIndicator(
@@ -170,10 +175,8 @@ class _RoomFinderNearestRoomsScreenState
               'Ein Fehler ist bei der Standortabfrage aufgetreten.\nBitte überprüfe, ob GPS aktiviert ist!'),
         ),
       );
-
   AppBar _appBar() =>
       AppBar(title: const Text('näheste Räume'), centerTitle: true);
-
   Widget _nearestRoomItemListView() {
     return BlocConsumer(
       bloc: BlocProvider.of<NearestRoomFinderBloc>(context),
@@ -184,17 +187,10 @@ class _RoomFinderNearestRoomsScreenState
 
   Widget buildUiOnState(BuildContext context, NearestRoomFinderState state) {
     if (state is NearestRoomFinderUninitialized) {
-      _refreshCompleter.complete();
-      _refreshCompleter = Completer();
       return _getLoadingContent();
     } else if (state is NearestRoomFinderLoading) {
-      _refreshCompleter.complete();
-      _refreshCompleter = Completer();
       return _getLoadingContent();
     } else if (state is NearestRoomFinderLoaded) {
-      _refreshCompleter.complete();
-      _refreshCompleter = Completer();
-
       Building nearestBuilding = state.building;
       // get number of needed buttons
       _floors = nearestBuilding.getFloors();
@@ -204,12 +200,8 @@ class _RoomFinderNearestRoomsScreenState
           nearestBuilding.rooms; //locale speicherung der rooms
       return _getLoadedRoomsContent();
     } else if (state is NearestRoomFinderLoadingError) {
-      _refreshCompleter.complete();
-      _refreshCompleter = Completer();
       return _getErrorContent();
     }
-    _refreshCompleter.complete();
-    _refreshCompleter = Completer();
     return _getErrorContent();
   }
 
@@ -226,7 +218,6 @@ class _RoomFinderNearestRoomsScreenState
           ),
         ],
       ));
-
   Widget _getErrorContent() {
     return RefreshIndicator(
         child: SingleChildScrollView(
@@ -290,8 +281,7 @@ class _RoomFinderNearestRoomsScreenState
           itemCount: _nearestFreeRoomsItems.length,
           itemBuilder: (BuildContext context, int index) {
             Room room = _nearestFreeRoomsItems[index];
-            return RoomItemWidget(
-                room: room, equipments: _equipments);
+            return RoomItemWidget(room: room, equipments: _equipments);
           },
         )
       ],

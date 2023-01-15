@@ -1,50 +1,43 @@
-import 'package:location/location.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:oth_app/logger/logger.dart';
 
-// singleton class
+enum PermissionType {
+  not_asked,
+  denied,
+  accepted,
+}
+
 class LocationService {
-  final Location _location = Location();
-  bool _serviceEnabled;
-  PermissionStatus _permissionStatus;
-
-  factory LocationService() {
-    return _locationService;
-  }
-  static final LocationService _locationService = LocationService._();
-  LocationService._();
-
   // returns true if service is enabled and permission is granted
-  Future<bool> initLocationService() async {
-    await _checkServiceEnabled();
-    await _checkPermissionGranted();
-    //todo?: grantedLimited
-    if (_serviceEnabled && _permissionStatus == PermissionStatus.granted) {
-      return true;
+  Future<PermissionType> initLocationService() async {
+    AppLogger.i('in initLocation');
+    PermissionType _type;
+    bool _serviceEnabled;
+    LocationPermission permission;
+    _serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!_serviceEnabled) {
+      _type = PermissionType.not_asked;
+      return _type;
     }
-
-    return false;
-  }
-
-  // check and request location service turned on on phone
-  Future<void> _checkServiceEnabled() async {
-    _serviceEnabled = await _location.serviceEnabled();
-    if (!_serviceEnabled) await _location.requestService();
-  }
-
-  // check and request access on location services
-  Future<void> _checkPermissionGranted() async {
-    // do not check if service is not enabled
-    if (!_serviceEnabled) return;
-    _permissionStatus = await _location.hasPermission();
-    if (_permissionStatus == PermissionStatus.denied) {
-      _permissionStatus = await _location.requestPermission();
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        _type = PermissionType.denied;
+        return _type;
+      }
     }
+    if (permission == LocationPermission.deniedForever) {
+      _type = PermissionType.denied;
+      return _type;
+    }
+    _type = PermissionType.accepted;
+    return _type;
   }
 
-  Future<LocationData> getLocation() async {
-    // check everytime in case service is disabled after init
-    await _checkServiceEnabled();
-    // service on phone not enabled
-    if (!_serviceEnabled) throw Exception('Location service not enabled');
-    return _location.getLocation();
+  Future<Position> getLocation() async {
+    Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high);
+    return position;
   }
 }

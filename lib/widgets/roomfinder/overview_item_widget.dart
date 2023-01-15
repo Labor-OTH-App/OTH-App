@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/location/location_bloc.dart';
-import 'package:oth_app/blocs/location/location_event.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
@@ -20,8 +17,6 @@ class OverviewItemWidget extends StatelessWidget {
   void _openFacultyFreeRooms(BuildContext context) {
     // if no building is given open nearest room screen
     if (building == null) {
-      // get current location of user
-      BlocProvider.of<LocationBloc>(context).add(GetLocation());
       Navigator.pushNamed(context, RoomFinderNearestRoomsScreen.routeName,
           arguments: campus);
     } else {
