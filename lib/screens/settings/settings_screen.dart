@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oth_app/screens/settings/languages_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';

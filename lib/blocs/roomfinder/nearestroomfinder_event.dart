@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 
 abstract class NearestRoomFinderEvent extends Equatable {

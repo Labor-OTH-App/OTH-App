@@ -1,6 +1,4 @@
-import 'dart:math';
 
-import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/plan.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 

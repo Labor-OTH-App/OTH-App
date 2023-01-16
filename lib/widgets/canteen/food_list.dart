@@ -79,7 +79,7 @@ class _FoodListState extends State<FoodList> {
   }
 
   Widget _getErrorContent() {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.all(16),
       child: Center(
         child: Text(

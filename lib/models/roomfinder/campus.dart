@@ -1,8 +1,7 @@
-import 'dart:math';
+
 
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
-import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/services/nearest_roomfinder_service.dart';
 
 class Campus {

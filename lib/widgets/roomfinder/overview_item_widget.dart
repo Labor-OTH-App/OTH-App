@@ -35,14 +35,14 @@ class OverviewItemWidget extends StatelessWidget {
     }
   }
 
-  String _getTextToDisplay() {
+  String _getTextToDisplay(String overviewItemFreeRooms) {
     StringBuffer textToDisplay = StringBuffer();
 
     building == null
         ? textToDisplay.write('nahestgelegene')
         : textToDisplay.write(building.rooms.length.toString());
 
-    textToDisplay.write(' freie Räume');
+    textToDisplay.write(overviewItemFreeRooms);
 
     return textToDisplay.toString();
   }
@@ -73,7 +73,9 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           const Spacer(),
                           Text(
-                            _getTextToDisplay(),
+                            //building.rooms.length.toString() +
+                                //' ${loc.overview_item_free_rooms}',
+                                _getTextToDisplay(' ${loc.overview_item_free_rooms}'),
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
