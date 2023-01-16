@@ -33,7 +33,7 @@ class _RoomFinderDetailRoomsScreenState
 
     return BlocBuilder(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
-      builder: (BuildContext context, RoomFinderState state) {
+      builder: (context, state) {
         if (state is RoomFinderUninitialized) {
           return _getLoadingContent();
         } else if (state is RoomFinderLoading) {

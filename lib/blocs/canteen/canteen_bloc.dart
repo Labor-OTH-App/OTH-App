@@ -28,8 +28,8 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
       yield CanteenPlanLoading();
       if (event is InitCanteenPlan) {
         _selectedCanteen = await _canteenRepository.getStoredCanteen();
-        _selectedDate = CanteenHelper.getSelectedDate();
-        List<Food> food =
+        _selectedDate = getSelectedDate();
+        final List<Food> food =
             await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
 
         yield CanteenPlanLoaded(food);

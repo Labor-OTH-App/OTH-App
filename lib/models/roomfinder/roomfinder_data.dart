@@ -1,6 +1,5 @@
 import 'package:oth_app/logger/logger.dart';
-
-import 'equipment.dart';
+import 'package:oth_app/models/roomfinder/equipment.dart';
 
 class RoomfinderData {
   List<String> buildingLetters;
@@ -10,15 +9,22 @@ class RoomfinderData {
   RoomfinderData(this.buildingLetters, this.equipments, this.roomTypes);
 
   RoomfinderData.fromJSON(Map<String, dynamic> data) {
-    var roomFinderFilterData = data['roomFinderFilter'];
-    if (roomFinderFilterData == null) {
+    if (data['roomFinderFilter'] == null) {
       AppLogger.w('Invalid roomfinder data format.');
       return;
     }
-    buildingLetters = roomFinderFilterData['buildings']?.cast<String>();
-    equipments = roomFinderFilterData['equipment']
-        ?.map<Equipment>((equipment) => Equipment.fromJson(equipment))
-        ?.toList();
-    roomTypes = roomFinderFilterData['roomTypes']?.cast<String>();
+    final roomFinderFilterData =
+        Map<String, dynamic>.from(data['roomFinderFilter']);
+
+    buildingLetters = roomFinderFilterData['buildings'] != null
+        ? List<String>.from(roomFinderFilterData['buildings'])
+        : null;
+    equipments = roomFinderFilterData['equipment'] != null
+        ? List<dynamic>.of(roomFinderFilterData['equipment'])
+            .map<Equipment>((equipment) => Equipment.fromJson(equipment))
+        : null;
+    roomTypes = roomFinderFilterData['roomTypes'] != null
+        ? List<String>.from(roomFinderFilterData['roomTypes'])
+        : null;
   }
 }
