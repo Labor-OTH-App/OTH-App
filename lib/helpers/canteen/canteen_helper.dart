@@ -88,8 +88,6 @@ class CanteenHelper {
   static DateFormat getDateFormat(AppLocalizations loc) =>
       DateFormat.EEEE(loc.localeName).add_MMMd();
 
-  //static final dateFormat = DateFormat.EEEE().add_MMMd();
-
   // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
   static bool isAllergen(BuildContext context, String allergen) =>
       !getNonAllergens(context).containsKey(allergen);
