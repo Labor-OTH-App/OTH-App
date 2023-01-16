@@ -86,7 +86,6 @@ class _FoodListState extends State<FoodList> {
           _loc.canteen_food_list_error,
           textAlign: TextAlign.center,
         ),
-        ),
       ),
     );
   }

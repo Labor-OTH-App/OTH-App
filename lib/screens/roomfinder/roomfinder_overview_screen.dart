@@ -16,7 +16,6 @@ import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/services/location_service.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
-import 'package:oth_app/widgets/roomfinder/nearest_room_item_widget.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:oth_app/providers/config.dart';
@@ -37,8 +36,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   // PDF Url for the campus plan
   static const String campusPlanUrl =
       "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
-
-  static NearestRoomItemWidget nearestRoomItemWidget = NearestRoomItemWidget();
 
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
@@ -123,10 +120,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-  // callback fct for updating nearest room card when search button is clicked
-  Future<void> onSearchClicked() async {
-    return nearestRoomItemWidget.updateNearestRooms(_campus);
-  }
 
   Widget _getLoadedContent() {
     return RefreshIndicator(
@@ -135,8 +128,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         children: <Widget>[
           FreeRoomsFilter(
             equipmentFilter: _equipmentFilter,
-            roomTypeFilter: _roomTypeFilter,
-            onSearchClicked: onSearchClicked,
+            roomTypeFilter: _roomTypeFilter
           ),
           //get from here all filter infos, give filter var
           Expanded(
