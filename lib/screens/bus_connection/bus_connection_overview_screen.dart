@@ -130,7 +130,7 @@ class _BusConnectionOverviewScreenState
   }
 
   Widget _getErrorContent() {
-    return const Center(
+    return Center(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
@@ -156,7 +156,7 @@ class _BusConnectionOverviewScreenState
             child: DataTable(
           columnSpacing: 10,
           horizontalMargin: 5,
-          columns: const [
+          columns: [
             DataColumn(
               label: Text(
                 _loc.bus_connection_station,

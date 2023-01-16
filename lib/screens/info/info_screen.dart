@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
