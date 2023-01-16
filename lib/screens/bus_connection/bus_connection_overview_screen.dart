@@ -138,8 +138,6 @@ class _BusConnectionOverviewScreenState
           textAlign: TextAlign.center,
         ),
       ),
-        ),
-      ),
     );
   }
 
