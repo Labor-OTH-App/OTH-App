@@ -5,15 +5,14 @@ import 'package:oth_app/data/roomfinder_store.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/repositories/roomfinder_repository.dart';
+import '../../models/roomfinder/roomfinder_data.dart';
 
 class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
-  RoomFinderStore _roomFinderStore;
-  RoomFinderRepository _roomFinderRepository;
-
-  RoomFinderBloc() {
-    _roomFinderStore = RoomFinderStore.instance;
-    _roomFinderRepository = RoomFinderRepository.instance;
-  }
+  final RoomFinderStore _roomFinderStore = RoomFinderStore.instance;
+  final RoomFinderRepository _roomFinderRepository =
+      RoomFinderRepository.instance;
+  RoomfinderData roomfinderData;
+  RoomFinderBloc();
 
   @override
   RoomFinderState get initialState => RoomFinderUninitialized();
@@ -23,21 +22,31 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
     if (event is InitRoomFinder) {
       yield RoomFinderLoading();
       try {
-        List<Building> buildings = await _roomFinderStore.getAll();
-        if (buildings.isNotEmpty) {
-          yield RoomFinderLoaded(buildings);
-        }
+        roomfinderData = await _roomFinderRepository.getRoomFinderMetaData();
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading buildings.", error, stacktrace);
+        AppLogger.e(
+            'Error while loading room finder meta data.', error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }
       try {
+        List<Building> buildings = await _roomFinderStore.getAll();
+        if (buildings.isNotEmpty) {
+          yield RoomFinderLoaded(buildings, roomfinderData);
+        }
+      } catch (error, stacktrace) {
+        AppLogger.e('Error while loading buildings.', error, stacktrace);
+        yield RoomFinderLoading();
+        yield RoomFinderLoadingError();
+      }
+      try {
+        RoomfinderData data =
+            await _roomFinderRepository.getRoomFinderMetaData();
         List<Building> buildings = await _roomFinderRepository.getBuildings();
         yield RoomFinderLoading();
-        yield RoomFinderLoaded(buildings);
+        yield RoomFinderLoaded(buildings, data);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while loading buildings.", error, stacktrace);
+        AppLogger.e('Error while loading buildings.', error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }
@@ -54,9 +63,9 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
           roomTypes: event.roomTypes,
         );
         yield RoomFinderLoading();
-        yield RoomFinderLoaded(buildings);
+        yield RoomFinderLoaded(buildings, roomfinderData);
       } catch (error, stacktrace) {
-        AppLogger.e("Error while updating rooms.", error, stacktrace);
+        AppLogger.e('Error while updating rooms.', error, stacktrace);
         yield RoomFinderLoading();
         yield RoomFinderLoadingError();
       }

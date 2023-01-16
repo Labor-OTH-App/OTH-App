@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 
+import '../../models/roomfinder/roomfinder_data.dart';
+
 abstract class RoomFinderState extends Equatable {
   const RoomFinderState();
 
@@ -14,10 +16,12 @@ class RoomFinderLoading extends RoomFinderState {}
 
 class RoomFinderLoaded extends RoomFinderState {
   final List<Building> _buildings;
-
-  const RoomFinderLoaded(this._buildings);
+  final RoomfinderData _roomfinderData;
+  const RoomFinderLoaded(this._buildings, this._roomfinderData);
 
   List<Building> get buildings => _buildings;
+
+  get roomfinderData => _roomfinderData;
 
   @override
   List<Object> get props => [_buildings];
