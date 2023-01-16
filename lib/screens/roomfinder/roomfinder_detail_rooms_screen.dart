@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_state.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
@@ -32,16 +32,16 @@ class _RoomFinderDetailRoomsScreenState
     buldings = ModalRoute.of(context).settings.arguments;
 
     return BlocBuilder(
-      bloc: BlocProvider.of<MetaDataBloc>(context),
-      builder: (context, state) {
-        if (state is MetaDataUninitialized) {
+      bloc: BlocProvider.of<RoomFinderBloc>(context),
+      builder: (BuildContext context, RoomFinderState state) {
+        if (state is RoomFinderUninitialized) {
           return _getLoadingContent();
-        } else if (state is MetaDataLoading) {
+        } else if (state is RoomFinderLoading) {
           return _getLoadingContent();
-        } else if (state is MetaDataLoaded) {
-          _equipments = state.metaData.equipments;
+        } else if (state is RoomFinderLoaded) {
+          _equipments = state.roomfinderData.equipments;
           return _getLoadedContent();
-        } else if (state is MetaDataLoadingError) {
+        } else if (state is RoomFinderLoadingError) {
           return _getErrorContent();
         } else {
           return _getErrorContent();

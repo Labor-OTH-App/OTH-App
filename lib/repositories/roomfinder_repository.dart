@@ -4,9 +4,14 @@ import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/services/roomfinder_service.dart';
 
+import '../config/api_config.dart';
+import '../models/roomfinder/roomfinder_data.dart';
+import '../services/base_service.dart';
+
 class RoomFinderRepository {
   RoomFinderStore _roomFinderStore;
   RoomFinderService _roomFinderService;
+  final BaseService _baseService = BaseService();
 
   RoomFinderRepository._() {
     _roomFinderStore = RoomFinderStore.instance;
@@ -33,5 +38,10 @@ class RoomFinderRepository {
 
     await _roomFinderStore.update(networkFreeRooms);
     return networkFreeRooms;
+  }
+
+  Future<RoomfinderData> getRoomFinderMetaData() async {
+    final response = await _baseService.get(APIConfig.UNIVERSITY_PATH);
+    return RoomfinderData.fromJSON(response.data);
   }
 }
