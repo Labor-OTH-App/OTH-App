@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_event.dart';
 import 'package:oth_app/blocs/canteen/canteen_state.dart';
+import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/models/canteen/food.dart';
@@ -25,8 +26,7 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
       yield CanteenPlanLoading();
       if (event is InitCanteenPlan) {
         _selectedCanteen = await _canteenRepository.getStoredCanteen();
-        _selectedDate = DateTime.now();
-
+        _selectedDate = CanteenHelper.getSelectedDate();
         List<Food> food =
             await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
 

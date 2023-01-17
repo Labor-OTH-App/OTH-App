@@ -85,7 +85,8 @@ class CanteenHelper {
     };
   }
 
-  static final dateFormat = DateFormat.EEEE("de").add_MMMd();
+  static DateFormat getDateFormat(AppLocalizations loc) =>
+      DateFormat.EEEE(loc.localeName).add_MMMd();
 
   // An allergen will be printed below the title of the meal. For a non allergen an icon is existing and will be printed next to the meal.
   static bool isAllergen(BuildContext context, String allergen) =>
@@ -153,7 +154,8 @@ class CanteenHelper {
     }
   }
 
-  static String formatDate(DateTime date) => dateFormat.format(date);
+  static String formatDate(AppLocalizations loc, DateTime date) =>
+      getDateFormat(loc).format(date);
 
   static List<DateTime> getDatesForCurrentAndNextWeek() {
     List<DateTime> dateList = [];
