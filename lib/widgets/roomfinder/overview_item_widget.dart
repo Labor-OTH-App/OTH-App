@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
-import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';

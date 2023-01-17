@@ -8,7 +8,7 @@ import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'food_backup_images.dart';
-// import 'package:oth_app/screens/canteen/canteen_screen.dart';
+//import 'package:oth_app/screens/canteen/canteen_screen.dart';
 import 'dart:typed_data';
 import 'package:photo_view/photo_view.dart';
 
@@ -80,7 +80,7 @@ class _FoodListState extends State<FoodList> {
 
   Widget _getErrorContent() {
     return Padding(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Center(
         child: Text(
           _loc.canteen_food_list_error,
@@ -146,7 +146,6 @@ class _FoodListState extends State<FoodList> {
         ),
       ],
     ));
-
     widgetList.addAll(foodList[group].map((food) => InkWell(
           // this enables us to focus the item and make the food list navigable via keyboard/dpad
           onTap: () => {},

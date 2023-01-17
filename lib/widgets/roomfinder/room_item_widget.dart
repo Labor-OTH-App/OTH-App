@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
@@ -28,9 +27,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
     queryData = MediaQuery.of(context);
-    double latitude = widget.room.latitude;
-    double longitude = widget.room.longitude;
-    double score = 0;
 
     return Stack(
       children: <Widget>[
