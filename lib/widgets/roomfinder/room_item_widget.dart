@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';

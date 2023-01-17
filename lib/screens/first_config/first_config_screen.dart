@@ -11,7 +11,6 @@ import 'package:oth_app/main.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 class FirstConfigScreen extends StatefulWidget {
   static const routeName = "/first-config-screen";
 
