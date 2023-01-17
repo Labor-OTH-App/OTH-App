@@ -48,10 +48,6 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung.html',
               Icons.question_answer_outlined),
           buildListTile(
-              loc.useful_links_btn_general_surveys,
-              'https://elearning.uni-regensburg.de/enrol/index.php?id=32438',
-              Icons.poll_outlined),
-          buildListTile(
               loc.useful_links_btn_alumni,
               'https://his.othr.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
               Icons.school),
@@ -63,10 +59,6 @@ class UsefulLinksScreen extends StatelessWidget {
               loc.useful_links_btn_library,
               'https://www.oth-regensburg.de/hochschule/einrichtungen/hochschulbibliothek.html',
               Icons.library_books),
-          buildListTile(
-              loc.useful_links_btn_connecta,
-              'https://connecta-regensburg.de/downloads/',
-              Icons.calendar_month),
           buildListTile(loc.useful_links_btn_elo,
               'https://elearning.hs-regensburg.de/', Icons.view_list),
           buildListTile(
