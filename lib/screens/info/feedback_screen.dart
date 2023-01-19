@@ -49,8 +49,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
 
-    _loc = AppLocalizations.of(context);
-
     queryData = MediaQuery.of(context);
     return Scaffold(
         appBar: AppBar(

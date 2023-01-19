@@ -442,7 +442,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           },
         ),
         IconButton(
-          icon: const Icon(Icons.menu, size: 28),
+          icon: const Icon(Icons.school, size: 28),
           tooltip: _loc.timetable_app_bar_subject_overview,
           onPressed: () {
             _openSubjectOverviewScreen();

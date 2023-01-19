@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
@@ -98,17 +96,17 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
         centerTitle: true,
       ),
       body: BlocBuilder(
-        bloc: BlocProvider.of<MetaDataBloc>(context),
-        builder: (BuildContext context, MetaDataState state) {
-          if (state is MetaDataUninitialized) {
+        bloc: BlocProvider.of<RoomFinderBloc>(context),
+        builder: (BuildContext context, RoomFinderState state) {
+          if (state is RoomFinderUninitialized) {
             return _getLoadingContent();
-          } else if (state is MetaDataLoading) {
+          } else if (state is RoomFinderLoading) {
             return _getLoadingContent();
-          } else if (state is MetaDataLoaded) {
-            _equipmentFilter = state.metaData.equipments;
-            _roomTypeFilter = state.metaData.roomTypes;
+          } else if (state is RoomFinderLoaded) {
+            _equipmentFilter = state.roomfinderData.equipments;
+            _roomTypeFilter = state.roomfinderData.roomTypes;
             return _getLoadedContent();
-          } else if (state is MetaDataLoadingError) {
+          } else if (state is RoomFinderLoadingError) {
             return _getErrorContent();
           } else {
             return _getErrorContent();
