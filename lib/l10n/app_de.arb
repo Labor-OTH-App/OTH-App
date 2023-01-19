@@ -329,6 +329,15 @@
     "roomfinder_overview_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
     "roomfinder_overview_refresh": "Aktualisieren",
 
+    "roomfinder_nearest_rooms_title": "näheste Räume",
+    "roomfinder_nearest_rooms_floor": "Stockwerk: ",
+    "roomfinder_nearest_rooms_tooltip_refresh": "Aktualisieren",
+    "roomfinder_nearest_rooms_loading_content": "Daten werden geladen...",
+    "roomfinder_nearest_rooms_error_content": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nIst dein Standort zu weit entfernt oder bist du nicht mit dem Internet verbunden?\nProbiere es bitte später nochmal.",
+    "roomfinder_nearest_rooms_location_uninitialized_content": "Standort noch nicht aktiviert oder noch keine Erlaubnis auf Zugriff erteilt",
+    "roomfinder_nearest_rooms_location_loading_content": "Standortdaten werden geladen...",
+    "roomfinder_nearest_rooms_location_loading_error_content": "Ein Fehler ist bei der Standortabfrage aufgetreten.\nBitte überprüfe, ob GPS aktiviert ist!",
+
     "languages_title": "Sprachen",
     "languages_select": "Sprache wählen",
 
@@ -591,6 +600,8 @@
     "overview_item_house": "Gebäude",
     "overview_item_house_plan": "Gebäudepläne",
     "overview_item_house_plan_error": "Ups, der Raumplan konnte leider nicht geladen werden. Bist du mit dem Internet verbunden?",
+    "overview_item_nearest": "nahestgelegene",
+    "overview_item_nearest_rooms": "nahestgelegene Räume",
 
     "room_item_type": "Raumart",
     "room_item_equipment": "Ausstattung",
@@ -600,6 +611,8 @@
     "room_item_free_from": "Frei ab",
     "room_item_free_from_now": "Jetzt",
     "room_item_none": "Keine",
+
+    "ur_walking_title": "Campus Navigation",
 
     "imprint_title": "Impressum",
     "imprint_1": "Informationen gemäß § 5 Telemediengesetz und § 55 Rundfunkstaatsvertrag\n\n",

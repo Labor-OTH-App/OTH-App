@@ -13,6 +13,7 @@ import '../../blocs/roomfinder/nearestroomfinder_event.dart';
 import '../../blocs/roomfinder/nearestroomfinder_state.dart';
 import '../../services/location_service.dart';
 import '../../widgets/loading_indicator.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomFinderNearestRoomsScreen extends StatefulWidget {
   static const routeName = '/roomfinder_nearest_rooms_screen';
@@ -24,6 +25,7 @@ class RoomFinderNearestRoomsScreen extends StatefulWidget {
 
 class _RoomFinderNearestRoomsScreenState
     extends State<RoomFinderNearestRoomsScreen> {
+  AppLocalizations _loc;
   List<Room> _nearestFreeRoomsItems = [];
   List<int> _floors = [];
   Position position;
@@ -64,7 +66,9 @@ class _RoomFinderNearestRoomsScreenState
 
   @override
   Widget build(BuildContext context) {
-    RoomFinderState roomFinderState = BlocProvider.of<RoomFinderBloc>(context).state;
+    _loc = AppLocalizations.of(context);
+    RoomFinderState roomFinderState =
+        BlocProvider.of<RoomFinderBloc>(context).state;
     if (roomFinderState is RoomFinderLoaded) {
       _equipments = roomFinderState.roomfinderData.equipments;
     } else {
@@ -85,16 +89,16 @@ class _RoomFinderNearestRoomsScreenState
 
   Widget _getLocationUninitializedContent() => Scaffold(
         appBar: _appBar(),
-        body: const Center(
+        body: Center(
           child: Text(
-              'Standort noch nicht aktiviert oder noch keine Erlaubnis auf Zugriff erteilt'),
+              _loc.roomfinder_nearest_rooms_location_uninitialized_content),
         ),
       );
   Widget _getLocationLoadingContent() {
     return Scaffold(
       appBar: _appBar(),
-      body: const Center(
-        child: Text('Standortdaten werden geladen...'),
+      body: Center(
+        child: Text(_loc.roomfinder_nearest_rooms_location_loading_content),
       ),
     );
   }
@@ -170,13 +174,14 @@ class _RoomFinderNearestRoomsScreenState
 
   Widget _getLocationLoadingErrorContent() => Scaffold(
         appBar: _appBar(),
-        body: const Center(
+        body: Center(
           child: Text(
-              'Ein Fehler ist bei der Standortabfrage aufgetreten.\nBitte überprüfe, ob GPS aktiviert ist!'),
+              _loc.roomfinder_nearest_rooms_location_loading_error_content),
         ),
       );
-  AppBar _appBar() =>
-      AppBar(title: const Text('näheste Räume'), centerTitle: true);
+  AppBar _appBar() => AppBar(
+      title: Text(_loc.roomfinder_nearest_rooms_title.toUpperCase()),
+      centerTitle: true);
   Widget _nearestRoomItemListView() {
     return BlocConsumer(
       bloc: BlocProvider.of<NearestRoomFinderBloc>(context),
@@ -211,8 +216,8 @@ class _RoomFinderNearestRoomsScreenState
         children: <Widget>[
           LoadingIndicator(context).get(),
           const SizedBox(height: 8.0),
-          const Text(
-            "Daten werden geladen..",
+          Text(
+            _loc.roomfinder_nearest_rooms_loading_content,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 20),
           ),
@@ -223,11 +228,11 @@ class _RoomFinderNearestRoomsScreenState
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
               child: Center(
                 child: Text(
-                    'Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nIst dein Standort zu weit entfernt oder bist du nicht mit dem Internet verbunden?\nProbiere es bitte später nochmal.',
+                    _loc.roomfinder_nearest_rooms_error_content,
                     textAlign: TextAlign.center),
               ),
             ),
@@ -237,7 +242,7 @@ class _RoomFinderNearestRoomsScreenState
               child: IconButton(
                 icon: const Icon(Icons.refresh_outlined,
                     size: 30, color: Colors.black),
-                tooltip: 'Refresh',
+                tooltip: _loc.roomfinder_nearest_rooms_tooltip_refresh,
                 onPressed: _refresh,
               ),
             )
@@ -265,9 +270,9 @@ class _RoomFinderNearestRoomsScreenState
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            const Padding(
+                            Padding(
                               padding: EdgeInsets.only(left: 10),
-                              child: Text('Stockwerk: ',
+                              child: Text(_loc.roomfinder_nearest_rooms_floor,
                                   style: TextStyle(fontSize: 20)),
                             ),
                             _buildSlider(_floors,

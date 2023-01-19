@@ -329,6 +329,16 @@
     "roomfinder_overview_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
     "roomfinder_overview_refresh": "Refresh",
 
+    "roomfinder_nearest_rooms_title": "nearest rooms",
+    "roomfinder_nearest_rooms_floor": "Floor: ",
+    "roomfinder_nearest_rooms_tooltip_refresh": "Refresh",
+    "roomfinder_nearest_rooms_loading_content": "Data is loaded...",
+    "roomfinder_nearest_rooms_error_content": "Oops! Sorry, an error occurred while loading the data.\nIs your location too far away or are you not connected to the internet?\nPlease try again later.",
+    "roomfinder_nearest_rooms_location_uninitialized_content": "Location is not yet activated or permission to access has not yet been granted",
+    "roomfinder_nearest_rooms_location_loading_content": "Location data is loaded...",
+    "roomfinder_nearest_rooms_location_loading_error_content": "An error has occurred during the location request.\nPlease check if GPS is activated!",
+
+
     "languages_title": "Languages",
     "languages_select": "Select language",
 
@@ -589,10 +599,12 @@
     "freerooms_filter_dialog_error": "Error",
     "freerooms_filter_dialog_ok": "Okay",
 
-    "overview_item_free_rooms": "free Rooms",
+    "overview_item_free_rooms": "free rooms",
     "overview_item_house": "Building",
     "overview_item_house_plan": "Building plans",
     "overview_item_house_plan_error": "Oops, unfortunately the room plan could not be loaded. Are you connected to the Internet?",
+    "overview_item_nearest": "nearest",
+    "overview_item_nearest_rooms": "nearest rooms",
 
     "room_item_type": "Room type",
     "room_item_equipment": "Equipment",
@@ -602,6 +614,8 @@
     "room_item_free_from": "Free from",
     "room_item_free_from_now": "Now",
     "room_item_none": "None",
+
+    "ur_walking_title": "Campus Navigation",
 
     "imprint_title": "Imprint",
     "imprint_1": "Information pursuant to § 5 of the German Telemedia Act and § 55 of the Interstate Broadcasting Treaty\n",

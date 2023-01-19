@@ -14,7 +14,6 @@ class NearestRoomFinderService {
   Future<Building> getNearestFreeRooms(
       {DateTime date,
       RoomTime roomTime,
-      //String buildingLetter,
       List<Equipment> equipment,
       List<String> roomTypes,
       int requestCount = 20,
@@ -25,26 +24,25 @@ class NearestRoomFinderService {
     try {
       // Setting up query parameters
       Map<String, dynamic> queryParameters = {};
-      if (date != null) queryParameters["date"] = dateFormat.format(date);
+      if (date != null) queryParameters['date'] = dateFormat.format(date);
       if (roomTime != null) {
         if (roomTime.start.isNotEmpty) {
-          queryParameters["start"] = roomTime.start;
+          queryParameters['start'] = roomTime.start;
         }
-        if (roomTime.end.isNotEmpty) queryParameters["end"] = roomTime.end;
+        if (roomTime.end.isNotEmpty) queryParameters['end'] = roomTime.end;
       }
-      //if (buildingLetter != null) queryParameters["building"] = buildingLetter;
       if (equipment != null) {
-        queryParameters["equipment"] =
+        queryParameters['equipment'] =
             equipment.map((equipment) => equipment.id).toList();
       }
-      if (roomTypes != null) queryParameters["roomType"] = roomTypes;
+      if (roomTypes != null) queryParameters['roomType'] = roomTypes;
 
-      if (latitude != null) queryParameters["latitude"] = latitude;
-      if (longitude != null) queryParameters["longitude"] = longitude;
+      if (latitude != null) queryParameters['latitude'] = latitude;
+      if (longitude != null) queryParameters['longitude'] = longitude;
       if (numberOfRooms != null) {
-        queryParameters["numberOfRooms"] = numberOfRooms;
+        queryParameters['numberOfRooms'] = numberOfRooms;
       }
-      if (floor != null) queryParameters["floor"] = floor;
+      if (floor != null) queryParameters['floor'] = floor;
 
       // Building the URL out of the query parameters (dio package did the encoding wrong, thus it had to be done manually)
       var path = APIConfig.NEAREST_ROOMFINDER_PATH +

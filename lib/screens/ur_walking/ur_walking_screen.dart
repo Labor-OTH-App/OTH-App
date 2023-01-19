@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class UrWalkingScreen extends StatelessWidget {
+
   static const routeName = "/ur-walking-screen";
 
-  const UrWalkingScreen(
+  UrWalkingScreen(
       {Key key,
       this.start = '%5B58,1,othseybothstr%5D',
       this.startLabel = 'Infopoint%20(OTH%20Seybothstr.%20EG)',
@@ -15,6 +17,8 @@ class UrWalkingScreen extends StatelessWidget {
   final String startLabel;
   final String dest;
   final String destLabel;
+
+  AppLocalizations loc;
 
   String buildUrl() {
     StringBuffer buffer = StringBuffer('https://urwalking.ur.de/navi/?');
@@ -39,9 +43,10 @@ class UrWalkingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    loc = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Campus Navigation'),
+        title: Text(loc.ur_walking_title.toUpperCase()),
       ),
       body: WebView(
         initialUrl: buildUrl(),
