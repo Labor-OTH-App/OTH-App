@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+// ignore: must_be_immutable
 class UrWalkingScreen extends StatelessWidget {
-
   static const routeName = "/ur-walking-screen";
 
   UrWalkingScreen(

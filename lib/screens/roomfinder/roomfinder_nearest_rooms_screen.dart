@@ -219,7 +219,7 @@ class _RoomFinderNearestRoomsScreenState
           Text(
             _loc.roomfinder_nearest_rooms_loading_content,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20),
+            style: const TextStyle(fontSize: 20),
           ),
         ],
       ));
@@ -229,10 +229,9 @@ class _RoomFinderNearestRoomsScreenState
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
               child: Center(
-                child: Text(
-                    _loc.roomfinder_nearest_rooms_error_content,
+                child: Text(_loc.roomfinder_nearest_rooms_error_content,
                     textAlign: TextAlign.center),
               ),
             ),
@@ -271,9 +270,9 @@ class _RoomFinderNearestRoomsScreenState
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: EdgeInsets.only(left: 10),
+                              padding: const EdgeInsets.only(left: 10),
                               child: Text(_loc.roomfinder_nearest_rooms_floor,
-                                  style: TextStyle(fontSize: 20)),
+                                  style: const TextStyle(fontSize: 20)),
                             ),
                             _buildSlider(_floors,
                                 (MediaQuery.of(context).size.width * 0.6))
