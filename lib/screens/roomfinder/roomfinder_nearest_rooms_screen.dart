@@ -3,17 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 import 'package:geolocator/geolocator.dart';
-import '../../blocs/roomfinder/nearestroomfinder_bloc.dart';
-import '../../blocs/roomfinder/nearestroomfinder_event.dart';
-import '../../blocs/roomfinder/nearestroomfinder_state.dart';
-import '../../services/location_service.dart';
-import '../../widgets/loading_indicator.dart';
-
 import '../../blocs/roomfinder/nearestroomfinder_bloc.dart';
 import '../../blocs/roomfinder/nearestroomfinder_event.dart';
 import '../../blocs/roomfinder/nearestroomfinder_state.dart';
@@ -70,9 +66,9 @@ class _RoomFinderNearestRoomsScreenState
 
   @override
   Widget build(BuildContext context) {
-    MetaDataState metaDataState = BlocProvider.of<MetaDataBloc>(context).state;
-    if (metaDataState is MetaDataLoaded) {
-      _equipments = metaDataState.metaData.equipments;
+    RoomFinderState roomFinderState = BlocProvider.of<RoomFinderBloc>(context).state;
+    if (roomFinderState is RoomFinderLoaded) {
+      _equipments = roomFinderState.roomfinderData.equipments;
     } else {
       // this screen is not accessable without internet connection
       _equipments = [];
