@@ -31,7 +31,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   // PDF Url for the campus plan
   static const String campusPlanUrl =
-      "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2019.pdf";
+      "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2022_01.pdf";
 
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
