@@ -1,4 +1,3 @@
-import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 
 class Campus {
