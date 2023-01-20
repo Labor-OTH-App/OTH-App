@@ -13,20 +13,13 @@ class InitNearestRoomFinder extends NearestRoomFinderEvent {}
 class UpdateNearestRoomFinder extends NearestRoomFinderEvent {
   final DateTime date;
   final RoomTime roomTime;
-  //final String buildingLetter;
-  //final List<Equipment> equipment;
-  //final List<String> roomTypes;
   final int floor;
   final double latitude;
   final double longitude;
   final int numberOfRooms;
 
   const UpdateNearestRoomFinder(
-      {
-      //this.buildingLetter,
-      //this.roomTypes,
-      //this.equipment,
-      this.date,
+      {this.date,
       this.roomTime,
       this.floor,
       this.latitude,

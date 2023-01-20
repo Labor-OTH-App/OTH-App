@@ -42,7 +42,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
 
-  // todo: init campus here?
   final Campus _campus = Campus();
 
   @override
@@ -116,16 +115,14 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     );
   }
 
-
   Widget _getLoadedContent() {
     return RefreshIndicator(
       color: Theme.of(context).primaryColor,
       child: Column(
         children: <Widget>[
           FreeRoomsFilter(
-            equipmentFilter: _equipmentFilter,
-            roomTypeFilter: _roomTypeFilter
-          ),
+              equipmentFilter: _equipmentFilter,
+              roomTypeFilter: _roomTypeFilter),
           //get from here all filter infos, give filter var
           Expanded(
             child: _freeRoomsItemsListView(),

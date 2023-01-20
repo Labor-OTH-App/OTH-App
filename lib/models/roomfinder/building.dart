@@ -1,4 +1,3 @@
-
 import 'package:oth_app/models/roomfinder/plan.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 
@@ -14,22 +13,21 @@ class Building {
       this._latitude, this._longitude);
 
   Building.fromJson(Map<String, dynamic> data) {
-    _faculties = List.from(data[
-        "faculties"]); // todo == null || List.from(data['categories']).length == 0) ? ['Sonstiges'] : List.from(data['categories']);
-    _letter = data["letter"];
-    _rooms = data["rooms"].map<Room>((room) => Room.fromJson(room)).toList();
-    _plans = data["plans"].map<Plan>((plan) => Plan.fromJson(plan)).toList();
-    _latitude = data["latitude"];
-    _longitude = data["longitude"];
+    _faculties = List.from(data['faculties']);
+    _letter = data['letter'];
+    _rooms = data['rooms'].map<Room>((room) => Room.fromJson(room)).toList();
+    _plans = data['plans'].map<Plan>((plan) => Plan.fromJson(plan)).toList();
+    _latitude = data['latitude'];
+    _longitude = data['longitude'];
   }
 
   Map<String, dynamic> toMap() => {
-        "faculties": _faculties,
-        "letter": _letter,
-        "plans": _plans.map((plan) => plan.toMap()).toList(),
-        "rooms": _rooms.map((room) => room.toMap()).toList(),
-        "latitude": _latitude,
-        "longitude": _longitude
+        'faculties': _faculties,
+        'letter': _letter,
+        'plans': _plans.map((plan) => plan.toMap()).toList(),
+        'rooms': _rooms.map((room) => room.toMap()).toList(),
+        'latitude': _latitude,
+        'longitude': _longitude
       };
 
   String get letter {

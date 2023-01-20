@@ -4,7 +4,7 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:sembast/sembast.dart';
 
 class NearestRoomFinderStore {
-  static const NAME = "nearest_rooms_store";
+  static const NAME = 'nearest_rooms_store';
 
   static final instance = NearestRoomFinderStore._();
 

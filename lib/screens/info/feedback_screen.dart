@@ -32,7 +32,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   static bool _msgEmpty = false;
 
   static String _selectedCat;
-  final categoryTypes = ['Bug', 'Feedback', 'Idee'];
+  final categoryTypes = ['Bug', 'Feedback', 'Idea'];
 
   List<Uint8List> selectedImages = [];
   AssetImage emptyImg =
@@ -55,7 +55,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           title: Text(_loc.feedback_title.toUpperCase()),
         ),
         body: SizedBox(
-            height: 370,
+            //height: 370,
+            height: 440,
             child: Padding(
                 padding:
                     const EdgeInsets.only(top: 10.0, left: 8.0, right: 8.0),
@@ -95,11 +96,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                       ? MemoryImage(selectedImages.elementAt(1))
                                       : emptyImg,
                                   iImg: 1),
-                              _buildSelectedImageButton(
-                                  img: selectedImages.length == 3
-                                      ? MemoryImage(selectedImages.elementAt(2))
-                                      : emptyImg,
-                                  iImg: 2),
+                              // _buildSelectedImageButton(
+                              //     img: selectedImages.length == 3
+                              //         ? MemoryImage(selectedImages.elementAt(2))
+                              //         : emptyImg,
+                              //     iImg: 2),
                               Padding(
                                   padding: const EdgeInsets.only(left: 4.0),
                                   child: Text('${selectedImages.length}/3',
@@ -278,7 +279,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   )
                 ]);
           } else {
-
             return GestureDetector(
                 onTap: () {
                   Navigator.of(context, rootNavigator: true).pop();
@@ -287,19 +287,22 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   imageProvider: MemoryImage(selectedImages.elementAt(iImg)),
                   minScale: PhotoViewComputedScale.contained,
                   maxScale: 5.0,
-                )
-            );
-
+                ));
           }
-        }
-        );
+        });
   }
 
   Widget _buildSendButton({@required String text, @required Function onTap}) {
-    return GestureDetector(
-      onTap: () => onTap(),
-      child: Container(
-        width: queryData.size.width * 0.21,
+    //return GestureDetector(
+    return FloatingActionButton.extended(
+      //onTap: () => onTap(),
+      onPressed: onTap,
+      label: Text(text),
+      icon: const Icon(Icons.forward_to_inbox),
+      backgroundColor: Colors.black,
+/*      child: Container(
+        //width: queryData.size.width * 0.21,
+        width: 20,
         height: 48,
         decoration: BoxDecoration(
             color: Colors.black, borderRadius: BorderRadius.circular(8)),
@@ -310,7 +313,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               textAlign: TextAlign.center,
               maxLines: 1),
         ),
-      ),
+      ),*/
     );
   }
 
@@ -413,6 +416,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   style: TextStyle(color: Theme.of(context).primaryColor),
                 ),
                 onPressed: () {
+                  FocusManager.instance.primaryFocus
+                      ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
                   Navigator.of(context).popUntil((route) => route.isFirst);
                 },
               ),
@@ -422,6 +427,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   void _sendFeedback() async {
+    _msgEmpty = false;
+    _catMissing = false;
     if (_selectedCat == null) {
       _catMissing = true;
     }
@@ -470,7 +477,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       if (response.statusCode >= 200 && response.statusCode <= 299) {
         //success - do nothing
       } else {
-        //print(response.body);
         throw Exception('FeedbackFailed');
       }
       _showSendingResponseDialog(

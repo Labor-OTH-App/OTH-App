@@ -18,11 +18,6 @@ class NearestRoomFinderRepository {
       {double latitude, double longitude, int floor, int numRooms}) async {
     Building nearestFreeRooms =
         await _nearestRoomFinderService.getNearestFreeRooms(
-            //date: date,
-            //roomTime: roomTime,
-            //buildingLetter: buildingLetter,
-            //equipment: equipment,
-            //roomTypes: roomTypes
             latitude: latitude,
             longitude: longitude,
             numberOfRooms: numRooms,
