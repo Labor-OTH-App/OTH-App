@@ -30,7 +30,9 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
       yield LectureLoading();
       try {
         final List<Lecture> lectures = await _lectureStore.getAll();
-        if (lectures.isNotEmpty) yield LectureLoaded(lectures);
+        if (lectures.isNotEmpty) {
+          yield LectureLoaded(lectures);
+        }
       } on Exception catch (error, stacktrace) {
         AppLogger.e(
           'Error while loading lectures from store.',

@@ -179,7 +179,9 @@ class _SubjectFormState extends State<SubjectForm> {
       );
 
   void _selectColor(Color color) {
-    if (_selectedColor != color) widget.onChanged('_');
+    if (_selectedColor != color) {
+      widget.onChanged('_');
+    }
     setState(() {
       _selectedColor = color;
     });

@@ -185,14 +185,18 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
                 event.endTime.day >= (event.isAllDay ? i + 1 : i)) {
               if (!(event.startTime.day != i &&
                   event.endTime.day == i &&
-                  event.endTime.hour < 7)) eventsOfDay.add(event);
+                  event.endTime.hour < 7)) {
+                eventsOfDay.add(event);
+              }
             }
           } else {
             // monthly overlapping
             if ((event.endTime.month - _selectedDate.month).abs() >= 1) {
               // everyday of the month
               if (event.startTime.month == _selectedDate.month) {
-                if (event.startTime.day <= i) eventsOfDay.add(event);
+                if (event.startTime.day <= i) {
+                  eventsOfDay.add(event);
+                }
               } else {
                 eventsOfDay.add(event);
               }

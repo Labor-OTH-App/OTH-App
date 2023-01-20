@@ -735,7 +735,9 @@ class _NotificationDialogState extends State<NotificationDialog> {
                       },
                       onSubmitted: (text) {
                         _earlier = text;
-                        if (!_isButtonDisabled) _setNotification();
+                        if (!_isButtonDisabled) {
+                          _setNotification();
+                        }
                       },
                     ),
                   ),

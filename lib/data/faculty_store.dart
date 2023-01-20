@@ -29,7 +29,9 @@ class FacultyStore {
       for (final Faculty faculty in savedFaculties) {
         final int index =
             faculties.indexWhere((f) => f.identifier == faculty.identifier);
-        if (faculty.selectedInFeed) faculties[index].selectedInFeed = true;
+        if (faculty.selectedInFeed) {
+          faculties[index].selectedInFeed = true;
+        }
         if (faculties[index].professors == null && faculty.professors != null) {
           faculties[index].professors = faculty.professors;
         }

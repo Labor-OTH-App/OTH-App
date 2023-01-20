@@ -63,7 +63,9 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     final List<String> filters = [];
     if (categories.isNotEmpty) {
       for (final EventCategory category in categories) {
-        if (category.isSelected) filters.add(category.name);
+        if (category.isSelected) {
+          filters.add(category.name);
+        }
       }
     }
     return filters;

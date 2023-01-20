@@ -26,7 +26,7 @@ linter:
   # producing the lint.
   rules:
     always_declare_return_types: true
-    always_put_control_body_on_new_line: false # has to be tested
+    always_put_control_body_on_new_line: true
     always_put_required_named_parameters_first: false # has to be tested
     always_specify_types: false # contradicts avoid_types_on_closure_parameters, omit_local_variable_types
     always_use_package_imports: true
@@ -36,7 +36,7 @@ linter:
     avoid_catching_errors: true
     avoid_classes_with_only_static_members: true
     avoid_double_and_int_checks: true
-    avoid_dynamic_calls: true # has to be tested
+    avoid_dynamic_calls: true
     avoid_equals_and_hash_code_on_mutable_classes: true
     avoid_escaping_inner_quotes: false  # contradicts prefer_single_quotes
     avoid_field_initializers_in_const_classes: true

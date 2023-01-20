@@ -1068,7 +1068,9 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
     }
 
     final double timeSlotOffset = _getTimeSlotOffset(now);
-    if (timeSlotOffset != -1) height = timeSlotOffset - controller.offset;
+    if (timeSlotOffset != -1) {
+      height = timeSlotOffset - controller.offset;
+    }
 
     if (week != 999 ||
         now.weekday == DateTime.sunday ||

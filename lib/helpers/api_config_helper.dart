@@ -6,7 +6,9 @@ import 'package:oth_app/config/api_config.dart';
 ApiMode currentApiMode = ApiMode.prod;
 
 String getApiUrl() {
-  if (kReleaseMode) return _getApiUrlForMode(currentApiMode);
+  if (kReleaseMode) {
+    return _getApiUrlForMode(currentApiMode);
+  }
 
   return _getApiUrlForMode(APIConfig.apiMode);
 }

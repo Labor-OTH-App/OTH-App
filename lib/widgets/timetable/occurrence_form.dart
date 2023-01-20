@@ -167,7 +167,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     final List<UniversityRoom> rooms = [];
     for (final UniversityRoom r in _rooms) {
       if (r.name.toLowerCase().contains(query.toLowerCase()) ||
-          r.longName.toLowerCase().contains(query.toLowerCase())) rooms.add(r);
+          r.longName.toLowerCase().contains(query.toLowerCase())) {
+        rooms.add(r);
+      }
     }
     rooms.sort((lecture1, lecture2) => lecture1.name.compareTo(lecture2.name));
     return rooms;
@@ -180,7 +182,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }) {
     // makes it possible to ignore error, so color is not changed to red
     bool error = _error;
-    if (ignoreError) error = false;
+    if (ignoreError) {
+      error = false;
+    }
 
     return InputDecoration(
       hintText: hintText,
@@ -349,7 +353,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
       );
 
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       if (result != null) {
         _dayController.text = getLocalizedWeekdayByIndex(context, result);
       }
@@ -418,7 +424,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
       );
 
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       if (result != null) {
         _repetitionController.text =
             getLocalizedRepetitionIntervalsByIndex(context, result);

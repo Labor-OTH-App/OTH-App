@@ -102,12 +102,16 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
               }
               unawaited(_updateAdditionalSelectedFeeds(feeds));
 
-              if (!mounted) return;
+              if (!mounted) {
+                return;
+              }
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
               BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
             }
 
-            if (!mounted) return;
+            if (!mounted) {
+              return;
+            }
             Navigator.of(context).pop();
           },
         )

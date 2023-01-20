@@ -109,7 +109,9 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
           (createEventResult.data?.isNotEmpty ?? true)) {}
     }
 
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
     Navigator.of(context).pop();
     unawaited(
       showSuccessOrFailureDialog(

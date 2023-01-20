@@ -111,7 +111,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         }
       }
 
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       Navigator.of(context).pop();
       unawaited(
         showSuccessOrFailureDialog(
@@ -134,7 +136,9 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       if (permissionsGranted.isSuccess && !permissionsGranted.data) {
         permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
-          if (!mounted) return;
+          if (!mounted) {
+            return;
+          }
           Navigator.of(context).pop();
           unawaited(
             showSuccessOrFailureDialog(

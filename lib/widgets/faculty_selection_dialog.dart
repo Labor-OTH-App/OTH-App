@@ -49,7 +49,9 @@ class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
             onPressed: () async {
               await config.storeConfigData(_newFaculty);
 
-              if (!mounted) return;
+              if (!mounted) {
+                return;
+              }
               BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
               BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
               Navigator.of(context).pop();

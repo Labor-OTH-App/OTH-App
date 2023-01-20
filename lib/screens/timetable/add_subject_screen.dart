@@ -181,10 +181,14 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       await TimetableStore.instance.update(_subject);
 
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
       // if we are editing we can pop TimeTableOccurrence dialog so we are back in calendar after saving
-      if (editMode) Navigator.of(context).pop();
+      if (editMode) {
+        Navigator.of(context).pop();
+      }
       Navigator.of(context).pop();
     } else {
       unawaited(_showMissingInformationDialog());
@@ -406,7 +410,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
 
     for (int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
-      if (i + 1 == (_newOccurrences - _hiddenOccurrences)) last = true;
+      if (i + 1 == (_newOccurrences - _hiddenOccurrences)) {
+        last = true;
+      }
       basic.add(
         OccurrenceForm(
           timeSlotStartDate: _timeSlotStartDate,

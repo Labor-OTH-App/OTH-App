@@ -70,12 +70,16 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
               await CalendarCategoriesStore.instance
                   .update(_eventCategories, saveSelection: false);
 
-              if (!mounted) return;
+              if (!mounted) {
+                return;
+              }
               BlocProvider.of<DataBloc>(context).add(UpdateData());
               BlocProvider.of<CalendarBloc>(context).add(UpdateCalendar());
             }
 
-            if (!mounted) return;
+            if (!mounted) {
+              return;
+            }
             Navigator.of(context).pop();
           },
           child: Text(

@@ -24,7 +24,9 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
       yield RoomLoading();
       try {
         final List<UniversityRoom> rooms = await _roomStore.getAll();
-        if (rooms.isNotEmpty) yield RoomLoaded(rooms);
+        if (rooms.isNotEmpty) {
+          yield RoomLoaded(rooms);
+        }
       } on Exception catch (error, stacktrace) {
         AppLogger.e(
           'Error while loading university rooms from store.',

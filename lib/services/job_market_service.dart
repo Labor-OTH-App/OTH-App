@@ -42,16 +42,30 @@ class JobMarketService {
     try {
       final Map<String, dynamic> payload = {'max': max};
 
-      if (faculty.isNotEmpty) payload['faculty'] = faculty;
-      if (type != null && type.isNotEmpty) payload['type'] = type;
+      if (faculty.isNotEmpty) {
+        payload['faculty'] = faculty;
+      }
+      if (type != null && type.isNotEmpty) {
+        payload['type'] = type;
+      }
       if (industry != null && industry.isNotEmpty) {
         payload['industry'] = industry;
       }
-      if (text.isNotEmpty) payload['text'] = text;
-      if (country.isNotEmpty) payload['country'] = country;
-      if (company.isNotEmpty) payload['company'] = company;
-      if (location != null) payload['location'] = location.toMap();
-      if (since != null) payload['since'] = dateFormat.format(since);
+      if (text.isNotEmpty) {
+        payload['text'] = text;
+      }
+      if (country.isNotEmpty) {
+        payload['country'] = country;
+      }
+      if (company.isNotEmpty) {
+        payload['company'] = company;
+      }
+      if (location != null) {
+        payload['location'] = location.toMap();
+      }
+      if (since != null) {
+        payload['since'] = dateFormat.format(since);
+      }
 
       final response = await _baseService.post(
         apiUrl + APIConfig.jobMarketListJobs,

@@ -54,7 +54,9 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
     _selectedValue = _startTime
         ? startTimes.indexOf(widget.selectedTime)
         : endTimes.indexOf(widget.selectedTime);
-    if (_selectedValue == -1) _selectedValue = 7;
+    if (_selectedValue == -1) {
+      _selectedValue = 7;
+    }
   }
 
   DateTime _getDateTimeFromString(String time) {

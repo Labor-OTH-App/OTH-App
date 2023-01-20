@@ -73,7 +73,9 @@ class _SubjectTileState extends State<SubjectTile> {
             }
             await TimetableStore.instance.delete(selectedSubject);
 
-            if (!mounted) return;
+            if (!mounted) {
+              return;
+            }
             BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
             Navigator.of(context).pop();
           },

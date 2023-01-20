@@ -119,7 +119,9 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                         } else {
                           await config.storeConfigData(_newFaculty);
 
-                          if (!mounted) return;
+                          if (!mounted) {
+                            return;
+                          }
                           BlocProvider.of<LectureBloc>(context)
                               .add(UpdateLecture());
                           unawaited(loadSelectedFacultyDetails(context));

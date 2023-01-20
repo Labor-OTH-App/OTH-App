@@ -84,7 +84,9 @@ class RssFeedHelpers {
     final DateFormat dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
     final String year = dateRss.substring(12, 16);
     String month = (months.indexOf(dateRss.substring(8, 11)) + 1).toString();
-    if (month.length == 1) month = '0$month';
+    if (month.length == 1) {
+      month = '0$month';
+    }
     final String day = dateRss.substring(5, 7);
     final String hour = dateRss.substring(17, 19);
     final String minute = dateRss.substring(20, 22);
