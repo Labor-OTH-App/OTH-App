@@ -3,7 +3,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 
 Map<String, String> getNonAllergens(BuildContext context) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   return {
     'Schweinefleisch': loc.non_allergens_pork,
@@ -23,7 +23,7 @@ Map<String, String> getNonAllergens(BuildContext context) {
 }
 
 Map<String, String> getLabelingIngredients(BuildContext context) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   return {
     loc.ingredients_dye: '1',
@@ -47,7 +47,7 @@ Map<String, String> getLabelingIngredients(BuildContext context) {
 }
 
 Map<String, String> getLabelingAllergens(BuildContext context) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   return {
     loc.allergens_gluten: 'A',
@@ -128,7 +128,7 @@ String getIconPathFor(String name) {
 String formatIngredients(BuildContext context, List<String> ingredients) {
   final ingredientLabels = <String>{};
   for (final ingredient in ingredients) {
-    final String ingredientLabel =
+    final ingredientLabel =
         getLabelingIngredients(context)[ingredient] ??
             getLabelingAllergens(context)[ingredient];
     if (ingredientLabel != null) {
@@ -156,7 +156,7 @@ String formatFoodPrice(double studentPrice) {
 String formatDate(DateTime date) => dateFormat.format(date);
 
 List<DateTime> getDatesForCurrentAndNextWeek() {
-  final List<DateTime> dateList = [];
+  final dateList = <DateTime>[];
 
   final now = DateTime.now();
   var currentDate = DateTime(now.year, now.month, now.day);

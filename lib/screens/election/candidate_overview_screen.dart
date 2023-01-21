@@ -85,7 +85,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
       if (state.candidates.isEmpty) {
         return _getNoContent();
       }
-      final String type = state.type;
+      final type = state.type;
       return _getLoadedContent(
         filterCandidatesForType(state.candidates, type),
         type,
@@ -211,13 +211,13 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
     if (candidates.isEmpty) {
       return List.empty();
     }
-    final List<Candidate> filteredCandidates = [];
-    for (final Candidate candidate in candidates) {
+    final filteredCandidates = <Candidate>[];
+    for (final candidate in candidates) {
       if (candidate.offices.isNotEmpty) {
-        for (final String office in candidate.offices) {
+        for (final office in candidate.offices) {
           if (office == type) {
             if (office == 'Fakultaetsrat') {
-              final String faculty = Provider.of<Config>(context, listen: false)
+              final faculty = Provider.of<Config>(context, listen: false)
                   .getSelectedFaculty();
               if (faculty == candidate.faculty) {
                 if (!filteredCandidates.contains(candidate)) {

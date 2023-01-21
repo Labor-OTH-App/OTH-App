@@ -18,17 +18,17 @@ class LectureStore {
   static final _singleton = LectureStore._();
 
   Future<void> insert(List<Lecture> lectures) async {
-    for (final Lecture lecture in lectures) {
+    for (final lecture in lectures) {
       await _lectureStore.add(await _db, lecture.toMap());
     }
   }
 
   Future<void> update(List<Lecture> lectures) async {
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _lectureStore.delete(txn);
 
-      for (final Lecture lecture in lectures) {
+      for (final lecture in lectures) {
         await _lectureStore.add(txn, lecture.toMap());
       }
     });

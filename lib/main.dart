@@ -120,8 +120,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Trust OTH-API with public certificate
-  final ByteData data =
-      await PlatformAssetBundle().load('assets/ca/oth_app_server.crt');
+  final data = await PlatformAssetBundle().load('assets/ca/oth_app_server.crt');
   SecurityContext.defaultContext
       .setTrustedCertificatesBytes(data.buffer.asUint8List());
 
@@ -166,7 +165,7 @@ class OthApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     return MultiProvider(
       providers: [
@@ -400,33 +399,31 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// Note: In debug mode you can (de)activate the election button in the
   ///  debug_config.dart
   Widget _buildElectionButton() {
-    final ElectionRepository electionRepository = ElectionRepository.instance;
+    final electionRepository = ElectionRepository.instance;
 
     return FutureBuilder(
       // ignore: discarded_futures
       future: electionRepository.fetchElectionInfo(),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          final DateTime dateNow = DateTime.now();
+          final dateNow = DateTime.now();
           final ElectionInfo electionInfo = snapshot.data;
 
           if (isElectionInTime(electionInfo, dateNow) ||
               (activeElectionScreenInDebug(isReleaseMode: kReleaseMode))) {
             // format text for button
-            final DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
-            final String date =
-                '${formatter.format(electionInfo.electionStart)} - '
+            final formatter = DateFormat('dd. MMM', 'de_DE');
+            final date = '${formatter.format(electionInfo.electionStart)} - '
                 '${formatter.format(electionInfo.electionEnd)}';
             // get year for heading
-            final String heading = '${_loc.main_election_heading} '
+            final heading = '${_loc.main_election_heading} '
                 '${DateFormat("yyyy").format(electionInfo.electionStart)}';
 
             // scaling
-            final double maxHeight = MediaQuery.of(context).size.height / 8;
-            final double maxWidth = MediaQuery.of(context).size.width * 0.9;
-            final double marginLeftRight =
-                MediaQuery.of(context).size.width * 0.05;
-            const double containerHeight = 35;
+            final maxHeight = MediaQuery.of(context).size.height / 8;
+            final maxWidth = MediaQuery.of(context).size.width * 0.9;
+            final marginLeftRight = MediaQuery.of(context).size.width * 0.05;
+            const containerHeight = 35.0;
 
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,

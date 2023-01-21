@@ -33,14 +33,14 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
   @override
   Stream<NewsFeedState> mapEventToState(NewsFeedEvent event) async* {
-    final DateTime lastDate = await RssFeedScreen.getLastVisitedDate();
+    final lastDate = await RssFeedScreen.getLastVisitedDate();
     if (event is InitNewsFeed) {
       yield NewsFeedLoading();
       try {
-        final List<Faculty> faculties = await _facultyStore.getAll();
-        final List<FeedItem> feedItems = await _newsFeedStore.getAll();
-        final List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
-        final int newItemCount = _calcNewItemCount(feedItems, lastDate);
+        final faculties = await _facultyStore.getAll();
+        final feedItems = await _newsFeedStore.getAll();
+        final additionalFeeds = await _getAdditionalSelectedFeeds();
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
         if (faculties.isNotEmpty || feedItems.isNotEmpty) {
           yield NewsFeedLoaded(
             faculties,
@@ -55,11 +55,11 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         AppLogger.e('Error while loading news feed.', error, stacktrace);
       }
       try {
-        final List<Faculty> faculties = await _facultyRepository.getAll();
-        final List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
-        final List<FeedItem> feedItems =
+        final faculties = await _facultyRepository.getAll();
+        final additionalFeeds = await _getAdditionalSelectedFeeds();
+        final feedItems =
             await _loadFeedItems(faculties, additionalFeeds);
-        final int newItemCount = _calcNewItemCount(feedItems, lastDate);
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
           faculties,
@@ -74,12 +74,12 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     } else if (event is UpdateNewsFeed) {
       try {
-        final List<Faculty> faculties = await _facultyStore.getAll();
-        List<Feed> additionalFeeds = await _getAdditionalSelectedFeeds();
+        final faculties = await _facultyStore.getAll();
+        var additionalFeeds = await _getAdditionalSelectedFeeds();
         additionalFeeds ??= List.empty();
-        final List<FeedItem> feedItems =
+        final feedItems =
             await _loadFeedItems(faculties, additionalFeeds);
-        final int newItemCount = _calcNewItemCount(feedItems, lastDate);
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
           faculties,
@@ -87,10 +87,10 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
           feedItems,
           newItemCount,
         );
-        final List<Faculty> detailedFaculties = [];
-        for (final Faculty f in faculties) {
+        final detailedFaculties = <Faculty>[];
+        for (final f in faculties) {
           if (f.selectedInFeed) {
-            final Faculty faculty =
+            final faculty =
                 await _facultyRepository.getFacultyById(f.identifier);
             faculty.selectedInFeed = true;
             detailedFaculties.add(faculty);
@@ -101,7 +101,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
             detailedFaculties.add(f);
           }
         }
-        for (final Feed f in additionalFeeds) {
+        for (final f in additionalFeeds) {
           if (f.selected != null && f.selected) {
             f.selected = true;
           }
@@ -121,10 +121,10 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     } else if (event is UpdateDateNewsFeed) {
       try {
-        final List<Faculty> tmpFaculties = state.myFaculties;
-        final List<FeedItem> tmpItems = state.myItems;
-        final List<Feed> tmpAdditionalFeeds = state.myAdditionalFeeds;
-        final int newItemCount = _calcNewItemCount(tmpItems, lastDate);
+        final tmpFaculties = state.myFaculties;
+        final tmpItems = state.myItems;
+        final tmpAdditionalFeeds = state.myAdditionalFeeds;
+        final newItemCount = _calcNewItemCount(tmpItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
           tmpFaculties,
@@ -144,16 +144,16 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     List<Faculty> faculties,
     List<Feed> additionalFeeds,
   ) async {
-    List<FeedItem> feedItems = [];
-    for (final Faculty f in faculties) {
+    var feedItems = <FeedItem>[];
+    for (final f in faculties) {
       if (f.selectedInFeed) {
-        for (final Feed feed in f.feeds) {
+        for (final feed in f.feeds) {
           feedItems
               .addAll(await RssFeedHelpers().getFeed(feed.rssUrl, f.color));
         }
       }
     }
-    for (final Faculty f in faculties) {
+    for (final f in faculties) {
       if (f.name != 'Alumni') {
         if (f.selectedInFeed) {
           feedItems.addAll(
@@ -166,7 +166,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     }
 
     if (additionalFeeds != null) {
-      for (final Feed f in additionalFeeds) {
+      for (final f in additionalFeeds) {
         if (f.selected != null && f.selected) {
           feedItems
               .addAll(await RssFeedHelpers().getFeed(f.rssUrl, Colors.black));
@@ -181,13 +181,13 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
   Future<List<Feed>> _getAdditionalSelectedFeeds() async {
     final prefs = await SharedPreferences.getInstance();
-    List<String> additionalFeedsStringList = [];
+    var additionalFeedsStringList = <String>[];
     additionalFeedsStringList = prefs.getStringList('selected_feeds');
-    final List<Feed> allAdditionalFeeds = RssFeedHelpers().getAdditionalFeeds();
-    final List<Feed> additionalFeeds = [];
+    final allAdditionalFeeds = RssFeedHelpers().getAdditionalFeeds();
+    final additionalFeeds = <Feed>[];
     if (additionalFeedsStringList != null) {
-      for (final String f in additionalFeedsStringList) {
-        for (final Feed feed in allAdditionalFeeds) {
+      for (final f in additionalFeedsStringList) {
+        for (final feed in allAdditionalFeeds) {
           if (feed.alias == f) {
             feed.selected = true;
             additionalFeeds.add(feed);

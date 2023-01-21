@@ -82,7 +82,7 @@ linter:
     no_default_cases: true # experimental
     no_runtimeType_toString: true
     noop_primitive_operations: true
-    omit_local_variable_types: false
+    omit_local_variable_types: true
     one_member_abstracts: true
     only_throw_errors: true
     package_api_docs: true

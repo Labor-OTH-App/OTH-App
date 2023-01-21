@@ -6,7 +6,6 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
-import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
@@ -97,7 +96,7 @@ class _RoomFinderDetailRoomsScreenState
         shrinkWrap: true,
         itemCount: buldings.rooms.length,
         itemBuilder: (context, index) {
-          final Room room = buldings.rooms[index];
+          final room = buldings.rooms[index];
           final plan = buldings.plans.firstWhere(
             (plan) => plan.floor == room.floor,
             orElse: () => null,

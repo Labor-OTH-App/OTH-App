@@ -61,7 +61,7 @@ class _CalendarState extends State<Calendar> {
     unawaited(_getNotificationDates());
     super.initState();
     _calendarController = CalendarController();
-    final DateTime now = DateTime.now();
+    final now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     unawaited(_startCalendarDemo());
     unawaited(_loadCalendarVisibleState());
@@ -92,7 +92,7 @@ class _CalendarState extends State<Calendar> {
 
   Future<void> _loadCalendarVisibleState() async {
     final prefs = await SharedPreferences.getInstance();
-    final bool loadedState = prefs.getBool('calendarExpanded');
+    final loadedState = prefs.getBool('calendarExpanded');
     if (loadedState != null && await _checkCalendarDemoDisabled()) {
       setState(() {
         _calendarVisible = loadedState;
@@ -123,7 +123,7 @@ class _CalendarState extends State<Calendar> {
         color: Theme.of(context).primaryColor,
         onPressed: () {
           // get new date depending on the direction
-          final DateTime newDate = arrow == Icons.arrow_back_ios
+          final newDate = arrow == Icons.arrow_back_ios
               ? DateTime(
                   _selectedDate.month == 1
                       ? _selectedDate.year - 1
@@ -342,7 +342,7 @@ class _CalendarState extends State<Calendar> {
     Widget bd = const Positioned(
       child: null,
     );
-    bool check = false;
+    var check = false;
     for (final element in notificationDate) {
       if (element.month == _selectedDate.month &&
           element.day == day &&

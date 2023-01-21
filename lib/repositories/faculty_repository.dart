@@ -14,7 +14,7 @@ class FacultyRepository {
   static final FacultyRepository instance = FacultyRepository._();
 
   Future<List<Faculty>> getAll() async {
-    final List<Faculty> networkFaculties =
+    final networkFaculties =
         await _facultyService.getAllFaculties();
 
     await _facultyStore.update(networkFaculties, saveFeedSelection: true);

@@ -46,7 +46,7 @@ class LoadingIndicator {
       );
 
   Widget get() {
-    final bool isAndroid = Platform.isAndroid;
+    final isAndroid = Platform.isAndroid;
     return isAndroid
         ? CircularProgressIndicator(
             backgroundColor: Theme.of(context).primaryColor,

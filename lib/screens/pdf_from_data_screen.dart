@@ -26,7 +26,7 @@ class PdfFromDataScreen extends StatelessWidget {
       AppLogger.e('Error while sharing pdf.', error, stacktrace);
 
       // Display Error SnackBar
-      final SnackBar errorSnackBar = SnackBar(
+      final errorSnackBar = SnackBar(
         content: Text(loc.pdf_from_data_error),
       );
       ScaffoldMessenger.of(context).showSnackBar(errorSnackBar);
@@ -35,7 +35,7 @@ class PdfFromDataScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
     final PdfDataScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
 

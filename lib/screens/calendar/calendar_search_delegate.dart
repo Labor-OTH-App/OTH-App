@@ -39,10 +39,10 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
       );
 
   Widget _buildCalendarEventsSearchResultsState(List<Event> events) {
-    final List<Event> eventsInFuture = [];
-    final List<Event> eventsInPast = [];
-    final DateTime now = DateTime.now();
-    for (final Event e in events) {
+    final eventsInFuture = <Event>[];
+    final eventsInPast = <Event>[];
+    final now = DateTime.now();
+    for (final e in events) {
       if (e.startTime.difference(now).isNegative) {
         eventsInPast.add(e);
       } else {
@@ -112,7 +112,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
         shrinkWrap: true,
         itemCount: events.length,
         itemBuilder: (context, index) {
-          final Event event = events[index];
+          final event = events[index];
           return ListTile(
             isThreeLine: true,
             title: Text(event.name),
@@ -191,7 +191,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     final newTextTheme = Theme.of(context)
         .textTheme
         .apply(bodyColor: Colors.white, displayColor: Colors.white);
-    final ThemeData theme = Theme.of(context).copyWith(
+    final theme = Theme.of(context).copyWith(
       textTheme: newTextTheme,
       inputDecorationTheme: InputDecorationTheme(
         hintStyle: Theme.of(context)

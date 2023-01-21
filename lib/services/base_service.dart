@@ -44,7 +44,7 @@ class BaseService {
         if (error == ResponseError.timeout) {
           if (requestCount > 0) {
             await Future.delayed(const Duration(milliseconds: 50));
-            final int newRequestCount = requestCount - 1;
+            final newRequestCount = requestCount - 1;
             return get(path, query: query, requestCount: newRequestCount);
           }
         }
@@ -66,7 +66,7 @@ class BaseService {
         if (error == ResponseError.timeout) {
           if (requestCount > 0) {
             await Future.delayed(const Duration(milliseconds: 50));
-            final int newRequestCount = requestCount - 1;
+            final newRequestCount = requestCount - 1;
             return post(path, data, requestCount: newRequestCount);
           }
         }
@@ -129,7 +129,7 @@ class BaseService {
         if (error == ResponseError.timeout) {
           if (requestCount > 0) {
             await Future.delayed(const Duration(milliseconds: 50));
-            final int newRequestCount = requestCount - 1;
+            final newRequestCount = requestCount - 1;
             return postUrlEncoded(path, data, requestCount: newRequestCount);
           }
         }

@@ -6,7 +6,6 @@ import 'package:oth_app/blocs/lecture/lecture_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/lecture_store.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/services/lecture_service.dart';
 
@@ -29,7 +28,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
     if (event is InitLecture) {
       yield LectureLoading();
       try {
-        final List<Lecture> lectures = await _lectureStore.getAll();
+        final lectures = await _lectureStore.getAll();
         if (lectures.isNotEmpty) {
           yield LectureLoaded(lectures);
         }
@@ -41,9 +40,9 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
         );
       }
       try {
-        final List<Faculty> faculties = await _facultyStore.getAll();
-        final List<Lecture> lectures = [];
-        for (final Faculty f in faculties) {
+        final faculties = await _facultyStore.getAll();
+        final lectures = <Lecture>[];
+        for (final f in faculties) {
           if (f.selectedInFeed) {
             lectures.addAll(
               await _lectureService.getLecturesOfFaculty(f.identifier),
@@ -60,9 +59,9 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
       }
     } else if (event is UpdateLecture) {
       try {
-        final List<Faculty> faculties = await _facultyStore.getAll();
-        final List<Lecture> lectures = [];
-        for (final Faculty f in faculties) {
+        final faculties = await _facultyStore.getAll();
+        final lectures = <Lecture>[];
+        for (final f in faculties) {
           if (f.selectedInFeed) {
             lectures.addAll(
               await _lectureService.getLecturesOfFaculty(f.identifier),

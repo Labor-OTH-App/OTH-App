@@ -8,7 +8,6 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class ExportCalendarDialog extends StatefulWidget {
@@ -94,15 +93,15 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
   }
 
   Future<void> _addEventsToCalendar() async {
-    final TimetableState state = BlocProvider.of<TimetableBloc>(context).state;
+    final state = BlocProvider.of<TimetableBloc>(context).state;
     if (state is TimetableLoaded) {
       _subjects = state.subjects;
     }
 
     if (_subjects != null && _subjects.isNotEmpty) {
-      for (final Subject subject in _subjects) {
-        for (final Occurrence occurrence in subject.occurrences) {
-          final Event event =
+      for (final subject in _subjects) {
+        for (final occurrence in subject.occurrences) {
+          final event =
               createEvent(subject, occurrence, _selectedCalendar.id);
           final createEventResult =
               await _deviceCalendarPlugin.createOrUpdateEvent(event);

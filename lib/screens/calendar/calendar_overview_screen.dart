@@ -49,7 +49,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     unawaited(_getNotificationNames());
     _refreshCompleter = Completer<void>();
     super.initState();
-    final DateTime now = DateTime.now();
+    final now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
     notificationTitle = [];
@@ -72,7 +72,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   void _setInitialScrollingOffset() {
     if (_scrollingOffsets.isNotEmpty) {
-      for (int i = _selectedDate.day; i <= _scrollingOffsets.keys.last; i++) {
+      for (var i = _selectedDate.day; i <= _scrollingOffsets.keys.last; i++) {
         if (_scrollingOffsets[i] != null) {
           _scrollController =
               ScrollController(initialScrollOffset: _scrollingOffsets[i]);
@@ -103,7 +103,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         // check if there is an offset stored later then the currently selected
         // day
         if (_selectedDate.day <= _scrollingOffsets.keys.last) {
-          for (int i = _selectedDate.day;
+          for (var i = _selectedDate.day;
               i <= _scrollingOffsets.keys.last;
               i++) {
             // scroll to the next stored offset or to max extent of the list
@@ -121,7 +121,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           }
         } else {
           // scroll to the offset stored before the currently selected day
-          for (int i = _selectedDate.day;
+          for (var i = _selectedDate.day;
               i >= _scrollingOffsets.keys.first;
               i--) {
             offsetValue = _scrollingOffsets[i];
@@ -172,13 +172,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     _scrollingOffsets.clear();
     _eventsMappedToDays.clear();
     if (_eventsOfMonth.isNotEmpty) {
-      double offset = 0;
-      const double listTileHeight = 68;
+      var offset = 0.0;
+      const listTileHeight = 68;
       _scrollingOffsets.addAll({1: offset});
 
-      for (int i = 1; i <= _getDaysOfMonth(); i++) {
-        final List<Event> eventsOfDay = [];
-        for (final Event event in _eventsOfMonth) {
+      for (var i = 1; i <= _getDaysOfMonth(); i++) {
+        final eventsOfDay = <Event>[];
+        for (final event in _eventsOfMonth) {
           if (event.startTime.month == _selectedDate.month &&
               event.endTime.month == _selectedDate.month) {
             // same month
@@ -241,9 +241,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       );
 
   Widget _buildCardWithEventTiles(List<Event> eventsOfDay) {
-    final List<EventTile> eventTiles = [];
+    final eventTiles = <EventTile>[];
     bool roundedCorners;
-    for (int i = 0; i < eventsOfDay.length; i++) {
+    for (var i = 0; i < eventsOfDay.length; i++) {
       // Rounded corners for last event tile
       roundedCorners = i + 1 == eventsOfDay.length;
       // different color for every 2nd event

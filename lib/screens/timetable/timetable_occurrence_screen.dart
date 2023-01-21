@@ -140,8 +140,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           contentText:
               _loc.timetable_occurrence_dialog_oth_delete_content_series,
           onDelete: () async {
-            bool last = false;
-            final int index = _subject.occurrences
+            var last = false;
+            final index = _subject.occurrences
                 .indexWhere((element) => element.id == _occurrence.id);
             //if there is only one occurrence --> subject has to be deleted
             if (_subject.occurrences.length == 1) {
@@ -470,12 +470,12 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       );
 
   Widget _getTimetableOccurrenceNote() {
-    String text = _timetableOccurrence.eventNote;
+    var text = _timetableOccurrence.eventNote;
     if (_timetableOccurrence.eventNote == '' ||
         _timetableOccurrence.eventNote == null) {
       text = _loc.timetable_occurrence_note;
     }
-    final bool subjectHasNote =
+    final subjectHasNote =
         _subject.generalNote != null && _subject.generalNote != '';
     return Container(
       decoration: BoxDecoration(

@@ -22,7 +22,7 @@ class JobMarketSelectedFilterStore {
   }
 
   Future<void> update(JobFilter jobFilter) async {
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _jobFilterStore.delete(txn);
 

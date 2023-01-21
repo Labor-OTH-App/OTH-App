@@ -18,17 +18,17 @@ class JobMarketFavoriteJobsStore {
   static final _singleton = JobMarketFavoriteJobsStore._();
 
   Future<void> insert(List<JobItem> favoriteJobItems) async {
-    for (final JobItem jobItem in favoriteJobItems) {
+    for (final jobItem in favoriteJobItems) {
       await _favoriteJobStore.add(await _db, jobItem.toMap());
     }
   }
 
   Future<void> update(List<JobItem> favoriteJobItems) async {
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _favoriteJobStore.delete(txn);
 
-      for (final JobItem jobItem in favoriteJobItems) {
+      for (final jobItem in favoriteJobItems) {
         await _favoriteJobStore.add(txn, jobItem.toMap());
       }
     });

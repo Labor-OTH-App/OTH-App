@@ -116,11 +116,11 @@ void _initPushNotificationBloc(BuildContext context) {
 }
 
 Future<void> loadSelectedFacultyDetails(BuildContext context) async {
-  final List<Faculty> faculties = await FacultyStore.instance.getAll();
-  final List<Faculty> detailedFaculties = [];
-  for (final Faculty f in faculties) {
+  final faculties = await FacultyStore.instance.getAll();
+  final detailedFaculties = <Faculty>[];
+  for (final f in faculties) {
     if (f.selectedInFeed) {
-      final Faculty faculty =
+      final faculty =
           await FacultyRepository.instance.getFacultyById(f.identifier);
       faculty.selectedInFeed = true;
       detailedFaculties.add(faculty);

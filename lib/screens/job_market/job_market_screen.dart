@@ -29,8 +29,8 @@ class JobMarketScreen extends StatefulWidget {
   static Future<DateTime> getLastVisitedDate() async {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.containsKey('last_visited_job_market')) {
-      final int timestamp = prefs.getInt('last_visited_job_market');
-      final DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
+      final timestamp = prefs.getInt('last_visited_job_market');
+      final dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
       return dateTime;
     } else {
       return DateTime.utc(2000);
@@ -246,7 +246,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       );
 
   static Future<void> _saveLastVisitedDate() async {
-    final int timestamp = DateTime.now().millisecondsSinceEpoch;
+    final timestamp = DateTime.now().millisecondsSinceEpoch;
     final prefs = await SharedPreferences.getInstance();
     unawaited(prefs.setInt('last_visited_job_market', timestamp));
   }

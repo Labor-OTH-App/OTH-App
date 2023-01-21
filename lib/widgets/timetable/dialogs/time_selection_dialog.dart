@@ -61,7 +61,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
   }
 
   DateTime _getDateTimeFromString(String time) {
-    final DateTime now = DateTime.now();
+    final now = DateTime.now();
     return DateTime(
       now.year,
       now.month,

@@ -40,7 +40,7 @@ class JobMarketService {
     int max = 20,
   }) async {
     try {
-      final Map<String, dynamic> payload = {'max': max};
+      final payload = <String, dynamic>{'max': max};
 
       if (faculty.isNotEmpty) {
         payload['faculty'] = faculty;
@@ -72,9 +72,9 @@ class JobMarketService {
         payload,
       );
 
-      final List<dynamic> rawJobs = List.from(response.data);
+      final rawJobs = List<dynamic>.from(response.data);
 
-      final List<JobItem> jobItems =
+      final jobItems =
           rawJobs.map((job) => JobItem.fromJson(job)).toList();
 
       return jobItems;

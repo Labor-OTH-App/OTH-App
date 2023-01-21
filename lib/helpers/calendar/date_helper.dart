@@ -8,7 +8,7 @@ enum Day { monday, tuesday, wednesday, thursday, friday, saturday, sunday }
 
 /// Returns localized month name by index (1-12)
 String getLocalizedMonthName(BuildContext context, int index) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   final months = {
     1: loc.january,
@@ -30,7 +30,7 @@ String getLocalizedMonthName(BuildContext context, int index) {
 
 /// Returns days map (internal method)
 Map<int, String> _getDaysMap(BuildContext context) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   return {
     0: loc.monday,
@@ -65,7 +65,7 @@ String getLocalizedWeekdayByIndex(BuildContext context, int index) {
 
 /// Returns localized weekday by Day (enum)
 String getLocalizedWeekdayByDay(BuildContext context, Day day) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   final days = {
     Day.monday: loc.monday,
@@ -82,7 +82,7 @@ String getLocalizedWeekdayByDay(BuildContext context, Day day) {
 
 /// Returns repetition map (internal method)
 Map<int, String> _getRepetitionMap(BuildContext context) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   return {
     0: loc.repetition_one_time,
@@ -117,7 +117,7 @@ String getLocalizedRepetitionIntervalsByRepetition(
   BuildContext context,
   Repetition rep,
 ) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   final repetitions = {
     Repetition.once: loc.repetition_one_time,
@@ -140,7 +140,7 @@ String getFormattedDateString(BuildContext context, Event event) {
 }
 
 String getFormattedHourString(BuildContext context, Event event) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   return event.isAllDay
       ? loc.all_day
@@ -153,7 +153,7 @@ String getFormattedDateSpan(
   DateTime startTime,
   DateTime endTime,
 ) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final loc = AppLocalizations.of(context);
 
   return '${DateFormat.yMMMEd('de_DE').format(startTime)}, '
       '${DateFormat.jm('de_DE').format(startTime)} - '

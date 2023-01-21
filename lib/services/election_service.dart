@@ -10,9 +10,9 @@ class ElectionService {
 
   Future<ElectionInfo> fetchElectionInfo() async {
     try {
-      final Response<dynamic> response =
+      final response =
           await _baseService.get(APIConfig.electionInfoApi);
-      final ElectionInfo info = ElectionInfo.fromJson(response.data);
+      final info = ElectionInfo.fromJson(response.data);
       return info;
     } on DioError catch (error, stacktrace) {
       AppLogger.e('Error while fetching election info.', error, stacktrace);
@@ -26,10 +26,10 @@ class ElectionService {
 
   Future<List<Candidate>> getCandidates() async {
     try {
-      final Response<dynamic> response =
+      final response =
           await _baseService.get(APIConfig.electionCandidatesApi);
-      final List<dynamic> candidatesRaw = List.from(response.data);
-      final List<Candidate> candidates =
+      final candidatesRaw = List<dynamic>.from(response.data);
+      final candidates =
           candidatesRaw.map((job) => Candidate.fromJson(job)).toList();
       return candidates;
     } on Exception catch (error, stacktrace) {
@@ -39,7 +39,7 @@ class ElectionService {
   }
 
   Future<Candidate> getCandidateById(int id) async {
-    final Response<dynamic> response =
+    final response =
         await _baseService.get('${APIConfig.electionCandidatesApi}/$id');
     return Candidate.fromJson(response.data);
   }

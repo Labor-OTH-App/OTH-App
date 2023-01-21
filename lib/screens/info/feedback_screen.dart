@@ -330,7 +330,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
-      final XFile img =
+      final img =
           await ImagePicker().pickImage(source: ImageSource.gallery);
       if (img != null) {
         selectedImages.add(await img.readAsBytes());
@@ -448,8 +448,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       return;
     }
     try {
-      final Map<String, dynamic> payload = {};
-      final Map<String, dynamic> ai = {};
+      final payload = <String, dynamic>{};
+      final ai = <String, dynamic>{};
 
       payload['category'] = _selectedCat;
       payload['message'] = _messageController.text;

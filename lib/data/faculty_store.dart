@@ -18,16 +18,16 @@ class FacultyStore {
   static final _singleton = FacultyStore._();
 
   Future<void> insert(List<Faculty> faculties) async {
-    for (final Faculty faculty in faculties) {
+    for (final faculty in faculties) {
       await _facultyStore.add(await _db, faculty.toMap());
     }
   }
 
   Future<void> update(List<Faculty> faculties, {bool saveFeedSelection}) async {
     if (saveFeedSelection) {
-      final List<Faculty> savedFaculties = await getAll();
-      for (final Faculty faculty in savedFaculties) {
-        final int index =
+      final savedFaculties = await getAll();
+      for (final faculty in savedFaculties) {
+        final index =
             faculties.indexWhere((f) => f.identifier == faculty.identifier);
         if (faculty.selectedInFeed) {
           faculties[index].selectedInFeed = true;
@@ -40,11 +40,11 @@ class FacultyStore {
         }
       }
     }
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _facultyStore.delete(txn);
 
-      for (final Faculty faculty in faculties) {
+      for (final faculty in faculties) {
         await _facultyStore.add(txn, faculty.toMap());
       }
     });

@@ -19,9 +19,9 @@ class CalendarCategoriesStore {
     bool saveSelection,
   }) async {
     if (saveSelection) {
-      final List<EventCategory> savedCategories = await getAll();
-      for (final EventCategory category in savedCategories) {
-        final int index = categories.indexWhere((f) => f.name == category.name);
+      final savedCategories = await getAll();
+      for (final category in savedCategories) {
+        final index = categories.indexWhere((f) => f.name == category.name);
         if (index != -1) {
           if (category.isSelected) {
             categories[index].isSelected = true;
@@ -31,11 +31,11 @@ class CalendarCategoriesStore {
         }
       }
     }
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _calendarCategoriesStore.delete(txn);
 
-      for (final EventCategory category in categories) {
+      for (final category in categories) {
         await _calendarCategoriesStore.add(txn, category.toMap());
       }
     });

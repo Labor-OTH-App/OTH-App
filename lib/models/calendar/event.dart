@@ -57,13 +57,13 @@ class Event {
   }
 
   String toJsonString() {
-    final StringBuffer jsonCategoriesBuffer = StringBuffer();
+    final jsonCategoriesBuffer = StringBuffer();
     for (final category in categories) {
       jsonCategoriesBuffer.write('"$category",');
     }
-    final String jsonCategories = jsonCategoriesBuffer.toString();
+    final jsonCategories = jsonCategoriesBuffer.toString();
 
-    String jsonDescription = '';
+    var jsonDescription = '';
     description.split('\n').forEach(
           (string) => jsonDescription += string.replaceAll('"', r'\"').trim(),
         );

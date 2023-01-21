@@ -82,8 +82,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   // CURRENTLY UNUSED
   // ignore: unused_element
   void _setOrganizerDescription() {
-    String description = 'keine Beschreibung';
-    String name = widget.event.organizer.name;
+    var description = 'keine Beschreibung';
+    var name = widget.event.organizer.name;
     name = name.toLowerCase().trim();
     switch (name) {
       case 'campus regensburg e.v.':
@@ -480,7 +480,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   String _parseDescription(String description) {
     final descriptionParsed = parse(description);
-    final String parsedString =
+    final parsedString =
         parse(descriptionParsed.body.text).documentElement.text;
     return parsedString;
   }
@@ -489,7 +489,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     unawaited(_getNotificationNames());
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
-        final List<PendingNotificationRequest> r =
+        final r =
             activeNotifications.where((element) {
           final Map<String, dynamic> jsonEvent = jsonDecode(element.payload);
           return (Event.fromJson(jsonEvent['event']).eventId ==
@@ -508,8 +508,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Widget _deleteNotificationButton() {
-    final Container c = Container();
-    final IconButton ib = IconButton(
+    final c = Container();
+    final ib = IconButton(
       icon: const Icon(
         Icons.delete,
         color: Colors.black,
@@ -526,7 +526,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   Future<void> _deleteNotification() async {
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
-        final List<PendingNotificationRequest> r =
+        final r =
             activeNotifications.where((element) {
           final Map<String, dynamic> jsonEvent = jsonDecode(element.payload);
           return (Event.fromJson(jsonEvent['event']).eventId ==
@@ -638,7 +638,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
 
   Future<void> _scheduleNotification(Duration duration) async {
     uuid = const Uuid().hashCode;
-    String time = '';
+    var time = '';
     switch (_radioValue) {
       case 0:
         time = '${duration.inMinutes} '
@@ -660,7 +660,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     }
     if (widget.isUpdate == true) {
       try {
-        final List<PendingNotificationRequest> r =
+        final r =
             widget.updateNotification.where((element) {
           final jsonPayload =
               Map<String, dynamic>.from(jsonDecode(element.payload));
@@ -695,7 +695,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
   }
 
   void _setNotification() {
-    final int earlier = int.parse(_earlier);
+    final earlier = int.parse(_earlier);
     Duration duration;
     switch (_radioValue) {
       case 0:

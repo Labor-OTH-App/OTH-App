@@ -22,7 +22,7 @@ class FeatureButtonOrderBloc
     try {
       yield FeatureButtonOrderLoading();
       if (event is InitFeatureButtonOrder) {
-        final SharedPreferences pref = await SharedPreferences.getInstance();
+        final pref = await SharedPreferences.getInstance();
         if (pref.getBool('removeCounter') == false) {
           unawaited(pref.setBool('removeCounter', true));
           await pref.remove('featureButtonOrder');
@@ -30,7 +30,7 @@ class FeatureButtonOrderBloc
         featureStrings = pref.getStringList('featureButtonOrder');
       } else if (event is UpdateFeatureButtonOrder) {
         featureStrings = event.featureStrings;
-        final SharedPreferences pref = await SharedPreferences.getInstance();
+        final pref = await SharedPreferences.getInstance();
         unawaited(
           pref.setStringList('featureButtonOrder', event.featureStrings),
         );

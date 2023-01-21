@@ -30,14 +30,14 @@ class Food {
 }
 
 void sortFoodInfo(Response rawData, List<Food> foodItems) {
-  final List<String> listFoodInfo = [];
+  final listFoodInfo = <String>[];
 
-  final RegExp regExpSemiStructuredDataToFoodInfo = RegExp(
+  final regExpSemiStructuredDataToFoodInfo = RegExp(
     'artikel\'>(.+?)<',
     caseSensitive: false,
   );
 
-  final RegExp regExpFoodInfoToSortedUrl = RegExp(
+  final regExpFoodInfoToSortedUrl = RegExp(
     r'www(.+?)\.jpg',
     caseSensitive: false,
   );

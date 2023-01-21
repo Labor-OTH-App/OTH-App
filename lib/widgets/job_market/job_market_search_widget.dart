@@ -718,8 +718,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     // set JobType
     if (savedFilter.jobTypes != null) {
-      for (int i = 0; i < filterOptions.jobTypes.length; i++) {
-        for (int k = 0; k < savedFilter.jobTypes.length; k++) {
+      for (var i = 0; i < filterOptions.jobTypes.length; i++) {
+        for (var k = 0; k < savedFilter.jobTypes.length; k++) {
           if (savedFilter.jobTypes[k].id == filterOptions.jobTypes[i].id) {
             selectedFilter.jobTypes.add(filterOptions.jobTypes[i]);
             break;
@@ -730,7 +730,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     // set Faculty
     if (savedFilter.faculty != null) {
-      for (int i = 0; i < filterOptions.faculties.length; i++) {
+      for (var i = 0; i < filterOptions.faculties.length; i++) {
         if (savedFilter.faculty.identifier.toLowerCase() ==
             filterOptions.faculties[i].identifier.toLowerCase()) {
           selectedFilter.faculty = filterOptions.faculties[i];
@@ -741,8 +741,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     // set Industry
     if (savedFilter.industries != null) {
-      for (int i = 0; i < filterOptions.industries.length; i++) {
-        for (int k = 0; k < savedFilter.industries.length; k++) {
+      for (var i = 0; i < filterOptions.industries.length; i++) {
+        for (var k = 0; k < savedFilter.industries.length; k++) {
           if (savedFilter.industries[k].id == filterOptions.industries[i].id) {
             selectedFilter.industries.add(filterOptions.industries[i]);
             break;
@@ -796,7 +796,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   void populateMultiSelect(List<JobIndustry> multiSelectItems) {
-    for (int v = 0; v < multiSelectItems.length; v++) {
+    for (var v = 0; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].identifier));
     }
   }
@@ -805,7 +805,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     Set selection,
     List<JobIndustry> industries,
   ) {
-    final List<JobIndustry> selectedMultiList = List.empty(growable: true);
+    final selectedMultiList = List<JobIndustry>.empty(growable: true);
     selectedFilter.industries = List.empty(growable: true);
 
     if (selection != null) {
@@ -856,13 +856,13 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   void populateMultiSelectJobTypes(List<JobType> multiSelectItems) {
-    for (int v = 0; v < multiSelectItems.length; v++) {
+    for (var v = 0; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].identifier));
     }
   }
 
   List<JobType> getValueFromKeyJobTypes(Set selection, List<JobType> jobTypes) {
-    final List<JobType> selectedMultiList = List.empty(growable: true);
+    final selectedMultiList = List<JobType>.empty(growable: true);
     selectedFilter.jobTypes = List.empty(growable: true);
 
     if (selection != null) {
@@ -1013,9 +1013,9 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   List<String> _filterSearchResults(String query) {
-    final List<String> matches = List.empty(growable: true);
+    final matches = List<String>.empty(growable: true);
 
-    for (final String item in jobFilterOptions.countries) {
+    for (final item in jobFilterOptions.countries) {
       item == 'Deutschland' ? matches.insert(0, item) : matches.add(item);
     }
 

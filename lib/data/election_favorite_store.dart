@@ -18,17 +18,17 @@ class ElectionFavoriteStore {
   static final _singleton = ElectionFavoriteStore._();
 
   Future<void> insert(List<Candidate> favoriteCandidates) async {
-    for (final Candidate candidate in favoriteCandidates) {
+    for (final candidate in favoriteCandidates) {
       await _favoriteCandidateStore.add(await _db, candidate.toMap());
     }
   }
 
   Future<void> update(List<Candidate> favoriteCandidates) async {
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _favoriteCandidateStore.delete(txn);
 
-      for (final Candidate candidate in favoriteCandidates) {
+      for (final candidate in favoriteCandidates) {
         await _favoriteCandidateStore.add(txn, candidate.toMap());
       }
     });

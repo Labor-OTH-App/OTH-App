@@ -41,9 +41,9 @@ class Config extends ChangeNotifier {
     _selectedFaculty = newFaculty;
 
     // Updating selectedInFeed of selected Faculty
-    final List<Faculty> faculties = await FacultyStore.instance.getAll();
+    final faculties = await FacultyStore.instance.getAll();
     if (faculties.isNotEmpty) {
-      for (final Faculty f in faculties) {
+      for (final f in faculties) {
         if (f.identifier == newFaculty || newFaculty == 'EXT') {
           f.selectedInFeed = true;
         }
@@ -67,7 +67,7 @@ class Config extends ChangeNotifier {
   List<Map<String, String>> get faculties => _faculties;
 
   Future<void> loadFaculties(BuildContext context) async {
-    final AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
     final defaultFaculties = [
       {
         'id': 'ANK',
@@ -116,7 +116,7 @@ class Config extends ChangeNotifier {
           }
         } else if (message is DataStreamMessage) {
           // Use [message.bytes] (but respect 'content-encoding' header)
-          final String content = utf8.decode(message.bytes);
+          final content = utf8.decode(message.bytes);
 
           if (statusCode == '200') {
             final responseData =
@@ -124,7 +124,7 @@ class Config extends ChangeNotifier {
 
             // Manually parsing the response JSON because otherwise the data
             // types were wrong
-            final List<Map<String, String>> parsedData = [];
+            final parsedData = <Map<String, String>>[];
             for (final element in responseData) {
               parsedData.add({
                 'id': element['identifier'] as String,

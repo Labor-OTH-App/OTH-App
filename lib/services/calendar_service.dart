@@ -29,7 +29,7 @@ class CalendarService {
         });
       }
 
-      final Response<dynamic> res = await _baseService.get(
+      final res = await _baseService.get(
         APIConfig.calendarEvent,
         query: queryParameters,
         requestCount: requestCount,
@@ -44,18 +44,18 @@ class CalendarService {
       final prefs = await SharedPreferences.getInstance();
       unawaited(prefs.setString('deltaToken', newDeltaToken));
 
-      final List<Event> parsedEvents = [];
+      final parsedEvents = <Event>[];
 
       if (rawEvents.isNotEmpty) {
-        for (int i = 0; i < rawEvents.length; i++) {
+        for (var i = 0; i < rawEvents.length; i++) {
           final mappedEvent = Map<String, dynamic>.from(rawEvents[i]);
           switch (mappedEvent['eventType']) {
             case 'occurrence':
               {
-                final Event master = parsedEvents.firstWhere(
+                final master = parsedEvents.firstWhere(
                   (master) => master.eventId == mappedEvent['masterId'],
                 );
-                final Map<String, dynamic> mappedMaster = master.toMap();
+                final mappedMaster = master.toMap();
                 mappedMaster['eventType'] = mappedEvent['eventType'];
                 mappedMaster['startTime'] = mappedEvent['startTime'];
                 mappedMaster['endTime'] = mappedEvent['endTime'];
@@ -103,9 +103,9 @@ class CalendarService {
 
       assert(data is List, 'The response data must be a list');
 
-      final List<EventCategory> categories = [];
+      final categories = <EventCategory>[];
       for (final v in res.data) {
-        final EventCategory category = EventCategory.fromJson(v);
+        final category = EventCategory.fromJson(v);
         categories.add(category);
       }
 

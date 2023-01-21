@@ -13,7 +13,7 @@ class BusConnectionService {
   Future<List<BusLine>> fetchBusLinePlan(
     BusStartLocation busStartLocation,
   ) async {
-    final List<BusLine> busLineItems = [];
+    final busLineItems = <BusLine>[];
 
     try {
       final busStartLocationId = busStartLocation.id;
@@ -46,7 +46,7 @@ class BusConnectionService {
           final jsonLinkData =
               Map<String, String>.from(json.decode(linkData[0]));
 
-          final BusLineData busLineData = BusLineData(
+          final busLineData = BusLineData(
             jsonLinkData['line'],
             jsonLinkData['stop'],
             jsonLinkData['tripCode'],
@@ -54,7 +54,7 @@ class BusConnectionService {
             jsonLinkData['time'],
           );
 
-          int delay = 0;
+          var delay = 0;
 
           try {
             final tdItemsDelay = tdItem[0].getElementsByClassName('delay');
@@ -66,26 +66,26 @@ class BusConnectionService {
             delay = 0;
           }
 
-          final int y = int.parse(jsonLinkData['date'].substring(0, 4));
-          final int m = int.parse(jsonLinkData['date'].substring(4, 6));
-          final int d = int.parse(jsonLinkData['date'].substring(6, 8));
-          final int hour = int.parse(jsonLinkData['time'].substring(0, 2));
-          final int minute = int.parse(jsonLinkData['time'].substring(3, 5));
+          final y = int.parse(jsonLinkData['date'].substring(0, 4));
+          final m = int.parse(jsonLinkData['date'].substring(4, 6));
+          final d = int.parse(jsonLinkData['date'].substring(6, 8));
+          final hour = int.parse(jsonLinkData['time'].substring(0, 2));
+          final minute = int.parse(jsonLinkData['time'].substring(3, 5));
 
-          final DateTime departureDateTime = DateTime(y, m, d, hour, minute);
+          final departureDateTime = DateTime(y, m, d, hour, minute);
 
           final routeData = tdItem[1]
               .getElementsByTagName('a')[0]
               .getElementsByTagName('span');
 
-          final List<String> removeStringFromRouteData = [
+          final removeStringFromRouteData = <String>[
             'Regensburg,',
             'Regensburg',
             'Rgbg.',
             'Burgw.'
           ];
 
-          String routeDataStr = tdItem[2].innerHtml.trim();
+          var routeDataStr = tdItem[2].innerHtml.trim();
 
           for (final name in removeStringFromRouteData) {
             routeDataStr = routeDataStr.replaceAll(name, '');
@@ -129,14 +129,14 @@ class BusConnectionService {
   static Future<List<BusLineInfo>> fetchBusLineInfo(
     BusLineData busLineData,
   ) async {
-    final List<BusLineInfo> busLineInfoItems = [];
+    final busLineInfoItems = <BusLineInfo>[];
 
     String trimAndRemoveStationName(
       String busLineInfoData,
       int trimLength,
       int trimChar,
     ) {
-      final List<String> removeStringFromRouteData = [
+      final removeStringFromRouteData = <String>[
         'Regensburg,',
         'Regensburg-',
         'Regensburg',
@@ -189,7 +189,7 @@ class BusConnectionService {
     }
 
     try {
-      final String url = 'line=${busLineData.line}'
+      final url = 'line=${busLineData.line}'
           '&stop=${busLineData.stop}'
           '&tripCode=${busLineData.tripCode}'
           '&date=${busLineData.date}'

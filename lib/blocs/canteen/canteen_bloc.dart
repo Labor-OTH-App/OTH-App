@@ -6,7 +6,6 @@ import 'package:oth_app/blocs/canteen/canteen_state.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/canteen/canteen.dart';
-import 'package:oth_app/models/canteen/food.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 
 class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
@@ -29,7 +28,7 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
       if (event is InitCanteenPlan) {
         _selectedCanteen = await _canteenRepository.getStoredCanteen();
         _selectedDate = getSelectedDate();
-        final List<Food> food =
+        final food =
             await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
 
         yield CanteenPlanLoaded(food);
@@ -37,14 +36,14 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
         _selectedCanteen = event.canteen;
         unawaited(_canteenRepository.storeSelectedCanteen(_selectedCanteen));
 
-        final List<Food> food =
+        final food =
             await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
 
         yield CanteenPlanLoaded(food);
       } else if (event is UpdateSelectedDate) {
         _selectedDate = event.date;
 
-        final List<Food> food =
+        final food =
             await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
 
         yield CanteenPlanLoaded(food);

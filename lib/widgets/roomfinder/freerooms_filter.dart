@@ -290,13 +290,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   void populateMultiselectRT(List<dynamic> multiSelectItems) {
-    for (int v = 0; v < multiSelectItems.length; v++) {
+    for (var v = 0; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
     }
   }
 
   void populateMultiselectEq(List<Equipment> multiSelectItems) {
-    for (int v = 0; v < multiSelectItems.length; v++) {
+    for (var v = 0; v < multiSelectItems.length; v++) {
       multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].name));
     }
   }
@@ -305,7 +305,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     Set selection,
     List<dynamic> multiItems,
   ) {
-    final List<String> selectedMultiList = List.empty(growable: true);
+    final selectedMultiList = List<String>.empty(growable: true);
     if (selection != null) {
       for (final int x in selection.toList()) {
         selectedMultiList.add(multiItems[x].toString());
@@ -318,7 +318,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     Set selection,
     List<Equipment> eq,
   ) {
-    final List<Equipment> selectedMultiList = List.empty(growable: true);
+    final selectedMultiList = List<Equipment>.empty(growable: true);
     if (selection != null) {
       for (final int x in selection.toList()) {
         selectedMultiList.add(eq[x]);
@@ -485,7 +485,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       );
 
   Future<void> _selectDate(BuildContext context) async {
-    final DateTime date = await showDatePicker(
+    final date = await showDatePicker(
       context: context,
       initialDate: selectedDate.weekday == 7
           ? selectedDate.add(const Duration(days: 1))
@@ -567,7 +567,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Future<void> _selectStartTime(BuildContext context) async {
-    final TimeOfDay time = await _pickTime(context, selectedStartTime);
+    final time = await _pickTime(context, selectedStartTime);
     if (time != null) {
       setState(() {
         selectedStartTime = time;
@@ -577,7 +577,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   Future<void> _selectEndTime(BuildContext context) async {
-    final TimeOfDay time = await _pickTime(context, selectedEndTime);
+    final time = await _pickTime(context, selectedEndTime);
     if (time != null) {
       setState(() {
         selectedEndTime = time;

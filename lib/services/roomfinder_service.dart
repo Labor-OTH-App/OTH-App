@@ -21,7 +21,7 @@ class RoomFinderService {
   }) async {
     try {
       // Setting up query parameters
-      final Map<String, dynamic> queryParameters = {};
+      final queryParameters = <String, dynamic>{};
       if (date != null) {
         queryParameters['date'] = dateFormat.format(date);
       }
@@ -53,9 +53,9 @@ class RoomFinderService {
       final response = await _baseService.get(path, requestCount: requestCount);
 
       // Parsing the buildings from the response
-      final List rawBuildings = List.from(response.data);
+      final rawBuildings = List.from(response.data);
 
-      final List<Building> buildings =
+      final buildings =
           rawBuildings.map((building) => Building.fromJson(building)).toList();
 
       return buildings;

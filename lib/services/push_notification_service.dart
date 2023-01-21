@@ -62,7 +62,7 @@ class PushNotificationService {
     final String completeRoute = message.data['route'];
     if (completeRoute != null) {
       final routes = completeRoute.split('/');
-      for (final String route in routes) {
+      for (final route in routes) {
         final arguments =
             _argumentsProvider.getRouteArguments('/$route', message.data);
         unawaited(

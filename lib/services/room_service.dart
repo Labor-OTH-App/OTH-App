@@ -9,11 +9,11 @@ class RoomService {
   Future<List<UniversityRoom>> getUniversityRooms() async {
     final res = await _baseService.get(APIConfig.roomsPath);
 
-    final List rawRooms = List.from(res.data);
+    final rawRooms = List.from(res.data);
 
-    final List<UniversityRoom> parsedRooms = [];
+    final parsedRooms = <UniversityRoom>[];
 
-    for (int i = 0; i < rawRooms.length; i++) {
+    for (var i = 0; i < rawRooms.length; i++) {
       final room = rawRooms[i];
       parsedRooms.add(UniversityRoom.fromJson(room));
     }

@@ -36,7 +36,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
     final boxColor = Theme.of(context).primaryColor;
     final textColor = Theme.of(context).colorScheme.secondary;
 

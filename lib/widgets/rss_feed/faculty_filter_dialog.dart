@@ -42,7 +42,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
           } else if (state is NewsFeedLoading) {
             return _getLoadingContent();
           } else if (state is NewsFeedLoaded) {
-            for (final Faculty f in state.faculties) {
+            for (final f in state.faculties) {
               if (_faculties.singleWhere(
                     (element) => element.identifier == f.identifier,
                     orElse: () => null,
@@ -53,13 +53,13 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             }
             _additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
             if (state.additionalFeeds != null) {
-              for (final Feed f in state.additionalFeeds) {
+              for (final f in state.additionalFeeds) {
                 _additionalFeeds
                     .singleWhere((element) => element.alias == f.alias)
                     .selected = true;
               }
             }
-            for (final Feed f in _additionalFeeds) {
+            for (final f in _additionalFeeds) {
               if (f.selected == null) {
                 _additionalFeeds
                     .singleWhere((element) => element.alias == f.alias)
@@ -94,8 +94,8 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
             if (_faculties.isNotEmpty) {
               await FacultyStore.instance
                   .update(_faculties, saveFeedSelection: false);
-              final List<Feed> feeds = [];
-              for (final Feed f in _additionalFeeds) {
+              final feeds = <Feed>[];
+              for (final f in _additionalFeeds) {
                 if (f.selected) {
                   feeds.add(f);
                 }
@@ -127,8 +127,8 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     List<Feed> additionalFeeds,
   ) async {
     final prefs = await SharedPreferences.getInstance();
-    final List<String> feeds = [];
-    for (final Feed f in additionalFeeds) {
+    final feeds = <String>[];
+    for (final f in additionalFeeds) {
       feeds.add(f.alias);
     }
     unawaited(prefs.setStringList('selected_feeds', feeds));
@@ -176,7 +176,7 @@ class _FacultyListState extends State<FacultyList> {
 
   void _handleAllSelected(bool allSelected) {
     if (allSelected) {
-      for (int i = 0; i < _faculties.length; i++) {
+      for (var i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = true;
           if (i < _additionalFeeds.length) {
@@ -185,7 +185,7 @@ class _FacultyListState extends State<FacultyList> {
         });
       }
     } else {
-      for (int i = 0; i < _faculties.length; i++) {
+      for (var i = 0; i < _faculties.length; i++) {
         setState(() {
           _faculties[i].selectedInFeed = false;
           if (i < _additionalFeeds.length) {
@@ -199,7 +199,7 @@ class _FacultyListState extends State<FacultyList> {
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
-    final List<Feed> additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
+    final additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
 
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.9,

@@ -64,7 +64,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   int _getCurrentYear() {
-    final DateTime now = DateTime.now();
+    final now = DateTime.now();
     return now.year;
   }
 
@@ -270,14 +270,14 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Returns a formatted string for the given date
   String _dateToString(DateTime date) {
-    final Locale myLocale = Localizations.localeOf(context);
+    final myLocale = Localizations.localeOf(context);
     return DateFormat('dd. LLLL', myLocale.countryCode).format(date);
   }
 
   /// Returns a column containing one row for each widget in the given widgets
   Widget _buildColumn(Iterable<Widget> widgets) {
-    final List<Row> rows = <Row>[];
-    for (final Widget widget in widgets) {
+    final rows = <Row>[];
+    for (final widget in widgets) {
       rows.add(
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,7 +304,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
 
   /// Builds the widget displaying the voting information
   Widget _buildVotingInfoComponent() {
-    final Map<String, int> votingInfoMap = _getVotingInformationMap();
+    final votingInfoMap = _getVotingInformationMap();
     return Row(
       children: <Widget>[
         Expanded(

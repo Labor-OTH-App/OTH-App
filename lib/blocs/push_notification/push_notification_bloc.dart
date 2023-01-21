@@ -47,7 +47,7 @@ class PushNotificationBloc
 
         yield PushNotificationLoaded(List.unmodifiable(newTopics));
       } else if (event is UpdateAllTopics) {
-        final List<Future<void>> subscriptions = [];
+        final subscriptions = <Future<void>>[];
         for (final topic in event.topics) {
           subscriptions
               .add(_pushNotificationService.updateTopicSubscription(topic));
@@ -72,7 +72,7 @@ class PushNotificationBloc
   Future<List<PushNotificationTopic>> _getSupportedTopics() async {
     final storedTopics = await _topicsRepository.getTopics();
 
-    final List<PushNotificationTopic> supportedTopics = PushNotificationTopic
+    final supportedTopics = PushNotificationTopic
             .getSupportedTopics()
         .map((t) => storedTopics.firstWhere((st) => st == t, orElse: () => t))
         .toList();

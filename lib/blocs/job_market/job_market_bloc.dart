@@ -46,7 +46,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       } else if (event is UpdateJobMarket) {
         // Loading the data from the backend using the search parameters set
         // in the event
-        final List<JobItem> jobItems = await _jobMarketRepository.getJobs(
+        final jobItems = await _jobMarketRepository.getJobs(
           faculty: event.faculty,
           type: event.type,
           industry: event.industries,
@@ -64,8 +64,8 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       } else if (event is DeleteFavourites) {
         _deleteFavouritesList();
       }
-      final DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
-      final int newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
+      final lastDate = await JobMarketScreen.getLastVisitedDate();
+      final newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
       yield JobMarketLoaded(_loadedJobItems, _favouriteJobItems, newItemCount);
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading job market data.', error, stacktrace);
@@ -116,8 +116,8 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     List<JobItem> jobs,
     List<JobItem> favoriteJobs,
   ) {
-    for (int i = 0; i < jobs.length; i++) {
-      for (int k = 0; k < favoriteJobs.length; k++) {
+    for (var i = 0; i < jobs.length; i++) {
+      for (var k = 0; k < favoriteJobs.length; k++) {
         if (jobs[i].id == favoriteJobs[k].id) {
           jobs[i].isFavorite = favoriteJobs[k].isFavorite;
           continue;

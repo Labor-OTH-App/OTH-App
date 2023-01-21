@@ -10,7 +10,6 @@ import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/timetable_store.dart';
-import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/meta/professor.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/models/timetable/subject.dart';
@@ -108,8 +107,8 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Future<void> _setUsedAndShownColors() async {
-    final List<Subject> subjects = await TimetableStore.instance.getAll();
-    for (final Subject s in subjects) {
+    final subjects = await TimetableStore.instance.getAll();
+    for (final s in subjects) {
       _usedColors.add(s.color);
     }
     _selectedColor ??= defaultColors.firstWhere(
@@ -121,8 +120,8 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   Future<void> _loadProfessors() async {
-    final List<Faculty> faculties = await FacultyStore.instance.getAll();
-    for (final Faculty faculty in faculties) {
+    final faculties = await FacultyStore.instance.getAll();
+    for (final faculty in faculties) {
       if (faculty.professors != null && faculty.professors.isNotEmpty) {
         _professors.addAll(faculty.professors);
       }
@@ -132,8 +131,8 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   List<String> _getProfSuggestions(String query) {
-    final List<String> matches = List.empty(growable: true);
-    for (final Professor prof in _professors) {
+    final matches = List<String>.empty(growable: true);
+    for (final prof in _professors) {
       if ((prof.foreName + prof.longName).length > 8) {
         matches.add('${prof.longName} ${prof.foreName}');
       }
@@ -144,8 +143,8 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   List<Lecture> _getNameSuggestions(String query) {
-    final List<Lecture> lectureNames = [];
-    for (final Lecture l in _lectures) {
+    final lectureNames = <Lecture>[];
+    for (final l in _lectures) {
       if (l.name.toLowerCase().contains(query.toLowerCase()) ||
           l.shortName.toLowerCase().contains(query.toLowerCase())) {
         lectureNames.add(l);

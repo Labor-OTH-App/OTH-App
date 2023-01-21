@@ -31,7 +31,7 @@ class EditOccurrenceDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     return AlertDialog(
       title: Text(loc.timetable_dialogs_edit_occurrence_dialog_title),

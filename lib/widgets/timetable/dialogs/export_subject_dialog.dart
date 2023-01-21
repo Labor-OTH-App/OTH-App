@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/timetable/timetable_export_helper.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class ExportSubjectDialog extends StatefulWidget {
@@ -100,8 +99,8 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   }
 
   Future<void> _addEventToCalendar(Subject subject) async {
-    for (final Occurrence occurrence in subject.occurrences) {
-      final Event event =
+    for (final occurrence in subject.occurrences) {
+      final event =
           createEvent(subject, occurrence, _selectedCalendar.id);
       final createEventResult =
           await _deviceCalendarPlugin.createOrUpdateEvent(event);

@@ -18,25 +18,25 @@ class TimetableStore {
   static final _singleton = TimetableStore._();
 
   Future<void> insert(List<Subject> subjects) async {
-    for (final Subject subject in subjects) {
+    for (final subject in subjects) {
       await _timetableStore.add(await _db, subject.toMap());
     }
   }
 
   Future<void> update(Subject subject) async {
-    final List<Subject> storedSubjects = await getAll();
+    final storedSubjects = await getAll();
     if (storedSubjects.any((element) => element.id == subject.id)) {
-      final int index =
+      final index =
           storedSubjects.indexWhere((element) => element.id == subject.id);
       storedSubjects[index] = subject;
     } else {
       storedSubjects.add(subject);
     }
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _timetableStore.delete(txn);
 
-      for (final Subject s in storedSubjects) {
+      for (final s in storedSubjects) {
         await _timetableStore.add(txn, s.toMap());
       }
     });

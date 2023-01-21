@@ -45,7 +45,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
           } else if (state is DataLoading) {
             return _getLoadingContent();
           } else if (state is DataLoaded) {
-            for (final EventCategory f in state.eventCategories) {
+            for (final f in state.eventCategories) {
               _eventCategories.add(EventCategory.fromJson(f.toMap()));
             }
             return FilterList(eventCategories: _eventCategories);
@@ -132,13 +132,13 @@ class _FilterListState extends State<FilterList> {
 
   void _handleAllSelected(bool allSelected) {
     if (allSelected) {
-      for (int i = 0; i < _eventCategories.length; i++) {
+      for (var i = 0; i < _eventCategories.length; i++) {
         setState(() {
           _eventCategories[i].isSelected = true;
         });
       }
     } else {
-      for (int i = 0; i < _eventCategories.length; i++) {
+      for (var i = 0; i < _eventCategories.length; i++) {
         setState(() {
           _eventCategories[i].isSelected = false;
         });

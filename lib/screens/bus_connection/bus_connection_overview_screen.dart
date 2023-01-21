@@ -197,7 +197,7 @@ class _BusConnectionOverviewScreenState
     BuildContext context,
     BusLine busLine,
   ) async {
-    final List<BusLineInfo> busLineInfo =
+    final busLineInfo =
         await BusConnectionService.fetchBusLineInfo(busLine.data);
     if (busLineInfo != null && busLineInfo.isNotEmpty) {
       return showDialog<Widget>(

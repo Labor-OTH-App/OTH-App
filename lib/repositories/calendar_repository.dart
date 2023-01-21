@@ -23,7 +23,7 @@ class CalendarRepository {
   Future<List<Event>> getEvents() async {
     final prefs = await SharedPreferences.getInstance();
 
-    List<Event> events = [];
+    var events = <Event>[];
     if (prefs.containsKey('deltaToken')) {
       events = await _calendarService.getEvents(
         deltaToken: prefs.getString('deltaToken'),
@@ -40,7 +40,7 @@ class CalendarRepository {
   }
 
   Future<List<EventCategory>> getAllCategories() async {
-    final List<EventCategory> eventCategories =
+    final eventCategories =
         await _calendarService.getAllCategories();
 
     unawaited(

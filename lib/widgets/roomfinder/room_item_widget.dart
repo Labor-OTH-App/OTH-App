@@ -221,15 +221,15 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   }
 
   String _eqItems() {
-    int count = 0;
+    var count = 0;
     if (eqItems != null) {
       eqItems.clear();
     }
-    for (final int eqId in widget.room.equipmentIds) {
+    for (final eqId in widget.room.equipmentIds) {
       if (count <= 6) {
         // Match the current eqId given in room.equipmentIds with the
         // actual equipment
-        final Equipment eq = widget.equipments.firstWhere(
+        final eq = widget.equipments.firstWhere(
           (equipment) => equipment.id == eqId,
           orElse: () => null,
         );

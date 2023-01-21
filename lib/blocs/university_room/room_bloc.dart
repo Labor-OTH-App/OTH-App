@@ -3,7 +3,6 @@ import 'package:oth_app/blocs/university_room/room_event.dart';
 import 'package:oth_app/blocs/university_room/room_state.dart';
 import 'package:oth_app/data/room_store.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:oth_app/models/university_room/university_room.dart';
 import 'package:oth_app/services/room_service.dart';
 
 class RoomBloc extends Bloc<RoomEvent, RoomState> {
@@ -23,7 +22,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
     if (event is InitRooms) {
       yield RoomLoading();
       try {
-        final List<UniversityRoom> rooms = await _roomStore.getAll();
+        final rooms = await _roomStore.getAll();
         if (rooms.isNotEmpty) {
           yield RoomLoaded(rooms);
         }
@@ -35,7 +34,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
         );
       }
       try {
-        final List<UniversityRoom> rooms =
+        final rooms =
             await _roomService.getUniversityRooms();
         await _roomStore.update(rooms);
         yield RoomLoading();
@@ -45,7 +44,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
       }
     } else if (event is UpdateRooms) {
       try {
-        final List<UniversityRoom> rooms =
+        final rooms =
             await _roomService.getUniversityRooms();
         await _roomStore.update(rooms);
         yield RoomLoading();

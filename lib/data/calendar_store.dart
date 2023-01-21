@@ -17,7 +17,7 @@ class CalendarStore {
   CalendarStore._();
 
   Future<void> insert(List<Event> events) async {
-    for (final Event event in events) {
+    for (final event in events) {
       if (event.eventType == 'seriesMaster') {
         // delete all events of master
         await delete(event.eventId);
@@ -32,11 +32,11 @@ class CalendarStore {
   }
 
   Future<void> update(List<Event> events) async {
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _calendarStore.delete(txn);
 
-      for (final Event event in events) {
+      for (final event in events) {
         await _calendarStore.add(txn, event.toMap());
       }
     });

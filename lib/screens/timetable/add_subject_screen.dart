@@ -74,7 +74,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             _subject.occurrences.isNotEmpty)) {
       return _showNotSavedDialog();
     } else {
-      for (final Occurrence occ in _subject.occurrences) {
+      for (final occ in _subject.occurrences) {
         occ.isDeleted = false;
       }
       return true;
@@ -101,7 +101,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
                 style: TextStyle(color: Theme.of(context).primaryColor),
               ),
               onPressed: () {
-                for (final Occurrence occ in _subject.occurrences) {
+                for (final occ in _subject.occurrences) {
                   occ.isDeleted = false;
                 }
                 Navigator.of(context).pop(true);
@@ -119,7 +119,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _saveOccurrences(Occurrence occ, bool deleted) {
-    final int index =
+    final index =
         _subject.occurrences.indexWhere((element) => element.id == occ.id);
     if (index != -1) {
       if (deleted) {
@@ -137,7 +137,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _onDeleted(Occurrence occurrence, bool last) {
-    final int index = _subject.occurrences
+    final index = _subject.occurrences
         .indexWhere((element) => element.id == occurrence.id);
     if (index != -1) {
       if (last) {
@@ -174,7 +174,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       }
 
       // check if subject already exists
-      final bool editMode =
+      final editMode =
           await TimetableStore.instance.get(_subject.id) != null;
 
       await _saveTimetableOccurrences();
@@ -225,17 +225,17 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       );
 
   Future<void> _saveTimetableOccurrences() async {
-    final Subject originalSubject =
+    final originalSubject =
         await TimetableStore.instance.get(_subject.id);
 
     // Delete notifications
     if (originalSubject != null) {
-      for (final Occurrence occ in _subject.occurrences) {
-        final Occurrence origOcc = originalSubject.occurrences
+      for (final occ in _subject.occurrences) {
+        final origOcc = originalSubject.occurrences
             .firstWhere((origOcc) => origOcc.id == occ.id, orElse: () => null);
         if (origOcc != null && origOcc.reminder) {
           if (occ.reminder || _changed || occ.isDeleted) {
-            for (final TimetableOccurrence ttOcc in occ.timetableOccurrences) {
+            for (final ttOcc in occ.timetableOccurrences) {
               await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
             }
           }
@@ -248,15 +248,15 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         _subject.occurrences.where((occ) => !(occ.isDeleted ?? false)).toList();
 
     // Save Timetable Occurrences
-    for (final Occurrence occ in _subject.occurrences) {
+    for (final occ in _subject.occurrences) {
       await _createTimetableOccurrences(occ);
     }
   }
 
   Future<void> _createTimetableOccurrences(Occurrence newOcc) async {
-    final SemesterPeriod currentPeriod = await getCurrentPeriod();
+    final currentPeriod = await getCurrentPeriod();
 
-    int repeatingDays = 0;
+    var repeatingDays = 0;
 
     switch (newOcc.repetition) {
       case Repetition.once:
@@ -265,7 +265,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       case Repetition.weekly:
         // Repetition starts at the beginning of the semester
-        final int weeksFromSemStartInDays = (-1) *
+        final weeksFromSemStartInDays = (-1) *
             ((newOcc.startTime.difference(currentPeriod.start).inDays ~/ 7) *
                 7);
         newOcc.startTime =
@@ -290,12 +290,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<SemesterPeriod> getCurrentPeriod() async {
-    final MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
+    final state = BlocProvider.of<MetaDataBloc>(context).state;
     List<SemesterPeriod> periods;
     if (state is MetaDataLoaded) {
       periods = state.metaData.semesterPeriods;
     } else {
-      final LoadingIndicator loading = LoadingIndicator(context);
+      final loading = LoadingIndicator(context);
       unawaited(loading.show(context));
       try {
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
@@ -303,7 +303,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         AppLogger.e('Error while getting current period.', error, stacktrace);
 
         // Display Error SnackBar
-        final SnackBar errorSnackBar = SnackBar(
+        final errorSnackBar = SnackBar(
           content: Text(_loc.timetable_add_subject_error),
           duration: const Duration(seconds: 10),
         );
@@ -327,9 +327,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     SemesterPeriod currentPeriod,
   ) async {
     newOcc.timetableOccurrences = [];
-    int i = 0;
+    var i = 0;
     do {
-      final TimetableOccurrence newTtOcc = TimetableOccurrence(
+      final newTtOcc = TimetableOccurrence(
         id: const Uuid().v1(),
         room: newOcc.room,
         name: _subject.name,
@@ -381,16 +381,16 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       );
 
   List<Widget> _getListView() {
-    final List<Widget> basic = [
+    final basic = <Widget>[
       SubjectForm(
         subject: _subject,
         onChanged: _onChanged,
       )
     ];
 
-    bool last = false;
+    var last = false;
 
-    for (int i = 0; i < _subject.occurrences.length; i++) {
+    for (var i = 0; i < _subject.occurrences.length; i++) {
       if (_newOccurrences == _hiddenOccurrences &&
           (i + 1) == _existingOccurrences) {
         last = true;
@@ -408,7 +408,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       );
     }
 
-    for (int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
+    for (var i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
       if (i + 1 == (_newOccurrences - _hiddenOccurrences)) {
         last = true;
       }

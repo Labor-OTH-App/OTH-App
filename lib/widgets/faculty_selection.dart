@@ -19,7 +19,7 @@ class FacultySelection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     final config = Provider.of<Config>(context, listen: false);
     unawaited(config.loadFaculties(context));

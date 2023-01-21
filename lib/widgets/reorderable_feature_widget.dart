@@ -186,15 +186,15 @@ class _RearrangeableFeaturePageviewState
     // wait very short time to make animation look smoother at the beginning
     await Future.delayed(const Duration(milliseconds: 10));
 
-    final int oldIndex = featureOrder.indexOf(draggedFeature);
-    final int newIndex = featureOrder.indexOf(dragTargetFeature);
+    final oldIndex = featureOrder.indexOf(draggedFeature);
+    final newIndex = featureOrder.indexOf(dragTargetFeature);
 
     // swap every item between these indices
     // lower position of features by 1
     if (swapAnimation) {
       if (newIndex >= oldIndex) {
-        for (int i = oldIndex; i < newIndex; i++) {
-          final Feature nextFeature = featureOrder[i + 1];
+        for (var i = oldIndex; i < newIndex; i++) {
+          final nextFeature = featureOrder[i + 1];
           featureOrder[i] = nextFeature;
           // swap one right
           if (i.isEven) {
@@ -211,8 +211,8 @@ class _RearrangeableFeaturePageviewState
         }
         // increase position of features by 1
       } else {
-        for (int i = oldIndex; i > newIndex; i--) {
-          final Feature previousFeature = featureOrder[i - 1];
+        for (var i = oldIndex; i > newIndex; i--) {
+          final previousFeature = featureOrder[i - 1];
           featureOrder[i] = previousFeature;
           // swap one left
           if (i.isOdd) {
@@ -250,22 +250,22 @@ class _RearrangeableFeaturePageviewState
   }
 
   List<Feature> _buildFeatureListFromStrings(List<String> featureStrings) {
-    final Map<String, Feature> stringToFeature = {
+    final stringToFeature = <String, Feature>{
       for (var f in Feature.values) f.toString(): f
     };
-    final List<Feature> orderedFeatures = [];
-    for (final String featureString in featureStrings) {
+    final orderedFeatures = <Feature>[];
+    for (final featureString in featureStrings) {
       orderedFeatures.add(stringToFeature[featureString]);
     }
     return orderedFeatures;
   }
 
   List<String> _buildFeatureStringsFromFeatures(List<Feature> features) {
-    final Map<Feature, String> stringToFeature = {
+    final stringToFeature = <Feature, String>{
       for (var f in Feature.values) f: f.toString()
     };
-    final List<String> orderedFeatureStrings = [];
-    for (final Feature feature in features) {
+    final orderedFeatureStrings = <String>[];
+    for (final feature in features) {
       orderedFeatureStrings.add(stringToFeature[feature]);
     }
     return orderedFeatureStrings;
@@ -304,8 +304,8 @@ class _RearrangeableFeaturePageviewState
   // has been dragged to the edge of the screen and a new page in that direction
   // exists.
   void _onDragUpdate(DragUpdateDetails details) {
-    final double maxScreenWidth = MediaQuery.of(context).size.width;
-    final double xPos = details.globalPosition.dx;
+    final maxScreenWidth = MediaQuery.of(context).size.width;
+    final xPos = details.globalPosition.dx;
 
     double maxScreenWidthOffsetRatio;
     if (xPos != 0) {
@@ -342,18 +342,18 @@ class _RearrangeableFeaturePageviewState
     Function onPressed,
     Feature feature,
   ) {
-    final double homeScreenButtonSize = (MediaQuery.of(context).size.height -
+    final homeScreenButtonSize = (MediaQuery.of(context).size.height -
             MediaQuery.of(context).padding.top) /
         7;
 
-    final double homeScreenButtonMargin = (0.088 *
+    final homeScreenButtonMargin = (0.088 *
             (MediaQuery.of(context).size.height -
                 MediaQuery.of(context).padding.top)) -
         40.023;
 
-    final double homeScreenButtonIconSize = homeScreenButtonSize * 0.65;
+    final homeScreenButtonIconSize = homeScreenButtonSize * 0.65;
 
-    final Container featureButton = Container(
+    final featureButton = Container(
       constraints: const BoxConstraints(minWidth: 100, maxWidth: 200),
       margin: EdgeInsets.symmetric(vertical: homeScreenButtonMargin),
       child: Column(
@@ -423,7 +423,7 @@ class _RearrangeableFeaturePageviewState
   // start shaking animation when drag is started
   Future<void> _onDragStarted() async {
     // start every shaking widget with a little delay
-    for (final Feature feature in _shakeAnimationControllersMap.keys) {
+    for (final feature in _shakeAnimationControllersMap.keys) {
       unawaited(_shakeAnimationControllersMap[feature].repeat());
       await Future.delayed(const Duration(milliseconds: shakeAnimationOffset));
     }
@@ -438,7 +438,7 @@ class _RearrangeableFeaturePageviewState
       // wait until all widgets are set to shaking from _onDragStarted()
       await Future.delayed(const Duration(milliseconds: 50));
     }
-    for (final Feature feature in _shakeAnimationControllersMap.keys) {
+    for (final feature in _shakeAnimationControllersMap.keys) {
       _shakeAnimationControllersMap[feature].reset();
       _shakeAnimationControllersMap[feature].stop();
     }
@@ -455,8 +455,8 @@ class _RearrangeableFeaturePageviewState
     Function onPressed,
   ) {
     // get screen values
-    final double screenWidth = MediaQuery.of(context).size.width;
-    final double screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
     return AnimatedBuilder(
       animation: _swapAnimationControllersMap[feature][1],
       child: AnimatedBuilder(
@@ -582,8 +582,8 @@ class _RearrangeableFeaturePageviewState
 
   List<Widget> _getNavButtonList() {
     featureButtonMap = _buildNavButtons();
-    final List<Widget> navButtonList = [];
-    for (final Feature feature in featureOrder) {
+    final navButtonList = <Widget>[];
+    for (final feature in featureOrder) {
       navButtonList.add(featureButtonMap[feature]);
     }
     return navButtonList;
@@ -692,7 +692,7 @@ class _RearrangeableFeaturePageviewState
 
   @override
   void initState() {
-    for (final Feature feature in Feature.values) {
+    for (final feature in Feature.values) {
       // map animations to features
       _shakeAnimationControllersMap.putIfAbsent(
         feature,
@@ -730,13 +730,11 @@ class _RearrangeableFeaturePageviewState
   void dispose() {
     // dispose animation controller to prevent possible leaks
     // _shakeAnimationController.dispose();
-    for (final AnimationController controller
-        in _shakeAnimationControllersMap.values) {
+    for (final controller in _shakeAnimationControllersMap.values) {
       controller.dispose();
     }
-    for (final List<AnimationController> controllers
-        in _swapAnimationControllersMap.values) {
-      for (final AnimationController controller in controllers) {
+    for (final controllers in _swapAnimationControllersMap.values) {
+      for (final controller in controllers) {
         controller.dispose();
       }
     }
@@ -744,9 +742,9 @@ class _RearrangeableFeaturePageviewState
   }
 
   List<Widget> _buildFeatureRows() {
-    final List<Widget> rows = [];
+    final rows = <Widget>[];
     for (var i = 0; i < navButtonList.length; i = i + featuresPerRow) {
-      final List<Widget> features = [navButtonList.elementAt(i)];
+      final features = <Widget>[navButtonList.elementAt(i)];
       // Fill up the rest of the row until it is either full
       // or no features are remaining
       for (var j = 0; j < featuresPerRow - 1; j++) {
@@ -769,13 +767,13 @@ class _RearrangeableFeaturePageviewState
       (navButtonList.length / (featureRowsPerPage * featuresPerRow)).ceil();
 
   int _getIndexOfLastRowOfPage(int currentIndex, int remaingFeatureAmount) {
-    final int rowsNeededForRemainingFeatures =
+    final rowsNeededForRemainingFeatures =
         (remaingFeatureAmount / featuresPerRow).ceil();
     // Do all remaining rows fit on the current page?
     if (rowsNeededForRemainingFeatures <= featureRowsPerPage) {
       // If so, the index of the last row of the page is the index for the last
       // feature of the page divided by the features per row
-      final int indexOfLastFeatureOfPage = navButtonList.length - 1;
+      final indexOfLastFeatureOfPage = navButtonList.length - 1;
       return (indexOfLastFeatureOfPage / featuresPerRow).floor();
     } else {
       // Otherwise, the index of the last row of the page depends on the current
@@ -788,14 +786,14 @@ class _RearrangeableFeaturePageviewState
   List<Widget> _buildColumns() {
     navButtonList = _getNavButtonList();
 
-    final int totalPageAmount = _getTotalPageAmount();
-    final List<Widget> featureRows = _buildFeatureRows();
-    final List<Widget> columns = [];
+    final totalPageAmount = _getTotalPageAmount();
+    final featureRows = _buildFeatureRows();
+    final columns = <Widget>[];
 
-    const int featuresPerPage = featureRowsPerPage * featuresPerRow;
+    const featuresPerPage = featureRowsPerPage * featuresPerRow;
 
-    for (int i = 0; i < totalPageAmount; i++) {
-      List<Widget> rowsToAdd = [];
+    for (var i = 0; i < totalPageAmount; i++) {
+      var rowsToAdd = <Widget>[];
       // First, the election button is added as the first element of the page / column if it is not null (meaning the election is active)
       if (widget.electionButton != null) {
         rowsToAdd = [
@@ -808,9 +806,8 @@ class _RearrangeableFeaturePageviewState
           )
         ];
       }
-      final int remainingFeatureAmount =
-          navButtonList.length - i * featuresPerPage;
-      final int indexOfLastRowOfPage =
+      final remainingFeatureAmount = navButtonList.length - i * featuresPerPage;
+      final indexOfLastRowOfPage =
           _getIndexOfLastRowOfPage(i, remainingFeatureAmount);
       rowsToAdd.addAll(
         featureRows.getRange(
@@ -844,7 +841,7 @@ class _RearrangeableFeaturePageviewState
       builder: (context, state) {
         if (!_isUpdatingBeforeAnimation) {
           if (state is FeatureButtonOrderLoaded) {
-            final List<String> featureStrings = state.featureStrings ??
+            final featureStrings = state.featureStrings ??
                 _buildFeatureStringsFromFeatures(Feature.values);
             featureOrder = _buildFeatureListFromStrings(featureStrings);
           }
@@ -855,7 +852,7 @@ class _RearrangeableFeaturePageviewState
   }
 
   Widget _getContent() {
-    final List<Widget> columns = _buildColumns();
+    final columns = _buildColumns();
 
     return PageIndicatorContainer(
       length: 2,

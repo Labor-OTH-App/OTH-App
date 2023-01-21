@@ -126,7 +126,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                     iconSize: 30,
                                     onPressed: () async {
                                       if (_isFavourite && showDeleteDialog) {
-                                        final ConfirmAction action =
+                                        final action =
                                             await _asyncConfirmDialog(context);
 
                                         setState(() {

@@ -8,9 +8,7 @@ import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
-import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
-import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
 
@@ -63,9 +61,9 @@ class _SubjectTileState extends State<SubjectTile> {
               '${selectedSubject.name} '
               '${loc.timetable_subject_tile_dialog_content_2}',
           onDelete: () async {
-            for (final Occurrence o in widget.subject.occurrences) {
+            for (final o in widget.subject.occurrences) {
               if (o.reminder) {
-                for (final TimetableOccurrence ttOcc
+                for (final ttOcc
                     in o.timetableOccurrences) {
                   await flutterLocalNotificationsPlugin
                       .cancel(ttOcc.id.hashCode);
@@ -85,7 +83,7 @@ class _SubjectTileState extends State<SubjectTile> {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     return InkWell(
       onTap: () async => _editSubject(widget.subject, context),

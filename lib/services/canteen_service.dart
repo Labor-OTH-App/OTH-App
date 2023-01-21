@@ -23,10 +23,10 @@ class CanteenService {
           .get('${APIConfig.openMensaApi}/$canteenId/days/$dateString/meals');
       final rawFood = List.from(response.data);
 
-      final List<Food> foodItems =
+      final foodItems =
           rawFood.map((food) => Food.fromJson(food)).toList();
 
-      final String postData =
+      final postData =
           '_MIME Type=application/x-www-form-urlencoded; charset=utf-8&func=make_spl&locId=HS-R-tag&lang=de&date=$dateString&w=nw_';
       final semiStructuredData = await _baseService.postUrlEncoded(
         APIConfig.openMensaMealPlansApi,

@@ -48,7 +48,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
           IconButton(
             icon: const Icon(Icons.delete),
             onPressed: () async {
-              final ConfirmAction action = await _asyncConfirmDialog(context);
+              final action = await _asyncConfirmDialog(context);
 
               setState(() {
                 if (action == ConfirmAction.accept) {

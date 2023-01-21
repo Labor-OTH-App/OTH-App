@@ -13,7 +13,7 @@ class LanguagesSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     return SizedBox(
       width: 200,

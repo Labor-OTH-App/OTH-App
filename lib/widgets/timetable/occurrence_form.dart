@@ -166,8 +166,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   List<UniversityRoom> _getRoomSuggestions(String query) {
-    final List<UniversityRoom> rooms = [];
-    for (final UniversityRoom r in _rooms) {
+    final rooms = <UniversityRoom>[];
+    for (final r in _rooms) {
       if (r.name.toLowerCase().contains(query.toLowerCase()) ||
           r.longName.toLowerCase().contains(query.toLowerCase())) {
         rooms.add(r);
@@ -183,7 +183,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     bool ignoreError = false,
   }) {
     // makes it possible to ignore error, so color is not changed to red
-    bool error = _error;
+    var error = _error;
     if (ignoreError) {
       error = false;
     }
@@ -232,13 +232,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   void _saveDay(String day) {
-    final Day d = Day.values
+    final d = Day.values
         .firstWhere((element) => element.name == day, orElse: () => null);
 
     if (d != null) {
-      final int weekday = d.index + 1;
+      final weekday = d.index + 1;
 
-      final DateTime now = DateTime.now();
+      final now = DateTime.now();
       if (now.weekday - weekday < 0) {
         _occurrence
           ..startTime = now.add(Duration(days: (now.weekday - weekday).abs()))
@@ -274,7 +274,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   void _saveStartTime(String _) {
-    final DateTime savedStartTime = _occurrence.startTime;
+    final savedStartTime = _occurrence.startTime;
     _occurrence.startTime = DateTime(
       savedStartTime.year,
       savedStartTime.month,
@@ -301,7 +301,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   void _saveEndTime(String _) {
-    final DateTime savedEndTime = _occurrence.endTime;
+    final savedEndTime = _occurrence.endTime;
     _occurrence.endTime = DateTime(
       savedEndTime.year,
       savedEndTime.month,
@@ -334,7 +334,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   void _saveRepetition(String repetition) {
-    final int index = getIndexByLocalizedRepetition(context, repetition);
+    final index = getIndexByLocalizedRepetition(context, repetition);
     _occurrence
       ..repetition = repetitionEnumMap.entries.elementAt(index).key
       ..exercise = _exerciseValue
@@ -433,7 +433,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             getLocalizedRepetitionIntervalsByIndex(context, result);
       }
 
-      final String repetition = _repetitionController.value.text;
+      final repetition = _repetitionController.value.text;
 
       if (repetition != Repetition.weekly.name) {
         if (Repetition.values.firstWhere(
@@ -446,10 +446,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           // prevents substring on empty string
           if (_dayController.value.text.length >= 2) {
             // get day abbreviation e. g. Mo
-            final String dayAbbreviation =
+            final dayAbbreviation =
                 _dayController.value.text.substring(0, 2);
             // map day abbreviation to day
-            for (final Day day in Day.values) {
+            for (final day in Day.values) {
               if (day.name.contains(dayAbbreviation)) {
                 _dayController.text = day.name;
                 break;
@@ -768,7 +768,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       );
 
   Widget _getTimeField(String hintText) {
-    final bool startTime =
+    final startTime =
         hintText == _loc.timetable_occurrence_form_time_text_field;
     return InkWell(
       onTap: () async => _openTimeSelectionDialog(

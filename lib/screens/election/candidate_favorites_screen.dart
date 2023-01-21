@@ -62,7 +62,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
             icon: const Icon(Icons.delete),
             tooltip: _loc.election_candidate_favorites_delete_all,
             onPressed: () async {
-              final ConfirmAction action = await _asyncConfirmDialog(context);
+              final action = await _asyncConfirmDialog(context);
               setState(() {
                 if (action == ConfirmAction.accept) {
                   BlocProvider.of<CandidateBloc>(context)

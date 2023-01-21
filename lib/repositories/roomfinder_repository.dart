@@ -26,7 +26,7 @@ class RoomFinderRepository {
     List<Equipment> equipment,
     List<String> roomTypes,
   }) async {
-    final List<Building> networkFreeRooms =
+    final networkFreeRooms =
         await _roomFinderService.getAllBuildings(
       date: date,
       roomTime: roomTime,

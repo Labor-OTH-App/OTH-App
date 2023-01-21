@@ -18,17 +18,17 @@ class NewsFeedStore {
   static final _singleton = NewsFeedStore._();
 
   Future<void> insert(List<FeedItem> feedItems) async {
-    for (final FeedItem feedItem in feedItems) {
+    for (final feedItem in feedItems) {
       await _feedStore.add(await _db, feedItem.toMap());
     }
   }
 
   Future<void> update(List<FeedItem> feedItems) async {
-    final Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _feedStore.delete(txn);
 
-      for (final FeedItem feedItem in feedItems) {
+      for (final feedItem in feedItems) {
         await _feedStore.add(txn, feedItem.toMap());
       }
     });

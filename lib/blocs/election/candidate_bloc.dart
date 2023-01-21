@@ -97,8 +97,8 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     List<Candidate> candidates,
     List<Candidate> favoriteJobs,
   ) {
-    for (int i = 0; i < candidates.length; i++) {
-      for (int k = 0; k < favoriteJobs.length; k++) {
+    for (var i = 0; i < candidates.length; i++) {
+      for (var k = 0; k < favoriteJobs.length; k++) {
         if (candidates[i].id == favoriteJobs[k].id) {
           candidates[i].isFavorite = favoriteJobs[k].isFavorite;
           continue;

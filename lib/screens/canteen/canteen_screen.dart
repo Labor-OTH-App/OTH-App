@@ -81,7 +81,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
         icon: const Icon(Icons.info_outline),
         tooltip: _loc.canteen_ingredients,
         itemBuilder: (context) {
-          final List<PopupMenuEntry> popupMenuEntries = [];
+          final popupMenuEntries = <PopupMenuEntry>[];
 
           // Add nonAllergens to PopupMenu
           getNonAllergens(context).forEach((key, value) {

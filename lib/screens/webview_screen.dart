@@ -9,7 +9,7 @@ class WebviewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final WebViewScreenArguments arguments = _getArguments(context);
+    final arguments = _getArguments(context);
 
     return Scaffold(
       appBar: AppBar(
