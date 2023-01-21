@@ -151,7 +151,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
         45,
       ).add(Duration(hours: index * 1, minutes: index * 45)),
     );
-    // In order to account for the long time slot at starting time 11:45, 15 minutes need to be added to all subsequent date times
+    // In order to account for the long time slot at starting time 11:45,
+    // 15 minutes need to be added to all subsequent date times
     _lectureStartDates = _lectureStartDates
         .asMap()
         .map(
@@ -505,38 +506,30 @@ class _TimetableScreenState extends State<TimetableScreen> {
         ),
       );
 
-  List<Widget> _getNextButtonsAndMonth() {
-    final List<Widget> widgets = [];
-    widgets.add(
-      InkWell(
-        onTap: _openPreviousPage,
-        child: Icon(
-          Icons.navigate_before,
-          size: 32,
-          color: Colors.white,
-          semanticLabel: _loc.timetable_previous_week,
+  List<Widget> _getNextButtonsAndMonth() => <Widget>[
+        InkWell(
+          onTap: _openPreviousPage,
+          child: Icon(
+            Icons.navigate_before,
+            size: 32,
+            color: Colors.white,
+            semanticLabel: _loc.timetable_previous_week,
+          ),
         ),
-      ),
-    );
-    widgets.add(
-      Text(
-        _currentMonth ?? '',
-        style: const TextStyle(color: Colors.white, fontSize: titleFontSize),
-      ),
-    );
-    widgets.add(
-      InkWell(
-        onTap: _openNextPage,
-        child: Icon(
-          Icons.navigate_next,
-          size: 32,
-          color: Colors.white,
-          semanticLabel: _loc.timetable_next_week,
+        Text(
+          _currentMonth ?? '',
+          style: const TextStyle(color: Colors.white, fontSize: titleFontSize),
         ),
-      ),
-    );
-    return widgets;
-  }
+        InkWell(
+          onTap: _openNextPage,
+          child: Icon(
+            Icons.navigate_next,
+            size: 32,
+            color: Colors.white,
+            semanticLabel: _loc.timetable_next_week,
+          ),
+        )
+      ];
 
   Widget _getTimetable() => Padding(
         padding: const EdgeInsets.only(top: 34),
@@ -745,41 +738,41 @@ class _TimetableScreenState extends State<TimetableScreen> {
     int timeSlot = -1;
     _scrollController = ScrollController();
 
-    widgets.add(
-      ColoredBox(
-        color: Colors.white,
-        child: CustomPaint(
-          foregroundPainter: CurrentTimeIndicatorPainter(
-            controller: _scrollController,
-            timeSlotWidth: _timeSlotWidth,
-            timeSlotHeight: defaultTimeSlotHeight,
-            breakHeight: breakSlotHeight,
-            week: week + 999,
-          ),
-          child: AlignedGridView.count(
-            controller: _scrollController,
-            crossAxisCount: 7,
-            shrinkWrap: true,
-            itemCount: 49,
-            mainAxisSpacing: breakSlotHeight,
-            itemBuilder: (context, index) {
-              // Make 11:45 - 13:30 time slot a big tile
-              final double height = (index > 13 && index < 21)
-                  ? longTimeSlotHeight
-                  : defaultTimeSlotHeight;
+    widgets
+      ..add(
+        ColoredBox(
+          color: Colors.white,
+          child: CustomPaint(
+            foregroundPainter: CurrentTimeIndicatorPainter(
+              controller: _scrollController,
+              timeSlotWidth: _timeSlotWidth,
+              timeSlotHeight: defaultTimeSlotHeight,
+              breakHeight: breakSlotHeight,
+              week: week + 999,
+            ),
+            child: AlignedGridView.count(
+              controller: _scrollController,
+              crossAxisCount: 7,
+              shrinkWrap: true,
+              itemCount: 49,
+              mainAxisSpacing: breakSlotHeight,
+              itemBuilder: (context, index) {
+                // Make 11:45 - 13:30 time slot a big tile
+                final double height = (index > 13 && index < 21)
+                    ? longTimeSlotHeight
+                    : defaultTimeSlotHeight;
 
-              if (index % 7 == 0) {
-                timeSlot++;
-                return _getLectureTime(timeSlot, height);
-              }
-              return _lectureWidgets(timeSlot, index % 7 - 1, week);
-            },
+                if (index % 7 == 0) {
+                  timeSlot++;
+                  return _getLectureTime(timeSlot, height);
+                }
+                return _lectureWidgets(timeSlot, index % 7 - 1, week);
+              },
+            ),
           ),
         ),
-      ),
-    );
-
-    widgets.addAll(_getHolidayOverlays());
+      )
+      ..addAll(_getHolidayOverlays());
 
     return Expanded(
       child: SingleChildScrollView(
@@ -884,7 +877,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
         ),
       );
 
-  // Returns the background color for the timetableOccurrence referring to the given subject
+  // Returns the background color for the timetableOccurrence referring
+  // to the given subject
   Color _getBackgroundColorForSubjectAndOccurrence(
     Subject subject,
     TimetableOccurrence timetableOccurrence,
@@ -1032,8 +1026,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-        .add(DiagnosticsProperty<bool>('calendarSelected', calendarSelected));
-    properties.add(StringProperty('selectedCalendar', selectedCalendar));
+      ..add(DiagnosticsProperty<bool>('calendarSelected', calendarSelected))
+      ..add(StringProperty('selectedCalendar', selectedCalendar));
   }
 }
 

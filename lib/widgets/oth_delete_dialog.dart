@@ -46,9 +46,10 @@ class OthDeleteDialog extends StatelessWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(StringProperty('title', title));
-    properties.add(StringProperty('contentText', contentText));
-    properties.add(ObjectFlagProperty<VoidCallback>.has('onCancel', onCancel));
-    properties.add(ObjectFlagProperty<VoidCallback>.has('onDelete', onDelete));
+    properties
+      ..add(StringProperty('title', title))
+      ..add(StringProperty('contentText', contentText))
+      ..add(ObjectFlagProperty<VoidCallback>.has('onCancel', onCancel))
+      ..add(ObjectFlagProperty<VoidCallback>.has('onDelete', onDelete));
   }
 }

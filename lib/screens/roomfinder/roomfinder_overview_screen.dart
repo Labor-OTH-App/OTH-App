@@ -35,8 +35,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
-  List<Building>
-      _searchedFreeRooms; // go through all freeRoomsItems and their rooms to find filtered rooms
+  // go through all freeRoomsItems and their rooms to find filtered rooms
+  List<Building> _searchedFreeRooms;
   final bool _searching = false; // true, wenn Eingabe vorhanden
 
   List<Equipment> _equipmentFilter;
@@ -48,7 +48,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     _refreshCompleter = Completer<void>();
   }
 
-  // Sorting the Building after your selected Faculty (e.x. first all Faculty 'IM' instead of the Building Letter)
+  // Sorting the Building after your selected Faculty
+  // (e.x. first all Faculty 'IM' instead of the Building Letter)
   void sortSelectedFacultyRoomsFirst(List<Building> buildingList) {
     final config = Provider.of<Config>(context, listen: false);
     final String selectedFaculty = config.getSelectedFaculty();

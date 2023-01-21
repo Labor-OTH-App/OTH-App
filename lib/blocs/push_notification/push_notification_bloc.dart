@@ -34,8 +34,8 @@ class PushNotificationBloc
         await _pushNotificationService.updateTopicSubscription(event.topic);
         await _topicsRepository.setTopic(event.topic);
 
-        final topics = [event.topic];
-        topics.addAll(state.topics.where((t) => t != event.topic));
+        //final topics = [event.topic]
+        //  ..addAll(state.topics.where((t) => t != event.topic));
 
         final newTopics = List.from(state.topics);
         final idx = newTopics.indexOf(event.topic);

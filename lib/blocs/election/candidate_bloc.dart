@@ -48,7 +48,6 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       } else if (event is UpdateFilterType) {
         _type = event.type;
       }
-      // this._candidates = filterCandidatesForType(this._candidates, this._type);
       yield CandidateLoaded(_candidates, _favoriteCandidates, _type);
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading candidates.', error, stacktrace);

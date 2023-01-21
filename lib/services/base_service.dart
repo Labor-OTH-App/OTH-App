@@ -15,24 +15,19 @@ class BaseService {
 
   BaseService._();
 
-  Dio _getDio() {
-    final Dio dio = Dio();
-
-    dio.options = BaseOptions(
+  Dio _getDio() => Dio()
+    ..options = BaseOptions(
       baseUrl: getApiUrl(),
       contentType: ContentType.json.toString(),
       connectTimeout: 220000,
       receiveTimeout: 220000,
-    );
-
-    // Currently uses default settings, 'The main responsibility of
-    // ConnectionManager is to implement a connection reuse strategy for http2.'
-    dio.httpClientAdapter = Http2Adapter(
+    )
+    ..httpClientAdapter = Http2Adapter(
+      // Currently uses default settings, 'The main responsibility of
+      // ConnectionManager is to implement a connection reuse strategy for
+      // http2.'
       ConnectionManager(),
     );
-
-    return dio;
-  }
 
   Future<Response> get(String path, {Map query, int requestCount = 0}) async {
     try {

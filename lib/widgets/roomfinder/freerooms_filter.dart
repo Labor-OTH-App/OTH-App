@@ -23,9 +23,9 @@ class FreeRoomsFilter extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(IterableProperty<String>('roomTypeFilter', roomTypeFilter));
     properties
-        .add(IterableProperty<Equipment>('equipmentFilter', equipmentFilter));
+      ..add(IterableProperty<String>('roomTypeFilter', roomTypeFilter))
+      ..add(IterableProperty<Equipment>('equipmentFilter', equipmentFilter));
   }
 }
 
@@ -126,7 +126,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   child: multiSelectedRoomTypeValues.isNotEmpty
                       ? Text(
                           multiSelectedRoomTypeValues.length > 1
-                              ? '${multiSelectedRoomTypeValues.sublist(0, 2).join(', ')}...'
+                              ? _getTextRoomTypes(multiSelectedRoomTypeValues)
                               : multiSelectedRoomTypeValues[0],
                           textAlign: TextAlign.left,
                           softWrap: false,
@@ -177,7 +177,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   child: multiSelectedEqValues.isNotEmpty
                       ? Text(
                           multiSelectedEqValues.length > 1
-                              ? '${multiSelectedEqValues.sublist(0, 2).map((eq) => eq.name).join(', ')}...'
+                              ? _getTextEquipments(multiSelectedEqValues)
                               : multiSelectedEqValues[0].name,
                           textAlign: TextAlign.left,
                         )
@@ -203,6 +203,17 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           ),
         ),
       );
+
+  String _getTextRoomTypes(List<String> roomTypes) {
+    final textRoomTypes = roomTypes.sublist(0, 2).join(', ');
+    return '$textRoomTypes...';
+  }
+
+  String _getTextEquipments(List<Equipment> equipments) {
+    final textEquipments =
+        equipments.sublist(0, 2).map((eq) => eq.name).join(', ');
+    return '$textEquipments...';
+  }
 
   Future<void> _showMultiSelectEq(
     BuildContext context,
@@ -376,7 +387,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   padding: const EdgeInsets.only(left: 8, top: 14),
                   child: _isStartTimeSelected
                       ? Text(
-                          '${formatTimeOfDay(selectedStartTime)} ${_loc.freerooms_filter_o_clock}',
+                          '${formatTimeOfDay(selectedStartTime)} '
+                          '${_loc.freerooms_filter_o_clock}',
                           textAlign: TextAlign.left,
                         )
                       : Text(
@@ -403,7 +415,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
                   padding: const EdgeInsets.only(left: 8, top: 14),
                   child: _isEndTimeSelected
                       ? Text(
-                          '${formatTimeOfDay(selectedEndTime)} ${_loc.freerooms_filter_o_clock}',
+                          '${formatTimeOfDay(selectedEndTime)} '
+                          '${_loc.freerooms_filter_o_clock}',
                           textAlign: TextAlign.left,
                         )
                       : Text(
@@ -613,41 +626,39 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate));
-    properties.add(
-      DiagnosticsProperty<TimeOfDay>('selectedStartTime', selectedStartTime),
-    );
-    properties.add(
-      DiagnosticsProperty<TimeOfDay>('selectedEndTime', selectedEndTime),
-    );
     properties
-        .add(StringProperty('dropDownRoomTypeValue', dropDownRoomTypeValue));
-    properties
-        .add(StringProperty('dropDownEquipmentValue', dropDownEquipmentValue));
-    properties.add(
-      IterableProperty<MultiSelectDialogItem<int>>('multiItem', multiItem),
-    );
-    properties
-        .add(IterableProperty<int>('multiSelectedEqKey', multiSelectedEqKey));
-    properties.add(
-      IterableProperty<Equipment>(
-        'multiSelectedEqValues',
-        multiSelectedEqValues,
-      ),
-    );
-    properties.add(
-      IterableProperty<int>(
-        'multiSelectedRoomTypeKey',
-        multiSelectedRoomTypeKey,
-      ),
-    );
-    properties.add(
-      IterableProperty<String>(
-        'multiSelectedRoomTypeValues',
-        multiSelectedRoomTypeValues,
-      ),
-    );
-    properties.add(DiagnosticsProperty<MediaQueryData>('queryData', queryData));
-    properties.add(StringProperty('buildingLetter', buildingLetter));
+      ..add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate))
+      ..add(
+        DiagnosticsProperty<TimeOfDay>('selectedStartTime', selectedStartTime),
+      )
+      ..add(
+        DiagnosticsProperty<TimeOfDay>('selectedEndTime', selectedEndTime),
+      )
+      ..add(StringProperty('dropDownRoomTypeValue', dropDownRoomTypeValue))
+      ..add(StringProperty('dropDownEquipmentValue', dropDownEquipmentValue))
+      ..add(
+        IterableProperty<MultiSelectDialogItem<int>>('multiItem', multiItem),
+      )
+      ..add(IterableProperty<int>('multiSelectedEqKey', multiSelectedEqKey))
+      ..add(
+        IterableProperty<Equipment>(
+          'multiSelectedEqValues',
+          multiSelectedEqValues,
+        ),
+      )
+      ..add(
+        IterableProperty<int>(
+          'multiSelectedRoomTypeKey',
+          multiSelectedRoomTypeKey,
+        ),
+      )
+      ..add(
+        IterableProperty<String>(
+          'multiSelectedRoomTypeValues',
+          multiSelectedRoomTypeValues,
+        ),
+      )
+      ..add(DiagnosticsProperty<MediaQueryData>('queryData', queryData))
+      ..add(StringProperty('buildingLetter', buildingLetter));
   }
 }

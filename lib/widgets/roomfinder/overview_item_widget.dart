@@ -45,8 +45,8 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           const Spacer(),
                           Text(
-                            //todo
-                            '${buildings.rooms.length} ${loc.overview_item_free_rooms}',
+                            '${buildings.rooms.length} '
+                            '${loc.overview_item_free_rooms}',
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,

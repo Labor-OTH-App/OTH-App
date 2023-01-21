@@ -8,7 +8,7 @@ import 'package:oth_app/models/timetable/occurrence.dart';
 
 enum Day { monday, tuesday, wednesday, thursday, friday, saturday, sunday }
 
-/// Returns localized month name by index (0-11)
+/// Returns localized month name by index (1-12)
 String getLocalizedMonthName(BuildContext context, int index) {
   final AppLocalizations loc = AppLocalizations.of(context);
 
@@ -132,14 +132,13 @@ String getLocalizedRepetitionIntervalsByRepetition(
 }
 
 String getFormattedDateString(BuildContext context, Event event) {
-  final AppLocalizations loc = AppLocalizations.of(context);
+  final eventStartDate = DateFormat.yMMMEd('de_DE').format(event.startTime);
+  final eventEndDate = DateFormat.yMMMEd('de_DE').format(event.endTime);
+  final eventDate = (event.endTime.difference(event.startTime).inDays <= 1)
+      ? eventStartDate
+      : '$eventStartDate - $eventEndDate';
 
-  if (event.endTime.difference(event.startTime).inDays <= 1) {
-    return '${DateFormat.yMMMEd('de_DE').format(event.startTime)}\n${event.isAllDay ? loc.all_day : '${DateFormat.jm("de_DE").format(event.startTime)} - ${DateFormat.jm("de_DE").format(event.endTime)} Uhr'}';
-  } else {
-    return '${DateFormat.yMMMEd('de_DE').format(event.startTime)} - ${DateFormat.yMMMEd("de_DE").format(event.endTime)}\n${event.isAllDay ? loc.all_day : '${DateFormat.jm("de_DE").format(event.startTime)} '
-        '- ${DateFormat.jm("de_DE").format(event.endTime)} Uhr'}';
-  }
+  return '$eventDate\n${getFormattedHourString(context, event)}';
 }
 
 String getFormattedHourString(BuildContext context, Event event) {
@@ -147,7 +146,8 @@ String getFormattedHourString(BuildContext context, Event event) {
 
   return event.isAllDay
       ? loc.all_day
-      : '${DateFormat.jm("de_DE").format(event.startTime)} - ${DateFormat.jm("de_DE").format(event.endTime)} ${loc.o_clock}';
+      : '${DateFormat.jm('de_DE').format(event.startTime)} - '
+          '${DateFormat.jm('de_DE').format(event.endTime)} ${loc.o_clock}';
 }
 
 String getFormattedDateSpan(
@@ -157,5 +157,7 @@ String getFormattedDateSpan(
 ) {
   final AppLocalizations loc = AppLocalizations.of(context);
 
-  return '${DateFormat.yMMMEd('de_DE').format(startTime)}, ${DateFormat.jm("de_DE").format(startTime)} - ${DateFormat.jm("de_DE").format(endTime)} ${loc.o_clock}';
+  return '${DateFormat.yMMMEd('de_DE').format(startTime)}, '
+      '${DateFormat.jm('de_DE').format(startTime)} - '
+      '${DateFormat.jm('de_DE').format(endTime)} ${loc.o_clock}';
 }

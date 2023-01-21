@@ -27,10 +27,11 @@ class SubjectForm extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<Subject>('subject', subject));
-    properties.add(
-      ObjectFlagProperty<Function(String p1)>.has('onChanged', onChanged),
-    );
+    properties
+      ..add(DiagnosticsProperty<Subject>('subject', subject))
+      ..add(
+        ObjectFlagProperty<Function(String p1)>.has('onChanged', onChanged),
+      );
   }
 }
 
@@ -218,9 +219,9 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   void _saveGeneralNote(String note) {
-    _subject.generalNote = note;
-
-    _subject.color = _selectedColor;
+    _subject
+      ..generalNote = note
+      ..color = _selectedColor;
   }
 
   @override

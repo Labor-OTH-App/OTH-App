@@ -66,13 +66,16 @@ class _RearrangeableFeaturePageviewState
 
   static const featuresPerRow = 2;
 
-  // The threshold percentage value at which a right screen switch will be initialized if a feature button is dragged to the edge of the screen
+  // The threshold percentage value at which a right screen switch will be
+  // initialized if a feature button is dragged to the edge of the screen
   static const rightScreenSwitchRationThreshold = 0.05;
 
-  // The threshold percentage value at which a left screen switch will be initialized if a feature button is dragged to the edge of the screen
+  // The threshold percentage value at which a left screen switch will be
+  // initialized if a feature button is dragged to the edge of the screen
   static const leftScreenSwitchRatioThreshold = 0.05;
 
-  // false; direct swap without animation; true: swap of every element in between with animation
+  // false; direct swap without animation; true: swap of every element
+  // in between with animation
   static const swapAnimation = false;
 
   final HashMap<Feature, AnimationController> _shakeAnimationControllersMap =
@@ -163,7 +166,8 @@ class _RearrangeableFeaturePageviewState
   }
 
   // may swap the positions of the given features and persist the change
-  // swapping works like homescreen of ios or android; every affected items postion increases or decreases
+  // swapping works like homescreen of ios or android; every affected items
+  // postion increases or decreases
   // if no animation is wanted, the widgets are swapped instantaniously
   // todo?: use https://pub.dev/packages/reorderables to make animation look more smooth (currently no support for 2 pages)
   Future<void> _reorderFeatureList(
@@ -172,7 +176,8 @@ class _RearrangeableFeaturePageviewState
     bool swapAnimation,
   ) async {
     setState(() {
-      // make dragged feature invisible so it is not seen on previous position before animations are run
+      // make dragged feature invisible so it is not seen on previous position
+      // before animations are run
       _opacityMap[draggedFeature] = 0.0;
       // set to true to not update feature list again
       _isUpdatingBeforeAnimation = true;
@@ -295,8 +300,9 @@ class _RearrangeableFeaturePageviewState
         ),
       );
 
-  // This function is needed for switching the screen once a feature button has been dragged to the edge
-  // of the screen and a new page in that direction exists.
+  // This function is needed for switching the screen once a feature button
+  // has been dragged to the edge of the screen and a new page in that direction
+  // exists.
   void _onDragUpdate(DragUpdateDetails details) {
     final double maxScreenWidth = MediaQuery.of(context).size.width;
     final double xPos = details.globalPosition.dx;
@@ -307,7 +313,8 @@ class _RearrangeableFeaturePageviewState
     } else {
       maxScreenWidthOffsetRatio = 0.0;
     }
-    // Check if a switch to the next page is necessary or else if a switch to the previous page is necessary
+    // Check if a switch to the next page is necessary or else if a switch
+    // to the previous page is necessary
     if (controller.page < _getTotalPageAmount() - 1 &&
         maxScreenWidthOffsetRatio >= 1.0 - rightScreenSwitchRationThreshold) {
       unawaited(
@@ -362,7 +369,8 @@ class _RearrangeableFeaturePageviewState
               _buildNotificationBadge(text)
             ],
           ),
-          // Aligns the buttons with each other because the text had different lengths
+          // Aligns the buttons with each other because the text had different
+          // lengths
           Container(
             constraints: BoxConstraints(
               minWidth: (MediaQuery.of(context).size.width / 2) -
@@ -582,10 +590,8 @@ class _RearrangeableFeaturePageviewState
   }
 
   // Builds and returns a map containing a navigation button for each feature
-  HashMap<Feature, Widget> _buildNavButtons() {
-    final HashMap<Feature, Widget> featureButtonMap =
-        HashMap<Feature, Widget>();
-    featureButtonMap.putIfAbsent(
+  HashMap<Feature, Widget> _buildNavButtons() => HashMap<Feature, Widget>()
+    ..putIfAbsent(
       Feature.news_feed,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/news.png',
@@ -593,8 +599,8 @@ class _RearrangeableFeaturePageviewState
         () async => Navigator.pushNamed(context, RssFeedScreen.routeName),
         Feature.news_feed,
       ),
-    );
-    featureButtonMap.putIfAbsent(
+    )
+    ..putIfAbsent(
       Feature.timetable,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/graduate_cap.png',
@@ -602,8 +608,8 @@ class _RearrangeableFeaturePageviewState
         () async => Navigator.pushNamed(context, TimetableScreen.routeName),
         Feature.timetable,
       ),
-    );
-    featureButtonMap.putIfAbsent(
+    )
+    ..putIfAbsent(
       Feature.calendar,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/calendar.png',
@@ -614,8 +620,8 @@ class _RearrangeableFeaturePageviewState
         ),
         Feature.calendar,
       ),
-    );
-    featureButtonMap.putIfAbsent(
+    )
+    ..putIfAbsent(
       Feature.roomfinder,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/office_desk.png',
@@ -626,8 +632,8 @@ class _RearrangeableFeaturePageviewState
         ),
         Feature.roomfinder,
       ),
-    );
-    featureButtonMap.putIfAbsent(
+    )
+    ..putIfAbsent(
       Feature.canteen,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/mensa.png',
@@ -636,8 +642,8 @@ class _RearrangeableFeaturePageviewState
             Navigator.pushNamed(context, CanteenOverviewScreen.routeName),
         Feature.canteen,
       ),
-    );
-    featureButtonMap.putIfAbsent(
+    )
+    ..putIfAbsent(
       Feature.job_market,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/work_briefcase.png',
@@ -645,8 +651,8 @@ class _RearrangeableFeaturePageviewState
         () async => Navigator.pushNamed(context, JobMarketScreen.routeName),
         Feature.job_market,
       ),
-    );
-    featureButtonMap.putIfAbsent(
+    )
+    ..putIfAbsent(
       Feature.busplans,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/bus.png',
@@ -657,8 +663,8 @@ class _RearrangeableFeaturePageviewState
         ),
         Feature.busplans,
       ),
-    );
-    featureButtonMap.putIfAbsent(
+    )
+    ..putIfAbsent(
       Feature.useful_links,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/link.png',
@@ -666,8 +672,8 @@ class _RearrangeableFeaturePageviewState
         () async => Navigator.pushNamed(context, UsefulLinksScreen.routeName),
         Feature.useful_links,
       ),
-    );
-    featureButtonMap.putIfAbsent(
+    )
+    ..putIfAbsent(
       Feature.ur_walking,
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/walking.png',
@@ -683,8 +689,6 @@ class _RearrangeableFeaturePageviewState
         Feature.ur_walking,
       ),
     );
-    return featureButtonMap;
-  }
 
   @override
   void initState() {
@@ -742,9 +746,9 @@ class _RearrangeableFeaturePageviewState
   List<Widget> _buildFeatureRows() {
     final List<Widget> rows = [];
     for (var i = 0; i < navButtonList.length; i = i + featuresPerRow) {
-      final List<Widget> features = [];
-      features.add(navButtonList.elementAt(i));
-      // Fill up the rest of the row until it is either full or no features are remaining
+      final List<Widget> features = [navButtonList.elementAt(i)];
+      // Fill up the rest of the row until it is either full
+      // or no features are remaining
       for (var j = 0; j < featuresPerRow - 1; j++) {
         // Check if there is a remaining element for this row
         if (i + 1 + j <= (navButtonList.length - 1)) {
@@ -769,12 +773,13 @@ class _RearrangeableFeaturePageviewState
         (remaingFeatureAmount / featuresPerRow).ceil();
     // Do all remaining rows fit on the current page?
     if (rowsNeededForRemainingFeatures <= featureRowsPerPage) {
-      // If so, the index of the last row of the page is the index for the last feature of the page divided by the features per row
+      // If so, the index of the last row of the page is the index for the last
+      // feature of the page divided by the features per row
       final int indexOfLastFeatureOfPage = navButtonList.length - 1;
       return (indexOfLastFeatureOfPage / featuresPerRow).floor();
     } else {
-      // Otherwise, the index of the last row of the page depends on the current page number
-      // and amount of rows per page
+      // Otherwise, the index of the last row of the page depends on the current
+      // page number and amount of rows per page
       return ((currentIndex + 1) * featureRowsPerPage) - 1;
     }
   }
@@ -879,15 +884,15 @@ class _RearrangeableFeaturePageviewState
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(IterableProperty<Feature>('featureOrder', featureOrder));
-    properties.add(
-      DiagnosticsProperty<HashMap<Feature, Widget>>(
-        'featureButtonMap',
-        featureButtonMap,
-      ),
-    );
     properties
-        .add(DiagnosticsProperty<PageController>('controller', controller));
+      ..add(IterableProperty<Feature>('featureOrder', featureOrder))
+      ..add(
+        DiagnosticsProperty<HashMap<Feature, Widget>>(
+          'featureButtonMap',
+          featureButtonMap,
+        ),
+      )
+      ..add(DiagnosticsProperty<PageController>('controller', controller));
   }
 }
 

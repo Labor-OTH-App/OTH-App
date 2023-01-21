@@ -98,7 +98,8 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    '${candidate.firstName} ${candidate.lastName}',
+                                    '${candidate.firstName} '
+                                    '${candidate.lastName}',
                                     style: const TextStyle(
                                       fontSize: 16,
                                       color: Colors.black,
@@ -112,7 +113,8 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                     ),
                                   ),
                                   Text(
-                                    '${_loc.election_candidate_semester} ${candidate.term.toString()}',
+                                    '${_loc.election_candidate_semester} '
+                                    '${candidate.term.toString()}',
                                     style: const TextStyle(
                                       fontSize: 15,
                                       color: Colors.black54,
@@ -206,9 +208,10 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(
-      DiagnosticsProperty<ElectionRepository>('electionRepo', electionRepo),
-    );
-    properties.add(DiagnosticsProperty<Candidate>('candidate', candidate));
+    properties
+      ..add(
+        DiagnosticsProperty<ElectionRepository>('electionRepo', electionRepo),
+      )
+      ..add(DiagnosticsProperty<Candidate>('candidate', candidate));
   }
 }

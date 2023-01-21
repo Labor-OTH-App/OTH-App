@@ -24,7 +24,8 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   List<DateTime> selectableDates = getDatesForCurrentAndNextWeek();
   DateTime selectedDate = getSelectedDate();
 
-  // Made the CanteenSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
+  // Made the CanteenSelection Widget a property in order to avoid its getting
+  // rebuild on date updates, which caused an unwanted "blinking"
   final Widget canteenSelection = Container(
     margin: const EdgeInsets.only(top: 10, right: 10, left: 10),
     child: const CanteenSelection(),
@@ -152,7 +153,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-        .add(IterableProperty<DateTime>('selectableDates', selectableDates));
-    properties.add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate));
+      ..add(IterableProperty<DateTime>('selectableDates', selectableDates))
+      ..add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate));
   }
 }

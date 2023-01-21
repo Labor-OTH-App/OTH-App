@@ -100,7 +100,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       double offsetValue;
       // check if there are stored offsets for the current month
       if (_scrollingOffsets != null && _scrollingOffsets.isNotEmpty) {
-        // check if there is an offset stored later then the currently selected day
+        // check if there is an offset stored later then the currently selected
+        // day
         if (_selectedDate.day <= _scrollingOffsets.keys.last) {
           for (int i = _selectedDate.day;
               i <= _scrollingOffsets.keys.last;
@@ -214,8 +215,9 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           _scrollingOffsets.addAll({i + 1: offset});
           _eventsMappedToDays.addAll({i: eventsOfDay});
         } else {
-          _scrollingOffsets.remove(offset);
-          _scrollingOffsets.addAll({i + 1: offset});
+          _scrollingOffsets
+            ..remove(offset)
+            ..addAll({i + 1: offset});
         }
       }
     }
@@ -328,8 +330,8 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           child: Align(
             child: Text(
               day.toString(),
-              semanticsLabel:
-                  '${_loc.calendar_overview_details_of} $day.${_selectedDate.month}.${_selectedDate.year}',
+              semanticsLabel: '${_loc.calendar_overview_details_of} '
+                  '$day.${_selectedDate.month}.${_selectedDate.year}',
               style: const TextStyle(fontSize: 18),
             ),
           ),
@@ -496,13 +498,13 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(
-      IterableProperty<PendingNotificationRequest>(
-        'activeNotifications',
-        activeNotifications,
-      ),
-    );
     properties
-        .add(IterableProperty<String>('notificationTitle', notificationTitle));
+      ..add(
+        IterableProperty<PendingNotificationRequest>(
+          'activeNotifications',
+          activeNotifications,
+        ),
+      )
+      ..add(IterableProperty<String>('notificationTitle', notificationTitle));
   }
 }

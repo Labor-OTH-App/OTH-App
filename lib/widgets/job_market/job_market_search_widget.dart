@@ -33,11 +33,11 @@ class JobMarketSearchWidget extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(
-      DiagnosticsProperty<JobFilterOptions>('filterOptions', filterOptions),
-    );
     properties
-        .add(DiagnosticsProperty<JobFilter>('selectedFilter', selectedFilter));
+      ..add(
+        DiagnosticsProperty<JobFilterOptions>('filterOptions', filterOptions),
+      )
+      ..add(DiagnosticsProperty<JobFilter>('selectedFilter', selectedFilter));
   }
 }
 
@@ -133,7 +133,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
             elevation: 4,
             color: const Color.fromRGBO(196, 196, 196, 1),
             child: Padding(
-              // large padding so it looks like it is placed underneath the title without cutting anything
+              // large padding so it looks like it is placed underneath the
+              // title without cutting anything
               padding: const EdgeInsets.only(top: 58),
               child: Column(
                 children: <Widget>[
@@ -557,7 +558,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   child: selectedFilter.industries.isNotEmpty
                       ? Text(
                           selectedFilter.industries.length > 1
-                              ? '${selectedFilter.industries.sublist(0, 2).map((industry) => industry.identifier).join(', ')}...'
+                              ? _getTextIndustries(selectedFilter.industries)
                               : selectedFilter.industries[0].identifier,
                           textAlign: TextAlign.left,
                           style: const TextStyle(
@@ -622,7 +623,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
                   child: selectedFilter.jobTypes.isNotEmpty
                       ? Text(
                           selectedFilter.jobTypes.length > 1
-                              ? '${selectedFilter.jobTypes.sublist(0, 2).map((jobType) => jobType.identifier).join(', ')}...'
+                              ? _getTextJobTypes(selectedFilter.jobTypes)
                               : selectedFilter.jobTypes[0].identifier,
                           textAlign: TextAlign.left,
                           style: const TextStyle(
@@ -672,6 +673,20 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         ),
       );
 
+  String _getTextIndustries(List<JobIndustry> industries) {
+    final textIndustries = industries
+        .sublist(0, 2)
+        .map((industry) => industry.identifier)
+        .join(', ');
+    return '$textIndustries...';
+  }
+
+  String _getTextJobTypes(List<JobType> jobTypes) {
+    final textJobTypes =
+        jobTypes.sublist(0, 2).map((jobType) => jobType.identifier).join(', ');
+    return '$textJobTypes...';
+  }
+
   void _resetFilter() {
     setState(() {
       selectedFilter = JobFilter(
@@ -696,10 +711,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   ) {
     // set JobTitle
     _jobTitleController.text = savedFilter.jobTitle;
-    selectedFilter.jobTitle = savedFilter.jobTitle;
-
-    // set Country
-    selectedFilter.country = savedFilter.country;
+    selectedFilter
+      ..jobTitle = savedFilter.jobTitle
+      // set Country
+      ..country = savedFilter.country;
 
     // set JobType
     if (savedFilter.jobTypes != null) {
@@ -1011,31 +1026,30 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(
-      IterableProperty<MultiSelectDialogItem<int>>('multiItem', multiItem),
-    );
-    properties.add(
-      IterableProperty<int>(
-        'multiSelectedJobIndustryKey',
-        multiSelectedJobIndustryKey,
-      ),
-    );
-    properties.add(
-      IterableProperty<JobIndustry>(
-        'multiSelectedJobIndustriesValues',
-        multiSelectedJobIndustriesValues,
-      ),
-    );
     properties
-        .add(IterableProperty<String>('filteredCountries', filteredCountries));
-    properties.add(
-      DiagnosticsProperty<JobFilterOptions>(
-        'jobFilterOptions',
-        jobFilterOptions,
-      ),
-    );
-    properties
-        .add(DiagnosticsProperty<JobFilter>('selectedFilter', selectedFilter));
-    properties.add(DiagnosticsProperty<JobFilter>('savedFilter', savedFilter));
+      ..add(
+        IterableProperty<MultiSelectDialogItem<int>>('multiItem', multiItem),
+      )
+      ..add(
+        IterableProperty<int>(
+          'multiSelectedJobIndustryKey',
+          multiSelectedJobIndustryKey,
+        ),
+      )
+      ..add(
+        IterableProperty<JobIndustry>(
+          'multiSelectedJobIndustriesValues',
+          multiSelectedJobIndustriesValues,
+        ),
+      )
+      ..add(IterableProperty<String>('filteredCountries', filteredCountries))
+      ..add(
+        DiagnosticsProperty<JobFilterOptions>(
+          'jobFilterOptions',
+          jobFilterOptions,
+        ),
+      )
+      ..add(DiagnosticsProperty<JobFilter>('selectedFilter', selectedFilter))
+      ..add(DiagnosticsProperty<JobFilter>('savedFilter', savedFilter));
   }
 }

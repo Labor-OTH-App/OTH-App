@@ -91,7 +91,9 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
         child: SingleChildScrollView(
           child: SizedBox(
-            // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
+            // Display height - height of the appbar - height of the status bar
+            // of the mobile phone. This is done to only allow scrolling
+            // when the keyboard is open
             height: MediaQuery.of(context).size.height -
                 AppBar().preferredSize.height -
                 MediaQuery.of(context).padding.top,
@@ -225,11 +227,13 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
       _selectedFilter = state.selectedFilter;
       return _buildSearchWidget(state.jobFilterOptions, state.selectedFilter);
     } else if (state is MetaDataLoadingError) {
-      return const SizedBox
-          .shrink(); // return empty text instead of error content because otherwise the error msg will be displayed twice
+      // return empty text instead of error content because otherwise
+      // the error msg will be displayed twice
+      return const SizedBox.shrink();
     }
-    return const SizedBox
-        .shrink(); // return empty text instead of error content because otherwise the error msg will be displayed twice
+    // return empty text instead of error content because otherwise
+    // the error msg will be displayed twice
+    return const SizedBox.shrink();
   }
 
   Widget _buildSearchWidget(

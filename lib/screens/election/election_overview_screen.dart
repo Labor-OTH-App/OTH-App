@@ -46,7 +46,9 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         color: Theme.of(context).primaryColor,
         onRefresh: _refresh,
         child: SizedBox(
-          // Display height - height of the appbar - height of the status bar of the mobile phone. This is done to only allow scrolling when the keyboard is open
+          // Display height - height of the appbar - height of the status bar of
+          // the mobile phone. This is done to only allow scrolling
+          // when the keyboard is open
           height: MediaQuery.of(context).size.height -
               AppBar().preferredSize.height -
               MediaQuery.of(context).padding.top,
@@ -74,9 +76,10 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         centerTitle: true,
       );
 
-  /// Builds a header widget which is used as both the candidates forwarding button / box
-  /// as well as the header for the election information overview. As such, in case of the
-  /// candidates header, a function forwarding to the detailed candidates page may be provided
+  /// Builds a header widget which is used as both the candidates forwarding
+  /// button / box as well as the header for the election information overview.
+  /// As such, in case of the candidates header, a function forwarding to the
+  /// detailed candidates page may be provided
   Widget _buildHeaderBox(
     String text,
     double height,
@@ -171,7 +174,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         ),
       );
 
-  /// Builds and returns the body widget that depends on the provided info coming from the API
+  /// Builds and returns the body widget that depends on the provided info
+  /// coming from the API
   Widget _getLoadedContent(ElectionInfo info) => Padding(
         padding: const EdgeInsets.only(top: 126, left: 12, right: 12),
         child: DecoratedBox(
@@ -193,13 +197,17 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               padding: const EdgeInsets.only(top: 15),
               child: Column(
                 children: <Widget>[
-                  // Create text components displaying general election information
+                  // Create text components displaying general election
+                  // information
                   _buildText(
-                    '${_loc.election_period}: ${_dateToString(info.electionStart)} ${_loc.election_until} ${_dateToString(info.electionEnd)}',
+                    '${_loc.election_period}: '
+                    '${_dateToString(info.electionStart)} '
+                    '${_loc.election_until} ${_dateToString(info.electionEnd)}',
                   ),
                   _buildText(info.howToVoteShort ?? ''),
-                  // Build divider which separates the area displaying the short general explanation for the election
-                  // from the information about the amount of votes
+                  // Build divider which separates the area displaying the short
+                  // general explanation for the election from the information
+                  // about the amount of votes
                   _buildDivider(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -214,7 +222,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                   // Next the information about the votes is displayed
                   _buildVotingInfoComponent(),
                   _buildDivider(),
-                  // Finally, the buttons forwarding to the detailed election pages are added
+                  // Finally, the buttons forwarding to the detailed election
+                  // pages are added
                   _buildForwardingButton(
                     _loc.election_how_can_you_choose,
                     () async => Navigator.pushNamed(
@@ -283,16 +292,15 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
   }
 
   /// Returns a map containing the voting information
-  /// (keys: university institutions to elect, values: respective amount of votes)
-  /// Note: this information may be better suited for the API instead of being provided in a static way
-  /// as the amount of votes for certain university institutions may vary from time to time
-  Map<String, int> _getVotingInformationMap() {
-    final Map<String, int> votingInfoMap = {};
-    votingInfoMap.putIfAbsent('Senat', () => 2);
-    votingInfoMap.putIfAbsent('Fakultätsrat', () => 4);
-    votingInfoMap.putIfAbsent('Konvent', () => 16);
-    return votingInfoMap;
-  }
+  ///  (keys: university institutions to elect,
+  ///   values: respective amount of votes)
+  /// Note: this information may be better suited for the API instead of being
+  ///  provided in a static way  as the amount of votes for certain university
+  ///  institutions may vary from time to time
+  Map<String, int> _getVotingInformationMap() => <String, int>{}
+    ..putIfAbsent('Senat', () => 2)
+    ..putIfAbsent('Fakultätsrat', () => 4)
+    ..putIfAbsent('Konvent', () => 16);
 
   /// Builds the widget displaying the voting information
   Widget _buildVotingInfoComponent() {
@@ -342,7 +350,8 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             ],
           ),
         ),
-        // Add another (empty) expanded text component which fills up the right side of the widget
+        // Add another (empty) expanded text component which fills up the right
+        // side of the widget
         const Expanded(child: Text(''))
       ],
     );
@@ -359,15 +368,16 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
         ),
       );
 
-  /// Returns a padding with a default bottom padding containing the provided text.
-  /// In addition, a custom padding may be provided
+  /// Returns a padding with a default bottom padding containing the provided
+  /// text. In addition, a custom padding may be provided
   Widget _buildText(String text, [EdgeInsetsGeometry padding]) => Padding(
         // Text used in Allgemeine Informationen
         padding: padding ?? const EdgeInsets.only(bottom: 5),
         child: Text(text, style: const TextStyle(fontSize: 15)),
       );
 
-  /// Function for building the buttons forwarding to the detailed election information pages.
+  /// Function for building the buttons forwarding to the detailed election
+  /// information pages.
   /// The forwarding logic is provided via the onPressed argument
   Widget _buildForwardingButton(String buttonText, Function onPressed) => Row(
         children: <Widget>[

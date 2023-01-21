@@ -26,8 +26,8 @@ class JobMarketLoaded extends JobMarketState {
   );
 
   @override
-  String toString() =>
-      'JobMarketLoaded { Data: ${jobItems.toString()} ${favoriteJobItems.toString()}} ';
+  String toString() => 'JobMarketLoaded { Data: ${jobItems.toString()} '
+      '${favoriteJobItems.toString()}} ';
 }
 
 class JobMarketLoading extends JobMarketState {

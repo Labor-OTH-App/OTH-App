@@ -18,7 +18,8 @@ class BusConnectionService {
     try {
       final busStartLocationId = busStartLocation.id;
 
-      // Dont work with _baseService, because here is coming an HTML Website back
+      // Dont work with _baseService,
+      // because here is coming an HTML Website back
       final response = await http.Client()
           .get(Uri.parse('${APIConfig.busConnectionApi}$busStartLocationId'));
 
@@ -188,11 +189,14 @@ class BusConnectionService {
     }
 
     try {
-      final String url =
-          'line=${busLineData.line}&stop=${busLineData.stop}&tripCode='
-          '${busLineData.tripCode}&date=${busLineData.date}&time=${busLineData.time}&tStOTType=no&useRealtime=1';
+      final String url = 'line=${busLineData.line}'
+          '&stop=${busLineData.stop}'
+          '&tripCode=${busLineData.tripCode}'
+          '&date=${busLineData.date}'
+          '&time=${busLineData.time}&tStOTType=no&useRealtime=1';
 
-      // Dont work with _baseService, because here is coming an HTML Website back
+      // Dont work with _baseService,
+      // because here is coming an HTML Website back
       final response = await http.Client()
           .get(Uri.parse(APIConfig.busConnectionLineApi + url));
 

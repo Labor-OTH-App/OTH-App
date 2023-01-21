@@ -31,7 +31,8 @@ class _BusConnectionOverviewScreenState
   Completer<void> _refreshCompleter;
   DateFormat dateFormat = DateFormat('HH:mm');
 
-  // Made the BusStartSelection Widget a property in order to avoid its getting rebuild on date updates, which caused an unwanted "blinking"
+  // Made the BusStartSelection Widget a property in order to avoid its getting
+  // rebuild on date updates, which caused an unwanted "blinking"
   final Widget busStartLocationSelection = Container(
     margin: const EdgeInsets.only(top: 10, right: 10, left: 10),
     child: const BusStartLocationSelection(),
@@ -139,11 +140,8 @@ class _BusConnectionOverviewScreenState
         ),
       );
 
-  List<Widget> _buildBusLineListWidgets(List<BusLine> busLineItems) {
-    final widgetList = <Widget>[];
-    widgetList.addAll(_buildBusLineGroup(busLineItems));
-    return widgetList;
-  }
+  List<Widget> _buildBusLineListWidgets(List<BusLine> busLineItems) =>
+      <Widget>[..._buildBusLineGroup(busLineItems)];
 
   Widget setupAlertDialogContainer(
     BuildContext context,
@@ -206,7 +204,8 @@ class _BusConnectionOverviewScreenState
         context: context,
         builder: (context) => AlertDialog(
           title: Text(
-            '${_loc.bus_connection_dialog_travel_information} - ${busLine.line} (${dateFormat.format(busLine.departure)})',
+            '${_loc.bus_connection_dialog_travel_information} - '
+            '${busLine.line} (${dateFormat.format(busLine.departure)})',
             style: TextStyle(
               color: Theme.of(context).primaryColor,
               fontSize: 20,
@@ -234,7 +233,8 @@ class _BusConnectionOverviewScreenState
         context: context,
         builder: (context) => AlertDialog(
           title: Text(
-            '${_loc.bus_connection_dialog_travel_information} - ${busLine.line} (${dateFormat.format(busLine.departure)})',
+            '${_loc.bus_connection_dialog_travel_information} - '
+            '${busLine.line} (${dateFormat.format(busLine.departure)})',
             style: TextStyle(
               color: Theme.of(context).primaryColor,
               fontSize: 20,
@@ -260,99 +260,92 @@ class _BusConnectionOverviewScreenState
     }
   }
 
-  List<Widget> _buildBusLineGroup(List<BusLine> busLineList) {
-    final widgetList = <Widget>[];
-    widgetList.add(
-      Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
-            child: Container(
-              height: 0,
-              color: Colors.white,
+  List<Widget> _buildBusLineGroup(List<BusLine> busLineList) => <Widget>[
+        Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
+              child: Container(
+                height: 0,
+                color: Colors.white,
+              ),
             ),
-          ),
-          Card(
-            elevation: 4,
-            child: Row(),
-          ),
-        ],
-      ),
-    );
-
-    widgetList.addAll(
-      busLineList.map(
-        (busLine) => Card(
-          margin: const EdgeInsets.only(left: 4, right: 4, bottom: 1),
-          elevation: 2,
-          child: DecoratedBox(
-            decoration: const BoxDecoration(color: Colors.white),
-            child: ListTile(
-              dense: true,
-              trailing: IconButton(
-                icon: const Icon(Icons.info_outline),
-                onPressed: () async => _buildPopupDialog(context, busLine),
-                alignment: Alignment.centerRight,
-                padding: EdgeInsets.zero,
-              ),
-              title: Text(
-                '${dateFormat.format(busLine.departure)}     ${busLine.line}',
-                style: TextStyle(
-                  color: Theme.of(context).primaryColor,
-                  fontSize: 16,
-                  fontWeight: FontWeight.normal,
+            Card(
+              elevation: 4,
+              child: Row(),
+            ),
+          ],
+        ),
+        ...busLineList.map(
+          (busLine) => Card(
+            margin: const EdgeInsets.only(left: 4, right: 4, bottom: 1),
+            elevation: 2,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(color: Colors.white),
+              child: ListTile(
+                dense: true,
+                trailing: IconButton(
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () async => _buildPopupDialog(context, busLine),
+                  alignment: Alignment.centerRight,
+                  padding: EdgeInsets.zero,
                 ),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 5),
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.zero,
-                      child: Text(
-                        ((busLine.delay > 0) ? ' +' : '') +
-                            ((busLine.delay < 0) ? ' -' : '') +
-                            ((busLine.delay != 0)
-                                ? busLine.delay.toString()
-                                : '     '),
-                        style: TextStyle(
-                          fontSize: 13,
-                          color:
-                              (busLine.delay > 0) ? Colors.red : Colors.green,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Flexible(
-                      child: Container(
-                        padding: const EdgeInsets.only(left: 46),
-                        child: const Icon(
-                          Icons.arrow_right_alt,
-                          color: Colors.black38,
-                        ),
-                      ),
-                    ),
-                    Flexible(
-                      child: Container(
+                title: Text(
+                  '${dateFormat.format(busLine.departure)}     ${busLine.line}',
+                  style: TextStyle(
+                    color: Theme.of(context).primaryColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 5),
+                  child: Row(
+                    children: [
+                      Padding(
                         padding: EdgeInsets.zero,
                         child: Text(
-                          ' ${busLine.to} ',
-                          style: const TextStyle(fontSize: 15),
-                          overflow: TextOverflow.visible,
-                          softWrap: false,
+                          ((busLine.delay > 0) ? ' +' : '') +
+                              ((busLine.delay < 0) ? ' -' : '') +
+                              ((busLine.delay != 0)
+                                  ? busLine.delay.toString()
+                                  : '     '),
+                          style: TextStyle(
+                            fontSize: 13,
+                            color:
+                                (busLine.delay > 0) ? Colors.red : Colors.green,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                    )
-                  ],
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.only(left: 46),
+                          child: const Icon(
+                            Icons.arrow_right_alt,
+                            color: Colors.black38,
+                          ),
+                        ),
+                      ),
+                      Flexible(
+                        child: Container(
+                          padding: EdgeInsets.zero,
+                          child: Text(
+                            ' ${busLine.to} ',
+                            style: const TextStyle(fontSize: 15),
+                            overflow: TextOverflow.visible,
+                            softWrap: false,
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
-    );
-    return widgetList;
-  }
+        )
+      ];
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

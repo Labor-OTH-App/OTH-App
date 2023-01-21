@@ -44,27 +44,28 @@ class OccurrenceForm extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<Occurrence>('occurrence', occurrence));
-    properties.add(
-      ObjectFlagProperty<Function(Occurrence p1, bool p2)>.has(
-        'onSaved',
-        onSaved,
-      ),
-    );
-    properties.add(
-      ObjectFlagProperty<Function(String p1)>.has('onChanged', onChanged),
-    );
-    properties.add(
-      ObjectFlagProperty<Function(Occurrence p1, bool p2)>.has(
-        'onDeleted',
-        onDeleted,
-      ),
-    );
-    properties.add(DiagnosticsProperty<Function>('onAdded', onAdded));
-    properties.add(DiagnosticsProperty<bool>('last', last));
-    properties.add(
-      DiagnosticsProperty<DateTime>('timeSlotStartDate', timeSlotStartDate),
-    );
+    properties
+      ..add(DiagnosticsProperty<Occurrence>('occurrence', occurrence))
+      ..add(
+        ObjectFlagProperty<Function(Occurrence p1, bool p2)>.has(
+          'onSaved',
+          onSaved,
+        ),
+      )
+      ..add(
+        ObjectFlagProperty<Function(String p1)>.has('onChanged', onChanged),
+      )
+      ..add(
+        ObjectFlagProperty<Function(Occurrence p1, bool p2)>.has(
+          'onDeleted',
+          onDeleted,
+        ),
+      )
+      ..add(DiagnosticsProperty<Function>('onAdded', onAdded))
+      ..add(DiagnosticsProperty<bool>('last', last))
+      ..add(
+        DiagnosticsProperty<DateTime>('timeSlotStartDate', timeSlotStartDate),
+      );
   }
 }
 
@@ -98,10 +99,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     _occurrence = widget.occurrence ?? Occurrence(id: const Uuid().v1());
     // pre fill values for start and end time if available
     if (widget.timeSlotStartDate != null) {
-      _occurrence.startTime = widget.timeSlotStartDate;
-      _occurrence.endTime = widget.timeSlotStartDate.add(
-        const Duration(minutes: 90),
-      );
+      _occurrence
+        ..startTime = widget.timeSlotStartDate
+        ..endTime = widget.timeSlotStartDate.add(
+          const Duration(minutes: 90),
+        );
     }
 
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -238,15 +240,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
       final DateTime now = DateTime.now();
       if (now.weekday - weekday < 0) {
-        _occurrence.startTime =
-            now.add(Duration(days: (now.weekday - weekday).abs()));
-        _occurrence.endTime =
-            now.add(Duration(days: (now.weekday - weekday).abs()));
+        _occurrence
+          ..startTime = now.add(Duration(days: (now.weekday - weekday).abs()))
+          ..endTime = now.add(Duration(days: (now.weekday - weekday).abs()));
       } else {
-        _occurrence.startTime =
-            now.subtract(Duration(days: now.weekday - weekday));
-        _occurrence.endTime =
-            now.subtract(Duration(days: now.weekday - weekday));
+        _occurrence
+          ..startTime = now.subtract(Duration(days: now.weekday - weekday))
+          ..endTime = now.subtract(Duration(days: now.weekday - weekday));
       }
     }
   }
@@ -335,10 +335,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   void _saveRepetition(String repetition) {
     final int index = getIndexByLocalizedRepetition(context, repetition);
-    _occurrence.repetition = repetitionEnumMap.entries.elementAt(index).key;
-
-    _occurrence.exercise = _exerciseValue;
-    _occurrence.reminder = _reminderValue;
+    _occurrence
+      ..repetition = repetitionEnumMap.entries.elementAt(index).key
+      ..exercise = _exerciseValue
+      ..reminder = _reminderValue;
     widget.onSaved(_occurrence, _occurrenceDeleted);
   }
 
@@ -367,8 +367,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         currentTime: DateTime.now(),
         minTime: DateTime.now(),
         onConfirm: (date) {
-          _occurrence.startTime = date;
-          _occurrence.endTime = date;
+          _occurrence
+            ..startTime = date
+            ..endTime = date;
           _dayController.text =
               DateFormat.MMMEd('de_DE').format(_occurrence.startTime);
         },

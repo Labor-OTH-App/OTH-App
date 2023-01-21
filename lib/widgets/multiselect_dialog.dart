@@ -27,11 +27,12 @@ class MultiSelectDialog<V> extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(IterableProperty<MultiSelectDialogItem<V>>('items', items));
-    properties.add(
-      IterableProperty<V>('initialSelectedValues', initialSelectedValues),
-    );
-    properties.add(StringProperty('title', title));
+    properties
+      ..add(IterableProperty<MultiSelectDialogItem<V>>('items', items))
+      ..add(
+        IterableProperty<V>('initialSelectedValues', initialSelectedValues),
+      )
+      ..add(StringProperty('title', title));
   }
 }
 

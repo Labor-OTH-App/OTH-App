@@ -127,8 +127,9 @@ Future<void> loadSelectedFacultyDetails(BuildContext context) async {
       faculty.selectedInFeed = true;
       detailedFaculties.add(faculty);
     } else {
-      f.professors = null;
-      f.semesters = null;
+      f
+        ..professors = null
+        ..semesters = null;
       detailedFaculties.add(f);
     }
   }

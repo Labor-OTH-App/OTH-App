@@ -27,18 +27,19 @@ class Calendar extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(
-      ObjectFlagProperty<ScrollToOffsetCallback>.has(
-        'scrollToOffset',
-        scrollToOffset,
-      ),
-    );
-    properties.add(
-      ObjectFlagProperty<Function(DateTime p1)>.has(
-        'selectedDateCallback',
-        selectedDateCallback,
-      ),
-    );
+    properties
+      ..add(
+        ObjectFlagProperty<ScrollToOffsetCallback>.has(
+          'scrollToOffset',
+          scrollToOffset,
+        ),
+      )
+      ..add(
+        ObjectFlagProperty<Function(DateTime p1)>.has(
+          'selectedDateCallback',
+          selectedDateCallback,
+        ),
+      );
   }
 }
 
@@ -148,7 +149,8 @@ class _CalendarState extends State<Calendar> {
   Widget _buildCalendarTitleText() => Expanded(
         child: TextButton(
           child: Text(
-            '${getLocalizedMonthName(context, _selectedDate.month)} ${_selectedDate.year}',
+            '${getLocalizedMonthName(context, _selectedDate.month)} '
+            '${_selectedDate.year}',
             style: const TextStyle(
               color: Colors.white,
               letterSpacing: 1.5,
@@ -267,7 +269,8 @@ class _CalendarState extends State<Calendar> {
         secondChild: Card(
           elevation: 4,
           child: Padding(
-            // large padding so it looks like it is placed underneath the title without cutting anything
+            // large padding so it looks like it is placed underneath the title
+            // without cutting anything
             padding: const EdgeInsets.only(top: 53),
             child: TableCalendar(
               locale: 'de_DE',
@@ -385,14 +388,14 @@ class _CalendarState extends State<Calendar> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(
-      IterableProperty<PendingNotificationRequest>(
-        'activeNotifications',
-        activeNotifications,
-      ),
-    );
     properties
-        .add(IterableProperty<DateTime>('notificationDate', notificationDate));
+      ..add(
+        IterableProperty<PendingNotificationRequest>(
+          'activeNotifications',
+          activeNotifications,
+        ),
+      )
+      ..add(IterableProperty<DateTime>('notificationDate', notificationDate));
   }
 }
 

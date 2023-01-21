@@ -32,10 +32,10 @@ Event createEvent(Subject subject, Occurrence occurrence, String calendarId) {
       ? exerciseOrLecture = 'Übung'
       : exerciseOrLecture = 'Vorlesung';
   final Repetition rep = occurrence.repetition;
-  final event = Event(calendarId);
-  event.title = subject.shortName;
-  event.start = toTZDateTime(occurrence.startTime);
-  event.end = toTZDateTime(occurrence.endTime);
+  final event = Event(calendarId)
+    ..title = subject.shortName
+    ..start = toTZDateTime(occurrence.startTime)
+    ..end = toTZDateTime(occurrence.endTime);
   if (occurrence.reminder) {
     final List<Reminder> reminder = [Reminder(minutes: 15)];
     event.reminders = reminder;

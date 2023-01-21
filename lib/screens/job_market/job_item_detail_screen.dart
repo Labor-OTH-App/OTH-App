@@ -157,7 +157,9 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                                 color: Colors.black,
                               ),
                               title: Text(
-                                '${_jobItemDetails.contactForename} ${_jobItemDetails.contactSurname}\n${_jobItemDetails.contactEmail}',
+                                '${_jobItemDetails.contactForename} '
+                                '${_jobItemDetails.contactSurname}\n'
+                                '${_jobItemDetails.contactEmail}',
                                 style: const TextStyle(color: Colors.black),
                               ),
                             ),

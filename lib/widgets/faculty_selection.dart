@@ -82,12 +82,13 @@ class FacultySelection extends StatelessWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(StringProperty('newFaculty', newFaculty));
-    properties.add(
-      ObjectFlagProperty<ValueChanged<String>>.has(
-        'setNewFaculty',
-        setNewFaculty,
-      ),
-    );
+    properties
+      ..add(StringProperty('newFaculty', newFaculty))
+      ..add(
+        ObjectFlagProperty<ValueChanged<String>>.has(
+          'setNewFaculty',
+          setNewFaculty,
+        ),
+      );
   }
 }

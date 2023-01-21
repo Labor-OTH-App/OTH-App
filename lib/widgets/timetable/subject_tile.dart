@@ -60,7 +60,8 @@ class _SubjectTileState extends State<SubjectTile> {
         builder: (ctx) => OthDeleteDialog(
           title: loc.timetable_subject_tile_dialog_title,
           contentText: '${loc.timetable_subject_tile_dialog_content_1} '
-              '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
+              '${selectedSubject.name} '
+              '${loc.timetable_subject_tile_dialog_content_2}',
           onDelete: () async {
             for (final Occurrence o in widget.subject.occurrences) {
               if (o.reminder) {

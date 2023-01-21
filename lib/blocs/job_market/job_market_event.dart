@@ -22,7 +22,8 @@ class UpdateJobMarket extends JobMarketEvent {
   final DateTime since;
   final int max;
 
-  // Make it possible to pass the set filters to the event to fetch them later in the BloC
+  // Make it possible to pass the set filters to the event to fetch them later
+  // in the BloC
   const UpdateJobMarket({
     this.faculty = '',
     this.type,

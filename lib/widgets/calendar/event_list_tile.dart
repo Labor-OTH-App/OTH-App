@@ -150,14 +150,15 @@ class EventTile extends StatelessWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<Event>('event', event));
-    properties.add(ColorProperty('color', color));
-    properties.add(DiagnosticsProperty<bool>('roundedCorners', roundedCorners));
-    properties.add(
-      IterableProperty<PendingNotificationRequest>(
-        'activeNotifications',
-        activeNotifications,
-      ),
-    );
+    properties
+      ..add(DiagnosticsProperty<Event>('event', event))
+      ..add(ColorProperty('color', color))
+      ..add(DiagnosticsProperty<bool>('roundedCorners', roundedCorners))
+      ..add(
+        IterableProperty<PendingNotificationRequest>(
+          'activeNotifications',
+          activeNotifications,
+        ),
+      );
   }
 }

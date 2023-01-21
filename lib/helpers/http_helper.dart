@@ -9,13 +9,15 @@ String buildPathFromQueryParameters(Map<String, dynamic> queryParameters) {
       url += '$key=$value';
     } else {
       throw Exception(
-        "Each 'value' of the map must be one of the following types: 'string', 'list'",
+        'Each "value" of the map must be one of the following types: '
+        '"string", "list"',
       );
     }
     url += '&';
   });
 
-  // Replacing all whitespaces with the URL encoded version (%20 in case of our backend)
+  // Replacing all whitespaces with the URL encoded version
+  // (%20 in case of our backend)
   url = url.replaceAll(' ', '%20');
 
   // Remove the last &

@@ -185,7 +185,8 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         return;
       }
       BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-      // if we are editing we can pop TimeTableOccurrence dialog so we are back in calendar after saving
+      // if we are editing we can pop TimeTableOccurrence dialog so we are back
+      // in calendar after saving
       if (editMode) {
         Navigator.of(context).pop();
       }
@@ -380,14 +381,12 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       );
 
   List<Widget> _getListView() {
-    final List<Widget> basic = [];
-
-    basic.add(
+    final List<Widget> basic = [
       SubjectForm(
         subject: _subject,
         onChanged: _onChanged,
-      ),
-    );
+      )
+    ];
 
     bool last = false;
 

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 
 class EditOccurrenceDateDialog extends StatefulWidget {
@@ -18,8 +19,9 @@ class EditOccurrenceDateDialog extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<DateTime>('oldStartDate', oldStartDate));
-    properties.add(DiagnosticsProperty<DateTime>('oldEndDate', oldEndDate));
+    properties
+      ..add(DiagnosticsProperty<DateTime>('oldStartDate', oldStartDate))
+      ..add(DiagnosticsProperty<DateTime>('oldEndDate', oldEndDate));
   }
 }
 
@@ -78,8 +80,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     final result = await showDialog<DateTime>(
       context: context,
       builder: (ctx) => TimeSelectionDialog(
-        selectedTime:
-            '${_newStartDate.hour.toString().length == 1 ? '0${_newStartDate.hour}' : _newStartDate.hour.toString()}:${_newStartDate.minute.toString().length == 1 ? '0${_newStartDate.minute}' : _newStartDate.minute.toString()}',
+        selectedTime: DateFormat('HH:mm').format(_newStartDate),
         startTime: true,
       ),
     );
@@ -122,8 +123,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     final result = await showDialog<DateTime>(
       context: context,
       builder: (ctx) => TimeSelectionDialog(
-        selectedTime:
-            '${_newEndDate.hour.toString().length == 1 ? '0${_newEndDate.hour}' : _newEndDate.hour.toString()}:${_newEndDate.minute.toString().length == 1 ? '0${_newEndDate.minute}' : _newEndDate.minute.toString()}',
+        selectedTime: DateFormat('HH:mm').format(_newEndDate),
         startTime: false,
       ),
     );

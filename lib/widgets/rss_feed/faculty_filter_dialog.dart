@@ -156,8 +156,9 @@ class FacultyList extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(IterableProperty<Faculty>('faculties', faculties));
-    properties.add(IterableProperty<Feed>('additionalFeeds', additionalFeeds));
+    properties
+      ..add(IterableProperty<Faculty>('faculties', faculties))
+      ..add(IterableProperty<Feed>('additionalFeeds', additionalFeeds));
   }
 }
 

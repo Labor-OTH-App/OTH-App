@@ -95,8 +95,9 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
             faculty.selectedInFeed = true;
             detailedFaculties.add(faculty);
           } else {
-            f.professors = null;
-            f.semesters = null;
+            f
+              ..professors = null
+              ..semesters = null;
             detailedFaculties.add(f);
           }
         }
@@ -204,8 +205,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         DateTime(currentDate.year, currentDate.month + _fliterMonthsFuture);
     final filteredFeedItems = feedItems
         .where((feedItem) => feedItem.date.isBefore(maxFilterDate))
-        .toList();
-    filteredFeedItems.sort((item1, item2) => item2.date.compareTo(item1.date));
+        .toList()
+      ..sort((item1, item2) => item2.date.compareTo(item1.date));
 
     return filteredFeedItems;
   }
@@ -214,7 +215,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     // set new item count
     var newItemCount = 0;
     for (final item in feedItems) {
-      // TODO(unknown): clarify if items should have a date in the future and not the upload date!?
+      // TODO(unknown): clarify if items should have a date in the future and
+      // not the upload date!?
       if (item.date.isAfter(lastDate) && !item.date.isAfter(DateTime.now())) {
         newItemCount++;
       }

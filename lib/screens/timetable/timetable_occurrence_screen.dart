@@ -230,11 +230,13 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     setState(() {
       _timetableOccurrence.professor = _professorController.text;
       if (_newStartDate != null && _newEndDate != null) {
-        _timetableOccurrence.startTime = _newStartDate;
-        _timetableOccurrence.endTime = _newEndDate;
+        _timetableOccurrence
+          ..startTime = _newStartDate
+          ..endTime = _newEndDate;
       }
-      _timetableOccurrence.room = _roomController.text;
-      _timetableOccurrence.eventNote = _eventNoteController.text;
+      _timetableOccurrence
+        ..room = _roomController.text
+        ..eventNote = _eventNoteController.text;
       _subject.generalNote = _generalNoteController.text;
       _editMode = false;
     });

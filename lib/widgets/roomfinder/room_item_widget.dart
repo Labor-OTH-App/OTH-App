@@ -5,6 +5,7 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
+import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
@@ -21,9 +22,10 @@ class RoomItemWidget extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(IterableProperty<Equipment>('equipments', equipments));
-    properties.add(DiagnosticsProperty<Room>('room', room));
-    properties.add(StringProperty('planUrl', planUrl));
+    properties
+      ..add(IterableProperty<Equipment>('equipments', equipments))
+      ..add(DiagnosticsProperty<Room>('room', room))
+      ..add(StringProperty('planUrl', planUrl));
   }
 }
 
@@ -191,13 +193,12 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         ],
       );
     } else {
-      //if(widget.room.times.length>=1)
       return ListView.builder(
         primary: false,
         shrinkWrap: true,
         itemCount: widget.room.times.length,
         itemBuilder: (context, index) => Text(
-          '${_loc.room_item_free_from.toUpperCase()} ${widget.room.times[index].start == 'start' ? _loc.room_item_free_from_now.toUpperCase() : widget.room.times[index].start}${widget.room.times[index].end == 'end' ? ' - 20:00' : ' - ${widget.room.times[index].end}'}',
+          _getTextFor(widget.room.times[index]),
           textAlign: TextAlign.right,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
@@ -210,6 +211,15 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     }
   }
 
+  String _getTextFor(RoomTime time) {
+    final freeFromText = _loc.room_item_free_from.toUpperCase();
+    final startTimeText = time.start == 'start'
+        ? _loc.room_item_free_from_now.toUpperCase()
+        : time.start;
+    final endTimeText = time.end == 'end' ? '20:00' : time.end;
+    return '$freeFromText $startTimeText - $endTimeText';
+  }
+
   String _eqItems() {
     int count = 0;
     if (eqItems != null) {
@@ -217,7 +227,8 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
     }
     for (final int eqId in widget.room.equipmentIds) {
       if (count <= 6) {
-        // Match the current eqId given in room.equipmentIds with the actual equipment
+        // Match the current eqId given in room.equipmentIds with the
+        // actual equipment
         final Equipment eq = widget.equipments.firstWhere(
           (equipment) => equipment.id == eqId,
           orElse: () => null,
@@ -235,7 +246,8 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(IterableProperty<String>('eqItems', eqItems));
-    properties.add(DiagnosticsProperty<MediaQueryData>('queryData', queryData));
+    properties
+      ..add(IterableProperty<String>('eqItems', eqItems))
+      ..add(DiagnosticsProperty<MediaQueryData>('queryData', queryData));
   }
 }

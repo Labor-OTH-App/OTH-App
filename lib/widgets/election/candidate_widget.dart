@@ -29,8 +29,9 @@ class CandidateWidget extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<Candidate>('candidate', candidate));
-    properties.add(DiagnosticsProperty<bool>('isFavorite', isFavorite));
+    properties
+      ..add(DiagnosticsProperty<Candidate>('candidate', candidate))
+      ..add(DiagnosticsProperty<bool>('isFavorite', isFavorite));
   }
 }
 
@@ -121,7 +122,8 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          '${candidate.firstName} ${candidate.lastName}',
+                                          '${candidate.firstName} '
+                                          '${candidate.lastName}',
                                           style: const TextStyle(
                                             fontSize: 16,
                                             color: Colors.black,
@@ -135,7 +137,9 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                           ),
                                         ),
                                         Text(
-                                          '${_loc.election_candidate_widget_semester} ${candidate.term}',
+                                          // ignore: lines_longer_than_80_chars
+                                          '${_loc.election_candidate_widget_semester} '
+                                          '${candidate.term}',
                                           style: const TextStyle(
                                             fontSize: 14,
                                             color: Colors.black54,
@@ -186,11 +190,11 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(
-      DiagnosticsProperty<ElectionRepository>('electionRepo', electionRepo),
-    );
-    properties.add(DiagnosticsProperty<Candidate>('candidate', candidate));
     properties
-        .add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
+      ..add(
+        DiagnosticsProperty<ElectionRepository>('electionRepo', electionRepo),
+      )
+      ..add(DiagnosticsProperty<Candidate>('candidate', candidate))
+      ..add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
   }
 }

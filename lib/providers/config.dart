@@ -122,7 +122,8 @@ class Config extends ChangeNotifier {
             final responseData =
                 List<Map<dynamic, dynamic>>.from(json.decode(content));
 
-            // Manually parsing the response JSON because otherwise the data types were wrong
+            // Manually parsing the response JSON because otherwise the data
+            // types were wrong
             final List<Map<String, String>> parsedData = [];
             for (final element in responseData) {
               parsedData.add({

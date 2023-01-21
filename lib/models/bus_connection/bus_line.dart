@@ -30,8 +30,8 @@ class BusLineData {
   BusLineData(this.line, this.stop, this.tripCode, this.date, this.time);
 
   @override
-  String toString() =>
-      '(line: $line, stop: $stop, tripCode: $tripCode, date: $date, time: $time)';
+  String toString() => '(line: $line, stop: $stop, tripCode: $tripCode, '
+      'date: $date, time: $time)';
 
   factory BusLineData.fromJson(Map<String, dynamic> json) => BusLineData(
         json['line'],

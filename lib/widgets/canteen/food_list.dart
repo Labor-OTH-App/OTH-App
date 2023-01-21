@@ -30,13 +30,16 @@ class FoodList extends StatefulWidget {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-        .add(IterableProperty<DateTime>('selectableDates', selectableDates));
-    properties.add(
-      ObjectFlagProperty<Function(int p1)>.has('onPageChanged', onPageChanged),
-    );
-    properties.add(
-      DiagnosticsProperty<PageController>('pageController', pageController),
-    );
+      ..add(IterableProperty<DateTime>('selectableDates', selectableDates))
+      ..add(
+        ObjectFlagProperty<Function(int p1)>.has(
+          'onPageChanged',
+          onPageChanged,
+        ),
+      )
+      ..add(
+        DiagnosticsProperty<PageController>('pageController', pageController),
+      );
   }
 }
 
@@ -122,100 +125,96 @@ class _FoodListState extends State<FoodList> {
   List<Widget> _buildFoodGroup(
     String group,
     Map<dynamic, List<Food>> foodList,
-  ) {
-    final widgetList = <Widget>[];
-    widgetList.add(
-      Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
-            child: Container(
-              height: 34,
-              color: Colors.white,
+  ) =>
+      <Widget>[
+        Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
+              child: Container(
+                height: 34,
+                color: Colors.white,
+              ),
             ),
-          ),
-          Card(
-            elevation: 4,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      color: Color(0xffe3e3e3),
-                    ),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
-                    child: Text(
-                      group,
-                      style: TextStyle(
-                        color: Theme.of(context).primaryColor,
-                        fontSize: 16,
-                        fontWeight: FontWeight.normal,
+            Card(
+              elevation: 4,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: Color(0xffe3e3e3),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 15,
+                        vertical: 3,
+                      ),
+                      child: Text(
+                        group,
+                        style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontSize: 16,
+                          fontWeight: FontWeight.normal,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-    );
-    widgetList.addAll(
-      foodList[group].map(
-        (food) => InkWell(
-          // this enables us to focus the item and make the food list navigable via keyboard/dpad
-          onTap: () {},
-          child: Card(
-            margin: const EdgeInsets.only(left: 4, right: 4, bottom: 1),
-            elevation: 2,
-            child: DecoratedBox(
-              decoration: const BoxDecoration(color: Colors.white),
-              child: ListTile(
-                dense: true,
-                title: Text(
-                  food.name,
-                  style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontSize: 16,
-                    fontWeight: FontWeight.normal,
-                  ),
-                ),
-                subtitle: Text(
-                  formatIngredients(context, food.ingredients),
-                  style: const TextStyle(
-                    color: Colors.grey,
-                    fontSize: 14,
-                    fontWeight: FontWeight.normal,
-                  ),
-                ),
-                trailing: _buildTrailingIcon(food),
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
-                leading: GestureDetector(
-                  onTap: () async => _showImage(
-                    context,
-                    _giveImage(food),
-                  ), //_giveImage(food)),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minWidth: 72,
-                      minHeight: 44,
-                      maxWidth: 92,
-                      maxHeight: 92,
+          ],
+        ),
+        ...foodList[group].map(
+          (food) => InkWell(
+            // this enables us to focus the item and make the food list navigable via keyboard/dpad
+            onTap: () {},
+            child: Card(
+              margin: const EdgeInsets.only(left: 4, right: 4, bottom: 1),
+              elevation: 2,
+              child: DecoratedBox(
+                decoration: const BoxDecoration(color: Colors.white),
+                child: ListTile(
+                  dense: true,
+                  title: Text(
+                    food.name,
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.normal,
                     ),
-                    child: _giveImage(food),
+                  ),
+                  subtitle: Text(
+                    formatIngredients(context, food.ingredients),
+                    style: const TextStyle(
+                      color: Colors.grey,
+                      fontSize: 14,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                  trailing: _buildTrailingIcon(food),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
+                  leading: GestureDetector(
+                    onTap: () async => _showImage(
+                      context,
+                      _giveImage(food),
+                    ), //_giveImage(food)),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: 72,
+                        minHeight: 44,
+                        maxWidth: 92,
+                        maxHeight: 92,
+                      ),
+                      child: _giveImage(food),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
-    );
-    //_showImage();
-    return widgetList;
-  }
+        )
+      ];
 
   Widget _giveImage(Food food) => food.url != null
       ? Image.network('https://${food.url}')

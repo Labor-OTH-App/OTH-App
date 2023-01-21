@@ -102,10 +102,10 @@ class DateSelection extends StatelessWidget {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-        .add(IterableProperty<DateTime>('selectableDates', selectableDates));
-    properties.add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate));
-    properties.add(
-      DiagnosticsProperty<PageController>('pageController', pageController),
-    );
+      ..add(IterableProperty<DateTime>('selectableDates', selectableDates))
+      ..add(DiagnosticsProperty<DateTime>('selectedDate', selectedDate))
+      ..add(
+        DiagnosticsProperty<PageController>('pageController', pageController),
+      );
   }
 }

@@ -103,8 +103,9 @@ class LanguagesSwitcher extends StatelessWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(ColorProperty('backgroundColor', backgroundColor));
-    properties.add(ColorProperty('buttonColor', buttonColor));
-    properties.add(ColorProperty('textColor', textColor));
+    properties
+      ..add(ColorProperty('backgroundColor', backgroundColor))
+      ..add(ColorProperty('buttonColor', buttonColor))
+      ..add(ColorProperty('textColor', textColor));
   }
 }

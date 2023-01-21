@@ -424,8 +424,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 style: TextStyle(color: Theme.of(context).primaryColor),
               ),
               onPressed: () {
-                FocusManager.instance.primaryFocus
-                    ?.unfocus(); //solves a Bug which occurs if a feedback is send and the text field is still open
+                // solves a Bug which occurs if a feedback is send and
+                // the text field is still open
+                FocusManager.instance.primaryFocus?.unfocus();
                 Navigator.of(context).popUntil((route) => route.isFirst);
               },
             ),
@@ -516,10 +517,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<MediaQueryData>('queryData', queryData));
-    properties.add(IterableProperty<String>('categoryTypes', categoryTypes));
     properties
-        .add(IterableProperty<Uint8List>('selectedImages', selectedImages));
-    properties.add(DiagnosticsProperty<AssetImage>('emptyImg', emptyImg));
+      ..add(DiagnosticsProperty<MediaQueryData>('queryData', queryData))
+      ..add(IterableProperty<String>('categoryTypes', categoryTypes))
+      ..add(IterableProperty<Uint8List>('selectedImages', selectedImages))
+      ..add(DiagnosticsProperty<AssetImage>('emptyImg', emptyImg));
   }
 }

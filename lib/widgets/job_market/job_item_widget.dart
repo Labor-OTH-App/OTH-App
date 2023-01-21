@@ -28,10 +28,10 @@ class JobItemWidget extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<JobItem>('jobItem', jobItem));
-    properties.add(DiagnosticsProperty<bool>('isFavorite', isFavorite));
     properties
-        .add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
+      ..add(DiagnosticsProperty<JobItem>('jobItem', jobItem))
+      ..add(DiagnosticsProperty<bool>('isFavorite', isFavorite))
+      ..add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
   }
 }
 
@@ -263,8 +263,8 @@ class _JobItemWidgetState extends State<JobItemWidget> {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<JobItem>('jobItem', jobItem));
     properties
-        .add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
+      ..add(DiagnosticsProperty<JobItem>('jobItem', jobItem))
+      ..add(DiagnosticsProperty<bool>('showDeleteDialog', showDeleteDialog));
   }
 }

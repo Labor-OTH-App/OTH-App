@@ -35,14 +35,12 @@ class RssFeedHelpers {
     'Dec'
   ];
 
-  List<Feed> getAdditionalFeeds() {
-    final List<Feed> feeds = [];
-    feeds.add(Feed(rssUrl: rzUrl, alias: 'Rechenzentrum'));
-    feeds.add(Feed(rssUrl: bibUrl, alias: 'Bibliothek'));
-    feeds.add(Feed(rssUrl: presseUrl, alias: 'Presse'));
-    feeds.add(Feed(rssUrl: gutUrl, alias: 'Gebäude und Technik'));
-    return feeds;
-  }
+  List<Feed> getAdditionalFeeds() => [
+        Feed(rssUrl: rzUrl, alias: 'Rechenzentrum'),
+        Feed(rssUrl: bibUrl, alias: 'Bibliothek'),
+        Feed(rssUrl: presseUrl, alias: 'Presse'),
+        Feed(rssUrl: gutUrl, alias: 'Gebäude und Technik')
+      ];
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
     final httpClient = HttpClient();

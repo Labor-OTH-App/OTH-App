@@ -35,16 +35,17 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       if (event is InitJobMarket) {
         // Loading the data stored on the device
         _favouriteJobItems = await _loadFavoriteJobItems();
-        //this._selectedJobFilter = await _loadSelectedFilter();
 
         // Loading the data from the backend
         final backendJobItems = await _jobMarketRepository.getJobs();
 
-        // Set the favourite state for all jobs being loaded from the backend and also being part of the favourites list
+        // Set the favourite state for all jobs being loaded from the backend
+        // and also being part of the favourites list
         _loadedJobItems =
             _markFavoriteJobs(backendJobItems, _favouriteJobItems);
       } else if (event is UpdateJobMarket) {
-        // Loading the data from the backend using the search parameters set in the event
+        // Loading the data from the backend using the search parameters set
+        // in the event
         final List<JobItem> jobItems = await _jobMarketRepository.getJobs(
           faculty: event.faculty,
           type: event.type,
@@ -96,7 +97,8 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   }
 
   void _deleteFavouritesList() {
-    // Set isFavourite = false for each favourite that is still part of the loadedJobItems
+    // Set isFavourite = false for each favourite that is still part
+    // of the loadedJobItems
     for (final favourite in _favouriteJobItems) {
       final jobItemIndex =
           _loadedJobItems.indexWhere((jobItem) => jobItem.id == favourite.id);

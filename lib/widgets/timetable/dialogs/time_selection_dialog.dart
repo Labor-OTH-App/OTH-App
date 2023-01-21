@@ -16,8 +16,9 @@ class TimeSelectionDialog extends StatefulWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(StringProperty('selectedTime', selectedTime));
-    properties.add(DiagnosticsProperty<bool>('startTime', startTime));
+    properties
+      ..add(StringProperty('selectedTime', selectedTime))
+      ..add(DiagnosticsProperty<bool>('startTime', startTime));
   }
 }
 

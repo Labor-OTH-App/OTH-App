@@ -78,7 +78,8 @@ import 'package:rxdart/rxdart.dart';
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
-// Streams are created so that app can respond to notification-related events since the plugin is initialised in the `main` function
+// Streams are created so that app can respond to notification-related events
+// since the plugin is initialised in the `main` function
 final BehaviorSubject<ReceivedNotification> didReceiveLocalNotificationSubject =
     BehaviorSubject<ReceivedNotification>();
 
@@ -394,8 +395,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  /// Checks whether there are currently elections and displays the election button if data from the backend is provided
-  /// Note: In debug mode you can (de)activate the election button in the debug_config.dart
+  /// Checks whether there are currently elections and displays the election
+  ///  button if data from the backend is provided
+  /// Note: In debug mode you can (de)activate the election button in the
+  ///  debug_config.dart
   Widget _buildElectionButton() {
     final ElectionRepository electionRepository = ElectionRepository.instance;
 
@@ -412,10 +415,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             // format text for button
             final DateFormat formatter = DateFormat('dd. MMM', 'de_DE');
             final String date =
-                '${formatter.format(electionInfo.electionStart)} - ${formatter.format(electionInfo.electionEnd)}';
+                '${formatter.format(electionInfo.electionStart)} - '
+                '${formatter.format(electionInfo.electionEnd)}';
             // get year for heading
-            final String heading =
-                '${_loc.main_election_heading} ${DateFormat("yyyy").format(electionInfo.electionStart)}';
+            final String heading = '${_loc.main_election_heading} '
+                '${DateFormat("yyyy").format(electionInfo.electionStart)}';
 
             // scaling
             final double maxHeight = MediaQuery.of(context).size.height / 8;
@@ -526,8 +530,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
 
-    // FutureBuilder is used because there has to be checked asynchronously whether
-    // there is already configuration stored on the device (with shared_preferences)
+    // FutureBuilder is used because there has to be checked asynchronously
+    // whether there is already configuration stored on the device
+    // (with shared_preferences)
     return FutureBuilder(
       future:
           // ignore: discarded_futures
