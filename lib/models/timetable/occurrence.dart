@@ -29,7 +29,7 @@ class Occurrence {
     room = data['room'];
     startTime = DateTime.parse(data['startTime']);
     endTime = DateTime.parse(data['endTime']);
-    repetition = enumDecode(repetitionEnumMap, data['repetition']);
+    repetition = _enumDecode(repetitionEnumMap, data['repetition']);
     timetableOccurrences = List<dynamic>.of(data['timetableOccurrences'])
         .map<TimetableOccurrence>(
           (event) => TimetableOccurrence.fromJson(event),
@@ -52,10 +52,10 @@ class Occurrence {
         'reminder': reminder,
       };
 
-  static T enumDecode<T>(
-    Map<T, dynamic> enumValues,
-    dynamic source, {
-    T unknownValue,
+  static Repetition _enumDecode<Repetition>(
+    Map<Repetition, int> enumValues,
+    int source, {
+    Repetition unknownValue,
   }) {
     if (source == null) {
       throw ArgumentError('A value must be provided. Supported values: '

@@ -30,7 +30,7 @@ linter:
     always_put_required_named_parameters_first: false # pattern 'key-first' is used in widget-classes
     always_specify_types: false # contradicts avoid_types_on_closure_parameters, omit_local_variable_types
     always_use_package_imports: true
-    avoid_annotating_with_dynamic: false # has to be tested
+    avoid_annotating_with_dynamic: true # has to be tested
     avoid_bool_literals_in_conditional_expressions: true
     avoid_catches_without_on_clauses: true
     avoid_catching_errors: true
