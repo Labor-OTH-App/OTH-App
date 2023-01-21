@@ -22,6 +22,7 @@ class RoomfinderData {
     equipments = roomFinderFilterData['equipment'] != null
         ? List<dynamic>.of(roomFinderFilterData['equipment'])
             .map<Equipment>((equipment) => Equipment.fromJson(equipment))
+            .toList()
         : null;
     roomTypes = roomFinderFilterData['roomTypes'] != null
         ? List<String>.from(roomFinderFilterData['roomTypes'])
