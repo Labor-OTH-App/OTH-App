@@ -1,5 +1,3 @@
-library export_helper;
-
 import 'package:device_calendar/device_calendar.dart';
 import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';

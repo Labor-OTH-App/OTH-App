@@ -1,5 +1,3 @@
-library timezone_helper;
-
 import 'package:timezone/data/latest.dart';
 import 'package:timezone/standalone.dart';
 

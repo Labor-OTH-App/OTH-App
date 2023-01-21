@@ -1,5 +1,3 @@
-library api_config_helper;
-
 import 'package:flutter/foundation.dart';
 import 'package:oth_app/config/api_config.dart';
 

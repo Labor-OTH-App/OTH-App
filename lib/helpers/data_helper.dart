@@ -1,7 +1,5 @@
 // ignore_for_file: use_build_context_synchronously
 
-library data_helper;
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';

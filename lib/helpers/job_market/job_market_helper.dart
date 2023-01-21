@@ -1,5 +1,3 @@
-library job_market_helper;
-
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 
 List<int> jobIndustryListToIdList(List<JobIndustry> list) {

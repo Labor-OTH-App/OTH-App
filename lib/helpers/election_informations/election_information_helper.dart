@@ -1,5 +1,3 @@
-library election_information_helper;
-
 import 'dart:async';
 import 'dart:convert';
 
