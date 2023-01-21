@@ -84,8 +84,8 @@ Map<String, String> getLabelingAllergens(BuildContext context) {
   };
 }
 
-  static DateFormat getDateFormat(AppLocalizations loc) =>
-      DateFormat.EEEE(loc.localeName).add_MMMd();
+DateFormat _getDateFormat(AppLocalizations loc) =>
+    DateFormat.EEEE(loc.localeName).add_MMMd();
 
 // An allergen will be printed below the title of the meal. For a non allergen
 // an icon is existing and will be printed next to the meal.
@@ -129,9 +129,8 @@ String getIconPathFor(String name) {
 String formatIngredients(BuildContext context, List<String> ingredients) {
   final ingredientLabels = <String>{};
   for (final ingredient in ingredients) {
-    final ingredientLabel =
-        getLabelingIngredients(context)[ingredient] ??
-            getLabelingAllergens(context)[ingredient];
+    final ingredientLabel = getLabelingIngredients(context)[ingredient] ??
+        getLabelingAllergens(context)[ingredient];
     if (ingredientLabel != null) {
       ingredientLabels.add(ingredientLabel);
     }
@@ -154,8 +153,8 @@ String formatFoodPrice(double studentPrice) {
   }
 }
 
-  static String formatDate(AppLocalizations loc, DateTime date) =>
-      getDateFormat(loc).format(date);
+String formatDate(AppLocalizations loc, DateTime date) =>
+    _getDateFormat(loc).format(date);
 
 List<DateTime> getDatesForCurrentAndNextWeek() {
   final dateList = <DateTime>[];
