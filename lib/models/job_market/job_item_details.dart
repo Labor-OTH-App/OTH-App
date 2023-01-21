@@ -1,33 +1,4 @@
 class JobItemDetails {
-  // General
-  int id;
-  String title;
-  String text;
-  String logo;
-  String company;
-  List<int> industries;
-
-  // Website
-  String url;
-  String websiteUrl;
-
-  // Dates
-  DateTime creationDate;
-  DateTime expiryDate;
-
-  List<String> faculties;
-
-  // Location
-  double lat;
-  double lng;
-  String country;
-
-  // Contact
-  String contactTitle;
-  String contactForename;
-  String contactSurname;
-  String contactEmail;
-
   JobItemDetails(
     this.id,
     this.title,
@@ -69,6 +40,35 @@ class JobItemDetails {
     contactSurname = data['contactSurname'];
     contactEmail = data['contactEmail'];
   }
+
+  // General
+  int id;
+  String title;
+  String text;
+  String logo;
+  String company;
+  List<int> industries;
+
+  // Website
+  String url;
+  String websiteUrl;
+
+  // Dates
+  DateTime creationDate;
+  DateTime expiryDate;
+
+  List<String> faculties;
+
+  // Location
+  double lat;
+  double lng;
+  String country;
+
+  // Contact
+  String contactTitle;
+  String contactForename;
+  String contactSurname;
+  String contactEmail;
 
   Map<String, dynamic> toMap() => {
         'id': id,

@@ -2,14 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 
 class Subject {
-  String id;
-  String name;
-  String shortName;
-  String professor;
-  Color color;
-  String generalNote;
-  List<Occurrence> occurrences;
-
   Subject({
     this.id,
     this.name,
@@ -31,6 +23,14 @@ class Subject {
         .map<Occurrence>((occurrence) => Occurrence.fromJson(occurrence))
         .toList();
   }
+
+  String id;
+  String name;
+  String shortName;
+  String professor;
+  Color color;
+  String generalNote;
+  List<Occurrence> occurrences;
 
   Map<String, dynamic> toMap() => {
         'id': id,

@@ -8,9 +8,9 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/timetable/subject_tile.dart';
 
 class SubjectsOverviewScreen extends StatefulWidget {
-  static const routeName = '/subjects-overview-screen';
-
   const SubjectsOverviewScreen({Key key}) : super(key: key);
+
+  static const routeName = '/subjects-overview-screen';
 
   @override
   State<SubjectsOverviewScreen> createState() => _SubjectsOverviewScreenState();

@@ -1,15 +1,5 @@
 class BusLine {
-  final DateTime departure;
-  final int delay;
-  final String line;
-  final String to;
-  BusLineData data;
-
   BusLine(this.departure, this.delay, this.line, this.to, [this.data]);
-
-  @override
-  String toString() =>
-      '(departure: $departure, delay: $delay, line: $line, to: $to)';
 
   factory BusLine.fromJson(Map<String, dynamic> json) => BusLine(
         json['departure'],
@@ -18,20 +8,20 @@ class BusLine {
         json['to'],
         json['data'],
       );
+
+  final DateTime departure;
+  final int delay;
+  final String line;
+  final String to;
+  BusLineData data;
+
+  @override
+  String toString() =>
+      '(departure: $departure, delay: $delay, line: $line, to: $to)';
 }
 
 class BusLineData {
-  final String line;
-  final String stop;
-  final String tripCode;
-  final String date;
-  final String time;
-
   BusLineData(this.line, this.stop, this.tripCode, this.date, this.time);
-
-  @override
-  String toString() => '(line: $line, stop: $stop, tripCode: $tripCode, '
-      'date: $date, time: $time)';
 
   factory BusLineData.fromJson(Map<String, dynamic> json) => BusLineData(
         json['line'],
@@ -40,4 +30,13 @@ class BusLineData {
         json['date'],
         json['time'],
       );
+  final String line;
+  final String stop;
+  final String tripCode;
+  final String date;
+  final String time;
+
+  @override
+  String toString() => '(line: $line, stop: $stop, tripCode: $tripCode, '
+      'date: $date, time: $time)';
 }

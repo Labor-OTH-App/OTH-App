@@ -2,9 +2,6 @@ import 'package:oth_app/models/meta/holiday.dart';
 import 'package:oth_app/models/meta/semester_period.dart';
 
 class MetaData {
-  List<Holiday> holidays;
-  List<SemesterPeriod> semesterPeriods;
-
   MetaData(this.holidays, this.semesterPeriods);
 
   MetaData.fromJson(Map<String, dynamic> data) {
@@ -17,4 +14,7 @@ class MetaData {
         )
         .toList();
   }
+
+  List<Holiday> holidays;
+  List<SemesterPeriod> semesterPeriods;
 }

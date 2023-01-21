@@ -21,11 +21,11 @@ import 'package:url_launcher/url_launcher_string.dart';
 import 'package:uuid/uuid.dart';
 
 class EventDetailScreen extends StatefulWidget {
+  const EventDetailScreen({Key key, @required this.event}) : super(key: key);
+
   static const routeName = '/event-details-screen';
 
   final Event event;
-
-  const EventDetailScreen({Key key, @required this.event}) : super(key: key);
 
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
@@ -489,8 +489,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     unawaited(_getNotificationNames());
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
-        final r =
-            activeNotifications.where((element) {
+        final r = activeNotifications.where((element) {
           final Map<String, dynamic> jsonEvent = jsonDecode(element.payload);
           return (Event.fromJson(jsonEvent['event']).eventId ==
                   widget.event.eventId) &&
@@ -526,8 +525,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   Future<void> _deleteNotification() async {
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
-        final r =
-            activeNotifications.where((element) {
+        final r = activeNotifications.where((element) {
           final Map<String, dynamic> jsonEvent = jsonDecode(element.payload);
           return (Event.fromJson(jsonEvent['event']).eventId ==
                   widget.event.eventId) &&
@@ -572,11 +570,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 }
 
 class NotificationDialog extends StatefulWidget {
-  final Event event;
-  final GlobalKey<ScaffoldState> scaffoldState;
-  final bool isUpdate;
-  final List<PendingNotificationRequest> updateNotification;
-
   const NotificationDialog({
     Key key,
     @required this.event,
@@ -584,6 +577,11 @@ class NotificationDialog extends StatefulWidget {
     this.isUpdate,
     this.updateNotification,
   }) : super(key: key);
+
+  final Event event;
+  final GlobalKey<ScaffoldState> scaffoldState;
+  final bool isUpdate;
+  final List<PendingNotificationRequest> updateNotification;
 
   @override
   State<NotificationDialog> createState() => _NotificationDialogState();
@@ -660,8 +658,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     }
     if (widget.isUpdate == true) {
       try {
-        final r =
-            widget.updateNotification.where((element) {
+        final r = widget.updateNotification.where((element) {
           final jsonPayload =
               Map<String, dynamic>.from(jsonDecode(element.payload));
           return (Event.fromJson(jsonPayload['event']).eventId ==

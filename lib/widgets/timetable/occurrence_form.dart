@@ -19,14 +19,6 @@ import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 import 'package:uuid/uuid.dart';
 
 class OccurrenceForm extends StatefulWidget {
-  final Occurrence occurrence;
-  final Function(Occurrence, bool) onSaved;
-  final Function(String) onChanged;
-  final Function(Occurrence, bool) onDeleted;
-  final Function onAdded;
-  final bool last;
-  final DateTime timeSlotStartDate;
-
   const OccurrenceForm({
     Key key,
     this.occurrence,
@@ -37,6 +29,14 @@ class OccurrenceForm extends StatefulWidget {
     this.last,
     this.timeSlotStartDate,
   }) : super(key: key);
+
+  final Occurrence occurrence;
+  final Function(Occurrence, bool) onSaved;
+  final Function(String) onChanged;
+  final Function(Occurrence, bool) onDeleted;
+  final Function onAdded;
+  final bool last;
+  final DateTime timeSlotStartDate;
 
   @override
   State<OccurrenceForm> createState() => _OccurrenceFormState();
@@ -446,8 +446,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           // prevents substring on empty string
           if (_dayController.value.text.length >= 2) {
             // get day abbreviation e. g. Mo
-            final dayAbbreviation =
-                _dayController.value.text.substring(0, 2);
+            final dayAbbreviation = _dayController.value.text.substring(0, 2);
             // map day abbreviation to day
             for (final day in Day.values) {
               if (day.name.contains(dayAbbreviation)) {

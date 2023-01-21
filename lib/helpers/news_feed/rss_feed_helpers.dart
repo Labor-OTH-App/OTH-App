@@ -89,8 +89,7 @@ class RssFeedHelpers {
     final hour = dateRss.substring(17, 19);
     final minute = dateRss.substring(20, 22);
     final second = dateRss.substring(23, 25);
-    final date =
-        dateFormat.parse('$year-$month-$day $hour:$minute:$second');
+    final date = dateFormat.parse('$year-$month-$day $hour:$minute:$second');
     final description = '<p>$descriptiontext</p>';
 
     return FeedItem(title, description, link, date, content, color);

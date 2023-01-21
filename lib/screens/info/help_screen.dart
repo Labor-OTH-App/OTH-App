@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HelpScreen extends StatelessWidget {
-  static const routeName = '/help-screen';
-
   const HelpScreen({Key key}) : super(key: key);
+
+  static const routeName = '/help-screen';
 
   @override
   Widget build(BuildContext context) {

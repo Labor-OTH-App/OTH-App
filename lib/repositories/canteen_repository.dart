@@ -6,11 +6,11 @@ import 'package:oth_app/services/canteen_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CanteenRepository {
-  CanteenService _canteenService;
-
   CanteenRepository._() {
     _canteenService = CanteenService();
   }
+
+  CanteenService _canteenService;
 
   static final CanteenRepository instance = CanteenRepository._();
 

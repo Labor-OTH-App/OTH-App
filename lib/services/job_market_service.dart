@@ -74,8 +74,7 @@ class JobMarketService {
 
       final rawJobs = List<dynamic>.from(response.data);
 
-      final jobItems =
-          rawJobs.map((job) => JobItem.fromJson(job)).toList();
+      final jobItems = rawJobs.map((job) => JobItem.fromJson(job)).toList();
 
       return jobItems;
     } on Exception catch (error, stacktrace) {

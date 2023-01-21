@@ -1,8 +1,4 @@
 class Semester {
-  String id;
-  String name;
-  String longName;
-
   Semester({this.id, this.name, this.longName});
 
   Semester.fromJson(Map<String, dynamic> data) {
@@ -10,6 +6,10 @@ class Semester {
     name = data['name'];
     longName = data['longName'];
   }
+
+  String id;
+  String name;
+  String longName;
 
   Map<String, dynamic> toMap() => {
         'id': id,

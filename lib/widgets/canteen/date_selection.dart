@@ -4,16 +4,16 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/canteen/canteen_helper.dart';
 
 class DateSelection extends StatelessWidget {
-  final List<DateTime> selectableDates;
-  final DateTime selectedDate;
-  final PageController pageController;
-
   const DateSelection({
     Key key,
     this.selectableDates,
     this.selectedDate,
     this.pageController,
   }) : super(key: key);
+
+  final List<DateTime> selectableDates;
+  final DateTime selectedDate;
+  final PageController pageController;
 
   @override
   Widget build(BuildContext context) {

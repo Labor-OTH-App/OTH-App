@@ -5,11 +5,11 @@ import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/logger/logger.dart';
 
 class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
-  TimetableStore _timetableStore;
-
   TimetableBloc() {
     _timetableStore = TimetableStore.instance;
   }
+
+  TimetableStore _timetableStore;
 
   @override
   TimetableState get initialState => TimetableUninitialized();

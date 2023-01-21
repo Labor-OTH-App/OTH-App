@@ -10,15 +10,15 @@ import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/services/lecture_service.dart';
 
 class LectureBloc extends Bloc<LectureEvent, LectureState> {
-  LectureStore _lectureStore;
-  LectureService _lectureService;
-  FacultyStore _facultyStore;
-
   LectureBloc() {
     _lectureStore = LectureStore.instance;
     _lectureService = LectureService();
     _facultyStore = FacultyStore.instance;
   }
+
+  LectureStore _lectureStore;
+  LectureService _lectureService;
+  FacultyStore _facultyStore;
 
   @override
   LectureState get initialState => LectureUninitialized();

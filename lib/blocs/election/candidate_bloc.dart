@@ -9,14 +9,6 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
 class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
-  ElectionRepository _electionRepository;
-  ElectionFavoriteStore _electionFavoriteStore;
-
-  List<Candidate> _candidates;
-  List<Candidate> _favoriteCandidates;
-
-  String _type;
-
   CandidateBloc() {
     _electionRepository = ElectionRepository.instance;
     _electionFavoriteStore = ElectionFavoriteStore.instance;
@@ -26,6 +18,14 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
 
     _type = 'Senat';
   }
+
+  ElectionRepository _electionRepository;
+  ElectionFavoriteStore _electionFavoriteStore;
+
+  List<Candidate> _candidates;
+  List<Candidate> _favoriteCandidates;
+
+  String _type;
 
   @override
   CandidateState get initialState => CandidateUninitialized();

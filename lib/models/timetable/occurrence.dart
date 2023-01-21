@@ -1,16 +1,6 @@
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 
 class Occurrence {
-  String id;
-  bool exercise;
-  String room;
-  DateTime startTime;
-  DateTime endTime;
-  Repetition repetition;
-  List<TimetableOccurrence> timetableOccurrences;
-  bool isDeleted;
-  bool reminder;
-
   Occurrence({
     this.id,
     this.exercise,
@@ -38,6 +28,16 @@ class Occurrence {
     isDeleted = data['isDeleted'];
     reminder = data['reminder'];
   }
+
+  String id;
+  bool exercise;
+  String room;
+  DateTime startTime;
+  DateTime endTime;
+  Repetition repetition;
+  List<TimetableOccurrence> timetableOccurrences;
+  bool isDeleted;
+  bool reminder;
 
   Map<String, dynamic> toMap() => {
         'id': id,

@@ -4,17 +4,17 @@ import 'package:oth_app/models/university_room/university_room.dart';
 import 'package:sembast/sembast.dart';
 
 class RoomStore {
+  factory RoomStore() => _singleton;
+
+  RoomStore._();
+
   static const name = 'room_store';
 
   static final instance = RoomStore._();
 
-  RoomStore._();
-
   final _roomStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-
-  factory RoomStore() => _singleton;
   static final _singleton = RoomStore._();
 
   Future<void> insert(List<UniversityRoom> rooms) async {

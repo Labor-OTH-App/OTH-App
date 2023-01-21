@@ -18,16 +18,16 @@ class ExportCalendarDialog extends StatefulWidget {
 }
 
 class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
+  _ExportCalendarDialogState() {
+    _deviceCalendarPlugin = DeviceCalendarPlugin();
+  }
+
   AppLocalizations _loc;
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
   List<Calendar> _calendars;
   Calendar _selectedCalendar;
   List<Subject> _subjects;
-
-  _ExportCalendarDialogState() {
-    _deviceCalendarPlugin = DeviceCalendarPlugin();
-  }
 
   @override
   void initState() {
@@ -101,8 +101,7 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
     if (_subjects != null && _subjects.isNotEmpty) {
       for (final subject in _subjects) {
         for (final occurrence in subject.occurrences) {
-          final event =
-              createEvent(subject, occurrence, _selectedCalendar.id);
+          final event = createEvent(subject, occurrence, _selectedCalendar.id);
           final createEventResult =
               await _deviceCalendarPlugin.createOrUpdateEvent(event);
           if (!createEventResult.isSuccess &&

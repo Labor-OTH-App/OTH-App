@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AcknowledgementsScreen extends StatelessWidget {
-  static const routeName = '/acknowledgement-screen';
-
   const AcknowledgementsScreen({Key key}) : super(key: key);
+
+  static const routeName = '/acknowledgement-screen';
 
   @override
   Widget build(BuildContext context) {

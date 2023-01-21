@@ -4,17 +4,17 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:sembast/sembast.dart';
 
 class ElectionFavoriteStore {
+  factory ElectionFavoriteStore() => _singleton;
+
+  ElectionFavoriteStore._();
+
   static final instance = ElectionFavoriteStore._();
 
   static const name = 'election_favorite_store';
 
-  ElectionFavoriteStore._();
-
   final _favoriteCandidateStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-
-  factory ElectionFavoriteStore() => _singleton;
   static final _singleton = ElectionFavoriteStore._();
 
   Future<void> insert(List<Candidate> favoriteCandidates) async {

@@ -18,14 +18,14 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class JobMarketSearchWidget extends StatefulWidget {
-  final JobFilterOptions filterOptions;
-  final JobFilter selectedFilter;
-
   const JobMarketSearchWidget({
     Key key,
     @required this.filterOptions,
     @required this.selectedFilter,
   }) : super(key: key);
+
+  final JobFilterOptions filterOptions;
+  final JobFilter selectedFilter;
 
   @override
   State<JobMarketSearchWidget> createState() => _JobMarketSearchWidgetState();

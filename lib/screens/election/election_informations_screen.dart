@@ -13,20 +13,19 @@ enum ElectionType {
 }
 
 class ElectionInformationScreen extends StatefulWidget {
-  static const routeName = '/election_information_screen';
-
   const ElectionInformationScreen({Key key}) : super(key: key);
+
+  static const routeName = '/election_information_screen';
 
   @override
   State<StatefulWidget> createState() => _ElectionInformationScreenState();
 }
 
 class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
+  _ElectionInformationScreenState();
   ElectionType _type = ElectionType.senate;
   String _whatTo = '';
   bool _bool = false;
-
-  _ElectionInformationScreenState();
 
   @override
   void initState() {

@@ -1,14 +1,4 @@
 class ElectionInfo {
-  String electionStart;
-  String electionEnd;
-  String startShowElectionInfo;
-  String endShowElectionInfo;
-  String howToVoteShort;
-  String howToVoteLong;
-  String whatToVoteSenat;
-  String whatToVoteKonvent;
-  String whatToVoteFaculty;
-
   ElectionInfo({
     this.electionStart,
     this.electionEnd,
@@ -32,6 +22,16 @@ class ElectionInfo {
     whatToVoteKonvent = data['whatToVoteKonvent'];
     whatToVoteFaculty = data['whatToVoteFaculty'];
   }
+
+  String electionStart;
+  String electionEnd;
+  String startShowElectionInfo;
+  String endShowElectionInfo;
+  String howToVoteShort;
+  String howToVoteLong;
+  String whatToVoteSenat;
+  String whatToVoteKonvent;
+  String whatToVoteFaculty;
 
   Map<String, dynamic> toMap() => {
         'electionStart': electionStart,

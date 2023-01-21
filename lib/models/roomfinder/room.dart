@@ -1,13 +1,6 @@
 import 'package:oth_app/models/roomfinder/time.dart';
 
 class Room {
-  String name;
-  String longName;
-  String type;
-  List<int> equipmentIds;
-  List<RoomTime> times;
-  int floor;
-
   Room(
     this.name,
     this.longName,
@@ -27,6 +20,13 @@ class Room {
         .toList();
     floor = data['floor'];
   }
+
+  String name;
+  String longName;
+  String type;
+  List<int> equipmentIds;
+  List<RoomTime> times;
+  int floor;
 
   Map<String, dynamic> toMap() => {
         'name': name,

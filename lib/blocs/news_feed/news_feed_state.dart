@@ -19,18 +19,17 @@ class NewsFeedUninitialized extends NewsFeedState {
 }
 
 class NewsFeedLoaded extends NewsFeedState {
-  final List<Faculty> faculties;
-  final List<FeedItem> feedItems;
-  final List<Feed> additionalFeeds;
-
-  final int newItemCount;
-
   const NewsFeedLoaded(
     this.faculties,
     this.additionalFeeds,
     this.feedItems,
     this.newItemCount,
   );
+  final List<Faculty> faculties;
+  final List<FeedItem> feedItems;
+  final List<Feed> additionalFeeds;
+
+  final int newItemCount;
 
   @override
   List<FeedItem> get myItems => feedItems;

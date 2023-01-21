@@ -10,13 +10,6 @@ import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
 
 class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
-  JobMarketRepository _jobMarketRepository;
-  JobMarketFavoriteJobsStore _jobMarketFavoriteJobsStore;
-
-  // In memory version of the data
-  List<JobItem> _loadedJobItems;
-  List<JobItem> _favouriteJobItems;
-
   JobMarketBloc() {
     _jobMarketRepository = JobMarketRepository.instance;
     _jobMarketFavoriteJobsStore = JobMarketFavoriteJobsStore.instance;
@@ -24,6 +17,13 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     _loadedJobItems = [];
     _favouriteJobItems = [];
   }
+
+  JobMarketRepository _jobMarketRepository;
+  JobMarketFavoriteJobsStore _jobMarketFavoriteJobsStore;
+
+  // In memory version of the data
+  List<JobItem> _loadedJobItems;
+  List<JobItem> _favouriteJobItems;
 
   @override
   JobMarketState get initialState => JobMarketUninitialized();

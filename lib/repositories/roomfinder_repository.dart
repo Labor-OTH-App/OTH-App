@@ -8,14 +8,14 @@ import 'package:oth_app/services/base_service.dart';
 import 'package:oth_app/services/roomfinder_service.dart';
 
 class RoomFinderRepository {
-  RoomFinderStore _roomFinderStore;
-  RoomFinderService _roomFinderService;
-  final BaseService _baseService = BaseService();
-
   RoomFinderRepository._() {
     _roomFinderStore = RoomFinderStore.instance;
     _roomFinderService = RoomFinderService();
   }
+
+  RoomFinderStore _roomFinderStore;
+  RoomFinderService _roomFinderService;
+  final BaseService _baseService = BaseService();
 
   static final RoomFinderRepository instance = RoomFinderRepository._();
 
@@ -26,8 +26,7 @@ class RoomFinderRepository {
     List<Equipment> equipment,
     List<String> roomTypes,
   }) async {
-    final networkFreeRooms =
-        await _roomFinderService.getAllBuildings(
+    final networkFreeRooms = await _roomFinderService.getAllBuildings(
       date: date,
       roomTime: roomTime,
       buildingLetter: buildingLetter,

@@ -1,6 +1,8 @@
 import 'package:logger/logger.dart';
 
 class AppLogger {
+  AppLogger._();
+
   static final _logger = Logger(
     printer: PrettyPrinter(
       lineLength: 90,
@@ -28,6 +30,4 @@ class AppLogger {
   static void e(String message, [Exception error, StackTrace stackTrace]) {
     _logger.e(message, error, stackTrace);
   }
-
-  AppLogger._();
 }

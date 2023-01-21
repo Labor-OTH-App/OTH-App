@@ -12,14 +12,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class Calendar extends StatefulWidget {
-  final ScrollToOffsetCallback scrollToOffset;
-  final Function(DateTime) selectedDateCallback;
-
   const Calendar({
     Key key,
     @required this.scrollToOffset,
     @required this.selectedDateCallback,
   }) : super(key: key);
+
+  final ScrollToOffsetCallback scrollToOffset;
+  final Function(DateTime) selectedDateCallback;
 
   @override
   State<Calendar> createState() => _CalendarState();

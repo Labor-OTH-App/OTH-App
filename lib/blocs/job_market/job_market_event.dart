@@ -12,16 +12,6 @@ abstract class JobMarketEvent extends Equatable {
 class InitJobMarket extends JobMarketEvent {}
 
 class UpdateJobMarket extends JobMarketEvent {
-  final String faculty;
-  final List<int> type;
-  final List<int> industries;
-  final String jobTitle;
-  final String country;
-  final String company;
-  final JobLocation location;
-  final DateTime since;
-  final int max;
-
   // Make it possible to pass the set filters to the event to fetch them later
   // in the BloC
   const UpdateJobMarket({
@@ -35,12 +25,21 @@ class UpdateJobMarket extends JobMarketEvent {
     this.since,
     this.max = 20,
   });
+
+  final String faculty;
+  final List<int> type;
+  final List<int> industries;
+  final String jobTitle;
+  final String country;
+  final String company;
+  final JobLocation location;
+  final DateTime since;
+  final int max;
 }
 
 class UpdateFavouriteStatus extends JobMarketEvent {
-  final JobItem jobItem;
-
   const UpdateFavouriteStatus(this.jobItem);
+  final JobItem jobItem;
 }
 
 class DeleteFavourites extends JobMarketEvent {}

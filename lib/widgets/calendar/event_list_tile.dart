@@ -13,11 +13,6 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class EventTile extends StatelessWidget {
-  final Event event;
-  final Color color;
-  final bool roundedCorners;
-  final List<PendingNotificationRequest> activeNotifications;
-
   const EventTile({
     Key key,
     this.event,
@@ -25,6 +20,11 @@ class EventTile extends StatelessWidget {
     this.roundedCorners,
     this.activeNotifications,
   }) : super(key: key);
+
+  final Event event;
+  final Color color;
+  final bool roundedCorners;
+  final List<PendingNotificationRequest> activeNotifications;
 
   double get _listTileHeight => 68;
 
@@ -113,8 +113,7 @@ class EventTile extends StatelessWidget {
 
   Widget getNotificationIcon() {
     try {
-      final r =
-          activeNotifications.where((element) {
+      final r = activeNotifications.where((element) {
         final jsonEvent =
             Map<String, dynamic>.from(jsonDecode(element.payload));
         return (Event.fromJson(jsonEvent['event']).eventId == event.eventId) &&

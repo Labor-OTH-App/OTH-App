@@ -18,9 +18,9 @@ import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class ElectionOverviewScreen extends StatefulWidget {
-  static const routeName = '/election_overview_screen';
-
   const ElectionOverviewScreen({Key key}) : super(key: key);
+
+  static const routeName = '/election_overview_screen';
 
   @override
   State<StatefulWidget> createState() => _ElectionOverviewScreenState();

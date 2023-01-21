@@ -7,9 +7,9 @@ import 'package:oth_app/blocs/push_notification/push_notification_state.dart';
 import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 
 class NotificationsScreen extends StatelessWidget {
-  static const routeName = '/notifications-screen';
-
   const NotificationsScreen({Key key}) : super(key: key);
+
+  static const routeName = '/notifications-screen';
 
   @override
   Widget build(BuildContext context) {
@@ -48,9 +48,8 @@ class NotificationsScreen extends StatelessWidget {
 }
 
 class _SelectTopicsWidget extends StatelessWidget {
-  final List<PushNotificationTopic> _topics;
-
   const _SelectTopicsWidget(this._topics);
+  final List<PushNotificationTopic> _topics;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -84,9 +83,8 @@ class _SelectTopicsWidget extends StatelessWidget {
 }
 
 class _Error extends StatelessWidget {
-  final String _text;
-
   const _Error(this._text);
+  final String _text;
 
   @override
   Widget build(BuildContext context) {

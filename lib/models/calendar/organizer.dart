@@ -1,9 +1,4 @@
 class Organizer {
-  static const emailNullValue = 'keine Email-Adresse angegeben';
-  String name;
-  String email;
-  String description;
-
   Organizer(this.name, this.email, this.description);
 
   Organizer.fromJson(Map<String, dynamic> data) {
@@ -19,6 +14,11 @@ class Organizer {
     email = emailNullValue;
     description = 'keine Beschreibung verfügbar';
   }
+
+  static const emailNullValue = 'keine Email-Adresse angegeben';
+  String name;
+  String email;
+  String description;
 
   String toJsonString() =>
       '{ "name" : "$name", "email" : "$email", "description" : "$description"}';

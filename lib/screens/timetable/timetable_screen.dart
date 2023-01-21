@@ -24,9 +24,9 @@ import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/widgets/timetable/dialogs/export_calendar_dialog.dart';
 
 class TimetableScreen extends StatefulWidget {
-  static const routeName = '/timetable-screen';
-
   const TimetableScreen({Key key}) : super(key: key);
+
+  static const routeName = '/timetable-screen';
 
   @override
   State<TimetableScreen> createState() => _TimetableScreenState();

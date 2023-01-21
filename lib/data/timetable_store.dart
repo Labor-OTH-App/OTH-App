@@ -4,17 +4,17 @@ import 'package:oth_app/models/timetable/subject.dart';
 import 'package:sembast/sembast.dart';
 
 class TimetableStore {
+  factory TimetableStore() => _singleton;
+
+  TimetableStore._();
+
   static const name = 'timetable_store';
 
   static final instance = TimetableStore._();
 
-  TimetableStore._();
-
   final _timetableStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-
-  factory TimetableStore() => _singleton;
   static final _singleton = TimetableStore._();
 
   Future<void> insert(List<Subject> subjects) async {

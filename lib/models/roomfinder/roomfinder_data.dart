@@ -2,10 +2,6 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 
 class RoomfinderData {
-  List<String> buildingLetters;
-  List<Equipment> equipments;
-  List<String> roomTypes;
-
   RoomfinderData(this.buildingLetters, this.equipments, this.roomTypes);
 
   RoomfinderData.fromJSON(Map<String, dynamic> data) {
@@ -28,4 +24,8 @@ class RoomfinderData {
         ? List<String>.from(roomFinderFilterData['roomTypes'])
         : null;
   }
+
+  List<String> buildingLetters;
+  List<Equipment> equipments;
+  List<String> roomTypes;
 }

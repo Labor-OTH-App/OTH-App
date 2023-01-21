@@ -8,9 +8,9 @@ import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
-  final Building buildings;
-
   const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
+
+  final Building buildings;
 
   Future<void> _openFacultyFreeRooms(BuildContext context) async =>
       Navigator.pushNamed(

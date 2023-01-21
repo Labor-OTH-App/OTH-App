@@ -9,12 +9,12 @@ enum AppLanguage {
 }
 
 class LanguagesStore extends ChangeNotifier {
-  static const _keyLanguage = 'language';
-  SharedPreferences _preferences;
-
   LanguagesStore() {
     unawaited(init());
   }
+
+  static const _keyLanguage = 'language';
+  SharedPreferences _preferences;
 
   Future<void> init() async {
     _preferences = await SharedPreferences.getInstance();

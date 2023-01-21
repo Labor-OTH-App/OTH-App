@@ -5,10 +5,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class LoadingIndicator {
+  LoadingIndicator(this.context);
+
   final BuildContext context;
   bool _hasPopped = false;
-
-  LoadingIndicator(this.context);
 
   void showV2() {
     _hasPopped = false;

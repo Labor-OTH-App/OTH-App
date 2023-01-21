@@ -10,9 +10,9 @@ import 'package:oth_app/widgets/election/candidate_widget.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class CandidateFavoritesScreen extends StatefulWidget {
-  static const routeName = '/candidate_favorites_screen';
-
   const CandidateFavoritesScreen({Key key}) : super(key: key);
+
+  static const routeName = '/candidate_favorites_screen';
 
   @override
   State<CandidateFavoritesScreen> createState() =>
@@ -20,9 +20,8 @@ class CandidateFavoritesScreen extends StatefulWidget {
 }
 
 class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
-  AppLocalizations _loc;
-
   _CandidateFavoritesScreenState();
+  AppLocalizations _loc;
 
   @override
   Widget build(BuildContext context) {

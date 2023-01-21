@@ -7,9 +7,9 @@ import 'package:oth_app/models/webview_screen_arguments.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 
 class FeedItemWidget extends StatelessWidget {
-  final FeedItem feedItem;
-
   const FeedItemWidget({Key key, this.feedItem}) : super(key: key);
+
+  final FeedItem feedItem;
 
   double get _feedTitleHeight => 62;
 

@@ -12,9 +12,9 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:photo_view/photo_view.dart';
 
 class FeedbackScreen extends StatefulWidget {
-  static const routeName = '/feedback-screen';
-
   const FeedbackScreen({Key key}) : super(key: key);
+
+  static const routeName = '/feedback-screen';
 
   @override
   State<FeedbackScreen> createState() => _FeedbackScreenState();
@@ -330,8 +330,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Future<void> _uploadImage() async {
     if (selectedImages.length < 3) {
-      final img =
-          await ImagePicker().pickImage(source: ImageSource.gallery);
+      final img = await ImagePicker().pickImage(source: ImageSource.gallery);
       if (img != null) {
         selectedImages.add(await img.readAsBytes());
         setState(() {});

@@ -1,15 +1,4 @@
 class JobItem {
-  int id;
-  String title;
-  String logo;
-  String url;
-  String company;
-
-  String country;
-
-  DateTime refreshDate;
-  bool isFavorite = false;
-
   JobItem(this.id, this.title, this.logo, this.url, this.company, this.country);
 
   JobItem.fromJson(Map<String, dynamic> data) {
@@ -24,6 +13,17 @@ class JobItem {
         ? null
         : DateTime.parse(data['refreshDate']);
   }
+
+  int id;
+  String title;
+  String logo;
+  String url;
+  String company;
+
+  String country;
+
+  DateTime refreshDate;
+  bool isFavorite = false;
 
   Map<String, dynamic> toMap() => {
         'id': id,

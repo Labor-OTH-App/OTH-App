@@ -9,11 +9,11 @@ import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 
 class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
-  CanteenRepository _canteenRepository;
-
   CanteenPlanBloc() {
     _canteenRepository = CanteenRepository.instance;
   }
+
+  CanteenRepository _canteenRepository;
 
   Canteen _selectedCanteen;
   DateTime _selectedDate;

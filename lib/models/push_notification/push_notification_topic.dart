@@ -3,6 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PushNotificationTopic extends Equatable {
+  const PushNotificationTopic(this.key, this.name, {this.subscribed});
+
+  PushNotificationTopic.from(PushNotificationTopic topic, {bool subscribed})
+      : this(topic.key, topic.name, subscribed: subscribed);
+
+  PushNotificationTopic.fromJson(Map<String, dynamic> props)
+      : this(props['key'], props['name'], subscribed: props['subscribed']);
+
   static List<PushNotificationTopic> getSupportedTopics() => const [
         PushNotificationTopic('JOB_MARKET', 'Jobbörse', subscribed: true),
         PushNotificationTopic('NEWS', 'Neuigkeiten', subscribed: true),
@@ -24,14 +32,6 @@ class PushNotificationTopic extends Equatable {
   final String key;
   final String name;
   final bool subscribed;
-
-  const PushNotificationTopic(this.key, this.name, {this.subscribed});
-
-  PushNotificationTopic.from(PushNotificationTopic topic, {bool subscribed})
-      : this(topic.key, topic.name, subscribed: subscribed);
-
-  PushNotificationTopic.fromJson(Map<String, dynamic> props)
-      : this(props['key'], props['name'], subscribed: props['subscribed']);
 
   Map<String, dynamic> toMap() => {
         'key': key,

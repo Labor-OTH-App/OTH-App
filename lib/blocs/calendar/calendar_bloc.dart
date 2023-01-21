@@ -7,13 +7,13 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 
 class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
-  CalendarStore _calendarStore;
-  CalendarRepository _calendarRepository;
-
   CalendarBloc() {
     _calendarStore = CalendarStore.instance;
     _calendarRepository = CalendarRepository.instance;
   }
+
+  CalendarStore _calendarStore;
+  CalendarRepository _calendarRepository;
 
   @override
   CalendarState get initialState => CalendarUninitialized();
@@ -56,8 +56,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
   }
 
   Future<List<String>> _getFilters() async {
-    final categories =
-        await CalendarCategoriesStore.instance.getAll();
+    final categories = await CalendarCategoriesStore.instance.getAll();
     final filters = <String>[];
     if (categories.isNotEmpty) {
       for (final category in categories) {

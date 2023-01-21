@@ -3,11 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OthDeleteDialog extends StatelessWidget {
-  final String title;
-  final String contentText;
-  final VoidCallback onCancel;
-  final VoidCallback onDelete;
-
   const OthDeleteDialog({
     Key key,
     this.title,
@@ -15,6 +10,11 @@ class OthDeleteDialog extends StatelessWidget {
     this.onCancel,
     this.onDelete,
   }) : super(key: key);
+
+  final String title;
+  final String contentText;
+  final VoidCallback onCancel;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {

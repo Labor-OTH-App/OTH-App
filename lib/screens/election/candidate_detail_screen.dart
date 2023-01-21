@@ -13,18 +13,17 @@ import 'package:oth_app/models/election/candidate_detail_screen_arguments.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
 class CandidateDetailScreen extends StatefulWidget {
-  static const routeName = '/candidate_detail_screen';
-
   const CandidateDetailScreen({Key key}) : super(key: key);
+
+  static const routeName = '/candidate_detail_screen';
 
   @override
   State<CandidateDetailScreen> createState() => _CandidateDetailScreenState();
 }
 
 class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
-  AppLocalizations _loc;
-
   _CandidateDetailScreenState();
+  AppLocalizations _loc;
 
   final electionRepo = ElectionRepository.instance;
   Candidate candidate;

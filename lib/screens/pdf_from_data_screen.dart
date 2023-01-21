@@ -8,9 +8,9 @@ import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class PdfFromDataScreen extends StatelessWidget {
-  static const routeName = '/show_pdf_from_data_screen';
-
   const PdfFromDataScreen({Key key}) : super(key: key);
+
+  static const routeName = '/show_pdf_from_data_screen';
 
   Future<void> _sharePdf(
     BuildContext context,

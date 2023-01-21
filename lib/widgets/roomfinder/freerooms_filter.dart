@@ -11,11 +11,11 @@ import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/multiselect_dialog.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
-  final List<String> roomTypeFilter;
-  final List<Equipment> equipmentFilter;
-
   const FreeRoomsFilter({Key key, this.equipmentFilter, this.roomTypeFilter})
       : super(key: key);
+
+  final List<String> roomTypeFilter;
+  final List<Equipment> equipmentFilter;
 
   @override
   State<FreeRoomsFilter> createState() => _FreeRoomsFilter();

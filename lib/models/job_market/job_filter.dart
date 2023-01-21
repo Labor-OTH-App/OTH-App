@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final jobFilter = jobFilterFromMap(jsonString);
-
 import 'dart:convert';
 
 import 'package:oth_app/models/job_market/job_filter_options.dart';
@@ -20,12 +16,6 @@ class JobFilter {
     this.country,
   });
 
-  String jobTitle;
-  List<JobType> jobTypes;
-  Faculty faculty;
-  List<JobIndustry> industries;
-  String country;
-
   factory JobFilter.fromMap(Map<String, dynamic> json) => JobFilter(
         jobTitle: json['jobtitle'],
         industries: json['industries'] == null
@@ -42,6 +32,12 @@ class JobFilter {
         faculty:
             json['faculty'] == null ? null : Faculty.fromJson(json['faculty']),
       );
+
+  String jobTitle;
+  List<JobType> jobTypes;
+  Faculty faculty;
+  List<JobIndustry> industries;
+  String country;
 
   Map<String, dynamic> toMap() => {
         'jobtitle': jobTitle,

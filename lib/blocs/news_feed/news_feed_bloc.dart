@@ -16,17 +16,17 @@ import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
-  static const int _fliterMonthsFuture = 3;
-
-  FacultyRepository _facultyRepository;
-  FacultyStore _facultyStore;
-  NewsFeedStore _newsFeedStore;
-
   NewsFeedBloc() {
     _facultyRepository = FacultyRepository.instance;
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
   }
+
+  static const int _fliterMonthsFuture = 3;
+
+  FacultyRepository _facultyRepository;
+  FacultyStore _facultyStore;
+  NewsFeedStore _newsFeedStore;
 
   @override
   NewsFeedState get initialState => NewsFeedUninitialized();
@@ -57,8 +57,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       try {
         final faculties = await _facultyRepository.getAll();
         final additionalFeeds = await _getAdditionalSelectedFeeds();
-        final feedItems =
-            await _loadFeedItems(faculties, additionalFeeds);
+        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
         final newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(
@@ -77,8 +76,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         final faculties = await _facultyStore.getAll();
         var additionalFeeds = await _getAdditionalSelectedFeeds();
         additionalFeeds ??= List.empty();
-        final feedItems =
-            await _loadFeedItems(faculties, additionalFeeds);
+        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
         final newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
         yield NewsFeedLoaded(

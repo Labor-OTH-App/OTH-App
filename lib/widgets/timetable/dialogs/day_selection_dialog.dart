@@ -4,9 +4,9 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 
 class DaySelectionDialog extends StatefulWidget {
-  final int selectedWeekday;
-
   const DaySelectionDialog({Key key, this.selectedWeekday}) : super(key: key);
+
+  final int selectedWeekday;
 
   @override
   State<DaySelectionDialog> createState() => _DaySelectionDialogState();

@@ -5,9 +5,9 @@ import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/widgets/faculty_selection_dialog.dart';
 
 class SettingsScreen extends StatelessWidget {
-  static const routeName = '/settings-screen';
-
   const SettingsScreen({Key key}) : super(key: key);
+
+  static const routeName = '/settings-screen';
 
   Widget _buildSettingsEntry(
     String title,

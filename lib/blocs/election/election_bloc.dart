@@ -5,11 +5,11 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
 class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
-  ElectionRepository _electionRepository;
-
   ElectionBloc() {
     _electionRepository = ElectionRepository.instance;
   }
+
+  ElectionRepository _electionRepository;
 
   @override
   ElectionState get initialState => ElectionUninitialized();

@@ -1,20 +1,6 @@
 import 'dart:ui';
 
 class Candidate {
-  int id;
-  String firstName;
-  String lastName;
-  String course;
-  int term;
-  List<String> offices;
-  List<String> goals;
-  String motto;
-  String faculty;
-
-  Image image;
-
-  bool isFavorite = false;
-
   Candidate(
     this.id,
     this.firstName,
@@ -39,6 +25,19 @@ class Candidate {
     faculty = data['faculty'];
     isFavorite = data['isFavorite'] ?? false;
   }
+  int id;
+  String firstName;
+  String lastName;
+  String course;
+  int term;
+  List<String> offices;
+  List<String> goals;
+  String motto;
+  String faculty;
+
+  Image image;
+
+  bool isFavorite = false;
 
   Map<String, dynamic> toMap() => {
         'id': id,

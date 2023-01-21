@@ -4,11 +4,11 @@ import 'package:flutter_datetime_picker_bdaya/flutter_datetime_picker_bdaya.dart
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimeSelectionDialog extends StatefulWidget {
-  final String selectedTime;
-  final bool startTime;
-
   const TimeSelectionDialog({Key key, this.selectedTime, this.startTime})
       : super(key: key);
+
+  final String selectedTime;
+  final bool startTime;
 
   @override
   State<TimeSelectionDialog> createState() => _TimeSelectionDialogState();

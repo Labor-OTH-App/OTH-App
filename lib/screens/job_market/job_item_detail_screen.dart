@@ -14,9 +14,9 @@ import 'package:oth_app/screens/pdf_from_data_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class JobItemDetailScreen extends StatefulWidget {
-  static const routeName = '/job_item_detail_screen';
-
   const JobItemDetailScreen({Key key}) : super(key: key);
+
+  static const routeName = '/job_item_detail_screen';
 
   @override
   State<JobItemDetailScreen> createState() => _JobItemDetailScreenState();

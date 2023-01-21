@@ -9,9 +9,9 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 
 class ExportSubjectDialog extends StatefulWidget {
-  final Subject subject;
-
   const ExportSubjectDialog({Key key, this.subject}) : super(key: key);
+
+  final Subject subject;
 
   @override
   State<ExportSubjectDialog> createState() => _ExportSubjectDialogState();
@@ -24,15 +24,14 @@ class ExportSubjectDialog extends StatefulWidget {
 }
 
 class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
+  _ExportSubjectDialogState() {
+    _deviceCalendarPlugin = DeviceCalendarPlugin();
+  }
   AppLocalizations _loc;
   DeviceCalendarPlugin _deviceCalendarPlugin;
 
   List<Calendar> _calendars;
   Calendar _selectedCalendar;
-
-  _ExportSubjectDialogState() {
-    _deviceCalendarPlugin = DeviceCalendarPlugin();
-  }
 
   @override
   void initState() {
@@ -100,8 +99,7 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
 
   Future<void> _addEventToCalendar(Subject subject) async {
     for (final occurrence in subject.occurrences) {
-      final event =
-          createEvent(subject, occurrence, _selectedCalendar.id);
+      final event = createEvent(subject, occurrence, _selectedCalendar.id);
       final createEventResult =
           await _deviceCalendarPlugin.createOrUpdateEvent(event);
       if (!createEventResult.isSuccess &&

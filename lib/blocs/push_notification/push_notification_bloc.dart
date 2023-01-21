@@ -8,13 +8,13 @@ import 'package:oth_app/services/push_notification_service.dart';
 
 class PushNotificationBloc
     extends Bloc<PushNotificationEvent, PushNotificationState> {
-  PushNotificationService _pushNotificationService;
-  PushNotificationTopicsRepository _topicsRepository;
-
   PushNotificationBloc() {
     _pushNotificationService = PushNotificationService();
     _topicsRepository = PushNotificationTopicsRepository.instance;
   }
+
+  PushNotificationService _pushNotificationService;
+  PushNotificationTopicsRepository _topicsRepository;
 
   @override
   PushNotificationState get initialState =>
@@ -72,8 +72,7 @@ class PushNotificationBloc
   Future<List<PushNotificationTopic>> _getSupportedTopics() async {
     final storedTopics = await _topicsRepository.getTopics();
 
-    final supportedTopics = PushNotificationTopic
-            .getSupportedTopics()
+    final supportedTopics = PushNotificationTopic.getSupportedTopics()
         .map((t) => storedTopics.firstWhere((st) => st == t, orElse: () => t))
         .toList();
 

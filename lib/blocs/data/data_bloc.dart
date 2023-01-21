@@ -8,13 +8,13 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 
 class DataBloc extends Bloc<DataEvent, DataState> {
-  CalendarRepository _calendarRepository;
-  CalendarCategoriesStore _eventCategoriesStore;
-
   DataBloc() {
     _calendarRepository = CalendarRepository.instance;
     _eventCategoriesStore = CalendarCategoriesStore.instance;
   }
+
+  CalendarRepository _calendarRepository;
+  CalendarCategoriesStore _eventCategoriesStore;
 
   @override
   DataState get initialState => DataUninitialized();
@@ -24,8 +24,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     if (event is InitData) {
       yield DataLoading();
       try {
-        final eventCategories =
-            await _eventCategoriesStore.getAll();
+        final eventCategories = await _eventCategoriesStore.getAll();
         if (eventCategories.isNotEmpty) {
           yield DataLoaded(eventCategories);
         }
@@ -33,8 +32,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
         AppLogger.e('Error while loading category data.', error, stacktrace);
       }
       try {
-        final eventCategories =
-            await _calendarRepository.getAllCategories();
+        final eventCategories = await _calendarRepository.getAllCategories();
         yield DataLoading();
         yield DataLoaded(eventCategories);
       } on Exception catch (error, stacktrace) {
@@ -42,8 +40,7 @@ class DataBloc extends Bloc<DataEvent, DataState> {
       }
     } else if (event is UpdateData) {
       try {
-        final eventCategories =
-            await _eventCategoriesStore.getAll();
+        final eventCategories = await _eventCategoriesStore.getAll();
         yield DataLoading();
         yield DataLoaded(eventCategories);
       } on Exception catch (error, stacktrace) {

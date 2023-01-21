@@ -10,14 +10,14 @@ import 'package:oth_app/repositories/bus_connection_repository.dart';
 
 class BusConnectionPlanBloc
     extends Bloc<BusConnectionPlanEvent, BusConnectionPlanState> {
-  BusConnectionRepository _busConnectionRepository;
-
-  List<BusLine> _busLine;
-
   BusConnectionPlanBloc() {
     _busConnectionRepository = BusConnectionRepository.instance;
     _busLine = [];
   }
+
+  BusConnectionRepository _busConnectionRepository;
+
+  List<BusLine> _busLine;
 
   BusStartLocation _selectedBusStartLocation;
 

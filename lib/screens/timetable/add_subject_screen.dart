@@ -23,9 +23,9 @@ import 'package:oth_app/widgets/timetable/subject_form.dart';
 import 'package:uuid/uuid.dart';
 
 class AddSubjectScreen extends StatefulWidget {
-  static const routeName = '/add-subject-screen';
-
   const AddSubjectScreen({Key key}) : super(key: key);
+
+  static const routeName = '/add-subject-screen';
 
   @override
   State<AddSubjectScreen> createState() => _AddSubjectScreenState();
@@ -174,8 +174,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       }
 
       // check if subject already exists
-      final editMode =
-          await TimetableStore.instance.get(_subject.id) != null;
+      final editMode = await TimetableStore.instance.get(_subject.id) != null;
 
       await _saveTimetableOccurrences();
 
@@ -225,8 +224,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       );
 
   Future<void> _saveTimetableOccurrences() async {
-    final originalSubject =
-        await TimetableStore.instance.get(_subject.id);
+    final originalSubject = await TimetableStore.instance.get(_subject.id);
 
     // Delete notifications
     if (originalSubject != null) {
