@@ -7,96 +7,70 @@ import 'package:provider/provider.dart';
 class LanguagesSwitcher extends StatelessWidget {
   const LanguagesSwitcher({Key key}) : super(key: key);
 
-  Color get backgroundColor => Colors.white70;
-  Color get buttonColor => Colors.blueAccent;
-  Color get textColor => Colors.black;
+  static const languageList = AppLanguage.values;
+
+  final Color backgroundColorSelected = Colors.black26;
+  final Color backgroundColor = Colors.white70;
+  final Color textColor = Colors.black;
+  final Color textColorSelected = Colors.white;
+
+  String _localizedTextForLanguage(BuildContext context, AppLanguage lang) {
+    AppLocalizations loc = AppLocalizations.of(context);
+    switch (lang) {
+      case AppLanguage.en:
+        return loc.languages_button_english;
+      case AppLanguage.de:
+        return loc.languages_button_german;
+      default:
+        return describeEnum(lang);
+    }
+  }
+
+  Border _getBorderIfSelected(BuildContext context, AppLanguage lang) {
+    String currentLanguageCode = Localizations.localeOf(context).languageCode;
+    if (describeEnum(lang) == currentLanguageCode) {
+      return Border.all(
+          color: Colors.black38, strokeAlign: StrokeAlign.outside, width: 3);
+    }
+    return null;
+  }
+
+  Color _getLangButtonBackgroundColor(BuildContext context, AppLanguage lang) {
+    String currentLanguageCode = Localizations.localeOf(context).languageCode;
+    if (describeEnum(lang) == currentLanguageCode) {
+      return backgroundColorSelected;
+    }
+    return backgroundColor;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
-
-    return SizedBox(
-      width: 200,
-      height: 30,
-      child: Consumer<LanguagesStore>(
-        builder: (context, languagesStore, _) => Stack(
-          children: <Widget>[
-            InkWell(
-              onTap: languagesStore.toggleLanguage,
-              child: Container(
-                height: 30,
-                decoration: BoxDecoration(
-                  color: backgroundColor,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Center(
-                        child: Text(
-                          loc.languages_button_english,
-                          style: TextStyle(
-                            fontFamily: 'Open Sans',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: textColor,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: Text(
-                          loc.languages_button_german,
-                          style: TextStyle(
-                            fontFamily: 'Open Sans',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: textColor,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            InkWell(
-              onTap: languagesStore.toggleLanguage,
-              child: AnimatedAlign(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.decelerate,
-                alignment: Localizations.localeOf(context).languageCode == 'en'
-                    ? Alignment.centerLeft
-                    : Alignment.centerRight,
-                child: Container(
-                  width: 100,
-                  height: 30,
-                  decoration: ShapeDecoration(
-                    color: buttonColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    Localizations.localeOf(context).languageCode == 'en'
-                        ? loc.languages_button_english
-                        : loc.languages_button_german,
-                    style: TextStyle(
-                      fontFamily: 'Open Sans',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: textColor,
-                    ),
-                  ),
-                ),
-              ),
-            )
-          ],
-        ),
-      ),
+    return ListView(
+      children: languageList
+          .map((lang) => Consumer<LanguagesStore>(
+              builder: (context, languageStore, _) => GestureDetector(
+                    onTap: () async => await languageStore.setLanguage(lang),
+                    child: FractionallySizedBox(
+                        widthFactor: 0.9,
+                        child: Container(
+                            margin: const EdgeInsets.only(top: 10),
+                            height: 30,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                border: _getBorderIfSelected(context, lang),
+                                color: _getLangButtonBackgroundColor(
+                                    context, lang),
+                                borderRadius: BorderRadius.circular(10)),
+                            child: Text(
+                              _localizedTextForLanguage(context, lang),
+                              style: TextStyle(
+                                  fontFamily: 'Open Sans',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: textColor),
+                            ))),
+                  )))
+          .toList(),
     );
   }
 

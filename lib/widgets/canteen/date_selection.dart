@@ -66,7 +66,7 @@ class DateSelection extends StatelessWidget {
 
     final formattedDate = Expanded(
       child: Text(
-        selectedDate == null ? '' : formatDate(selectedDate),
+        selectedDate == null ? '' : formatDate(loc, selectedDate),
         textAlign: TextAlign.center,
         style: const TextStyle(
           color: Colors.white,
