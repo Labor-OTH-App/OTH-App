@@ -481,7 +481,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
     // Invalid time, show error dialog and restart picker
     if (value != null &&
-        !(value.hour >= openingHour && value.hour <= closingHour)) {
+        (value.hour < openingHour || value.hour >= closingHour)) {
       await _showInvalidTimeDialog();
       return _pickTime(context, initialTime);
     }
