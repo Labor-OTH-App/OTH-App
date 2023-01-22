@@ -9,9 +9,9 @@ import 'package:provider/provider.dart';
 
 class FacultySelection extends StatelessWidget {
   const FacultySelection({
-    Key key,
     @required this.newFaculty,
     @required this.setNewFaculty,
+    Key key,
   }) : super(key: key);
 
   final String newFaculty;

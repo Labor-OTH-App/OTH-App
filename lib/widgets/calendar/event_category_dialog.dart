@@ -12,7 +12,7 @@ import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 
 class EventCategoryDialog extends StatefulWidget {
-  const EventCategoryDialog({Key key, @required this.selectedDate})
+  const EventCategoryDialog({@required this.selectedDate, Key key})
       : super(key: key);
 
   final DateTime selectedDate;
@@ -105,7 +105,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
 }
 
 class FilterList extends StatefulWidget {
-  const FilterList({Key key, @required this.eventCategories}) : super(key: key);
+  const FilterList({@required this.eventCategories, Key key}) : super(key: key);
 
   final List<EventCategory> eventCategories;
 

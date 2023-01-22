@@ -12,10 +12,10 @@ import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 
 class JobItemWidget extends StatefulWidget {
   const JobItemWidget({
-    Key key,
     @required this.jobItem,
     @required this.isFavorite,
     @required this.showDeleteDialog,
+    Key key,
   }) : super(key: key);
 
   final JobItem jobItem;
