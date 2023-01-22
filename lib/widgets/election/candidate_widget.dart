@@ -15,9 +15,9 @@ import 'package:oth_app/screens/election/candidate_detail_screen.dart';
 
 class CandidateWidget extends StatefulWidget {
   const CandidateWidget({
+    Key key,
     @required this.candidate,
     @required this.isFavorite,
-    Key key,
   }) : super(key: key);
 
   final Candidate candidate;

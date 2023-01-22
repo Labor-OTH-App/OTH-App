@@ -13,9 +13,9 @@ import 'package:table_calendar/table_calendar.dart';
 
 class Calendar extends StatefulWidget {
   const Calendar({
+    Key key,
     @required this.scrollToOffset,
     @required this.selectedDateCallback,
-    Key key,
   }) : super(key: key);
 
   final ScrollToOffsetCallback scrollToOffset;

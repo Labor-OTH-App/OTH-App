@@ -144,7 +144,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
 }
 
 class FacultyList extends StatefulWidget {
-  const FacultyList({@required this.faculties, Key key, this.additionalFeeds})
+  const FacultyList({Key key, @required this.faculties, this.additionalFeeds})
       : super(key: key);
 
   final List<Faculty> faculties;

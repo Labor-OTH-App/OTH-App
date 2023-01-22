@@ -21,7 +21,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 import 'package:uuid/uuid.dart';
 
 class EventDetailScreen extends StatefulWidget {
-  const EventDetailScreen({@required this.event, Key key}) : super(key: key);
+  const EventDetailScreen({Key key, @required this.event}) : super(key: key);
 
   static const routeName = '/event-details-screen';
 
@@ -571,8 +571,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
 class NotificationDialog extends StatefulWidget {
   const NotificationDialog({
-    @required this.event,
     Key key,
+    @required this.event,
     this.scaffoldState,
     this.isUpdate,
     this.updateNotification,
@@ -862,11 +862,11 @@ class CustomWidgetFactory extends WidgetFactory {
 class CustomHtmlWidget extends HtmlWidget {
   CustomHtmlWidget(
     String html, {
+    Key key,
     bool buildAsync,
     AsyncWidgetBuilder<Widget> buildAsyncBuilder,
     bool enableCaching,
     WidgetFactory Function() factoryBuilder,
-    Key key,
     Uri baseUrl,
     CustomStylesBuilder customStylesBuilder,
     CustomWidgetBuilder customWidgetBuilder,

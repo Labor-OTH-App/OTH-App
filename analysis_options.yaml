@@ -27,7 +27,7 @@ linter:
   rules:
     always_declare_return_types: true
     always_put_control_body_on_new_line: true
-    always_put_required_named_parameters_first: true
+    always_put_required_named_parameters_first: false  # contradicts convention (key as first parameter) in widgets
     always_specify_types: false  # contradicts avoid_types_on_closure_parameters, omit_local_variable_types
     always_use_package_imports: true
     avoid_annotating_with_dynamic: true

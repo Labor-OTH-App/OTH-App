@@ -19,9 +19,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class JobMarketSearchWidget extends StatefulWidget {
   const JobMarketSearchWidget({
+    Key key,
     @required this.filterOptions,
     @required this.selectedFilter,
-    Key key,
   }) : super(key: key);
 
   final JobFilterOptions filterOptions;
