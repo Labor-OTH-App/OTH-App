@@ -46,9 +46,8 @@ class NewsFeedStore {
   Future<List<FeedItem>> getAll() async {
     final recordSnapshots = await _feedStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final feedItem = FeedItem.fromJson(snapshot.value);
-      return feedItem;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => FeedItem.fromJson(snapshot.value))
+        .toList();
   }
 }

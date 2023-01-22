@@ -63,9 +63,8 @@ class FacultyStore {
   Future<List<Faculty>> getAll() async {
     final recordSnapshots = await _facultyStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final faculty = Faculty.fromJson(snapshot.value);
-      return faculty;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => Faculty.fromJson(snapshot.value))
+        .toList();
   }
 }

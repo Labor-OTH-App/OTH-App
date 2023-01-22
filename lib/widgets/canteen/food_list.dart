@@ -240,7 +240,7 @@ class _FoodListState extends State<FoodList> {
                 ),
               ),
             )
-          : () => {};
+          : () {};
 
   Widget _buildTrailingIcon(Food food) => Column(
         crossAxisAlignment: CrossAxisAlignment.end,

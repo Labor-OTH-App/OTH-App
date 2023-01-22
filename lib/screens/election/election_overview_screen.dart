@@ -499,7 +499,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
             10,
             const Icon(Icons.info, size: 30, color: Colors.transparent),
           ),
-          () => {},
+          () {},
         )
       ],
     );

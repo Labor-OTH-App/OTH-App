@@ -26,10 +26,9 @@ class ElectionService {
   Future<List<Candidate>> getCandidates() async {
     try {
       final response = await _baseService.get(APIConfig.electionCandidatesApi);
-      final candidatesRaw = List<dynamic>.from(response.data);
-      final candidates =
-          candidatesRaw.map((job) => Candidate.fromJson(job)).toList();
-      return candidates;
+      return List<dynamic>.of(response.data)
+          .map((job) => Candidate.fromJson(job))
+          .toList();
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting cadidates.', error, stacktrace);
       return Future.error(error);

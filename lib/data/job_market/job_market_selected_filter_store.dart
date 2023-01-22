@@ -41,9 +41,8 @@ class JobMarketSelectedFilterStore {
   Future<List<JobFilter>> getAll() async {
     final recordSnapshots = await _jobFilterStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final jobFilter = JobFilter.fromMap(snapshot.value);
-      return jobFilter;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => JobFilter.fromMap(snapshot.value))
+        .toList();
   }
 }

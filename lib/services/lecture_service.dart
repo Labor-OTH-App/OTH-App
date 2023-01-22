@@ -9,11 +9,8 @@ class LectureService {
     final response = await _baseService
         .get('${APIConfig.facultyPath}/$facultyId${APIConfig.lecturesPath}');
 
-    final rawLectures = List.from(response.data);
-
-    final lectures =
-        rawLectures.map((lecture) => Lecture.fromJson(lecture)).toList();
-
-    return lectures;
+    return List<dynamic>.of(response.data)
+        .map((lecture) => Lecture.fromJson(lecture))
+        .toList();
   }
 }

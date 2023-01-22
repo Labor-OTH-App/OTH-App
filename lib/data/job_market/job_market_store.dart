@@ -46,9 +46,8 @@ class JobMarketStore {
   Future<List<JobItem>> getAll() async {
     final recordSnapshots = await _jobStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final jobItem = JobItem.fromJson(snapshot.value);
-      return jobItem;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => JobItem.fromJson(snapshot.value))
+        .toList();
   }
 }

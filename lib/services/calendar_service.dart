@@ -37,7 +37,7 @@ class CalendarService {
 
       // get events and deltaToken
       final responseData = Map<String, dynamic>.from(res.data);
-      final rawEvents = List.from(responseData['events']);
+      final rawEvents = List<dynamic>.of(responseData['events']);
       final String newDeltaToken = responseData['deltaToken'];
 
       // save new delta token

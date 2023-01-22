@@ -72,11 +72,9 @@ class JobMarketService {
         payload,
       );
 
-      final rawJobs = List<dynamic>.from(response.data);
-
-      final jobItems = rawJobs.map((job) => JobItem.fromJson(job)).toList();
-
-      return jobItems;
+      return List<dynamic>.of(response.data)
+          .map((job) => JobItem.fromJson(job))
+          .toList();
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting jobs.', error, stacktrace);
       return Future.error(error);

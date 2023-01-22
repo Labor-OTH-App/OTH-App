@@ -54,10 +54,9 @@ class TimetableStore {
   Future<List<Subject>> getAll() async {
     final recordSnapshots = await _timetableStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final subject = Subject.fromJson(snapshot.value);
-      return subject;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => Subject.fromJson(snapshot.value))
+        .toList();
   }
 
   Future<Subject> get(String subjectId) async {
@@ -65,9 +64,8 @@ class TimetableStore {
     final recordSnapshot =
         await _timetableStore.find(await _db, finder: finder);
 
-    if (recordSnapshot.isNotEmpty) {
-      return Subject.fromJson(recordSnapshot.first.value);
-    }
-    return null;
+    return (recordSnapshot.isNotEmpty)
+        ? Subject.fromJson(recordSnapshot.first.value)
+        : null;
   }
 }

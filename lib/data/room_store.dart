@@ -46,19 +46,17 @@ class RoomStore {
   Future<List<UniversityRoom>> getAll() async {
     final recordSnapshots = await _roomStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final room = UniversityRoom.fromJson(snapshot.value);
-      return room;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => UniversityRoom.fromJson(snapshot.value))
+        .toList();
   }
 
   Future<UniversityRoom> get(String roomId) async {
     final finder = Finder(filter: Filter.matches('id', roomId));
     final recordSnapshot = await _roomStore.find(await _db, finder: finder);
 
-    if (recordSnapshot.isNotEmpty) {
-      return UniversityRoom.fromJson(recordSnapshot.first.value);
-    }
-    return null;
+    return (recordSnapshot.isNotEmpty)
+        ? UniversityRoom.fromJson(recordSnapshot.first.value)
+        : null;
   }
 }

@@ -48,9 +48,8 @@ class CalendarCategoriesStore {
   Future<List<EventCategory>> getAll() async {
     final recordSnapshots = await _calendarCategoriesStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final category = EventCategory.fromJson(snapshot.value);
-      return category;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => EventCategory.fromJson(snapshot.value))
+        .toList();
   }
 }

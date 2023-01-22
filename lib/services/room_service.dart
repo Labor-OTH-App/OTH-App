@@ -7,17 +7,10 @@ class RoomService {
   final BaseService _baseService = BaseService();
 
   Future<List<UniversityRoom>> getUniversityRooms() async {
-    final res = await _baseService.get(APIConfig.roomsPath);
+    final response = await _baseService.get(APIConfig.roomsPath);
 
-    final rawRooms = List.from(res.data);
-
-    final parsedRooms = <UniversityRoom>[];
-
-    for (var i = 0; i < rawRooms.length; i++) {
-      final room = rawRooms[i];
-      parsedRooms.add(UniversityRoom.fromJson(room));
-    }
-
-    return parsedRooms;
+    return List<dynamic>.of(response.data)
+        .map((room) => UniversityRoom.fromJson(room))
+        .toList();
   }
 }

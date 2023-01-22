@@ -45,9 +45,9 @@ class RoomFinderStore {
 
   Future<List<Building>> getAll() async {
     final recordSnapshots = await _roomFinderStore.find(await _db);
-    return recordSnapshots.map((snapshot) {
-      final freeRooms = Building.fromJson(snapshot.value);
-      return freeRooms;
-    }).toList();
+
+    return recordSnapshots
+        .map((snapshot) => Building.fromJson(snapshot.value))
+        .toList();
   }
 }

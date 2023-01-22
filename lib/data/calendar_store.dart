@@ -57,10 +57,9 @@ class CalendarStore {
     final recordSnapshots = await _calendarStore.find(await _db);
 
     return _sortEvents(
-      recordSnapshots.map((snapshot) {
-        final event = Event.fromJson(snapshot.value);
-        return event;
-      }).toList(),
+      recordSnapshots
+          .map((snapshot) => Event.fromJson(snapshot.value))
+          .toList(),
     );
   }
 
@@ -77,10 +76,9 @@ class CalendarStore {
         await _calendarStore.find(await _db, finder: finder);
 
     return _sortEvents(
-      recordSnapshots.map((snapshot) {
-        final event = Event.fromJson(snapshot.value);
-        return event;
-      }).toList(),
+      recordSnapshots
+          .map((snapshot) => Event.fromJson(snapshot.value))
+          .toList(),
     );
   }
 

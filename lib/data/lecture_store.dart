@@ -46,19 +46,17 @@ class LectureStore {
   Future<List<Lecture>> getAll() async {
     final recordSnapshots = await _lectureStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final lecture = Lecture.fromJson(snapshot.value);
-      return lecture;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => Lecture.fromJson(snapshot.value))
+        .toList();
   }
 
   Future<Lecture> get(String lectureName) async {
     final finder = Finder(filter: Filter.matches('name', lectureName));
     final recordSnapshot = await _lectureStore.find(await _db, finder: finder);
 
-    if (recordSnapshot.isNotEmpty) {
-      return Lecture.fromJson(recordSnapshot.first.value);
-    }
-    return null;
+    return (recordSnapshot.isNotEmpty)
+        ? Lecture.fromJson(recordSnapshot.first.value)
+        : null;
   }
 }

@@ -47,10 +47,9 @@ class ElectionFavoriteStore {
   Future<List<Candidate>> getAll() async {
     final recordSnapshots = await _favoriteCandidateStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final candidate = Candidate.fromJson(snapshot.value);
-      return candidate;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => Candidate.fromJson(snapshot.value))
+        .toList();
   }
 
   Future<void> updateFavoriteCandidate(Candidate favoriteCandidate) async {

@@ -52,13 +52,10 @@ class RoomFinderService {
       // Making GET request
       final response = await _baseService.get(path, requestCount: requestCount);
 
-      // Parsing the buildings from the response
-      final rawBuildings = List.from(response.data);
-
-      final buildings =
-          rawBuildings.map((building) => Building.fromJson(building)).toList();
-
-      return buildings;
+      // Parsing and returning the buildings from the response
+      return List<dynamic>.of(response.data)
+          .map((building) => Building.fromJson(building))
+          .toList();
     } on Exception catch (error) {
       return Future.error(error);
     }
