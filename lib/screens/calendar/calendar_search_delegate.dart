@@ -56,7 +56,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     if (eventsInPast.isNotEmpty && eventsInFuture.isNotEmpty) {
       return ListView(
         primary: true,
-        children: [
+        children: <Widget>[
           if (eventsInFuture.isNotEmpty)
             _buildTitle('${_loc.calendar_search_upcoming_events}:')
           else

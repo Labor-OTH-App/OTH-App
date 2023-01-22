@@ -19,12 +19,12 @@ class JobFilter {
   factory JobFilter.fromMap(Map<String, dynamic> json) => JobFilter(
         jobTitle: json['jobtitle'],
         industries: json['industries'] == null
-            ? List.empty(growable: true)
+            ? List<JobIndustry>.empty()
             : List<dynamic>.of(json['industries'])
                 .map<JobIndustry>((x) => JobIndustry.fromJson(x))
                 .toList(),
         jobTypes: json['jobtypes'] == null
-            ? List.empty(growable: true)
+            ? List<JobType>.empty()
             : List<dynamic>.of(json['jobtypes'])
                 .map<JobType>((x) => JobType.fromJson(x))
                 .toList(),

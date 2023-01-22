@@ -87,7 +87,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
             padding: const EdgeInsets.only(top: 8),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
-              children: [
+              children: <Widget>[
                 Expanded(
                   child: CustomScrollView(
                     slivers: <Widget>[
@@ -238,7 +238,7 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
                 return Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
+                    children: <Widget>[
                       Text(
                         _loc.job_item_detail_loading_error,
                         textAlign: TextAlign.center,

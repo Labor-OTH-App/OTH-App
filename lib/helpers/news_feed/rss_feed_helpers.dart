@@ -20,7 +20,7 @@ class RssFeedHelpers {
   static const String gutUrl =
       'https://www.oth-regensburg.de/hochschule/organisation/verwaltung/abteilung-gebaeude-und-technik/rss-feed-nur-oth-app/rss.xml';
 
-  List<String> months = [
+  List<String> months = <String>[
     'Jan',
     'Feb',
     'Mar',
@@ -35,7 +35,7 @@ class RssFeedHelpers {
     'Dec'
   ];
 
-  List<Feed> getAdditionalFeeds() => [
+  List<Feed> getAdditionalFeeds() => <Feed>[
         Feed(rssUrl: rzUrl, alias: 'Rechenzentrum'),
         Feed(rssUrl: bibUrl, alias: 'Bibliothek'),
         Feed(rssUrl: presseUrl, alias: 'Presse'),

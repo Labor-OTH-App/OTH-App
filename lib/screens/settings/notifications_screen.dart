@@ -20,7 +20,7 @@ class NotificationsScreen extends StatelessWidget {
       body: BlocBuilder(
         bloc: BlocProvider.of<PushNotificationBloc>(context),
         builder: (context, state) => Column(
-          children: [
+          children: <Widget>[
             Visibility(
               maintainSize: true,
               maintainAnimation: true,
@@ -92,7 +92,7 @@ class _Error extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
+      children: <Widget>[
         Text(
           loc.notifications_error,
           style: TextStyle(

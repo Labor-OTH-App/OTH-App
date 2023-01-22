@@ -59,7 +59,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         shortName: '',
         professor: '',
         generalNote: '',
-        occurrences: [],
+        occurrences: <Occurrence>[],
       );
       _newOccurrences = 1;
     } else {
@@ -87,7 +87,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         builder: (ctx) => AlertDialog(
           title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
           content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
-          actions: [
+          actions: <Widget>[
             TextButton(
               child: Text(
                 _loc.timetable_add_subject_dialog_not_saved_cancel,
@@ -211,7 +211,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         builder: (ctx) => AlertDialog(
           title: Text(title),
           content: Text(content),
-          actions: [
+          actions: <Widget>[
             TextButton(
               onPressed: Navigator.of(context).pop,
               child: Text(
@@ -324,7 +324,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     Occurrence newOcc,
     SemesterPeriod currentPeriod,
   ) async {
-    newOcc.timetableOccurrences = [];
+    newOcc.timetableOccurrences = <TimetableOccurrence>[];
     var i = 0;
     do {
       final newTtOcc = TimetableOccurrence(
@@ -439,7 +439,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
             decoration: const BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.all(Radius.circular(28)),
-              boxShadow: [
+              boxShadow: <BoxShadow>[
                 BoxShadow(
                   color: Colors.black12,
                   blurRadius: 2,

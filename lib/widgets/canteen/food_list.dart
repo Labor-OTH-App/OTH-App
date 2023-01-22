@@ -128,7 +128,7 @@ class _FoodListState extends State<FoodList> {
   ) =>
       <Widget>[
         Stack(
-          children: [
+          children: <Widget>[
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
               child: Container(
@@ -139,7 +139,7 @@ class _FoodListState extends State<FoodList> {
             Card(
               elevation: 4,
               child: Row(
-                children: [
+                children: <Widget>[
                   Expanded(
                     child: Container(
                       decoration: const BoxDecoration(

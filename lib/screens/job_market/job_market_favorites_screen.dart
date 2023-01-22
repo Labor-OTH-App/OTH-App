@@ -109,7 +109,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
         builder: (context) => AlertDialog(
           title: Text(_loc.job_market_favorites_alert_remove_title),
           content: Text(_loc.job_market_favorites_alert_remove_content),
-          actions: [
+          actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(context).pop(ConfirmAction.cancel),
               child: Text(_loc.job_market_favorites_alert_remove_cancel),

@@ -38,7 +38,7 @@ class CanteenService {
       AppLogger.e('Error while fetching food.', error, stacktrace);
 
       if (error.response.statusCode == 404) {
-        return List.empty(growable: true);
+        return List<Food>.empty();
       } else {
         return Future.error(error);
       }

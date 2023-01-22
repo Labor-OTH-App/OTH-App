@@ -89,7 +89,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       }
     }
 
-    _favoriteCandidates = [];
+    _favoriteCandidates.clear();
     unawaited(_electionFavoriteStore.deleteAll());
   }
 

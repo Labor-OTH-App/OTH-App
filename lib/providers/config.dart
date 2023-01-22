@@ -7,6 +7,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:http2/transport.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/meta/faculty.dart';
+import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 // TODO(unknown): restructure config to use faculty bloc and service
@@ -55,7 +56,7 @@ class Config extends ChangeNotifier {
           identifier: newFaculty,
           selectedInFeed: true,
           name: '',
-          feeds: [],
+          feeds: <Feed>[],
         )
       ]);
     }
@@ -68,7 +69,7 @@ class Config extends ChangeNotifier {
 
   Future<void> loadFaculties(BuildContext context) async {
     final loc = AppLocalizations.of(context);
-    final defaultFaculties = [
+    final defaultFaculties = <Map<String, String>>[
       {
         'id': 'ANK',
         'name': loc.faculty_applied_natural_sciences_and_cultural_studies
@@ -91,12 +92,12 @@ class Config extends ChangeNotifier {
         await SecureSocket.connect(
           uri.host,
           uri.port,
-          supportedProtocols: ['h2'],
+          supportedProtocols: <String>['h2'],
         ),
       );
 
       final stream = transport.makeRequest(
-        [
+        <Header>[
           Header.ascii(':method', 'GET'),
           Header.ascii(':path', uri.path),
           Header.ascii(':scheme', uri.scheme),

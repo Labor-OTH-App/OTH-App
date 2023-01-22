@@ -70,13 +70,13 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
   }
 
   Widget _getLoadedContent(ElectionType type) => Column(
-        children: [
+        children: <Widget>[
           Padding(
             padding: const EdgeInsets.only(top: 12, left: 6, right: 6),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
+              children: <Widget>[
                 SizedBox(
                   width: (MediaQuery.of(context).size.width - 45) / 3,
                   child: TextButton(
@@ -175,7 +175,7 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
                                         child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
-                                          children: [Text(_whatTo)],
+                                          children: <Widget>[Text(_whatTo)],
                                         ),
                                       ),
                                     ],

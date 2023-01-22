@@ -34,7 +34,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       'https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2022_01.pdf';
 
   Completer<void> _refreshCompleter;
-  List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
+  List<Building> _freeRoomsItems = <Building>[];
   // go through all freeRoomsItems and their rooms to find filtered rooms
   List<Building> _searchedFreeRooms;
   final bool _searching = false; // true, wenn Eingabe vorhanden
@@ -153,7 +153,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+            children: <Widget>[
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
                 child: Center(

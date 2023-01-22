@@ -483,9 +483,9 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   }
 
   Widget _getOccurrenceFields() => Column(
-        children: [
+        children: <Widget>[
           Stack(
-            children: [
+            children: <Widget>[
               _getOccurrenceCard(),
               _getDeleteButton(),
             ],
@@ -512,7 +512,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children: <Widget>[
                 _getOccurrenceTitle(),
                 _getRepetitionField(),
                 _getDayAndType(),
@@ -542,7 +542,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         padding: const EdgeInsets.only(bottom: 4),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+          children: <Widget>[
             _getDayField(),
             _getSwitch(
               _loc.timetable_occurrence_form_lecture_abbr,
@@ -558,7 +558,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         padding: const EdgeInsets.only(bottom: 4),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+          children: <Widget>[
             SizedBox(
               width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
               child: Text(
@@ -581,7 +581,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         padding: const EdgeInsets.only(top: 5, bottom: 8),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+          children: <Widget>[
             _getStartTimeField(),
             _getEndTimeField(),
             _getRoomField(),
@@ -632,7 +632,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+          children: <Widget>[
             Text(
               option1,
               style: TextStyle(

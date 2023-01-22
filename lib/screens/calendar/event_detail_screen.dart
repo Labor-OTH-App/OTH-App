@@ -337,7 +337,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               slivers: <Widget>[
                 SliverList(
                   delegate: SliverChildListDelegate(
-                    [
+                    <Widget>[
                       ListTile(
                         leading: const Icon(
                           Icons.label_important,
@@ -394,7 +394,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ListTile(
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: [
+                          children: <Widget>[
                             IconButton(
                               icon: const Icon(
                                 Icons.edit,
@@ -421,9 +421,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             0: FixedColumnWidth(100),
                             1: FlexColumnWidth(),
                           },
-                          children: [
+                          children: <TableRow>[
                             TableRow(
-                              children: [
+                              children: <Widget>[
                                 Padding(
                                   padding: const EdgeInsets.only(left: 15),
                                   child: Text(

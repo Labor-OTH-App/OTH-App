@@ -120,7 +120,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                      children: [
+                                      children: <Widget>[
                                         Text(
                                           '${candidate.firstName} '
                                           '${candidate.lastName}',

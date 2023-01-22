@@ -57,7 +57,7 @@ class _CalendarState extends State<Calendar> {
 
   @override
   void initState() {
-    notificationDate = [];
+    notificationDate = <DateTime>[];
     unawaited(_getNotificationDates());
     super.initState();
     _calendarController = CalendarController();
@@ -307,7 +307,7 @@ class _CalendarState extends State<Calendar> {
                   day,
                   Theme.of(context).primaryColor,
                 ),
-                markersBuilder: (context, date, events, holidays) => [],
+                markersBuilder: (context, date, events, holidays) => <Widget>[],
               ),
             ),
           ),

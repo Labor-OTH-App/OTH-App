@@ -116,7 +116,7 @@ class BusConnectionService {
       AppLogger.e('Error while loading bus connections.', error, stacktrace);
 
       if (error.response.statusCode == 404) {
-        return [];
+        return List<BusLine>.empty();
       } else {
         return Future.error(error);
       }
@@ -228,7 +228,7 @@ class BusConnectionService {
       AppLogger.e('Error while fetching bus line info.', error, stacktrace);
 
       if (error.response.statusCode == 404) {
-        return [];
+        return List<BusLineInfo>.empty();
       } else {
         return Future.error(error);
       }

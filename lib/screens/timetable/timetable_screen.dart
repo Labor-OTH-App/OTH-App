@@ -33,7 +33,7 @@ class TimetableScreen extends StatefulWidget {
 }
 
 class _TimetableScreenState extends State<TimetableScreen> {
-  static const startTimes = [
+  static const startTimes = <String>[
     '8:15',
     '10:00',
     '11:45',
@@ -42,7 +42,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     '17:15',
     '19:00'
   ];
-  static const endTimes = [
+  static const endTimes = <String>[
     '9:45',
     '11:30',
     '13:30',
@@ -361,7 +361,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       final containerHeightAfter =
           (lectureEndTime.difference(occurrenceEnd).inMinutes / 90) *
               defaultTimeSlotHeight;
-      heights = [
+      heights = <double>[
         containerHeightBefore,
         defaultTimeSlotHeight - containerHeightBefore - containerHeightAfter,
         containerHeightAfter
@@ -370,14 +370,22 @@ class _TimetableScreenState extends State<TimetableScreen> {
       final lectureHeight =
           (lectureEndTime.difference(occurrenceStart).inMinutes / 90) *
               defaultTimeSlotHeight;
-      heights = [defaultTimeSlotHeight - lectureHeight, lectureHeight, 0.0];
+      heights = <double>[
+        defaultTimeSlotHeight - lectureHeight,
+        lectureHeight,
+        0
+      ];
     } else if (occurrenceEnd.isBefore(lectureEndTime)) {
       final lectureHeight =
           (occurrenceEnd.difference(lectureStartTime).inMinutes / 90) *
               defaultTimeSlotHeight;
-      heights = [0.0, lectureHeight, defaultTimeSlotHeight - lectureHeight];
+      heights = <double>[
+        0,
+        lectureHeight,
+        defaultTimeSlotHeight - lectureHeight
+      ];
     } else {
-      heights = [0.0, defaultTimeSlotHeight, 0.0];
+      heights = <double>[0, defaultTimeSlotHeight, 0];
     }
 
     // 0: heightBefore, 1: heightOfOccurrence, 2: heightAfter
@@ -410,7 +418,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       final containerHeightAfter =
           (lectureEndTime.difference(occurrenceEnd).inMinutes / 105) *
               longTimeSlotHeight;
-      heights = [
+      heights = <double>[
         containerHeightBefore,
         longTimeSlotHeight - containerHeightBefore - containerHeightAfter,
         containerHeightAfter
@@ -419,14 +427,14 @@ class _TimetableScreenState extends State<TimetableScreen> {
       final lectureHeight =
           (lectureEndTime.difference(occurrenceStart).inMinutes / 105) *
               longTimeSlotHeight;
-      heights = [longTimeSlotHeight - lectureHeight, lectureHeight, 0.0];
+      heights = <double>[longTimeSlotHeight - lectureHeight, lectureHeight, 0];
     } else if (occurrenceEnd.isBefore(lectureEndTime)) {
       final lectureHeight =
           (occurrenceEnd.difference(lectureStartTime).inMinutes / 105) *
               longTimeSlotHeight;
-      heights = [0.0, lectureHeight, longTimeSlotHeight - lectureHeight];
+      heights = <double>[0, lectureHeight, longTimeSlotHeight - lectureHeight];
     } else {
-      heights = [0.0, longTimeSlotHeight, 0.0];
+      heights = <double>[0, longTimeSlotHeight, 0];
     }
 
     // 0: heightBefore, 1: heightOfOccurrence, 2: heightAfter
@@ -438,7 +446,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           title: Text(_loc.timetable_alert_dialog_title),
           content: Text(_loc.timetable_alert_dialog_content),
-          actions: [
+          actions: <Widget>[
             TextButton(
               onPressed: Navigator.of(context).pop,
               child: Text(
@@ -460,7 +468,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       body: Padding(
         padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
         child: Stack(
-          children: [
+          children: <Widget>[
             _getMonth(),
             _getTimetable(),
           ],
@@ -537,7 +545,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
       );
 
   Widget _buildTimetablePage(BuildContext context, int week) => Column(
-        children: [
+        children: <Widget>[
           _getDays(),
           _getTimetableForDays(week - 999),
         ],
@@ -550,7 +558,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           borderRadius: const BorderRadius.all(Radius.circular(8)),
         ),
         child: Row(
-          children: [
+          children: <Widget>[
             _getCalendarWeek(),
             const VerticalDivider(
               color: Colors.grey,
@@ -575,7 +583,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
         width: _timeSlotWidth,
         child: Column(
-          children: [
+          children: <Widget>[
             Text(
               _loc.timetable_cw_abbr,
               textAlign: TextAlign.center,
@@ -622,7 +630,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         width: _timeSlotWidth,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+          children: <Widget>[
             Text(
               getLocalizedWeekdayByIndex(context, index)[0].toUpperCase(),
               style: const TextStyle(
@@ -655,7 +663,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         width: _timeSlotWidth,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+          children: <Widget>[
             Text(
               getLocalizedWeekdayByIndex(context, index)[0].toUpperCase(),
               style: const TextStyle(
@@ -862,7 +870,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
           padding: const EdgeInsets.all(4),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+            children: <Widget>[
               Text(startTimes[index]),
               Text(endTimes[index]),
             ],
@@ -896,7 +904,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
         _isLongSlot(numberOfClass) ? longTimeSlotHeight : defaultTimeSlotHeight;
 
     return Column(
-      children: [
+      children: <Widget>[
         InkWell(
           onTap: _openSubjectOverviewScreen,
           child: Container(
@@ -928,7 +936,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
                 child: heights[1] >= 36
                     ? Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
+                        children: <Widget>[
                           Expanded(
                             child: Align(
                               alignment: Alignment.bottomCenter,

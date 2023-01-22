@@ -112,7 +112,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+            children: <Widget>[
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
                 child: Center(

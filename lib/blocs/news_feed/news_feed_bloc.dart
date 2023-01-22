@@ -75,7 +75,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       try {
         final faculties = await _facultyStore.getAll();
         var additionalFeeds = await _getAdditionalSelectedFeeds();
-        additionalFeeds ??= List.empty();
+        additionalFeeds ??= List<Feed>.empty();
         final feedItems = await _loadFeedItems(faculties, additionalFeeds);
         final newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
@@ -179,8 +179,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
   Future<List<Feed>> _getAdditionalSelectedFeeds() async {
     final prefs = await SharedPreferences.getInstance();
-    var additionalFeedsStringList = <String>[];
-    additionalFeedsStringList = prefs.getStringList('selected_feeds');
+    final additionalFeedsStringList = prefs.getStringList('selected_feeds');
     final allAdditionalFeeds = RssFeedHelpers().getAdditionalFeeds();
     final additionalFeeds = <Feed>[];
     if (additionalFeedsStringList != null) {

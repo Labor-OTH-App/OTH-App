@@ -172,7 +172,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                   ),
                                   Flexible(
                                     child: Wrap(
-                                      children: [
+                                      children: <Widget>[
                                         Padding(
                                           padding: const EdgeInsets.only(
                                             left: 9,
@@ -200,7 +200,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                   ),
                                   Flexible(
                                     child: Wrap(
-                                      children: [
+                                      children: <Widget>[
                                         Padding(
                                           padding: const EdgeInsets.only(
                                             left: 9,
@@ -247,7 +247,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
         builder: (context) => AlertDialog(
           title: Text(_loc.job_market_item_alert_title),
           content: Text(_loc.job_market_item_alert_content),
-          actions: [
+          actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(context).pop(ConfirmAction.cancel),
               child: Text(_loc.job_market_item_alert_cancel),

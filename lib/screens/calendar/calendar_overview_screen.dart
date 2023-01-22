@@ -52,7 +52,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     final now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     _scrollController = ScrollController();
-    notificationTitle = [];
+    notificationTitle = <String>[];
   }
 
   Future<void> _refresh() async {
@@ -389,7 +389,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+            children: <Widget>[
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
                 child: Center(

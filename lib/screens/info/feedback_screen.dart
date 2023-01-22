@@ -31,7 +31,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   static bool _msgEmpty = false;
 
   static String _selectedCat;
-  final categoryTypes = ['Bug', 'Feedback', 'Idea'];
+  final categoryTypes = <String>['Bug', 'Feedback', 'Idea'];
 
   List<Uint8List> selectedImages = [];
   AssetImage emptyImg =
@@ -276,8 +276,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     @required int iImg,
   }) =>
       GestureDetector(
-        onLongPress: () async => [_showImageDeleteDialog(context, iImg)],
-        onTap: () async => [_showImage(context, img, iImg)],
+        onLongPress: () async =>
+            <Future<void>>[_showImageDeleteDialog(context, iImg)],
+        onTap: () async => <Future<void>>[_showImage(context, img, iImg)],
         child: SizedBox(
           width: 48,
           height: 48,

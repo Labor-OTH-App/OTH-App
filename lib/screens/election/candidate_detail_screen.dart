@@ -75,12 +75,12 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
-                    children: [
+                    children: <Widget>[
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: <Widget>[
                           Column(
-                            children: [
+                            children: <Widget>[
                               CircleAvatar(
                                 radius: 40,
                                 backgroundColor: Colors.grey,
@@ -95,7 +95,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                               padding: const EdgeInsets.all(8),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
+                                children: <Widget>[
                                   Text(
                                     '${candidate.firstName} '
                                     '${candidate.lastName}',
@@ -158,7 +158,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: <Widget>[
                           const Text(''),
                           Text(
                             '  ${_loc.election_candidate_election_targets}: \n',

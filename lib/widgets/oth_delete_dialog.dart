@@ -24,7 +24,7 @@ class OthDeleteDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       title: Text(title),
       content: Text(contentText),
-      actions: [
+      actions: <Widget>[
         TextButton(
           onPressed: onCancel ?? Navigator.of(context).pop,
           child: Text(

@@ -19,7 +19,7 @@ class PdfFromDataScreen extends StatelessWidget {
   ) async {
     try {
       await Share.shareXFiles(
-        [XFile(pdfDocument.filePath)],
+        <XFile>[XFile(pdfDocument.filePath)],
         subject: 'Job Details',
       );
     } on Exception catch (error, stacktrace) {
@@ -43,7 +43,7 @@ class PdfFromDataScreen extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         title: Text(loc.pdf_from_data_title),
-        actions: [
+        actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.share),
             onPressed: () async => _sharePdf(context, arguments.pdf, loc),

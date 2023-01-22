@@ -42,8 +42,8 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
   _JobMarketScreenState() {
     _selectedFilter ??= JobFilter(
       jobTitle: '',
-      industries: List.empty(growable: true),
-      jobTypes: List.empty(growable: true),
+      industries: <JobIndustry>[],
+      jobTypes: <JobType>[],
       country: '',
     );
   }
@@ -168,7 +168,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+          children: <Widget>[
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
               child: Center(

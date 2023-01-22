@@ -68,7 +68,7 @@ class EventTile extends StatelessWidget {
           ),
           height: _listTileHeight,
           child: Row(
-            children: [
+            children: <Widget>[
               Padding(
                 padding: const EdgeInsets.only(top: 6, bottom: 4),
                 child: Container(
@@ -86,7 +86,7 @@ class EventTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
-                    children: [
+                    children: <Widget>[
                       Text(
                         event.name,
                         maxLines: 1,

@@ -73,6 +73,7 @@ import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/services/languages_service.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:provider/provider.dart';
+import 'package:provider/single_child_widget.dart';
 import 'package:rxdart/rxdart.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -168,7 +169,7 @@ class OthApp extends StatelessWidget {
     final loc = AppLocalizations.of(context);
 
     return MultiProvider(
-      providers: [
+      providers: <SingleChildWidget>[
         // Change Notifier
         ChangeNotifierProvider(create: (_) => Config()),
         ChangeNotifierProvider(create: (_) => LanguagesStore()),
@@ -326,7 +327,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           content: receivedNotification.body != null
               ? Text(receivedNotification.body)
               : null,
-          actions: [
+          actions: <Widget>[
             CupertinoDialogAction(
               isDefaultAction: true,
               child: Text(_loc?.home_received_notification_okay ?? ''),
@@ -431,7 +432,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   height: containerHeight * 2,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
-                    boxShadow: const [
+                    boxShadow: const <BoxShadow>[
                       BoxShadow(
                         color: Colors.black26,
                         offset: Offset(0, 5),
@@ -455,7 +456,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       onPressed: () async => Navigator.of(context)
                           .pushNamed(ElectionOverviewScreen.routeName),
                       child: Column(
-                        children: [
+                        children: <Widget>[
                           Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
@@ -464,7 +465,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             height: containerHeight,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
+                              children: <Widget>[
                                 ImageIcon(
                                   const AssetImage(
                                     'assets/icons/election/dropping-vote-in-box.png',

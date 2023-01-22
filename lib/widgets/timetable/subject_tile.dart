@@ -104,9 +104,9 @@ class _SubjectTileState extends State<SubjectTile> {
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+            children: <Widget>[
               Row(
-                children: [
+                children: <Widget>[
                   Container(
                     width: SubjectTile.colorContainerWidth,
                     decoration: BoxDecoration(
@@ -132,7 +132,7 @@ class _SubjectTileState extends State<SubjectTile> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: <Widget>[
                           AutoSizeText(
                             widget.subject.name,
                             style: const TextStyle(

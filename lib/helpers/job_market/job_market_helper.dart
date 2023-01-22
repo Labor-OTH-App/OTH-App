@@ -1,7 +1,7 @@
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 
 List<int> jobIndustryListToIdList(List<JobIndustry> list) {
-  final idList = List<int>.empty(growable: true);
+  final idList = <int>[];
 
   for (var i = 0; i < list.length; i++) {
     idList.add(list[i].id);
@@ -14,7 +14,7 @@ List<int> jobIndustryListToKeyList(
   List<JobIndustry> list,
   List<JobIndustry> allIndustries,
 ) {
-  final keyList = List<int>.empty(growable: true);
+  final keyList = <int>[];
 
   for (var i = 0; i < list.length; i++) {
     for (var k = 0; k < allIndustries.length; k++) {
@@ -28,7 +28,7 @@ List<int> jobIndustryListToKeyList(
 }
 
 List<int> jobTypeListToIdList(List<JobType> list) {
-  final idList = List<int>.empty(growable: true);
+  final idList = <int>[];
 
   for (var i = 0; i < list.length; i++) {
     idList.add(list[i].id);
@@ -37,7 +37,7 @@ List<int> jobTypeListToIdList(List<JobType> list) {
 }
 
 List<int> jobTypeListToKeyList(List<JobType> list, List<JobType> allJobTypes) {
-  final keyList = List<int>.empty(growable: true);
+  final keyList = <int>[];
 
   for (var i = 0; i < list.length; i++) {
     for (var k = 0; k < allJobTypes.length; k++) {

@@ -130,7 +130,7 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
         builder: (context) => AlertDialog(
           title: Text(_loc.election_candidate_favorites_dialog_title),
           content: Text(_loc.election_candidate_favorites_dialog_content),
-          actions: [
+          actions: <Widget>[
             TextButton(
               child: Text(_loc.election_candidate_favorites_dialog_cancel),
               onPressed: () => Navigator.of(context).pop(ConfirmAction.cancel),

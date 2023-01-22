@@ -105,7 +105,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
               decoration: BoxDecoration(
                 color: Theme.of(context).primaryColor,
                 borderRadius: const BorderRadius.all(Radius.circular(8)),
-                boxShadow: const [
+                boxShadow: const <BoxShadow>[
                   BoxShadow(
                     color: Colors.black26,
                     offset: Offset(0, 5),
@@ -392,7 +392,7 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
                     decoration: BoxDecoration(
                       color: Theme.of(context).primaryColor,
                       borderRadius: const BorderRadius.all(Radius.circular(8)),
-                      boxShadow: const [
+                      boxShadow: const <BoxShadow>[
                         BoxShadow(
                           color: Colors.black26,
                           offset: Offset(0, 5),

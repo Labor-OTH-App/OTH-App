@@ -106,13 +106,13 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
       );
 
   Widget _getLoadedContent(List<Candidate> candidates, String type) => Column(
-        children: [
+        children: <Widget>[
           Padding(
             padding: const EdgeInsets.only(top: 12, left: 6, right: 6),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
+              children: <Widget>[
                 SizedBox(
                   width: (MediaQuery.of(context).size.width - 45) / 3,
                   child: TextButton(
@@ -191,7 +191,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+          children: <Widget>[
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
               child: Text(
@@ -208,7 +208,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
     String type,
   ) {
     if (candidates.isEmpty) {
-      return List.empty();
+      return List<Candidate>.empty();
     }
     final filteredCandidates = <Candidate>[];
     for (final candidate in candidates) {
@@ -231,7 +231,7 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
           }
         }
       } else {
-        return List.empty();
+        return List<Candidate>.empty();
       }
     }
     return filteredCandidates;

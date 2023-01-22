@@ -95,7 +95,7 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Theme.of(context).colorScheme.secondary,
-                      boxShadow: const [
+                      boxShadow: const <BoxShadow>[
                         BoxShadow(
                           color: Colors.black26,
                           offset: Offset(0, 5),

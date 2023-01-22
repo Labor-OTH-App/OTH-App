@@ -39,11 +39,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   bool _isEndTimeSelected = false;
   String dropDownRoomTypeValue;
   String dropDownEquipmentValue;
-  List<MultiSelectDialogItem<int>> multiItem = List.empty(growable: true);
+  List<MultiSelectDialogItem<int>> multiItem = [];
   Set<int> multiSelectedEqKey = {};
-  List<Equipment> multiSelectedEqValues = List.empty(growable: true);
+  List<Equipment> multiSelectedEqValues = [];
   Set<int> multiSelectedRoomTypeKey = {};
-  List<String> multiSelectedRoomTypeValues = List.empty(growable: true);
+  List<String> multiSelectedRoomTypeValues = [];
   MediaQueryData queryData;
 
   String buildingLetter;
@@ -220,8 +220,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     List<Equipment> multiSelectItems,
     String title,
   ) async {
-    multiSelectedEqValues = [];
-    multiItem = [];
+    multiSelectedEqValues = <Equipment>[];
+    multiItem = <MultiSelectDialogItem<int>>[];
     populateMultiselectEq(multiSelectItems);
     final items = multiItem;
 
@@ -247,7 +247,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     } else {
       setState(() {
         multiSelectedEqKey = <int>{};
-        multiSelectedEqValues = [];
+        multiSelectedEqValues = <Equipment>[];
       });
     }
   }
@@ -257,8 +257,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     List<dynamic> multiSelectItems,
     String title,
   ) async {
-    multiSelectedRoomTypeValues = [];
-    multiItem = [];
+    multiSelectedRoomTypeValues = <String>[];
+    multiItem = <MultiSelectDialogItem<int>>[];
     populateMultiselectRT(multiSelectItems);
     final items = multiItem;
 
@@ -284,7 +284,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     } else if (selectedValues.isEmpty) {
       setState(() {
         multiSelectedRoomTypeKey = <int>{};
-        multiSelectedRoomTypeValues = [];
+        multiSelectedRoomTypeValues = <String>[];
       });
     }
   }
@@ -305,7 +305,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     Set selection,
     List<dynamic> multiItems,
   ) {
-    final selectedMultiList = List<String>.empty(growable: true);
+    final selectedMultiList = <String>[];
     if (selection != null) {
       for (final int x in selection.toList()) {
         selectedMultiList.add(multiItems[x].toString());
@@ -318,7 +318,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     Set selection,
     List<Equipment> eq,
   ) {
-    final selectedMultiList = List<Equipment>.empty(growable: true);
+    final selectedMultiList = <Equipment>[];
     if (selection != null) {
       for (final int x in selection.toList()) {
         selectedMultiList.add(eq[x]);
@@ -533,7 +533,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
           context: context,
           builder: (context) => AlertDialog(
             title: Row(
-              children: [
+              children: <Widget>[
                 const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
                 Text(
                   ' ${_loc.freerooms_filter_dialog_error}',
@@ -546,7 +546,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
               width: MediaQuery.of(context).size.width * 0.30,
               child: Text(_loc.freerooms_filter_dialog_choose_time),
             ),
-            actions: [
+            actions: <Widget>[
               TextButton(
                 onPressed: Navigator.of(context).pop,
                 child: Text(
@@ -612,11 +612,11 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       _isStartTimeSelected = false;
       selectedEndTime = TimeOfDay.now();
       _isEndTimeSelected = false;
-      multiSelectedEqValues = List.empty(growable: true);
-      multiSelectedRoomTypeValues = List.empty(growable: true);
+      multiSelectedEqValues = <Equipment>[];
+      multiSelectedRoomTypeValues = <String>[];
       dropDownRoomTypeValue = null;
       dropDownEquipmentValue = null;
-      multiItem = List.empty(growable: true);
+      multiItem = <MultiSelectDialogItem<int>>[];
       multiSelectedEqKey = <int>{};
       multiSelectedRoomTypeKey = <int>{};
     });

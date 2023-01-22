@@ -31,7 +31,7 @@ class RoomItemWidget extends StatefulWidget {
 
 class _RoomItemWidgetState extends State<RoomItemWidget> {
   AppLocalizations _loc;
-  List<String> eqItems = List<String>.empty(growable: true);
+  List<String> eqItems = <String>[];
   MediaQueryData queryData;
 
   static const foodSizeFilter = 16.0;
@@ -185,7 +185,7 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         widget.room.times[0].end == 'end') {
       return Row(
         mainAxisAlignment: MainAxisAlignment.end,
-        children: [
+        children: <Widget>[
           Text(
             _loc.room_item_free_until_8pm.toUpperCase(),
             style: const TextStyle(fontSize: 17, color: Colors.black),

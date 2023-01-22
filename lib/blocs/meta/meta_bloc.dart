@@ -20,9 +20,9 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
 
     _selectedJobFilter = JobFilter(
       jobTitle: '',
-      jobTypes: List<JobType>.empty(growable: true),
+      jobTypes: <JobType>[],
       country: '',
-      industries: List<JobIndustry>.empty(growable: true),
+      industries: <JobIndustry>[],
     );
   }
 

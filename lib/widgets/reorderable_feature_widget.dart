@@ -796,7 +796,7 @@ class _RearrangeableFeaturePageviewState
       var rowsToAdd = <Widget>[];
       // First, the election button is added as the first element of the page / column if it is not null (meaning the election is active)
       if (widget.electionButton != null) {
-        rowsToAdd = [
+        rowsToAdd = <Widget>[
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: <Widget>[

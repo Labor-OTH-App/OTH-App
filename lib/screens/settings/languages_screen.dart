@@ -37,7 +37,7 @@ class LanguagesScreen extends StatelessWidget {
         //     child: Column(
         //   mainAxisAlignment: MainAxisAlignment.start,
         //   crossAxisAlignment: CrossAxisAlignment.center,
-        //   children: [
+        //   children: <Widget>[
         //     Expanded(child: Text('${loc.languages_select}: ')),
         //     const SizedBox(width: 15),
         //     const LanguagesSwitcher()

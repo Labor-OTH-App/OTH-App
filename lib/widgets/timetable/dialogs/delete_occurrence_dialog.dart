@@ -35,7 +35,7 @@ class DeleteOccurrenceDialog extends StatelessWidget {
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
+          children: <Widget>[
             _getButton(
               context,
               loc.timetable_dialogs_delete_occurrence_dialog_element,
@@ -63,7 +63,7 @@ class DeleteOccurrenceDialog extends StatelessWidget {
       InkWell(
         onTap: onTap,
         child: Row(
-          children: [
+          children: <Widget>[
             Expanded(
               child: Container(
                 height: buttonHeight,

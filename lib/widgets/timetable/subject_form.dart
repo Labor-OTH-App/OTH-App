@@ -131,7 +131,7 @@ class _SubjectFormState extends State<SubjectForm> {
   }
 
   List<String> _getProfSuggestions(String query) {
-    final matches = List<String>.empty(growable: true);
+    final matches = <String>[];
     for (final prof in _professors) {
       if ((prof.foreName + prof.longName).length > 8) {
         matches.add('${prof.longName} ${prof.foreName}');
@@ -250,7 +250,7 @@ class _SubjectFormState extends State<SubjectForm> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: <Widget>[
             Padding(
               padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
               child: Text(
@@ -265,7 +265,7 @@ class _SubjectFormState extends State<SubjectForm> {
               padding: const EdgeInsets.only(top: 8, bottom: 4),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
+                children: <Widget>[
                   _getNameField(),
                   _getShortNameField(),
                 ],
@@ -275,7 +275,7 @@ class _SubjectFormState extends State<SubjectForm> {
               padding: const EdgeInsets.only(top: 8, bottom: 4),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
+                children: <Widget>[
                   _getProfessorField(),
                   _getColorField(),
                 ],

@@ -72,7 +72,7 @@ class HelpScreen extends StatelessWidget {
   }
 
   Widget _buildHelpEntry(String title, String description) => Column(
-        children: [
+        children: <Widget>[
           Text(
             '$title\n',
             style: const TextStyle(

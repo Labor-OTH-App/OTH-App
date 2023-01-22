@@ -175,7 +175,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
         width: MediaQuery.of(context).size.width * 0.9,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
+          children: <Widget>[
             _getButton(
               context,
               _loc.timetable_dialogs_edit_occurrence_date_dialog_date,
@@ -203,7 +203,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
           ],
         ),
       ),
-      actions: [
+      actions: <Widget>[
         TextButton(
           onPressed: Navigator.of(context).pop,
           child: Text(
@@ -236,7 +236,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
       InkWell(
         onTap: onTap,
         child: Row(
-          children: [
+          children: <Widget>[
             Expanded(
               child: Container(
                 height: buttonHeight,
@@ -246,7 +246,7 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
+                  children: <Widget>[
                     Center(
                       child: Text(
                         text,

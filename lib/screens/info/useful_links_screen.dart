@@ -41,7 +41,7 @@ class UsefulLinksScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: ListTile.divideTiles(
           context: context,
-          tiles: [
+          tiles: <Widget>[
             _buildDivider(loc.useful_links_divider_common, context),
             _buildListTile(
               loc.useful_links_btn_webmail,

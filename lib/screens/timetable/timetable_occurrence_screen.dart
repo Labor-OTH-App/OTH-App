@@ -289,7 +289,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Stack(
-              children: [
+              children: <Widget>[
                 _getTimetableOccurrenceInfos(),
                 _getTitleWidget(),
               ],
@@ -311,11 +311,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       );
 
   Widget _getTimetableOccurrenceInfos() => Column(
-        children: [
+        children: <Widget>[
           DecoratedBox(
             decoration: const BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(8)),
-              boxShadow: [
+              boxShadow: <BoxShadow>[
                 BoxShadow(
                   color: Colors.black12,
                   blurRadius: 2,
@@ -327,7 +327,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               padding: const EdgeInsets.only(top: 44),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [
+                children: <Widget>[
                   Container(
                     height: 6,
                     color: darkerColor,
@@ -377,7 +377,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+          children: <Widget>[
             _getColorContainer(),
             _getTitle(),
           ],
@@ -419,7 +419,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         height: basicInfoTileHeight,
         color: color,
         child: Row(
-          children: [
+          children: <Widget>[
             Padding(
               padding: EdgeInsets.only(left: 8, right: _editMode ? 4.0 : 8.0),
               child: Icon(icon, color: Theme.of(context).primaryColor),
@@ -446,7 +446,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           padding: const EdgeInsets.only(right: 8),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+            children: <Widget>[
               Container(
                 constraints: BoxConstraints(
                   minHeight: textFieldHeight,
@@ -489,7 +489,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: <Widget>[
             Padding(
               padding: EdgeInsets.only(
                 left: 8,
@@ -505,7 +505,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  children: <Widget>[
                     Padding(
                       padding: const EdgeInsets.only(right: 6, top: 2),
                       child: Text(
@@ -534,7 +534,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           padding: EdgeInsets.symmetric(vertical: _editMode ? 6.0 : 12.0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+            children: <Widget>[
               Padding(
                 padding: EdgeInsets.only(
                   left: 8,
@@ -554,7 +554,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                    children: <Widget>[
                       Padding(
                         padding: const EdgeInsets.only(right: 6, top: 2),
                         child: Text(
@@ -577,7 +577,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
-          children: [_getDeleteButton(), _getEditButton()],
+          children: <Widget>[_getDeleteButton(), _getEditButton()],
         ),
       );
 

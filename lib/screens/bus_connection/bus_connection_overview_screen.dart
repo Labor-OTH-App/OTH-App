@@ -152,7 +152,7 @@ class _BusConnectionOverviewScreenState
           child: DataTable(
             columnSpacing: 10,
             horizontalMargin: 5,
-            columns: [
+            columns: <DataColumn>[
               DataColumn(
                 label: Text(
                   _loc.bus_connection_station,
@@ -262,7 +262,7 @@ class _BusConnectionOverviewScreenState
 
   List<Widget> _buildBusLineGroup(List<BusLine> busLineList) => <Widget>[
         Stack(
-          children: [
+          children: <Widget>[
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
               child: Container(
@@ -301,7 +301,7 @@ class _BusConnectionOverviewScreenState
                 subtitle: Padding(
                   padding: const EdgeInsets.only(top: 5),
                   child: Row(
-                    children: [
+                    children: <Widget>[
                       Padding(
                         padding: EdgeInsets.zero,
                         child: Text(
