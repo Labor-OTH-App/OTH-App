@@ -462,57 +462,61 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     }
   }
 
+  /// Start time picker for start and end time filter
   Future<TimeOfDay> _pickTime(
       BuildContext context, TimeOfDay initialTime) async {
-    TimeOfDay value;
-    while (true) {
-      value = await showTimePicker(
-          context: context,
-          initialTime: initialTime,
-          builder: (BuildContext context, Widget child) {
-            return Theme(
-              data: ThemeData.dark(),
-              child: MediaQuery(
-                data: MediaQuery.of(context)
-                    .copyWith(alwaysUse24HourFormat: true),
-                child: child,
-              ),
-            );
-          });
+    TimeOfDay value = await showTimePicker(
+      context: context,
+      initialTime: initialTime,
+      builder: (BuildContext context, Widget child) {
+        return Theme(
+          data: ThemeData.dark(),
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+            child: child,
+          ),
+        );
+      },
+    );
 
-      if (value.hour >= openingHour && value.hour < closingHour) {
-        break;
-      } else {
-        await showDialog(
-            context: context,
-            builder: (context) {
-              return AlertDialog(
-                title: Row(children: [
-                  const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
-                  Text(' ${_loc.freerooms_filter_dialog_error}',
-                      style: const TextStyle(color: Color(0xFFD13D3D)))
-                ]),
-                content: SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.05,
-                  width: MediaQuery.of(context).size.width * 0.30,
-                  child: Text(_loc.freerooms_filter_dialog_choose_time),
-                ),
-                actions: [
-                  TextButton(
-                    child: Text(
-                      _loc.freerooms_filter_dialog_ok,
-                      style:
-                          const TextStyle(fontSize: 15, color: Colors.black87),
-                    ),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              );
-            });
-      }
+    // Invalid time, show error dialog and restart picker
+    if (value != null &&
+        (value.hour < openingHour || value.hour >= closingHour)) {
+      await _showInvalidTimeDialog();
+      return _pickTime(context, initialTime);
     }
 
     return value;
+  }
+
+  /// Displays dialog, that the chosen time is outside of the opening hours
+  Future<void> _showInvalidTimeDialog() async {
+    await showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Row(children: [
+            const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
+            Text(' ${_loc.freerooms_filter_dialog_error}',
+                style: const TextStyle(color: Color(0xFFD13D3D)))
+          ]),
+          content: SizedBox(
+            height: MediaQuery.of(context).size.height * 0.05,
+            width: MediaQuery.of(context).size.width * 0.30,
+            child: Text(_loc.freerooms_filter_dialog_choose_time),
+          ),
+          actions: [
+            TextButton(
+              child: Text(
+                _loc.freerooms_filter_dialog_ok,
+                style: const TextStyle(fontSize: 15, color: Colors.black87),
+              ),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<void> _selectStartTime(BuildContext context) async {
