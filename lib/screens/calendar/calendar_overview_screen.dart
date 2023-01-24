@@ -247,25 +247,14 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
       // Rounded corners for last event tile
       roundedCorners = i + 1 == eventsOfDay.length;
       // different color for every 2nd event
-      if (i.isOdd && activeNotifications != null) {
+      final eventTileColor = (i.isOdd) ? _secondEventTileColor : Colors.white;
+      if (activeNotifications != null) {
         if (notificationTitle.contains(eventsOfDay[i].eventId)) {
           eventsOfDay[i].isNotificationSet = true;
         }
         eventTiles.add(
           EventTile(
-            color: _secondEventTileColor,
-            event: eventsOfDay[i],
-            roundedCorners: roundedCorners,
-            activeNotifications: activeNotifications,
-          ),
-        );
-      } else if (activeNotifications != null) {
-        if (notificationTitle.contains(eventsOfDay[i].eventId)) {
-          eventsOfDay[i].isNotificationSet = true;
-        }
-        eventTiles.add(
-          EventTile(
-            color: Colors.white,
+            color: eventTileColor,
             event: eventsOfDay[i],
             roundedCorners: roundedCorners,
             activeNotifications: activeNotifications,
