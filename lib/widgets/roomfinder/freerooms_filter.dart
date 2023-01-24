@@ -290,14 +290,14 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   void populateMultiselectRT(List<dynamic> multiSelectItems) {
-    for (var v = 0; v < multiSelectItems.length; v++) {
-      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v]));
+    for (var value = 0; value < multiSelectItems.length; value++) {
+      multiItem.add(MultiSelectDialogItem(value, multiSelectItems[value]));
     }
   }
 
   void populateMultiselectEq(List<Equipment> multiSelectItems) {
-    for (var v = 0; v < multiSelectItems.length; v++) {
-      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].name));
+    for (var value = 0; value < multiSelectItems.length; value++) {
+      multiItem.add(MultiSelectDialogItem(value, multiSelectItems[value].name));
     }
   }
 

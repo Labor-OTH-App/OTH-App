@@ -21,7 +21,7 @@ class CalendarCategoriesStore {
     if (saveSelection) {
       final savedCategories = await getAll();
       for (final category in savedCategories) {
-        final index = categories.indexWhere((f) => f.name == category.name);
+        final index = categories.indexWhere((cat) => cat.name == category.name);
         if (index != -1) {
           if (category.isSelected) {
             categories[index].isSelected = true;

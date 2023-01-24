@@ -28,7 +28,7 @@ class FacultyStore {
       final savedFaculties = await getAll();
       for (final faculty in savedFaculties) {
         final index =
-            faculties.indexWhere((f) => f.identifier == faculty.identifier);
+            faculties.indexWhere((fac) => fac.identifier == faculty.identifier);
         if (faculty.selectedInFeed) {
           faculties[index].selectedInFeed = true;
         }

@@ -489,15 +489,16 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     unawaited(_getNotificationNames());
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
-        final r = activeNotifications.where((element) {
+        final request = activeNotifications.where((element) {
           final Map<String, dynamic> jsonEvent = jsonDecode(element.payload);
           return (Event.fromJson(jsonEvent['event']).eventId ==
                   widget.event.eventId) &&
               Event.fromJson(jsonEvent['event']).startTime ==
                   widget.event.startTime;
         }).toList();
-        final Map<String, String> fristEvent = jsonDecode(r.first.payload);
-        return fristEvent['time'];
+        final Map<String, String> firstEvent =
+            jsonDecode(request.first.payload);
+        return firstEvent['time'];
       } on Exception {
         return 'keine Benachrichtigung';
       }
@@ -525,14 +526,14 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   Future<void> _deleteNotification() async {
     if (notificationTitle.contains(widget.event.eventId)) {
       try {
-        final r = activeNotifications.where((element) {
+        final request = activeNotifications.where((element) {
           final Map<String, dynamic> jsonEvent = jsonDecode(element.payload);
           return (Event.fromJson(jsonEvent['event']).eventId ==
                   widget.event.eventId) &&
               Event.fromJson(jsonEvent['event']).startTime ==
                   widget.event.startTime;
         }).toList();
-        await flutterLocalNotificationsPlugin.cancel(r.first.id);
+        await flutterLocalNotificationsPlugin.cancel(request.first.id);
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while deleting notification.', error, stacktrace);
       }
@@ -658,7 +659,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     }
     if (widget.isUpdate == true) {
       try {
-        final r = widget.updateNotification.where((element) {
+        final request = widget.updateNotification.where((element) {
           final jsonPayload =
               Map<String, dynamic>.from(jsonDecode(element.payload));
           return (Event.fromJson(jsonPayload['event']).eventId ==
@@ -666,7 +667,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
               Event.fromJson(jsonPayload['event']).startTime ==
                   widget.event.startTime;
         }).toList();
-        await flutterLocalNotificationsPlugin.cancel(r.first.id);
+        await flutterLocalNotificationsPlugin.cancel(request.first.id);
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while scheduling notification.', error, stacktrace);
       }

@@ -34,15 +34,15 @@ class EventTile extends StatelessWidget {
     Faculty faculty;
 
     if (state is NewsFeedLoaded) {
-      for (final f in state.faculties) {
-        if (event.categories.contains('Fakultät ${f.identifier}')) {
-          faculty = f;
+      for (final fac in state.faculties) {
+        if (event.categories.contains('Fakultät ${fac.identifier}')) {
+          faculty = fac;
           break;
         }
 
-        if (f.identifier == 'ARC') {
+        if (fac.identifier == 'ARC') {
           if (event.categories.contains('Fakultät A')) {
-            faculty = f;
+            faculty = fac;
             break;
           }
         }
@@ -113,15 +113,15 @@ class EventTile extends StatelessWidget {
 
   Widget getNotificationIcon() {
     try {
-      final r = activeNotifications.where((element) {
+      final request = activeNotifications.where((element) {
         final jsonEvent =
             Map<String, dynamic>.from(jsonDecode(element.payload));
         return (Event.fromJson(jsonEvent['event']).eventId == event.eventId) &&
             Event.fromJson(jsonEvent['event']).startTime == event.startTime;
       }).toList();
       final jsonFirstEvent =
-          Map<String, dynamic>.from(jsonDecode(r.first.payload));
-      if (r != null &&
+          Map<String, dynamic>.from(jsonDecode(request.first.payload));
+      if (request != null &&
           Event.fromJson(jsonFirstEvent['event']).eventId == event.eventId &&
           Event.fromJson(jsonFirstEvent['event']).startTime ==
               event.startTime) {

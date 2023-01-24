@@ -795,8 +795,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   void populateMultiSelect(List<JobIndustry> multiSelectItems) {
-    for (var v = 0; v < multiSelectItems.length; v++) {
-      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].identifier));
+    for (var value = 0; value < multiSelectItems.length; value++) {
+      multiItem.add(
+        MultiSelectDialogItem(value, multiSelectItems[value].identifier),
+      );
     }
   }
 
@@ -855,8 +857,10 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
   }
 
   void populateMultiSelectJobTypes(List<JobType> multiSelectItems) {
-    for (var v = 0; v < multiSelectItems.length; v++) {
-      multiItem.add(MultiSelectDialogItem(v, multiSelectItems[v].identifier));
+    for (var value = 0; value < multiSelectItems.length; value++) {
+      multiItem.add(
+        MultiSelectDialogItem(value, multiSelectItems[value].identifier),
+      );
     }
   }
 

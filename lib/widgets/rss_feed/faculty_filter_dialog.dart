@@ -42,27 +42,27 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
           } else if (state is NewsFeedLoading) {
             return _getLoadingContent();
           } else if (state is NewsFeedLoaded) {
-            for (final f in state.faculties) {
+            for (final faculty in state.faculties) {
               if (_faculties.singleWhere(
-                    (element) => element.identifier == f.identifier,
+                    (element) => element.identifier == faculty.identifier,
                     orElse: () => null,
                   ) ==
                   null) {
-                _faculties.add(Faculty.fromJson(f.toMap()));
+                _faculties.add(Faculty.fromJson(faculty.toMap()));
               }
             }
             _additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
             if (state.additionalFeeds != null) {
-              for (final f in state.additionalFeeds) {
+              for (final feed in state.additionalFeeds) {
                 _additionalFeeds
-                    .singleWhere((element) => element.alias == f.alias)
+                    .singleWhere((element) => element.alias == feed.alias)
                     .selected = true;
               }
             }
-            for (final f in _additionalFeeds) {
-              if (f.selected == null) {
+            for (final feed in _additionalFeeds) {
+              if (feed.selected == null) {
                 _additionalFeeds
-                    .singleWhere((element) => element.alias == f.alias)
+                    .singleWhere((element) => element.alias == feed.alias)
                     .selected = false;
               }
             }
@@ -95,9 +95,9 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
               await FacultyStore.instance
                   .update(_faculties, saveFeedSelection: false);
               final feeds = <Feed>[];
-              for (final f in _additionalFeeds) {
-                if (f.selected) {
-                  feeds.add(f);
+              for (final feed in _additionalFeeds) {
+                if (feed.selected) {
+                  feeds.add(feed);
                 }
               }
               unawaited(_updateAdditionalSelectedFeeds(feeds));
@@ -128,8 +128,8 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   ) async {
     final prefs = await SharedPreferences.getInstance();
     final feeds = <String>[];
-    for (final f in additionalFeeds) {
-      feeds.add(f.alias);
+    for (final feed in additionalFeeds) {
+      feeds.add(feed.alias);
     }
     unawaited(prefs.setStringList('selected_feeds', feeds));
   }

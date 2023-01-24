@@ -45,8 +45,8 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
           } else if (state is DataLoading) {
             return _getLoadingContent();
           } else if (state is DataLoaded) {
-            for (final f in state.eventCategories) {
-              _eventCategories.add(EventCategory.fromJson(f.toMap()));
+            for (final category in state.eventCategories) {
+              _eventCategories.add(EventCategory.fromJson(category.toMap()));
             }
             return FilterList(eventCategories: _eventCategories);
           } else if (state is DataFailed) {

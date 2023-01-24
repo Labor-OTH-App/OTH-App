@@ -251,7 +251,7 @@ class _RearrangeableFeaturePageviewState
 
   List<Feature> _buildFeatureListFromStrings(List<String> featureStrings) {
     final stringToFeature = <String, Feature>{
-      for (var f in Feature.values) f.toString(): f
+      for (var feature in Feature.values) feature.toString(): feature
     };
     final orderedFeatures = <Feature>[];
     for (final featureString in featureStrings) {
@@ -262,7 +262,7 @@ class _RearrangeableFeaturePageviewState
 
   List<String> _buildFeatureStringsFromFeatures(List<Feature> features) {
     final stringToFeature = <Feature, String>{
-      for (var f in Feature.values) f: f.toString()
+      for (var feature in Feature.values) feature: feature.toString()
     };
     final orderedFeatureStrings = <String>[];
     for (final feature in features) {

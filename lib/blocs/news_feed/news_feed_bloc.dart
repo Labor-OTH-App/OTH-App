@@ -74,8 +74,8 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     } else if (event is UpdateNewsFeed) {
       try {
         final faculties = await _facultyStore.getAll();
-        var additionalFeeds = await _getAdditionalSelectedFeeds();
-        additionalFeeds ??= List<Feed>.empty();
+        final additionalFeeds =
+            await _getAdditionalSelectedFeeds() ?? List<Feed>.empty();
         final feedItems = await _loadFeedItems(faculties, additionalFeeds);
         final newItemCount = _calcNewItemCount(feedItems, lastDate);
         yield NewsFeedLoading();
@@ -86,22 +86,22 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
           newItemCount,
         );
         final detailedFaculties = <Faculty>[];
-        for (final f in faculties) {
-          if (f.selectedInFeed) {
-            final faculty =
-                await _facultyRepository.getFacultyById(f.identifier);
-            faculty.selectedInFeed = true;
-            detailedFaculties.add(faculty);
+        for (final faculty in faculties) {
+          if (faculty.selectedInFeed) {
+            final detailedFaculty =
+                await _facultyRepository.getFacultyById(faculty.identifier);
+            detailedFaculty.selectedInFeed = true;
+            detailedFaculties.add(detailedFaculty);
           } else {
-            f
+            faculty
               ..professors = null
               ..semesters = null;
-            detailedFaculties.add(f);
+            detailedFaculties.add(faculty);
           }
         }
-        for (final f in additionalFeeds) {
-          if (f.selected != null && f.selected) {
-            f.selected = true;
+        for (final feed in additionalFeeds) {
+          if (feed.selected != null && feed.selected) {
+            feed.selected = true;
           }
         }
         await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
@@ -143,31 +143,31 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     List<Feed> additionalFeeds,
   ) async {
     var feedItems = <FeedItem>[];
-    for (final f in faculties) {
-      if (f.selectedInFeed) {
-        for (final feed in f.feeds) {
-          feedItems
-              .addAll(await RssFeedHelpers().getFeed(feed.rssUrl, f.color));
+    for (final faculty in faculties) {
+      if (faculty.selectedInFeed) {
+        for (final feed in faculty.feeds) {
+          feedItems.addAll(
+            await RssFeedHelpers().getFeed(feed.rssUrl, faculty.color),
+          );
         }
       }
     }
-    for (final f in faculties) {
-      if (f.name != 'Alumni') {
-        if (f.selectedInFeed) {
-          feedItems.addAll(
-            await RssFeedHelpers()
-                .getFeed(RssFeedHelpers.studiumUrl, Colors.black),
-          );
-          break;
-        }
+    for (final faculty in faculties) {
+      if (faculty.name != 'Alumni' && faculty.selectedInFeed) {
+        feedItems.addAll(
+          await RssFeedHelpers()
+              .getFeed(RssFeedHelpers.studiumUrl, Colors.black),
+        );
+        break;
       }
     }
 
     if (additionalFeeds != null) {
-      for (final f in additionalFeeds) {
-        if (f.selected != null && f.selected) {
-          feedItems
-              .addAll(await RssFeedHelpers().getFeed(f.rssUrl, Colors.black));
+      for (final feed in additionalFeeds) {
+        if (feed.selected != null && feed.selected) {
+          feedItems.addAll(
+            await RssFeedHelpers().getFeed(feed.rssUrl, Colors.black),
+          );
         }
       }
     }
@@ -183,9 +183,9 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     final allAdditionalFeeds = RssFeedHelpers().getAdditionalFeeds();
     final additionalFeeds = <Feed>[];
     if (additionalFeedsStringList != null) {
-      for (final f in additionalFeedsStringList) {
+      for (final feedText in additionalFeedsStringList) {
         for (final feed in allAdditionalFeeds) {
-          if (feed.alias == f) {
+          if (feed.alias == feedText) {
             feed.selected = true;
             additionalFeeds.add(feed);
           }

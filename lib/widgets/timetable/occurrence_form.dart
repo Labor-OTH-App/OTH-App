@@ -167,10 +167,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   List<UniversityRoom> _getRoomSuggestions(String query) {
     final rooms = <UniversityRoom>[];
-    for (final r in _rooms) {
-      if (r.name.toLowerCase().contains(query.toLowerCase()) ||
-          r.longName.toLowerCase().contains(query.toLowerCase())) {
-        rooms.add(r);
+    for (final room in _rooms) {
+      if (room.name.toLowerCase().contains(query.toLowerCase()) ||
+          room.longName.toLowerCase().contains(query.toLowerCase())) {
+        rooms.add(room);
       }
     }
     rooms.sort((lecture1, lecture2) => lecture1.name.compareTo(lecture2.name));
