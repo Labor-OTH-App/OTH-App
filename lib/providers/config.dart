@@ -44,9 +44,9 @@ class Config extends ChangeNotifier {
     // Updating selectedInFeed of selected Faculty
     final faculties = await FacultyStore.instance.getAll();
     if (faculties.isNotEmpty) {
-      for (final f in faculties) {
-        if (f.identifier == newFaculty || newFaculty == 'EXT') {
-          f.selectedInFeed = true;
+      for (final faculty in faculties) {
+        if (faculty.identifier == newFaculty || newFaculty == 'EXT') {
+          faculty.selectedInFeed = true;
         }
       }
       await FacultyStore.instance.update(faculties, saveFeedSelection: false);
