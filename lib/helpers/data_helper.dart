@@ -1,5 +1,3 @@
-// ignore_for_fie: use_build_context_synchronously
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -37,26 +35,25 @@ import 'package:oth_app/helpers/clear_stores.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
 
-Future<void> initBlocs(BuildContext context) async {
-  await resetStoresAfterNewVersion().then((_) {
-    _initData(context);
-    _initMetaData(context);
-    _initNewsFeed(context);
-    _initCalendar(context);
-    _initTimetable(context);
-    _initRoomFinder(context);
-    _initJobMarket(context);
-    _initCanteenPlan(context);
-    _initLectureBloc(context);
-    _initBusConnectionPlan(context);
-    _initCandidateBloc(context);
-    _initElection(context);
-    _initFeatureButtonOrderBloc(context);
-    _initPushNotificationBloc(context);
+Future<void> initBlocs(BuildContext context) async =>
+    resetStoresAfterNewVersion().then((_) {
+      _initData(context);
+      _initMetaData(context);
+      _initNewsFeed(context);
+      _initCalendar(context);
+      _initTimetable(context);
+      _initRoomFinder(context);
+      _initJobMarket(context);
+      _initCanteenPlan(context);
+      _initLectureBloc(context);
+      _initBusConnectionPlan(context);
+      _initCandidateBloc(context);
+      _initElection(context);
+      _initFeatureButtonOrderBloc(context);
+      _initPushNotificationBloc(context);
 
-    loadSelectedFacultyDetails(context);
-  });
-}
+      loadSelectedFacultyDetails(context);
+    });
 
 void _initData(BuildContext context) {
   BlocProvider.of<DataBloc>(context).add(InitData());

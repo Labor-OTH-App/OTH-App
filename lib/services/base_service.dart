@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_catches_without_on_clauses
-
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -39,10 +37,10 @@ class BaseService {
           contentType: ContentType.json.toString(),
         ),
       );
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);
-      if (error is ResponseError) {
-        if (error == ResponseError.timeout) {
+      if (parsedError is ResponseError) {
+        if (parsedError == ResponseError.timeout) {
           if (requestCount > 0) {
             await Future.delayed(const Duration(milliseconds: 50));
             final newRequestCount = requestCount - 1;
@@ -61,10 +59,10 @@ class BaseService {
   }) async {
     try {
       return await _getDio().post(path, data: data);
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);
-      if (error is ResponseError) {
-        if (error == ResponseError.timeout) {
+      if (parsedError is ResponseError) {
+        if (parsedError == ResponseError.timeout) {
           if (requestCount > 0) {
             await Future.delayed(const Duration(milliseconds: 50));
             final newRequestCount = requestCount - 1;
@@ -124,10 +122,10 @@ class BaseService {
           contentType: Headers.formUrlEncodedContentType,
         ),
       );
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       final parsedError = _parseError(error, stacktrace);
-      if (error is ResponseError) {
-        if (error == ResponseError.timeout) {
+      if (parsedError is ResponseError) {
+        if (parsedError == ResponseError.timeout) {
           if (requestCount > 0) {
             await Future.delayed(const Duration(milliseconds: 50));
             final newRequestCount = requestCount - 1;
