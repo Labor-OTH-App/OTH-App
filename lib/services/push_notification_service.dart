@@ -23,10 +23,12 @@ class PushNotificationService {
   Future<void> initialize(BuildContext context) async {
     final fcm = FirebaseMessaging.instance;
     if (Platform.isIOS) {
-      final settings = await fcm.requestPermission();
-      AppLogger.d('permissions requested: ${settings.authorizationStatus}');
-      // ignore: use_build_context_synchronously
-      unawaited(_checkInitialMessage(context));
+      await fcm.requestPermission().then(
+        (settings) {
+          AppLogger.d('permissions requested: ${settings.authorizationStatus}');
+          _checkInitialMessage(context);
+        },
+      );
     }
     final token = await fcm.getToken();
     AppLogger.d('My FCM Token:\n$token');
@@ -50,13 +52,10 @@ class PushNotificationService {
   Future<void> unsubscribeFromTopic(String topic) =>
       FirebaseMessaging.instance.unsubscribeFromTopic(topic);
 
-  Future<void> _checkInitialMessage(BuildContext context) async {
-    final msg = await FirebaseMessaging.instance.getInitialMessage();
-    if (msg != null) {
-      // ignore: use_build_context_synchronously
-      _handleMessage(context, msg);
-    }
-  }
+  Future<void> _checkInitialMessage(BuildContext context) async =>
+      FirebaseMessaging.instance
+          .getInitialMessage()
+          .then((msg) => _handleMessage(context, msg));
 
   void _handleMessage(BuildContext context, RemoteMessage message) {
     final String completeRoute = message.data['route'];

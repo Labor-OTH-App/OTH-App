@@ -1,4 +1,4 @@
-// ignore_for_file: use_build_context_synchronously
+// ignore_for_fie: use_build_context_synchronously
 
 import 'dart:async';
 
@@ -38,23 +38,24 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
 
 Future<void> initBlocs(BuildContext context) async {
-  await resetStoresAfterNewVersion();
+  await resetStoresAfterNewVersion().then((_) {
+    _initData(context);
+    _initMetaData(context);
+    _initNewsFeed(context);
+    _initCalendar(context);
+    _initTimetable(context);
+    _initRoomFinder(context);
+    _initJobMarket(context);
+    _initCanteenPlan(context);
+    _initLectureBloc(context);
+    _initBusConnectionPlan(context);
+    _initCandidateBloc(context);
+    _initElection(context);
+    _initFeatureButtonOrderBloc(context);
+    _initPushNotificationBloc(context);
 
-  _initData(context);
-  _initMetaData(context);
-  _initNewsFeed(context);
-  _initCalendar(context);
-  _initTimetable(context);
-  _initRoomFinder(context);
-  _initJobMarket(context);
-  _initCanteenPlan(context);
-  _initLectureBloc(context);
-  _initBusConnectionPlan(context);
-  _initCandidateBloc(context);
-  _initElection(context);
-  _initFeatureButtonOrderBloc(context);
-  _initPushNotificationBloc(context);
-  unawaited(loadSelectedFacultyDetails(context));
+    loadSelectedFacultyDetails(context);
+  });
 }
 
 void _initData(BuildContext context) {
