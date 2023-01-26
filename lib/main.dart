@@ -22,6 +22,7 @@ import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/firebase_options.dart';
@@ -57,6 +58,7 @@ import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
 import 'package:oth_app/screens/settings/languages_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
@@ -171,6 +173,8 @@ class OthApp extends StatelessWidget {
         BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
+        BlocProvider<NearestRoomFinderBloc>(
+            create: (context) => NearestRoomFinderBloc()),
         BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
@@ -258,7 +262,9 @@ class OthApp extends StatelessWidget {
                   const RoomFinderOverviewScreen(),
               RoomFinderDetailRoomsScreen.routeName: (ctx) =>
                   const RoomFinderDetailRoomsScreen(),
-              JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
+              RoomFinderNearestRoomsScreen.routeName: (ctx) =>
+                const RoomFinderNearestRoomsScreen(),
+            JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
               JobMarketFavoritesScreen.routeName: (ctx) =>
                   const JobMarketFavoritesScreen(),
               JobItemDetailScreen.routeName: (ctx) =>

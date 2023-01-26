@@ -88,9 +88,11 @@ class _RoomFinderDetailRoomsScreenState
   }
 
   Widget _appBarView() => AppBar(
+      // show title without Gebäude if displaying nearest rooms
       title:
-          Text('${buldings.letter} ${_loc.roomfinder_detail_rooms_building}'),
-      //freeRooms.faculties.join(',').toString()
+          Text(buldings.letter.length > 1
+          ? buldings.letter
+          : '${buldings.letter} ${_loc.roomfinder_detail_rooms_building}'),
       centerTitle: true);
 
   Widget _roomItemsListView() => ListView.builder(
@@ -99,10 +101,7 @@ class _RoomFinderDetailRoomsScreenState
       itemCount: buldings.rooms.length,
       itemBuilder: (BuildContext context, int index) {
         Room room = buldings.rooms[index];
-        var plan = buldings.plans
-            .firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
-        var planUrl = plan?.url;
         return RoomItemWidget(
-            room: room, equipments: _equipments, planUrl: planUrl);
+            room: room, equipments: _equipments);
       });
 }

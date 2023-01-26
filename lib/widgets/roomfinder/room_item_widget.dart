@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
-import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomItemWidget extends StatefulWidget {
   final List<Equipment> equipments;
   final Room room;
-  final String planUrl;
 
-  const RoomItemWidget({Key key, this.room, this.equipments, this.planUrl})
+  const RoomItemWidget({Key key, this.room, this.equipments})
       : super(key: key);
 
   @override
@@ -135,19 +133,18 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                                 letterSpacing: 1.2,
                                 color: Colors.white),
                           ),
-                          widget.planUrl != null
-                              ? GestureDetector(
-                                  onTap: () => Navigator.pushNamed(
-                                        context,
-                                        PdfFromUrlScreen.routeName,
-                                        arguments: PdfScreenArguments(
-                                            title: _loc.room_item_plan,
-                                            pdfUrl: widget.planUrl,
-                                            errorMessage: _loc.room_item_error),
-                                      ),
-                                  child: const Icon(Icons.location_on,
-                                      size: 25, color: Colors.white))
-                              : const SizedBox(),
+                          GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UrWalkingScreen(
+                                          dest: widget.room.urWalkingName,
+                                          destLabel: widget.room.name)),
+                                );
+                              },
+                              child: const Icon(Icons.location_on,
+                                  size: 25, color: Colors.white)),
                         ],
                       ),
                     ],

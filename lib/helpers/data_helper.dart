@@ -26,6 +26,8 @@ import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
+import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/nearestroomfinder_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/data/faculty_store.dart';
@@ -43,6 +45,7 @@ class DataHelper {
     _initCalendar(context);
     _initTimetable(context);
     _initRoomFinder(context);
+    _initNearestRoomFinder(context);
     _initJobMarket(context);
     _initCanteenPlan(context);
     _initLectureBloc(context);
@@ -51,6 +54,7 @@ class DataHelper {
     _initElection(context);
     _initFeatureButtonOrderBloc(context);
     _initPushNotificationBloc(context);
+    //_initLocation(context);
     loadSelectedFacultyDetails(context);
   }
 
@@ -80,6 +84,11 @@ class DataHelper {
 
   static void _initRoomFinder(BuildContext context) {
     BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
+  }
+
+   static void _initNearestRoomFinder(BuildContext context) {
+    BlocProvider.of<NearestRoomFinderBloc>(context)
+        .add(InitNearestRoomFinder());
   }
 
   static void _initCanteenPlan(BuildContext context) {

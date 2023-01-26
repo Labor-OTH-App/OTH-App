@@ -12,8 +12,13 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class FreeRoomsFilter extends StatefulWidget {
   final List<String> roomTypeFilter;
   final List<Equipment> equipmentFilter;
+  final VoidCallback onSearchClicked;
 
-  const FreeRoomsFilter({Key key, this.equipmentFilter, this.roomTypeFilter})
+  const FreeRoomsFilter(
+      {Key key,
+      this.equipmentFilter,
+      this.roomTypeFilter,
+      this.onSearchClicked})
       : super(key: key);
 
   @override
@@ -540,6 +545,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   void _getSearchedRooms() {
+    // callback fct of parent widget to update nearest rooms
+    widget.onSearchClicked();
     BlocProvider.of<RoomFinderBloc>(context).add(UpdateRoomFinder(
         date: _isDateSelected ? selectedDate : null,
         roomTime: RoomTime(
