@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -16,19 +18,23 @@ class OverviewItemWidget extends StatelessWidget {
   final Building building;
   final Campus campus;
 
-  Future<void> _openFacultyFreeRooms(BuildContext context) async {
+  void _openFacultyFreeRooms(BuildContext context) {
     // if no building is given open nearest room screen
     if (building == null) {
-      await Navigator.pushNamed(
-        context,
-        RoomFinderNearestRoomsScreen.routeName,
-        arguments: campus,
+      unawaited(
+        Navigator.pushNamed(
+          context,
+          RoomFinderNearestRoomsScreen.routeName,
+          arguments: campus,
+        ),
       );
     } else {
-      await Navigator.pushNamed(
-        context,
-        RoomFinderDetailRoomsScreen.routeName,
-        arguments: building,
+      unawaited(
+        Navigator.pushNamed(
+          context,
+          RoomFinderDetailRoomsScreen.routeName,
+          arguments: building,
+        ),
       );
     }
   }
@@ -65,7 +71,7 @@ class OverviewItemWidget extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
               child: InkWell(
-                onTap: () async => _openFacultyFreeRooms(context),
+                onTap: () => _openFacultyFreeRooms(context),
                 child: Column(
                   children: <Widget>[
                     Padding(

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/nearestroomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
@@ -606,7 +608,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   void _getSearchedRooms() {
     // callback fct of parent widget to update nearest rooms
-    widget.onSearchClicked();
+    // widget.onSearchClicked();
     BlocProvider.of<RoomFinderBloc>(context).add(
       UpdateRoomFinder(
         date: _isDateSelected ? selectedDate : null,
