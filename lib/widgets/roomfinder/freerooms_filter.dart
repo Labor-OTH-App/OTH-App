@@ -608,7 +608,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   void _getSearchedRooms() {
     // callback fct of parent widget to update nearest rooms
-    // widget.onSearchClicked();
+    widget.onSearchClicked();
     BlocProvider.of<RoomFinderBloc>(context).add(
       UpdateRoomFinder(
         date: _isDateSelected ? selectedDate : null,
