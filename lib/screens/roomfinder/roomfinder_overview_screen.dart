@@ -8,6 +8,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
+import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
@@ -41,6 +42,8 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
 
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
+
+  final Campus _campus = Campus();
 
   @override
   void initState() {
@@ -199,6 +202,10 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     } else if (state is RoomFinderLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
+      // init campus with retrieved rooms
+      _campus.initCampus(state.buildings);
+      // init campus with retrieved rooms
+      _campus.initCampus(state.buildings);
       sortSelectedFacultyRoomsFirst(state.buildings);
       _freeRoomsItems = state.buildings; //locale speicherung der rooms
       return _getLoadedBuildingsContent();
@@ -212,14 +219,25 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     return _getErrorContent();
   }
 
-  Widget _getLoadedBuildingsContent() => ListView.builder(
-        primary: false,
-        shrinkWrap: true,
-        itemCount:
-            _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
-        itemBuilder: (context, index) => OverviewItemWidget(
-          buildings:
-              _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
-        ),
-      );
+  // returns card for nearest rooms followed by cards for all buildings
+  Widget _getLoadedBuildingsContent() {
+    return ListView(
+      children: [
+        // nearestRoomItemWidget
+        OverviewItemWidget(building: null, campus: _campus),
+        ListView.builder(
+          primary: false,
+          shrinkWrap: true,
+          itemCount:
+              _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
+          itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
+            building: (_searching
+                ? _searchedFreeRooms[index]
+                : _freeRoomsItems[index]),
+            campus: _campus,
+          ),
+        )
+      ],
+    );
+  }
 }

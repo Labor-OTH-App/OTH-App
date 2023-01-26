@@ -5,7 +5,9 @@ import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
   const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
@@ -13,10 +15,29 @@ class OverviewItemWidget extends StatelessWidget {
   final Building buildings;
 
   Future<void> _openFacultyFreeRooms(BuildContext context) async =>
+      // if no building is given open nearest room screen
+    if (building == null) {
+      Navigator.pushNamed(context, RoomFinderNearestRoomsScreen.routeName,
+          arguments: campus);
+    } else {
       Navigator.pushNamed(
         context,
         RoomFinderDetailRoomsScreen.routeName,
-        arguments: buildings,
+          arguments: building);
+    }
+  }
+
+  String _getTextToDisplay(
+      String overviewItemFreeRooms, String overviewItemNearest) {
+    StringBuffer textToDisplay = StringBuffer();
+
+    building == null
+        ? textToDisplay.write(overviewItemNearest)
+        : textToDisplay.write(building.rooms.length.toString());
+
+    textToDisplay.write(' ' + overviewItemFreeRooms,
+
+    return textToDisplay.toString();
       );
 
   @override
@@ -45,8 +66,8 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           const Spacer(),
                           Text(
-                            '${buildings.rooms.length} '
-                            '${loc.overview_item_free_rooms}',
+                            _getTextToDisplay(loc.overview_item_free_rooms,
+                                loc.overview_item_nearest),
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
@@ -90,19 +111,22 @@ class OverviewItemWidget extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        Text(
-                          '${buildings.letter} ${loc.overview_item_house}',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 20,
-                            letterSpacing: 1.2,
-                            color: Colors.white,
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: <Widget>[
+                          Text(
+                            building == null
+                                ? loc.overview_item_nearest_rooms
+                                : '${building.letter} ${loc.overview_item_house}',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontSize: 20,
+                                letterSpacing: 1.2,
+                                color: Colors.white),
                           ),
                         ),
-                        if (buildings.plans.isNotEmpty)
+                        (building != null && if (building.plans.isNotEmpty))
                           GestureDetector(
                             onTap: () async => showDialog(
                               context: context,
@@ -110,7 +134,7 @@ class OverviewItemWidget extends StatelessWidget {
                                   _buildPlanDialog(context, loc),
                             ),
                             child: const Icon(
-                              Icons.location_on,
+                              Icons.map,
                               size: 25,
                               color: Colors.white,
                             ),
@@ -145,9 +169,9 @@ class OverviewItemWidget extends StatelessWidget {
             height: size.height * 0.21,
             width: size.width * 0.75,
             child: ListView.builder(
-              itemCount: buildings.plans.length,
+              itemCount: building.plans.length,
               itemBuilder: (context, index) {
-                final plan = buildings.plans[index];
+                final plan = building.plans[index];
 
                 final description = getFloorDescription(plan.floor);
 

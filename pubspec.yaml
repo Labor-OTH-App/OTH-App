@@ -71,6 +71,10 @@ dependencies:
   timezone: ^0.8.0 # Used by device_calendar
   url_launcher: ^6.0.20
   uuid: 3.0.6
+  location: ^4.3.0
+  geolocator: ^9.0.2
+  geocoding: ^2.0.5
+  package_info_plus: ^1.4.2
   webview_flutter: ^3.0.1
   xml: ^5.0.2
 

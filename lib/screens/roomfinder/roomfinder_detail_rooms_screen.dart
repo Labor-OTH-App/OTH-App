@@ -85,34 +85,18 @@ class _RoomFinderDetailRoomsScreenState
       );
 
   Widget _appBarView() => AppBar(
-        title:
-            Text('${buldings.letter} ${_loc.roomfinder_detail_rooms_building}'),
-        //freeRooms.faculties.join(',').toString()
-        centerTitle: true,
-      );
+      // show title without Gebäude if displaying nearest rooms
+      title: Text(buldings.letter.length > 1
+          ? buldings.letter
+          : '${buldings.letter} ${_loc.roomfinder_detail_rooms_building}'),
+      centerTitle: true);
 
   Widget _roomItemsListView() => ListView.builder(
-        primary: false,
-        shrinkWrap: true,
-        itemCount: buldings.rooms.length,
-        itemBuilder: (context, index) {
-          final room = buldings.rooms[index];
-          final plan = buldings.plans.firstWhere(
-            (plan) => plan.floor == room.floor,
-            orElse: () => null,
-          );
-          final planUrl = plan?.url;
-          return RoomItemWidget(
-            room: room,
-            equipments: _equipments,
-            planUrl: planUrl,
-          );
-        },
-      );
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<Building>('buldings', buldings));
-  }
+      primary: false,
+      shrinkWrap: true,
+      itemCount: buldings.rooms.length,
+      itemBuilder: (BuildContext context, int index) {
+        Room room = buldings.rooms[index];
+        return RoomItemWidget(room: room, equipments: _equipments);
+      });
 }

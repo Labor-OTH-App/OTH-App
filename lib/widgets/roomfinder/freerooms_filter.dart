@@ -11,7 +11,15 @@ import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/multiselect_dialog.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
-  const FreeRoomsFilter({Key key, this.equipmentFilter, this.roomTypeFilter})
+  final List<String> roomTypeFilter;
+  final List<Equipment> equipmentFilter;
+  final VoidCallback onSearchClicked;
+
+  const FreeRoomsFilter(
+      {Key key,
+      this.equipmentFilter,
+      this.roomTypeFilter,
+      this.onSearchClicked})
       : super(key: key);
 
   final List<String> roomTypeFilter;
@@ -508,62 +516,61 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     }
   }
 
+  /// Start time picker for start and end time filter
   Future<TimeOfDay> _pickTime(
-    BuildContext context,
-    TimeOfDay initialTime,
-  ) async {
-    TimeOfDay value;
-    while (true) {
-      value = await showTimePicker(
-        context: context,
-        initialTime: initialTime,
-        builder: (context, child) => Theme(
+      BuildContext context, TimeOfDay initialTime) async {
+    TimeOfDay value = await showTimePicker(
+      context: context,
+      initialTime: initialTime,
+      builder: (BuildContext context, Widget child) {
+        return Theme(
           data: ThemeData.dark(),
           child: MediaQuery(
             data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
             child: child,
           ),
-        ),
-      );
-
-      if (value.hour >= openingHour && value.hour < closingHour) {
-        break;
-      } else {
-        await showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: Row(
-              children: <Widget>[
-                const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
-                Text(
-                  ' ${_loc.freerooms_filter_dialog_error}',
-                  style: const TextStyle(color: Color(0xFFD13D3D)),
-                )
-              ],
-            ),
-            content: SizedBox(
-              height: MediaQuery.of(context).size.height * 0.05,
-              width: MediaQuery.of(context).size.width * 0.30,
-              child: Text(_loc.freerooms_filter_dialog_choose_time),
-            ),
-            actions: <Widget>[
-              TextButton(
-                onPressed: Navigator.of(context).pop,
-                child: Text(
-                  _loc.freerooms_filter_dialog_ok,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    color: Colors.black87,
-                  ),
-                ),
-              ),
-            ],
-          ),
         );
-      }
+      },
+    );
+
+    // Invalid time, show error dialog and restart picker
+    if (value != null &&
+        (value.hour < openingHour || value.hour >= closingHour)) {
+      await _showInvalidTimeDialog();
+      return _pickTime(context, initialTime);
     }
 
     return value;
+  }
+
+  /// Displays dialog, that the chosen time is outside of the opening hours
+  Future<void> _showInvalidTimeDialog() async {
+    await showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Row(children: [
+            const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
+            Text(' ${_loc.freerooms_filter_dialog_error}',
+                style: const TextStyle(color: Color(0xFFD13D3D)))
+          ]),
+          content: SizedBox(
+            height: MediaQuery.of(context).size.height * 0.05,
+            width: MediaQuery.of(context).size.width * 0.30,
+            child: Text(_loc.freerooms_filter_dialog_choose_time),
+          ),
+          actions: [
+            TextButton(
+              child: Text(
+                _loc.freerooms_filter_dialog_ok,
+                style: const TextStyle(fontSize: 15, color: Colors.black87),
+              ),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<void> _selectStartTime(BuildContext context) async {
@@ -587,6 +594,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   void _getSearchedRooms() {
+    // callback fct of parent widget to update nearest rooms
+    widget.onSearchClicked();
     BlocProvider.of<RoomFinderBloc>(context).add(
       UpdateRoomFinder(
         date: _isDateSelected ? selectedDate : null,

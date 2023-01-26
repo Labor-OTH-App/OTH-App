@@ -28,6 +28,8 @@ import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
+import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/nearestroomfinder_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/faculty_store.dart';
@@ -43,7 +45,8 @@ Future<void> initBlocs(BuildContext context) async =>
       _initCalendar(context);
       _initTimetable(context);
       _initRoomFinder(context);
-      _initJobMarket(context);
+      _initNearestRoomFinder(context);
+    _initJobMarket(context);
       _initCanteenPlan(context);
       _initLectureBloc(context);
       _initBusConnectionPlan(context);
@@ -52,7 +55,8 @@ Future<void> initBlocs(BuildContext context) async =>
       _initFeatureButtonOrderBloc(context);
       _initPushNotificationBloc(context);
 
-      loadSelectedFacultyDetails(context);
+      //_initLocation(context);
+    loadSelectedFacultyDetails(context);
     });
 
 void _initData(BuildContext context) {
@@ -82,6 +86,11 @@ void _initJobMarket(BuildContext context) {
 void _initRoomFinder(BuildContext context) {
   BlocProvider.of<RoomFinderBloc>(context).add(InitRoomFinder());
 }
+
+   static void _initNearestRoomFinder(BuildContext context) {
+    BlocProvider.of<NearestRoomFinderBloc>(context)
+        .add(InitNearestRoomFinder());
+  }
 
 void _initCanteenPlan(BuildContext context) {
   BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());

@@ -2,11 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
-import 'package:oth_app/screens/pdf_from_url_screen.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
   const RoomItemWidget({Key key, this.room, this.equipments, this.planUrl})
@@ -14,7 +13,6 @@ class RoomItemWidget extends StatefulWidget {
 
   final List<Equipment> equipments;
   final Room room;
-  final String planUrl;
 
   @override
   State<RoomItemWidget> createState() => _RoomItemWidgetState();
@@ -144,25 +142,18 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                               color: Colors.white,
                             ),
                           ),
-                          if (widget.planUrl != null)
-                            GestureDetector(
-                              onTap: () async => Navigator.pushNamed(
-                                context,
-                                PdfFromUrlScreen.routeName,
-                                arguments: PdfScreenArguments(
-                                  title: _loc.room_item_plan,
-                                  pdfUrl: widget.planUrl,
-                                  errorMessage: _loc.room_item_error,
-                                ),
-                              ),
-                              child: const Icon(
-                                Icons.location_on,
-                                size: 25,
-                                color: Colors.white,
-                              ),
-                            )
-                          else
-                            const SizedBox(),
+                          GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UrWalkingScreen(
+                                          dest: widget.room.urWalkingName,
+                                          destLabel: widget.room.name)),
+                                );
+                              },
+                              child: const Icon(Icons.location_on,
+                                  size: 25, color: Colors.white)),
                         ],
                       ),
                     ],
