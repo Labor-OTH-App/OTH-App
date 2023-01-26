@@ -11,19 +11,16 @@ import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/widgets/multiselect_dialog.dart';
 
 class FreeRoomsFilter extends StatefulWidget {
+  const FreeRoomsFilter({
+    Key key,
+    this.equipmentFilter,
+    this.roomTypeFilter,
+    this.onSearchClicked,
+  }) : super(key: key);
+
   final List<String> roomTypeFilter;
   final List<Equipment> equipmentFilter;
   final VoidCallback onSearchClicked;
-
-  const FreeRoomsFilter(
-      {Key key,
-      this.equipmentFilter,
-      this.roomTypeFilter,
-      this.onSearchClicked})
-      : super(key: key);
-
-  final List<String> roomTypeFilter;
-  final List<Equipment> equipmentFilter;
 
   @override
   State<FreeRoomsFilter> createState() => _FreeRoomsFilter();
@@ -33,7 +30,13 @@ class FreeRoomsFilter extends StatefulWidget {
     super.debugFillProperties(properties);
     properties
       ..add(IterableProperty<String>('roomTypeFilter', roomTypeFilter))
-      ..add(IterableProperty<Equipment>('equipmentFilter', equipmentFilter));
+      ..add(IterableProperty<Equipment>('equipmentFilter', equipmentFilter))
+      ..add(
+        ObjectFlagProperty<VoidCallback>.has(
+          'onSearchClicked',
+          onSearchClicked,
+        ),
+      );
   }
 }
 
@@ -518,11 +521,13 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   /// Start time picker for start and end time filter
   Future<TimeOfDay> _pickTime(
-      BuildContext context, TimeOfDay initialTime) async {
-    TimeOfDay value = await showTimePicker(
+    BuildContext context,
+    TimeOfDay initialTime,
+  ) async {
+    final value = await showTimePicker(
       context: context,
       initialTime: initialTime,
-      builder: (BuildContext context, Widget child) {
+      builder: (context, child) {
         return Theme(
           data: ThemeData.dark(),
           child: MediaQuery(
@@ -537,7 +542,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
     if (value != null &&
         (value.hour < openingHour || value.hour >= closingHour)) {
       await _showInvalidTimeDialog();
-      return _pickTime(context, initialTime);
+      if (mounted) {
+        return _pickTime(context, initialTime);
+      }
     }
 
     return value;
@@ -549,11 +556,15 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Row(children: [
-            const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
-            Text(' ${_loc.freerooms_filter_dialog_error}',
-                style: const TextStyle(color: Color(0xFFD13D3D)))
-          ]),
+          title: Row(
+            children: [
+              const Icon(Icons.error_outline, color: Color(0xFFD13D3D)),
+              Text(
+                ' ${_loc.freerooms_filter_dialog_error}',
+                style: const TextStyle(color: Color(0xFFD13D3D)),
+              )
+            ],
+          ),
           content: SizedBox(
             height: MediaQuery.of(context).size.height * 0.05,
             width: MediaQuery.of(context).size.width * 0.30,

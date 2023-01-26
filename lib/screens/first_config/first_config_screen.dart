@@ -9,9 +9,7 @@ import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/main.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
-import 'package:oth_app/main.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
 
 class FirstConfigScreen extends StatefulWidget {
   const FirstConfigScreen({Key key}) : super(key: key);
@@ -82,7 +80,9 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
               semanticLabel: 'OTH Logo',
             ),
             FacultySelection(
-                newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
+              newFaculty: _newFaculty,
+              setNewFaculty: _setNewFaculty,
+            ),
             const SizedBox(height: 45),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(

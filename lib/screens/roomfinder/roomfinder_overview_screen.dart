@@ -204,8 +204,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
       _refreshCompleter = Completer();
       // init campus with retrieved rooms
       _campus.initCampus(state.buildings);
-      // init campus with retrieved rooms
-      _campus.initCampus(state.buildings);
       sortSelectedFacultyRoomsFirst(state.buildings);
       _freeRoomsItems = state.buildings; //locale speicherung der rooms
       return _getLoadedBuildingsContent();
@@ -224,16 +222,15 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     return ListView(
       children: [
         // nearestRoomItemWidget
-        OverviewItemWidget(building: null, campus: _campus),
+        OverviewItemWidget(campus: _campus),
         ListView.builder(
           primary: false,
           shrinkWrap: true,
           itemCount:
               _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
-          itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
-            building: (_searching
-                ? _searchedFreeRooms[index]
-                : _freeRoomsItems[index]),
+          itemBuilder: (context, index) => OverviewItemWidget(
+            building:
+                _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
             campus: _campus,
           ),
         )

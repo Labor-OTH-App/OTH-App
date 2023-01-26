@@ -4,17 +4,17 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:sembast/sembast.dart';
 
 class NearestRoomFinderStore {
-  static const NAME = 'nearest_rooms_store';
-
-  static final instance = NearestRoomFinderStore._();
+  factory NearestRoomFinderStore() => _singleton;
 
   NearestRoomFinderStore._();
 
-  final _roomFinderStore = intMapStoreFactory.store(NAME);
+  static const name = 'nearest_rooms_store';
 
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  static final instance = NearestRoomFinderStore._();
 
-  factory NearestRoomFinderStore() => _singleton;
+  final _roomFinderStore = intMapStoreFactory.store(name);
+
+  Future<Database> get _db async => AppDatabase.instance.database;
   static final _singleton = NearestRoomFinderStore._();
 
   Future insert(Building freeRoomsItem) async {
@@ -22,7 +22,7 @@ class NearestRoomFinderStore {
   }
 
   Future update(Building freeRoomsItem) async {
-    Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _roomFinderStore.delete(txn);
       await _roomFinderStore.add(txn, freeRoomsItem.toMap());

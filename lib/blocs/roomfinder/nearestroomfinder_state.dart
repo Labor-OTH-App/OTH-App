@@ -13,9 +13,9 @@ class NearestRoomFinderUninitialized extends NearestRoomFinderState {}
 class NearestRoomFinderLoading extends NearestRoomFinderState {}
 
 class NearestRoomFinderLoaded extends NearestRoomFinderState {
-  final Building _building;
-
   const NearestRoomFinderLoaded(this._building);
+
+  final Building _building;
 
   Building get building => _building;
 

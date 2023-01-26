@@ -4,41 +4,49 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
-import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
 
 class OverviewItemWidget extends StatelessWidget {
-  const OverviewItemWidget({Key key, this.buildings}) : super(key: key);
+  const OverviewItemWidget({Key key, this.building, this.campus})
+      : super(key: key);
 
-  final Building buildings;
+  final Building building;
+  final Campus campus;
 
-  Future<void> _openFacultyFreeRooms(BuildContext context) async =>
-      // if no building is given open nearest room screen
+  Future<void> _openFacultyFreeRooms(BuildContext context) async {
+    // if no building is given open nearest room screen
     if (building == null) {
-      Navigator.pushNamed(context, RoomFinderNearestRoomsScreen.routeName,
-          arguments: campus);
+      await Navigator.pushNamed(
+        context,
+        RoomFinderNearestRoomsScreen.routeName,
+        arguments: campus,
+      );
     } else {
-      Navigator.pushNamed(
+      await Navigator.pushNamed(
         context,
         RoomFinderDetailRoomsScreen.routeName,
-          arguments: building);
+        arguments: building,
+      );
     }
   }
 
   String _getTextToDisplay(
-      String overviewItemFreeRooms, String overviewItemNearest) {
-    StringBuffer textToDisplay = StringBuffer();
+    String overviewItemFreeRooms,
+    String overviewItemNearest,
+  ) {
+    final textToDisplay = StringBuffer();
 
     building == null
         ? textToDisplay.write(overviewItemNearest)
         : textToDisplay.write(building.rooms.length.toString());
 
-    textToDisplay.write(' ' + overviewItemFreeRooms,
+    textToDisplay.write(' $overviewItemFreeRooms');
 
     return textToDisplay.toString();
-      );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,8 +74,10 @@ class OverviewItemWidget extends StatelessWidget {
                         children: <Widget>[
                           const Spacer(),
                           Text(
-                            _getTextToDisplay(loc.overview_item_free_rooms,
-                                loc.overview_item_nearest),
+                            _getTextToDisplay(
+                              loc.overview_item_free_rooms,
+                              loc.overview_item_nearest,
+                            ),
                             textAlign: TextAlign.right,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
@@ -111,22 +121,21 @@ class OverviewItemWidget extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          Text(
-                            building == null
-                                ? loc.overview_item_nearest_rooms
-                                : '${building.letter} ${loc.overview_item_house}',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                fontSize: 20,
-                                letterSpacing: 1.2,
-                                color: Colors.white),
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          building == null
+                              ? loc.overview_item_nearest_rooms
+                              : '${building.letter} ${loc.overview_item_house}',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            letterSpacing: 1.2,
+                            color: Colors.white,
                           ),
                         ),
-                        (building != null && if (building.plans.isNotEmpty))
+                        if (building != null && building.plans.isNotEmpty)
                           GestureDetector(
                             onTap: () async => showDialog(
                               context: context,
@@ -212,6 +221,8 @@ class OverviewItemWidget extends StatelessWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<Building>('buildings', buildings));
+    properties
+      ..add(DiagnosticsProperty<Building>('building', building))
+      ..add(DiagnosticsProperty<Campus>('campus', campus));
   }
 }

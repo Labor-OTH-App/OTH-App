@@ -22,13 +22,13 @@ class RoomFinderDetailRoomsScreen extends StatefulWidget {
 class _RoomFinderDetailRoomsScreenState
     extends State<RoomFinderDetailRoomsScreen> {
   AppLocalizations _loc;
-  Building buldings;
+  Building buildings;
   List<Equipment> _equipments;
 
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
-    buldings = ModalRoute.of(context).settings.arguments;
+    buildings = ModalRoute.of(context).settings.arguments;
 
     return BlocBuilder(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
@@ -85,18 +85,28 @@ class _RoomFinderDetailRoomsScreenState
       );
 
   Widget _appBarView() => AppBar(
-      // show title without Gebäude if displaying nearest rooms
-      title: Text(buldings.letter.length > 1
-          ? buldings.letter
-          : '${buldings.letter} ${_loc.roomfinder_detail_rooms_building}'),
-      centerTitle: true);
+        // show title without Gebäude if displaying nearest rooms
+        title: Text(
+          buildings.letter.length > 1
+              ? buildings.letter
+              : '${buildings.letter} ${_loc.roomfinder_detail_rooms_building}',
+        ),
+        centerTitle: true,
+      );
 
   Widget _roomItemsListView() => ListView.builder(
-      primary: false,
-      shrinkWrap: true,
-      itemCount: buldings.rooms.length,
-      itemBuilder: (BuildContext context, int index) {
-        Room room = buldings.rooms[index];
-        return RoomItemWidget(room: room, equipments: _equipments);
-      });
+        primary: false,
+        shrinkWrap: true,
+        itemCount: buildings.rooms.length,
+        itemBuilder: (context, index) {
+          final room = buildings.rooms[index];
+          return RoomItemWidget(room: room, equipments: _equipments);
+        },
+      );
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Building>('buildings', buildings));
+  }
 }

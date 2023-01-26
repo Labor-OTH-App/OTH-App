@@ -8,8 +8,7 @@ import 'package:oth_app/models/roomfinder/time.dart';
 import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
-  const RoomItemWidget({Key key, this.room, this.equipments, this.planUrl})
-      : super(key: key);
+  const RoomItemWidget({Key key, this.room, this.equipments}) : super(key: key);
 
   final List<Equipment> equipments;
   final Room room;
@@ -22,8 +21,7 @@ class RoomItemWidget extends StatefulWidget {
     super.debugFillProperties(properties);
     properties
       ..add(IterableProperty<Equipment>('equipments', equipments))
-      ..add(DiagnosticsProperty<Room>('room', room))
-      ..add(StringProperty('planUrl', planUrl));
+      ..add(DiagnosticsProperty<Room>('room', room));
   }
 }
 
@@ -143,17 +141,21 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                             ),
                           ),
                           GestureDetector(
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => UrWalkingScreen(
-                                          dest: widget.room.urWalkingName,
-                                          destLabel: widget.room.name)),
-                                );
-                              },
-                              child: const Icon(Icons.location_on,
-                                  size: 25, color: Colors.white)),
+                            onTap: () async => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => UrWalkingScreen(
+                                  dest: widget.room.urWalkingName,
+                                  destLabel: widget.room.name,
+                                ),
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.location_on,
+                              size: 25,
+                              color: Colors.white,
+                            ),
+                          ),
                         ],
                       ),
                     ],

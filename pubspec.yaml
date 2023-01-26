@@ -48,6 +48,8 @@ dependencies:
   flutter_staggered_grid_view: ^0.6.1
   flutter_typeahead: ^3.2.4
   flutter_widget_from_html_core: ^0.5.1
+  geocoding: ^2.0.5
+  geolocator: ^9.0.2
   grouped_list: ^1.2.1
   html: ^0.14.0+4
   http: ^0.13.5
@@ -55,6 +57,7 @@ dependencies:
   image_picker: ^0.8.4+11
   in_app_review: ^2.0.4
   intl: ^0.17.0
+  location: ^4.3.0
   logger: ^1.1.0
   package_info_plus: ^1.4.2
   page_indicator: ^0.4.1
@@ -71,10 +74,6 @@ dependencies:
   timezone: ^0.8.0 # Used by device_calendar
   url_launcher: ^6.0.20
   uuid: 3.0.6
-  location: ^4.3.0
-  geolocator: ^9.0.2
-  geocoding: ^2.0.5
-  package_info_plus: ^1.4.2
   webview_flutter: ^3.0.1
   xml: ^5.0.2
 

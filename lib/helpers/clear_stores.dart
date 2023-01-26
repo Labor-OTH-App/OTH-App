@@ -5,7 +5,7 @@ import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:package_info/package_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const alwaysClearStores = false;

@@ -1,17 +1,16 @@
 import 'package:oth_app/models/roomfinder/building.dart';
 
 class Campus {
-  List<Building> _buildings;
+  factory Campus() => _campus;
 
-  factory Campus() {
-    return _campus;
-  }
-
-  static final _campus = Campus._();
   Campus._();
 
+  static final _campus = Campus._();
+
+  List<Building> _buildings;
+
   void initCampus(List<Building> buildings) {
-    _buildings = buildings;
+    _buildings = [...buildings];
   }
 
   void addBuilding(Building building) {
