@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-// ignore: must_be_immutable
 class UrWalkingScreen extends StatelessWidget {
-  UrWalkingScreen({
+  const UrWalkingScreen({
     Key key,
     this.start = '%5B58,1,othseybothstr%5D',
     this.startLabel = 'Infopoint%20(OTH%20Seybothstr.%20EG)',
@@ -19,8 +18,6 @@ class UrWalkingScreen extends StatelessWidget {
   final String startLabel;
   final String dest;
   final String destLabel;
-
-  AppLocalizations loc;
 
   String buildUrl() {
     final buffer = StringBuffer('https://urwalking.ur.de/navi/?');
@@ -45,7 +42,7 @@ class UrWalkingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(loc.ur_walking_title.toUpperCase()),
@@ -61,7 +58,6 @@ class UrWalkingScreen extends StatelessWidget {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-      ..add(DiagnosticsProperty<AppLocalizations>('loc', loc))
       ..add(StringProperty('destLabel', destLabel))
       ..add(StringProperty('dest', dest))
       ..add(StringProperty('startLabel', startLabel))
