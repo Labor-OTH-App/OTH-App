@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
-import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
-import 'package:oth_app/blocs/roomfinder/nearestroomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
@@ -63,9 +61,9 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
 
   static const int openingHour = 8;
   static const int closingHour = 20;
-  static const foodSizeFilter = 16.0;
-  static const fieldHeightFilter = 48.0;
-  static const customGreyFiltertext = Color.fromRGBO(115, 115, 115, 1);
+  static const double foodSizeFilter = 16;
+  static const double fieldHeightFilter = 48;
+  static const Color customGreyFiltertext = Color.fromRGBO(115, 115, 115, 1);
 
   @override
   Widget build(BuildContext context) {
