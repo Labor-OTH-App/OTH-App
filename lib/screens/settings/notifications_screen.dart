@@ -58,8 +58,8 @@ class _SelectTopicsWidget extends StatelessWidget {
       children: _topics.map((topic) {
         return CheckboxListTile(
           controlAffinity: ListTileControlAffinity.leading,
-          title: Text(
-              PushNotificationTopic.getLocalizedTopicByKey(context, topic.key)),
+          title: Text(PushNotificationTopic.getLocalizedTopic(
+              context, topic.topicEnum)),
           value: topic.subscribed,
           activeColor: Colors.grey,
           checkColor: Colors.white,
