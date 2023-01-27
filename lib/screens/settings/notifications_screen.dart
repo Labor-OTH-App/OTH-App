@@ -49,23 +49,30 @@ class NotificationsScreen extends StatelessWidget {
 
 class _SelectTopicsWidget extends StatelessWidget {
   const _SelectTopicsWidget(this._topics);
+
   final List<PushNotificationTopic> _topics;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
       children: _topics.map((topic) {
         return CheckboxListTile(
           controlAffinity: ListTileControlAffinity.leading,
-          title: Text(PushNotificationTopic.getLocalizedTopic(
-              context, topic.topicEnum)),
+          title: Text(
+            PushNotificationTopic.getLocalizedTopic(
+              context,
+              topic.topicEnum,
+            ),
+          ),
           value: topic.subscribed,
           activeColor: Colors.grey,
           checkColor: Colors.white,
-          onChanged: (bool value) {
-            BlocProvider.of<PushNotificationBloc>(context).add(UpdateTopic(
-                PushNotificationTopic.from(topic, subscribed: value)));
+          onChanged: (value) {
+            BlocProvider.of<PushNotificationBloc>(context).add(
+              UpdateTopic(
+                PushNotificationTopic.from(topic, subscribed: value),
+              ),
+            );
           },
         );
       }).toList(),
@@ -75,6 +82,7 @@ class _SelectTopicsWidget extends StatelessWidget {
 
 class _Error extends StatelessWidget {
   const _Error(this._text);
+
   final String _text;
 
   @override
