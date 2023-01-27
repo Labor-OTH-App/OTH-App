@@ -52,34 +52,25 @@ class _SelectTopicsWidget extends StatelessWidget {
   final List<PushNotificationTopic> _topics;
 
   @override
-  Widget build(BuildContext context) => Column(
-        children: _topics
-            .map(
-              (topic) => CheckboxListTile(
-                controlAffinity: ListTileControlAffinity.leading,
-                title: Text(
-                  PushNotificationTopic.getLocalizedTopicByKey(
-                    context,
-                    topic.key,
-                  ),
-                ),
-                value: topic.subscribed,
-                activeColor: Colors.grey,
-                checkColor: Colors.white,
-                onChanged: (value) {
-                  BlocProvider.of<PushNotificationBloc>(context).add(
-                    UpdateTopic(
-                      PushNotificationTopic.from(
-                        topic,
-                        subscribed: value,
-                      ),
-                    ),
-                  );
-                },
-              ),
-            )
-            .toList(),
-      );
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: _topics.map((topic) {
+        return CheckboxListTile(
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(PushNotificationTopic.getLocalizedTopic(
+              context, topic.topicEnum)),
+          value: topic.subscribed,
+          activeColor: Colors.grey,
+          checkColor: Colors.white,
+          onChanged: (bool value) {
+            BlocProvider.of<PushNotificationBloc>(context).add(UpdateTopic(
+                PushNotificationTopic.from(topic, subscribed: value)));
+          },
+        );
+      }).toList(),
+    );
+  }
 }
 
 class _Error extends StatelessWidget {
