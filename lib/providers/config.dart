@@ -12,11 +12,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // TODO(unknown): restructure config to use faculty bloc and service
 class Config extends ChangeNotifier {
+  final backendUrl = 'https://im-vm-103-production.hs-regensburg.de/';
+
+  List<Map<String, String>> get faculties => _faculties;
   List<Map<String, String>> _faculties = [];
 
+  String get selectedFaculty =>
+      _selectedFaculty == '' ? null : _selectedFaculty;
   String _selectedFaculty = '';
-
-  final backendUrl = 'https://im-vm-103-production.hs-regensburg.de/';
 
   Future<bool> checkForStoredConfig() async {
     final prefs = await SharedPreferences.getInstance();
@@ -61,11 +64,6 @@ class Config extends ChangeNotifier {
       ]);
     }
   }
-
-  String getSelectedFaculty() =>
-      _selectedFaculty == '' ? null : _selectedFaculty;
-
-  List<Map<String, String>> get faculties => _faculties;
 
   Future<void> loadFaculties(BuildContext context) async {
     final loc = AppLocalizations.of(context);

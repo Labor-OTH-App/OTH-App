@@ -40,6 +40,27 @@ class InfoScreen extends StatelessWidget {
         ),
       );
 
+  /// Shows an iOS / Android system dialog where you can directly rate the app
+  /// in the App Store / Google Play or redirects to the page if not available
+  /// NOTE: - The dialog only appears in RELEASE MODE
+  ///       - On Android the dialog only appears if the time limit has not been
+  ///         exceeded
+  ///         (See Quotas:
+  ///         https://developer.android.com/guide/playcore/in-app-review )
+  Future<void> showRatingDialogOrRedirect() async {
+    final inAppReview = InAppReview.instance;
+
+    if (await inAppReview.isAvailable()) {
+      unawaited(inAppReview.requestReview());
+    } else {
+      unawaited(
+        inAppReview.openStoreListing(
+          appStoreId: '1524480890',
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
@@ -142,26 +163,5 @@ class InfoScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  /// Shows an iOS / Android system dialog where you can directly rate the app
-  /// in the App Store / Google Play or redirects to the page if not available
-  /// NOTE: - The dialog only appears in RELEASE MODE
-  ///       - On Android the dialog only appears if the time limit has not been
-  ///         exceeded
-  ///         (See Quotas:
-  ///         https://developer.android.com/guide/playcore/in-app-review )
-  Future<void> showRatingDialogOrRedirect() async {
-    final inAppReview = InAppReview.instance;
-
-    if (await inAppReview.isAvailable()) {
-      unawaited(inAppReview.requestReview());
-    } else {
-      unawaited(
-        inAppReview.openStoreListing(
-          appStoreId: '1524480890',
-        ),
-      );
-    }
   }
 }

@@ -78,7 +78,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
   static const dropdownIconSize = 34.0;
 
   AppLocalizations _loc;
-
   Occurrence _occurrence;
   TextEditingController _dayController;
   TextEditingController _repetitionController;
@@ -468,20 +467,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     });
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return AnimatedCrossFade(
-      crossFadeState: _occurrenceDeleted
-          ? CrossFadeState.showFirst
-          : CrossFadeState.showSecond,
-      duration: const Duration(milliseconds: 300),
-      firstChild: Container(),
-      secondChild: _getOccurrenceFields(),
-    );
-  }
-
   Widget _getOccurrenceFields() => Column(
         children: <Widget>[
           Stack(
@@ -851,4 +836,18 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
           ),
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return AnimatedCrossFade(
+      crossFadeState: _occurrenceDeleted
+          ? CrossFadeState.showFirst
+          : CrossFadeState.showSecond,
+      duration: const Duration(milliseconds: 300),
+      firstChild: Container(),
+      secondChild: _getOccurrenceFields(),
+    );
+  }
 }

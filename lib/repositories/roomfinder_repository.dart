@@ -13,11 +13,11 @@ class RoomFinderRepository {
     _roomFinderService = RoomFinderService();
   }
 
+  static final RoomFinderRepository instance = RoomFinderRepository._();
+
+  final BaseService _baseService = BaseService();
   RoomFinderStore _roomFinderStore;
   RoomFinderService _roomFinderService;
-  final BaseService _baseService = BaseService();
-
-  static final RoomFinderRepository instance = RoomFinderRepository._();
 
   Future<List<Building>> getBuildings({
     DateTime date,

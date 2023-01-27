@@ -23,36 +23,13 @@ class CandidateOverviewScreen extends StatefulWidget {
 
 class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
   _CandidateOverviewScreenState();
+
   AppLocalizations _loc;
   String _type;
 
   @override
   void initState() {
     super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _appBarView(),
-      body: GestureDetector(
-        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
-        child: SingleChildScrollView(
-          child: SizedBox(
-            // Display height - height of the appbar - height of the status bar
-            // of the mobile phone. This is done to only allow scrolling
-            // when the keyboard is open
-            height: MediaQuery.of(context).size.height -
-                AppBar().preferredSize.height -
-                MediaQuery.of(context).padding.top,
-            width: MediaQuery.of(context).size.width,
-            child: _candidatesListView(),
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _appBarView() => AppBar(
@@ -216,8 +193,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         for (final office in candidate.offices) {
           if (office == type) {
             if (office == 'Fakultaetsrat') {
-              final faculty = Provider.of<Config>(context, listen: false)
-                  .getSelectedFaculty();
+              final faculty =
+                  Provider.of<Config>(context, listen: false).selectedFaculty;
               if (faculty == candidate.faculty) {
                 if (!filteredCandidates.contains(candidate)) {
                   filteredCandidates.add(candidate);
@@ -242,5 +219,29 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
       _type = type;
       BlocProvider.of<CandidateBloc>(context).add(UpdateFilterType(_type));
     });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _appBarView(),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
+        child: SingleChildScrollView(
+          child: SizedBox(
+            // Display height - height of the appbar - height of the status bar
+            // of the mobile phone. This is done to only allow scrolling
+            // when the keyboard is open
+            height: MediaQuery.of(context).size.height -
+                AppBar().preferredSize.height -
+                MediaQuery.of(context).padding.top,
+            width: MediaQuery.of(context).size.width,
+            child: _candidatesListView(),
+          ),
+        ),
+      ),
+    );
   }
 }

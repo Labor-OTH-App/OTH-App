@@ -47,22 +47,6 @@ class _FoodListState extends State<FoodList> {
   AppLocalizations _loc;
   List<Uint8List> selectedImages = [];
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return PageView.builder(
-      controller: widget.pageController,
-      onPageChanged: widget.onPageChanged,
-      itemBuilder: (context, _) => BlocConsumer(
-        bloc: BlocProvider.of<CanteenPlanBloc>(context),
-        listener: _buildUiOnState,
-        builder: _buildUiOnState,
-      ),
-      itemCount: widget.selectableDates.length,
-    );
-  }
-
   Widget _buildUiOnState(BuildContext context, CanteenPlanState state) {
     if (state is CanteenPlanUninitialized) {
       return _getLoadingContent();
@@ -272,6 +256,22 @@ class _FoodListState extends State<FoodList> {
           ),
         )
         .toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return PageView.builder(
+      controller: widget.pageController,
+      onPageChanged: widget.onPageChanged,
+      itemBuilder: (context, _) => BlocConsumer(
+        bloc: BlocProvider.of<CanteenPlanBloc>(context),
+        listener: _buildUiOnState,
+        builder: _buildUiOnState,
+      ),
+      itemCount: widget.selectableDates.length,
+    );
   }
 
   @override

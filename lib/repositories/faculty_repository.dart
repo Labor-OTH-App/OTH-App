@@ -8,10 +8,10 @@ class FacultyRepository {
     _facultyService = FacultyService();
   }
 
+  static final FacultyRepository instance = FacultyRepository._();
+
   FacultyStore _facultyStore;
   FacultyService _facultyService;
-
-  static final FacultyRepository instance = FacultyRepository._();
 
   Future<List<Faculty>> getAll() async {
     final networkFaculties = await _facultyService.getAllFaculties();

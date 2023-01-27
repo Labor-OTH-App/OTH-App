@@ -7,6 +7,9 @@ class WebviewScreen extends StatelessWidget {
 
   static const routeName = '/feed_item_webview_screen';
 
+  WebViewScreenArguments _getArguments(BuildContext context) =>
+      ModalRoute.of(context).settings.arguments;
+
   @override
   Widget build(BuildContext context) {
     final arguments = _getArguments(context);
@@ -21,7 +24,4 @@ class WebviewScreen extends StatelessWidget {
       ),
     );
   }
-
-  WebViewScreenArguments _getArguments(BuildContext context) =>
-      ModalRoute.of(context).settings.arguments;
 }

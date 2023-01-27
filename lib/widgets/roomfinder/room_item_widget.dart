@@ -26,11 +26,78 @@ class RoomItemWidget extends StatefulWidget {
 }
 
 class _RoomItemWidgetState extends State<RoomItemWidget> {
+  static const foodSizeFilter = 16.0;
+
   AppLocalizations _loc;
   List<String> eqItems = <String>[];
   MediaQueryData queryData;
 
-  static const foodSizeFilter = 16.0;
+  Widget _timesOfRooms() {
+    for (final element in widget.room.times) {
+      AppLogger.d('${widget.room.longName}: ${element.start} ${element.end}');
+    }
+
+    if (widget.room.times[0].start == 'start' &&
+        widget.room.times[0].end == 'end') {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: <Widget>[
+          Text(
+            _loc.room_item_free_until_8pm.toUpperCase(),
+            style: const TextStyle(fontSize: 17, color: Colors.black),
+          ),
+        ],
+      );
+    } else {
+      return ListView.builder(
+        primary: false,
+        shrinkWrap: true,
+        itemCount: widget.room.times.length,
+        itemBuilder: (context, index) => Text(
+          _getTextFor(widget.room.times[index]),
+          textAlign: TextAlign.right,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 17,
+            color: Colors.black,
+            fontWeight: FontWeight.normal,
+          ),
+        ),
+      );
+    }
+  }
+
+  String _getTextFor(RoomTime time) {
+    final freeFromText = _loc.room_item_free_from.toUpperCase();
+    final startTimeText = time.start == 'start'
+        ? _loc.room_item_free_from_now.toUpperCase()
+        : time.start;
+    final endTimeText = time.end == 'end' ? '20:00' : time.end;
+    return '$freeFromText $startTimeText - $endTimeText';
+  }
+
+  String _eqItems() {
+    var count = 0;
+    if (eqItems != null) {
+      eqItems.clear();
+    }
+    for (final eqId in widget.room.equipmentIds) {
+      if (count <= 6) {
+        // Match the current eqId given in room.equipmentIds with the
+        // actual equipment
+        final eq = widget.equipments.firstWhere(
+          (equipment) => equipment.id == eqId,
+          orElse: () => null,
+        );
+
+        eqItems.add(eq.name);
+        count++;
+      } else {
+        break;
+      }
+    }
+    return eqItems.isNotEmpty ? eqItems.join(', ') : _loc.room_item_none;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -167,73 +234,6 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
         ),
       ],
     );
-  }
-
-  Widget _timesOfRooms() {
-    for (final element in widget.room.times) {
-      AppLogger.d('${widget.room.longName}: ${element.start} ${element.end}');
-    }
-
-    if (widget.room.times[0].start == 'start' &&
-        widget.room.times[0].end == 'end') {
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: <Widget>[
-          Text(
-            _loc.room_item_free_until_8pm.toUpperCase(),
-            style: const TextStyle(fontSize: 17, color: Colors.black),
-          ),
-        ],
-      );
-    } else {
-      return ListView.builder(
-        primary: false,
-        shrinkWrap: true,
-        itemCount: widget.room.times.length,
-        itemBuilder: (context, index) => Text(
-          _getTextFor(widget.room.times[index]),
-          textAlign: TextAlign.right,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: 17,
-            color: Colors.black,
-            fontWeight: FontWeight.normal,
-          ),
-        ),
-      );
-    }
-  }
-
-  String _getTextFor(RoomTime time) {
-    final freeFromText = _loc.room_item_free_from.toUpperCase();
-    final startTimeText = time.start == 'start'
-        ? _loc.room_item_free_from_now.toUpperCase()
-        : time.start;
-    final endTimeText = time.end == 'end' ? '20:00' : time.end;
-    return '$freeFromText $startTimeText - $endTimeText';
-  }
-
-  String _eqItems() {
-    var count = 0;
-    if (eqItems != null) {
-      eqItems.clear();
-    }
-    for (final eqId in widget.room.equipmentIds) {
-      if (count <= 6) {
-        // Match the current eqId given in room.equipmentIds with the
-        // actual equipment
-        final eq = widget.equipments.firstWhere(
-          (equipment) => equipment.id == eqId,
-          orElse: () => null,
-        );
-
-        eqItems.add(eq.name);
-        count++;
-      } else {
-        break;
-      }
-    }
-    return eqItems.isNotEmpty ? eqItems.join(', ') : _loc.room_item_none;
   }
 
   @override

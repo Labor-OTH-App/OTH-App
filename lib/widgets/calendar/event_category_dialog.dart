@@ -28,8 +28,21 @@ class EventCategoryDialog extends StatefulWidget {
 }
 
 class _EventCategoryDialogState extends State<EventCategoryDialog> {
-  AppLocalizations _loc;
   final List<EventCategory> _eventCategories = [];
+
+  AppLocalizations _loc;
+
+  Widget _getLoadingContent() => Center(
+        child: LoadingIndicator(context).get(),
+      );
+
+  Widget _getErrorContent() => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          _loc.event_category_loading_error,
+          textAlign: TextAlign.center,
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -90,18 +103,6 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
       ],
     );
   }
-
-  Widget _getLoadingContent() => Center(
-        child: LoadingIndicator(context).get(),
-      );
-
-  Widget _getErrorContent() => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          _loc.event_category_loading_error,
-          textAlign: TextAlign.center,
-        ),
-      );
 }
 
 class FilterList extends StatefulWidget {
@@ -111,6 +112,7 @@ class FilterList extends StatefulWidget {
 
   @override
   State<FilterList> createState() => _FilterListState();
+
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);

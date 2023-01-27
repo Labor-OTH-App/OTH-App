@@ -27,9 +27,9 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   _ExportSubjectDialogState() {
     _deviceCalendarPlugin = DeviceCalendarPlugin();
   }
+
   AppLocalizations _loc;
   DeviceCalendarPlugin _deviceCalendarPlugin;
-
   List<Calendar> _calendars;
   Calendar _selectedCalendar;
 
@@ -37,51 +37,6 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
   void initState() {
     super.initState();
     unawaited(_retrieveCalendars());
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return AlertDialog(
-      title: Text(_loc.timetable_dialogs_export_subject_title),
-      content: SizedBox(
-        height: MediaQuery.of(context).size.height * 0.6,
-        width: MediaQuery.of(context).size.height * 0.5,
-        child: ListView.builder(
-          itemCount: _calendars?.length ?? 0,
-          itemBuilder: (context, index) => RadioListTile<Calendar>(
-            title: Text(_calendars[index].name),
-            activeColor: Color(_calendars[index].color),
-            value: _calendars[index],
-            groupValue: _selectedCalendar,
-            onChanged: (newSelectedCalendar) {
-              setState(() {
-                _selectedCalendar = newSelectedCalendar;
-              });
-            },
-            controlAffinity: ListTileControlAffinity.trailing,
-          ),
-        ),
-      ),
-      actions: <Widget>[
-        TextButton(
-          onPressed: Navigator.of(context).pop,
-          child: Text(
-            _loc.timetable_dialogs_export_subject_cancel,
-            style: TextStyle(color: Theme.of(context).primaryColor),
-          ),
-        ),
-        TextButton(
-          child: Text(
-            _loc.timetable_dialogs_export_subject_export,
-            style: TextStyle(color: Theme.of(context).primaryColor),
-            semanticsLabel: _loc.timetable_dialogs_export_subject_export,
-          ),
-          onPressed: () async => exportCalendar(widget.subject),
-        )
-      ],
-    );
   }
 
   Future<void> exportCalendar(Subject subject) async {
@@ -155,4 +110,49 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
           ],
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return AlertDialog(
+      title: Text(_loc.timetable_dialogs_export_subject_title),
+      content: SizedBox(
+        height: MediaQuery.of(context).size.height * 0.6,
+        width: MediaQuery.of(context).size.height * 0.5,
+        child: ListView.builder(
+          itemCount: _calendars?.length ?? 0,
+          itemBuilder: (context, index) => RadioListTile<Calendar>(
+            title: Text(_calendars[index].name),
+            activeColor: Color(_calendars[index].color),
+            value: _calendars[index],
+            groupValue: _selectedCalendar,
+            onChanged: (newSelectedCalendar) {
+              setState(() {
+                _selectedCalendar = newSelectedCalendar;
+              });
+            },
+            controlAffinity: ListTileControlAffinity.trailing,
+          ),
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: Navigator.of(context).pop,
+          child: Text(
+            _loc.timetable_dialogs_export_subject_cancel,
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
+        ),
+        TextButton(
+          child: Text(
+            _loc.timetable_dialogs_export_subject_export,
+            style: TextStyle(color: Theme.of(context).primaryColor),
+            semanticsLabel: _loc.timetable_dialogs_export_subject_export,
+          ),
+          onPressed: () async => exportCalendar(widget.subject),
+        )
+      ],
+    );
+  }
 }

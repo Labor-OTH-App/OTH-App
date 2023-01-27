@@ -22,7 +22,6 @@ class FirstConfigScreen extends StatefulWidget {
 
 class _FirstConfigScreenState extends State<FirstConfigScreen> {
   AppLocalizations _loc;
-
   String _newFaculty;
 
   void _setNewFaculty(String newFaculty) {

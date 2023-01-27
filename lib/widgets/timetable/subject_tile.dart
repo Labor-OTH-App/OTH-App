@@ -80,6 +80,12 @@ class _SubjectTileState extends State<SubjectTile> {
         ),
       );
 
+  Future<void> showExportDialog(Subject subject, BuildContext context) async =>
+      showDialog(
+        context: context,
+        builder: (ctx) => ExportSubjectDialog(subject: subject),
+      );
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
@@ -214,10 +220,4 @@ class _SubjectTileState extends State<SubjectTile> {
       ),
     );
   }
-
-  Future<void> showExportDialog(Subject subject, BuildContext context) async =>
-      showDialog(
-        context: context,
-        builder: (ctx) => ExportSubjectDialog(subject: subject),
-      );
 }

@@ -16,9 +16,7 @@ class BusConnectionPlanBloc
   }
 
   BusConnectionRepository _busConnectionRepository;
-
   List<BusLine> _busLine;
-
   BusStartLocation _selectedBusStartLocation;
 
   @override

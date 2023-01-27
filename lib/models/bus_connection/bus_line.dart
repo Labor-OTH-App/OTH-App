@@ -13,7 +13,7 @@ class BusLine {
   final int delay;
   final String line;
   final String to;
-  BusLineData data;
+  final BusLineData data;
 
   @override
   String toString() =>
@@ -30,6 +30,7 @@ class BusLineData {
         json['date'],
         json['time'],
       );
+
   final String line;
   final String stop;
   final String tripCode;

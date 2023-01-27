@@ -7,9 +7,9 @@ class ElectionRepository {
     _electionService = ElectionService();
   }
 
-  ElectionService _electionService;
-
   static final ElectionRepository instance = ElectionRepository._();
+
+  ElectionService _electionService;
 
   Future<ElectionInfo> fetchElectionInfo() async =>
       _electionService.fetchElectionInfo();

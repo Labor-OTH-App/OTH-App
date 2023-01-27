@@ -15,36 +15,35 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
 
   CanteenRepository _canteenRepository;
 
-  Canteen _selectedCanteen;
-  DateTime _selectedDate;
-
   @override
   CanteenPlanState get initialState => CanteenPlanUninitialized();
 
   @override
   Stream<CanteenPlanState> mapEventToState(CanteenPlanEvent event) async* {
+    Canteen selectedCanteen;
+    DateTime selectedDate;
     try {
       yield CanteenPlanLoading();
       if (event is InitCanteenPlan) {
-        _selectedCanteen = await _canteenRepository.getStoredCanteen();
-        _selectedDate = getSelectedDate();
+        selectedCanteen = await _canteenRepository.getStoredCanteen();
+        selectedDate = getSelectedDate();
         final food =
-            await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
+            await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
 
         yield CanteenPlanLoaded(food);
       } else if (event is UpdateSelectedCanteen) {
-        _selectedCanteen = event.canteen;
-        unawaited(_canteenRepository.storeSelectedCanteen(_selectedCanteen));
+        selectedCanteen = event.canteen;
+        unawaited(_canteenRepository.storeSelectedCanteen(selectedCanteen));
 
         final food =
-            await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
+            await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
 
         yield CanteenPlanLoaded(food);
       } else if (event is UpdateSelectedDate) {
-        _selectedDate = event.date;
+        selectedDate = event.date;
 
         final food =
-            await _canteenRepository.fetchFood(_selectedCanteen, _selectedDate);
+            await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
 
         yield CanteenPlanLoaded(food);
       }

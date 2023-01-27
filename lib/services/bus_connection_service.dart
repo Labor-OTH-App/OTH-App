@@ -10,6 +10,118 @@ import 'package:oth_app/models/bus_connection/bus_line_info.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 
 class BusConnectionService {
+  static Future<List<BusLineInfo>> fetchBusLineInfo(
+    BusLineData busLineData,
+  ) async {
+    final busLineInfoItems = <BusLineInfo>[];
+
+    String trimAndRemoveStationName(
+      String busLineInfoData,
+      int trimLength,
+      int trimChar,
+    ) {
+      final removeStringFromRouteData = <String>[
+        'Regensburg,',
+        'Regensburg-',
+        'Regensburg',
+        'Rgbg.',
+        'Burgw.'
+      ];
+      var replaceStr = busLineInfoData;
+      for (final name in removeStringFromRouteData) {
+        replaceStr = replaceStr.replaceAll(name, '').trim();
+      }
+      replaceStr = replaceStr.replaceAll('Straße', 'Str.');
+      var replaceAndTrimStr = '';
+      if (replaceStr.length > trimLength) {
+        final i = replaceStr.indexOf(RegExp('-| '), trimChar);
+        if (i > -1) {
+          replaceAndTrimStr = replaceStr.substring(0, i + 1);
+          replaceAndTrimStr += '\n';
+          replaceAndTrimStr += replaceStr.substring(i + 1);
+        } else {
+          replaceAndTrimStr = replaceStr;
+        }
+      } else {
+        replaceAndTrimStr = replaceStr;
+      }
+      return replaceAndTrimStr;
+    }
+
+    String trimArrivalDeparture(String busLineInfoData) {
+      var result = '';
+      if (busLineInfoData.contains('entfällt')) {
+        final i = busLineInfoData.indexOf('entfällt');
+        if (i > -1) {
+          result = busLineInfoData.substring(0, i - 1);
+          result += '\n';
+          result += busLineInfoData.substring(i);
+        }
+      } else if (busLineInfoData.contains('+0')) {
+        result = busLineInfoData.replaceAll('+0', '');
+      } else if (busLineInfoData.contains('+')) {
+        final i = busLineInfoData.indexOf('+');
+        if (i > -1) {
+          result = busLineInfoData.substring(0, i);
+          result += '\n';
+          result += busLineInfoData.substring(i);
+        }
+      } else {
+        result = busLineInfoData;
+      }
+      return result;
+    }
+
+    try {
+      final url = 'line=${busLineData.line}'
+          '&stop=${busLineData.stop}'
+          '&tripCode=${busLineData.tripCode}'
+          '&date=${busLineData.date}'
+          '&time=${busLineData.time}&tStOTType=no&useRealtime=1';
+
+      // Dont work with _baseService,
+      // because here is coming an HTML Website back
+      final response = await http.Client()
+          .get(Uri.parse(APIConfig.busConnectionLineApi + url));
+
+      if (response.statusCode == 200) {
+        // Parsing Website for Bus Info Data (no official api available)
+        final document = parse(response.body);
+        final resultTables = document
+            .getElementsByTagName('tr')
+            .where((element) => element.className.contains('stops-on'))
+            .toList();
+
+        for (final element in resultTables) {
+          final busLineInfoData = element.getElementsByTagName('td').toList();
+
+          busLineInfoItems.add(
+            BusLineInfo(
+              trimAndRemoveStationName(busLineInfoData[0].text, 18, 10),
+              trimArrivalDeparture(busLineInfoData[1].text),
+              trimArrivalDeparture(busLineInfoData[2].text),
+              busLineInfoData[3].text,
+            ),
+          );
+        }
+      } else {
+        throw Exception();
+      }
+      return busLineInfoItems;
+    } on DioError catch (error, stacktrace) {
+      AppLogger.e('Error while fetching bus line info.', error, stacktrace);
+
+      if (error.response.statusCode == 404) {
+        return List<BusLineInfo>.empty();
+      } else {
+        return Future.error(error);
+      }
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while fetching bus line info.', error, stacktrace);
+      return Future.error(error);
+    }
+  }
+
   Future<List<BusLine>> fetchBusLinePlan(
     BusStartLocation busStartLocation,
   ) async {
@@ -122,118 +234,6 @@ class BusConnectionService {
       }
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading bus connections.', error, stacktrace);
-      return Future.error(error);
-    }
-  }
-
-  static Future<List<BusLineInfo>> fetchBusLineInfo(
-    BusLineData busLineData,
-  ) async {
-    final busLineInfoItems = <BusLineInfo>[];
-
-    String trimAndRemoveStationName(
-      String busLineInfoData,
-      int trimLength,
-      int trimChar,
-    ) {
-      final removeStringFromRouteData = <String>[
-        'Regensburg,',
-        'Regensburg-',
-        'Regensburg',
-        'Rgbg.',
-        'Burgw.'
-      ];
-      var replaceStr = busLineInfoData;
-      for (final name in removeStringFromRouteData) {
-        replaceStr = replaceStr.replaceAll(name, '').trim();
-      }
-      replaceStr = replaceStr.replaceAll('Straße', 'Str.');
-      var replaceAndTrimStr = '';
-      if (replaceStr.length > trimLength) {
-        final i = replaceStr.indexOf(RegExp('-| '), trimChar);
-        if (i > -1) {
-          replaceAndTrimStr = replaceStr.substring(0, i + 1);
-          replaceAndTrimStr += '\n';
-          replaceAndTrimStr += replaceStr.substring(i + 1);
-        } else {
-          replaceAndTrimStr = replaceStr;
-        }
-      } else {
-        replaceAndTrimStr = replaceStr;
-      }
-      return replaceAndTrimStr;
-    }
-
-    String trimArrivalDeparture(String busLineInfoData) {
-      var result = '';
-      if (busLineInfoData.contains('entfällt')) {
-        final i = busLineInfoData.indexOf('entfällt');
-        if (i > -1) {
-          result = busLineInfoData.substring(0, i - 1);
-          result += '\n';
-          result += busLineInfoData.substring(i);
-        }
-      } else if (busLineInfoData.contains('+0')) {
-        result = busLineInfoData.replaceAll('+0', '');
-      } else if (busLineInfoData.contains('+')) {
-        final i = busLineInfoData.indexOf('+');
-        if (i > -1) {
-          result = busLineInfoData.substring(0, i);
-          result += '\n';
-          result += busLineInfoData.substring(i);
-        }
-      } else {
-        result = busLineInfoData;
-      }
-      return result;
-    }
-
-    try {
-      final url = 'line=${busLineData.line}'
-          '&stop=${busLineData.stop}'
-          '&tripCode=${busLineData.tripCode}'
-          '&date=${busLineData.date}'
-          '&time=${busLineData.time}&tStOTType=no&useRealtime=1';
-
-      // Dont work with _baseService,
-      // because here is coming an HTML Website back
-      final response = await http.Client()
-          .get(Uri.parse(APIConfig.busConnectionLineApi + url));
-
-      if (response.statusCode == 200) {
-        // Parsing Website for Bus Info Data (no official api available)
-        final document = parse(response.body);
-        final resultTables = document
-            .getElementsByTagName('tr')
-            .where((element) => element.className.contains('stops-on'))
-            .toList();
-
-        for (final element in resultTables) {
-          final busLineInfoData = element.getElementsByTagName('td').toList();
-
-          busLineInfoItems.add(
-            BusLineInfo(
-              trimAndRemoveStationName(busLineInfoData[0].text, 18, 10),
-              trimArrivalDeparture(busLineInfoData[1].text),
-              trimArrivalDeparture(busLineInfoData[2].text),
-              busLineInfoData[3].text,
-            ),
-          );
-        }
-      } else {
-        throw Exception();
-      }
-      return busLineInfoItems;
-    } on DioError catch (error, stacktrace) {
-      AppLogger.e('Error while fetching bus line info.', error, stacktrace);
-
-      if (error.response.statusCode == 404) {
-        return List<BusLineInfo>.empty();
-      } else {
-        return Future.error(error);
-      }
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while fetching bus line info.', error, stacktrace);
       return Future.error(error);
     }
   }

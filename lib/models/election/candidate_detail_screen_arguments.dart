@@ -5,5 +5,6 @@ class CandidateDetailScreenArguments {
   CandidateDetailScreenArguments({
     @required this.candidate,
   });
+
   final Candidate candidate;
 }

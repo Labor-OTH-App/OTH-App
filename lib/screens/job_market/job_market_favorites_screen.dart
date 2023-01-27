@@ -31,16 +31,6 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
     super.initState();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _appBarView(),
-      body: _jobItemsListView(),
-    );
-  }
-
   Widget _appBarView() => AppBar(
         title: Text(_loc.job_market_favorites_title.toUpperCase()),
         centerTitle: true,
@@ -121,4 +111,14 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
           ],
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _appBarView(),
+      body: _jobItemsListView(),
+    );
+  }
 }

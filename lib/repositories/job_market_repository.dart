@@ -9,9 +9,9 @@ class JobMarketRepository {
     _jobMarketService = JobMarketService();
   }
 
-  JobMarketService _jobMarketService;
-
   static final JobMarketRepository instance = JobMarketRepository._();
+
+  JobMarketService _jobMarketService;
 
   Future<JobFilterOptions> getJobMarketInformation() async =>
       _jobMarketService.getJobMarketInformation();

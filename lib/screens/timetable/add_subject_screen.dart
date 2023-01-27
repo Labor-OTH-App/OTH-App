@@ -32,9 +32,9 @@ class AddSubjectScreen extends StatefulWidget {
 }
 
 class _AddSubjectScreenState extends State<AddSubjectScreen> {
-  AppLocalizations _loc;
-
   final _formKey = GlobalKey<FormState>();
+
+  AppLocalizations _loc;
   Subject _subject;
   int _newOccurrences;
   int _hiddenOccurrences = 0;
@@ -349,20 +349,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         repeatingDays > 0);
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 0, 0),
-        child: _buildForm(),
-      ),
-      floatingActionButton: _getFAB(),
-    );
-  }
-
   Widget _buildAppBar() => AppBar(
         title: Text(_loc.timetable_add_subject_title.toUpperCase()),
         centerTitle: true,
@@ -466,4 +452,18 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
           color: Colors.white,
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _buildAppBar(),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 0, 0),
+        child: _buildForm(),
+      ),
+      floatingActionButton: _getFAB(),
+    );
+  }
 }

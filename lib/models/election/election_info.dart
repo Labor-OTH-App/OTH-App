@@ -24,6 +24,7 @@ class ElectionInfo {
     whatToVoteKonvent = data['whatToVoteKonvent'];
     whatToVoteFaculty = data['whatToVoteFaculty'];
   }
+
   final DateFormat _formatter = DateFormat('yyyy-MM-dd');
 
   DateTime electionStart;

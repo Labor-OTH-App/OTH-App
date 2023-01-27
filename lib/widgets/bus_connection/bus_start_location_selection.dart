@@ -16,35 +16,11 @@ class BusStartLocationSelection extends StatefulWidget {
 }
 
 class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
-  AppLocalizations _loc;
   final BusConnectionRepository _busStartLocationRepository =
       BusConnectionRepository.instance;
 
+  AppLocalizations _loc;
   BusStartLocation _selectedBusStartLocation;
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return FutureBuilder<BusStartLocation>(
-      // ignore: discarded_futures
-      future: _busStartLocationRepository.getStoredBusStartLocation(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-          if (!snapshot.hasError) {
-            _selectedBusStartLocation = snapshot.data;
-            return buildLoadedContent(
-              _busStartLocationRepository.getBusStartLocations(),
-            );
-          } else {
-            return Text(_loc.bus_start_location_selection_loading_error);
-          }
-        } else {
-          return LoadingIndicator(context).get();
-        }
-      },
-    );
-  }
 
   Widget buildLoadedContent(List<BusStartLocation> busStartLocations) =>
       Container(
@@ -130,5 +106,29 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
       ),
     );
     Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return FutureBuilder<BusStartLocation>(
+      // ignore: discarded_futures
+      future: _busStartLocationRepository.getStoredBusStartLocation(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.done) {
+          if (!snapshot.hasError) {
+            _selectedBusStartLocation = snapshot.data;
+            return buildLoadedContent(
+              _busStartLocationRepository.getBusStartLocations(),
+            );
+          } else {
+            return Text(_loc.bus_start_location_selection_loading_error);
+          }
+        } else {
+          return LoadingIndicator(context).get();
+        }
+      },
+    );
   }
 }

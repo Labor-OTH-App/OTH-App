@@ -8,13 +8,13 @@ import 'package:sembast/sembast.dart';
 class CalendarStore {
   CalendarStore._();
 
+  static final instance = CalendarStore._();
+
   static const name = 'calendar_store';
 
   final _calendarStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-
-  static final instance = CalendarStore._();
 
   Future<void> insert(List<Event> events) async {
     for (final event in events) {

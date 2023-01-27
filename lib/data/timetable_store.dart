@@ -8,14 +8,14 @@ class TimetableStore {
 
   TimetableStore._();
 
-  static const name = 'timetable_store';
-
   static final instance = TimetableStore._();
+  static final _singleton = TimetableStore._();
+
+  static const name = 'timetable_store';
 
   final _timetableStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-  static final _singleton = TimetableStore._();
 
   Future<void> insert(List<Subject> subjects) async {
     for (final subject in subjects) {

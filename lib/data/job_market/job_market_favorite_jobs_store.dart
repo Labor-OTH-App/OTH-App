@@ -8,14 +8,14 @@ class JobMarketFavoriteJobsStore {
 
   JobMarketFavoriteJobsStore._();
 
-  static const name = 'job_market_favorite_job_store';
-
   static final instance = JobMarketFavoriteJobsStore._();
+  static final _singleton = JobMarketFavoriteJobsStore._();
+
+  static const name = 'job_market_favorite_job_store';
 
   final _favoriteJobStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-  static final _singleton = JobMarketFavoriteJobsStore._();
 
   Future<void> insert(List<JobItem> favoriteJobItems) async {
     for (final jobItem in favoriteJobItems) {

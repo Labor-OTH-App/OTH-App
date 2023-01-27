@@ -26,6 +26,7 @@ class Food {
   final String category;
   final FoodPrice foodPrice;
   final List<String> ingredients;
+
   String url;
 }
 

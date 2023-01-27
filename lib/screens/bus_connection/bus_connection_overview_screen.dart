@@ -27,7 +27,6 @@ class BusConnectionOverviewScreen extends StatefulWidget {
 class _BusConnectionOverviewScreenState
     extends State<BusConnectionOverviewScreen> {
   AppLocalizations _loc;
-
   Completer<void> _refreshCompleter;
   DateFormat dateFormat = DateFormat('HH:mm');
 
@@ -44,42 +43,17 @@ class _BusConnectionOverviewScreenState
     super.initState();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    BlocProvider.of<BusConnectionPlanBloc>(context)
+        .add(InitBusConnectionPlan());
+  }
+
   Future<void> _refresh() async {
     BlocProvider.of<BusConnectionPlanBloc>(context)
         .add(InitBusConnectionPlan());
     return _refreshCompleter.future;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text(_loc.bus_connection_title.toUpperCase()),
-      ),
-      body: SingleChildScrollView(
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height -
-              AppBar().preferredSize.height -
-              MediaQuery.of(context).padding.top,
-          width: MediaQuery.of(context).size.width,
-          child: Column(
-            children: <Widget>[
-              busStartLocationSelection,
-              Expanded(
-                child: RefreshIndicator(
-                  color: Theme.of(context).primaryColor,
-                  onRefresh: _refresh,
-                  child: _busConnectionTimetableList(),
-                ),
-              )
-            ],
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _busConnectionTimetableList() => BlocConsumer(
@@ -87,13 +61,6 @@ class _BusConnectionOverviewScreenState
         listener: buildUiOnState,
         builder: buildUiOnState,
       );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    BlocProvider.of<BusConnectionPlanBloc>(context)
-        .add(InitBusConnectionPlan());
-  }
 
   Widget buildUiOnState(BuildContext context, BusConnectionPlanState state) {
     if (state is BusConnectionPlanUninitialized) {
@@ -346,6 +313,38 @@ class _BusConnectionOverviewScreenState
           ),
         )
       ];
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text(_loc.bus_connection_title.toUpperCase()),
+      ),
+      body: SingleChildScrollView(
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height -
+              AppBar().preferredSize.height -
+              MediaQuery.of(context).padding.top,
+          width: MediaQuery.of(context).size.width,
+          child: Column(
+            children: <Widget>[
+              busStartLocationSelection,
+              Expanded(
+                child: RefreshIndicator(
+                  color: Theme.of(context).primaryColor,
+                  onRefresh: _refresh,
+                  child: _busConnectionTimetableList(),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

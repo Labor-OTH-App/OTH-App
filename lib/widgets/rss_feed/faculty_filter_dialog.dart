@@ -24,9 +24,33 @@ class FacultyFilterDialog extends StatefulWidget {
 }
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
-  AppLocalizations _loc;
   final List<Faculty> _faculties = [];
+
+  AppLocalizations _loc;
   List<Feed> _additionalFeeds = [];
+
+  Widget _getLoadingContent() => Center(
+        child: LoadingIndicator(context).get(),
+      );
+
+  Future<void> _updateAdditionalSelectedFeeds(
+    List<Feed> additionalFeeds,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    final feeds = <String>[];
+    for (final feed in additionalFeeds) {
+      feeds.add(feed.alias);
+    }
+    unawaited(prefs.setStringList('selected_feeds', feeds));
+  }
+
+  Widget _getErrorContent() => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          _loc.rss_feed_faculty_filter_error,
+          textAlign: TextAlign.center,
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -118,29 +142,6 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
       ],
     );
   }
-
-  Widget _getLoadingContent() => Center(
-        child: LoadingIndicator(context).get(),
-      );
-
-  Future<void> _updateAdditionalSelectedFeeds(
-    List<Feed> additionalFeeds,
-  ) async {
-    final prefs = await SharedPreferences.getInstance();
-    final feeds = <String>[];
-    for (final feed in additionalFeeds) {
-      feeds.add(feed.alias);
-    }
-    unawaited(prefs.setStringList('selected_feeds', feeds));
-  }
-
-  Widget _getErrorContent() => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          _loc.rss_feed_faculty_filter_error,
-          textAlign: TextAlign.center,
-        ),
-      );
 }
 
 class FacultyList extends StatefulWidget {

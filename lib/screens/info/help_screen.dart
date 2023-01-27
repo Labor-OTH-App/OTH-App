@@ -6,6 +6,22 @@ class HelpScreen extends StatelessWidget {
 
   static const routeName = '/help-screen';
 
+  Widget _buildHelpEntry(String title, String description) => Column(
+        children: <Widget>[
+          Text(
+            '$title\n',
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Text(
+            '$description\n',
+            style: const TextStyle(fontSize: 16),
+          )
+        ],
+      );
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
@@ -70,20 +86,4 @@ class HelpScreen extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildHelpEntry(String title, String description) => Column(
-        children: <Widget>[
-          Text(
-            '$title\n',
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          Text(
-            '$description\n',
-            style: const TextStyle(fontSize: 16),
-          )
-        ],
-      );
 }

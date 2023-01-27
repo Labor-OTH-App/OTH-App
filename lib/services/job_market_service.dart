@@ -9,9 +9,7 @@ import 'package:oth_app/services/base_service.dart';
 
 class JobMarketService {
   final BaseService _baseService = BaseService();
-
   final apiUrl = APIConfig.prodApiUrl + APIConfig.apiVersionPath;
-
   final dateFormat = DateFormat('yyyy-MM-dd');
 
   Future<JobFilterOptions> getJobMarketInformation() async {

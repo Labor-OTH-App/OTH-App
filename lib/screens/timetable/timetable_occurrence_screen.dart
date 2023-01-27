@@ -29,8 +29,6 @@ class TimetableOccurrenceScreen extends StatefulWidget {
 }
 
 class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
-  AppLocalizations _loc;
-
   static const lighterColor = Color.fromRGBO(242, 242, 242, 1);
   static const darkerColor = Color.fromRGBO(224, 224, 224, 1);
   static const textColor = Color.fromRGBO(115, 115, 115, 1);
@@ -41,15 +39,17 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
   static const double fontSize = 16;
   static const borderRadius = 8.0;
 
-  TimetableOccurrence _timetableOccurrence;
-  Subject _subject;
-  Occurrence _occurrence;
-  bool _editMode = false;
   final TextEditingController _professorController = TextEditingController();
   final TextEditingController _dateController = TextEditingController();
   final TextEditingController _roomController = TextEditingController();
   final TextEditingController _eventNoteController = TextEditingController();
   final TextEditingController _generalNoteController = TextEditingController();
+
+  AppLocalizations _loc;
+  TimetableOccurrence _timetableOccurrence;
+  Subject _subject;
+  Occurrence _occurrence;
+  bool _editMode = false;
   DateTime _newStartDate;
   DateTime _newEndDate;
 
@@ -271,33 +271,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
     } else {
       return true;
     }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    if (_timetableOccurrence == null && _subject == null) {
-      _getRouteArguments(context);
-    }
-
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: WillPopScope(
-        onWillPop: _onPopped,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Stack(
-              children: <Widget>[
-                _getTimetableOccurrenceInfos(),
-                _getTitleWidget(),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _buildAppBar() => AppBar(
@@ -621,4 +594,31 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
           tooltip: _loc.timetable_occurrence_edit_tooltip,
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    if (_timetableOccurrence == null && _subject == null) {
+      _getRouteArguments(context);
+    }
+
+    return Scaffold(
+      appBar: _buildAppBar(),
+      body: WillPopScope(
+        onWillPop: _onPopped,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Stack(
+              children: <Widget>[
+                _getTimetableOccurrenceInfos(),
+                _getTitleWidget(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

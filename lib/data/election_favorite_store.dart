@@ -9,13 +9,13 @@ class ElectionFavoriteStore {
   ElectionFavoriteStore._();
 
   static final instance = ElectionFavoriteStore._();
+  static final _singleton = ElectionFavoriteStore._();
 
   static const name = 'election_favorite_store';
 
   final _favoriteCandidateStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-  static final _singleton = ElectionFavoriteStore._();
 
   Future<void> insert(List<Candidate> favoriteCandidates) async {
     for (final candidate in favoriteCandidates) {

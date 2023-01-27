@@ -22,7 +22,6 @@ class JobMarketLoaded extends JobMarketState {
 
   final List<JobItem> jobItems;
   final List<JobItem> favoriteJobItems;
-
   final int newItemCount;
 
   @override

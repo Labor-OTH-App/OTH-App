@@ -19,9 +19,7 @@ class JobItem {
   String logo;
   String url;
   String company;
-
   String country;
-
   DateTime refreshDate;
   bool isFavorite = false;
 

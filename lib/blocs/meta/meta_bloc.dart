@@ -30,8 +30,6 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
   JobMarketRepository _jobMarketRepository;
   JobMarketSelectedFilterStore _jobMarketSelectedFilterStore;
 
-  MetaData metaData;
-  JobFilterOptions jobFilterOptions;
   JobFilter _selectedJobFilter;
 
   @override
@@ -40,11 +38,13 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
   @override
   Stream<MetaDataState> mapEventToState(MetaDataEvent event) async* {
     try {
+      MetaData metaData;
+      JobFilterOptions jobFilterOptions;
       yield MetaDataLoading();
       if (event is InitMetaData) {
         metaData = await _metaDataService.getMetaData();
-        jobFilterOptions = await _jobMarketRepository.getJobMarketInformation();
-        jobFilterOptions.faculties = await FacultyStore.instance.getAll();
+        jobFilterOptions = await _jobMarketRepository.getJobMarketInformation()
+          ..faculties = await FacultyStore.instance.getAll();
         _selectedJobFilter = await _loadSelectedFilter();
       } else if (event is UpdateSelectedJobFilter) {
         _updateSelectedJobFilter(event.jobFilter);

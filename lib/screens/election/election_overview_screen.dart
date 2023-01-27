@@ -36,33 +36,6 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
     super.initState();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _appBarView(),
-      body: RefreshIndicator(
-        color: Theme.of(context).primaryColor,
-        onRefresh: _refresh,
-        child: SizedBox(
-          // Display height - height of the appbar - height of the status bar of
-          // the mobile phone. This is done to only allow scrolling
-          // when the keyboard is open
-          height: MediaQuery.of(context).size.height -
-              AppBar().preferredSize.height -
-              MediaQuery.of(context).padding.top,
-          width: MediaQuery.of(context).size.width,
-          child: Column(
-            children: <Widget>[
-              Container(child: _electionOverviewGeneralInfoWidget()),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   int _getCurrentYear() {
     final now = DateTime.now();
     return now.year;
@@ -502,6 +475,33 @@ class _ElectionOverviewScreenState extends State<ElectionOverviewScreen> {
           () {},
         )
       ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _appBarView(),
+      body: RefreshIndicator(
+        color: Theme.of(context).primaryColor,
+        onRefresh: _refresh,
+        child: SizedBox(
+          // Display height - height of the appbar - height of the status bar of
+          // the mobile phone. This is done to only allow scrolling
+          // when the keyboard is open
+          height: MediaQuery.of(context).size.height -
+              AppBar().preferredSize.height -
+              MediaQuery.of(context).padding.top,
+          width: MediaQuery.of(context).size.width,
+          child: Column(
+            children: <Widget>[
+              Container(child: _electionOverviewGeneralInfoWidget()),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

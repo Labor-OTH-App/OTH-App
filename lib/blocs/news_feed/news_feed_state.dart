@@ -18,6 +18,11 @@ class NewsFeedUninitialized extends NewsFeedState {
   String toString() => 'NewsFeedUninitialized';
 }
 
+class NewsFeedLoading extends NewsFeedState {
+  @override
+  String toString() => 'NewsFeedLoading';
+}
+
 class NewsFeedLoaded extends NewsFeedState {
   const NewsFeedLoaded(
     this.faculties,
@@ -25,10 +30,10 @@ class NewsFeedLoaded extends NewsFeedState {
     this.feedItems,
     this.newItemCount,
   );
+
   final List<Faculty> faculties;
   final List<FeedItem> feedItems;
   final List<Feed> additionalFeeds;
-
   final int newItemCount;
 
   @override
@@ -43,11 +48,6 @@ class NewsFeedLoaded extends NewsFeedState {
   @override
   String toString() => 'NewsFeedLoaded { NewsFeed: ${faculties.toString()}, '
       '${feedItems.toString()}}} ';
-}
-
-class NewsFeedLoading extends NewsFeedState {
-  @override
-  String toString() => 'NewsFeedLoading';
 }
 
 class NewsFeedFailed extends NewsFeedState {

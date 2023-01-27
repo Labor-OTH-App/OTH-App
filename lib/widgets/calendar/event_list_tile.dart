@@ -28,6 +28,41 @@ class EventTile extends StatelessWidget {
 
   double get _listTileHeight => 68;
 
+  Widget getNotificationIcon() {
+    try {
+      final request = activeNotifications.where((element) {
+        final jsonEvent =
+            Map<String, dynamic>.from(jsonDecode(element.payload));
+        return (Event.fromJson(jsonEvent['event']).eventId == event.eventId) &&
+            Event.fromJson(jsonEvent['event']).startTime == event.startTime;
+      }).toList();
+      final jsonFirstEvent =
+          Map<String, dynamic>.from(jsonDecode(request.first.payload));
+      if (request != null &&
+          Event.fromJson(jsonFirstEvent['event']).eventId == event.eventId &&
+          Event.fromJson(jsonFirstEvent['event']).startTime ==
+              event.startTime) {
+        return Container(
+          padding: const EdgeInsets.all(3),
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            //borderRadius: BorderRadius.circular(10),
+            color: Colors.deepOrange,
+          ),
+          constraints: const BoxConstraints(
+            minWidth: 13,
+            minHeight: 13,
+          ),
+        );
+      } else {
+        return Container();
+      }
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while getting notification icon.', error, stacktrace);
+      return Container();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = BlocProvider.of<NewsFeedBloc>(context).state;
@@ -109,41 +144,6 @@ class EventTile extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget getNotificationIcon() {
-    try {
-      final request = activeNotifications.where((element) {
-        final jsonEvent =
-            Map<String, dynamic>.from(jsonDecode(element.payload));
-        return (Event.fromJson(jsonEvent['event']).eventId == event.eventId) &&
-            Event.fromJson(jsonEvent['event']).startTime == event.startTime;
-      }).toList();
-      final jsonFirstEvent =
-          Map<String, dynamic>.from(jsonDecode(request.first.payload));
-      if (request != null &&
-          Event.fromJson(jsonFirstEvent['event']).eventId == event.eventId &&
-          Event.fromJson(jsonFirstEvent['event']).startTime ==
-              event.startTime) {
-        return Container(
-          padding: const EdgeInsets.all(3),
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            //borderRadius: BorderRadius.circular(10),
-            color: Colors.deepOrange,
-          ),
-          constraints: const BoxConstraints(
-            minWidth: 13,
-            minHeight: 13,
-          ),
-        );
-      } else {
-        return Container();
-      }
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while getting notification icon.', error, stacktrace);
-      return Container();
-    }
   }
 
   @override

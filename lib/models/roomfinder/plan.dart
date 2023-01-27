@@ -9,7 +9,7 @@ class Plan {
   int floor;
   String url;
 
-  Object toMap() => {
+  Map<String, dynamic> toMap() => {
         'floor': floor,
         'plan': url,
       };

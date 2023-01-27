@@ -39,6 +39,7 @@ class UpdateJobMarket extends JobMarketEvent {
 
 class UpdateFavouriteStatus extends JobMarketEvent {
   const UpdateFavouriteStatus(this.jobItem);
+
   final JobItem jobItem;
 }
 

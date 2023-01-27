@@ -29,6 +29,26 @@ class Occurrence {
     reminder = data['reminder'];
   }
 
+  static Repetition _enumDecode<Repetition>(
+    Map<Repetition, int> enumValues,
+    int source, {
+    Repetition unknownValue,
+  }) {
+    if (source == null) {
+      throw ArgumentError('A value must be provided. Supported values: '
+          '${enumValues.values.join(', ')}');
+    }
+    final value = enumValues.entries
+        .singleWhere((e) => e.value == source, orElse: () => null)
+        ?.key;
+
+    if (value == null && unknownValue == null) {
+      throw ArgumentError('`$source` is not one of the supported values: '
+          '${enumValues.values.join(', ')}');
+    }
+    return value ?? unknownValue;
+  }
+
   String id;
   bool exercise;
   String room;
@@ -51,26 +71,6 @@ class Occurrence {
         'isDeleted': isDeleted,
         'reminder': reminder,
       };
-
-  static Repetition _enumDecode<Repetition>(
-    Map<Repetition, int> enumValues,
-    int source, {
-    Repetition unknownValue,
-  }) {
-    if (source == null) {
-      throw ArgumentError('A value must be provided. Supported values: '
-          '${enumValues.values.join(', ')}');
-    }
-    final value = enumValues.entries
-        .singleWhere((e) => e.value == source, orElse: () => null)
-        ?.key;
-
-    if (value == null && unknownValue == null) {
-      throw ArgumentError('`$source` is not one of the supported values: '
-          '${enumValues.values.join(', ')}');
-    }
-    return value ?? unknownValue;
-  }
 }
 
 enum Repetition { once, weekly, twoWeekly, fourWeekly }

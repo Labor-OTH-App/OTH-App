@@ -15,32 +15,10 @@ class CanteenSelection extends StatefulWidget {
 }
 
 class _CanteenSelectionState extends State<CanteenSelection> {
-  AppLocalizations _loc;
   final CanteenRepository _canteenRepository = CanteenRepository.instance;
 
+  AppLocalizations _loc;
   Canteen _selectedCanteen;
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return FutureBuilder<Canteen>(
-      // ignore: discarded_futures
-      future: _canteenRepository.getStoredCanteen(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-          if (!snapshot.hasError) {
-            _selectedCanteen = snapshot.data;
-            return buildLoadedContent(_canteenRepository.getCanteens());
-          } else {
-            return Text(_loc.canteen_selection_loading_error);
-          }
-        } else {
-          return LoadingIndicator(context).get();
-        }
-      },
-    );
-  }
 
   Widget buildLoadedContent(List<Canteen> canteens) => InkWell(
         onTap: () async => showDialog(
@@ -130,5 +108,27 @@ class _CanteenSelectionState extends State<CanteenSelection> {
     BlocProvider.of<CanteenPlanBloc>(context)
         .add(UpdateSelectedCanteen(canteen: _selectedCanteen));
     Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return FutureBuilder<Canteen>(
+      // ignore: discarded_futures
+      future: _canteenRepository.getStoredCanteen(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.done) {
+          if (!snapshot.hasError) {
+            _selectedCanteen = snapshot.data;
+            return buildLoadedContent(_canteenRepository.getCanteens());
+          } else {
+            return Text(_loc.canteen_selection_loading_error);
+          }
+        } else {
+          return LoadingIndicator(context).get();
+        }
+      },
+    );
   }
 }

@@ -19,17 +19,16 @@ class FacultySelectionDialog extends StatefulWidget {
 class _FacultySelectionDialogState extends State<FacultySelectionDialog> {
   String _newFaculty;
 
+  @override
+  void initState() {
+    super.initState();
+    _newFaculty = Provider.of<Config>(context, listen: false).selectedFaculty;
+  }
+
   void _setNewFaculty(String newFaculty) {
     setState(() {
       _newFaculty = newFaculty;
     });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _newFaculty =
-        Provider.of<Config>(context, listen: false).getSelectedFaculty();
   }
 
   @override

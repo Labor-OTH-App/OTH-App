@@ -55,15 +55,7 @@ enum Feature {
 
 class _RearrangeableFeaturePageviewState
     extends State<RearrangeableFeaturePageview> with TickerProviderStateMixin {
-  AppLocalizations _loc;
-
-  List<Widget> navButtonList;
-  List<Feature> featureOrder;
-  HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
-  PageController controller = PageController();
-
   static const featureRowsPerPage = 3;
-
   static const featuresPerRow = 2;
 
   // The threshold percentage value at which a right screen switch will be
@@ -78,14 +70,11 @@ class _RearrangeableFeaturePageviewState
   // in between with animation
   static const swapAnimation = false;
 
-  final HashMap<Feature, AnimationController> _shakeAnimationControllersMap =
-      HashMap();
-
-  // boolean used for stoping shake animation
-  bool _allShaking = false;
-
   // in ms
   static const shakeAnimationOffset = 10;
+
+  final HashMap<Feature, AnimationController> _shakeAnimationControllersMap =
+      HashMap();
 
   // [0]: x-axis [1]: y-axis and x-axis
   final HashMap<Feature, List<AnimationController>>
@@ -97,6 +86,15 @@ class _RearrangeableFeaturePageviewState
   // opacity 1: visible, 0: invisible
   // not using Visible widget to not screw with the order of widgets
   final HashMap<Feature, double> _opacityMap = HashMap();
+
+  AppLocalizations _loc;
+  List<Widget> navButtonList;
+  List<Feature> featureOrder;
+  HashMap<Feature, Widget> featureButtonMap = HashMap<Feature, Widget>();
+  PageController controller = PageController();
+
+  // boolean used for stoping shake animation
+  bool _allShaking = false;
 
   bool _isUpdatingBeforeAnimation = false;
 
@@ -832,25 +830,6 @@ class _RearrangeableFeaturePageviewState
     return columns;
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return BlocBuilder(
-      bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
-      builder: (context, state) {
-        if (!_isUpdatingBeforeAnimation) {
-          if (state is FeatureButtonOrderLoaded) {
-            final featureStrings = state.featureStrings ??
-                _buildFeatureStringsFromFeatures(Feature.values);
-            featureOrder = _buildFeatureListFromStrings(featureStrings);
-          }
-        }
-        return _getContent();
-      },
-    );
-  }
-
   Widget _getContent() {
     final columns = _buildColumns();
 
@@ -879,6 +858,25 @@ class _RearrangeableFeaturePageviewState
   }
 
   @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return BlocBuilder(
+      bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
+      builder: (context, state) {
+        if (!_isUpdatingBeforeAnimation) {
+          if (state is FeatureButtonOrderLoaded) {
+            final featureStrings = state.featureStrings ??
+                _buildFeatureStringsFromFeatures(Feature.values);
+            featureOrder = _buildFeatureListFromStrings(featureStrings);
+          }
+        }
+        return _getContent();
+      },
+    );
+  }
+
+  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
@@ -898,13 +896,13 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
       : super(parent: parent);
 
   @override
-  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) =>
-      CustomPageViewScrollPhysics(parent: buildParent(ancestor));
-
-  @override
   SpringDescription get spring => const SpringDescription(
         mass: 80,
         stiffness: 100,
         damping: 1,
       );
+
+  @override
+  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) =>
+      CustomPageViewScrollPhysics(parent: buildParent(ancestor));
 }

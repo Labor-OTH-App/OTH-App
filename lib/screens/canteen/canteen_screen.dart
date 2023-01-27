@@ -19,10 +19,17 @@ class CanteenOverviewScreen extends StatefulWidget {
 }
 
 class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
-  AppLocalizations _loc;
   final PageController _pageController = PageController();
+
+  AppLocalizations _loc;
   List<DateTime> selectableDates = getDatesForCurrentAndNextWeek();
   DateTime selectedDate = getSelectedDate();
+
+  @override
+  void initState() {
+    BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
+    super.initState();
+  }
 
   // Made the CanteenSelection Widget a property in order to avoid its getting
   // rebuild on date updates, which caused an unwanted "blinking"
@@ -36,45 +43,6 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
     setState(() => selectedDate = date);
     BlocProvider.of<CanteenPlanBloc>(context)
         .add(UpdateSelectedDate(date: date));
-  }
-
-  @override
-  void initState() {
-    BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
-    super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text(_loc.canteen_title.toUpperCase()),
-        actions: <Widget>[_buildIngredientPopupMenu()],
-      ),
-      body: Column(
-        children: <Widget>[
-          canteenSelection,
-          Container(
-            margin: const EdgeInsets.only(top: 10, right: 10, left: 10),
-            child: DateSelection(
-              selectableDates: selectableDates,
-              selectedDate: selectedDate,
-              pageController: _pageController,
-            ),
-          ),
-          Expanded(
-            child: FoodList(
-              selectableDates: selectableDates,
-              onPageChanged: _updateDateFrom,
-              pageController: _pageController,
-            ),
-          )
-        ],
-      ),
-    );
   }
 
   Widget _buildIngredientPopupMenu() => PopupMenuButton(
@@ -142,6 +110,39 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
             child: Text(
               ingredientName,
               style: TextStyle(color: primaryColorOfTheme),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text(_loc.canteen_title.toUpperCase()),
+        actions: <Widget>[_buildIngredientPopupMenu()],
+      ),
+      body: Column(
+        children: <Widget>[
+          canteenSelection,
+          Container(
+            margin: const EdgeInsets.only(top: 10, right: 10, left: 10),
+            child: DateSelection(
+              selectableDates: selectableDates,
+              selectedDate: selectedDate,
+              pageController: _pageController,
+            ),
+          ),
+          Expanded(
+            child: FoodList(
+              selectableDates: selectableDates,
+              onPageChanged: _updateDateFrom,
+              pageController: _pageController,
             ),
           )
         ],

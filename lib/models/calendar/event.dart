@@ -56,6 +56,8 @@ class Event {
   bool isNotificationSet;
   Faculty faculty;
 
+  bool _checkNullOrEmpty(String value) => value == null || value == '';
+
   String toJsonString() {
     final jsonCategoriesBuffer = StringBuffer();
     for (final category in categories) {
@@ -76,13 +78,6 @@ class Event {
         '"description" : "$jsonDescription", "masterId" : "$masterId"}';
   }
 
-  @override
-  String toString() =>
-      'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, '
-      'categories: $categories, name: $name, startTime: $startTime, '
-      'endTime: $endTime, isAllDay: $isAllDay, location: $location, '
-      'organizer: ${organizer.toString()}, description: $description}';
-
   Map<String, dynamic> toMap() {
     final map = <String, dynamic>{};
     map['eventId'] = eventId;
@@ -100,5 +95,10 @@ class Event {
     return map;
   }
 
-  bool _checkNullOrEmpty(String value) => value == null || value == '';
+  @override
+  String toString() =>
+      'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, '
+      'categories: $categories, name: $name, startTime: $startTime, '
+      'endTime: $endTime, isAllDay: $isAllDay, location: $location, '
+      'organizer: ${organizer.toString()}, description: $description}';
 }

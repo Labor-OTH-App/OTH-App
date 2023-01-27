@@ -28,14 +28,32 @@ class Room {
     _longitude = data['longitude'];
     _urWalkingName = data['urwalkingName'];
   }
+
+  String get name => _name;
   String _name;
+
+  String get longName => _longName;
   String _longName;
+
+  String get type => _type;
   String _type;
+
+  List<int> get equipmentIds => _equipmentIds;
   List<int> _equipmentIds;
+
+  List<RoomTime> get times => _times;
   List<RoomTime> _times;
+
+  int get floor => _floor;
   int _floor;
+
+  double get latitude => _latitude;
   double _latitude;
+
+  double get longitude => _longitude;
   double _longitude;
+
+  String get urWalkingName => _urWalkingName;
   String _urWalkingName;
 
   Map<String, dynamic> toMap() => {
@@ -49,42 +67,6 @@ class Room {
         'longitude': _longitude,
         'urWalkingName': _urWalkingName
       };
-
-  String get name {
-    return _name;
-  }
-
-  String get longName {
-    return _longName;
-  }
-
-  String get type {
-    return _type;
-  }
-
-  List<int> get equipmentIds {
-    return _equipmentIds;
-  }
-
-  List<RoomTime> get times {
-    return _times;
-  }
-
-  int get floor {
-    return _floor;
-  }
-
-  double get latitude {
-    return _latitude;
-  }
-
-  double get longitude {
-    return _longitude;
-  }
-
-  String get urWalkingName {
-    return _urWalkingName;
-  }
 
   // calculates score to room based on given location
   double getDistanceScoreToRoom(

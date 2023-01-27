@@ -29,6 +29,48 @@ class UsefulLinksScreen extends StatelessWidget {
     'EXT': ''
   };
 
+  Widget _buildDivider(String title, BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Text(
+          title,
+          style: TextStyle(
+            fontSize: Theme.of(context).textTheme.headline6.fontSize,
+            color: Theme.of(context).primaryColor,
+          ),
+        ),
+      );
+
+  Widget _buildListTile(String name, String link, IconData icon) => ListTile(
+        leading: Icon(icon, size: 35),
+        title: Text(name),
+        onTap: () async =>
+            launchUrlString(link, mode: LaunchMode.externalApplication),
+      );
+
+  Widget _buildListTileForModuleHandBooks(
+    AppLocalizations loc,
+    BuildContext context,
+  ) {
+    String link;
+    final selectedFaculty =
+        Provider.of<Config>(context, listen: false).selectedFaculty;
+
+    linksToModuleHandBooks.forEach((key, value) {
+      if (key == selectedFaculty) {
+        link = value;
+      }
+    });
+
+    if (link.isNotEmpty) {
+      return _buildListTile(
+        '${loc.useful_links_btn_faculty_modules} ($selectedFaculty)',
+        link,
+        Icons.view_module,
+      );
+    }
+    return const Text('');
+  }
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
@@ -187,47 +229,5 @@ class UsefulLinksScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget _buildDivider(String title, BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Text(
-          title,
-          style: TextStyle(
-            fontSize: Theme.of(context).textTheme.headline6.fontSize,
-            color: Theme.of(context).primaryColor,
-          ),
-        ),
-      );
-
-  Widget _buildListTile(String name, String link, IconData icon) => ListTile(
-        leading: Icon(icon, size: 35),
-        title: Text(name),
-        onTap: () async =>
-            launchUrlString(link, mode: LaunchMode.externalApplication),
-      );
-
-  Widget _buildListTileForModuleHandBooks(
-    AppLocalizations loc,
-    BuildContext context,
-  ) {
-    String link;
-    final selectedFaculty =
-        Provider.of<Config>(context, listen: false).getSelectedFaculty();
-
-    linksToModuleHandBooks.forEach((key, value) {
-      if (key == selectedFaculty) {
-        link = value;
-      }
-    });
-
-    if (link.isNotEmpty) {
-      return _buildListTile(
-        '${loc.useful_links_btn_faculty_modules} ($selectedFaculty)',
-        link,
-        Icons.view_module,
-      );
-    }
-    return const Text('');
   }
 }

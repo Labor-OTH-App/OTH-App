@@ -10,12 +10,11 @@ class CanteenRepository {
     _canteenService = CanteenService();
   }
 
-  CanteenService _canteenService;
-
   static final CanteenRepository instance = CanteenRepository._();
 
   static const recentSelectedCanteen = 'SELECTED_CANTEEN';
 
+  CanteenService _canteenService;
   SharedPreferences _prefs;
 
   List<Canteen> getCanteens() => [

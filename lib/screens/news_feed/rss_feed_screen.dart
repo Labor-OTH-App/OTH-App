@@ -17,9 +17,6 @@ class RssFeedScreen extends StatefulWidget {
 
   static const routeName = '/rss_feed_screen';
 
-  @override
-  State<RssFeedScreen> createState() => _RssFeedScreenState();
-
   static Future<DateTime> getLastVisitedDate() async {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.containsKey('last_visited_news_feed')) {
@@ -30,9 +27,18 @@ class RssFeedScreen extends StatefulWidget {
       return DateTime.utc(2000);
     }
   }
+
+  @override
+  State<RssFeedScreen> createState() => _RssFeedScreenState();
 }
 
 class _RssFeedScreenState extends State<RssFeedScreen> {
+  static Future<void> _saveLastVisitedDate() async {
+    final timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    unawaited(prefs.setInt('last_visited_news_feed', timestamp));
+  }
+
   AppLocalizations _loc;
   Completer<void> _refreshCompleter;
 
@@ -46,20 +52,6 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
   Future<void> _refresh() async {
     BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
     return _refreshCompleter.future;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _appBarView(),
-      body: RefreshIndicator(
-        color: Theme.of(context).primaryColor,
-        onRefresh: _refresh,
-        child: _feedItemsListView(),
-      ),
-    );
   }
 
   Widget _appBarView() => AppBar(
@@ -146,9 +138,17 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
             FeedItemWidget(feedItem: feedItems[index]),
       );
 
-  static Future<void> _saveLastVisitedDate() async {
-    final timestamp = DateTime.now().millisecondsSinceEpoch;
-    final prefs = await SharedPreferences.getInstance();
-    unawaited(prefs.setInt('last_visited_news_feed', timestamp));
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _appBarView(),
+      body: RefreshIndicator(
+        color: Theme.of(context).primaryColor,
+        onRefresh: _refresh,
+        child: _feedItemsListView(),
+      ),
+    );
   }
 }

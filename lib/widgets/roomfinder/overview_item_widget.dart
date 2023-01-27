@@ -54,6 +54,62 @@ class OverviewItemWidget extends StatelessWidget {
     return textToDisplay.toString();
   }
 
+  Widget _buildPlanDialog(BuildContext context, AppLocalizations loc) {
+    final size = MediaQuery.of(context).size;
+
+    return AlertDialog(
+      title: Text(
+        loc.overview_item_house_plan,
+        style: const TextStyle(fontSize: 20),
+      ),
+      content: SizedBox(
+        height: size.height * 0.21,
+        width: size.width * 0.75,
+        child: SingleChildScrollView(
+          child: SizedBox(
+            height: size.height * 0.21,
+            width: size.width * 0.75,
+            child: ListView.builder(
+              itemCount: building.plans.length,
+              itemBuilder: (context, index) {
+                final plan = building.plans[index];
+
+                final description = getFloorDescription(plan.floor);
+
+                // Build UI widget
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Text(
+                      description,
+                      style: const TextStyle(fontSize: 18),
+                    ),
+                    IconButton(
+                      icon: const Icon(
+                        Icons.picture_as_pdf,
+                        size: 30,
+                        color: Colors.black,
+                      ),
+                      onPressed: () async => Navigator.pushNamed(
+                        context,
+                        PdfFromUrlScreen.routeName,
+                        arguments: PdfScreenArguments(
+                          title: description,
+                          pdfUrl: plan.url,
+                          errorMessage: loc.overview_item_house_plan_error,
+                        ),
+                      ),
+                    )
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
@@ -165,62 +221,6 @@ class OverviewItemWidget extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildPlanDialog(BuildContext context, AppLocalizations loc) {
-    final size = MediaQuery.of(context).size;
-
-    return AlertDialog(
-      title: Text(
-        loc.overview_item_house_plan,
-        style: const TextStyle(fontSize: 20),
-      ),
-      content: SizedBox(
-        height: size.height * 0.21,
-        width: size.width * 0.75,
-        child: SingleChildScrollView(
-          child: SizedBox(
-            height: size.height * 0.21,
-            width: size.width * 0.75,
-            child: ListView.builder(
-              itemCount: building.plans.length,
-              itemBuilder: (context, index) {
-                final plan = building.plans[index];
-
-                final description = getFloorDescription(plan.floor);
-
-                // Build UI widget
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Text(
-                      description,
-                      style: const TextStyle(fontSize: 18),
-                    ),
-                    IconButton(
-                      icon: const Icon(
-                        Icons.picture_as_pdf,
-                        size: 30,
-                        color: Colors.black,
-                      ),
-                      onPressed: () async => Navigator.pushNamed(
-                        context,
-                        PdfFromUrlScreen.routeName,
-                        arguments: PdfScreenArguments(
-                          title: description,
-                          pdfUrl: plan.url,
-                          errorMessage: loc.overview_item_house_plan_error,
-                        ),
-                      ),
-                    )
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
-      ),
     );
   }
 

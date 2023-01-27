@@ -8,14 +8,14 @@ class RoomFinderStore {
 
   RoomFinderStore._();
 
-  static const name = 'rooms_store';
-
   static final instance = RoomFinderStore._();
+  static final _singleton = RoomFinderStore._();
+
+  static const name = 'rooms_store';
 
   final _roomFinderStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-  static final _singleton = RoomFinderStore._();
 
   Future<void> insert(List<Building> freeRoomsItems) async {
     for (final freeRoom in freeRoomsItems) {

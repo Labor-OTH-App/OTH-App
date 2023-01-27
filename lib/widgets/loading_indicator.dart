@@ -8,6 +8,7 @@ class LoadingIndicator {
   LoadingIndicator(this.context);
 
   final BuildContext context;
+
   bool _hasPopped = false;
 
   void showV2() {

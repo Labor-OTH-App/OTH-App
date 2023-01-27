@@ -28,19 +28,19 @@ class CalendarOverviewScreen extends StatefulWidget {
 }
 
 class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
-  AppLocalizations _loc;
-
   final _calendarDayColor = const Color.fromRGBO(196, 196, 196, 1);
   final _secondEventTileColor = const Color.fromRGBO(224, 224, 224, 1);
 
+  final List<Event> _eventsOfMonth = [];
+  final Map<int, List<Event>> _eventsMappedToDays = {};
+  final Map<int, double> _scrollingOffsets = {};
+
+  AppLocalizations _loc;
   Completer<void> _refreshCompleter;
   DateTime _selectedDate;
   ScrollController _scrollController;
   List<Event> _allEvents;
-  final List<Event> _eventsOfMonth = [];
   List<String> _filters;
-  final Map<int, List<Event>> _eventsMappedToDays = {};
-  final Map<int, double> _scrollingOffsets = {};
   List<PendingNotificationRequest> activeNotifications;
   List<String> notificationTitle;
 

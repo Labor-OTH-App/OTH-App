@@ -37,8 +37,9 @@ class MultiSelectDialog<V> extends StatefulWidget {
 }
 
 class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
-  AppLocalizations _loc;
   final _selectedValues = <V>{};
+
+  AppLocalizations _loc;
 
   @override
   void initState() {
@@ -66,6 +67,17 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
     Navigator.pop(context, _selectedValues);
   }
 
+  Widget _buildItem(MultiSelectDialogItem<V> item) {
+    final checked = _selectedValues.contains(item.value);
+    return CheckboxListTile(
+      activeColor: Colors.grey,
+      value: checked,
+      title: Text(item.label),
+      controlAffinity: ListTileControlAffinity.leading,
+      onChanged: (checked) => _onItemCheckedChange(item.value, checked),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
@@ -91,17 +103,6 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
           child: Text(_loc.dialog_multiselect_okay),
         )
       ],
-    );
-  }
-
-  Widget _buildItem(MultiSelectDialogItem<V> item) {
-    final checked = _selectedValues.contains(item.value);
-    return CheckboxListTile(
-      activeColor: Colors.grey,
-      value: checked,
-      title: Text(item.label),
-      controlAffinity: ListTileControlAffinity.leading,
-      onChanged: (checked) => _onItemCheckedChange(item.value, checked),
     );
   }
 }

@@ -28,22 +28,21 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 }
 
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
-  AppLocalizations _loc;
-
   // PDF Url for the campus plan
   static const String campusPlanUrl =
       'https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2022_01.pdf';
 
+  final Campus _campus = Campus();
+  final bool _searching = false; // true, wenn Eingabe vorhanden
+
+  AppLocalizations _loc;
   Completer<void> _refreshCompleter;
   List<Building> _freeRoomsItems = <Building>[];
   // go through all freeRoomsItems and their rooms to find filtered rooms
   List<Building> _searchedFreeRooms;
-  final bool _searching = false; // true, wenn Eingabe vorhanden
 
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
-
-  final Campus _campus = Campus();
 
   @override
   void initState() {
@@ -55,7 +54,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   // (e.x. first all Faculty 'IM' instead of the Building Letter)
   void sortSelectedFacultyRoomsFirst(List<Building> buildingList) {
     final config = Provider.of<Config>(context, listen: false);
-    final selectedFaculty = config.getSelectedFaculty();
+    final selectedFaculty = config.selectedFaculty;
     buildingList.sort((a, b) {
       final buildingOne = a.faculties.contains(selectedFaculty);
       final buildingTwo = b.faculties.contains(selectedFaculty);
@@ -72,50 +71,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   Future<void> _refresh() async {
     BlocProvider.of<RoomFinderBloc>(context).add(const UpdateRoomFinder());
     return _refreshCompleter.future;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_loc.roomfinder_overview_title.toUpperCase()),
-        actions: <Widget>[
-          IconButton(
-            icon: const Icon(Icons.map),
-            onPressed: () async => Navigator.pushNamed(
-              context,
-              PdfFromUrlScreen.routeName,
-              arguments: PdfScreenArguments(
-                title: _loc.roomfinder_overview_pdf_title,
-                pdfUrl: campusPlanUrl,
-                errorMessage: _loc.roomfinder_overview_pdf_error,
-              ),
-            ),
-          )
-        ],
-        centerTitle: true,
-      ),
-      body: BlocBuilder(
-        bloc: BlocProvider.of<RoomFinderBloc>(context),
-        builder: (context, state) {
-          if (state is RoomFinderUninitialized) {
-            return _getLoadingContent();
-          } else if (state is RoomFinderLoading) {
-            return _getLoadingContent();
-          } else if (state is RoomFinderLoaded) {
-            _equipmentFilter = state.roomfinderData.equipments;
-            _roomTypeFilter = state.roomfinderData.roomTypes;
-            return _getLoadedContent();
-          } else if (state is RoomFinderLoadingError) {
-            return _getErrorContent();
-          } else {
-            return _getErrorContent();
-          }
-        },
-      ),
-    );
   }
 
   Widget _getLoadedContent() => RefreshIndicator(
@@ -235,6 +190,50 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
           ),
         )
       ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_loc.roomfinder_overview_title.toUpperCase()),
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.map),
+            onPressed: () async => Navigator.pushNamed(
+              context,
+              PdfFromUrlScreen.routeName,
+              arguments: PdfScreenArguments(
+                title: _loc.roomfinder_overview_pdf_title,
+                pdfUrl: campusPlanUrl,
+                errorMessage: _loc.roomfinder_overview_pdf_error,
+              ),
+            ),
+          )
+        ],
+        centerTitle: true,
+      ),
+      body: BlocBuilder(
+        bloc: BlocProvider.of<RoomFinderBloc>(context),
+        builder: (context, state) {
+          if (state is RoomFinderUninitialized) {
+            return _getLoadingContent();
+          } else if (state is RoomFinderLoading) {
+            return _getLoadingContent();
+          } else if (state is RoomFinderLoaded) {
+            _equipmentFilter = state.roomfinderData.equipments;
+            _roomTypeFilter = state.roomfinderData.roomTypes;
+            return _getLoadedContent();
+          } else if (state is RoomFinderLoadingError) {
+            return _getErrorContent();
+          } else {
+            return _getErrorContent();
+          }
+        },
+      ),
     );
   }
 }

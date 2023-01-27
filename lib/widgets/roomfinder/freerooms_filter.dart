@@ -41,6 +41,12 @@ class FreeRoomsFilter extends StatefulWidget {
 }
 
 class _FreeRoomsFilter extends State<FreeRoomsFilter> {
+  static const int openingHour = 8;
+  static const int closingHour = 20;
+  static const double foodSizeFilter = 16;
+  static const double fieldHeightFilter = 48;
+  static const Color customGreyFiltertext = Color.fromRGBO(115, 115, 115, 1);
+
   AppLocalizations _loc;
   DateTime selectedDate = DateTime.now();
   bool _isDateSelected = false;
@@ -56,64 +62,7 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   Set<int> multiSelectedRoomTypeKey = {};
   List<String> multiSelectedRoomTypeValues = [];
   MediaQueryData queryData;
-
   String buildingLetter;
-
-  static const int openingHour = 8;
-  static const int closingHour = 20;
-  static const double foodSizeFilter = 16;
-  static const double fieldHeightFilter = 48;
-  static const Color customGreyFiltertext = Color.fromRGBO(115, 115, 115, 1);
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-    queryData = MediaQuery.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 10, left: 15, right: 16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.grey,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        height: 200,
-        child: Padding(
-          padding: const EdgeInsets.all(15),
-          child: Column(
-            children: <Widget>[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  _multiSelectRoomType(),
-                  _multiSelectEquipment()
-                ],
-              ),
-              const Spacer(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[_datePickerButton(), _timePicker()],
-              ),
-              const Spacer(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  _buildFilterButton(
-                    text: _loc.freerooms_filter_search,
-                    icon:
-                        const Icon(Icons.search, size: 20, color: Colors.white),
-                    onTap: _getSearchedRooms,
-                  ),
-                  const Spacer(),
-                  _deleteButton(),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 
   Widget _multiSelectRoomType() => GestureDetector(
         onTap: () async => _showMultiSelectRoomType(
@@ -641,6 +590,56 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       multiSelectedRoomTypeKey = <int>{};
     });
     _getSearchedRooms();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+    queryData = MediaQuery.of(context);
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, left: 15, right: 16),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.grey,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        height: 200,
+        child: Padding(
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  _multiSelectRoomType(),
+                  _multiSelectEquipment()
+                ],
+              ),
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[_datePickerButton(), _timePicker()],
+              ),
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  _buildFilterButton(
+                    text: _loc.freerooms_filter_search,
+                    icon:
+                        const Icon(Icons.search, size: 20, color: Colors.white),
+                    onTap: _getSearchedRooms,
+                  ),
+                  const Spacer(),
+                  _deleteButton(),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override

@@ -36,10 +36,8 @@ class _RoomFinderNearestRoomsScreenState
   double _longitude;
   LocationService _locationService;
   PermissionType permission;
-
   List<Equipment> _equipments;
-  // start at floor zero
-  int currentFloor = 0;
+  int currentFloor = 0; // start at floor zero
   @override
   void initState() {
     unawaited(initLocation());
@@ -66,28 +64,6 @@ class _RoomFinderNearestRoomsScreenState
     position = await _locationService.getLocation();
     _latitude = position.latitude;
     _longitude = position.longitude;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-    final roomFinderState = BlocProvider.of<RoomFinderBloc>(context).state;
-    if (roomFinderState is RoomFinderLoaded) {
-      _equipments = roomFinderState.roomfinderData.equipments;
-    } else {
-      // this screen is not accessable without internet connection
-      _equipments = [];
-    }
-    if (permission == null) {
-      return _getLocationLoadingContent();
-    } else if (permission == PermissionType.accepted && position != null) {
-      return _getLocationLoadedContent();
-    } else if (permission == PermissionType.notAsked ||
-        permission == PermissionType.denied) {
-      return _getLocationUninitializedContent();
-    } else {
-      return _getLocationLoadingErrorContent();
-    }
   }
 
   Widget _getLocationUninitializedContent() => Scaffold(
@@ -237,6 +213,7 @@ class _RoomFinderNearestRoomsScreenState
           ],
         ),
       );
+
   Widget _getErrorContent() {
     return RefreshIndicator(
       onRefresh: _refresh,
@@ -322,6 +299,28 @@ class _RoomFinderNearestRoomsScreenState
         )
       ],
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+    final roomFinderState = BlocProvider.of<RoomFinderBloc>(context).state;
+    if (roomFinderState is RoomFinderLoaded) {
+      _equipments = roomFinderState.roomfinderData.equipments;
+    } else {
+      // this screen is not accessable without internet connection
+      _equipments = [];
+    }
+    if (permission == null) {
+      return _getLocationLoadingContent();
+    } else if (permission == PermissionType.accepted && position != null) {
+      return _getLocationLoadedContent();
+    } else if (permission == PermissionType.notAsked ||
+        permission == PermissionType.denied) {
+      return _getLocationUninitializedContent();
+    } else {
+      return _getLocationLoadingErrorContent();
+    }
   }
 
   @override

@@ -21,10 +21,8 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
 
   ElectionRepository _electionRepository;
   ElectionFavoriteStore _electionFavoriteStore;
-
   List<Candidate> _candidates;
   List<Candidate> _favoriteCandidates;
-
   String _type;
 
   @override

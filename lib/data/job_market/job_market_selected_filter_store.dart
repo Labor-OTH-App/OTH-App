@@ -8,14 +8,14 @@ class JobMarketSelectedFilterStore {
 
   JobMarketSelectedFilterStore._();
 
-  static const name = 'job_market_job_filter_store';
-
   static final instance = JobMarketSelectedFilterStore._();
+  static final _singleton = JobMarketSelectedFilterStore._();
+
+  static const name = 'job_market_job_filter_store';
 
   final _jobFilterStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-  static final _singleton = JobMarketSelectedFilterStore._();
 
   Future<void> insert(JobFilter jobFilter) async {
     await _jobFilterStore.add(await _db, jobFilter.toMap());

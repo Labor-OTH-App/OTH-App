@@ -23,32 +23,10 @@ class CandidateDetailScreen extends StatefulWidget {
 
 class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
   _CandidateDetailScreenState();
-  AppLocalizations _loc;
-
   final electionRepo = ElectionRepository.instance;
+
+  AppLocalizations _loc;
   Candidate candidate;
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return BlocConsumer(
-      bloc: BlocProvider.of<CandidateBloc>(context),
-      listener: (context, state) {
-        if (state is CandidateLoaded) {
-          setState(() {
-            candidate.isFavorite = state.candidates
-                .firstWhere((itCandidate) => itCandidate.id == candidate.id)
-                .isFavorite;
-          });
-        }
-      },
-      builder: (context, state) => Scaffold(
-        appBar: _appBarView(),
-        body: state is CandidateLoaded ? _buildContent() : _buildErrorContent(),
-      ),
-    );
-  }
 
   @override
   void didChangeDependencies() {
@@ -203,6 +181,28 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
         centerTitle: true,
         actions: const <Widget>[],
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return BlocConsumer(
+      bloc: BlocProvider.of<CandidateBloc>(context),
+      listener: (context, state) {
+        if (state is CandidateLoaded) {
+          setState(() {
+            candidate.isFavorite = state.candidates
+                .firstWhere((itCandidate) => itCandidate.id == candidate.id)
+                .isFavorite;
+          });
+        }
+      },
+      builder: (context, state) => Scaffold(
+        appBar: _appBarView(),
+        body: state is CandidateLoaded ? _buildContent() : _buildErrorContent(),
+      ),
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

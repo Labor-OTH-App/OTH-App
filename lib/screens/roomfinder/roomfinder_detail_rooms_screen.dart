@@ -25,30 +25,6 @@ class _RoomFinderDetailRoomsScreenState
   Building buildings;
   List<Equipment> _equipments;
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-    buildings = ModalRoute.of(context).settings.arguments;
-
-    return BlocBuilder(
-      bloc: BlocProvider.of<RoomFinderBloc>(context),
-      builder: (context, state) {
-        if (state is RoomFinderUninitialized) {
-          return _getLoadingContent();
-        } else if (state is RoomFinderLoading) {
-          return _getLoadingContent();
-        } else if (state is RoomFinderLoaded) {
-          _equipments = state.roomfinderData.equipments;
-          return _getLoadedContent();
-        } else if (state is RoomFinderLoadingError) {
-          return _getErrorContent();
-        } else {
-          return _getErrorContent();
-        }
-      },
-    );
-  }
-
   Widget _getLoadingContent() => Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -103,6 +79,30 @@ class _RoomFinderDetailRoomsScreenState
           return RoomItemWidget(room: room, equipments: _equipments);
         },
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+    buildings = ModalRoute.of(context).settings.arguments;
+
+    return BlocBuilder(
+      bloc: BlocProvider.of<RoomFinderBloc>(context),
+      builder: (context, state) {
+        if (state is RoomFinderUninitialized) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoading) {
+          return _getLoadingContent();
+        } else if (state is RoomFinderLoaded) {
+          _equipments = state.roomfinderData.equipments;
+          return _getLoadedContent();
+        } else if (state is RoomFinderLoadingError) {
+          return _getErrorContent();
+        } else {
+          return _getErrorContent();
+        }
+      },
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

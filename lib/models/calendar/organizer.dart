@@ -16,6 +16,7 @@ class Organizer {
   }
 
   static const emailNullValue = 'keine Email-Adresse angegeben';
+
   String name;
   String email;
   String description;

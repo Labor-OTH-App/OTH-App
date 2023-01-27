@@ -61,8 +61,9 @@ class _TimetableScreenState extends State<TimetableScreen> {
   static const lighterColor = Color.fromRGBO(242, 242, 242, 1);
   static const darkerColor = Color.fromRGBO(224, 224, 224, 1);
 
-  AppLocalizations _loc;
+  final List<Holiday> _holidays = [];
 
+  AppLocalizations _loc;
   double _timeSlotWidth;
   PageController _pageViewController;
   DateTime _today;
@@ -73,7 +74,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
   List<DateTime> _lectureEndDates;
   List<Subject> _subjects;
   ScrollController _scrollController;
-  final List<Holiday> _holidays = [];
   bool calendarSelected = false;
   String selectedCalendar = '';
   int _currentWeekOfYear;
@@ -458,25 +458,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
         ),
         context: context,
       );
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-        child: Stack(
-          children: <Widget>[
-            _getMonth(),
-            _getTimetable(),
-          ],
-        ),
-      ),
-      floatingActionButton: _addSubjectFab(),
-    );
-  }
 
   Widget _buildAppBar() => AppBar(
         title: Text(_loc.timetable_title.toUpperCase()),
@@ -1021,6 +1002,25 @@ class _TimetableScreenState extends State<TimetableScreen> {
         context: context,
         builder: (ctx) => const ExportCalendarDialog(),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _buildAppBar(),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+        child: Stack(
+          children: <Widget>[
+            _getMonth(),
+            _getTimetable(),
+          ],
+        ),
+      ),
+      floatingActionButton: _addSubjectFab(),
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

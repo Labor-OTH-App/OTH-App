@@ -10,12 +10,11 @@ class BusConnectionRepository {
     _busConnectionService = BusConnectionService();
   }
 
-  BusConnectionService _busConnectionService;
-
   static final BusConnectionRepository instance = BusConnectionRepository._();
 
   static const recentSelectedBusStartLocation = 'SELECTED_BUS_START_LOCATION';
 
+  BusConnectionService _busConnectionService;
   SharedPreferences _prefs;
 
   List<BusStartLocation> getBusStartLocations() => [

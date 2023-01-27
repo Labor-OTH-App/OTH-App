@@ -8,7 +8,6 @@ import 'package:oth_app/services/base_service.dart';
 
 class NearestRoomFinderService {
   final dateFormat = DateFormat('yyyy-MM-dd');
-
   final BaseService _baseService = BaseService();
 
   Future<Building> getNearestFreeRooms({

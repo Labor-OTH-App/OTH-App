@@ -10,6 +10,8 @@ import 'package:oth_app/models/job_market/job_detail_screen_arguments.dart';
 import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
 
+enum ConfirmAction { cancel, accept }
+
 class JobItemWidget extends StatefulWidget {
   const JobItemWidget({
     Key key,
@@ -35,8 +37,6 @@ class JobItemWidget extends StatefulWidget {
   }
 }
 
-enum ConfirmAction { cancel, accept }
-
 class _JobItemWidgetState extends State<JobItemWidget> {
   AppLocalizations _loc;
   JobItem jobItem;
@@ -49,26 +49,6 @@ class _JobItemWidgetState extends State<JobItemWidget> {
     _isFavourite = widget.isFavorite;
     showDeleteDialog = widget.showDeleteDialog;
     super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return BlocConsumer(
-      bloc: BlocProvider.of<JobMarketBloc>(context),
-      listener: (context, state) {
-        if (state is JobMarketLoaded) {
-          setState(() {
-            jobItem.isFavorite = state.jobItems
-                .firstWhere((cJobItem) => cJobItem.id == jobItem.id)
-                .isFavorite;
-            _isFavourite = jobItem.isFavorite;
-          });
-        }
-      },
-      builder: (context, state) => _getContent(),
-    );
   }
 
   Widget _getContent() => Padding(
@@ -259,6 +239,26 @@ class _JobItemWidgetState extends State<JobItemWidget> {
           ],
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return BlocConsumer(
+      bloc: BlocProvider.of<JobMarketBloc>(context),
+      listener: (context, state) {
+        if (state is JobMarketLoaded) {
+          setState(() {
+            jobItem.isFavorite = state.jobItems
+                .firstWhere((cJobItem) => cJobItem.id == jobItem.id)
+                .isFavorite;
+            _isFavourite = jobItem.isFavorite;
+          });
+        }
+      },
+      builder: (context, state) => _getContent(),
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

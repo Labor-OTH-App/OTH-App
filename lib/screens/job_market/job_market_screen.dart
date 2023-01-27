@@ -48,9 +48,14 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     );
   }
 
+  static Future<void> _saveLastVisitedDate() async {
+    final timestamp = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    unawaited(prefs.setInt('last_visited_job_market', timestamp));
+  }
+
   AppLocalizations _loc;
   Completer<void> _refreshCompleter;
-
   JobFilter _selectedFilter;
 
   @override
@@ -79,43 +84,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     );
 
     return _refreshCompleter.future;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _appBarView(),
-      body: GestureDetector(
-        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
-        child: SingleChildScrollView(
-          child: SizedBox(
-            // Display height - height of the appbar - height of the status bar
-            // of the mobile phone. This is done to only allow scrolling
-            // when the keyboard is open
-            height: MediaQuery.of(context).size.height -
-                AppBar().preferredSize.height -
-                MediaQuery.of(context).padding.top,
-            width: MediaQuery.of(context).size.width,
-            child: Column(
-              children: <Widget>[
-                Container(
-                  child: _jobMarketSearchWidget(),
-                ),
-                Expanded(
-                  child: RefreshIndicator(
-                    color: Theme.of(context).primaryColor,
-                    onRefresh: _refresh,
-                    child: _jobItemsListView(),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
   }
 
   Widget buildUiOnState(BuildContext context, JobMarketState state) {
@@ -245,9 +213,40 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         selectedFilter: selectedFilter,
       );
 
-  static Future<void> _saveLastVisitedDate() async {
-    final timestamp = DateTime.now().millisecondsSinceEpoch;
-    final prefs = await SharedPreferences.getInstance();
-    unawaited(prefs.setInt('last_visited_job_market', timestamp));
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _appBarView(),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
+        child: SingleChildScrollView(
+          child: SizedBox(
+            // Display height - height of the appbar - height of the status bar
+            // of the mobile phone. This is done to only allow scrolling
+            // when the keyboard is open
+            height: MediaQuery.of(context).size.height -
+                AppBar().preferredSize.height -
+                MediaQuery.of(context).padding.top,
+            width: MediaQuery.of(context).size.width,
+            child: Column(
+              children: <Widget>[
+                Container(
+                  child: _jobMarketSearchWidget(),
+                ),
+                Expanded(
+                  child: RefreshIndicator(
+                    color: Theme.of(context).primaryColor,
+                    onRefresh: _refresh,
+                    child: _jobItemsListView(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

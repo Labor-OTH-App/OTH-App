@@ -610,7 +610,6 @@ class NotificationDialog extends StatefulWidget {
 
 class _NotificationDialogState extends State<NotificationDialog> {
   AppLocalizations _loc;
-
   TextEditingController _controller;
   int _radioValue = 1;
   String _earlier = '1';

@@ -5,9 +5,9 @@ import 'package:sembast/sembast.dart';
 class PushNotificationTopicsStore {
   PushNotificationTopicsStore._();
 
-  static const name = 'push_notification_topics';
-
   static final instance = PushNotificationTopicsStore._();
+
+  static const name = 'push_notification_topics';
 
   final _store = stringMapStoreFactory.store(name);
 

@@ -15,23 +15,6 @@ class DateSelection extends StatelessWidget {
   final DateTime selectedDate;
   final PageController pageController;
 
-  @override
-  Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
-
-    return Container(
-      height: 48,
-      decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor,
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: _buildDateNavigationBox(loc),
-      ),
-    );
-  }
-
   Widget _buildChangeDateButton(
     Icon icon,
     String tooltip,
@@ -96,6 +79,23 @@ class DateSelection extends StatelessWidget {
           : null,
     );
     return [backwardButton, formattedDate, forwardButton];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context);
+
+    return Container(
+      height: 48,
+      decoration: BoxDecoration(
+        color: Theme.of(context).primaryColor,
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: _buildDateNavigationBox(loc),
+      ),
+    );
   }
 
   @override

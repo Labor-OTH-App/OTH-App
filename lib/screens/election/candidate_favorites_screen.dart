@@ -23,36 +23,6 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
   _CandidateFavoritesScreenState();
   AppLocalizations _loc;
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _appBarView(),
-      body: GestureDetector(
-        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
-        child: SingleChildScrollView(
-          child: SizedBox(
-            // Display height - height of the appbar - height of the status bar
-            // of the mobile phone. This is done to only allow scrolling
-            // when the keyboard is open
-            height: MediaQuery.of(context).size.height -
-                AppBar().preferredSize.height -
-                MediaQuery.of(context).padding.top,
-            width: MediaQuery.of(context).size.width,
-            child: Column(
-              children: <Widget>[
-                Expanded(
-                  child: _favoriteCandidatesListView(),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _appBarView() => AppBar(
         title: Text(_loc.election_candidate_favorites_title.toUpperCase()),
         centerTitle: true,
@@ -142,4 +112,34 @@ class _CandidateFavoritesScreenState extends State<CandidateFavoritesScreen> {
           ],
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _appBarView(),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
+        child: SingleChildScrollView(
+          child: SizedBox(
+            // Display height - height of the appbar - height of the status bar
+            // of the mobile phone. This is done to only allow scrolling
+            // when the keyboard is open
+            height: MediaQuery.of(context).size.height -
+                AppBar().preferredSize.height -
+                MediaQuery.of(context).padding.top,
+            width: MediaQuery.of(context).size.width,
+            child: Column(
+              children: <Widget>[
+                Expanded(
+                  child: _favoriteCandidatesListView(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

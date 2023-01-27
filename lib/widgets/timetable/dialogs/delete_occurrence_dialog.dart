@@ -22,6 +22,35 @@ class DeleteOccurrenceDialog extends StatelessWidget {
     Navigator.of(context).pop(false);
   }
 
+  Widget _getButton(
+    BuildContext context,
+    String text,
+    GestureTapCallback onTap,
+  ) =>
+      InkWell(
+        onTap: onTap,
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Container(
+                height: buttonHeight,
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  color: Theme.of(context).primaryColor,
+                ),
+                child: Center(
+                  child: Text(
+                    text,
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
@@ -54,35 +83,6 @@ class DeleteOccurrenceDialog extends StatelessWidget {
       ),
     );
   }
-
-  Widget _getButton(
-    BuildContext context,
-    String text,
-    GestureTapCallback onTap,
-  ) =>
-      InkWell(
-        onTap: onTap,
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              child: Container(
-                height: buttonHeight,
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  color: Theme.of(context).primaryColor,
-                ),
-                child: Center(
-                  child: Text(
-                    text,
-                    style: const TextStyle(color: Colors.white, fontSize: 16),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

@@ -14,11 +14,11 @@ class CalendarRepository {
     _calendarCategoriesStore = CalendarCategoriesStore.instance;
   }
 
+  static final CalendarRepository instance = CalendarRepository._();
+
   CalendarStore _calendarStore;
   CalendarService _calendarService;
   CalendarCategoriesStore _calendarCategoriesStore;
-
-  static final CalendarRepository instance = CalendarRepository._();
 
   Future<List<Event>> getEvents() async {
     final prefs = await SharedPreferences.getInstance();

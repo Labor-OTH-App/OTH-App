@@ -162,6 +162,64 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
     }
   }
 
+  Widget _getButton(
+    BuildContext context,
+    String text,
+    GestureTapCallback onTap,
+    bool changed,
+  ) =>
+      InkWell(
+        onTap: onTap,
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Container(
+                height: buttonHeight,
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  color: Theme.of(context).primaryColor,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Center(
+                      child: Text(
+                        text,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 16),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    _getChangedIcon(changed),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+
+  Widget _getChangedIcon(bool changed) => changed
+      ? Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: Container(
+            height: 16,
+            width: 16,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: Colors.white,
+            ),
+            child: Center(
+              child: Icon(
+                Icons.check_circle_outline,
+                color: Theme.of(context).primaryColor,
+                size: 16,
+              ),
+            ),
+          ),
+        )
+      : Container();
+
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
@@ -226,62 +284,4 @@ class _EditOccurrenceDateDialogState extends State<EditOccurrenceDateDialog> {
       ],
     );
   }
-
-  Widget _getButton(
-    BuildContext context,
-    String text,
-    GestureTapCallback onTap,
-    bool changed,
-  ) =>
-      InkWell(
-        onTap: onTap,
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              child: Container(
-                height: buttonHeight,
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  color: Theme.of(context).primaryColor,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Center(
-                      child: Text(
-                        text,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 16),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    _getChangedIcon(changed),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-
-  Widget _getChangedIcon(bool changed) => changed
-      ? Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: Container(
-            height: 16,
-            width: 16,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: Colors.white,
-            ),
-            child: Center(
-              child: Icon(
-                Icons.check_circle_outline,
-                color: Theme.of(context).primaryColor,
-                size: 16,
-              ),
-            ),
-          ),
-        )
-      : Container();
 }

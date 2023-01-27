@@ -35,8 +35,6 @@ class SubjectForm extends StatefulWidget {
 }
 
 class _SubjectFormState extends State<SubjectForm> {
-  AppLocalizations _loc;
-
   // @formatter:off
   static List<Color> defaultColors = [
     Colors.red,
@@ -67,19 +65,22 @@ class _SubjectFormState extends State<SubjectForm> {
   static const borderRadius = 8.0;
   static const textFieldHeight = 48.0;
   static const foodSizeFilter = 16.0;
+
   final List<Color> _usedColors = [];
-  Color _selectedColor;
-  bool _error = false;
-  Subject _subject;
-  final List<Professor> _professors = [];
-  List<Lecture> _lectures = [];
-  TextEditingController _professorController;
-  TextEditingController _nameController;
-  TextEditingController _shortNameController;
   final FocusNode _nameFocus = FocusNode();
   final FocusNode _shortNameFocus = FocusNode();
   final FocusNode _professorFocus = FocusNode();
   final FocusNode _informationFocus = FocusNode();
+  final List<Professor> _professors = [];
+
+  Color _selectedColor;
+  bool _error = false;
+  Subject _subject;
+  List<Lecture> _lectures = [];
+  TextEditingController _professorController;
+  TextEditingController _nameController;
+  TextEditingController _shortNameController;
+  AppLocalizations _loc;
 
   @override
   void initState() {
@@ -221,28 +222,6 @@ class _SubjectFormState extends State<SubjectForm> {
     _subject
       ..generalNote = note
       ..color = _selectedColor;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.only(right: 16),
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          color: backgroundColor,
-          borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
-          boxShadow: <BoxShadow>[
-            BoxShadow(
-              color: Colors.black12,
-              blurRadius: 2,
-            )
-          ],
-        ),
-        child: _getSubjectFormFields(),
-      ),
-    );
   }
 
   Widget _getSubjectFormFields() => Padding(
@@ -468,4 +447,26 @@ class _SubjectFormState extends State<SubjectForm> {
           ),
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Padding(
+      padding: const EdgeInsets.only(right: 16),
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 2,
+            )
+          ],
+        ),
+        child: _getSubjectFormFields(),
+      ),
+    );
+  }
 }

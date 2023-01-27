@@ -12,6 +12,7 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
   final RoomFinderStore _roomFinderStore = RoomFinderStore.instance;
   final RoomFinderRepository _roomFinderRepository =
       RoomFinderRepository.instance;
+
   RoomfinderData roomfinderData;
 
   @override

@@ -6,6 +6,7 @@ import 'package:oth_app/widgets/languages_button.dart';
 class LanguagesScreen extends StatelessWidget {
   const LanguagesScreen({Key key}) : super(key: key);
   static const routeName = '/languages-screen';
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);

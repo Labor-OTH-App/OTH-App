@@ -10,8 +10,7 @@ class PushNotificationRouteArgumentsProvider {
         return FeedItem.fromJson(data);
       case JobItemDetailScreen.routeName:
         return JobDetailScreenArguments.fromJson(data);
-      default:
-        return null;
     }
+    return null;
   }
 }

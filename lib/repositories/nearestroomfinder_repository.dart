@@ -8,11 +8,11 @@ class NearestRoomFinderRepository {
     _nearestRoomFinderService = NearestRoomFinderService();
   }
 
-  NearestRoomFinderStore _nearestRoomFinderStore;
-  NearestRoomFinderService _nearestRoomFinderService;
-
   static final NearestRoomFinderRepository instance =
       NearestRoomFinderRepository._();
+
+  NearestRoomFinderStore _nearestRoomFinderStore;
+  NearestRoomFinderService _nearestRoomFinderService;
 
   Future<Building> getNearestFreeRooms({
     double latitude,

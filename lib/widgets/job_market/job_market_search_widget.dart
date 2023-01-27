@@ -42,10 +42,15 @@ class JobMarketSearchWidget extends StatefulWidget {
 }
 
 class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
-  AppLocalizations _loc;
-  bool _isExpanded = false;
+  static const textFieldHeight = 48.0;
+  static const dropdownIconSize = 32.0;
+  static const foodSizeFilter = 16.0;
+
   final _jobTitleController = TextEditingController();
   final _filterCountryController = TextEditingController();
+
+  AppLocalizations _loc;
+  bool _isExpanded = false;
   List<MultiSelectDialogItem<int>> multiItem = [];
   Set<int> multiSelectedJobIndustryKey = {};
   List<JobIndustry> multiSelectedJobIndustriesValues = [];
@@ -59,10 +64,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     country: '',
   );
   JobFilter savedFilter;
-
-  static const textFieldHeight = 48.0;
-  static const dropdownIconSize = 32.0;
-  static const foodSizeFilter = 16.0;
 
   @override
   void initState() {
@@ -94,16 +95,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     _jobTitleController.dispose();
     _filterCountryController.dispose();
     super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return WillPopScope(
-      onWillPop: _saveFilterVisibleState,
-      child: _buildFilterWidget(),
-    );
   }
 
   Future<bool> _saveFilterVisibleState() async {
@@ -1024,6 +1015,16 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
     matches.retainWhere((s) => s.toLowerCase().startsWith(query.toLowerCase()));
     return matches;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return WillPopScope(
+      onWillPop: _saveFilterVisibleState,
+      child: _buildFilterWidget(),
+    );
   }
 
   @override

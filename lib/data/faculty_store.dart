@@ -8,14 +8,14 @@ class FacultyStore {
 
   FacultyStore._();
 
-  static const name = 'faculties_store';
-
   static final instance = FacultyStore._();
+  static final _singleton = FacultyStore._();
+
+  static const name = 'faculties_store';
 
   final _facultyStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-  static final _singleton = FacultyStore._();
 
   Future<void> insert(List<Faculty> faculties) async {
     for (final faculty in faculties) {

@@ -20,19 +20,6 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
   AppLocalizations _loc;
   List<Subject> _subjects;
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-        child: _buildSubjects(),
-      ),
-    );
-  }
-
   Future<void> _addSubject() async =>
       Navigator.of(context).pushNamed(AddSubjectScreen.routeName);
 
@@ -81,4 +68,17 @@ class _SubjectsOverviewScreenState extends State<SubjectsOverviewScreen> {
           color: Colors.white,
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _buildAppBar(),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+        child: _buildSubjects(),
+      ),
+    );
+  }
 }

@@ -23,13 +23,12 @@ class JobItemDetailScreen extends StatefulWidget {
 }
 
 class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
-  AppLocalizations _loc;
   final jobMarketRepo = JobMarketRepository.instance;
 
+  AppLocalizations _loc;
   JobItemDetails _jobItemDetails;
-
-  Future<PDFDocument> _pdfFuture;
   Future<JobItemDetails> _jobItemDetailFuture;
+  Future<PDFDocument> _pdfFuture;
 
   @override
   void didChangeDependencies() {

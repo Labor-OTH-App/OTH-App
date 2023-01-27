@@ -32,43 +32,6 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
     super.initState();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    if (mounted && _bool == false) {
-      unawaited(
-        getTextFor(_type).then(
-          (val) => setState(() {
-            _whatTo = val;
-            _bool = true;
-          }),
-        ),
-      );
-    }
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_loc.election_informations_title.toUpperCase()),
-      ),
-      body: GestureDetector(
-        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
-        child: SingleChildScrollView(
-          child: SizedBox(
-            // Display height - height of the appbar - height of the status bar
-            // of the mobile phone. This is done to only allow scrolling
-            // when the keyboard is open
-            height: MediaQuery.of(context).size.height -
-                AppBar().preferredSize.height -
-                MediaQuery.of(context).padding.top,
-            width: MediaQuery.of(context).size.width,
-            child: _getLoadedContent(_type),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _getLoadedContent(ElectionType type) => Column(
         children: <Widget>[
           Padding(
@@ -194,4 +157,41 @@ class _ElectionInformationScreenState extends State<ElectionInformationScreen> {
           )
         ],
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    if (mounted && _bool == false) {
+      unawaited(
+        getTextFor(_type).then(
+          (val) => setState(() {
+            _whatTo = val;
+            _bool = true;
+          }),
+        ),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_loc.election_informations_title.toUpperCase()),
+      ),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
+        child: SingleChildScrollView(
+          child: SizedBox(
+            // Display height - height of the appbar - height of the status bar
+            // of the mobile phone. This is done to only allow scrolling
+            // when the keyboard is open
+            height: MediaQuery.of(context).size.height -
+                AppBar().preferredSize.height -
+                MediaQuery.of(context).padding.top,
+            width: MediaQuery.of(context).size.width,
+            child: _getLoadedContent(_type),
+          ),
+        ),
+      ),
+    );
+  }
 }

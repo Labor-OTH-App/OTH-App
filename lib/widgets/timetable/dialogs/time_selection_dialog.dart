@@ -43,6 +43,7 @@ class _TimeSelectionDialogState extends State<TimeSelectionDialog> {
     '18:45',
     '20:30'
   ];
+
   AppLocalizations _loc;
   int _selectedValue;
   bool _startTime;

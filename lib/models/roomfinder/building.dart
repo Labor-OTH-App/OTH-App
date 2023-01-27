@@ -24,11 +24,22 @@ class Building {
     _longitude = data['longitude'];
   }
 
+  String get letter => _letter;
   String _letter;
+
+  List<String> get faculties => _faculties;
   List<String> _faculties;
+
+  List<Room> get rooms => _rooms;
   List<Room> _rooms;
+
+  List<Plan> get plans => _plans;
   List<Plan> _plans;
+
+  double get latitude => _latitude;
   double _latitude;
+
+  double get longitude => _longitude;
   double _longitude;
 
   Map<String, dynamic> toMap() => {
@@ -40,14 +51,6 @@ class Building {
         'longitude': _longitude
       };
 
-  String get letter => _letter;
-
-  List<String> get faculties => _faculties;
-
-  List<Room> get rooms => _rooms;
-
-  List<Plan> get plans => _plans;
-
   // returns all floors of building, e.g. [-1, 0, 1]
   List<int> getFloors() {
     final numFloors = <int>[];
@@ -57,8 +60,4 @@ class Building {
     numFloors.sort();
     return numFloors;
   }
-
-  double get latitude => _latitude;
-
-  double get longitude => _longitude;
 }

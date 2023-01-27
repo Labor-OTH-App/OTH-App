@@ -10,8 +10,6 @@ class FeatureButtonOrderBloc
     extends Bloc<FeatureButtonOrderEvent, FeatureButtonOrderState> {
   FeatureButtonOrderBloc();
 
-  List<String> featureStrings;
-
   @override
   FeatureButtonOrderState get initialState => FeatureButtonOrderUninitialized();
 
@@ -20,6 +18,7 @@ class FeatureButtonOrderBloc
     FeatureButtonOrderEvent event,
   ) async* {
     try {
+      List<String> featureStrings;
       yield FeatureButtonOrderLoading();
       if (event is InitFeatureButtonOrder) {
         final pref = await SharedPreferences.getInstance();

@@ -11,6 +11,8 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+typedef ScrollToOffsetCallback = void Function([double]);
+
 class Calendar extends StatefulWidget {
   const Calendar({
     Key key,
@@ -44,12 +46,11 @@ class Calendar extends StatefulWidget {
 }
 
 class _CalendarState extends State<Calendar> {
-  AppLocalizations _loc;
-
   final _calendarDayColor = const Color.fromRGBO(196, 196, 196, 1);
   final _calendarTodaySelectedDayColor = const Color.fromRGBO(80, 80, 80, 1);
 
-  var _calendarVisible = false;
+  AppLocalizations _loc;
+  bool _calendarVisible = false;
   DateTime _selectedDate;
   CalendarController _calendarController;
   List<PendingNotificationRequest> activeNotifications;
@@ -398,5 +399,3 @@ class _CalendarState extends State<Calendar> {
       ..add(IterableProperty<DateTime>('notificationDate', notificationDate));
   }
 }
-
-typedef ScrollToOffsetCallback = void Function([double]);

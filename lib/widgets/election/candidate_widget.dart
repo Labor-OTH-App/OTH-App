@@ -36,8 +36,11 @@ class CandidateWidget extends StatefulWidget {
 }
 
 class _CandidateWidgetState extends State<CandidateWidget> {
-  AppLocalizations _loc;
   final electionRepo = ElectionRepository.instance;
+
+  AppLocalizations _loc;
+  Candidate candidate;
+  bool showDeleteDialog;
 
   @override
   void initState() {
@@ -48,28 +51,6 @@ class _CandidateWidgetState extends State<CandidateWidget> {
   @override
   void dispose() {
     super.dispose();
-  }
-
-  Candidate candidate;
-  bool showDeleteDialog;
-
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return BlocConsumer(
-      bloc: BlocProvider.of<CandidateBloc>(context),
-      listener: (context, state) {
-        if (state is CandidateLoaded) {
-          setState(() {
-            candidate.isFavorite = state.candidates
-                .firstWhere((itCandidate) => itCandidate.id == candidate.id)
-                .isFavorite;
-          });
-        }
-      },
-      builder: (context, state) => _getContent(),
-    );
   }
 
   Widget _getContent() => Padding(
@@ -186,6 +167,25 @@ class _CandidateWidgetState extends State<CandidateWidget> {
           ),
         ),
       );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return BlocConsumer(
+      bloc: BlocProvider.of<CandidateBloc>(context),
+      listener: (context, state) {
+        if (state is CandidateLoaded) {
+          setState(() {
+            candidate.isFavorite = state.candidates
+                .firstWhere((itCandidate) => itCandidate.id == candidate.id)
+                .isFavorite;
+          });
+        }
+      },
+      builder: (context, state) => _getContent(),
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

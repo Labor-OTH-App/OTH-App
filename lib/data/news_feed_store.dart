@@ -8,14 +8,14 @@ class NewsFeedStore {
 
   NewsFeedStore._();
 
-  static const name = 'news_feed_store';
-
   static final instance = NewsFeedStore._();
+  static final _singleton = NewsFeedStore._();
+
+  static const name = 'news_feed_store';
 
   final _feedStore = intMapStoreFactory.store(name);
 
   Future<Database> get _db async => AppDatabase.instance.database;
-  static final _singleton = NewsFeedStore._();
 
   Future<void> insert(List<FeedItem> feedItems) async {
     for (final feedItem in feedItems) {
