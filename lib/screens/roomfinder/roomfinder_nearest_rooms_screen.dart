@@ -45,11 +45,11 @@ class _RoomFinderNearestRoomsScreenState
     super.initState();
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     await getLocation();
   }
 
-  Future initLocation() async {
+  Future<void> initLocation() async {
     _locationService = LocationService();
     permission = await _locationService.initLocationService();
     if (permission == PermissionType.accepted) {
@@ -60,7 +60,7 @@ class _RoomFinderNearestRoomsScreenState
     }
   }
 
-  Future getLocation() async {
+  Future<void> getLocation() async {
     position = await _locationService.getLocation();
     _latitude = position.latitude;
     _longitude = position.longitude;
