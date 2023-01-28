@@ -30,7 +30,7 @@ class LanguagesSwitcher extends StatelessWidget {
     if (describeEnum(lang) == currentLanguageCode) {
       return Border.all(
         color: Colors.black38,
-        strokeAlign: StrokeAlign.outside,
+        strokeAlign: BorderSide.strokeAlignOutside,
         width: 3,
       );
     }
