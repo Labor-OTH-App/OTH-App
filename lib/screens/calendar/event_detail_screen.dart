@@ -430,7 +430,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                     '${_loc.calendar_event_detail_category}:',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .titleMedium
+                                        .subtitle1
                                         .merge(
                                           const TextStyle(
                                             color: Colors.grey,
@@ -445,7 +445,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                     widget.event.categories[index],
                                     style: Theme.of(context)
                                         .textTheme
-                                        .titleMedium
+                                        .subtitle1
                                         .merge(
                                           TextStyle(
                                             color:

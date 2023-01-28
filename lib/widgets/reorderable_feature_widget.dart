@@ -167,8 +167,7 @@ class _RearrangeableFeaturePageviewState
   // swapping works like homescreen of ios or android; every affected items
   // postion increases or decreases
   // if no animation is wanted, the widgets are swapped instantaniously
-  // TODO(unknown): use https://pub.dev/packages/reorderables to make animation
-  //  look more smooth (currently no support for 2 pages)
+  // todo?: use https://pub.dev/packages/reorderables to make animation look more smooth (currently no support for 2 pages)
   Future<void> _reorderFeatureList(
     Feature draggedFeature,
     Feature dragTargetFeature,

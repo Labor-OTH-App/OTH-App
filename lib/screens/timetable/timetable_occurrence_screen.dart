@@ -103,10 +103,6 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
         subject: _subject,
       ),
     );
-
-    if (!mounted) {
-      return Future;
-    }
     //"Serie" = true
     if (result == true) {
       await showDialog(

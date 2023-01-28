@@ -114,6 +114,7 @@ linter:
     type_annotate_public_apis: true
     unawaited_futures: true
     unnecessary_await_in_return: true
+    unnecessary_breaks: false  # dart sdk unreleased
     unnecessary_final: false  # contradicts prefer_final_locals, prefer_final_parameters
     unnecessary_lambdas: true
     unnecessary_library_directive: false  # dart sdk unreleased

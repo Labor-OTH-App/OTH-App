@@ -196,7 +196,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
       inputDecorationTheme: InputDecorationTheme(
         hintStyle: Theme.of(context)
             .textTheme
-            .titleLarge
+            .headline6
             .copyWith(color: Colors.white70),
       ),
     );

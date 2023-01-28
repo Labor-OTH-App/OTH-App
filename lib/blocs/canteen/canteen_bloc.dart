@@ -14,14 +14,14 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
   }
 
   CanteenRepository _canteenRepository;
-  Canteen selectedCanteen;
-  DateTime selectedDate;
 
   @override
   CanteenPlanState get initialState => CanteenPlanUninitialized();
 
   @override
   Stream<CanteenPlanState> mapEventToState(CanteenPlanEvent event) async* {
+    Canteen selectedCanteen;
+    DateTime selectedDate;
     try {
       yield CanteenPlanLoading();
       if (event is InitCanteenPlan) {

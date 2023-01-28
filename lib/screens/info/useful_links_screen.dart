@@ -34,7 +34,7 @@ class UsefulLinksScreen extends StatelessWidget {
         child: Text(
           title,
           style: TextStyle(
-            fontSize: Theme.of(context).textTheme.titleLarge.fontSize,
+            fontSize: Theme.of(context).textTheme.headline6.fontSize,
             color: Theme.of(context).primaryColor,
           ),
         ),

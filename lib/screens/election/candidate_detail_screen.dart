@@ -91,7 +91,7 @@ class _CandidateDetailScreenState extends State<CandidateDetailScreen> {
                                   ),
                                   Text(
                                     '${_loc.election_candidate_semester} '
-                                    '${candidate.term}',
+                                    '${candidate.term.toString()}',
                                     style: const TextStyle(
                                       fontSize: 15,
                                       color: Colors.black54,
