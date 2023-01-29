@@ -28,6 +28,18 @@ class DateSelection extends StatelessWidget {
         onPressed: onPressed,
       );
 
+  DateTime _getNextDay(DateTime today) {
+    var nextDayWithTime = today.add(const Duration(days: 1));
+    if (nextDayWithTime.weekday == DateTime.sunday) {
+      nextDayWithTime = nextDayWithTime.add(const Duration(days: 1));
+    }
+    return DateTime(
+      nextDayWithTime.year,
+      nextDayWithTime.month,
+      nextDayWithTime.day,
+    );
+  }
+
   List<Widget> _buildDateNavigationBox(AppLocalizations loc) {
     // Check, if the go-one-day-back button should be enabled
     var yesterday = selectedDate.add(const Duration(days: -1));
@@ -61,12 +73,7 @@ class DateSelection extends StatelessWidget {
     );
 
     // Check, if the go-one-day-forward button should be enabled
-    var tomorrow = selectedDate.add(const Duration(days: 1));
-
-    // Skip sundays, since the mensa is always closed on that day
-    if (tomorrow.weekday == DateTime.sunday) {
-      tomorrow = tomorrow.add(const Duration(days: 1));
-    }
+    final tomorrow = _getNextDay(selectedDate);
 
     final forwardButton = _buildChangeDateButton(
       const Icon(Icons.arrow_forward_ios),
