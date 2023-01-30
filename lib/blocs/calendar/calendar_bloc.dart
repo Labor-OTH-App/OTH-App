@@ -32,6 +32,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         }
       } catch (error, stacktrace) {
         AppLogger.e("Error while loading calendar.", error, stacktrace);
+        yield CalendarLoadingError();
       }
 
       try {
@@ -41,6 +42,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         yield CalendarLoaded(events, filters);
       } catch (error, stacktrace) {
         AppLogger.e("Error while updating calendar filter.", error, stacktrace);
+        yield CalendarLoadingError();
       }
     }
     if (event is UpdateCalendar) {
@@ -51,7 +53,6 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
         yield CalendarLoaded(events, filters);
       } catch (error, stacktrace) {
         AppLogger.e("Error while updating calendar.", error, stacktrace);
-        yield CalendarLoading();
         yield CalendarLoadingError();
       }
     }

@@ -221,6 +221,9 @@
     "calendar_overview_loading_events": "Loading events...",
     "calendar_overview_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise please try again later.",
     "calendar_overview_loading_error_tooltip_refresh": "Refresh",
+    "calendar_overview_loading_server_error_dialog_title": "We are working on it!",
+    "calendar_overview_loading_server_error_dialog_content": "The calendar does not work, although you are connected to the Internet? Then it's probably us!\n\nGive us some time while we work on a solution.",
+    "calendar_overview_loading_server_error_dialog_okay": "Okay",
 
     "calendar_search_searching": "Searching for events...",
     "calendar_search_searching_error": "Error while loading the events...",
