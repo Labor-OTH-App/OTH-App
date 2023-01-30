@@ -221,6 +221,9 @@
     "calendar_overview_loading_events": "Lade Veranstaltungen...",
     "calendar_overview_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
     "calendar_overview_loading_error_tooltip_refresh": "Refresh",
+    "calendar_overview_loading_server_error_dialog_title": "Wir arbeiten dran!",
+    "calendar_overview_loading_server_error_dialog_content": "Der Kalender funktioniert nicht, obwohl du mit dem Internet verbunden bist? Dann liegt es wahrscheinlich an uns! \n\nGib uns etwas Zeit, während wir an einer Lösung arbeiten.",
+    "calendar_overview_loading_server_error_dialog_okay": "Okay",
 
     "calendar_search_searching": "Suche nach Veranstaltungen...",
     "calendar_search_searching_error": "Fehler beim Laden der Veranstaltungen...",

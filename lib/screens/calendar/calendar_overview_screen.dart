@@ -406,6 +406,37 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
         ),
       );
 
+  /// Shows a alert, that our backend currently does not work
+  /// correctly and therefore the calendar does not work
+  Future<void> _showServerProblemsAlert() async {
+    Widget okayButton = TextButton(
+      child: Text(_loc.calendar_overview_loading_server_error_dialog_okay),
+      onPressed: () async {
+        if (mounted) {
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        }
+      },
+    );
+
+    AlertDialog alert = AlertDialog(
+      title: Text(_loc.calendar_overview_loading_server_error_dialog_title),
+      content: Text(
+        _loc.calendar_overview_loading_server_error_dialog_content,
+      ),
+      actions: [okayButton],
+    );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          return alert;
+        },
+      );
+    });
+  }
+
   Widget buildUiOnState(BuildContext context, CalendarState state) {
     if (state is CalendarLoading) {
       return _buildCalendarLoadingState();
@@ -420,6 +451,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
     } else if (state is CalendarLoadingError) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
+      _showServerProblemsAlert();
       return _buildDefaultErrorState();
     } else if (state is CalendarUninitialized) {
       _refreshCompleter.complete();
