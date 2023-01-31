@@ -5,12 +5,12 @@ class Plan {
   Plan(this.floor, this.url);
 
   Plan.fromJson(Map<String, dynamic> data) {
-    floor = data["floor"];
-    url = data["plan"];
+    floor = data['floor'] ?? '';
+    url = data['plan'] ?? '';
   }
 
   toMap() => {
-        "floor": floor,
-        "plan": url,
+        'floor': floor,
+        'plan': url,
       };
 }
