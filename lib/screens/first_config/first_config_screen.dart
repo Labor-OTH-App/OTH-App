@@ -115,18 +115,17 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                         } else {
                           await config.storeConfigData(_newFaculty);
 
-                          if (!mounted) {
-                            return;
+                          if (mounted) {
+                            BlocProvider.of<LectureBloc>(context)
+                                .add(UpdateLecture());
+                            unawaited(loadSelectedFacultyDetails(context));
+                            unawaited(
+                              Navigator.of(context).pushNamedAndRemoveUntil(
+                                HomeScreen.routeName,
+                                (route) => false,
+                              ),
+                            );
                           }
-                          BlocProvider.of<LectureBloc>(context)
-                              .add(UpdateLecture());
-                          unawaited(loadSelectedFacultyDetails(context));
-                          unawaited(
-                            Navigator.of(context).pushNamedAndRemoveUntil(
-                              HomeScreen.routeName,
-                              (route) => false,
-                            ),
-                          );
                         }
                       },
                     ),

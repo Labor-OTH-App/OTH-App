@@ -352,11 +352,10 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
       );
 
-      if (!mounted) {
-        return;
-      }
-      if (result != null) {
-        _dayController.text = getLocalizedWeekdayByIndex(context, result);
+      if (mounted) {
+        if (result != null) {
+          _dayController.text = getLocalizedWeekdayByIndex(context, result);
+        }
       }
     });
   }
@@ -424,12 +423,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
         ),
       );
 
-      if (!mounted) {
-        return;
-      }
-      if (result != null) {
-        _repetitionController.text =
-            getLocalizedRepetitionIntervalsByIndex(context, result);
+      if (mounted) {
+        if (result != null) {
+          _repetitionController.text =
+              getLocalizedRepetitionIntervalsByIndex(context, result);
+        }
       }
 
       final repetition = _repetitionController.value.text;

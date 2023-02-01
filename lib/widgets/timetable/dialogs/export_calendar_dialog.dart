@@ -64,15 +64,14 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
         }
       }
 
-      if (!mounted) {
-        return;
+      if (mounted) {
+        Navigator.of(context).pop();
+        unawaited(
+          showSuccessOrFailureDialog(
+            _loc.timetable_dialogs_export_calendar_success,
+          ),
+        );
       }
-      Navigator.of(context).pop();
-      unawaited(
-        showSuccessOrFailureDialog(
-          _loc.timetable_dialogs_export_calendar_success,
-        ),
-      );
     } else {
       Navigator.of(context).pop();
       unawaited(
@@ -89,16 +88,14 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       if (permissionsGranted.isSuccess && !permissionsGranted.data) {
         permissionsGranted = await _deviceCalendarPlugin.requestPermissions();
         if (!permissionsGranted.isSuccess || !permissionsGranted.data) {
-          if (!mounted) {
-            return;
+          if (mounted) {
+            Navigator.of(context).pop();
+            unawaited(
+              showSuccessOrFailureDialog(
+                _loc.timetable_dialogs_export_calendar_error_permission,
+              ),
+            );
           }
-          Navigator.of(context).pop();
-          unawaited(
-            showSuccessOrFailureDialog(
-              _loc.timetable_dialogs_export_calendar_error_permission,
-            ),
-          );
-          return;
         }
       }
       final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();

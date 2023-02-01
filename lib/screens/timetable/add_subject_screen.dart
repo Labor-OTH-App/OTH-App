@@ -180,16 +180,15 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       await TimetableStore.instance.update(_subject);
 
-      if (!mounted) {
-        return;
-      }
-      BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-      // if we are editing we can pop TimeTableOccurrence dialog so we are back
-      // in calendar after saving
-      if (editMode) {
+      if (mounted) {
+        BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+        // if we are editing we can pop TimeTableOccurrence dialog
+        // so we are back in calendar after saving
+        if (editMode) {
+          Navigator.of(context).pop();
+        }
         Navigator.of(context).pop();
       }
-      Navigator.of(context).pop();
     } else {
       unawaited(_showMissingInformationDialog());
     }

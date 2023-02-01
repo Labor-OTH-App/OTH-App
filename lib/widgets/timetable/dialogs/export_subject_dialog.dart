@@ -61,15 +61,14 @@ class _ExportSubjectDialogState extends State<ExportSubjectDialog> {
           (createEventResult.data?.isNotEmpty ?? true)) {}
     }
 
-    if (!mounted) {
-      return;
+    if (mounted) {
+      Navigator.of(context).pop();
+      unawaited(
+        showSuccessOrFailureDialog(
+          _loc.timetable_dialogs_export_subject_success,
+        ),
+      );
     }
-    Navigator.of(context).pop();
-    unawaited(
-      showSuccessOrFailureDialog(
-        _loc.timetable_dialogs_export_subject_success,
-      ),
-    );
   }
 
   Future<void> _retrieveCalendars() async {

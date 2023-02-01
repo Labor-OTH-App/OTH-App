@@ -121,12 +121,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
 
             await TimetableStore.instance.update(_subject);
 
-            if (!mounted) {
-              return;
+            if (mounted) {
+              BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+              Navigator.of(context)
+                  .popUntil(ModalRoute.withName(TimetableScreen.routeName));
             }
-            BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-            Navigator.of(context)
-                .popUntil(ModalRoute.withName(TimetableScreen.routeName));
           },
         ),
       );
@@ -165,12 +164,11 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
               await TimetableStore.instance.update(_subject);
             }
 
-            if (!mounted) {
-              return;
+            if (mounted) {
+              BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+              Navigator.of(context)
+                  .popUntil(ModalRoute.withName(TimetableScreen.routeName));
             }
-            BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-            Navigator.of(context)
-                .popUntil(ModalRoute.withName(TimetableScreen.routeName));
           },
         ),
       );
@@ -210,11 +208,8 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       ),
     );
 
-    if (!mounted) {
-      return;
-    }
-    if (result != null) {
-      if (result.length >= 2) {
+    if (mounted) {
+      if (result != null && result.length >= 2) {
         _newStartDate = result[0];
         _newEndDate = result[1];
         _dateController.text = getFormattedDateSpan(
@@ -250,10 +245,9 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       );
     }
 
-    if (!mounted) {
-      return;
+    if (mounted) {
+      BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
     }
-    BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
   }
 
   void _cancelEditation() {
