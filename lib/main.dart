@@ -314,6 +314,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
+// WidgetsBindingObserver can be used as a mixin
 // ignore: prefer_mixin
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   AppLocalizations _loc;
@@ -410,6 +411,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final electionRepository = ElectionRepository.instance;
 
     return FutureBuilder(
+      // Future has to be used for the FutureBuilder
       // ignore: discarded_futures
       future: electionRepository.fetchElectionInfo(),
       builder: (context, snapshot) {
@@ -540,6 +542,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // (with shared_preferences)
     return FutureBuilder(
       future:
+          // Future has to be used for the FutureBuilder
           // ignore: discarded_futures
           Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {

@@ -118,6 +118,7 @@ class _CandidateWidgetState extends State<CandidateWidget> {
                                           ),
                                         ),
                                         Text(
+                                          // Variable name can not be separated
                                           // ignore: lines_longer_than_80_chars
                                           '${_loc.election_candidate_widget_semester} '
                                           '${candidate.term}',

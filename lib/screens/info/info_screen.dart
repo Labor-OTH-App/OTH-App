@@ -137,6 +137,7 @@ class InfoScreen extends StatelessWidget {
                     Navigator.of(context).pushNamed(FeedbackScreen.routeName),
               ),
               FutureBuilder(
+                // Future has to be used for the FutureBuilder
                 // ignore: discarded_futures
                 future: getVersionNumber(),
                 builder: (context, snapshot) => Expanded(

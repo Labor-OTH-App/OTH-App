@@ -37,8 +37,10 @@ class _JobItemDetailScreenState extends State<JobItemDetailScreen> {
     // Start loading the data and the pdf as early as possible
     final JobDetailScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
+    // Future has to be used for the FutureBuilder
     // ignore: discarded_futures
     _jobItemDetailFuture = jobMarketRepo.getJobById(arguments.jobId);
+    // Future has to be used for the FutureBuilder
     // ignore: discarded_futures
     _pdfFuture = PDFDocument.fromURL(arguments.pdfUrl);
   }

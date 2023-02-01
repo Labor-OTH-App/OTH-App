@@ -115,6 +115,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
     _loc = AppLocalizations.of(context);
 
     return FutureBuilder<Canteen>(
+      // Future has to be used for the FutureBuilder
       // ignore: discarded_futures
       future: _canteenRepository.getStoredCanteen(),
       builder: (context, snapshot) {

@@ -453,6 +453,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                                         widget.event
                                                             .categories[index]
                                                             .contains(
+                                                          // Variable name can
+                                                          // not be separated
                                                           // ignore: lines_longer_than_80_chars
                                                           _loc.calendar_event_detail_faculty,
                                                         )
@@ -639,6 +641,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
     var time = '';
     switch (_radioValue) {
       case 0:
+        // Variable name can not be separated
         time = '${duration.inMinutes} '
             // ignore: lines_longer_than_80_chars
             '${_loc.calendar_event_detail_notification_dialog_schedule_minutes}';
@@ -779,6 +782,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
                     value: 0,
                     onChanged: _handleRadioValueChange,
                     title: Text(
+                      // Variable name can not be separated
                       // ignore: lines_longer_than_80_chars
                       _loc.calendar_event_detail_notification_dialog_minutes_before,
                     ),

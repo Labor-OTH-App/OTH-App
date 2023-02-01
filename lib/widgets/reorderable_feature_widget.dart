@@ -37,6 +37,8 @@ class RearrangeableFeaturePageview extends StatefulWidget {
       _RearrangeableFeaturePageviewState();
 }
 
+// The names of the enum-values can not be changed because they are used
+// to build the feature buttons
 enum Feature {
   busplans,
   calendar,

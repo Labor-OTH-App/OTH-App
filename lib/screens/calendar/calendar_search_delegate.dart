@@ -164,6 +164,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     _loc = AppLocalizations.of(context);
 
     return FutureBuilder(
+      // Future has to be used for the FutureBuilder
       // ignore: discarded_futures
       future: CalendarStore.instance.getSearchedEvents(query),
       builder: (context, snapshot) {
