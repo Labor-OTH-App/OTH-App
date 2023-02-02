@@ -1,28 +1,34 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:http2/transport.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/models/meta/faculty.dart';
+import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-// TODO: restructure config to use faculty bloc and service
-class Config with ChangeNotifier {
+// TODO(unknown): restructure config to use faculty bloc and service
+class Config extends ChangeNotifier {
+  final backendUrl = 'https://im-vm-103-production.hs-regensburg.de/';
+
+  List<Map<String, String>> get faculties => _faculties;
   List<Map<String, String>> _faculties = [];
 
-  var _selectedFaculty = "";
-
-  final backendUrl = "https://im-vm-103-production.hs-regensburg.de/";
+  String get selectedFaculty =>
+      _selectedFaculty == '' ? null : _selectedFaculty;
+  String _selectedFaculty = '';
 
   Future<bool> checkForStoredConfig() async {
     final prefs = await SharedPreferences.getInstance();
 
-    if (prefs.containsKey("configData")) {
-      final extractedConfigData = json.decode(prefs.getString("configData"));
+    if (prefs.containsKey('configData')) {
+      final extractedConfigData =
+          Map<String, dynamic>.from(json.decode(prefs.getString('configData')));
 
-      _selectedFaculty = extractedConfigData["selectedFaculty"];
+      _selectedFaculty = extractedConfigData['selectedFaculty'];
 
       return true;
     }
@@ -33,39 +39,35 @@ class Config with ChangeNotifier {
     // Updating selected Faculty
     final prefs = await SharedPreferences.getInstance();
     final configData = json.encode({
-      "selectedFaculty": newFaculty,
+      'selectedFaculty': newFaculty,
     });
-    prefs.setString("configData", configData);
+    unawaited(prefs.setString('configData', configData));
     _selectedFaculty = newFaculty;
 
     // Updating selectedInFeed of selected Faculty
-    List<Faculty> faculties = await FacultyStore.instance.getAll();
+    final faculties = await FacultyStore.instance.getAll();
     if (faculties.isNotEmpty) {
-      for (Faculty f in faculties) {
-        if (f.identifier == newFaculty || newFaculty == "EXT") {
-          f.selectedInFeed = true;
+      for (final faculty in faculties) {
+        if (faculty.identifier == newFaculty || newFaculty == 'EXT') {
+          faculty.selectedInFeed = true;
         }
       }
       await FacultyStore.instance.update(faculties, saveFeedSelection: false);
     } else {
       await FacultyStore.instance.insert([
         Faculty(
-            identifier: newFaculty, selectedInFeed: true, name: "", feeds: [])
+          identifier: newFaculty,
+          selectedInFeed: true,
+          name: '',
+          feeds: <Feed>[],
+        )
       ]);
     }
   }
 
-  String getSelectedFaculty() {
-    return _selectedFaculty == "" ? null : _selectedFaculty;
-  }
-
-  List<Map<String, String>> get faculties {
-    return _faculties;
-  }
-
   Future<void> loadFaculties(BuildContext context) async {
-    AppLocalizations loc = AppLocalizations.of(context);
-    final defaultFaculties = [
+    final loc = AppLocalizations.of(context);
+    final defaultFaculties = <Map<String, String>>[
       {
         'id': 'ANK',
         'name': loc.faculty_applied_natural_sciences_and_cultural_studies
@@ -82,18 +84,18 @@ class Config with ChangeNotifier {
     ];
 
     try {
-      var uri = Uri.parse(backendUrl + "v1/faculty");
+      final uri = Uri.parse('${backendUrl}v1/faculty');
 
-      var transport = ClientTransportConnection.viaSocket(
+      final transport = ClientTransportConnection.viaSocket(
         await SecureSocket.connect(
           uri.host,
           uri.port,
-          supportedProtocols: ['h2'],
+          supportedProtocols: <String>['h2'],
         ),
       );
 
-      var stream = transport.makeRequest(
-        [
+      final stream = transport.makeRequest(
+        <Header>[
           Header.ascii(':method', 'GET'),
           Header.ascii(':path', uri.path),
           Header.ascii(':scheme', uri.scheme),
@@ -102,34 +104,35 @@ class Config with ChangeNotifier {
         endStream: true,
       );
 
-      await for (var message in stream.incomingMessages) {
+      await for (final message in stream.incomingMessages) {
         String statusCode;
         if (message is HeadersStreamMessage) {
-          for (var header in message.headers) {
-            var name = utf8.decode(header.name);
+          for (final header in message.headers) {
+            final name = utf8.decode(header.name);
             if (name == ':status:') {
               statusCode = utf8.decode(header.value);
             }
           }
         } else if (message is DataStreamMessage) {
           // Use [message.bytes] (but respect 'content-encoding' header)
-          String content = utf8.decode(message.bytes);
+          final content = utf8.decode(message.bytes);
 
-          if (statusCode == "200") {
+          if (statusCode == '200') {
             final responseData =
                 List<Map<dynamic, dynamic>>.from(json.decode(content));
 
-            // Manually parsing the response JSON because otherwise the data types were wrong
-            List<Map<String, String>> parsedData = [];
-            for (var element in responseData) {
+            // Manually parsing the response JSON because otherwise the data
+            // types were wrong
+            final parsedData = <Map<String, String>>[];
+            for (final element in responseData) {
               parsedData.add({
-                "id": element["identifier"] as String,
-                "name": element["name"] as String
+                'id': element['identifier'] as String,
+                'name': element['name'] as String
               });
             }
 
             _faculties = parsedData;
-            _faculties.add({"id": "EXT", "name": "Extern"});
+            _faculties.add({'id': 'EXT', 'name': 'Extern'});
           } else {
             // An error occurred, setting _faculties do hardcoded default
             _faculties = defaultFaculties;
@@ -137,7 +140,7 @@ class Config with ChangeNotifier {
         }
       }
       await transport.finish();
-    } catch (error) {
+    } on Exception {
       // An error occurred, setting _faculties do hardcoded default
       _faculties = defaultFaculties;
     } finally {

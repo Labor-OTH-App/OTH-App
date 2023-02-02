@@ -1,28 +1,27 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/helpers/data_helper.dart';
-import 'package:provider/provider.dart';
-
+import 'package:oth_app/main.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
-import 'package:oth_app/main.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
 
 class FirstConfigScreen extends StatefulWidget {
-  static const routeName = "/first-config-screen";
-
   const FirstConfigScreen({Key key}) : super(key: key);
 
+  static const routeName = '/first-config-screen';
+
   @override
-  _FirstConfigScreenState createState() => _FirstConfigScreenState();
+  State<FirstConfigScreen> createState() => _FirstConfigScreenState();
 }
 
 class _FirstConfigScreenState extends State<FirstConfigScreen> {
   AppLocalizations _loc;
-
   String _newFaculty;
 
   void _setNewFaculty(String newFaculty) {
@@ -31,36 +30,35 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
     });
   }
 
-  void _showAlertDialog(
-      BuildContext context, String title, String description) {
-    showDialog(
+  Future<void> _showAlertDialog(
+    BuildContext context,
+    String title,
+    String description,
+  ) async =>
+      showDialog(
         context: context,
-        builder: (context) {
-          return AlertDialog(
-            title: Text(title),
-            content: Text(
-              description,
-            ),
-            actions: <Widget>[
-              TextButton(
-                child: Text(_loc.first_config_dialog_okay),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              )
-            ],
-          );
-        });
-  }
+        builder: (context) => AlertDialog(
+          title: Text(title),
+          content: Text(
+            description,
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: Navigator.of(context).pop,
+              child: Text(_loc.first_config_dialog_okay),
+            )
+          ],
+        ),
+      );
 
   @override
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 1), () {
-      var title = _loc.first_config_title;
-      var description = _loc.first_config_description;
+      final title = _loc.first_config_title;
+      final description = _loc.first_config_description;
 
-      _showAlertDialog(context, title, description);
+      unawaited(_showAlertDialog(context, title, description));
     });
   }
 
@@ -74,10 +72,16 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Image.asset("assets/images/othr_logo.png",
-                height: 250, width: 250, semanticLabel: "OTH Logo"),
+            Image.asset(
+              'assets/images/othr_logo.png',
+              height: 250,
+              width: 250,
+              semanticLabel: 'OTH Logo',
+            ),
             FacultySelection(
-                newFaculty: _newFaculty, setNewFaculty: _setNewFaculty),
+              newFaculty: _newFaculty,
+              setNewFaculty: _setNewFaculty,
+            ),
             const SizedBox(height: 45),
             Consumer<Config>(
               builder: (ctx, config, _) => Row(
@@ -87,33 +91,41 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Theme.of(context).colorScheme.secondary,
-                      boxShadow: const [
+                      boxShadow: const <BoxShadow>[
                         BoxShadow(
                           color: Colors.black26,
-                          offset: Offset(0.0, 5.0),
-                          blurRadius: 5.0,
+                          offset: Offset(0, 5),
+                          blurRadius: 5,
                         ),
                       ],
                     ),
                     height: 65,
                     width: 65,
                     child: IconButton(
-                      icon: Image.asset("assets/icons/enter.png"),
+                      icon: Image.asset('assets/icons/enter.png'),
                       iconSize: 35,
                       tooltip: _loc.first_config_btn_tooltip_next,
                       onPressed: () async {
                         if (_newFaculty == null) {
-                          var title = _loc.first_config_error;
-                          var description = _loc.first_config_dropdown_hint;
-                          _showAlertDialog(context, title, description);
+                          final title = _loc.first_config_error;
+                          final description = _loc.first_config_dropdown_hint;
+                          unawaited(
+                            _showAlertDialog(context, title, description),
+                          );
                         } else {
                           await config.storeConfigData(_newFaculty);
-                          BlocProvider.of<LectureBloc>(context)
-                              .add(UpdateLecture());
-                          DataHelper.loadSelectedFacultyDetails(context);
-                          Navigator.of(context).pushNamedAndRemoveUntil(
-                              HomeScreen.routeName,
-                              (Route<dynamic> route) => false);
+
+                          if (mounted) {
+                            BlocProvider.of<LectureBloc>(context)
+                                .add(UpdateLecture());
+                            unawaited(loadSelectedFacultyDetails(context));
+                            unawaited(
+                              Navigator.of(context).pushNamedAndRemoveUntil(
+                                HomeScreen.routeName,
+                                (route) => false,
+                              ),
+                            );
+                          }
                         }
                       },
                     ),

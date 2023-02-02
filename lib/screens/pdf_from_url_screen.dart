@@ -3,13 +3,14 @@ import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class PdfFromUrlScreen extends StatelessWidget {
-  static const routeName = "/show_pdf_from_url_screen";
-
   const PdfFromUrlScreen({Key key}) : super(key: key);
+
+  static const routeName = '/show_pdf_from_url_screen';
 
   @override
   Widget build(BuildContext context) {
-    PdfScreenArguments arguments = ModalRoute.of(context).settings.arguments;
+    final PdfScreenArguments arguments =
+        ModalRoute.of(context).settings.arguments;
 
     return Scaffold(
       appBar: AppBar(

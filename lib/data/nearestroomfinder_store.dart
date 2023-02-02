@@ -4,37 +4,37 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:sembast/sembast.dart';
 
 class NearestRoomFinderStore {
-  static const NAME = 'nearest_rooms_store';
-
-  static final instance = NearestRoomFinderStore._();
+  factory NearestRoomFinderStore() => _singleton;
 
   NearestRoomFinderStore._();
 
-  final _roomFinderStore = intMapStoreFactory.store(NAME);
-
-  Future<Database> get _db async => await AppDatabase.instance.database;
-
-  factory NearestRoomFinderStore() => _singleton;
+  static final instance = NearestRoomFinderStore._();
   static final _singleton = NearestRoomFinderStore._();
 
-  Future insert(Building freeRoomsItem) async {
+  static const name = 'nearest_rooms_store';
+
+  final _roomFinderStore = intMapStoreFactory.store(name);
+
+  Future<Database> get _db async => AppDatabase.instance.database;
+
+  Future<void> insert(Building freeRoomsItem) async {
     await _roomFinderStore.add(await _db, freeRoomsItem.toMap());
   }
 
-  Future update(Building freeRoomsItem) async {
-    Database db = await _db;
+  Future<void> update(Building freeRoomsItem) async {
+    final db = await _db;
     await db.transaction((txn) async {
       await _roomFinderStore.delete(txn);
       await _roomFinderStore.add(txn, freeRoomsItem.toMap());
     });
   }
 
-  Future delete(Building freeRooms) async {
+  Future<void> delete(Building freeRooms) async {
     final finder = Finder(filter: Filter.matches('Letter', freeRooms.letter));
     await _roomFinderStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _roomFinderStore.delete(await _db);
   }
 

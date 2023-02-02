@@ -1,125 +1,160 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/timetable/add_subject_screen_arguments.dart';
-import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/timetable/subject.dart';
-import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/widgets/oth_delete_dialog.dart';
-import 'dialogs/export_subject_dialog.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class SubjectTile extends StatelessWidget {
-  final Subject subject;
+import 'package:oth_app/widgets/timetable/dialogs/export_subject_dialog.dart';
 
-  static const SUBJECT_TILE_COLOR = Color.fromRGBO(242, 242, 242, 1);
-  static const SUBJECT_TILE_HEIGHT = 80.0;
-  static const SUBJECT_TILE_BORDER_RADIUS = 8.0;
-  static const NAME_FONT_SIZE = 18.0;
-  static const PROF_FONT_SIZE = 15.0;
-  static const COLOR_CONTAINER_WIDTH = 14.0;
-  static const BUTTON_CONTAINER_WIDTH = 60.0;
-  static const BUTTON_WIDTH = BUTTON_CONTAINER_WIDTH - 12;
-
+class SubjectTile extends StatefulWidget {
   const SubjectTile({Key key, this.subject}) : super(key: key);
 
-  void _editSubject(Subject selectedSubject, BuildContext context) {
-    Navigator.of(context).pushNamed(AddSubjectScreen.routeName,
-        arguments: AddSubjectScreenArguments(subject: selectedSubject));
-  }
+  final Subject subject;
 
-  void _deleteSubject(Subject selectedSubject, BuildContext context,
-      AppLocalizations loc) async {
-    showDialog(
+  static const subjectTileColor = Color.fromRGBO(242, 242, 242, 1);
+  static const subjectTileHeight = 80.0;
+  static const subjectTileBorderRadius = 8.0;
+  static const nameFontSize = 18.0;
+  static const profFontSize = 15.0;
+  static const colorContainerWidth = 14.0;
+  static const buttonContainerWidth = 60.0;
+  static const buttonWidth = buttonContainerWidth - 12;
+
+  @override
+  State<SubjectTile> createState() => _SubjectTileState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Subject>('subject', subject));
+  }
+}
+
+class _SubjectTileState extends State<SubjectTile> {
+  Future<void> _editSubject(
+    Subject selectedSubject,
+    BuildContext context,
+  ) async =>
+      Navigator.of(context).pushNamed(
+        AddSubjectScreen.routeName,
+        arguments: AddSubjectScreenArguments(subject: selectedSubject),
+      );
+
+  Future<void> _deleteSubject(
+    Subject selectedSubject,
+    BuildContext context,
+    AppLocalizations loc,
+  ) async =>
+      showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return OthDeleteDialog(
-            title: loc.timetable_subject_tile_dialog_title,
-            contentText: '${loc.timetable_subject_tile_dialog_content_1} '
-                '${selectedSubject.name} ${loc.timetable_subject_tile_dialog_content_2}',
-            onDelete: () async {
-              for (Occurrence o in subject.occurrences) {
-                if (o.reminder) {
-                  for (TimetableOccurrence ttOcc in o.timetableOccurrences) {
-                    await flutterLocalNotificationsPlugin
-                        .cancel(ttOcc.id.hashCode);
-                  }
+        builder: (ctx) => OthDeleteDialog(
+          title: loc.timetable_subject_tile_dialog_title,
+          contentText: '${loc.timetable_subject_tile_dialog_content_1} '
+              '${selectedSubject.name} '
+              '${loc.timetable_subject_tile_dialog_content_2}',
+          onDelete: () async {
+            for (final o in widget.subject.occurrences) {
+              if (o.reminder) {
+                for (final ttOcc in o.timetableOccurrences) {
+                  await flutterLocalNotificationsPlugin
+                      .cancel(ttOcc.id.hashCode);
                 }
               }
-              await TimetableStore.instance.delete(selectedSubject);
+            }
+            await TimetableStore.instance.delete(selectedSubject);
+
+            if (mounted) {
               BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
               Navigator.of(context).pop();
-            },
-          );
-        });
-  }
+            }
+          },
+        ),
+      );
+
+  Future<void> showExportDialog(Subject subject, BuildContext context) async =>
+      showDialog(
+        context: context,
+        builder: (ctx) => ExportSubjectDialog(subject: subject),
+      );
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     return InkWell(
-      onTap: () => _editSubject(subject, context),
+      onTap: () async => _editSubject(widget.subject, context),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10.0),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Container(
-          height: SUBJECT_TILE_HEIGHT,
+          height: SubjectTile.subjectTileHeight,
           decoration: const BoxDecoration(
-              color: SUBJECT_TILE_COLOR,
-              borderRadius:
-                  BorderRadius.all(Radius.circular(SUBJECT_TILE_BORDER_RADIUS)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 2,
-                  spreadRadius: 0,
-                )
-              ]),
+            color: SubjectTile.subjectTileColor,
+            borderRadius: BorderRadius.all(
+              Radius.circular(SubjectTile.subjectTileBorderRadius),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 2,
+              )
+            ],
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+            children: <Widget>[
               Row(
-                children: [
+                children: <Widget>[
                   Container(
-                    width: COLOR_CONTAINER_WIDTH,
+                    width: SubjectTile.colorContainerWidth,
                     decoration: BoxDecoration(
                       border: Border.all(
-                          color: subject.color,
-                          width: COLOR_CONTAINER_WIDTH / 2,
-                          style: BorderStyle.solid),
+                        color: widget.subject.color,
+                        width: SubjectTile.colorContainerWidth / 2,
+                      ),
                       borderRadius: const BorderRadius.horizontal(
-                        left: Radius.circular(SUBJECT_TILE_BORDER_RADIUS),
+                        left: Radius.circular(
+                          SubjectTile.subjectTileBorderRadius,
+                        ),
                       ),
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.all(8),
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width -
-                          COLOR_CONTAINER_WIDTH -
-                          BUTTON_CONTAINER_WIDTH -
-                          BUTTON_CONTAINER_WIDTH -
+                          SubjectTile.colorContainerWidth -
+                          SubjectTile.buttonContainerWidth -
+                          SubjectTile.buttonContainerWidth -
                           48.0,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: <Widget>[
                           AutoSizeText(
-                            subject.name,
-                            style: const TextStyle(fontSize: NAME_FONT_SIZE),
+                            widget.subject.name,
+                            style: const TextStyle(
+                              fontSize: SubjectTile.nameFontSize,
+                            ),
                             maxLines: 2,
                             minFontSize: 16,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          AutoSizeText(subject.professor,
-                              style: const TextStyle(fontSize: PROF_FONT_SIZE),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis),
+                          AutoSizeText(
+                            widget.subject.professor,
+                            style: const TextStyle(
+                              fontSize: SubjectTile.profFontSize,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ],
                       ),
                     ),
@@ -127,46 +162,54 @@ class SubjectTile extends StatelessWidget {
                 ],
               ),
               InkWell(
-                onTap: () => showExportDialog(subject, context),
+                onTap: () async => showExportDialog(widget.subject, context),
                 child: SizedBox(
-                  width: BUTTON_CONTAINER_WIDTH,
+                  width: SubjectTile.buttonContainerWidth,
                   child: Center(
                     child: Container(
-                        height: BUTTON_WIDTH,
-                        width: BUTTON_WIDTH,
-                        decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                                Radius.circular(BUTTON_WIDTH / 2)),
-                            color: Colors.white),
-                        child: Center(
-                            child: Icon(
+                      height: SubjectTile.buttonWidth,
+                      width: SubjectTile.buttonWidth,
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(SubjectTile.buttonWidth / 2),
+                        ),
+                        color: Colors.white,
+                      ),
+                      child: Center(
+                        child: Icon(
                           Icons.download_rounded,
                           color: Theme.of(context).primaryColor,
                           semanticLabel:
                               loc.timetable_subject_tile_export_subject,
-                        ))),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
               InkWell(
-                onTap: () => _deleteSubject(subject, context, loc),
+                onTap: () async => _deleteSubject(widget.subject, context, loc),
                 child: SizedBox(
-                  width: BUTTON_CONTAINER_WIDTH,
+                  width: SubjectTile.buttonContainerWidth,
                   child: Center(
                     child: Container(
-                        height: BUTTON_WIDTH,
-                        width: BUTTON_WIDTH,
-                        decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                                Radius.circular(BUTTON_WIDTH / 2)),
-                            color: Colors.white),
-                        child: Center(
-                            child: Icon(
+                      height: SubjectTile.buttonWidth,
+                      width: SubjectTile.buttonWidth,
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(SubjectTile.buttonWidth / 2),
+                        ),
+                        color: Colors.white,
+                      ),
+                      child: Center(
+                        child: Icon(
                           Icons.delete,
                           color: Theme.of(context).primaryColor,
                           semanticLabel:
                               loc.timetable_subject_tile_delete_subject,
-                        ))),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               )
@@ -175,13 +218,5 @@ class SubjectTile extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  void showExportDialog(Subject subject, BuildContext context) async {
-    await showDialog(
-        context: context,
-        builder: (BuildContext ctx) {
-          return ExportSubjectDialog(subject: subject);
-        });
   }
 }

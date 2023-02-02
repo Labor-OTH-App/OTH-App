@@ -1,59 +1,38 @@
 import 'package:oth_app/models/timetable/timetable_occurrence.dart';
 
 class Occurrence {
-  String id;
-  bool exercise;
-  String room;
-  DateTime startTime;
-  DateTime endTime;
-  Repetition repetition;
-  List<TimetableOccurrence> timetableOccurrences;
-  bool isDeleted;
-  bool reminder;
-
-  Occurrence(
-      {this.id,
-      this.exercise,
-      this.room,
-      this.startTime,
-      this.endTime,
-      this.repetition,
-      this.timetableOccurrences,
-      this.isDeleted,
-      this.reminder});
+  Occurrence({
+    this.id,
+    this.exercise,
+    this.room,
+    this.startTime,
+    this.endTime,
+    this.repetition,
+    this.timetableOccurrences,
+    this.isDeleted,
+    this.reminder,
+  });
 
   Occurrence.fromJson(Map<String, dynamic> data) {
-    id = data["id"];
-    exercise = data["exercise"];
-    room = data["room"];
-    startTime = DateTime.parse(data["startTime"]);
-    endTime = DateTime.parse(data["endTime"]);
-    repetition = enumDecode(RepetitionEnumMap, data["repetition"]);
-    timetableOccurrences = data["timetableOccurrences"]
+    id = data['id'];
+    exercise = data['exercise'];
+    room = data['room'];
+    startTime = DateTime.parse(data['startTime']);
+    endTime = DateTime.parse(data['endTime']);
+    repetition = _enumDecode(repetitionEnumMap, data['repetition']);
+    timetableOccurrences = List<dynamic>.of(data['timetableOccurrences'])
         .map<TimetableOccurrence>(
-            (event) => TimetableOccurrence.fromJson(event))
+          (event) => TimetableOccurrence.fromJson(event),
+        )
         .toList();
-    isDeleted = data["isDeleted"];
-    reminder = data["reminder"];
+    isDeleted = data['isDeleted'];
+    reminder = data['reminder'];
   }
 
-  Map<String, dynamic> toMap() => {
-        "id": id,
-        "exercise": exercise,
-        "room": room,
-        "startTime": startTime.toIso8601String(),
-        "endTime": endTime.toIso8601String(),
-        "repetition": RepetitionEnumMap[repetition],
-        "timetableOccurrences":
-            timetableOccurrences.map((e) => e.toMap()).toList(),
-        "isDeleted": isDeleted,
-        "reminder": reminder,
-      };
-
-  static T enumDecode<T>(
-    Map<T, dynamic> enumValues,
-    dynamic source, {
-    T unknownValue,
+  static Repetition _enumDecode<Repetition>(
+    Map<Repetition, int> enumValues,
+    int source, {
+    Repetition unknownValue,
   }) {
     if (source == null) {
       throw ArgumentError('A value must be provided. Supported values: '
@@ -69,11 +48,34 @@ class Occurrence {
     }
     return value ?? unknownValue;
   }
+
+  String id;
+  bool exercise;
+  String room;
+  DateTime startTime;
+  DateTime endTime;
+  Repetition repetition;
+  List<TimetableOccurrence> timetableOccurrences;
+  bool isDeleted;
+  bool reminder;
+
+  Map<String, dynamic> toMap() => {
+        'id': id,
+        'exercise': exercise,
+        'room': room,
+        'startTime': startTime.toIso8601String(),
+        'endTime': endTime.toIso8601String(),
+        'repetition': repetitionEnumMap[repetition],
+        'timetableOccurrences':
+            timetableOccurrences.map((e) => e.toMap()).toList(),
+        'isDeleted': isDeleted,
+        'reminder': reminder,
+      };
 }
 
 enum Repetition { once, weekly, twoWeekly, fourWeekly }
 
-const RepetitionEnumMap = {
+const repetitionEnumMap = {
   Repetition.once: 0,
   Repetition.weekly: 1,
   Repetition.twoWeekly: 2,

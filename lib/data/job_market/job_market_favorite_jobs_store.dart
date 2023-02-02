@@ -4,58 +4,60 @@ import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:sembast/sembast.dart';
 
 class JobMarketFavoriteJobsStore {
-  static const NAME = "job_market_favorite_job_store";
-
-  static final instance = JobMarketFavoriteJobsStore._();
+  factory JobMarketFavoriteJobsStore() => _singleton;
 
   JobMarketFavoriteJobsStore._();
 
-  final _favoriteJobStore = intMapStoreFactory.store(NAME);
-
-  Future<Database> get _db async => await AppDatabase.instance.database;
-
-  factory JobMarketFavoriteJobsStore() => _singleton;
+  static final instance = JobMarketFavoriteJobsStore._();
   static final _singleton = JobMarketFavoriteJobsStore._();
 
-  Future insert(List<JobItem> favoriteJobItems) async {
-    for (JobItem jobItem in favoriteJobItems) {
+  static const name = 'job_market_favorite_job_store';
+
+  final _favoriteJobStore = intMapStoreFactory.store(name);
+
+  Future<Database> get _db async => AppDatabase.instance.database;
+
+  Future<void> insert(List<JobItem> favoriteJobItems) async {
+    for (final jobItem in favoriteJobItems) {
       await _favoriteJobStore.add(await _db, jobItem.toMap());
     }
   }
 
-  Future update(List<JobItem> favoriteJobItems) async {
-    Database db = await _db;
+  Future<void> update(List<JobItem> favoriteJobItems) async {
+    final db = await _db;
     await db.transaction((txn) async {
       await _favoriteJobStore.delete(txn);
 
-      for (JobItem jobItem in favoriteJobItems) {
+      for (final jobItem in favoriteJobItems) {
         await _favoriteJobStore.add(txn, jobItem.toMap());
       }
     });
   }
 
-  Future delete(JobItem favoriteJobItem) async {
+  Future<void> delete(JobItem favoriteJobItem) async {
     final finder = Finder(filter: Filter.matches('url', favoriteJobItem.url));
     await _favoriteJobStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _favoriteJobStore.delete(await _db);
   }
 
   Future<List<JobItem>> getAll() async {
     final recordSnapshots = await _favoriteJobStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final jobItem = JobItem.fromJson(snapshot.value);
-      return jobItem;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => JobItem.fromJson(snapshot.value))
+        .toList();
   }
 
-  Future updateFavoriteJob(JobItem favoriteJobItem) async {
+  Future<void> updateFavoriteJob(JobItem favoriteJobItem) async {
     final finder =
         Finder(filter: Filter.matches('id', favoriteJobItem.id.toString()));
-    await _favoriteJobStore.update(await _db, favoriteJobItem.toMap(),
-        finder: finder);
+    await _favoriteJobStore.update(
+      await _db,
+      favoriteJobItem.toMap(),
+      finder: finder,
+    );
   }
 }

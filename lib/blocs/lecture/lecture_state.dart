@@ -11,9 +11,9 @@ class LectureUninitialized extends LectureState {
 }
 
 class LectureLoaded extends LectureState {
-  final List<Lecture> lectures;
-
   const LectureLoaded(this.lectures);
+
+  final List<Lecture> lectures;
 
   @override
   String toString() => 'LectureLoaded { Lectures: ${lectures.toString()}} ';

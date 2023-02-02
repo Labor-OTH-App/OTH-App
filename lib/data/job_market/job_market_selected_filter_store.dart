@@ -4,25 +4,25 @@ import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:sembast/sembast.dart';
 
 class JobMarketSelectedFilterStore {
-  static const NAME = "job_market_job_filter_store";
-
-  static final instance = JobMarketSelectedFilterStore._();
+  factory JobMarketSelectedFilterStore() => _singleton;
 
   JobMarketSelectedFilterStore._();
 
-  final _jobFilterStore = intMapStoreFactory.store(NAME);
-
-  Future<Database> get _db async => await AppDatabase.instance.database;
-
-  factory JobMarketSelectedFilterStore() => _singleton;
+  static final instance = JobMarketSelectedFilterStore._();
   static final _singleton = JobMarketSelectedFilterStore._();
 
-  Future insert(JobFilter jobFilter) async {
+  static const name = 'job_market_job_filter_store';
+
+  final _jobFilterStore = intMapStoreFactory.store(name);
+
+  Future<Database> get _db async => AppDatabase.instance.database;
+
+  Future<void> insert(JobFilter jobFilter) async {
     await _jobFilterStore.add(await _db, jobFilter.toMap());
   }
 
-  Future update(JobFilter jobFilter) async {
-    Database db = await _db;
+  Future<void> update(JobFilter jobFilter) async {
+    final db = await _db;
     await db.transaction((txn) async {
       await _jobFilterStore.delete(txn);
 
@@ -30,20 +30,19 @@ class JobMarketSelectedFilterStore {
     });
   }
 
-  Future delete(JobFilter jobFilter) async {
+  Future<void> delete(JobFilter jobFilter) async {
     await _jobFilterStore.delete(await _db);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _jobFilterStore.delete(await _db);
   }
 
   Future<List<JobFilter>> getAll() async {
     final recordSnapshots = await _jobFilterStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final jobFilter = JobFilter.fromMap(snapshot.value);
-      return jobFilter;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => JobFilter.fromMap(snapshot.value))
+        .toList();
   }
 }

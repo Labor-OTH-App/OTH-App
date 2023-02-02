@@ -1,35 +1,33 @@
 import 'package:logger/logger.dart';
 
 class AppLogger {
+  AppLogger._();
+
   static final _logger = Logger(
     printer: PrettyPrinter(
-        methodCount: 2,
-        errorMethodCount: 8,
-        lineLength: 90,
-        colors: false,
-        printEmojis: true,
-        printTime: true),
+      lineLength: 90,
+      colors: false,
+      printTime: true,
+    ),
   );
 
-  static v(dynamic message, [dynamic error, StackTrace stackTrace]) {
+  static void v(String message, [Exception error, StackTrace stackTrace]) {
     _logger.v(message, error, stackTrace);
   }
 
-  static d(dynamic message, [dynamic error, StackTrace stackTrace]) {
+  static void d(String message, [Exception error, StackTrace stackTrace]) {
     _logger.d(message, error, stackTrace);
   }
 
-  static i(dynamic message, [dynamic error, StackTrace stackTrace]) {
+  static void i(String message, [Exception error, StackTrace stackTrace]) {
     _logger.i(message, error, stackTrace);
   }
 
-  static w(dynamic message, [dynamic error, StackTrace stackTrace]) {
+  static void w(String message, [Exception error, StackTrace stackTrace]) {
     _logger.w(message, error, stackTrace);
   }
 
-  static e(dynamic message, [dynamic error, StackTrace stackTrace]) {
+  static void e(String message, [Exception error, StackTrace stackTrace]) {
     _logger.e(message, error, stackTrace);
   }
-
-  AppLogger._();
 }

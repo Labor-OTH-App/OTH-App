@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 
 abstract class FeatureButtonOrderState extends Equatable {
@@ -13,9 +12,9 @@ class FeatureButtonOrderUninitialized extends FeatureButtonOrderState {}
 class FeatureButtonOrderLoading extends FeatureButtonOrderState {}
 
 class FeatureButtonOrderLoaded extends FeatureButtonOrderState {
-  final List<String> featureStrings;
-
   const FeatureButtonOrderLoaded(this.featureStrings);
+
+  final List<String> featureStrings;
 
   @override
   List<Object> get props => [featureStrings];

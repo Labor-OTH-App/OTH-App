@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -9,9 +10,12 @@ class MultiSelectDialogItem<V> {
 }
 
 class MultiSelectDialog<V> extends StatefulWidget {
-  const MultiSelectDialog(
-      {Key key, this.items, this.initialSelectedValues, this.title})
-      : super(key: key);
+  const MultiSelectDialog({
+    Key key,
+    this.items,
+    this.initialSelectedValues,
+    this.title,
+  }) : super(key: key);
 
   final List<MultiSelectDialogItem<V>> items;
   final Set<V> initialSelectedValues;
@@ -19,11 +23,23 @@ class MultiSelectDialog<V> extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() => _MultiSelectDialogState<V>();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(IterableProperty<MultiSelectDialogItem<V>>('items', items))
+      ..add(
+        IterableProperty<V>('initialSelectedValues', initialSelectedValues),
+      )
+      ..add(StringProperty('title', title));
+  }
 }
 
 class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
+  final _selectedValues = <V>{};
+
   AppLocalizations _loc;
-  final _selectedValues = Set<V>();
 
   @override
   void initState() {
@@ -51,34 +67,6 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
     Navigator.pop(context, _selectedValues);
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return AlertDialog(
-      title: Text(widget.title),
-      contentPadding: const EdgeInsets.only(top: 12.0),
-      content: SingleChildScrollView(
-        child: ListTileTheme(
-          contentPadding: const EdgeInsets.fromLTRB(14.0, 0.0, 24.0, 0.0),
-          child: ListBody(
-            children: widget.items.map(_buildItem).toList(),
-          ),
-        ),
-      ),
-      actions: <Widget>[
-        TextButton(
-          child: Text(_loc.dialog_multiselect_cancel),
-          onPressed: _onCancelTap,
-        ),
-        TextButton(
-          child: Text(_loc.dialog_multiselect_okay),
-          onPressed: _onSubmitTap,
-        )
-      ],
-    );
-  }
-
   Widget _buildItem(MultiSelectDialogItem<V> item) {
     final checked = _selectedValues.contains(item.value);
     return CheckboxListTile(
@@ -87,6 +75,34 @@ class _MultiSelectDialogState<V> extends State<MultiSelectDialog<V>> {
       title: Text(item.label),
       controlAffinity: ListTileControlAffinity.leading,
       onChanged: (checked) => _onItemCheckedChange(item.value, checked),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return AlertDialog(
+      title: Text(widget.title),
+      contentPadding: const EdgeInsets.only(top: 12),
+      content: SingleChildScrollView(
+        child: ListTileTheme(
+          contentPadding: const EdgeInsets.fromLTRB(14, 0, 24, 0),
+          child: ListBody(
+            children: widget.items.map(_buildItem).toList(),
+          ),
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: _onCancelTap,
+          child: Text(_loc.dialog_multiselect_cancel),
+        ),
+        TextButton(
+          onPressed: _onSubmitTap,
+          child: Text(_loc.dialog_multiselect_okay),
+        )
+      ],
     );
   }
 }

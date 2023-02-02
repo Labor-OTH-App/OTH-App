@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -7,29 +8,30 @@ import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 import 'package:oth_app/providers/push_notification_route_arguments_provider.dart';
 
 class PushNotificationService {
+  factory PushNotificationService() =>
+      _instance ??= PushNotificationService._();
+
+  PushNotificationService._();
+
   static PushNotificationService _instance;
 
   final PushNotificationRouteArgumentsProvider _argumentsProvider =
       PushNotificationRouteArgumentsProvider();
 
-  factory PushNotificationService() {
-    _instance ??= PushNotificationService._();
-    return _instance;
-  }
-
-  PushNotificationService._();
-
   /// Initializes push notifications. This method needs to be called before
   /// any other method in this service can be used.
   Future<void> initialize(BuildContext context) async {
-    var fcm = FirebaseMessaging.instance;
+    final fcm = FirebaseMessaging.instance;
     if (Platform.isIOS) {
-      var settings = await fcm.requestPermission();
-      AppLogger.d("permissions requested: ${settings.authorizationStatus}");
-      _checkInitialMessage(context);
+      await fcm.requestPermission().then(
+        (settings) {
+          AppLogger.d('permissions requested: ${settings.authorizationStatus}');
+          _checkInitialMessage(context);
+        },
+      );
     }
-    var token = await fcm.getToken();
-    AppLogger.d("My FCM Token:\n$token");
+    final token = await fcm.getToken();
+    AppLogger.d('My FCM Token:\n$token');
 
     FirebaseMessaging.onMessageOpenedApp
         .listen((message) => _handleMessage(context, message));
@@ -37,37 +39,34 @@ class PushNotificationService {
 
   /// Subscribes to or unsubscribes from this `topic` according to
   /// its `subscribed` value.
-  Future<void> updateTopicSubscription(PushNotificationTopic topic) {
-    return topic.subscribed
-        ? subscribeToTopic(topic.key)
-        : unsubscribeFromTopic(topic.key);
-  }
+  Future<void> updateTopicSubscription(PushNotificationTopic topic) =>
+      topic.subscribed
+          ? subscribeToTopic(topic.key)
+          : unsubscribeFromTopic(topic.key);
 
   /// Subscribes to the topic with the given name.
-  Future<void> subscribeToTopic(String topic) {
-    return FirebaseMessaging.instance.subscribeToTopic(topic);
-  }
+  Future<void> subscribeToTopic(String topic) =>
+      FirebaseMessaging.instance.subscribeToTopic(topic);
 
   /// Unsubscribes from the topic with the given name.
-  Future<void> unsubscribeFromTopic(String topic) {
-    return FirebaseMessaging.instance.unsubscribeFromTopic(topic);
-  }
+  Future<void> unsubscribeFromTopic(String topic) =>
+      FirebaseMessaging.instance.unsubscribeFromTopic(topic);
 
-  Future<void> _checkInitialMessage(BuildContext context) async {
-    var msg = await FirebaseMessaging.instance.getInitialMessage();
-    if (msg != null) {
-      _handleMessage(context, msg);
-    }
-  }
+  Future<void> _checkInitialMessage(BuildContext context) async =>
+      FirebaseMessaging.instance
+          .getInitialMessage()
+          .then((msg) => _handleMessage(context, msg));
 
   void _handleMessage(BuildContext context, RemoteMessage message) {
-    String completeRoute = message.data["route"];
+    final String completeRoute = message.data['route'];
     if (completeRoute != null) {
-      var routes = completeRoute.split("/");
-      for (String route in routes) {
-        var arguments =
-            _argumentsProvider.getRouteArguments("/$route", message.data);
-        Navigator.pushNamed(context, "/$route", arguments: arguments);
+      final routes = completeRoute.split('/');
+      for (final route in routes) {
+        final arguments =
+            _argumentsProvider.getRouteArguments('/$route', message.data);
+        unawaited(
+          Navigator.pushNamed(context, '/$route', arguments: arguments),
+        );
       }
     }
   }

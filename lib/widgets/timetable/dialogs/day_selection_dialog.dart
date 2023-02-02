@@ -1,14 +1,21 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 
 class DaySelectionDialog extends StatefulWidget {
-  final int selectedWeekday;
-
   const DaySelectionDialog({Key key, this.selectedWeekday}) : super(key: key);
 
+  final int selectedWeekday;
+
   @override
-  _DaySelectionDialogState createState() => _DaySelectionDialogState();
+  State<DaySelectionDialog> createState() => _DaySelectionDialogState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(IntProperty('selectedWeekday', selectedWeekday));
+  }
 }
 
 class _DaySelectionDialogState extends State<DaySelectionDialog> {
@@ -33,40 +40,34 @@ class _DaySelectionDialogState extends State<DaySelectionDialog> {
           shrinkWrap: true,
           primary: true,
           itemCount: 7,
-          itemBuilder: (context, index) {
-            return RadioListTile(
-              activeColor: Theme.of(context).primaryColor,
-              groupValue: _selectedDay,
-              value: index,
-              title: Text(
-                DateHelper.getLocalizedWeekdayByIndex(context, index),
-              ),
-              onChanged: (newVal) {
-                _selectedDay = newVal;
-                setState(() {});
-              },
-            );
-          },
+          itemBuilder: (context, index) => RadioListTile(
+            activeColor: Theme.of(context).primaryColor,
+            groupValue: _selectedDay,
+            value: index,
+            title: Text(
+              getLocalizedWeekdayByIndex(context, index),
+            ),
+            onChanged: (newVal) {
+              _selectedDay = newVal;
+              setState(() {});
+            },
+          ),
         ),
       ),
       actions: <Widget>[
         TextButton(
+          onPressed: Navigator.of(context).pop,
           child: Text(
             _loc.timetable_dialogs_day_selection_cancel,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
         ),
         TextButton(
           child: Text(
             _loc.timetable_dialogs_day_selection_okay,
             style: TextStyle(color: Theme.of(context).primaryColor),
           ),
-          onPressed: () {
-            Navigator.of(context).pop(_selectedDay);
-          },
+          onPressed: () => Navigator.of(context).pop(_selectedDay),
         )
       ],
     );

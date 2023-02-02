@@ -13,9 +13,9 @@ class CanteenPlanUninitialized extends CanteenPlanState {}
 class CanteenPlanLoading extends CanteenPlanState {}
 
 class CanteenPlanLoaded extends CanteenPlanState {
-  final List<Food> food;
-
   const CanteenPlanLoaded(this.food);
+
+  final List<Food> food;
 
   @override
   List<Object> get props => [food];

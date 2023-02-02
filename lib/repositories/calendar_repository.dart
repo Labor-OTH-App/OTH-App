@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -6,10 +8,6 @@ import 'package:oth_app/services/calendar_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CalendarRepository {
-  CalendarStore _calendarStore;
-  CalendarService _calendarService;
-  CalendarCategoriesStore _calendarCategoriesStore;
-
   CalendarRepository._() {
     _calendarStore = CalendarStore.instance;
     _calendarService = CalendarService();
@@ -18,13 +16,18 @@ class CalendarRepository {
 
   static final CalendarRepository instance = CalendarRepository._();
 
+  CalendarStore _calendarStore;
+  CalendarService _calendarService;
+  CalendarCategoriesStore _calendarCategoriesStore;
+
   Future<List<Event>> getEvents() async {
     final prefs = await SharedPreferences.getInstance();
 
-    List<Event> events = [];
+    var events = <Event>[];
     if (prefs.containsKey('deltaToken')) {
       events = await _calendarService.getEvents(
-          deltaToken: prefs.getString('deltaToken'));
+        deltaToken: prefs.getString('deltaToken'),
+      );
     } else {
       events = await _calendarService.getEvents();
     }
@@ -33,16 +36,15 @@ class CalendarRepository {
       await _calendarStore.insert(events);
     }
 
-    events = await _calendarStore.getAll();
-
-    return events;
+    return events = await _calendarStore.getAll();
   }
 
   Future<List<EventCategory>> getAllCategories() async {
-    List<EventCategory> eventCategories =
-        await _calendarService.getAllCategories();
+    final eventCategories = await _calendarService.getAllCategories();
 
-    _calendarCategoriesStore.update(eventCategories, saveSelection: true);
+    unawaited(
+      _calendarCategoriesStore.update(eventCategories, saveSelection: true),
+    );
 
     return eventCategories;
   }

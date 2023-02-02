@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
 
 class ColorsHelper {
-  static const PRIMARY_COLOR_NUM = 0xFF000000;
-  static const PRIMARY_COLOR = Color(PRIMARY_COLOR_NUM);
+  static const primaryColorNum = 0xFF000000;
+  static const primaryColor = Color(primaryColorNum);
 
-  static const SECONDARY_COLOR_NUM = 0xffF2F2F2;
-  static const SECONDARY_COLOR = Color(SECONDARY_COLOR_NUM);
+  static const secondaryColorNum = 0xffF2F2F2;
+  static const secondaryColor = Color(secondaryColorNum);
 
-  static const CANVAS_COLOR_NUM = 0xffE0E0E0;
-  static const CANVAS_COLOR = Color(CANVAS_COLOR_NUM);
+  static const canvasColorNum = 0xffE0E0E0;
+  static const canvasColor = Color(canvasColorNum);
 
-  static const FOCUS_COLOR_NUM = 0xffA1CD08;
-  static const FOCUS_COLOR = Color(FOCUS_COLOR_NUM);
+  static const focusColorNum = 0xffA1CD08;
+  static const focusColor = Color(focusColorNum);
 
-  static const MaterialColor PRIMARY_SWATCH = MaterialColor(
-    PRIMARY_COLOR_NUM,
+  static const MaterialColor primarySwatch = MaterialColor(
+    primaryColorNum,
     <int, Color>{
-      50: PRIMARY_COLOR,
-      100: PRIMARY_COLOR,
-      200: PRIMARY_COLOR,
-      300: PRIMARY_COLOR,
-      400: PRIMARY_COLOR,
-      500: PRIMARY_COLOR,
-      600: PRIMARY_COLOR,
-      700: PRIMARY_COLOR,
-      800: PRIMARY_COLOR,
-      900: PRIMARY_COLOR,
+      50: primaryColor,
+      100: primaryColor,
+      200: primaryColor,
+      300: primaryColor,
+      400: primaryColor,
+      500: primaryColor,
+      600: primaryColor,
+      700: primaryColor,
+      800: primaryColor,
+      900: primaryColor,
     },
   );
 }

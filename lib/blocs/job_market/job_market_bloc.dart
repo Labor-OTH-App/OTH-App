@@ -1,23 +1,15 @@
 import 'dart:async';
 
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/data/job_market/job_market_favorite_jobs_store.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
 
-import 'job_market_event.dart';
-import 'job_market_state.dart';
-
 class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
-  JobMarketRepository _jobMarketRepository;
-  JobMarketFavoriteJobsStore _jobMarketFavoriteJobsStore;
-
-  // In memory version of the data
-  List<JobItem> _loadedJobItems;
-  List<JobItem> _favouriteJobItems;
-
   JobMarketBloc() {
     _jobMarketRepository = JobMarketRepository.instance;
     _jobMarketFavoriteJobsStore = JobMarketFavoriteJobsStore.instance;
@@ -25,6 +17,13 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     _loadedJobItems = [];
     _favouriteJobItems = [];
   }
+
+  JobMarketRepository _jobMarketRepository;
+  JobMarketFavoriteJobsStore _jobMarketFavoriteJobsStore;
+
+  // In memory version of the data
+  List<JobItem> _loadedJobItems;
+  List<JobItem> _favouriteJobItems;
 
   @override
   JobMarketState get initialState => JobMarketUninitialized();
@@ -36,17 +35,18 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       if (event is InitJobMarket) {
         // Loading the data stored on the device
         _favouriteJobItems = await _loadFavoriteJobItems();
-        //this._selectedJobFilter = await _loadSelectedFilter();
 
         // Loading the data from the backend
-        var backendJobItems = await _jobMarketRepository.getJobs();
+        final backendJobItems = await _jobMarketRepository.getJobs();
 
-        // Set the favourite state for all jobs being loaded from the backend and also being part of the favourites list
+        // Set the favourite state for all jobs being loaded from the backend
+        // and also being part of the favourites list
         _loadedJobItems =
             _markFavoriteJobs(backendJobItems, _favouriteJobItems);
       } else if (event is UpdateJobMarket) {
-        // Loading the data from the backend using the search parameters set in the event
-        List<JobItem> jobItems = await _jobMarketRepository.getJobs(
+        // Loading the data from the backend using the search parameters set
+        // in the event
+        final jobItems = await _jobMarketRepository.getJobs(
           faculty: event.faculty,
           type: event.type,
           industry: event.industries,
@@ -64,22 +64,22 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       } else if (event is DeleteFavourites) {
         _deleteFavouritesList();
       }
-      DateTime lastDate = await JobMarketScreen.getLastVisitedDate();
-      int newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
+      final lastDate = await JobMarketScreen.getLastVisitedDate();
+      final newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
       yield JobMarketLoaded(_loadedJobItems, _favouriteJobItems, newItemCount);
-    } catch (error, stacktrace) {
-      AppLogger.e("Error while loading job market data.", error, stacktrace);
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading job market data.', error, stacktrace);
       yield JobMarketFailed();
     }
   }
 
   Future<List<JobItem>> _loadFavoriteJobItems() async =>
-      await _jobMarketFavoriteJobsStore.getAll();
+      _jobMarketFavoriteJobsStore.getAll();
 
   void _updateFavouritesList(JobItem jobItem) {
-    var favouritesIndex =
+    final favouritesIndex =
         _favouriteJobItems.indexWhere((cJobItem) => cJobItem.id == jobItem.id);
-    var normalIndex =
+    final normalIndex =
         _loadedJobItems.indexWhere((cJobItem) => cJobItem.id == jobItem.id);
 
     if (normalIndex != -1) {
@@ -93,13 +93,14 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       _favouriteJobItems.add(jobItem);
     }
 
-    _jobMarketFavoriteJobsStore.update(_favouriteJobItems);
+    unawaited(_jobMarketFavoriteJobsStore.update(_favouriteJobItems));
   }
 
   void _deleteFavouritesList() {
-    // Set isFavourite = false for each favourite that is still part of the loadedJobItems
-    for (var favourite in _favouriteJobItems) {
-      var jobItemIndex =
+    // Set isFavourite = false for each favourite that is still part
+    // of the loadedJobItems
+    for (final favourite in _favouriteJobItems) {
+      final jobItemIndex =
           _loadedJobItems.indexWhere((jobItem) => jobItem.id == favourite.id);
 
       if (jobItemIndex != -1) {
@@ -108,13 +109,15 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     }
 
     _favouriteJobItems = [];
-    _jobMarketFavoriteJobsStore.deleteAll();
+    unawaited(_jobMarketFavoriteJobsStore.deleteAll());
   }
 
   List<JobItem> _markFavoriteJobs(
-      List<JobItem> jobs, List<JobItem> favoriteJobs) {
-    for (int i = 0; i < jobs.length; i++) {
-      for (int k = 0; k < favoriteJobs.length; k++) {
+    List<JobItem> jobs,
+    List<JobItem> favoriteJobs,
+  ) {
+    for (var i = 0; i < jobs.length; i++) {
+      for (var k = 0; k < favoriteJobs.length; k++) {
         if (jobs[i].id == favoriteJobs[k].id) {
           jobs[i].isFavorite = favoriteJobs[k].isFavorite;
           continue;
@@ -127,7 +130,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   int _calcNewItemCount(List<JobItem> jobItems, DateTime lastDate) {
     // set new item count
     var newItemCount = 0;
-    for (var item in jobItems) {
+    for (final item in jobItems) {
       if (item.refreshDate.isAfter(lastDate)) {
         newItemCount++;
       }

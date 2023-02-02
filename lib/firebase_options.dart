@@ -42,11 +42,15 @@ class DefaultFirebaseOptions {
           'DefaultFirebaseOptions have not been configured for linux - '
           'you can reconfigure this by running the FlutterFire CLI again.',
         );
-      default:
+      case TargetPlatform.fuchsia:
         throw UnsupportedError(
-          'DefaultFirebaseOptions are not supported for this platform.',
+          'DefaultFirebaseOptions have not been configured for fuchsia - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
         );
     }
+    throw UnsupportedError(
+      'DefaultFirebaseOptions are not supported for this platform.',
+    );
   }
 
   static const FirebaseOptions android = FirebaseOptions(
@@ -63,7 +67,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '86406972121',
     projectId: 'oth-app',
     storageBucket: 'oth-app.appspot.com',
-    iosClientId: '86406972121-d8u8abm1ncv0d3qj5i04fl79lbkof70k.apps.googleusercontent.com',
+    iosClientId:
+        '86406972121-d8u8abm1ncv0d3qj5i04fl79lbkof70k.apps.googleusercontent.com',
     iosBundleId: 'de.oth-regensburg.oth-app',
   );
 }

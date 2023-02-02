@@ -2,13 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HelpScreen extends StatelessWidget {
-  static const routeName = "/help-screen";
-
   const HelpScreen({Key key}) : super(key: key);
+
+  static const routeName = '/help-screen';
+
+  Widget _buildHelpEntry(String title, String description) => Column(
+        children: <Widget>[
+          Text(
+            '$title\n',
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          Text(
+            '$description\n',
+            style: const TextStyle(fontSize: 16),
+          )
+        ],
+      );
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -16,9 +32,8 @@ class HelpScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(15.0),
+          padding: const EdgeInsets.all(15),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
               Text(
                 '${loc.help_header}\n',
@@ -69,24 +84,6 @@ class HelpScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildHelpEntry(String title, String description) {
-    return Column(
-      children: [
-        Text(
-          '$title\n',
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        Text(
-          '$description\n',
-          style: const TextStyle(fontSize: 16),
-        )
-      ],
     );
   }
 }
