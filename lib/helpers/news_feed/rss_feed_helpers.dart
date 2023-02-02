@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart';
@@ -46,21 +45,16 @@ class RssFeedHelpers {
     final httpClient = HttpClient();
     final result = <FeedItem>[];
 
-    try {
-      final request = await httpClient.getUrl(Uri.parse(rssFeedUrl));
-      final response = await request.close();
-      if (response.statusCode == HttpStatus.ok) {
-        final rawOut = await response.transform(utf8.decoder).join();
-        final Iterable xmlOut =
-            XmlDocument.parse(rawOut).findAllElements('item');
-        xmlOut.map((node) => parseFeedItem(node, color)).forEach(result.add);
-      } else {
-        throw Exception(
-          'Error getting URL:\nHttp status ${response.statusCode}',
-        );
-      }
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while getting feed-url.', error, stacktrace);
+    final request = await httpClient.getUrl(Uri.parse(rssFeedUrl));
+    final response = await request.close();
+    if (response.statusCode == HttpStatus.ok) {
+      final rawOut = await response.transform(utf8.decoder).join();
+      final Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
+      xmlOut.map((node) => parseFeedItem(node, color)).forEach(result.add);
+    } else {
+      throw Exception(
+        'Error getting URL:\nHttp status ${response.statusCode}',
+      );
     }
 
     return result;
