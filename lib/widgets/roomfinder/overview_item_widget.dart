@@ -8,7 +8,6 @@ import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/plan.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
@@ -58,6 +57,7 @@ class OverviewItemWidget extends StatelessWidget {
 
   Widget _buildPlanDialog(BuildContext context, AppLocalizations loc) {
     final size = MediaQuery.of(context).size;
+    final List<Plan> plans = building.plans.where((e) => e.url.isNotEmpty);
 
     return AlertDialog(
       title: Text(
@@ -72,9 +72,9 @@ class OverviewItemWidget extends StatelessWidget {
             height: size.height * 0.21,
             width: size.width * 0.75,
             child: ListView.builder(
-              itemCount: building.plans.length,
+              itemCount: plans.length,
               itemBuilder: (context, index) {
-                final plan = building.plans[index];
+                final plan = plans[index];
 
                 final description = getFloorDescription(plan.floor);
 
@@ -223,63 +223,6 @@ class OverviewItemWidget extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildPlanDialog(BuildContext context, AppLocalizations loc) {
-    var size = MediaQuery.of(context).size;
-    List<Plan> plans = building.plans.where((e) => e.url.isNotEmpty);
-
-    return AlertDialog(
-      title: Text(
-        loc.overview_item_house_plan,
-        style: const TextStyle(fontSize: 20),
-      ),
-      content: SizedBox(
-        height: size.height * 0.21,
-        width: size.width * 0.75,
-        child: SingleChildScrollView(
-          child: SizedBox(
-            height: size.height * 0.21,
-            width: size.width * 0.75,
-            child: ListView.builder(
-              itemCount: plans.length,
-              itemBuilder: (context, index) {
-                var plan = plans[index];
-
-                var description = getFloorDescription(plan.floor);
-
-                // Build UI widget
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Text(
-                      description,
-                      style: const TextStyle(fontSize: 18),
-                    ),
-                    IconButton(
-                      icon: const Icon(
-                        Icons.picture_as_pdf,
-                        size: 30,
-                        color: Colors.black,
-                      ),
-                      onPressed: () => Navigator.pushNamed(
-                        context,
-                        PdfFromUrlScreen.routeName,
-                        arguments: PdfScreenArguments(
-                          title: description,
-                          pdfUrl: plan.url,
-                          errorMessage: loc.overview_item_house_plan_error,
-                        ),
-                      ),
-                    )
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
-      ),
     );
   }
 
