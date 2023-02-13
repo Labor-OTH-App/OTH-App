@@ -3,14 +3,13 @@ import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:oth_app/models/timetable/subject.dart';
 
 class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
-  TimetableStore _timetableStore;
-
   TimetableBloc() {
     _timetableStore = TimetableStore.instance;
   }
+
+  TimetableStore _timetableStore;
 
   @override
   TimetableState get initialState => TimetableUninitialized();
@@ -20,19 +19,19 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
     if (event is InitTimetable) {
       yield TimetableLoading();
       try {
-        List<Subject> subjects = await _timetableStore.getAll();
+        final subjects = await _timetableStore.getAll();
         yield TimetableLoaded(subjects);
-      } catch (error, stacktrace) {
-        AppLogger.e("Error while loading timetable.", error, stacktrace);
+      } on Exception catch (error, stacktrace) {
+        AppLogger.e('Error while loading timetable.', error, stacktrace);
       }
     }
     if (event is UpdateTimetable) {
       try {
-        List<Subject> subjects = await _timetableStore.getAll();
+        final subjects = await _timetableStore.getAll();
         yield TimetableLoading();
         yield TimetableLoaded(subjects);
-      } catch (error, stacktrace) {
-        AppLogger.e("Error while updating timetable.", error, stacktrace);
+      } on Exception catch (error, stacktrace) {
+        AppLogger.e('Error while updating timetable.', error, stacktrace);
       }
     }
   }

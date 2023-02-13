@@ -3,9 +3,6 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/services/faculty_service.dart';
 
 class FacultyRepository {
-  FacultyStore _facultyStore;
-  FacultyService _facultyService;
-
   FacultyRepository._() {
     _facultyStore = FacultyStore.instance;
     _facultyService = FacultyService();
@@ -13,14 +10,16 @@ class FacultyRepository {
 
   static final FacultyRepository instance = FacultyRepository._();
 
+  FacultyStore _facultyStore;
+  FacultyService _facultyService;
+
   Future<List<Faculty>> getAll() async {
-    List<Faculty> networkFaculties = await _facultyService.getAllFaculties();
+    final networkFaculties = await _facultyService.getAllFaculties();
 
     await _facultyStore.update(networkFaculties, saveFeedSelection: true);
     return networkFaculties;
   }
 
-  Future<Faculty> getFacultyById(String id) async {
-    return await _facultyService.getFacultyById(id);
-  }
+  Future<Faculty> getFacultyById(String id) async =>
+      _facultyService.getFacultyById(id);
 }

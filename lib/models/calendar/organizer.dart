@@ -1,39 +1,38 @@
 class Organizer {
-  static const EMAIL_NULL_VALUE = "keine Email-Adresse angegeben";
-  String name;
-  String email;
-  String description;
-
   Organizer(this.name, this.email, this.description);
 
   Organizer.fromJson(Map<String, dynamic> data) {
     name = data['name'] ?? 'kein Name angegeben';
-    email = data['email'] == null || data['email'] == ""
-        ? EMAIL_NULL_VALUE
+    email = data['email'] == null || data['email'] == ''
+        ? emailNullValue
         : data['email'];
     description = data['description'] ?? 'keine Beschreibung';
   }
 
   Organizer.fallback() {
-    name = "kein Name angegeben";
-    email = EMAIL_NULL_VALUE;
-    description = "keine Beschreibung verfügbar";
+    name = 'kein Name angegeben';
+    email = emailNullValue;
+    description = 'keine Beschreibung verfügbar';
   }
 
-  String toJsonString() {
-    return '{ "name" : "$name", "email" : "$email", "description" : "$description"}';
-  }
+  static const emailNullValue = 'keine Email-Adresse angegeben';
 
-  @override
-  String toString() {
-    return 'Organizer{name: $name, email: $email, description: $description}';
-  }
+  String name;
+  String email;
+  String description;
+
+  String toJsonString() =>
+      '{ "name" : "$name", "email" : "$email", "description" : "$description"}';
 
   Map<String, dynamic> toMap() {
-    var map = Map<String, dynamic>();
+    final map = <String, dynamic>{};
     map['name'] = name;
     map['email'] = email;
     map['description'] = description;
     return map;
   }
+
+  @override
+  String toString() =>
+      'Organizer{name: $name, email: $email, description: $description}';
 }

@@ -9,63 +9,72 @@ import 'package:oth_app/services/base_service.dart';
 
 class JobMarketService {
   final BaseService _baseService = BaseService();
-
-  final apiUrl = APIConfig.PROD_API_URL + APIConfig.API_VERSION_PATH;
-
-  final dateFormat = DateFormat("yyyy-MM-dd");
+  final apiUrl = APIConfig.prodApiUrl + APIConfig.apiVersionPath;
+  final dateFormat = DateFormat('yyyy-MM-dd');
 
   Future<JobFilterOptions> getJobMarketInformation() async {
     try {
-      final response =
-          await _baseService.get(apiUrl + APIConfig.JOB_MARKET_INFO);
-
-      JobFilterOptions filter;
-
-      filter = JobFilterOptions.fromJson(response.data);
-
-      return filter;
-    } catch (error, stacktrace) {
+      final response = await _baseService.get(apiUrl + APIConfig.jobMarketInfo);
+      return JobFilterOptions.fromJson(response.data);
+    } on Exception catch (error, stacktrace) {
       AppLogger.e(
-          "Error while getting job market information.", error, stacktrace);
+        'Error while getting job market information.',
+        error,
+        stacktrace,
+      );
       return Future.error(error);
     }
   }
 
-  Future<List<JobItem>> getJobs(
-      {String faculty = '',
-      List<int> type,
-      List<int> industry,
-      String text = '',
-      String country = '',
-      String company = '',
-      JobLocation location,
-      DateTime since,
-      int max = 20}) async {
+  Future<List<JobItem>> getJobs({
+    String faculty = '',
+    List<int> type,
+    List<int> industry,
+    String text = '',
+    String country = '',
+    String company = '',
+    JobLocation location,
+    DateTime since,
+    int max = 20,
+  }) async {
     try {
-      Map<String, dynamic> payload = {"max": max};
+      final payload = <String, dynamic>{'max': max};
 
-      if (faculty.isNotEmpty) payload["faculty"] = faculty;
-      if (type != null && type.isNotEmpty) payload["type"] = type;
-      if (industry != null && industry.isNotEmpty) {
-        payload["industry"] = industry;
+      if (faculty.isNotEmpty) {
+        payload['faculty'] = faculty;
       }
-      if (text.isNotEmpty) payload["text"] = text;
-      if (country.isNotEmpty) payload["country"] = country;
-      if (company.isNotEmpty) payload["company"] = company;
-      if (location != null) payload["location"] = location.toMap();
-      if (since != null) payload["since"] = dateFormat.format(since);
+      if (type != null && type.isNotEmpty) {
+        payload['type'] = type;
+      }
+      if (industry != null && industry.isNotEmpty) {
+        payload['industry'] = industry;
+      }
+      if (text.isNotEmpty) {
+        payload['text'] = text;
+      }
+      if (country.isNotEmpty) {
+        payload['country'] = country;
+      }
+      if (company.isNotEmpty) {
+        payload['company'] = company;
+      }
+      if (location != null) {
+        payload['location'] = location.toMap();
+      }
+      if (since != null) {
+        payload['since'] = dateFormat.format(since);
+      }
 
       final response = await _baseService.post(
-          apiUrl + APIConfig.JOB_MARKET_LIST_JOBS, payload);
+        apiUrl + APIConfig.jobMarketListJobs,
+        payload,
+      );
 
-      List rawJobs = List.from(response.data);
-
-      List<JobItem> jobItems =
-          rawJobs.map((job) => JobItem.fromJson(job)).toList();
-
-      return jobItems;
-    } catch (error, stacktrace) {
-      AppLogger.e("Error while getting jobs.", error, stacktrace);
+      return List<dynamic>.of(response.data)
+          .map((job) => JobItem.fromJson(job))
+          .toList();
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while getting jobs.', error, stacktrace);
       return Future.error(error);
     }
   }
@@ -73,26 +82,29 @@ class JobMarketService {
   Future<JobItemDetails> getJobById(int jobId) async {
     try {
       final response = await _baseService
-          .get(apiUrl + APIConfig.JOB_MARKET_LIST_JOBS + "/$jobId");
+          .get('$apiUrl${APIConfig.jobMarketListJobs}/$jobId');
 
       return JobItemDetails.fromJson(response.data);
-    } catch (error, stacktrace) {
-      AppLogger.e("Error while getting job with id $jobId.", error, stacktrace);
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while getting job with id $jobId.', error, stacktrace);
       return Future.error(error);
     }
   }
 
   Future<int> getNewJobs(DateTime since) async {
     try {
-      var queryParameters = {"since": dateFormat.format(since)};
+      final queryParameters = {'since': dateFormat.format(since)};
 
       final response = await _baseService
-          .get(apiUrl + APIConfig.JOB_MARKET_NEW_JOBS, query: queryParameters);
+          .get(apiUrl + APIConfig.jobMarketNewJobs, query: queryParameters);
 
       return response.data;
-    } catch (error, stacktrace) {
+    } on Exception catch (error, stacktrace) {
       AppLogger.e(
-          "Error while getting new jobs since $since.", error, stacktrace);
+        'Error while getting new jobs since $since.',
+        error,
+        stacktrace,
+      );
       return Future.error(error);
     }
   }

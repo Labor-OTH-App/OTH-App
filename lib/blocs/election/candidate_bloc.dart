@@ -1,23 +1,14 @@
 import 'dart:async';
 
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_event.dart';
+import 'package:oth_app/blocs/election/candidate_state.dart';
 import 'package:oth_app/data/election_favorite_store.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
-import 'candidate_state.dart';
-
 class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
-  ElectionRepository _electionRepository;
-  ElectionFavoriteStore _electionFavoriteStore;
-
-  List<Candidate> _candidates;
-  List<Candidate> _favoriteCandidates;
-
-  String _type;
-
   CandidateBloc() {
     _electionRepository = ElectionRepository.instance;
     _electionFavoriteStore = ElectionFavoriteStore.instance;
@@ -25,8 +16,14 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     _candidates = [];
     _favoriteCandidates = [];
 
-    _type = "Senat";
+    _type = 'Senat';
   }
+
+  ElectionRepository _electionRepository;
+  ElectionFavoriteStore _electionFavoriteStore;
+  List<Candidate> _candidates;
+  List<Candidate> _favoriteCandidates;
+  String _type;
 
   @override
   CandidateState get initialState => CandidateUninitialized();
@@ -39,7 +36,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
         _favoriteCandidates = await _loadFavoriteCandidates();
 
         // Loading the data from the backend
-        var candidatesBackend = await _electionRepository.getCandidates();
+        final candidatesBackend = await _electionRepository.getCandidates();
         _candidates =
             _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
       } else if (event is UpdateFavoriteStatus) {
@@ -47,23 +44,22 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       } else if (event is DeleteFavorites) {
         _deleteFavouritesList();
       } else if (event is UpdateFilterType) {
-        _updateFiltertype(event.type);
+        _type = event.type;
       }
-      // this._candidates = filterCandidatesForType(this._candidates, this._type);
       yield CandidateLoaded(_candidates, _favoriteCandidates, _type);
-    } catch (error, stacktrace) {
-      AppLogger.e("Error while loading candidates.", error, stacktrace);
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading candidates.', error, stacktrace);
       yield CandidateFailed();
     }
   }
 
   Future<List<Candidate>> _loadFavoriteCandidates() async =>
-      await _electionFavoriteStore.getAll();
+      _electionFavoriteStore.getAll();
 
   void _updateFavoritesList(Candidate candidate) {
-    var favoritesIndex = _favoriteCandidates
+    final favoritesIndex = _favoriteCandidates
         .indexWhere((itCandidate) => itCandidate.id == candidate.id);
-    var normalIndex =
+    final normalIndex =
         _candidates.indexWhere((itCandidate) => itCandidate.id == candidate.id);
 
     if (normalIndex != -1) {
@@ -78,16 +74,12 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       _favoriteCandidates.add(candidate);
     }
 
-    _electionFavoriteStore.update(_favoriteCandidates);
-  }
-
-  void _updateFiltertype(String type) {
-    _type = type;
+    unawaited(_electionFavoriteStore.update(_favoriteCandidates));
   }
 
   void _deleteFavouritesList() {
-    for (var favorite in _favoriteCandidates) {
-      var candidateIndex =
+    for (final favorite in _favoriteCandidates) {
+      final candidateIndex =
           _candidates.indexWhere((candidate) => candidate.id == favorite.id);
 
       if (candidateIndex != -1) {
@@ -95,14 +87,16 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       }
     }
 
-    _favoriteCandidates = [];
-    _electionFavoriteStore.deleteAll();
+    _favoriteCandidates.clear();
+    unawaited(_electionFavoriteStore.deleteAll());
   }
 
   List<Candidate> _markFavoriteCandidates(
-      List<Candidate> candidates, List<Candidate> favoriteJobs) {
-    for (int i = 0; i < candidates.length; i++) {
-      for (int k = 0; k < favoriteJobs.length; k++) {
+    List<Candidate> candidates,
+    List<Candidate> favoriteJobs,
+  ) {
+    for (var i = 0; i < candidates.length; i++) {
+      for (var k = 0; k < favoriteJobs.length; k++) {
         if (candidates[i].id == favoriteJobs[k].id) {
           candidates[i].isFavorite = favoriteJobs[k].isFavorite;
           continue;

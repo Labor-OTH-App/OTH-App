@@ -7,24 +7,24 @@ abstract class PushNotificationEvent extends Equatable {
 }
 
 class InitPushNotification extends PushNotificationEvent {
-  final BuildContext context;
-
   const InitPushNotification(this.context);
+
+  final BuildContext context;
 }
 
 class UpdateAllTopics extends PushNotificationEvent {
-  final List<PushNotificationTopic> topics;
-
   const UpdateAllTopics(this.topics);
+
+  final List<PushNotificationTopic> topics;
 
   @override
   List<Object> get props => [topics];
 }
 
 class UpdateTopic extends PushNotificationEvent {
-  final PushNotificationTopic topic;
-
   const UpdateTopic(this.topic);
+
+  final PushNotificationTopic topic;
 
   @override
   List<Object> get props => [topic];

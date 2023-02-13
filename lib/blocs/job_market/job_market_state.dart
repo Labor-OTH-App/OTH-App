@@ -14,16 +14,19 @@ class JobMarketUninitialized extends JobMarketState {
 }
 
 class JobMarketLoaded extends JobMarketState {
+  const JobMarketLoaded(
+    this.jobItems,
+    this.favoriteJobItems,
+    this.newItemCount,
+  );
+
   final List<JobItem> jobItems;
   final List<JobItem> favoriteJobItems;
-
   final int newItemCount;
 
-  const JobMarketLoaded(this.jobItems, this.favoriteJobItems, this.newItemCount);
-
   @override
-  String toString() =>
-      'JobMarketLoaded { Data: ${jobItems.toString()} ${favoriteJobItems.toString()}} ';
+  String toString() => 'JobMarketLoaded { Data: ${jobItems.toString()} '
+      '${favoriteJobItems.toString()}} ';
 }
 
 class JobMarketLoading extends JobMarketState {

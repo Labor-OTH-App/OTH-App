@@ -3,9 +3,6 @@ import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/services/nearest_roomfinder_service.dart';
 
 class NearestRoomFinderRepository {
-  NearestRoomFinderStore _nearestRoomFinderStore;
-  NearestRoomFinderService _nearestRoomFinderService;
-
   NearestRoomFinderRepository._() {
     _nearestRoomFinderStore = NearestRoomFinderStore.instance;
     _nearestRoomFinderService = NearestRoomFinderService();
@@ -14,14 +11,22 @@ class NearestRoomFinderRepository {
   static final NearestRoomFinderRepository instance =
       NearestRoomFinderRepository._();
 
-  Future<Building> getNearestFreeRooms(
-      {double latitude, double longitude, int floor, int numRooms}) async {
-    Building nearestFreeRooms =
+  NearestRoomFinderStore _nearestRoomFinderStore;
+  NearestRoomFinderService _nearestRoomFinderService;
+
+  Future<Building> getNearestFreeRooms({
+    double latitude,
+    double longitude,
+    int floor,
+    int numRooms,
+  }) async {
+    final nearestFreeRooms =
         await _nearestRoomFinderService.getNearestFreeRooms(
-            latitude: latitude,
-            longitude: longitude,
-            numberOfRooms: numRooms,
-            floor: floor);
+      latitude: latitude,
+      longitude: longitude,
+      numberOfRooms: numRooms,
+      floor: floor,
+    );
 
     await _nearestRoomFinderStore.update(nearestFreeRooms);
     return nearestFreeRooms;

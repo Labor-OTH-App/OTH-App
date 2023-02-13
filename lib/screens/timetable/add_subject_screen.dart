@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
@@ -18,21 +21,20 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
 import 'package:oth_app/widgets/timetable/subject_form.dart';
 import 'package:uuid/uuid.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddSubjectScreen extends StatefulWidget {
-  static const routeName = '/add-subject-screen';
-
   const AddSubjectScreen({Key key}) : super(key: key);
 
+  static const routeName = '/add-subject-screen';
+
   @override
-  _AddSubjectScreenState createState() => _AddSubjectScreenState();
+  State<AddSubjectScreen> createState() => _AddSubjectScreenState();
 }
 
 class _AddSubjectScreenState extends State<AddSubjectScreen> {
-  AppLocalizations _loc;
-
   final _formKey = GlobalKey<FormState>();
+
+  AppLocalizations _loc;
   Subject _subject;
   int _newOccurrences;
   int _hiddenOccurrences = 0;
@@ -44,7 +46,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    AddSubjectScreenArguments arguments =
+    final AddSubjectScreenArguments arguments =
         ModalRoute.of(context).settings.arguments;
     if (arguments != null) {
       _timeSlotStartDate ??= arguments.timeSlotStartDate;
@@ -52,12 +54,13 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
     if (_subject == null) {
       _subject = Subject(
-          id: const Uuid().v1(),
-          name: '',
-          shortName: '',
-          professor: '',
-          generalNote: '',
-          occurrences: []);
+        id: const Uuid().v1(),
+        name: '',
+        shortName: '',
+        professor: '',
+        generalNote: '',
+        occurrences: <Occurrence>[],
+      );
       _newOccurrences = 1;
     } else {
       _existingOccurrences = _subject.occurrences.length;
@@ -69,46 +72,45 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     if (_changed ||
         (_existingOccurrences != _subject.occurrences.length &&
             _subject.occurrences.isNotEmpty)) {
-      return await _showNotSavedDialog();
+      return _showNotSavedDialog();
     } else {
-      for (Occurrence occ in _subject.occurrences) {
+      for (final occ in _subject.occurrences) {
         occ.isDeleted = false;
       }
       return true;
     }
   }
 
-  Future<bool> _showNotSavedDialog() async {
-    return await showDialog<bool>(
+  Future<bool> _showNotSavedDialog() async => showDialog<bool>(
         context: context,
         barrierDismissible: false,
-        builder: (BuildContext ctx) {
-          return AlertDialog(
-            title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
-            content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
-            actions: [
-              TextButton(
-                child: Text(
-                  _loc.timetable_add_subject_dialog_not_saved_cancel,
-                  style: TextStyle(color: Theme.of(context).primaryColor),
-                ),
-                onPressed: () => Navigator.of(context).pop(false),
+        builder: (ctx) => AlertDialog(
+          title: Text(_loc.timetable_add_subject_dialog_not_saved_title),
+          content: Text(_loc.timetable_add_subject_dialog_not_saved_content),
+          actions: <Widget>[
+            TextButton(
+              child: Text(
+                _loc.timetable_add_subject_dialog_not_saved_cancel,
+                style: TextStyle(color: Theme.of(context).primaryColor),
               ),
-              TextButton(
-                child: Text(_loc.timetable_add_subject_dialog_not_saved_leave,
-                    style: TextStyle(color: Theme.of(context).primaryColor)),
-                onPressed: () {
-                  for (Occurrence occ in _subject.occurrences) {
-                    occ.isDeleted = false;
-                  }
-                  Navigator.of(context).pop(true);
-                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                },
-              )
-            ],
-          );
-        });
-  }
+              onPressed: () => Navigator.of(context).pop(false),
+            ),
+            TextButton(
+              child: Text(
+                _loc.timetable_add_subject_dialog_not_saved_leave,
+                style: TextStyle(color: Theme.of(context).primaryColor),
+              ),
+              onPressed: () {
+                for (final occ in _subject.occurrences) {
+                  occ.isDeleted = false;
+                }
+                Navigator.of(context).pop(true);
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              },
+            )
+          ],
+        ),
+      );
 
   void _addOccurrence() {
     setState(() {
@@ -117,7 +119,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _saveOccurrences(Occurrence occ, bool deleted) {
-    int index =
+    final index =
         _subject.occurrences.indexWhere((element) => element.id == occ.id);
     if (index != -1) {
       if (deleted) {
@@ -135,7 +137,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   void _onDeleted(Occurrence occurrence, bool last) {
-    int index = _subject.occurrences
+    final index = _subject.occurrences
         .indexWhere((element) => element.id == occurrence.id);
     if (index != -1) {
       if (last) {
@@ -157,80 +159,80 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
   }
 
-  void _saveSubject() async {
+  Future<void> _saveSubject() async {
     if (_formKey.currentState.validate()) {
       _formKey.currentState.save();
 
       if (_subject.color == null) {
-        _showMissingInformationDialog();
+        unawaited(_showMissingInformationDialog());
         return;
       }
 
       if (_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
-        _showMissingOccurrenceDialog();
+        unawaited(_showMissingOccurrenceDialog());
         return;
       }
 
       // check if subject already exists
-      bool editMode = await TimetableStore.instance.get(_subject.id) != null;
+      final editMode = await TimetableStore.instance.get(_subject.id) != null;
 
       await _saveTimetableOccurrences();
 
       await TimetableStore.instance.update(_subject);
-      BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
-      // if we are editing we can pop TimeTableOccurrence dialog so we are back in calendar after saving
-      if (editMode) Navigator.of(context).pop();
-      Navigator.of(context).pop();
+
+      if (mounted) {
+        BlocProvider.of<TimetableBloc>(context).add(UpdateTimetable());
+        // if we are editing we can pop TimeTableOccurrence dialog
+        // so we are back in calendar after saving
+        if (editMode) {
+          Navigator.of(context).pop();
+        }
+        Navigator.of(context).pop();
+      }
     } else {
-      _showMissingInformationDialog();
+      unawaited(_showMissingInformationDialog());
     }
   }
 
-  void _showMissingOccurrenceDialog() {
-    _showMissingDialog(
-      _loc.timetable_add_subject_dialog_missing_occurrence_title,
-      _loc.timetable_add_subject_dialog_missing_occurrence_content,
-    );
-  }
+  Future<void> _showMissingOccurrenceDialog() async => _showMissingDialog(
+        _loc.timetable_add_subject_dialog_missing_occurrence_title,
+        _loc.timetable_add_subject_dialog_missing_occurrence_content,
+      );
 
-  void _showMissingInformationDialog() {
-    _showMissingDialog(
-      _loc.timetable_add_subject_dialog_missing_informations_title,
-      _loc.timetable_add_subject_dialog_missing_informations_content,
-    );
-  }
+  Future<void> _showMissingInformationDialog() async => _showMissingDialog(
+        _loc.timetable_add_subject_dialog_missing_informations_title,
+        _loc.timetable_add_subject_dialog_missing_informations_content,
+      );
 
-  void _showMissingDialog(String title, String content) {
-    showDialog(
+  Future<void> _showMissingDialog(String title, String content) async =>
+      showDialog(
         context: context,
-        builder: (BuildContext ctx) {
-          return AlertDialog(
-            title: Text(title),
-            content: Text(content),
-            actions: [
-              TextButton(
-                child: Text(
-                  _loc.timetable_add_subject_dialog_missing_okay,
-                  style: TextStyle(color: Theme.of(context).primaryColor),
-                ),
-                onPressed: () => Navigator.of(context).pop(),
-              )
-            ],
-          );
-        });
-  }
+        builder: (ctx) => AlertDialog(
+          title: Text(title),
+          content: Text(content),
+          actions: <Widget>[
+            TextButton(
+              onPressed: Navigator.of(context).pop,
+              child: Text(
+                _loc.timetable_add_subject_dialog_missing_okay,
+                style: TextStyle(color: Theme.of(context).primaryColor),
+              ),
+            )
+          ],
+        ),
+      );
 
-  Future _saveTimetableOccurrences() async {
-    Subject originalSubject = await TimetableStore.instance.get(_subject.id);
+  Future<void> _saveTimetableOccurrences() async {
+    final originalSubject = await TimetableStore.instance.get(_subject.id);
 
     // Delete notifications
     if (originalSubject != null) {
-      for (Occurrence occ in _subject.occurrences) {
-        Occurrence origOcc = originalSubject.occurrences
+      for (final occ in _subject.occurrences) {
+        final origOcc = originalSubject.occurrences
             .firstWhere((origOcc) => origOcc.id == occ.id, orElse: () => null);
         if (origOcc != null && origOcc.reminder) {
           if (occ.reminder || _changed || occ.isDeleted) {
-            for (TimetableOccurrence ttOcc in occ.timetableOccurrences) {
+            for (final ttOcc in occ.timetableOccurrences) {
               await flutterLocalNotificationsPlugin.cancel(ttOcc.id.hashCode);
             }
           }
@@ -243,15 +245,15 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         _subject.occurrences.where((occ) => !(occ.isDeleted ?? false)).toList();
 
     // Save Timetable Occurrences
-    for (Occurrence occ in _subject.occurrences) {
+    for (final occ in _subject.occurrences) {
       await _createTimetableOccurrences(occ);
     }
   }
 
   Future<void> _createTimetableOccurrences(Occurrence newOcc) async {
-    SemesterPeriod currentPeriod = await getCurrentPeriod();
+    final currentPeriod = await getCurrentPeriod();
 
-    int repeatingDays = 0;
+    var repeatingDays = 0;
 
     switch (newOcc.repetition) {
       case Repetition.once:
@@ -260,7 +262,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       case Repetition.weekly:
         // Repetition starts at the beginning of the semester
-        int weeksFromSemStartInDays = (-1) *
+        final weeksFromSemStartInDays = (-1) *
             ((newOcc.startTime.difference(currentPeriod.start).inDays ~/ 7) *
                 7);
         newOcc.startTime =
@@ -285,20 +287,20 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<SemesterPeriod> getCurrentPeriod() async {
-    MetaDataState state = BlocProvider.of<MetaDataBloc>(context).state;
+    final state = BlocProvider.of<MetaDataBloc>(context).state;
     List<SemesterPeriod> periods;
     if (state is MetaDataLoaded) {
       periods = state.metaData.semesterPeriods;
     } else {
-      LoadingIndicator loading = LoadingIndicator(context);
-      loading.show(context);
+      final loading = LoadingIndicator(context);
+      unawaited(loading.show(context));
       try {
         periods = (await MetaDataService().getMetaData()).semesterPeriods;
-      } catch (error, stacktrace) {
-        AppLogger.e("Error while getting current period.", error, stacktrace);
+      } on Exception catch (error, stacktrace) {
+        AppLogger.e('Error while getting current period.', error, stacktrace);
 
         // Display Error SnackBar
-        SnackBar errorSnackBar = SnackBar(
+        final errorSnackBar = SnackBar(
           content: Text(_loc.timetable_add_subject_error),
           duration: const Duration(seconds: 10),
         );
@@ -309,25 +311,31 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       }
     }
 
-    return periods.firstWhere((period) =>
-        period.start.isBefore(DateTime.now()) &&
-        period.end.isAfter(DateTime.now()));
+    return periods.firstWhere(
+      (period) =>
+          period.start.isBefore(DateTime.now()) &&
+          period.end.isAfter(DateTime.now()),
+    );
   }
 
-  Future<void> addTimetableOccurrences(int repeatingDays, Occurrence newOcc,
-      SemesterPeriod currentPeriod) async {
-    newOcc.timetableOccurrences = [];
-    int i = 0;
+  Future<void> addTimetableOccurrences(
+    int repeatingDays,
+    Occurrence newOcc,
+    SemesterPeriod currentPeriod,
+  ) async {
+    newOcc.timetableOccurrences = <TimetableOccurrence>[];
+    var i = 0;
     do {
-      TimetableOccurrence newTtOcc = TimetableOccurrence(
-          id: const Uuid().v1(),
-          room: newOcc.room,
-          name: _subject.name,
-          shortName: _subject.shortName,
-          exercise: newOcc.exercise,
-          professor: _subject.professor,
-          startTime: changeDaysSecure(newOcc.startTime, i * repeatingDays),
-          endTime: changeDaysSecure(newOcc.endTime, i * repeatingDays));
+      final newTtOcc = TimetableOccurrence(
+        id: const Uuid().v1(),
+        room: newOcc.room,
+        name: _subject.name,
+        shortName: _subject.shortName,
+        exercise: newOcc.exercise,
+        professor: _subject.professor,
+        startTime: changeDaysSecure(newOcc.startTime, i * repeatingDays),
+        endTime: changeDaysSecure(newOcc.endTime, i * repeatingDays),
+      );
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if (newOcc.reminder) {
@@ -340,75 +348,63 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         repeatingDays > 0);
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
+  Widget _buildAppBar() => AppBar(
+        title: Text(_loc.timetable_add_subject_title.toUpperCase()),
+        centerTitle: true,
+      );
 
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(16.0, 16.0, 0.0, 0.0),
-        child: _buildForm(),
-      ),
-      floatingActionButton: _getFAB(),
-    );
-  }
-
-  Widget _buildAppBar() {
-    return AppBar(
-      title: Text(_loc.timetable_add_subject_title.toUpperCase()),
-      centerTitle: true,
-    );
-  }
-
-  Widget _buildForm() {
-    return WillPopScope(
-      onWillPop: _onWillPop,
-      child: Form(
-        key: _formKey,
-        child: ListView(
-          children: _getListView(),
+  Widget _buildForm() => WillPopScope(
+        onWillPop: _onWillPop,
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            children: _getListView(),
+          ),
         ),
-      ),
-    );
-  }
+      );
 
   List<Widget> _getListView() {
-    List<Widget> basic = [];
+    final basic = <Widget>[
+      SubjectForm(
+        subject: _subject,
+        onChanged: _onChanged,
+      )
+    ];
 
-    basic.add(SubjectForm(
-      subject: _subject,
-      onChanged: _onChanged,
-    ));
+    var last = false;
 
-    bool last = false;
-
-    for (int i = 0; i < _subject.occurrences.length; i++) {
+    for (var i = 0; i < _subject.occurrences.length; i++) {
       if (_newOccurrences == _hiddenOccurrences &&
           (i + 1) == _existingOccurrences) {
         last = true;
       }
 
-      basic.add(OccurrenceForm(
-        occurrence: _subject.occurrences[i],
-        onSaved: _saveOccurrences,
-        onChanged: _onChanged,
-        onDeleted: _onDeleted,
-        onAdded: _addOccurrence,
-        last: last,
-      ));
+      basic.add(
+        OccurrenceForm(
+          occurrence: _subject.occurrences[i],
+          onSaved: _saveOccurrences,
+          onChanged: _onChanged,
+          onDeleted: _onDeleted,
+          onAdded: _addOccurrence,
+          last: last,
+        ),
+      );
     }
 
-    for (int i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
-      if (i + 1 == (_newOccurrences - _hiddenOccurrences)) last = true;
-      basic.add(OccurrenceForm(
-        timeSlotStartDate: _timeSlotStartDate,
-        onSaved: _saveOccurrences,
-        onChanged: _onChanged,
-        onDeleted: _onDeleted,
-        onAdded: _addOccurrence,
-        last: last,
-      ));
+    for (var i = 0; i < (_newOccurrences - _hiddenOccurrences); i++) {
+      if (i + 1 == (_newOccurrences - _hiddenOccurrences)) {
+        last = true;
+      }
+      basic.add(
+        OccurrenceForm(
+          timeSlotStartDate: _timeSlotStartDate,
+          onSaved: _saveOccurrences,
+          onChanged: _onChanged,
+          onDeleted: _onDeleted,
+          onAdded: _addOccurrence,
+          last: last,
+        ),
+      );
     }
 
     if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0) {
@@ -418,44 +414,55 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return basic;
   }
 
-  Widget _getAddButton() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 16.0, right: 16.0),
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Container(
-          height: 56,
-          width: 56,
-          decoration: const BoxDecoration(
+  Widget _getAddButton() => Padding(
+        padding: const EdgeInsets.only(top: 16, right: 16),
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Container(
+            height: 56,
+            width: 56,
+            decoration: const BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.all(Radius.circular(28)),
-              boxShadow: [
+              boxShadow: <BoxShadow>[
                 BoxShadow(
                   color: Colors.black12,
                   blurRadius: 2,
-                  spreadRadius: 0,
                 )
-              ]),
-          child: IconButton(
+              ],
+            ),
+            child: IconButton(
               icon: Icon(
                 Icons.add,
                 color: Theme.of(context).primaryColor,
               ),
-              onPressed: _addOccurrence),
+              onPressed: _addOccurrence,
+            ),
+          ),
         ),
-      ),
-    );
-  }
+      );
 
-  Widget _getFAB() {
-    return FloatingActionButton(
-      child: const Icon(
-        Icons.save,
-        color: Colors.white,
+  Widget _getFAB() => FloatingActionButton(
+        tooltip: _loc.timetable_add_subject_fab_tooltip,
+        onPressed: _saveSubject,
+        backgroundColor: Theme.of(context).primaryColor,
+        child: const Icon(
+          Icons.save,
+          color: Colors.white,
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: _buildAppBar(),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 0, 0),
+        child: _buildForm(),
       ),
-      tooltip: _loc.timetable_add_subject_fab_tooltip,
-      onPressed: _saveSubject,
-      backgroundColor: Theme.of(context).primaryColor,
+      floatingActionButton: _getFAB(),
     );
   }
 }

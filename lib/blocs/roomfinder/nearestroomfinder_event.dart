@@ -11,18 +11,19 @@ abstract class NearestRoomFinderEvent extends Equatable {
 class InitNearestRoomFinder extends NearestRoomFinderEvent {}
 
 class UpdateNearestRoomFinder extends NearestRoomFinderEvent {
+  const UpdateNearestRoomFinder({
+    this.date,
+    this.roomTime,
+    this.floor,
+    this.latitude,
+    this.longitude,
+    this.numberOfRooms,
+  });
+
   final DateTime date;
   final RoomTime roomTime;
   final int floor;
   final double latitude;
   final double longitude;
   final int numberOfRooms;
-
-  const UpdateNearestRoomFinder(
-      {this.date,
-      this.roomTime,
-      this.floor,
-      this.latitude,
-      this.longitude,
-      this.numberOfRooms});
 }

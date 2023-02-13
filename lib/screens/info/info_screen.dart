@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
@@ -6,43 +9,64 @@ import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
 import 'package:oth_app/screens/info/help_screen.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class InfoScreen extends StatelessWidget {
-  static const routeName = "/info-screen";
-
   const InfoScreen({Key key}) : super(key: key);
 
-  Widget _buildInfosEntry(String title, Color textColor, Color backgroundColor,
-      Function onPressed) {
-    return Semantics(
-      label: title,
-      child: Card(
-        elevation: 4,
-        child: MaterialButton(
-          minWidth: double.infinity,
-          height: 48,
-          onPressed: onPressed,
-          color: backgroundColor,
-          textColor: textColor,
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20),
+  static const routeName = '/info-screen';
+
+  Widget _buildInfosEntry(
+    String title,
+    Color textColor,
+    Color backgroundColor,
+    Function onPressed,
+  ) =>
+      Semantics(
+        label: title,
+        child: Card(
+          elevation: 4,
+          child: MaterialButton(
+            minWidth: double.infinity,
+            height: 48,
+            onPressed: onPressed,
+            color: backgroundColor,
+            textColor: textColor,
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20),
+            ),
           ),
         ),
-      ),
-    );
+      );
+
+  /// Redirects the user when clicking on rating the App
+  /// to the App Store / Play Store
+  /// NOTE: - Only appears in RELEASE MODE
+  ///       - On Android the dialog only appears if the time limit has not been
+  ///         exceeded
+  ///         (See Quotas:
+  ///         https://developer.android.com/guide/playcore/in-app-review )
+
+  Future<void> showRatingDialogOrRedirect() async {
+    final inAppReview = InAppReview.instance;
+
+    if (await inAppReview.isAvailable()) {
+      await inAppReview.openStoreListing(
+        appStoreId: '1524480890',
+        microsoftStoreId: 'oth.oth_app',
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
-    var boxColor = Theme.of(context).primaryColor;
-    var textColor = Theme.of(context).colorScheme.secondary;
+    final loc = AppLocalizations.of(context);
+    final boxColor = Theme.of(context).primaryColor;
+    final textColor = Theme.of(context).colorScheme.secondary;
 
     Future<String> getVersionNumber() async {
-      PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      final packageInfo = await PackageInfo.fromPlatform();
       return packageInfo.version;
     }
 
@@ -53,63 +77,72 @@ class InfoScreen extends StatelessWidget {
           height: MediaQuery.of(context).size.height * 0.85,
           width: MediaQuery.of(context).size.width * 0.9,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
               const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
-                  loc.info_btn_imprint,
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(CopyrightScreen.routeName)),
+                loc.info_btn_imprint,
+                textColor,
+                boxColor,
+                () async =>
+                    Navigator.of(context).pushNamed(CopyrightScreen.routeName),
+              ),
               const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
-                  loc.info_btn_privacy_policy,
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(DsgvoStatementScreen.routeName)),
+                loc.info_btn_privacy_policy,
+                textColor,
+                boxColor,
+                () async => Navigator.of(context)
+                    .pushNamed(DsgvoStatementScreen.routeName),
+              ),
               const SizedBox(
                 height: 10,
               ),
               _buildInfosEntry(
-                  loc.info_btn_acknowledgements,
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(AcknowledgementsScreen.routeName)),
-              _buildInfosEntry(loc.info_btn_help, textColor, boxColor,
-                  () => Navigator.of(context).pushNamed(HelpScreen.routeName)),
+                loc.info_btn_acknowledgements,
+                textColor,
+                boxColor,
+                () async => Navigator.of(context)
+                    .pushNamed(AcknowledgementsScreen.routeName),
+              ),
+              _buildInfosEntry(
+                loc.info_btn_help,
+                textColor,
+                boxColor,
+                () async =>
+                    Navigator.of(context).pushNamed(HelpScreen.routeName),
+              ),
               const Divider(
-                  color: Colors.black54,
-                  thickness: 4,
-                  indent: 20,
-                  endIndent: 20),
+                color: Colors.black54,
+                thickness: 4,
+                indent: 20,
+                endIndent: 20,
+              ),
               _buildInfosEntry(
                 loc.info_btn_rate_app,
                 textColor,
                 boxColor,
-                () => showRatingDialogOrRedirect(),
+                showRatingDialogOrRedirect,
               ),
               _buildInfosEntry(
-                  loc.info_btn_feedback,
-                  textColor,
-                  boxColor,
-                  () => Navigator.of(context)
-                      .pushNamed(FeedbackScreen.routeName)),
+                loc.info_btn_feedback,
+                textColor,
+                boxColor,
+                () async =>
+                    Navigator.of(context).pushNamed(FeedbackScreen.routeName),
+              ),
               FutureBuilder(
+                // Future has to be used for the FutureBuilder
+                // ignore: discarded_futures
                 future: getVersionNumber(),
-                builder:
-                    (BuildContext context, AsyncSnapshot<String> snapshot) =>
-                        Expanded(
+                builder: (context, snapshot) => Expanded(
                   child: Align(
                     alignment: Alignment.bottomCenter,
                     child: MaterialButton(
-                      onPressed: () => {},
+                      onPressed: () {},
                       child: Text(
                         snapshot.hasData
                             ? '${loc.info_app_version} ${snapshot.data}'
@@ -129,24 +162,5 @@ class InfoScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  /// Shows an iOS / Android system dialog where you can directly rate the app
-  /// in the App Store / Google Play or redirects to the page if not available
-  /// NOTE: - The dialog only appears in RELEASE MODE
-  ///       - On Android the dialog only appears if the time limit has not been
-  ///         exceeded
-  ///         (See Quotas:
-  ///         https://developer.android.com/guide/playcore/in-app-review )
-  void showRatingDialogOrRedirect() async {
-    InAppReview _inAppReview = InAppReview.instance;
-
-    if (await _inAppReview.isAvailable()) {
-      _inAppReview.requestReview();
-    } else {
-      _inAppReview.openStoreListing(
-        appStoreId: '1524480890',
-      );
-    }
   }
 }

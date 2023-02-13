@@ -6,18 +6,18 @@ import 'package:oth_app/models/calendar/event.dart';
 import 'package:sembast/sembast.dart';
 
 class CalendarStore {
-  static const NAME = "calendar_store";
-
-  final _calendarStore = intMapStoreFactory.store(NAME);
-
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  CalendarStore._();
 
   static final instance = CalendarStore._();
 
-  CalendarStore._();
+  static const name = 'calendar_store';
 
-  Future insert(List<Event> events) async {
-    for (Event event in events) {
+  final _calendarStore = intMapStoreFactory.store(name);
+
+  Future<Database> get _db async => AppDatabase.instance.database;
+
+  Future<void> insert(List<Event> events) async {
+    for (final event in events) {
       if (event.eventType == 'seriesMaster') {
         // delete all events of master
         await delete(event.eventId);
@@ -28,60 +28,62 @@ class CalendarStore {
         await _calendarStore.add(await _db, event.toMap());
       }
     }
-    AppLogger.d("inserted ${events.length} events into db");
+    AppLogger.d('inserted ${events.length} events into db');
   }
 
-  Future update(List<Event> events) async {
-    Database db = await _db;
+  Future<void> update(List<Event> events) async {
+    final db = await _db;
     await db.transaction((txn) async {
       await _calendarStore.delete(txn);
 
-      for (Event event in events) {
+      for (final event in events) {
         await _calendarStore.add(txn, event.toMap());
       }
     });
   }
 
-  Future delete(String eventId) async {
+  Future<void> delete(String eventId) async {
     final finder = Finder(filter: Filter.matches('eventId', eventId));
     await _calendarStore.delete(await _db, finder: finder);
     final masterFinder = Finder(filter: Filter.matches('masterId', eventId));
     await _calendarStore.delete(await _db, finder: masterFinder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _calendarStore.delete(await _db);
   }
 
   Future<List<Event>> getAll() async {
     final recordSnapshots = await _calendarStore.find(await _db);
 
-    return _sortEvents(recordSnapshots.map((snapshot) {
-      final event = Event.fromJson(snapshot.value);
-      return event;
-    }).toList());
+    return _sortEvents(
+      recordSnapshots
+          .map((snapshot) => Event.fromJson(snapshot.value))
+          .toList(),
+    );
   }
 
   Future<List<Event>> getSearchedEvents(String searchTerm) async {
-    final finder = Finder(filter: Filter.custom((snapshot) {
-      return Event.fromJson(snapshot.value)
-          .name
-          .toLowerCase()
-          .contains(searchTerm.toLowerCase());
-    }));
+    final finder = Finder(
+      filter: Filter.custom(
+        (snapshot) => Event.fromJson(snapshot.value)
+            .name
+            .toLowerCase()
+            .contains(searchTerm.toLowerCase()),
+      ),
+    );
     final recordSnapshots =
         await _calendarStore.find(await _db, finder: finder);
 
-    return _sortEvents(recordSnapshots.map((snapshot) {
-      final event = Event.fromJson(snapshot.value);
-      return event;
-    }).toList());
+    return _sortEvents(
+      recordSnapshots
+          .map((snapshot) => Event.fromJson(snapshot.value))
+          .toList(),
+    );
   }
 
   List<Event> _sortEvents(List<Event> events) {
-    events.sort((a, b) {
-      return a.startTime.compareTo(b.startTime);
-    });
+    events.sort((a, b) => a.startTime.compareTo(b.startTime));
     return events;
   }
 }

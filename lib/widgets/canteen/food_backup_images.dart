@@ -6,15 +6,15 @@
   For example use the ID of the dish as key (if it matches for every language)
   or use the i18n identifier.
 */
-const FoodBackupPicturesRootPath = 'assets/icons/mensa_extra';
-const NoImageAvailablePath =
-    '$FoodBackupPicturesRootPath/No_image_available.png';
-const FoodBackupPictures = <String, String>{
-  'Curry Kokos Suppe': '$FoodBackupPicturesRootPath/curry-kokos-suppe.jpg',
-  'Gemischter Salat': '$FoodBackupPicturesRootPath/salat.jpg',
-  'Pommes frites': '$FoodBackupPicturesRootPath/pommes.jpg',
-  'Mediterran Wedges': '$FoodBackupPicturesRootPath/wedges.jpg',
-  'Tiramisu im Glas': '$FoodBackupPicturesRootPath/tiramisu.jpg',
-  'Heidelbeerquark': '$FoodBackupPicturesRootPath/heidelbeerquark.jpg',
-  'Moccapudding - vegan': '$FoodBackupPicturesRootPath/pudding_dark.jpg',
+const foodBackupPicturesRootPath = 'assets/icons/mensa_extra';
+const noImageAvailablePath =
+    '$foodBackupPicturesRootPath/No_image_available.png';
+const foodBackupPictures = <String, String>{
+  'Curry Kokos Suppe': '$foodBackupPicturesRootPath/curry-kokos-suppe.jpg',
+  'Gemischter Salat': '$foodBackupPicturesRootPath/salat.jpg',
+  'Pommes frites': '$foodBackupPicturesRootPath/pommes.jpg',
+  'Mediterran Wedges': '$foodBackupPicturesRootPath/wedges.jpg',
+  'Tiramisu im Glas': '$foodBackupPicturesRootPath/tiramisu.jpg',
+  'Heidelbeerquark': '$foodBackupPicturesRootPath/heidelbeerquark.jpg',
+  'Moccapudding - vegan': '$foodBackupPicturesRootPath/pudding_dark.jpg',
 };

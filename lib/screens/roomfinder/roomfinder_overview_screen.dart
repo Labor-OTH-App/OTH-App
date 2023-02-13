@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
@@ -9,17 +10,17 @@ import 'package:oth_app/models/pdf_screen_arguments.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/campus.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/freerooms_filter.dart';
 import 'package:oth_app/widgets/roomfinder/overview_item_widget.dart';
 import 'package:provider/provider.dart';
-import 'package:oth_app/providers/config.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomFinderOverviewScreen extends StatefulWidget {
-  static const routeName = "/roomfinder_overview_screen";
   const RoomFinderOverviewScreen({Key key}) : super(key: key);
+
+  static const routeName = '/roomfinder_overview_screen';
 
   @override
   State<RoomFinderOverviewScreen> createState() =>
@@ -27,22 +28,21 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 }
 
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
-  AppLocalizations _loc;
-
   // PDF Url for the campus plan
   static const String campusPlanUrl =
-      "https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2022_01.pdf";
+      'https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2022_01.pdf';
 
-  Completer<void> _refreshCompleter;
-  List<Building> _freeRoomsItems = List<Building>.empty(growable: true);
-  List<Building>
-      _searchedFreeRooms; // go through all freeRoomsItems and their rooms to find filtered rooms
+  final Campus _campus = Campus();
   final bool _searching = false; // true, wenn Eingabe vorhanden
+
+  AppLocalizations _loc;
+  Completer<void> _refreshCompleter;
+  List<Building> _freeRoomsItems = <Building>[];
+  // go through all freeRoomsItems and their rooms to find filtered rooms
+  List<Building> _searchedFreeRooms;
 
   List<Equipment> _equipmentFilter;
   List<String> _roomTypeFilter;
-
-  final Campus _campus = Campus();
 
   @override
   void initState() {
@@ -50,13 +50,14 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     _refreshCompleter = Completer<void>();
   }
 
-  // Sorting the Building after your selected Faculty (e.x. first all Faculty 'IM' instead of the Building Letter)
+  // Sorting the Building after your selected Faculty
+  // (e.x. first all Faculty 'IM' instead of the Building Letter)
   void sortSelectedFacultyRoomsFirst(List<Building> buildingList) {
-    var config = Provider.of<Config>(context, listen: false);
-    String selectedFaculty = config.getSelectedFaculty();
+    final config = Provider.of<Config>(context, listen: false);
+    final selectedFaculty = config.selectedFaculty;
     buildingList.sort((a, b) {
-      bool buildingOne = a.faculties.contains(selectedFaculty) ? true : false;
-      bool buildingTwo = b.faculties.contains(selectedFaculty) ? true : false;
+      final buildingOne = a.faculties.contains(selectedFaculty);
+      final buildingTwo = b.faculties.contains(selectedFaculty);
       // Compare if one of the instances contains the selectedFaculty
       if (buildingOne && buildingTwo) {
         return -1;
@@ -67,122 +68,82 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     });
   }
 
-  Future _refresh() async {
+  Future<void> _refresh() async {
     BlocProvider.of<RoomFinderBloc>(context).add(const UpdateRoomFinder());
     return _refreshCompleter.future;
   }
 
-  @override
-  Widget build(BuildContext context) {
-    _loc = AppLocalizations.of(context);
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_loc.roomfinder_overview_title.toUpperCase()),
-        actions: <Widget>[
-          IconButton(
-              icon: const Icon(Icons.map),
-              onPressed: () => Navigator.pushNamed(
-                    context,
-                    PdfFromUrlScreen.routeName,
-                    arguments: PdfScreenArguments(
-                      title: _loc.roomfinder_overview_pdf_title,
-                      pdfUrl: campusPlanUrl,
-                      errorMessage: _loc.roomfinder_overview_pdf_error,
-                    ),
-                  ))
-        ],
-        centerTitle: true,
-      ),
-      body: BlocBuilder(
-        bloc: BlocProvider.of<RoomFinderBloc>(context),
-        builder: (BuildContext context, RoomFinderState state) {
-          if (state is RoomFinderUninitialized) {
-            return _getLoadingContent();
-          } else if (state is RoomFinderLoading) {
-            return _getLoadingContent();
-          } else if (state is RoomFinderLoaded) {
-            _equipmentFilter = state.roomfinderData.equipments;
-            _roomTypeFilter = state.roomfinderData.roomTypes;
-            return _getLoadedContent();
-          } else if (state is RoomFinderLoadingError) {
-            return _getErrorContent();
-          } else {
-            return _getErrorContent();
-          }
-        },
-      ),
-    );
-  }
-
-  Widget _getLoadedContent() {
-    return RefreshIndicator(
-      color: Theme.of(context).primaryColor,
-      child: Column(
-        children: <Widget>[
-          FreeRoomsFilter(
+  Widget _getLoadedContent() => RefreshIndicator(
+        color: Theme.of(context).primaryColor,
+        onRefresh: _refresh,
+        child: Column(
+          children: <Widget>[
+            FreeRoomsFilter(
               equipmentFilter: _equipmentFilter,
-              roomTypeFilter: _roomTypeFilter),
-          //get from here all filter infos, give filter var
-          Expanded(
-            child: _freeRoomsItemsListView(),
-          ),
-        ],
-      ),
-      onRefresh: _refresh,
-    );
-  }
+              roomTypeFilter: _roomTypeFilter,
+            ),
+            //get from here all filter infos, give filter var
+            Expanded(
+              child: _freeRoomsItemsListView(),
+            ),
+          ],
+        ),
+      );
 
   Widget _getLoadingContent() => Center(
-          child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          LoadingIndicator(context).get(),
-          const SizedBox(height: 8.0),
-          Text(
-            _loc.roomfinder_overview_loading,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20),
-          ),
-        ],
-      ));
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            LoadingIndicator(context).get(),
+            const SizedBox(height: 8),
+            Text(
+              _loc.roomfinder_overview_loading,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20),
+            ),
+          ],
+        ),
+      );
 
-  Widget _getErrorContent() {
-    return RefreshIndicator(
+  Widget _getErrorContent() => RefreshIndicator(
+        onRefresh: _refresh,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-              child: Center(
-                child: Text(
-                  _loc.roomfinder_overview_error,
-                  textAlign: TextAlign.center,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+                child: Center(
+                  child: Text(
+                    _loc.roomfinder_overview_error,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
-            ),
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: Color(int.parse("0xffcfd1d1")),
-              child: IconButton(
-                icon: const Icon(Icons.refresh_outlined,
-                    size: 30, color: Colors.black),
-                tooltip: _loc.roomfinder_overview_refresh,
-                onPressed: _refresh,
-              ),
-            )
-          ]),
+              CircleAvatar(
+                radius: 28,
+                backgroundColor: Color(int.parse('0xffcfd1d1')),
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.refresh_outlined,
+                    size: 30,
+                    color: Colors.black,
+                  ),
+                  tooltip: _loc.roomfinder_overview_refresh,
+                  onPressed: _refresh,
+                ),
+              )
+            ],
+          ),
         ),
-        onRefresh: _refresh);
-  }
+      );
 
-  Widget _freeRoomsItemsListView() {
-    return BlocConsumer(
-      bloc: BlocProvider.of<RoomFinderBloc>(context),
-      builder: buildUiOnState,
-      listener: buildUiOnState,
-    );
-  }
+  Widget _freeRoomsItemsListView() => BlocConsumer(
+        bloc: BlocProvider.of<RoomFinderBloc>(context),
+        builder: buildUiOnState,
+        listener: buildUiOnState,
+      );
 
   Widget buildUiOnState(BuildContext context, RoomFinderState state) {
     if (state is RoomFinderUninitialized) {
@@ -196,8 +157,6 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     } else if (state is RoomFinderLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
-      // init campus with retrieved rooms
-      _campus.initCampus(state.buildings);
       // init campus with retrieved rooms
       _campus.initCampus(state.buildings);
       sortSelectedFacultyRoomsFirst(state.buildings);
@@ -218,20 +177,63 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
     return ListView(
       children: [
         // nearestRoomItemWidget
-        OverviewItemWidget(building: null, campus: _campus),
+        OverviewItemWidget(campus: _campus),
         ListView.builder(
           primary: false,
           shrinkWrap: true,
           itemCount:
               _searching ? _searchedFreeRooms.length : _freeRoomsItems.length,
-          itemBuilder: (BuildContext context, int index) => OverviewItemWidget(
-            building: (_searching
-                ? _searchedFreeRooms[index]
-                : _freeRoomsItems[index]),
+          itemBuilder: (context, index) => OverviewItemWidget(
+            building:
+                _searching ? _searchedFreeRooms[index] : _freeRoomsItems[index],
             campus: _campus,
           ),
         )
       ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_loc.roomfinder_overview_title.toUpperCase()),
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.map),
+            onPressed: () async => Navigator.pushNamed(
+              context,
+              PdfFromUrlScreen.routeName,
+              arguments: PdfScreenArguments(
+                title: _loc.roomfinder_overview_pdf_title,
+                pdfUrl: campusPlanUrl,
+                errorMessage: _loc.roomfinder_overview_pdf_error,
+              ),
+            ),
+          )
+        ],
+        centerTitle: true,
+      ),
+      body: BlocBuilder(
+        bloc: BlocProvider.of<RoomFinderBloc>(context),
+        builder: (context, state) {
+          if (state is RoomFinderUninitialized) {
+            return _getLoadingContent();
+          } else if (state is RoomFinderLoading) {
+            return _getLoadingContent();
+          } else if (state is RoomFinderLoaded) {
+            _equipmentFilter = state.roomfinderData.equipments;
+            _roomTypeFilter = state.roomfinderData.roomTypes;
+            return _getLoadedContent();
+          } else if (state is RoomFinderLoadingError) {
+            return _getErrorContent();
+          } else {
+            return _getErrorContent();
+          }
+        },
+      ),
     );
   }
 }

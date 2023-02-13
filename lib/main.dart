@@ -4,12 +4,14 @@ import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
+import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/data/data_bloc.dart';
@@ -21,16 +23,18 @@ import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
-import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
-import 'package:oth_app/firebase_options.dart';
 import 'package:oth_app/config/debug_config.dart';
+import 'package:oth_app/firebase_options.dart';
+import 'package:oth_app/helpers/colors_helper.dart';
 import 'package:oth_app/helpers/data_helper.dart';
-import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
+import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/repositories/election_repository.dart';
@@ -48,17 +52,18 @@ import 'package:oth_app/screens/info/acknowledgements_screen.dart';
 import 'package:oth_app/screens/info/copyright_screen.dart';
 import 'package:oth_app/screens/info/dsgvo_statement_screen.dart';
 import 'package:oth_app/screens/info/feedback_screen.dart';
+import 'package:oth_app/screens/info/help_screen.dart';
 import 'package:oth_app/screens/info/info_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
-import 'package:oth_app/screens/info/help_screen.dart';
 import 'package:oth_app/screens/job_market/job_item_detail_screen.dart';
-import 'package:oth_app/screens/pdf_from_data_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_favorites_screen.dart';
 import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
+import 'package:oth_app/screens/pdf_from_data_screen.dart';
+import 'package:oth_app/screens/pdf_from_url_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_detail_rooms_screen.dart';
-import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_nearest_rooms_screen.dart';
+import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/settings/languages_screen.dart';
 import 'package:oth_app/screens/settings/notifications_screen.dart';
 import 'package:oth_app/screens/settings/settings_screen.dart';
@@ -66,22 +71,18 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/services/languages_service.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:provider/provider.dart';
-import 'package:oth_app/screens/pdf_from_url_screen.dart';
-import 'package:oth_app/screens/webview_screen.dart';
+import 'package:provider/single_child_widget.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-import 'blocs/bus_connection/bus_connection_bloc.dart';
-import 'helpers/colors_helper.dart';
-import 'models/election/election_info.dart';
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
-// Streams are created so that app can respond to notification-related events since the plugin is initialised in the `main` function
+// Streams are created so that app can respond to notification-related events
+// since the plugin is initialised in the `main` function
 final BehaviorSubject<ReceivedNotification> didReceiveLocalNotificationSubject =
     BehaviorSubject<ReceivedNotification>();
 
@@ -89,16 +90,17 @@ final BehaviorSubject<String> selectNotificationSubject =
     BehaviorSubject<String>();
 
 class ReceivedNotification {
+  ReceivedNotification({
+    @required this.id,
+    @required this.title,
+    @required this.body,
+    @required this.payload,
+  });
+
   final int id;
   final String title;
   final String body;
   final String payload;
-
-  ReceivedNotification(
-      {@required this.id,
-      @required this.title,
-      @required this.body,
-      @required this.payload});
 }
 
 class CustomPageViewScrollPhysics extends ScrollPhysics {
@@ -106,9 +108,8 @@ class CustomPageViewScrollPhysics extends ScrollPhysics {
       : super(parent: parent);
 
   @override
-  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) {
-    return CustomPageViewScrollPhysics(parent: buildParent(ancestor));
-  }
+  CustomPageViewScrollPhysics applyTo(ScrollPhysics ancestor) =>
+      CustomPageViewScrollPhysics(parent: buildParent(ancestor));
 
   @override
   SpringDescription get spring => const SpringDescription(
@@ -122,35 +123,41 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Trust OTH-API with public certificate
-  ByteData data =
-      await PlatformAssetBundle().load('assets/ca/oth_app_server.crt');
+  final data = await PlatformAssetBundle().load('assets/ca/oth_app_server.crt');
   SecurityContext.defaultContext
       .setTrustedCertificatesBytes(data.buffer.asUint8List());
 
   // Android initialization settings of local notifications
-  var initializationSettingsAndroid =
-      const AndroidInitializationSettings('app_icon');
+  const initializationSettingsAndroid =
+      AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
-  var initializationSettingsIOS = IOSInitializationSettings(
-      onDidReceiveLocalNotification:
-          (int id, String title, String body, String payload) async {
-    didReceiveLocalNotificationSubject.add(ReceivedNotification(
-        id: id, title: title, body: body, payload: payload));
-  });
+  final initializationSettingsIOS = IOSInitializationSettings(
+    onDidReceiveLocalNotification: (id, title, body, payload) =>
+        didReceiveLocalNotificationSubject.add(
+      ReceivedNotification(
+        id: id,
+        title: title,
+        body: body,
+        payload: payload,
+      ),
+    ),
+  );
 
   // initialize the settings
-  var initializationSettings = InitializationSettings(
-      android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
-  await flutterLocalNotificationsPlugin.initialize(initializationSettings,
-      onSelectNotification: (String payload) async {
-    selectNotificationSubject.add(payload);
-  });
+  final initializationSettings = InitializationSettings(
+    android: initializationSettingsAndroid,
+    iOS: initializationSettingsIOS,
+  );
+  await flutterLocalNotificationsPlugin.initialize(
+    initializationSettings,
+    onSelectNotification: selectNotificationSubject.add,
+  );
 
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // restrict the app orientation to portrait
-  SystemChrome.setPreferredOrientations([
+  await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) => runApp(const OthApp()));
@@ -161,10 +168,10 @@ class OthApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     return MultiProvider(
-      providers: [
+      providers: <SingleChildWidget>[
         // Change Notifier
         ChangeNotifierProvider(create: (_) => Config()),
         ChangeNotifierProvider(create: (_) => LanguagesStore()),
@@ -174,41 +181,44 @@ class OthApp extends StatelessWidget {
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
         BlocProvider<NearestRoomFinderBloc>(
-            create: (context) => NearestRoomFinderBloc()),
+          create: (context) => NearestRoomFinderBloc(),
+        ),
         BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
         BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()),
         BlocProvider<BusConnectionPlanBloc>(
-            create: (context) => BusConnectionPlanBloc()),
+          create: (context) => BusConnectionPlanBloc(),
+        ),
         BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
         BlocProvider<FeatureButtonOrderBloc>(
-            create: (context) => FeatureButtonOrderBloc()),
+          create: (context) => FeatureButtonOrderBloc(),
+        ),
         BlocProvider<PushNotificationBloc>(
-            create: (_) => PushNotificationBloc()),
+          create: (_) => PushNotificationBloc(),
+        ),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{
           LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
         },
-        child: Consumer<LanguagesStore>(builder: (context, languageStore, _) {
-          return MaterialApp(
+        child: Consumer<LanguagesStore>(
+          builder: (context, languageStore, _) => MaterialApp(
             title: (loc?.main_title ?? '').toUpperCase(),
-            showSemanticsDebugger: false,
             theme: ThemeData(
-              primaryColor: ColorsHelper.PRIMARY_COLOR,
+              primaryColor: ColorsHelper.primaryColor,
               colorScheme: ColorScheme.fromSwatch(
-                      primarySwatch: ColorsHelper.PRIMARY_SWATCH)
-                  .copyWith(secondary: ColorsHelper.SECONDARY_COLOR),
+                primarySwatch: ColorsHelper.primarySwatch,
+              ).copyWith(secondary: ColorsHelper.secondaryColor),
               buttonTheme: ButtonThemeData(
                 buttonColor: Theme.of(context).colorScheme.secondary,
                 textTheme: ButtonTextTheme.primary,
               ),
-              canvasColor: ColorsHelper.CANVAS_COLOR,
-              focusColor: ColorsHelper.FOCUS_COLOR,
+              canvasColor: ColorsHelper.canvasColor,
+              focusColor: ColorsHelper.focusColor,
               fontFamily: 'ABeeZee',
             ),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -221,14 +231,12 @@ class OthApp extends StatelessWidget {
                 case EventDetailScreen.routeName:
                   if (arguments is Event) {
                     return MaterialPageRoute(
-                      builder: (context) {
-                        return EventDetailScreen(
-                          event: arguments,
-                        );
-                      },
+                      builder: (context) => EventDetailScreen(
+                        event: arguments,
+                      ),
                     );
                   } else {
-                    // TODO: throw error
+                    // TODO(unknown): throw error
                     return null;
                   }
                   break;
@@ -263,8 +271,8 @@ class OthApp extends StatelessWidget {
               RoomFinderDetailRoomsScreen.routeName: (ctx) =>
                   const RoomFinderDetailRoomsScreen(),
               RoomFinderNearestRoomsScreen.routeName: (ctx) =>
-                const RoomFinderNearestRoomsScreen(),
-            JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
+                  const RoomFinderNearestRoomsScreen(),
+              JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
               JobMarketFavoritesScreen.routeName: (ctx) =>
                   const JobMarketFavoritesScreen(),
               JobItemDetailScreen.routeName: (ctx) =>
@@ -290,22 +298,24 @@ class OthApp extends StatelessWidget {
               CandidateDetailScreen.routeName: (ctx) =>
                   const CandidateDetailScreen(),
             },
-          );
-        }),
+          ),
+        ),
       ),
     );
   }
 }
 
 class HomeScreen extends StatefulWidget {
-  static const routeName = "/home-screen";
-
   const HomeScreen({Key key}) : super(key: key);
 
+  static const routeName = '/home-screen';
+
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
+// WidgetsBindingObserver can be used as a mixin
+// ignore: prefer_mixin
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   AppLocalizations _loc;
   StreamSubscription<String> _selectListener;
@@ -313,207 +323,231 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   void initState() {
-    DataHelper.initBlocs(context);
+    unawaited(initBlocs(context));
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _didReceiveListener = didReceiveLocalNotificationSubject.stream
-        .listen((ReceivedNotification receivedNotification) async {
-      await showDialog(
+    _didReceiveListener = didReceiveLocalNotificationSubject.stream.listen(
+      (receivedNotification) async => showDialog(
         context: context,
-        builder: (BuildContext context) => CupertinoAlertDialog(
+        builder: (context) => CupertinoAlertDialog(
           title: receivedNotification.title != null
               ? Text(receivedNotification.title)
               : null,
           content: receivedNotification.body != null
               ? Text(receivedNotification.body)
               : null,
-          actions: [
+          actions: <Widget>[
             CupertinoDialogAction(
               isDefaultAction: true,
               child: Text(_loc?.home_received_notification_okay ?? ''),
-              onPressed: () async {
+              onPressed: () {
                 Navigator.of(context, rootNavigator: true).pop();
                 goToScreenAfterNotification(receivedNotification.payload);
               },
             )
           ],
         ),
-      );
-    });
+      ),
+    );
     _selectListener =
-        selectNotificationSubject.stream.listen((String payload) async {
-      goToScreenAfterNotification(payload);
-    });
+        selectNotificationSubject.stream.listen(goToScreenAfterNotification);
   }
 
-  void goToScreenAfterNotification(String payload) async {
-    if (payload != null && payload != "") {
-      Map<String, dynamic> jsonPayload = json.decode(payload);
+  void goToScreenAfterNotification(String payload) {
+    if (payload != null && payload != '') {
+      final Map<String, dynamic> jsonPayload = json.decode(payload);
 
       Navigator.of(context).popUntil((route) => route.isFirst);
 
-      if (jsonPayload.containsKey("event")) {
-        AppLogger.d("Received Event Payload.");
-        Navigator.pushNamed(context, CalendarOverviewScreen.routeName);
-        Navigator.pushNamed(context, EventDetailScreen.routeName,
-            arguments: Event.fromJson(jsonPayload["event"]));
-      } else if (jsonPayload.containsKey("timetableOccurrence") &&
-          jsonPayload.containsKey("subject")) {
-        AppLogger.d("Received TimetableOccurrence Payload.");
-        Navigator.pushNamed(context, TimetableScreen.routeName);
-        Navigator.pushNamed(context, TimetableOccurrenceScreen.routeName,
-            arguments:
-                TimetableOccurrenceScreenArguments.fromJson(jsonPayload));
-      } else if (jsonPayload.containsKey("elections")) {
-        AppLogger.d("Received Election Payload.");
-        Navigator.pushNamed(context, ElectionOverviewScreen.routeName);
+      if (jsonPayload.containsKey('event')) {
+        AppLogger.d('Received Event Payload.');
+        unawaited(
+          Navigator.pushNamed(context, CalendarOverviewScreen.routeName),
+        );
+        unawaited(
+          Navigator.pushNamed(
+            context,
+            EventDetailScreen.routeName,
+            arguments: Event.fromJson(jsonPayload['event']),
+          ),
+        );
+      } else if (jsonPayload.containsKey('timetableOccurrence') &&
+          jsonPayload.containsKey('subject')) {
+        AppLogger.d('Received TimetableOccurrence Payload.');
+        unawaited(Navigator.pushNamed(context, TimetableScreen.routeName));
+        unawaited(
+          Navigator.pushNamed(
+            context,
+            TimetableOccurrenceScreen.routeName,
+            arguments: TimetableOccurrenceScreenArguments.fromJson(jsonPayload),
+          ),
+        );
+      } else if (jsonPayload.containsKey('elections')) {
+        AppLogger.d('Received Election Payload.');
+        unawaited(
+          Navigator.pushNamed(context, ElectionOverviewScreen.routeName),
+        );
       } else {
-        AppLogger.d("Unknown payload received:" + payload);
+        AppLogger.d('Unknown payload received:$payload');
       }
     } else {
-      AppLogger.d("No notification payload received.");
+      AppLogger.d('No notification payload received.');
     }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _selectListener.cancel();
-    _didReceiveListener.cancel();
+    unawaited(_selectListener.cancel());
+    unawaited(_didReceiveListener.cancel());
     super.dispose();
   }
 
-  /// Checks whether there are currently elections and displays the election button if data from the backend is provided
-  /// Note: In debug mode you can (de)activate the election button in the debug_config.dart
+  /// Checks whether there are currently elections and displays the election
+  ///  button if data from the backend is provided
+  /// Note: In debug mode you can (de)activate the election button in the
+  ///  debug_config.dart
   Widget _buildElectionButton() {
-    ElectionRepository electionRepository = ElectionRepository.instance;
+    final electionRepository = ElectionRepository.instance;
+
     return FutureBuilder(
-        future: electionRepository.fetchElectionInfo(),
-        builder: (context, AsyncSnapshot<ElectionInfo> snapshot) {
-          if (snapshot.hasData) {
-            DateTime dateNow = DateTime.now();
-            ElectionInfo electionInfo = snapshot.data;
+      // Future has to be used for the FutureBuilder
+      // ignore: discarded_futures
+      future: electionRepository.fetchElectionInfo(),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          final dateNow = DateTime.now();
+          final ElectionInfo electionInfo = snapshot.data;
 
-            if (ElectionInformationHelper.isElectionInTime(
-                    electionInfo, dateNow) ||
-                (DebugConfig.activeElectionScreenInDebug(kReleaseMode))) {
-              // format text for button
-              DateFormat formatter = DateFormat("dd. MMM", "de_DE");
-              String date = formatter.format(electionInfo.electionStart) +
-                  " - " +
-                  formatter.format(electionInfo.electionEnd);
-              // get year for heading
-              String heading =
-                  '${_loc.main_election_heading} ${DateFormat("yyyy").format(electionInfo.electionStart)}';
+          if (isElectionInTime(electionInfo, dateNow) ||
+              (activeElectionScreenInDebug(isReleaseMode: kReleaseMode))) {
+            // format text for button
+            final formatter = DateFormat('dd. MMM', 'de_DE');
+            final date = '${formatter.format(electionInfo.electionStart)} - '
+                '${formatter.format(electionInfo.electionEnd)}';
+            // get year for heading
+            final heading = '${_loc.main_election_heading} '
+                '${DateFormat("yyyy").format(electionInfo.electionStart)}';
 
-              // scaling
-              double maxHeight = MediaQuery.of(context).size.height / 8;
-              double maxWidth = MediaQuery.of(context).size.width * 0.9;
-              double marginLeftRight = MediaQuery.of(context).size.width * 0.05;
-              double containerHeight = 35;
+            // scaling
+            final maxHeight = MediaQuery.of(context).size.height / 8;
+            final maxWidth = MediaQuery.of(context).size.width * 0.9;
+            final marginLeftRight = MediaQuery.of(context).size.width * 0.05;
+            const containerHeight = 35.0;
 
-              return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: <Widget>[
-                    Container(
-                      height: containerHeight * 2,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Colors.black26,
-                            offset: Offset(0.0, 5.0),
-                            blurRadius: 5.0,
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: <Widget>[
+                Container(
+                  height: containerHeight * 2,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(5),
+                    boxShadow: const <BoxShadow>[
+                      BoxShadow(
+                        color: Colors.black26,
+                        offset: Offset(0, 5),
+                        blurRadius: 5,
+                      ),
+                    ],
+                  ),
+                  constraints: BoxConstraints(
+                    maxHeight: maxHeight,
+                    maxWidth: maxWidth,
+                  ),
+                  margin: EdgeInsets.only(
+                    left: marginLeftRight,
+                    right: marginLeftRight,
+                  ),
+                  child: Semantics(
+                    child: MaterialButton(
+                      padding: EdgeInsets.zero,
+                      minWidth: double.infinity,
+                      color: Theme.of(context).colorScheme.secondary,
+                      onPressed: () async => Navigator.of(context)
+                          .pushNamed(ElectionOverviewScreen.routeName),
+                      child: Column(
+                        children: <Widget>[
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(5),
+                              color: Theme.of(context).primaryColor,
+                            ),
+                            height: containerHeight,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: <Widget>[
+                                ImageIcon(
+                                  const AssetImage(
+                                    'assets/icons/election/dropping-vote-in-box.png',
+                                  ),
+                                  size: 30,
+                                  color:
+                                      Theme.of(context).colorScheme.secondary,
+                                ),
+                                Text(
+                                  heading,
+                                  style: TextStyle(
+                                    color:
+                                        Theme.of(context).colorScheme.secondary,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.arrow_forward_ios,
+                                  color:
+                                      Theme.of(context).colorScheme.secondary,
+                                  size: 24,
+                                )
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            height: containerHeight,
+                            child: Center(
+                              child: Text(
+                                date,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
-                      constraints: BoxConstraints(
-                          maxHeight: maxHeight, maxWidth: maxWidth),
-                      margin: EdgeInsets.only(
-                          left: marginLeftRight, right: marginLeftRight),
-                      child: Semantics(
-                        child: MaterialButton(
-                          padding: const EdgeInsets.all(0),
-                          minWidth: double.infinity,
-                          color: Theme.of(context).colorScheme.secondary,
-                          onPressed: () => Navigator.of(context)
-                              .pushNamed(ElectionOverviewScreen.routeName),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(5),
-                                  color: Theme.of(context).primaryColor,
-                                ),
-                                height: containerHeight,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    ImageIcon(
-                                      const AssetImage(
-                                          "assets/icons/election/dropping-vote-in-box.png"),
-                                      size: 30,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                    ),
-                                    Text(heading,
-                                        style: TextStyle(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .secondary,
-                                            fontSize: 18)),
-                                    Icon(Icons.arrow_forward_ios,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .secondary,
-                                        size: 24)
-                                  ],
-                                ),
-                              ),
-                              SizedBox(
-                                height: containerHeight,
-                                child: Center(
-                                  child: Text(
-                                    date,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                        fontSize: 16, color: Colors.black),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                     ),
-                  ]);
-            } else {
-              return Container();
-            }
+                  ),
+                ),
+              ],
+            );
           } else {
-            // is also called when ElectionInfo == null
-            // this happens e. g. when API responds with code 404
             return Container();
           }
-        });
+        } else {
+          // is also called when ElectionInfo == null
+          // this happens e. g. when API responds with code 404
+          return Container();
+        }
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
 
-    // FutureBuilder is used because there has to be checked asynchronously whether
-    // there is already configuration stored on the device (with shared_preferences)
+    // FutureBuilder is used because there has to be checked asynchronously
+    // whether there is already configuration stored on the device
+    // (with shared_preferences)
     return FutureBuilder(
       future:
+          // Future has to be used for the FutureBuilder
+          // ignore: discarded_futures
           Provider.of<Config>(context, listen: false).checkForStoredConfig(),
       builder: (ctx, configResultSnapshot) {
         if (configResultSnapshot.connectionState == ConnectionState.done) {
-          return !configResultSnapshot.data
+          return !configResultSnapshot.hasData
               ? const FirstConfigScreen()
               : Scaffold(
                   appBar: AppBar(
@@ -523,22 +557,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       IconButton(
                         icon: const Icon(Icons.settings),
                         tooltip: _loc.main_tooltip_settings,
-                        onPressed: () {
-                          Navigator.of(context)
-                              .pushNamed(SettingsScreen.routeName);
-                        },
+                        onPressed: () async => Navigator.of(context)
+                            .pushNamed(SettingsScreen.routeName),
                       ),
                       IconButton(
                         icon: const Icon(Icons.info_outline),
                         tooltip: _loc.main_tooltip_informations,
-                        onPressed: () {
-                          Navigator.of(context).pushNamed(InfoScreen.routeName);
-                        },
+                        onPressed: () async => Navigator.of(context)
+                            .pushNamed(InfoScreen.routeName),
                       ),
                     ],
                   ),
                   body: RearrangeableFeaturePageview(
-                      electionButton: _buildElectionButton()));
+                    electionButton: _buildElectionButton(),
+                  ),
+                );
         } else {
           return const Scaffold();
         }

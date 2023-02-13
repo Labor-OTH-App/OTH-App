@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -12,120 +13,42 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 
 class EventTile extends StatelessWidget {
+  const EventTile({
+    Key key,
+    this.event,
+    this.color,
+    this.roundedCorners,
+    this.activeNotifications,
+  }) : super(key: key);
+
   final Event event;
   final Color color;
   final bool roundedCorners;
-  final double _listTileHeight = 68.0;
   final List<PendingNotificationRequest> activeNotifications;
 
-  const EventTile(
-      {Key key,
-      this.event,
-      this.color,
-      this.roundedCorners,
-      this.activeNotifications})
-      : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    NewsFeedState state = BlocProvider.of<NewsFeedBloc>(context).state;
-    Faculty faculty;
-
-    if (state is NewsFeedLoaded) {
-      for (Faculty f in state.faculties) {
-        if (event.categories.contains("Fakultät " + f.identifier)) {
-          faculty = f;
-          break;
-        }
-
-        if (f.identifier == "ARC") {
-          if (event.categories.contains("Fakultät A")) {
-            faculty = f;
-            break;
-          }
-        }
-      }
-    }
-
-    event.faculty = faculty;
-    return InkWell(
-        onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
-            arguments: event),
-        child: Padding(
-          padding: const EdgeInsets.only(right: 5),
-          child: Container(
-            decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(roundedCorners ? 8.0 : 0.0),
-                  bottomRight: Radius.circular(roundedCorners ? 8.0 : 0.0),
-                )),
-            height: _listTileHeight,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 6.0, bottom: 4.0),
-                  child: Container(
-                    width: 5,
-                    height: _listTileHeight,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4.0),
-                        color: faculty != null
-                            ? faculty.color
-                            : Colors.transparent),
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 42.0, right: 8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          event.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.subtitle1,
-                        ),
-                        Text(
-                          DateHelper.getFormattedHourString(context, event),
-                          style: Theme.of(context).textTheme.bodyText2.copyWith(
-                              color: Theme.of(context).textTheme.caption.color),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                getNotificationIcon()
-              ],
-            ),
-          ),
-        ));
-  }
+  double get _listTileHeight => 68;
 
   Widget getNotificationIcon() {
     try {
-      List<PendingNotificationRequest> r = activeNotifications
-          .where((element) =>
-              (Event.fromJson(jsonDecode(element.payload)["event"]).eventId ==
-                  event.eventId) &&
-              Event.fromJson(jsonDecode(element.payload)["event"]).startTime ==
-                  event.startTime)
-          .toList();
-      if (r != null &&
-          Event.fromJson(jsonDecode(r.first.payload)["event"]).eventId ==
-              event.eventId &&
-          Event.fromJson(jsonDecode(r.first.payload)["event"]).startTime ==
+      final request = activeNotifications.where((element) {
+        final jsonEvent =
+            Map<String, dynamic>.from(jsonDecode(element.payload));
+        return (Event.fromJson(jsonEvent['event']).eventId == event.eventId) &&
+            Event.fromJson(jsonEvent['event']).startTime == event.startTime;
+      }).toList();
+      final jsonFirstEvent =
+          Map<String, dynamic>.from(jsonDecode(request.first.payload));
+      if (request != null &&
+          Event.fromJson(jsonFirstEvent['event']).eventId == event.eventId &&
+          Event.fromJson(jsonFirstEvent['event']).startTime ==
               event.startTime) {
         return Container(
           padding: const EdgeInsets.all(3),
           decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              //borderRadius: BorderRadius.circular(10),
-              color: Colors.deepOrange),
+            shape: BoxShape.circle,
+            //borderRadius: BorderRadius.circular(10),
+            color: Colors.deepOrange,
+          ),
           constraints: const BoxConstraints(
             minWidth: 13,
             minHeight: 13,
@@ -134,9 +57,107 @@ class EventTile extends StatelessWidget {
       } else {
         return Container();
       }
-    } catch (error, stacktrace) {
-      AppLogger.e("Error while getting notification icon.", error, stacktrace);
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while getting notification icon.', error, stacktrace);
       return Container();
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = BlocProvider.of<NewsFeedBloc>(context).state;
+    Faculty faculty;
+
+    if (state is NewsFeedLoaded) {
+      for (final fac in state.faculties) {
+        if (event.categories.contains('Fakultät ${fac.identifier}')) {
+          faculty = fac;
+          break;
+        }
+
+        if (fac.identifier == 'ARC') {
+          if (event.categories.contains('Fakultät A')) {
+            faculty = fac;
+            break;
+          }
+        }
+      }
+    }
+
+    event.faculty = faculty;
+    return InkWell(
+      onTap: () async => Navigator.pushNamed(
+        context,
+        EventDetailScreen.routeName,
+        arguments: event,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(right: 5),
+        child: Container(
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(roundedCorners ? 8.0 : 0.0),
+              bottomRight: Radius.circular(roundedCorners ? 8.0 : 0.0),
+            ),
+          ),
+          height: _listTileHeight,
+          child: Row(
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.only(top: 6, bottom: 4),
+                child: Container(
+                  width: 5,
+                  height: _listTileHeight,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    color: faculty != null ? faculty.color : Colors.transparent,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 42, right: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        event.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.subtitle1,
+                      ),
+                      Text(
+                        getFormattedHourString(context, event),
+                        style: Theme.of(context).textTheme.bodyText2.copyWith(
+                              color: Theme.of(context).textTheme.caption.color,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              getNotificationIcon()
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty<Event>('event', event))
+      ..add(ColorProperty('color', color))
+      ..add(DiagnosticsProperty<bool>('roundedCorners', roundedCorners))
+      ..add(
+        IterableProperty<PendingNotificationRequest>(
+          'activeNotifications',
+          activeNotifications,
+        ),
+      );
   }
 }
