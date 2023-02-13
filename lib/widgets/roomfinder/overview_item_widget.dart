@@ -57,7 +57,7 @@ class OverviewItemWidget extends StatelessWidget {
 
   Widget _buildPlanDialog(BuildContext context, AppLocalizations loc) {
     final size = MediaQuery.of(context).size;
-    final List<Plan> plans = building.plans.where((e) => e.url.isNotEmpty);
+    final plans = building.plans.where((e) => e.url.isNotEmpty).toList();
 
     return AlertDialog(
       title: Text(
