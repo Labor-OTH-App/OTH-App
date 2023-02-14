@@ -56,6 +56,7 @@ class OverviewItemWidget extends StatelessWidget {
 
   Widget _buildPlanDialog(BuildContext context, AppLocalizations loc) {
     final size = MediaQuery.of(context).size;
+    final plans = building.plans.where((e) => e.url.isNotEmpty).toList();
 
     return AlertDialog(
       title: Text(
@@ -70,9 +71,9 @@ class OverviewItemWidget extends StatelessWidget {
             height: size.height * 0.21,
             width: size.width * 0.75,
             child: ListView.builder(
-              itemCount: building.plans.length,
+              itemCount: plans.length,
               itemBuilder: (context, index) {
-                final plan = building.plans[index];
+                final plan = plans[index];
 
                 final description = getFloorDescription(plan.floor);
 
