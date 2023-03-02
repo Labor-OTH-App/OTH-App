@@ -1,23 +1,22 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
+import 'package:oth_app/blocs/bus_connection/bus_connection_state.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/bus_connection/bus_line.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 import 'package:oth_app/repositories/bus_connection_repository.dart';
 
-import 'bus_connection_event.dart';
-import 'bus_connection_state.dart';
-
 class BusConnectionPlanBloc
     extends Bloc<BusConnectionPlanEvent, BusConnectionPlanState> {
-  BusConnectionRepository _busConnectionRepository;
-
-  List<BusLine> _busLine;
-
   BusConnectionPlanBloc() {
     _busConnectionRepository = BusConnectionRepository.instance;
     _busLine = [];
   }
 
+  BusConnectionRepository _busConnectionRepository;
+  List<BusLine> _busLine;
   BusStartLocation _selectedBusStartLocation;
 
   @override
@@ -25,7 +24,8 @@ class BusConnectionPlanBloc
 
   @override
   Stream<BusConnectionPlanState> mapEventToState(
-      BusConnectionPlanEvent event) async* {
+    BusConnectionPlanEvent event,
+  ) async* {
     try {
       yield BusConnectionPlanLoading();
       if (event is InitBusConnectionPlan) {
@@ -35,14 +35,16 @@ class BusConnectionPlanBloc
             .fetchBusLinePlan(_selectedBusStartLocation);
       } else if (event is UpdateSelectedBusStartLocation) {
         _selectedBusStartLocation = event.busStartLocation;
-        _busConnectionRepository
-            .storeSelectedBusStartLocation(_selectedBusStartLocation);
+        unawaited(
+          _busConnectionRepository
+              .storeSelectedBusStartLocation(_selectedBusStartLocation),
+        );
         _busLine = await _busConnectionRepository
             .fetchBusLinePlan(_selectedBusStartLocation);
       }
       yield BusConnectionPlanLoaded(_busLine);
-    } catch (error, stacktrace) {
-      AppLogger.e("Error while loading bus connection.", error, stacktrace);
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading bus connection.', error, stacktrace);
       yield BusConnectionPlanLoadingError();
     }
   }

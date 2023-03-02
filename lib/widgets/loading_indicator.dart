@@ -1,26 +1,29 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'dart:async';
 import 'dart:io' show Platform;
 
-class LoadingIndicator {
-  final BuildContext context;
-  bool _hasPopped = false;
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
+class LoadingIndicator {
   LoadingIndicator(this.context);
+
+  final BuildContext context;
+
+  bool _hasPopped = false;
 
   void showV2() {
     _hasPopped = false;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (c) {
-        return WillPopScope(
+    unawaited(
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (c) => WillPopScope(
           onWillPop: _setHasPopped,
           child: Center(
             child: get(),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 
@@ -35,18 +38,16 @@ class LoadingIndicator {
     }
   }
 
-  void show(BuildContext context) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (c) => Center(
-        child: get(),
-      ),
-    );
-  }
+  Future<void> show(BuildContext context) async => showDialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (c) => Center(
+          child: get(),
+        ),
+      );
 
   Widget get() {
-    final bool isAndroid = Platform.isAndroid;
+    final isAndroid = Platform.isAndroid;
     return isAndroid
         ? CircularProgressIndicator(
             backgroundColor: Theme.of(context).primaryColor,

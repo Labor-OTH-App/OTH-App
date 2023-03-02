@@ -1,38 +1,93 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
-import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoomFinderDetailRoomsScreen extends StatefulWidget {
-  static const routeName = "/roomfinder_free_rooms_screen";
-
   const RoomFinderDetailRoomsScreen({Key key}) : super(key: key);
 
+  static const routeName = '/roomfinder_free_rooms_screen';
+
   @override
-  _RoomFinderDetailRoomsScreenState createState() =>
+  State<RoomFinderDetailRoomsScreen> createState() =>
       _RoomFinderDetailRoomsScreenState();
 }
 
 class _RoomFinderDetailRoomsScreenState
     extends State<RoomFinderDetailRoomsScreen> {
   AppLocalizations _loc;
-  Building buldings;
+  Building buildings;
   List<Equipment> _equipments;
+
+  Widget _getLoadingContent() => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            LoadingIndicator(context).get(),
+            const SizedBox(height: 8),
+            Text(
+              _loc.roomfinder_detail_rooms_loading,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 20),
+            ),
+          ],
+        ),
+      );
+
+  Widget _getErrorContent() => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Center(
+          child: Text(
+            _loc.roomfinder_detail_rooms_error,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+
+  Widget _getLoadedContent() => Scaffold(
+        appBar: _appBarView(),
+        body: ListView(
+          primary: true,
+          children: <Widget>[
+            _roomItemsListView(),
+          ],
+        ),
+      );
+
+  Widget _appBarView() => AppBar(
+        // show title without Gebäude if displaying nearest rooms
+        title: Text(
+          buildings.letter.length > 1
+              ? buildings.letter
+              : '${buildings.letter} ${_loc.roomfinder_detail_rooms_building}',
+        ),
+        centerTitle: true,
+      );
+
+  Widget _roomItemsListView() => ListView.builder(
+        primary: false,
+        shrinkWrap: true,
+        itemCount: buildings.rooms.length,
+        itemBuilder: (context, index) {
+          final room = buildings.rooms[index];
+          return RoomItemWidget(room: room, equipments: _equipments);
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
-    buldings = ModalRoute.of(context).settings.arguments;
+    buildings = ModalRoute.of(context).settings.arguments;
 
     return BlocBuilder(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
-      builder: (BuildContext context, RoomFinderState state) {
+      builder: (context, state) {
         if (state is RoomFinderUninitialized) {
           return _getLoadingContent();
         } else if (state is RoomFinderLoading) {
@@ -49,60 +104,9 @@ class _RoomFinderDetailRoomsScreenState
     );
   }
 
-  Widget _getLoadingContent() => Center(
-          child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          LoadingIndicator(context).get(),
-          const SizedBox(height: 8.0),
-          Text(
-            _loc.roomfinder_detail_rooms_loading,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20),
-          ),
-        ],
-      ));
-
-  Widget _getErrorContent() {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Center(
-        child: Text(
-          _loc.roomfinder_detail_rooms_error,
-          textAlign: TextAlign.center,
-        ),
-      ),
-    );
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Building>('buildings', buildings));
   }
-
-  Widget _getLoadedContent() {
-    return Scaffold(
-      appBar: _appBarView(),
-      body: ListView(
-        primary: true,
-        children: <Widget>[
-          _roomItemsListView(),
-        ],
-      ),
-    );
-  }
-
-  Widget _appBarView() => AppBar(
-      title:
-          Text('${buldings.letter} ${_loc.roomfinder_detail_rooms_building}'),
-      //freeRooms.faculties.join(',').toString()
-      centerTitle: true);
-
-  Widget _roomItemsListView() => ListView.builder(
-      primary: false,
-      shrinkWrap: true,
-      itemCount: buldings.rooms.length,
-      itemBuilder: (BuildContext context, int index) {
-        Room room = buldings.rooms[index];
-        var plan = buldings.plans
-            .firstWhere((plan) => plan.floor == room.floor, orElse: () => null);
-        var planUrl = plan?.url;
-        return RoomItemWidget(
-            room: room, equipments: _equipments, planUrl: planUrl);
-      });
 }

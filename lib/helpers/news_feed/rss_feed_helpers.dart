@@ -1,95 +1,90 @@
-import 'dart:io';
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
-import 'package:flutter/material.dart';
 import 'package:xml/xml.dart';
 
 class RssFeedHelpers {
-  static const String RZ_URL =
+  static const String rzUrl =
       'https://www.oth-regensburg.de/rechenzentrum/mitteilungen/rss.xml';
-  static const String BIB_URL =
+  static const String bibUrl =
       'https://www.oth-regensburg.de/hochschule/einrichtungen/hochschulbibliothek/rss-feed-nur-oth-app/rss.xml';
-  static const String PRESSE_URL =
+  static const String presseUrl =
       'https://www.oth-regensburg.de/presse/rss-feed-nur-oth-app/rss.xml';
-  static const String STUDIUM_URL =
+  static const String studiumUrl =
       'https://www.oth-regensburg.de/studentenverwaltung/rss-feed-nur-oth-app/rss.xml';
-  static const String GUT_URL =
+  static const String gutUrl =
       'https://www.oth-regensburg.de/hochschule/organisation/verwaltung/abteilung-gebaeude-und-technik/rss-feed-nur-oth-app/rss.xml';
 
-  List<String> months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec"
+  List<String> months = <String>[
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec'
   ];
 
-  List<Feed> getAdditionalFeeds() {
-    List<Feed> feeds = [];
-    feeds.add(Feed(rssUrl: RZ_URL, alias: 'Rechenzentrum'));
-    feeds.add(Feed(rssUrl: BIB_URL, alias: 'Bibliothek'));
-    feeds.add(Feed(rssUrl: PRESSE_URL, alias: 'Presse'));
-    feeds.add(Feed(rssUrl: GUT_URL, alias: 'Gebäude und Technik'));
-    return feeds;
-  }
+  List<Feed> getAdditionalFeeds() => <Feed>[
+        Feed(rssUrl: rzUrl, alias: 'Rechenzentrum'),
+        Feed(rssUrl: bibUrl, alias: 'Bibliothek'),
+        Feed(rssUrl: presseUrl, alias: 'Presse'),
+        Feed(rssUrl: gutUrl, alias: 'Gebäude und Technik')
+      ];
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
-    var httpClient = HttpClient();
-    List<FeedItem> result = [];
-    String error;
-    try {
-      var request = await httpClient.getUrl(Uri.parse(rssFeedUrl));
-      var response = await request.close();
-      if (response.statusCode == HttpStatus.ok) {
-        String rawOut = await response.transform(utf8.decoder).join();
-        Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
-        xmlOut
-            .map((node) => parseFeedItem(node, color))
-            .forEach((a) => result.add(a));
-      } else {
-        error = 'Error getting URL:\nHttp status ${response.statusCode}';
-      }
-    } catch (exception) {
-      error = "Error getting URL: $exception";
-    }
+    final httpClient = HttpClient();
+    final result = <FeedItem>[];
 
-    if (error != null) throw (error);
+    final request = await httpClient.getUrl(Uri.parse(rssFeedUrl));
+    final response = await request.close();
+    if (response.statusCode == HttpStatus.ok) {
+      final rawOut = await response.transform(utf8.decoder).join();
+      final Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
+      xmlOut.map((node) => parseFeedItem(node, color)).forEach(result.add);
+    } else {
+      throw Exception(
+        'Error getting URL:\nHttp status ${response.statusCode}',
+      );
+    }
 
     return result;
   }
 
   FeedItem parseFeedItem(XmlElement xml, Color color) {
-    String title = xml.findElements('title').single.text;
-    String descriptiontext = xml.findElements('description').single.text;
+    final title = xml.findElements('title').single.text;
+    final descriptiontext = xml.findElements('description').single.text;
 
-    var contentElements = xml.findElements('content:encoded');
-    String content = "";
+    final contentElements = xml.findElements('content:encoded');
+    var content = '';
     if (contentElements.isNotEmpty) {
       content = contentElements.first.text;
     }
 
-    String link = xml.findElements('link').single.text;
-    String dateRss = xml.findElements('pubDate').single.text;
+    final link = xml.findElements('link').single.text;
+    final dateRss = xml.findElements('pubDate').single.text;
 
-    DateFormat dateFormat = DateFormat("yyyy-MM-dd HH:mm:ss");
-    String year = dateRss.substring(12, 16);
-    String month = (months.indexOf(dateRss.substring(8, 11)) + 1).toString();
-    if (month.length == 1) month = "0" + month;
-    String day = dateRss.substring(5, 7);
-    String hour = dateRss.substring(17, 19);
-    String minute = dateRss.substring(20, 22);
-    String second = dateRss.substring(23, 25);
-    DateTime date = dateFormat.parse("$year-$month-$day $hour:$minute:$second");
-    String description = "<p>" + descriptiontext + "</p>";
+    final dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
+    final year = dateRss.substring(12, 16);
+    var month = (months.indexOf(dateRss.substring(8, 11)) + 1).toString();
+    if (month.length == 1) {
+      month = '0$month';
+    }
+    final day = dateRss.substring(5, 7);
+    final hour = dateRss.substring(17, 19);
+    final minute = dateRss.substring(20, 22);
+    final second = dateRss.substring(23, 25);
+    final date = dateFormat.parse('$year-$month-$day $hour:$minute:$second');
+    final description = '<p>$descriptiontext</p>';
 
     return FeedItem(title, description, link, date, content, color);
   }

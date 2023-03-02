@@ -1,75 +1,78 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CalendarSearchDelegate extends SearchDelegate<String> {
-  AppLocalizations _loc;
-
   CalendarSearchDelegate() : super(searchFieldLabel: 'Suche');
 
-  Widget _buildCalendarSearchingState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          const CircularProgressIndicator(backgroundColor: Colors.black),
-          const SizedBox(height: 10.0),
-          Text(
-            _loc.calendar_search_searching,
-            style: const TextStyle(fontSize: 18),
-          ),
-        ],
-      ),
-    );
-  }
+  AppLocalizations _loc;
 
-  Widget _buildDefaultErrorState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          const Icon(Icons.error, size: 60.0),
-          const SizedBox(height: 10.0),
-          Text(
-            _loc.calendar_search_searching_error,
-            style: const TextStyle(fontSize: 18),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _buildCalendarSearchingState() => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            const CircularProgressIndicator(backgroundColor: Colors.black),
+            const SizedBox(height: 10),
+            Text(
+              _loc.calendar_search_searching,
+              style: const TextStyle(fontSize: 18),
+            ),
+          ],
+        ),
+      );
+
+  Widget _buildDefaultErrorState() => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            const Icon(Icons.error, size: 60),
+            const SizedBox(height: 10),
+            Text(
+              _loc.calendar_search_searching_error,
+              style: const TextStyle(fontSize: 18),
+            ),
+          ],
+        ),
+      );
 
   Widget _buildCalendarEventsSearchResultsState(List<Event> events) {
-    List<Event> eventsInFuture = [];
-    List<Event> eventsInPast = [];
-    DateTime now = DateTime.now();
-    for (Event e in events) {
+    final eventsInFuture = <Event>[];
+    final eventsInPast = <Event>[];
+    final now = DateTime.now();
+    for (final e in events) {
       if (e.startTime.difference(now).isNegative) {
         eventsInPast.add(e);
       } else {
         eventsInFuture.add(e);
       }
     }
-    eventsInPast.sort((e1, e2) =>
-        e2.startTime.difference(now).compareTo(e1.startTime.difference(now)));
-    events = eventsInFuture + eventsInPast;
-    if (events.isNotEmpty) {
+    eventsInPast.sort(
+      (e1, e2) =>
+          e2.startTime.difference(now).compareTo(e1.startTime.difference(now)),
+    );
+    if (eventsInPast.isNotEmpty && eventsInFuture.isNotEmpty) {
       return ListView(
         primary: true,
-        children: [
-          eventsInFuture.isNotEmpty
-              ? _buildTitle('${_loc.calendar_search_upcoming_events}:')
-              : Container(),
-          eventsInFuture.isNotEmpty
-              ? _buildEvents(eventsInFuture)
-              : Container(),
-          eventsInPast.isNotEmpty
-              ? _buildTitle('${_loc.calendar_search_past_events}:')
-              : Container(),
-          eventsInPast.isNotEmpty ? _buildEvents(eventsInPast) : Container(),
+        children: <Widget>[
+          if (eventsInFuture.isNotEmpty)
+            _buildTitle('${_loc.calendar_search_upcoming_events}:')
+          else
+            Container(),
+          if (eventsInFuture.isNotEmpty)
+            _buildEvents(eventsInFuture)
+          else
+            Container(),
+          if (eventsInPast.isNotEmpty)
+            _buildTitle('${_loc.calendar_search_past_events}:')
+          else
+            Container(),
+          if (eventsInPast.isNotEmpty)
+            _buildEvents(eventsInPast)
+          else
+            Container(),
         ],
       );
     } else {
@@ -79,10 +82,10 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
           children: <Widget>[
             const Icon(
               Icons.search,
-              size: 60.0,
+              size: 60,
             ),
             const SizedBox(
-              height: 10.0,
+              height: 10,
             ),
             Text(
               '${_loc.calendar_search_query_not_found_1} \'$query\''
@@ -96,38 +99,35 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     }
   }
 
-  Widget _buildTitle(String text) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 8.0),
-      child: Text(
-        text,
-        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-      ),
-    );
-  }
+  Widget _buildTitle(String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        child: Text(
+          text,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+      );
 
-  Widget _buildEvents(List<Event> events) {
-    return ListView.separated(
-      primary: false,
-      shrinkWrap: true,
-      itemCount: events.length,
-      itemBuilder: (context, index) {
-        Event event = events[index];
-        return ListTile(
-          isThreeLine: true,
-          title: Text(event.name),
-          subtitle: Text(DateHelper.getFormattedDateString(context, event)),
-          onTap: () => Navigator.pushNamed(context, EventDetailScreen.routeName,
-              arguments: event),
-        );
-      },
-      separatorBuilder: (context, index) {
-        return const Divider(
+  Widget _buildEvents(List<Event> events) => ListView.separated(
+        primary: false,
+        shrinkWrap: true,
+        itemCount: events.length,
+        itemBuilder: (context, index) {
+          final event = events[index];
+          return ListTile(
+            isThreeLine: true,
+            title: Text(event.name),
+            subtitle: Text(getFormattedDateString(context, event)),
+            onTap: () async => Navigator.pushNamed(
+              context,
+              EventDetailScreen.routeName,
+              arguments: event,
+            ),
+          );
+        },
+        separatorBuilder: (context, index) => const Divider(
           color: Colors.black,
-        );
-      },
-    );
-  }
+        ),
+      );
 
   @override
   List<Widget> buildActions(BuildContext context) {
@@ -136,7 +136,7 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     return <Widget>[
       IconButton(
         tooltip: _loc.calendar_search_delete,
-        icon: const Icon((Icons.clear)),
+        icon: const Icon(Icons.clear),
         onPressed: () {
           query = '';
           showSuggestions(context);
@@ -152,7 +152,9 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     return IconButton(
       tooltip: _loc.calendar_search_back,
       icon: AnimatedIcon(
-          icon: AnimatedIcons.menu_arrow, progress: transitionAnimation),
+        icon: AnimatedIcons.menu_arrow,
+        progress: transitionAnimation,
+      ),
       onPressed: () => close(context, null),
     );
   }
@@ -162,13 +164,15 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
     _loc = AppLocalizations.of(context);
 
     return FutureBuilder(
+      // Future has to be used for the FutureBuilder
+      // ignore: discarded_futures
       future: CalendarStore.instance.getSearchedEvents(query),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return _buildCalendarSearchingState();
         }
         if (snapshot.hasData ?? false) {
-          List<Event> events = snapshot.data;
+          final List<Event> events = snapshot.data;
           return _buildCalendarEventsSearchResultsState(events);
         }
         if (snapshot.hasError ?? false) {
@@ -180,24 +184,24 @@ class CalendarSearchDelegate extends SearchDelegate<String> {
   }
 
   @override
-  Widget buildSuggestions(BuildContext context) {
-    return Container();
-  }
+  Widget buildSuggestions(BuildContext context) => Container();
 
   @override
   ThemeData appBarTheme(BuildContext context) {
-    assert(context != null);
+    assert(context != null, 'context must not be null');
     final newTextTheme = Theme.of(context)
         .textTheme
         .apply(bodyColor: Colors.white, displayColor: Colors.white);
-    final ThemeData theme = Theme.of(context).copyWith(
-        textTheme: newTextTheme,
-        inputDecorationTheme: InputDecorationTheme(
-            hintStyle: Theme.of(context)
-                .textTheme
-                .headline6
-                .copyWith(color: Colors.white70)));
-    assert(theme != null);
+    final theme = Theme.of(context).copyWith(
+      textTheme: newTextTheme,
+      inputDecorationTheme: InputDecorationTheme(
+        hintStyle: Theme.of(context)
+            .textTheme
+            .headline6
+            .copyWith(color: Colors.white70),
+      ),
+    );
+    assert(theme != null, 'Theme must not be null');
     return theme;
   }
 }

@@ -1,22 +1,16 @@
-import 'package:oth_app/models/university_room/university_room.dart';
-import 'base_service.dart';
 import 'package:oth_app/config/api_config.dart';
+import 'package:oth_app/models/university_room/university_room.dart';
+
+import 'package:oth_app/services/base_service.dart';
 
 class RoomService {
   final BaseService _baseService = BaseService();
 
   Future<List<UniversityRoom>> getUniversityRooms() async {
-    final res = await _baseService.get(APIConfig.ROOMS_PATH);
+    final response = await _baseService.get(APIConfig.roomsPath);
 
-    List rawRooms = List.from(res.data);
-
-    List<UniversityRoom> parsedRooms = [];
-
-    for (int i = 0; i < rawRooms.length; i++) {
-      var room = rawRooms[i];
-      parsedRooms.add(UniversityRoom.fromJson(room));
-    }
-
-    return parsedRooms;
+    return List<dynamic>.of(response.data)
+        .map((room) => UniversityRoom.fromJson(room))
+        .toList();
   }
 }

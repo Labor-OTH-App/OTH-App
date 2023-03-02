@@ -4,59 +4,61 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:sembast/sembast.dart';
 
 class ElectionFavoriteStore {
-  static final instance = ElectionFavoriteStore._();
-
-  static const NAME = "election_favorite_store";
+  factory ElectionFavoriteStore() => _singleton;
 
   ElectionFavoriteStore._();
 
-  final _favoriteCandidateStore = intMapStoreFactory.store(NAME);
-
-  Future<Database> get _db async => await AppDatabase.instance.database;
-
-  factory ElectionFavoriteStore() => _singleton;
+  static final instance = ElectionFavoriteStore._();
   static final _singleton = ElectionFavoriteStore._();
 
-  Future insert(List<Candidate> favoriteCandidates) async {
-    for (Candidate candidate in favoriteCandidates) {
+  static const name = 'election_favorite_store';
+
+  final _favoriteCandidateStore = intMapStoreFactory.store(name);
+
+  Future<Database> get _db async => AppDatabase.instance.database;
+
+  Future<void> insert(List<Candidate> favoriteCandidates) async {
+    for (final candidate in favoriteCandidates) {
       await _favoriteCandidateStore.add(await _db, candidate.toMap());
     }
   }
 
-  Future update(List<Candidate> favoriteCandidates) async {
-    Database db = await _db;
+  Future<void> update(List<Candidate> favoriteCandidates) async {
+    final db = await _db;
     await db.transaction((txn) async {
       await _favoriteCandidateStore.delete(txn);
 
-      for (Candidate candidate in favoriteCandidates) {
+      for (final candidate in favoriteCandidates) {
         await _favoriteCandidateStore.add(txn, candidate.toMap());
       }
     });
   }
 
-  Future delete(Candidate favoriteCandidate) async {
+  Future<void> delete(Candidate favoriteCandidate) async {
     final finder =
         Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
     await _favoriteCandidateStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _favoriteCandidateStore.delete(await _db);
   }
 
   Future<List<Candidate>> getAll() async {
     final recordSnapshots = await _favoriteCandidateStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final candidate = Candidate.fromJson(snapshot.value);
-      return candidate;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => Candidate.fromJson(snapshot.value))
+        .toList();
   }
 
-  Future updateFavoriteCandidate(Candidate favoriteCandidate) async {
+  Future<void> updateFavoriteCandidate(Candidate favoriteCandidate) async {
     final finder =
         Finder(filter: Filter.matches('id', favoriteCandidate.id.toString()));
-    await _favoriteCandidateStore.update(await _db, favoriteCandidate.toMap(),
-        finder: finder);
+    await _favoriteCandidateStore.update(
+      await _db,
+      favoriteCandidate.toMap(),
+      finder: finder,
+    );
   }
 }

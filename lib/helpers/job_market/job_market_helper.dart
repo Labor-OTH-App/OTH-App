@@ -1,52 +1,51 @@
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 
-class JobMarketHelper {
-  static List<int> jobIndustryListToIdList(List<JobIndustry> list) {
-    var idList = List<int>.empty(growable: true);
+List<int> jobIndustryListToIdList(List<JobIndustry> list) {
+  final idList = <int>[];
 
-    for (int i = 0; i < list.length; i++) {
-      idList.add(list[i].id);
-    }
-    //print("industries IDs: "+ idList.toString());
-    return idList;
+  for (var i = 0; i < list.length; i++) {
+    idList.add(list[i].id);
   }
+  //print("industries IDs: "+ idList.toString());
+  return idList;
+}
 
-  static List<int> jobIndustryListToKeyList(
-      List<JobIndustry> list, List<JobIndustry> allIndustries) {
-    var keyList = List<int>.empty(growable: true);
+List<int> jobIndustryListToKeyList(
+  List<JobIndustry> list,
+  List<JobIndustry> allIndustries,
+) {
+  final keyList = <int>[];
 
-    for (int i = 0; i < list.length; i++) {
-      for (int k = 0; k < allIndustries.length; k++) {
-        if (list[i].id == allIndustries[k].id) {
-          keyList.add(k);
-        }
+  for (var i = 0; i < list.length; i++) {
+    for (var k = 0; k < allIndustries.length; k++) {
+      if (list[i].id == allIndustries[k].id) {
+        keyList.add(k);
       }
     }
-    //print("industries Keys: "+ keyList.toString());
-    return keyList;
   }
+  //print("industries Keys: "+ keyList.toString());
+  return keyList;
+}
 
-  static List<int> jobTypeListToIdList(List<JobType> list) {
-    var idList = List<int>.empty(growable: true);
+List<int> jobTypeListToIdList(List<JobType> list) {
+  final idList = <int>[];
 
-    for (int i = 0; i < list.length; i++) {
-      idList.add(list[i].id);
-    }
-    return idList;
+  for (var i = 0; i < list.length; i++) {
+    idList.add(list[i].id);
   }
+  return idList;
+}
 
-  static List<int> jobTypeListToKeyList(
-      List<JobType> list, List<JobType> allJobTypes) {
-    var keyList = List<int>.empty(growable: true);
+List<int> jobTypeListToKeyList(List<JobType> list, List<JobType> allJobTypes) {
+  final keyList = <int>[];
 
-    for (int i = 0; i < list.length; i++) {
-      for (int k = 0; k < allJobTypes.length; k++) {
-        if (list[i].id == allJobTypes[k].id) {
-          keyList.add(k);
-        }
+  for (var i = 0; i < list.length; i++) {
+    for (var k = 0; k < allJobTypes.length; k++) {
+      if (list[i].id == allJobTypes[k].id) {
+        keyList.add(k);
       }
     }
-    //print("industries Keys: "+ keyList.toString());
-    return keyList;
   }
+  //print("industries Keys: "+ keyList.toString());
+  return keyList;
 }

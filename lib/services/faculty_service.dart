@@ -7,32 +7,34 @@ class FacultyService {
 
   Future<List<Faculty>> getAllFaculties({int requestCount = 0}) async {
     try {
-      final res = await _baseService.get(APIConfig.FACULTY_PATH,
-          requestCount: requestCount);
+      final res = await _baseService.get(
+        APIConfig.facultyPath,
+        requestCount: requestCount,
+      );
       final data = res.data;
 
-      assert(data is List);
+      assert(data is List, 'The response data must be a list');
 
-      List<Faculty> faculties = [];
-      for (var v in res.data) {
-        Faculty faculty = Faculty.fromJson(v);
+      final faculties = <Faculty>[];
+      for (final v in res.data) {
+        final faculty = Faculty.fromJson(v);
         faculties.add(faculty);
       }
 
       return faculties;
-    } catch (error) {
+    } on Exception catch (error) {
       return Future.error(error);
     }
   }
 
   Future<Faculty> getFacultyById(String id, {int requestCount = 0}) async {
     try {
-      String path = APIConfig.FACULTY_PATH + "/" + id;
+      final path = '${APIConfig.facultyPath}/$id';
       final res = await _baseService.get(path, requestCount: requestCount);
       final data = res.data;
 
       return Faculty.fromJson(data);
-    } catch (error) {
+    } on Exception catch (error) {
       return Future.error(error);
     }
   }

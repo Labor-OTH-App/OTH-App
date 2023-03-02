@@ -2,43 +2,75 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class PushNotificationTopic extends Equatable {
-  static List<PushNotificationTopic> getSupportedTopics() {
-    return const [
-      PushNotificationTopic('JOB_MARKET', 'Jobbörse', true),
-      PushNotificationTopic('NEWS', 'Neuigkeiten', true),
-    ];
-  }
+enum PushNotificationTopicEnum { jobMarket, news }
 
-  static String getLocalizedTopicByKey(BuildContext context, String topic) {
-    AppLocalizations loc = AppLocalizations.of(context);
-
-    switch (topic) {
-      case 'JOB_MARKET':
-        return loc.push_notification_topic_job_market;
-      case 'NEWS':
-        return loc.push_notification_topic_news;
-      default:
-        return topic;
+extension on PushNotificationTopicEnum {
+  String toTopicKey() {
+    switch (this) {
+      case PushNotificationTopicEnum.jobMarket:
+        return 'JOB_MARKET';
+      case PushNotificationTopicEnum.news:
+        return 'NEWS';
     }
+    return null;
   }
 
-  final String key;
-  final String name;
-  final bool subscribed;
+  String toTopicName() {
+    switch (this) {
+      case PushNotificationTopicEnum.jobMarket:
+        return 'Jobbörse';
+      case PushNotificationTopicEnum.news:
+        return 'Neuigkeiten';
+    }
+    return null;
+  }
+}
 
-  const PushNotificationTopic(this.key, this.name, this.subscribed);
-
-  PushNotificationTopic.from(PushNotificationTopic topic, {bool subscribed})
-      : this(topic.key, topic.name, subscribed);
+class PushNotificationTopic extends Equatable {
+  const PushNotificationTopic(this.topicEnum, {this.subscribed});
 
   PushNotificationTopic.fromJson(Map<String, dynamic> props)
-      : this(props["key"], props["name"], props["subscribed"]);
+      : this(
+          PushNotificationTopicEnum.values
+              .firstWhere((element) => element.toTopicKey() == props['key']),
+          subscribed: props['subscribed'],
+        );
+
+  PushNotificationTopic.from(PushNotificationTopic topic, {bool subscribed})
+      : this(topic.topicEnum, subscribed: subscribed);
+  static List<PushNotificationTopic> getSupportedTopics() {
+    return PushNotificationTopicEnum.values
+        .map((element) => PushNotificationTopic(element, subscribed: true))
+        .toList();
+  }
+
+  static String getLocalizedTopic(
+    BuildContext context,
+    PushNotificationTopicEnum topic,
+  ) {
+    final loc = AppLocalizations.of(context);
+
+    switch (topic) {
+      case PushNotificationTopicEnum.jobMarket:
+        return loc.push_notification_topic_job_market;
+      case PushNotificationTopicEnum.news:
+        return loc.push_notification_topic_news;
+    }
+
+    return topic.toTopicName();
+  }
+
+  final PushNotificationTopicEnum topicEnum;
+  final bool subscribed;
+
+  String get key => topicEnum.toTopicKey();
+
+  String get name => topicEnum.toTopicName();
 
   Map<String, dynamic> toMap() => {
-        "key": key,
-        "name": name,
-        "subscribed": subscribed,
+        'key': key,
+        'name': name,
+        'subscribed': subscribed,
       };
 
   @override

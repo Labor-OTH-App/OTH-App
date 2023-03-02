@@ -9,30 +9,38 @@ import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.d
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
-var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
-    'oth_app_channel_id',
-    'oth_app',
-    channelDescription: 'OTH-App lokale Benachrichtigungen bei Events',
-    importance: Importance.max,
-    priority: Priority.high,
-    ticker: 'ticker',
-    icon: 'notification_icon');
-var iOSPlatformChannelSpecifics = const IOSNotificationDetails();
-var platformChannelSpecifics = NotificationDetails(
-    android: androidPlatformChannelSpecifics, iOS: iOSPlatformChannelSpecifics);
+AndroidNotificationDetails androidPlatformChannelSpecifics =
+    const AndroidNotificationDetails(
+  'oth_app_channel_id',
+  'oth_app',
+  channelDescription: 'OTH-App lokale Benachrichtigungen bei Events',
+  importance: Importance.max,
+  priority: Priority.high,
+  ticker: 'ticker',
+  icon: 'notification_icon',
+);
+IOSNotificationDetails iOSPlatformChannelSpecifics =
+    const IOSNotificationDetails();
+NotificationDetails platformChannelSpecifics = NotificationDetails(
+  android: androidPlatformChannelSpecifics,
+  iOS: iOSPlatformChannelSpecifics,
+);
 
 Future<void> scheduleTimetableOccurrenceNotification(
-    Subject subject, TimetableOccurrence ttOcc) async {
+  Subject subject,
+  TimetableOccurrence ttOcc,
+) async {
   await flutterLocalNotificationsPlugin.zonedSchedule(
-      ttOcc.id.hashCode,
-      subject.name,
-      (ttOcc.exercise ? "Übung" : "Vorlesung") + " beginnt in 15 Minuten.",
-      TimezoneHelper.toTZDateTime(
-          ttOcc.startTime.subtract(const Duration(minutes: 15))),
-      platformChannelSpecifics,
-      androidAllowWhileIdle: true,
-      payload: jsonEncode(
-          TimetableOccurrenceScreenArguments(subject, ttOcc).toMap()),
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime);
+    ttOcc.id.hashCode,
+    subject.name,
+    '${ttOcc.exercise ? 'Übung' : 'Vorlesung'} beginnt in 15 Minuten.',
+    toTZDateTime(ttOcc.startTime.subtract(const Duration(minutes: 15))),
+    platformChannelSpecifics,
+    androidAllowWhileIdle: true,
+    payload: jsonEncode(
+      TimetableOccurrenceScreenArguments(subject, ttOcc).toMap(),
+    ),
+    uiLocalNotificationDateInterpretation:
+        UILocalNotificationDateInterpretation.absoluteTime,
+  );
 }

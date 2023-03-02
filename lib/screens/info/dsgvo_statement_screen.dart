@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DsgvoStatementScreen extends StatelessWidget {
-  static const routeName = "/dsgvo-statement-screen";
-
   const DsgvoStatementScreen({Key key}) : super(key: key);
+
+  static const routeName = '/dsgvo-statement-screen';
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations loc = AppLocalizations.of(context);
+    final loc = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -16,9 +16,8 @@ class DsgvoStatementScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(15.0),
+          padding: const EdgeInsets.all(15),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
               Text(
                 loc.privacy_policy_1,

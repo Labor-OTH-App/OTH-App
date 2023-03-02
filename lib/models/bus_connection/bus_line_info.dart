@@ -1,17 +1,19 @@
 class BusLineInfo {
+  BusLineInfo(this.station, this.arrival, this.departure, this.platform);
+
+  factory BusLineInfo.fromJson(Map<String, dynamic> json) => BusLineInfo(
+        json['station'],
+        json['arrival'],
+        json['departure'],
+        json['platform'],
+      );
+
   final String station;
   final String arrival;
   final String departure;
   final String platform;
 
-  BusLineInfo(this.station, this.arrival, this.departure, this.platform);
-
   @override
-  String toString() {
-    return "(station: $station, arrival: $arrival, departure: $departure, platform: $platform)";
-  }
-
-  factory BusLineInfo.fromJson(Map<String, dynamic> json) {
-    return BusLineInfo(json['station'], json['arrival'], json['departure'], json['platform']);
-  }
+  String toString() => '(station: $station, arrival: $arrival, '
+      'departure: $departure, platform: $platform)';
 }

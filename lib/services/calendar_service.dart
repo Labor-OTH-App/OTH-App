@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/config/api_config.dart';
@@ -14,10 +16,12 @@ class CalendarService {
   static const int _fetchMaxMonthBack = 1;
   static const int _fetchMaxMonthForward = 4;
 
-  Future<List<Event>> getEvents(
-      {String deltaToken = '', int requestCount = 0}) async {
+  Future<List<Event>> getEvents({
+    String deltaToken = '',
+    int requestCount = 0,
+  }) async {
     try {
-      var queryParameters = _getQueryParameters();
+      final queryParameters = _getQueryParameters();
 
       if (deltaToken != '') {
         queryParameters.addAll({
@@ -25,61 +29,64 @@ class CalendarService {
         });
       }
 
-      final res = await _baseService.get(APIConfig.CALENDAR_EVENT,
-          query: queryParameters, requestCount: requestCount);
+      final res = await _baseService.get(
+        APIConfig.calendarEvent,
+        query: queryParameters,
+        requestCount: requestCount,
+      );
 
       // get events and deltaToken
-      List rawEvents = List.from(res.data['events']);
-      String newDeltaToken = res.data['deltaToken'];
+      final responseData = Map<String, dynamic>.from(res.data);
+      final rawEvents = List<dynamic>.of(responseData['events']);
+      final String newDeltaToken = responseData['deltaToken'];
 
       // save new delta token
       final prefs = await SharedPreferences.getInstance();
-      prefs.setString('deltaToken', newDeltaToken);
+      unawaited(prefs.setString('deltaToken', newDeltaToken));
 
-      List<Event> parsedEvents = [];
+      final parsedEvents = <Event>[];
 
       if (rawEvents.isNotEmpty) {
-        for (int i = 0; i < rawEvents.length; i++) {
-          var event = rawEvents[i];
-          switch (event['eventType']) {
+        for (var i = 0; i < rawEvents.length; i++) {
+          final mappedEvent = Map<String, dynamic>.from(rawEvents[i]);
+          switch (mappedEvent['eventType']) {
             case 'occurrence':
               {
-                Event master = parsedEvents.firstWhere((master) {
-                  return master.eventId == event['masterId'];
-                });
-                Map<String, dynamic> mappedMaster = master.toMap();
-                mappedMaster['eventType'] = event['eventType'];
-                mappedMaster['startTime'] = event['startTime'];
-                mappedMaster['endTime'] = event['endTime'];
-                mappedMaster.addAll({'masterId': event['masterId']});
+                final master = parsedEvents.firstWhere(
+                  (master) => master.eventId == mappedEvent['masterId'],
+                );
+                final mappedMaster = master.toMap();
+                mappedMaster['eventType'] = mappedEvent['eventType'];
+                mappedMaster['startTime'] = mappedEvent['startTime'];
+                mappedMaster['endTime'] = mappedEvent['endTime'];
+                mappedMaster.addAll({'masterId': mappedEvent['masterId']});
                 parsedEvents.add(Event.fromJson(mappedMaster));
                 break;
               }
             case 'exception':
               {
-                final mappedEvent = Map<String, dynamic>.from(event);
                 parsedEvents.add(Event.fromJson(mappedEvent));
                 break;
               }
             case 'delete':
               {
-                await CalendarStore.instance.delete(event['eventId']);
+                await CalendarStore.instance.delete(mappedEvent['eventId']);
                 break;
               }
             default:
-              parsedEvents.add(Event.fromJson(event));
+              parsedEvents.add(Event.fromJson(mappedEvent));
               break;
           }
         }
       }
 
       return parsedEvents;
-    } catch (error, stacktrace) {
-      AppLogger.e("Error while getting events.", error, stacktrace);
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while getting events.', error, stacktrace);
       if (error is DioError) {
         if (error.response.statusCode == 400) {
           await CalendarStore.instance.deleteAll();
-          return await getEvents();
+          return getEvents();
         }
       }
       return Future.error(error);
@@ -88,32 +95,36 @@ class CalendarService {
 
   Future<List<EventCategory>> getAllCategories({int requestCount = 0}) async {
     try {
-      final res = await _baseService.get(APIConfig.CALENDAR_CATEGORY,
-          requestCount: requestCount);
+      final res = await _baseService.get(
+        APIConfig.calendarCategory,
+        requestCount: requestCount,
+      );
       final data = res.data;
 
-      assert(data is List);
+      assert(data is List, 'The response data must be a list');
 
-      List<EventCategory> categories = [];
-      for (var v in res.data) {
-        EventCategory category = EventCategory.fromJson(v);
+      final categories = <EventCategory>[];
+      for (final v in res.data) {
+        final category = EventCategory.fromJson(v);
         categories.add(category);
       }
 
       return categories;
-    } catch (error) {
+    } on Exception catch (error) {
       return Future.error(error);
     }
   }
 
   Map<String, String> _getQueryParameters() {
-    var dateFormat = DateFormat("yyyy-MM-dd");
+    final dateFormat = DateFormat('yyyy-MM-dd');
 
-    var currentDate = DateTime.now();
-    var formattedMinStartDate = dateFormat.format(
-        DateTime(currentDate.year, currentDate.month - _fetchMaxMonthBack));
-    var formattedMaxStartDate = dateFormat.format(
-        DateTime(currentDate.year, currentDate.month + _fetchMaxMonthForward));
+    final currentDate = DateTime.now();
+    final formattedMinStartDate = dateFormat.format(
+      DateTime(currentDate.year, currentDate.month - _fetchMaxMonthBack),
+    );
+    final formattedMaxStartDate = dateFormat.format(
+      DateTime(currentDate.year, currentDate.month + _fetchMaxMonthForward),
+    );
 
     return {
       'minStartDate': formattedMinStartDate,

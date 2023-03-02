@@ -13,9 +13,9 @@ class ElectionUninitialized extends ElectionState {}
 class ElectionLoading extends ElectionState {}
 
 class ElectionLoaded extends ElectionState {
-  final ElectionInfo info;
-
   const ElectionLoaded(this.info);
+
+  final ElectionInfo info;
 
   @override
   List<Object> get props => [info];

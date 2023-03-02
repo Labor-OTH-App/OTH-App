@@ -2,27 +2,62 @@ import 'package:oth_app/models/roomfinder/plan.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 
 class Building {
-  String letter;
-  List<String> faculties;
-  List<Room> rooms;
-  List<Plan> plans;
-
-  Building(this.faculties, this.letter, this.rooms, this.plans);
+  Building(
+    this._faculties,
+    this._letter,
+    this._rooms,
+    this._plans,
+    this._latitude,
+    this._longitude,
+  );
 
   Building.fromJson(Map<String, dynamic> data) {
-    faculties = List.from(data[
-        "faculties"]); // todo == null || List.from(data['categories']).length == 0) ? ['Sonstiges'] : List.from(data['categories']);
-    letter = data["letter"];
-    rooms =
-        data["rooms"].map<Room>((room) => Room.fromJson(room)).toList();
-    plans =
-        data["plans"].map<Plan>((plan) => Plan.fromJson(plan)).toList();
+    _faculties = List<String>.from(data['faculties']);
+    _letter = data['letter'];
+    _rooms = List<dynamic>.of(data['rooms'])
+        .map<Room>((room) => Room.fromJson(room))
+        .toList();
+    _plans = List<dynamic>.of(data['plans'])
+        .map<Plan>((plan) => Plan.fromJson(plan))
+        .toList();
+    _latitude = data['latitude'];
+    _longitude = data['longitude'];
   }
 
+  String get letter => _letter;
+  String _letter;
+
+  List<String> get faculties => _faculties;
+  List<String> _faculties;
+
+  List<Room> get rooms => _rooms;
+  List<Room> _rooms;
+
+  List<Plan> get plans => _plans;
+  List<Plan> _plans;
+
+  double get latitude => _latitude;
+  double _latitude;
+
+  double get longitude => _longitude;
+  double _longitude;
+
   Map<String, dynamic> toMap() => {
-        "faculties": faculties,
-        "letter": letter,
-        "plans": plans.map((plan) => plan.toMap()).toList(),
-        "rooms": rooms.map((room) => room.toMap()).toList(),
+        'faculties': _faculties,
+        'letter': _letter,
+        'plans': _plans.map((plan) => plan.toMap()).toList(),
+        'rooms': _rooms.map((room) => room.toMap()).toList(),
+        'latitude': _latitude,
+        'longitude': _longitude
       };
+
+  // returns all floors of building, e.g. [-1, 0, 1]
+  List<int> getFloors() {
+    final numFloors = <int>[];
+    for (final plan in plans) {
+      numFloors.add(plan.floor);
+    }
+    numFloors.sort();
+    return numFloors;
+  }
 }

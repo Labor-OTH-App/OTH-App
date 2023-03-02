@@ -4,21 +4,24 @@ import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:sembast/sembast.dart';
 
 class CalendarCategoriesStore {
-  static const NAME = "calendar_categories_store";
-
-  final _calendarCategoriesStore = intMapStoreFactory.store(NAME);
-
-  Future<Database> get _db async => await AppDatabase.instance.database;
+  CalendarCategoriesStore._();
 
   static final instance = CalendarCategoriesStore._();
 
-  CalendarCategoriesStore._();
+  static const name = 'calendar_categories_store';
 
-  Future update(List<EventCategory> categories, {bool saveSelection}) async {
+  final _calendarCategoriesStore = intMapStoreFactory.store(name);
+
+  Future<Database> get _db async => AppDatabase.instance.database;
+
+  Future<void> update(
+    List<EventCategory> categories, {
+    bool saveSelection,
+  }) async {
     if (saveSelection) {
-      List<EventCategory> savedCategories = await getAll();
-      for (EventCategory category in savedCategories) {
-        int index = categories.indexWhere((f) => f.name == category.name);
+      final savedCategories = await getAll();
+      for (final category in savedCategories) {
+        final index = categories.indexWhere((cat) => cat.name == category.name);
         if (index != -1) {
           if (category.isSelected) {
             categories[index].isSelected = true;
@@ -28,26 +31,25 @@ class CalendarCategoriesStore {
         }
       }
     }
-    Database db = await _db;
+    final db = await _db;
     await db.transaction((txn) async {
       await _calendarCategoriesStore.delete(txn);
 
-      for (EventCategory category in categories) {
+      for (final category in categories) {
         await _calendarCategoriesStore.add(txn, category.toMap());
       }
     });
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _calendarCategoriesStore.delete(await _db);
   }
 
   Future<List<EventCategory>> getAll() async {
     final recordSnapshots = await _calendarCategoriesStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final category = EventCategory.fromJson(snapshot.value);
-      return category;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => EventCategory.fromJson(snapshot.value))
+        .toList();
   }
 }

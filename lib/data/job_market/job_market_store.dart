@@ -4,51 +4,50 @@ import 'package:oth_app/models/job_market/job_item.dart';
 import 'package:sembast/sembast.dart';
 
 class JobMarketStore {
-  static const NAME = "job_market_store";
-
-  static final instance = JobMarketStore._();
+  factory JobMarketStore() => _singleton;
 
   JobMarketStore._();
 
-  final _jobStore = intMapStoreFactory.store(NAME);
-
-  Future<Database> get _db async => await AppDatabase.instance.database;
-
-  factory JobMarketStore() => _singleton;
+  static final instance = JobMarketStore._();
   static final _singleton = JobMarketStore._();
 
-  Future insert(List<JobItem> jobItems) async {
-    for (JobItem jobItem in jobItems) {
+  static const name = 'job_market_store';
+
+  final _jobStore = intMapStoreFactory.store(name);
+
+  Future<Database> get _db async => AppDatabase.instance.database;
+
+  Future<void> insert(List<JobItem> jobItems) async {
+    for (final jobItem in jobItems) {
       await _jobStore.add(await _db, jobItem.toMap());
     }
   }
 
-  Future update(List<JobItem> jobItems) async {
-    Database db = await _db;
+  Future<void> update(List<JobItem> jobItems) async {
+    final db = await _db;
     await db.transaction((txn) async {
       await _jobStore.delete(txn);
 
-      for (JobItem jobItem in jobItems) {
+      for (final jobItem in jobItems) {
         await _jobStore.add(txn, jobItem.toMap());
       }
     });
   }
 
-  Future delete(JobItem jobItem) async {
+  Future<void> delete(JobItem jobItem) async {
     final finder = Finder(filter: Filter.matches('url', jobItem.url));
     await _jobStore.delete(await _db, finder: finder);
   }
 
-  Future deleteAll() async {
+  Future<void> deleteAll() async {
     await _jobStore.delete(await _db);
   }
 
   Future<List<JobItem>> getAll() async {
     final recordSnapshots = await _jobStore.find(await _db);
 
-    return recordSnapshots.map((snapshot) {
-      final jobItem = JobItem.fromJson(snapshot.value);
-      return jobItem;
-    }).toList();
+    return recordSnapshots
+        .map((snapshot) => JobItem.fromJson(snapshot.value))
+        .toList();
   }
 }

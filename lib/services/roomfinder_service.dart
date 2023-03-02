@@ -8,48 +8,54 @@ import 'package:oth_app/services/base_service.dart';
 
 class RoomFinderService {
   final dateFormat = DateFormat('yyyy-MM-dd');
-
   final BaseService _baseService = BaseService();
 
-  Future<List<Building>> getAllBuildings(
-      {DateTime date,
-      RoomTime roomTime,
-      String buildingLetter,
-      List<Equipment> equipment,
-      List<String> roomTypes,
-      int requestCount = 20}) async {
+  Future<List<Building>> getAllBuildings({
+    DateTime date,
+    RoomTime roomTime,
+    String buildingLetter,
+    List<Equipment> equipment,
+    List<String> roomTypes,
+    int requestCount = 20,
+  }) async {
     try {
       // Setting up query parameters
-      Map<String, dynamic> queryParameters = {};
-      if (date != null) queryParameters["date"] = dateFormat.format(date);
+      final queryParameters = <String, dynamic>{};
+      if (date != null) {
+        queryParameters['date'] = dateFormat.format(date);
+      }
       if (roomTime != null) {
         if (roomTime.start.isNotEmpty) {
-          queryParameters["start"] = roomTime.start;
+          queryParameters['start'] = roomTime.start;
         }
-        if (roomTime.end.isNotEmpty) queryParameters["end"] = roomTime.end;
+        if (roomTime.end.isNotEmpty) {
+          queryParameters['end'] = roomTime.end;
+        }
       }
-      if (buildingLetter != null) queryParameters["building"] = buildingLetter;
+      if (buildingLetter != null) {
+        queryParameters['building'] = buildingLetter;
+      }
       if (equipment != null) {
-        queryParameters["equipment"] =
+        queryParameters['equipment'] =
             equipment.map((equipment) => equipment.id).toList();
       }
-      if (roomTypes != null) queryParameters["roomType"] = roomTypes;
+      if (roomTypes != null) {
+        queryParameters['roomType'] = roomTypes;
+      }
 
-      // Building the URL out of the query parameters (dio package did the encoding wrong, thus it had to be done manually)
-      var path = APIConfig.ROOMFINDER_PATH +
+      // Building the URL out of the query parameters
+      // (dio package did the encoding wrong, thus it had to be done manually)
+      final path = APIConfig.roomfinderPath +
           buildPathFromQueryParameters(queryParameters);
 
       // Making GET request
       final response = await _baseService.get(path, requestCount: requestCount);
 
-      // Parsing the buildings from the response
-      List rawBuildings = List.from(response.data);
-
-      List<Building> buildings =
-          rawBuildings.map((building) => Building.fromJson(building)).toList();
-
-      return buildings;
-    } catch (error) {
+      // Parsing and returning the buildings from the response
+      return List<dynamic>.of(response.data)
+          .map((building) => Building.fromJson(building))
+          .toList();
+    } on Exception catch (error) {
       return Future.error(error);
     }
   }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_event.dart';
 import 'package:oth_app/blocs/meta/meta_state.dart';
@@ -11,26 +13,24 @@ import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/services/meta_service.dart';
 
 class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
-  MetaDataService _metaDataService;
-  JobMarketRepository _jobMarketRepository;
-  JobMarketSelectedFilterStore _jobMarketSelectedFilterStore;
-
-  MetaData metaData;
-  JobFilterOptions jobFilterOptions;
-  JobFilter _selectedJobFilter;
-
   MetaDataBloc() {
     _metaDataService = MetaDataService();
     _jobMarketRepository = JobMarketRepository.instance;
     _jobMarketSelectedFilterStore = JobMarketSelectedFilterStore.instance;
 
     _selectedJobFilter = JobFilter(
-        jobTitle: "",
-        jobTypes: List<JobType>.empty(growable: true),
-        faculty: null,
-        country: "",
-        industries: List<JobIndustry>.empty(growable: true));
+      jobTitle: '',
+      jobTypes: <JobType>[],
+      country: '',
+      industries: <JobIndustry>[],
+    );
   }
+
+  MetaDataService _metaDataService;
+  JobMarketRepository _jobMarketRepository;
+  JobMarketSelectedFilterStore _jobMarketSelectedFilterStore;
+
+  JobFilter _selectedJobFilter;
 
   @override
   MetaDataState get initialState => MetaDataUninitialized();
@@ -38,26 +38,28 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
   @override
   Stream<MetaDataState> mapEventToState(MetaDataEvent event) async* {
     try {
+      MetaData metaData;
+      JobFilterOptions jobFilterOptions;
       yield MetaDataLoading();
       if (event is InitMetaData) {
         metaData = await _metaDataService.getMetaData();
-        jobFilterOptions = await _jobMarketRepository.getJobMarketInformation();
-        jobFilterOptions.faculties = await FacultyStore.instance.getAll();
+        jobFilterOptions = await _jobMarketRepository.getJobMarketInformation()
+          ..faculties = await FacultyStore.instance.getAll();
         _selectedJobFilter = await _loadSelectedFilter();
       } else if (event is UpdateSelectedJobFilter) {
         _updateSelectedJobFilter(event.jobFilter);
         _selectedJobFilter = event.jobFilter;
       }
       yield MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter);
-    } catch (error, stacktrace) {
-      AppLogger.e("Error while loading meta data.", error, stacktrace);
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading meta data.', error, stacktrace);
       yield MetaDataLoading();
       yield MetaDataLoadingError();
     }
   }
 
   Future<JobFilter> _loadSelectedFilter() async {
-    List<JobFilter> filter = await _jobMarketSelectedFilterStore.getAll();
+    final filter = await _jobMarketSelectedFilterStore.getAll();
     if (filter.isNotEmpty) {
       return filter[0];
     } else {
@@ -65,7 +67,7 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     }
   }
 
-  _updateSelectedJobFilter(JobFilter jobFilter) {
-    _jobMarketSelectedFilterStore.update(jobFilter);
+  void _updateSelectedJobFilter(JobFilter jobFilter) {
+    unawaited(_jobMarketSelectedFilterStore.update(jobFilter));
   }
 }
