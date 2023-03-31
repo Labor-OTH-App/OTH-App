@@ -242,6 +242,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       await scheduleTimetableOccurrenceNotification(
         _subject,
         _timetableOccurrence,
+        _loc,
       );
     }
 

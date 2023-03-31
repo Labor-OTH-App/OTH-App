@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:oth_app/helpers/timezone_helper.dart';
 import 'package:oth_app/models/timetable/subject.dart';
@@ -13,7 +14,7 @@ AndroidNotificationDetails androidPlatformChannelSpecifics =
     const AndroidNotificationDetails(
   'oth_app_channel_id',
   'oth_app',
-  channelDescription: 'OTH-App lokale Benachrichtigungen bei Events',
+  channelDescription: 'OTH-App local notification for events',
   importance: Importance.max,
   priority: Priority.high,
   ticker: 'ticker',
@@ -29,11 +30,18 @@ NotificationDetails platformChannelSpecifics = NotificationDetails(
 Future<void> scheduleTimetableOccurrenceNotification(
   Subject subject,
   TimetableOccurrence ttOcc,
+  AppLocalizations loc,
 ) async {
+  final exerciseOrLectureText = ttOcc.exercise
+      ? loc.timetable_occurrence_title_exercise
+      : loc.timetable_occurrence_title_lecture;
+  final notificationBody = '$exerciseOrLectureText '
+      '${loc.timetable_add_subject_dialog_reminder_notes}.';
+
   await flutterLocalNotificationsPlugin.zonedSchedule(
     ttOcc.id.hashCode,
     subject.name,
-    '${ttOcc.exercise ? 'Übung' : 'Vorlesung'} beginnt in 15 Minuten.',
+    notificationBody,
     toTZDateTime(ttOcc.startTime.subtract(const Duration(minutes: 15))),
     platformChannelSpecifics,
     androidAllowWhileIdle: true,
@@ -42,5 +50,6 @@ Future<void> scheduleTimetableOccurrenceNotification(
     ),
     uiLocalNotificationDateInterpretation:
         UILocalNotificationDateInterpretation.absoluteTime,
+    matchDateTimeComponents: DateTimeComponents.dateAndTime,
   );
 }

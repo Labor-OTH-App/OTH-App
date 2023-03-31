@@ -339,7 +339,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if (newOcc.reminder) {
-        await scheduleTimetableOccurrenceNotification(_subject, newTtOcc);
+        await scheduleTimetableOccurrenceNotification(_subject, newTtOcc, _loc);
       }
 
       i++;
