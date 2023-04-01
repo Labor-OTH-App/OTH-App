@@ -10,7 +10,7 @@ import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_state.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
-import 'package:oth_app/main.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/screens/calendar/calendar.dart';
 import 'package:oth_app/screens/calendar/calendar_search_delegate.dart';
@@ -466,7 +466,7 @@ class _CalendarOverviewScreenState extends State<CalendarOverviewScreen> {
 
   Future<void> _getPendingNotifications() async {
     activeNotifications =
-        await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+        await getLocalNotificationsPlugin().pendingNotificationRequests();
     //return;
   }
 

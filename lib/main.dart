@@ -32,6 +32,7 @@ import 'package:oth_app/firebase_options.dart';
 import 'package:oth_app/helpers/colors_helper.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/election/election_info.dart';
@@ -77,9 +78,6 @@ import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:rxdart/rxdart.dart';
-
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
 
 // Streams are created so that app can respond to notification-related events
 // since the plugin is initialised in the `main` function
@@ -149,7 +147,7 @@ void main() async {
     android: initializationSettingsAndroid,
     iOS: initializationSettingsIOS,
   );
-  await flutterLocalNotificationsPlugin.initialize(
+  await getLocalNotificationsPlugin().initialize(
     initializationSettings,
     onSelectNotification: selectNotificationSubject.add,
   );
