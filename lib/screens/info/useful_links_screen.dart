@@ -10,21 +10,21 @@ class UsefulLinksScreen extends StatelessWidget {
   static const routeName = '/useful-links-screen';
   static const Map<String, String> linksToModuleHandBooks = {
     'ANK':
-        'https://www.oth-regensburg.de/fakultaeten/angewandte-natur-und-kulturwissenschaften/studierende.html#panel-3042-2',
+        'https://natur-kulturwissenschaften.oth-regensburg.de/studium#c7299',
     'ARC':
-        'https://www.oth-regensburg.de/fakultaeten/architektur/studiengaenge/katalog-der-modulhandbuecher.html',
+        'https://architektur.oth-regensburg.de/studium/studierende/katalog-der-modulhandbuecher',
     'BAU':
-        'https://www.oth-regensburg.de/fakultaeten/bauingenieurwesen/studierende.html#panel-302-3',
+        'https://bauingenieurwesen.oth-regensburg.de/studium',
     'BW':
-        'https://www.oth-regensburg.de/fakultaeten/betriebswirtschaft/studierende.html#panel-55581-2',
+        'https://betriebswirtschaft.oth-regensburg.de/studium',
     'EI':
-        'https://www.oth-regensburg.de/fakultaeten/elektro-und-informationstechnik/studierende.html#panel-393-6',
+        'https://elektro-informationstechnik.oth-regensburg.de/studium',
     'MB':
-        'https://www.oth-regensburg.de/de/fakultaeten/maschinenbau/studiengaenge/katalog-der-modulhandbuecher.html',
+        'https://maschinenbau.oth-regensburg.de/',
     'ASG':
-        'https://www.oth-regensburg.de/fakultaeten/angewandte-sozial-und-gesundheitswissenschaften/studierende.html#panel-1691-2',
+        'https://sozial-gesundheitswissenschaften.oth-regensburg.de/studium',
     'IM':
-        'https://www.oth-regensburg.de/de/fakultaeten/informatik-und-mathematik/studierende.html#panel-505-2',
+        'https://informatik-mathematik.oth-regensburg.de/studium#c15930',
     'AL': '',
     'EXT': ''
   };
@@ -114,18 +114,18 @@ class UsefulLinksScreen extends StatelessWidget {
             ),
             _buildListTile(
               loc.useful_links_btn_general_study_counseling,
-              'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung.html',
+              'https://www.oth-regensburg.de/die-oth/einrichtungen/allgemeine-studienberatung',
               Icons.question_answer_outlined,
             ),
             _buildListTile(
               loc.useful_links_btn_first_semester_guide,
-              'https://www.oth-regensburg.de/fileadmin/user_upload/Studienf___hrer_Regensburg_WS_2019.pdf',
+              'https://stuv.othr.de/dein-studienguide/',
               Icons.info_outline,
             ),
             _buildDivider(loc.useful_links_divider_libraries, context),
             _buildListTile(
               loc.useful_links_btn_library,
-              'https://www.oth-regensburg.de/hochschule/einrichtungen/hochschulbibliothek.html',
+              'https://bibliothek.oth-regensburg.de/',
               Icons.library_books,
             ),
             _buildListTile(
@@ -151,43 +151,43 @@ class UsefulLinksScreen extends StatelessWidget {
             ),
             _buildListTile(
               loc.useful_links_btn_software_for_students,
-              'https://www.oth-regensburg.de/rechenzentrum/services-und-support/software/software-fuer-studierende.html',
+              'https://www.oth-regensburg.de/die-oth/einrichtungen/rechenzentrum/software-und-lizenzen/software-fuer-studierende',
               Icons.settings_system_daydream_sharp,
             ),
             _buildDivider(loc.useful_links_divider_other, context),
             _buildListTile(
               loc.useful_links_btn_international_office,
-              'https://www.oth-regensburg.de/international.html',
+              'https://www.oth-regensburg.de/studieren/international',
               Icons.local_airport_sharp,
             ),
             _buildListTile(
               loc.useful_links_btn_alumni,
-              'https://his.othr.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
+              'https://alumni.oth-regensburg.de/',
               Icons.school,
             ),
             _buildListTile(
               loc.useful_links_btn_sexual_harassment,
-              'https://www.oth-regensburg.de/studium/service-und-beratung/gender-und-diversity/sexuelle-belaestigung-und-diskriminierung.html#panel-19429-0',
+              'https://www.oth-regensburg.de/die-oth/einrichtungen/gleichstellung-und-vielfalt/diskriminierung-und-sexuelle-belaestigung',
               Icons.group_outlined,
             ),
             _buildListTile(
               loc.useful_links_btn_family_office,
-              'https://www.oth-regensburg.de/studium/service-und-beratung/familienbuero.html',
+              'https://www.oth-regensburg.de/die-oth/einrichtungen/allgemeine-studienberatung/familienbuero',
               Icons.family_restroom,
             ),
             _buildListTile(
               loc.useful_links_btn_healthy_university,
-              'https://www.oth-regensburg.de/en/our-university/organisation/verwaltung/gesunde-hochschule/gesund-studieren.html#c3509',
+              'https://www.oth-regensburg.de/die-oth/einrichtungen/gesunde-hochschule',
               Icons.local_hospital,
             ),
             _buildListTile(
               loc.useful_links_btn_disability_guide,
-              'https://www.oth-regensburg.de/fileadmin/media/studium/service_und_beratung/chancengleichheit/pdf/2020_10_HS-Fuehrer_Handicap_Langfassung.pdf',
+              'https://www.oth-regensburg.de/fileadmin/Bereiche/Abteilung_Studium/Im_Studium/ASB_und_ACS/Hochschulfuehrer-Studieren-mit-Behinderung_September_2022.pdf',
               Icons.accessible,
             ),
             _buildListTile(
               loc.useful_links_btn_family_caregivers,
-              'https://www.oth-regensburg.de/de/studium/service-und-beratung/familienbuero/pflegende-angehoerige.html#panel-57034-3',
+              'https://www.oth-regensburg.de/die-oth/einrichtungen/allgemeine-studienberatung/familienbuero/pflegende-angehoerige',
               Icons.medical_services,
             ),
             _buildListTile(
@@ -197,18 +197,13 @@ class UsefulLinksScreen extends StatelessWidget {
             ),
             _buildListTile(
               loc.useful_links_btn_psychosocial_counseling,
-              'https://www.oth-regensburg.de/studium/service-und-beratung/allgemeine-studienberatung/psychosoziale-beratung.html',
+              'https://www.oth-regensburg.de/die-oth/einrichtungen/allgemeine-studienberatung/psychosoziale-beratung',
               Icons.group_outlined,
             ),
             _buildListTile(
               loc.useful_links_btn_student_council,
               'https://stuv.othr.de/',
               Icons.group_rounded,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_stuv_chat,
-              'https://stuv.oth-regensburg.de/stud-chat/channel/welcome',
-              Icons.chat_outlined,
             ),
             _buildListTile(
               loc.useful_links_btn_urwalking,
