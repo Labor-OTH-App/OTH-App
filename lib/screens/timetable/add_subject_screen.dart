@@ -8,6 +8,7 @@ import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
+import 'package:oth_app/helpers/timetable/timetable_date_helper.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 import 'package:oth_app/logger/logger.dart';
@@ -21,6 +22,8 @@ import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/timetable/occurrence_form.dart';
 import 'package:oth_app/widgets/timetable/subject_form.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../helpers/calendar/date_helper.dart';
 
 class AddSubjectScreen extends StatefulWidget {
   const AddSubjectScreen({Key key}) : super(key: key);
@@ -168,6 +171,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         return;
       }
 
+      if(getWeekDayIndexFromDate(context, _subject.occurrences[0].startTime) == Day.sunday.index) {
+        unawaited(_showNoSundaysDialog());
+        return;
+      }
+
       if (_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
         unawaited(_showMissingOccurrenceDialog());
         return;
@@ -203,6 +211,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         _loc.timetable_add_subject_dialog_missing_informations_title,
         _loc.timetable_add_subject_dialog_missing_informations_content,
       );
+
+  Future<void> _showNoSundaysDialog() async => _showMissingDialog(
+    _loc.timetable_add_subject_dialog_missing_informations_title,
+    _loc.timetable_occurrence_form_validate_day_not_sundays,
+  );
 
   Future<void> _showMissingDialog(String title, String content) async =>
       showDialog(

@@ -413,6 +413,7 @@
 
     "timetable_occurrence_form_unfold": "Unfold",
     "timetable_occurrence_form_validate_day": "You must specify the day of the event.",
+    "timetable_occurrence_form_validate_day_not_sundays": "Subjects can not be planned on sundays. Please choose another date.",
     "timetable_occurrence_form_validate_start_time": "You must specify a regular start time.",
     "timetable_occurrence_form_validate_end_time": "You must specify a regular end time.",
     "timetable_occurrence_form_validate_room": "You must specify the room of the event.",

@@ -68,7 +68,7 @@ linter:
     directives_ordering: true
     discarded_futures: true
     do_not_use_environment: true
-    enable_null_safety: false  # dart sdk unreleased
+    #enable_null_safety: false  # dart sdk unreleased
     eol_at_end_of_file: true
     flutter_style_todos: true
     implicit_call_tearoffs: false  # dart sdk unreleased
