@@ -168,6 +168,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         return;
       }
 
+      if (_subject.occurrences[0].startTime.weekday == DateTime.sunday) {
+        unawaited(_showNoSundaysDialog());
+        return;
+      }
+
       if (_newOccurrences + _existingOccurrences - _hiddenOccurrences < 1) {
         unawaited(_showMissingOccurrenceDialog());
         return;
@@ -202,6 +207,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   Future<void> _showMissingInformationDialog() async => _showMissingDialog(
         _loc.timetable_add_subject_dialog_missing_informations_title,
         _loc.timetable_add_subject_dialog_missing_informations_content,
+      );
+
+  Future<void> _showNoSundaysDialog() async => _showMissingDialog(
+        _loc.timetable_add_subject_dialog_missing_informations_title,
+        _loc.timetable_occurrence_form_validate_day_not_sundays,
       );
 
   Future<void> _showMissingDialog(String title, String content) async =>

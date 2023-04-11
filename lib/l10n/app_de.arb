@@ -369,7 +369,7 @@
     "timetable_dialogs_day_selection_okay": "Okay",
 
     "timetable_dialogs_edit_occurrence_date_dialog_title": "Was willst du ändern?",
-    "timetable_dialogs_edit_occurrence_date_dialog_date": "Datum ändern",
+    "timetable_dialogs_edit_occurrence_date_dialog_date":  "Datum ändern",
     "timetable_dialogs_edit_occurrence_date_dialog_start": "Start ändern",
     "timetable_dialogs_edit_occurrence_date_dialog_end": "Ende ändern",
     "timetable_dialogs_edit_occurrence_date_dialog_cancel": "Abbrechen",
@@ -410,6 +410,7 @@
 
     "timetable_occurrence_form_unfold": "Ausklappen",
     "timetable_occurrence_form_validate_day": "Du musst den Tag der Veranstaltung angeben.",
+    "timetable_occurrence_form_validate_day_not_sundays": "Fächer können Sonntags nicht geplant werden. Bitte wähle ein anderes Datum.",
     "timetable_occurrence_form_validate_start_time": "Du musst eine reguläre Startzeit angeben.",
     "timetable_occurrence_form_validate_end_time": "Du musst einen reguläre Endzeitpunkt angeben.",
     "timetable_occurrence_form_validate_room": "Du musst den Raum der Veranstaltung angeben.",
