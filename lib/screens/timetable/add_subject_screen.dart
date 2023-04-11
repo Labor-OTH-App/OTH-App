@@ -8,9 +8,7 @@ import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
 import 'package:oth_app/data/timetable_store.dart';
-import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
-import 'package:oth_app/helpers/timetable/timetable_date_helper.dart';
 import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/meta/semester_period.dart';
@@ -170,8 +168,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         return;
       }
 
-      if (getWeekDayIndexFromDate(context, _subject.occurrences[0].startTime) ==
-          Day.sunday.index) {
+      if (_subject.occurrences[0].startTime.weekday == DateTime.sunday) {
         unawaited(_showNoSundaysDialog());
         return;
       }
