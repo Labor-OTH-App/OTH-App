@@ -30,7 +30,7 @@ class RoomFinderOverviewScreen extends StatefulWidget {
 class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   // PDF Url for the campus plan
   static const String campusPlanUrl =
-      'https://www.oth-regensburg.de/fileadmin/user_upload/OTH_Regensburg_Gebaeudeuebersicht_2022_01.pdf';
+      'https://www.oth-regensburg.de/fileadmin/Bereiche/Gebaeude-Lageplan/Galgenbergstrasse_30/OTH_Regensburg_Gebaeudeuebersicht_2022_01__1_.pdf';
 
   final Campus _campus = Campus();
   final bool _searching = false; // true, wenn Eingabe vorhanden
