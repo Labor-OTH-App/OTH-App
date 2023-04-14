@@ -20,7 +20,7 @@ class WebviewScreen extends StatelessWidget {
       ),
       body: WebView(
         initialUrl: arguments.url,
-        javascriptMode: JavascriptMode.unrestricted,
+        javascriptMode: JavaScriptMode.unrestricted,
       ),
     );
   }

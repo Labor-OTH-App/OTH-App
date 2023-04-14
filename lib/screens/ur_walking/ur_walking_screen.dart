@@ -49,7 +49,7 @@ class UrWalkingScreen extends StatelessWidget {
       ),
       body: WebView(
         initialUrl: buildUrl(),
-        javascriptMode: JavascriptMode.unrestricted,
+        javascriptMode: JavaScriptMode.unrestricted,
       ),
     );
   }

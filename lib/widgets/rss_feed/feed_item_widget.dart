@@ -13,7 +13,7 @@ class FeedItemWidget extends StatelessWidget {
 
   double get _feedTitleHeight => 62;
 
-  Future<void> _openFeedItem(BuildContext context) async => Navigator.pushNamed(
+  Future<bool> _openFeedItem(BuildContext context) async => Navigator.pushNamed(
         context,
         WebviewScreen.routeName,
         arguments:
@@ -36,8 +36,10 @@ class FeedItemWidget extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
                         child: HtmlWidget(
-                          feedItem.description + feedItem.content,
-                          hyperlinkColor: Colors.black,
+                          feedItem.description + feedItem.content
+                          textStyle: const TextStyle(
+                            color: Colors.black,
+                          ),
                           onTapUrl: (link) async => _openFeedItem(context),
                         ),
                       ),
