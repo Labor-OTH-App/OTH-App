@@ -52,9 +52,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
     '20:30'
   ];
   static const defaultLectureDuration = Duration(hours: 1, minutes: 30);
-  static const longLectureDuration = Duration(hours: 1, minutes: 45);
-  static const defaultTimeSlotHeight = 80.0;
-  static const longTimeSlotHeight = 103.0;
+  static const defaultTimeSlotHeight = 90.0;
   static const breakSlotHeight = 4.0;
   static const lecturePadding = 1.5;
   static const titleFontSize = 18.0;
@@ -298,18 +296,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
             TimetableOccurrenceScreenArguments(subject, timetableOccurrence),
       );
 
-  bool _isLongSlot(int currentLectureIndex) {
-    final startHour =
-        int.parse(startTimes[currentLectureIndex].split(':').first);
-    final startMinute =
-        int.parse(startTimes[currentLectureIndex].split(':').last);
-
-    if (startHour == 11 && startMinute == 45) {
-      return true;
-    }
-    return false;
-  }
-
   List<double> _calculateHeights(
     int currentLectureIndex,
     TimetableOccurrence timetableOccurrence,
@@ -319,14 +305,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
     final startMinute =
         int.parse(startTimes[currentLectureIndex].split(':').last);
 
-    if (_isLongSlot(currentLectureIndex)) {
-      return _calculateHeightsForLongSlot(
-        currentLectureIndex,
-        timetableOccurrence,
-        startHour,
-        startMinute,
-      );
-    }
     return _calculateHeightsForNormalSlot(
       currentLectureIndex,
       timetableOccurrence,
@@ -392,54 +370,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return heights;
   }
 
-  List<double> _calculateHeightsForLongSlot(
-    int currentLectureIndex,
-    TimetableOccurrence timetableOccurrence,
-    int startHour,
-    int startMinute,
-  ) {
-    final occurrenceStart = timetableOccurrence.startTime;
-    final occurrenceEnd = timetableOccurrence.endTime;
-    final lectureStartTime = DateTime(
-      occurrenceStart.year,
-      occurrenceStart.month,
-      occurrenceStart.day,
-      startHour,
-      startMinute,
-    );
-    final lectureEndTime = lectureStartTime.add(longLectureDuration);
-
-    List<double> heights;
-    if (occurrenceStart.isAfter(lectureStartTime) &&
-        occurrenceEnd.isBefore(lectureEndTime)) {
-      final containerHeightBefore =
-          (occurrenceStart.difference(lectureStartTime).inMinutes / 105) *
-              longTimeSlotHeight;
-      final containerHeightAfter =
-          (lectureEndTime.difference(occurrenceEnd).inMinutes / 105) *
-              longTimeSlotHeight;
-      heights = <double>[
-        containerHeightBefore,
-        longTimeSlotHeight - containerHeightBefore - containerHeightAfter,
-        containerHeightAfter
-      ];
-    } else if (occurrenceStart.isAfter(lectureStartTime)) {
-      final lectureHeight =
-          (lectureEndTime.difference(occurrenceStart).inMinutes / 105) *
-              longTimeSlotHeight;
-      heights = <double>[longTimeSlotHeight - lectureHeight, lectureHeight, 0];
-    } else if (occurrenceEnd.isBefore(lectureEndTime)) {
-      final lectureHeight =
-          (occurrenceEnd.difference(lectureStartTime).inMinutes / 105) *
-              longTimeSlotHeight;
-      heights = <double>[0, lectureHeight, longTimeSlotHeight - lectureHeight];
-    } else {
-      heights = <double>[0, longTimeSlotHeight, 0];
-    }
-
-    // 0: heightBefore, 1: heightOfOccurrence, 2: heightAfter
-    return heights;
-  }
 
   Future<void> _showHolidayDialog(BuildContext context) async => showDialog(
         builder: (context) => AlertDialog(
@@ -741,10 +671,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
               itemCount: 49,
               mainAxisSpacing: breakSlotHeight,
               itemBuilder: (context, index) {
-                // Make 11:45 - 13:30 time slot a big tile
-                final height = (index > 13 && index < 21)
-                    ? longTimeSlotHeight
-                    : defaultTimeSlotHeight;
+
+                const height = defaultTimeSlotHeight;
 
                 if (index % 7 == 0) {
                   timeSlot++;
@@ -881,8 +809,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }) {
     final width = _timeSlotWidth / length;
     final heights = _calculateHeights(numberOfClass, timetableOccurrence);
-    final timeSlotHeight =
-        _isLongSlot(numberOfClass) ? longTimeSlotHeight : defaultTimeSlotHeight;
+
+    const timeSlotHeight = defaultTimeSlotHeight;
 
     return Column(
       children: <Widget>[
@@ -1096,19 +1024,19 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
         time.isBefore(DateTime(time.year, time.month, time.day, 11, 45))) {
       return 2;
     } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 13, 15)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 13, 30))) {
+            .isAfter(DateTime(time.year, time.month, time.day, 13, 30)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 13, 45))) {
       return 3;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 15)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 15, 15))) {
+    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 15,15)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 15, 30))) {
       return 4;
     } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 16, 45)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 17))) {
+            .isAfter(DateTime(time.year, time.month, time.day, 17)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 17, 15))) {
       return 5;
     } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 18, 30)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 18, 45))) {
+            .isAfter(DateTime(time.year, time.month, time.day, 18, 45)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 19))) {
       return 6;
     } else {
       return -1;
@@ -1133,45 +1061,45 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
           breakHeight * 2;
     } else if (time
             .isAfter(DateTime(time.year, time.month, time.day, 11, 44)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 13, 16))) {
+        time.isBefore(DateTime(time.year, time.month, time.day, 13, 31))) {
       return time
                   .difference(DateTime(time.year, time.month, time.day, 11, 45))
                   .inMinutes *
-              (timeSlotHeight / 90) +
+              (timeSlotHeight / 105) +
           timeSlotHeight * 2 +
           breakHeight * 3;
     } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 13, 29)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 15, 01))) {
+            .isAfter(DateTime(time.year, time.month, time.day, 13, 44)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 15, 16))) {
       return time
-                  .difference(DateTime(time.year, time.month, time.day, 13, 30))
+                  .difference(DateTime(time.year, time.month, time.day, 13, 45))
                   .inMinutes *
               (timeSlotHeight / 90) +
           timeSlotHeight * 3 +
           breakHeight * 4;
     } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 15, 14)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 16, 46))) {
+            .isAfter(DateTime(time.year, time.month, time.day, 15, 29)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 17, 01))) {
       return time
-                  .difference(DateTime(time.year, time.month, time.day, 15, 15))
+                  .difference(DateTime(time.year, time.month, time.day, 15, 30))
                   .inMinutes *
               (timeSlotHeight / 90) +
           timeSlotHeight * 4 +
           breakHeight * 5;
     } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 16, 59)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 18, 31))) {
+            .isAfter(DateTime(time.year, time.month, time.day, 17, 14)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 18, 46))) {
       return time
-                  .difference(DateTime(time.year, time.month, time.day, 17))
+                  .difference(DateTime(time.year, time.month, time.day, 17, 15))
                   .inMinutes *
               (timeSlotHeight / 90) +
           timeSlotHeight * 5 +
           breakHeight * 6;
     } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 18, 44)) &&
-        time.isBefore(DateTime(time.year, time.month, time.day, 20, 16))) {
+            .isAfter(DateTime(time.year, time.month, time.day, 18, 59)) &&
+        time.isBefore(DateTime(time.year, time.month, time.day, 20, 31))) {
       return time
-                  .difference(DateTime(time.year, time.month, time.day, 18, 45))
+                  .difference(DateTime(time.year, time.month, time.day, 19))
                   .inMinutes *
               (timeSlotHeight / 90) +
           timeSlotHeight * 6 +
