@@ -23,8 +23,8 @@ AndroidNotificationDetails androidPlatformChannelSpecifics =
   ticker: 'ticker',
   icon: 'notification_icon',
 );
-IOSNotificationDetails iOSPlatformChannelSpecifics =
-    const IOSNotificationDetails();
+DarwinNotificationDetails iOSPlatformChannelSpecifics =
+    const DarwinNotificationDetails();
 NotificationDetails platformChannelSpecifics = NotificationDetails(
   android: androidPlatformChannelSpecifics,
   iOS: iOSPlatformChannelSpecifics,

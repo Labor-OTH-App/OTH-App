@@ -130,7 +130,7 @@ void main() async {
       AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
-  final initializationSettingsIOS = IOSInitializationSettings(
+  final initializationSettingsIOS = DarwinInitializationSettings(
     onDidReceiveLocalNotification: (id, title, body, payload) =>
         didReceiveLocalNotificationSubject.add(
       ReceivedNotification(
