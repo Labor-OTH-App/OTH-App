@@ -9,7 +9,7 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
 class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
-  CandidateBloc() {
+  CandidateBloc() : super(CandidateUninitialized()) {
     _electionRepository = ElectionRepository.instance;
     _electionFavoriteStore = ElectionFavoriteStore.instance;
 
@@ -17,6 +17,11 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     _favoriteCandidates = [];
 
     _type = 'Senat';
+
+    on<InitCandidate>(_mapInitCandidateToState);
+    on<UpdateFavoriteStatus>(_mapUpdateFavoriteStatusToState);
+    on<DeleteFavorites>(_mapDeleteFavoritesToState);
+    on<UpdateFilterType>(_mapUpdateFilterTypeToState);
   }
 
   ElectionRepository _electionRepository;
@@ -25,31 +30,80 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   List<Candidate> _favoriteCandidates;
   String _type;
 
-  @override
-  CandidateState get initialState => CandidateUninitialized();
-
-  @override
-  Stream<CandidateState> mapEventToState(CandidateEvent event) async* {
+  Future<void> _mapInitCandidateToState(
+    InitCandidate event,
+    Emitter<CandidateState> emit,
+  ) async {
+    emit(CandidateLoading());
     try {
-      yield CandidateLoading();
-      if (event is InitCandidate) {
-        _favoriteCandidates = await _loadFavoriteCandidates();
+      _favoriteCandidates = await _loadFavoriteCandidates();
 
-        // Loading the data from the backend
-        final candidatesBackend = await _electionRepository.getCandidates();
-        _candidates =
-            _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
-      } else if (event is UpdateFavoriteStatus) {
-        _updateFavoritesList(event.candidate);
-      } else if (event is DeleteFavorites) {
-        _deleteFavouritesList();
-      } else if (event is UpdateFilterType) {
-        _type = event.type;
-      }
-      yield CandidateLoaded(_candidates, _favoriteCandidates, _type);
+      // Loading the data from the backend
+      final candidatesBackend = await _electionRepository.getCandidates();
+      _candidates =
+          _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
+
+      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading candidates.', error, stacktrace);
-      yield CandidateFailed();
+      emit(CandidateLoadingError());
+    }
+  }
+
+  Future<void> _mapUpdateFavoriteStatusToState(
+    UpdateFavoriteStatus event,
+    Emitter<CandidateState> emit,
+  ) async {
+    emit(CandidateLoading());
+    try {
+      _updateFavoritesList(event.candidate);
+
+      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e(
+        'Error while updating candidate favorites.',
+        error,
+        stacktrace,
+      );
+      emit(CandidateLoadingError());
+    }
+  }
+
+  Future<void> _mapDeleteFavoritesToState(
+    DeleteFavorites event,
+    Emitter<CandidateState> emit,
+  ) async {
+    emit(CandidateLoading());
+    try {
+      _deleteFavouritesList();
+
+      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e(
+        'Error while deleting candidate favorites.',
+        error,
+        stacktrace,
+      );
+      emit(CandidateLoadingError());
+    }
+  }
+
+  Future<void> _mapUpdateFilterTypeToState(
+    UpdateFilterType event,
+    Emitter<CandidateState> emit,
+  ) async {
+    emit(CandidateLoading());
+    try {
+      _type = event.type;
+
+      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e(
+        'Error while updating candidate filter type.',
+        error,
+        stacktrace,
+      );
+      emit(CandidateLoadingError());
     }
   }
 

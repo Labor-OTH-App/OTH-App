@@ -8,44 +8,40 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 
 class DataBloc extends Bloc<DataEvent, DataState> {
-  DataBloc() {
+  DataBloc() : super(DataUninitialized()) {
     _calendarRepository = CalendarRepository.instance;
     _eventCategoriesStore = CalendarCategoriesStore.instance;
+
+    on<InitData>(_mapInitDataToState);
+    on<UpdateData>(_mapUpdateDataToState);
   }
 
   CalendarRepository _calendarRepository;
   CalendarCategoriesStore _eventCategoriesStore;
 
-  @override
-  DataState get initialState => DataUninitialized();
+  Future<void> _mapInitDataToState(
+    InitData event,
+    Emitter<DataState> emit,
+  ) async {
+    emit(DataLoading());
+    try {
+      final eventCategories = await _eventCategoriesStore.getAll();
+      emit(DataLoaded(eventCategories));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading category data.', error, stacktrace);
+    }
+  }
 
-  @override
-  Stream<DataState> mapEventToState(DataEvent event) async* {
-    if (event is InitData) {
-      yield DataLoading();
-      try {
-        final eventCategories = await _eventCategoriesStore.getAll();
-        if (eventCategories.isNotEmpty) {
-          yield DataLoaded(eventCategories);
-        }
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while loading category data.', error, stacktrace);
-      }
-      try {
-        final eventCategories = await _calendarRepository.getAllCategories();
-        yield DataLoading();
-        yield DataLoaded(eventCategories);
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while loading category data.', error, stacktrace);
-      }
-    } else if (event is UpdateData) {
-      try {
-        final eventCategories = await _eventCategoriesStore.getAll();
-        yield DataLoading();
-        yield DataLoaded(eventCategories);
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while updating category data.', error, stacktrace);
-      }
+  Future<void> _mapUpdateDataToState(
+    UpdateData event,
+    Emitter<DataState> emit,
+  ) async {
+    emit(DataLoading());
+    try {
+      final eventCategories = await _calendarRepository.getAllCategories();
+      emit(DataLoaded(eventCategories));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while updating category data.', error, stacktrace);
     }
   }
 }

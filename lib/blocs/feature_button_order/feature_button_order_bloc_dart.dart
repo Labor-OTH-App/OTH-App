@@ -8,40 +8,59 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class FeatureButtonOrderBloc
     extends Bloc<FeatureButtonOrderEvent, FeatureButtonOrderState> {
-  FeatureButtonOrderBloc();
+  FeatureButtonOrderBloc() : super(FeatureButtonOrderUninitialized()) {
+    featureStrings = [];
 
-  @override
-  FeatureButtonOrderState get initialState => FeatureButtonOrderUninitialized();
+    on<InitFeatureButtonOrder>(_mapInitFeatureButtonOrderToState);
+    on<UpdateFeatureButtonOrder>(_mapUpdateFeatureButtonOrderToState);
+  }
 
-  @override
-  Stream<FeatureButtonOrderState> mapEventToState(
-    FeatureButtonOrderEvent event,
-  ) async* {
+  List<String> featureStrings;
+
+  Future<void> _mapInitFeatureButtonOrderToState(
+    InitFeatureButtonOrder event,
+    Emitter<FeatureButtonOrderState> emit,
+  ) async {
+    emit(FeatureButtonOrderLoading());
     try {
-      List<String> featureStrings;
-      yield FeatureButtonOrderLoading();
-      if (event is InitFeatureButtonOrder) {
-        final pref = await SharedPreferences.getInstance();
-        if (pref.getBool('removeCounter') == false) {
-          unawaited(pref.setBool('removeCounter', true));
-          await pref.remove('featureButtonOrder');
-        }
-        featureStrings = pref.getStringList('featureButtonOrder');
-      } else if (event is UpdateFeatureButtonOrder) {
-        featureStrings = event.featureStrings;
-        final pref = await SharedPreferences.getInstance();
-        unawaited(
-          pref.setStringList('featureButtonOrder', event.featureStrings),
-        );
+      final pref = await SharedPreferences.getInstance();
+      if (pref.getBool('removeCounter') == false) {
+        unawaited(pref.setBool('removeCounter', true));
+        await pref.remove('featureButtonOrder');
       }
-      yield FeatureButtonOrderLoaded(featureStrings);
+      featureStrings = pref.getStringList('featureButtonOrder');
+
+      emit(FeatureButtonOrderLoaded(featureStrings));
     } on Exception catch (error, stacktrace) {
       AppLogger.e(
-        'Error while processing FeatureButtonOrderEvent.',
+        'Error while loading feature button order.',
         error,
         stacktrace,
       );
-      yield FeatureButtonOrderLoadingError();
+      emit(FeatureButtonOrderLoadingError());
+    }
+  }
+
+  Future<void> _mapUpdateFeatureButtonOrderToState(
+    UpdateFeatureButtonOrder event,
+    Emitter<FeatureButtonOrderState> emit,
+  ) async {
+    emit(FeatureButtonOrderLoading());
+    try {
+      featureStrings = event.featureStrings;
+      final pref = await SharedPreferences.getInstance();
+      unawaited(
+        pref.setStringList('featureButtonOrder', featureStrings),
+      );
+
+      emit(FeatureButtonOrderLoaded(featureStrings));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e(
+        'Error while updating feature button order.',
+        error,
+        stacktrace,
+      );
+      emit(FeatureButtonOrderLoadingError());
     }
   }
 }

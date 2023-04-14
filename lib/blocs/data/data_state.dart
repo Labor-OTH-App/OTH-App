@@ -2,13 +2,13 @@ import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
 
 abstract class DataState extends Equatable {
-  const DataState([List props = const []]) : super(props);
+  const DataState() : super();
+
+  @override
+  List<Object> get props => [];
 }
 
-class DataUninitialized extends DataState {
-  @override
-  String toString() => 'DataUninitialized';
-}
+class DataUninitialized extends DataState {}
 
 class DataLoaded extends DataState {
   const DataLoaded(this.eventCategories);
@@ -16,15 +16,9 @@ class DataLoaded extends DataState {
   final List<EventCategory> eventCategories;
 
   @override
-  String toString() => 'DataLoaded { Data: ${eventCategories.toString()}} ';
+  List<Object> get props => [eventCategories];
 }
 
-class DataLoading extends DataState {
-  @override
-  String toString() => 'DataLoading';
-}
+class DataLoading extends DataState {}
 
-class DataFailed extends DataState {
-  @override
-  String toString() => 'DataFailed';
-}
+class DataLoadingError extends DataState {}

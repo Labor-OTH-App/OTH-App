@@ -16,10 +16,14 @@ import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
-  NewsFeedBloc() {
+  NewsFeedBloc() : super(NewsFeedUninitialized()) {
     _facultyRepository = FacultyRepository.instance;
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
+
+    on<InitNewsFeed>(_mapInitNewsFeedToState);
+    on<UpdateNewsFeed>(_mapUpdateNewsFeedToState);
+    on<UpdateDateNewsFeed>(_mapUpdateDateNewsFeedToState);
   }
 
   static const int _fliterMonthsFuture = 3;
@@ -28,113 +32,86 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
 
-  @override
-  NewsFeedState get initialState => NewsFeedUninitialized();
+  Future<void> _mapInitNewsFeedToState(
+    InitNewsFeed event,
+    Emitter<NewsFeedState> emit,
+  ) async {
+    emit(NewsFeedLoading());
+    try {
+      final lastDate = await RssFeedScreen.getLastVisitedDate();
+      var faculties = await _facultyStore.getAll();
+      var feedItems = await _newsFeedStore.getAll();
+      var additionalFeeds = await _getAdditionalSelectedFeeds();
+      var newItemCount = _calcNewItemCount(feedItems, lastDate);
 
-  @override
-  Stream<NewsFeedState> mapEventToState(NewsFeedEvent event) async* {
-    final lastDate = await RssFeedScreen.getLastVisitedDate();
-    if (event is InitNewsFeed) {
-      yield NewsFeedLoading();
-      try {
-        final faculties = await _facultyStore.getAll();
-        final feedItems = await _newsFeedStore.getAll();
-        final additionalFeeds = await _getAdditionalSelectedFeeds();
-        final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        if (faculties.isNotEmpty || feedItems.isNotEmpty) {
-          yield NewsFeedLoaded(
-            faculties,
-            additionalFeeds,
-            feedItems,
-            newItemCount,
-          );
+      faculties = await _facultyRepository.getAll();
+      additionalFeeds = await _getAdditionalSelectedFeeds();
+      feedItems = await _loadFeedItems(faculties, additionalFeeds);
+      newItemCount = _calcNewItemCount(feedItems, lastDate);
+
+      emit(NewsFeedLoaded(faculties, additionalFeeds, feedItems, newItemCount));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading news feed.', error, stacktrace);
+      emit(NewsFeedLoadingError());
+    }
+  }
+
+  Future<void> _mapUpdateNewsFeedToState(
+    UpdateNewsFeed event,
+    Emitter<NewsFeedState> emit,
+  ) async {
+    emit(NewsFeedLoading());
+    try {
+      final lastDate = await RssFeedScreen.getLastVisitedDate();
+      final faculties = await _facultyStore.getAll();
+      final additionalFeeds =
+          await _getAdditionalSelectedFeeds() ?? List<Feed>.empty();
+      final feedItems = await _loadFeedItems(faculties, additionalFeeds);
+      final newItemCount = _calcNewItemCount(feedItems, lastDate);
+      final detailedFaculties = <Faculty>[];
+      for (final faculty in faculties) {
+        if (faculty.selectedInFeed) {
+          final detailedFaculty =
+              await _facultyRepository.getFacultyById(faculty.identifier);
+          detailedFaculty.selectedInFeed = true;
+          detailedFaculties.add(detailedFaculty);
+        } else {
+          faculty
+            ..professors = null
+            ..semesters = null;
+          detailedFaculties.add(faculty);
         }
-      } on Exception catch (error, stacktrace) {
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
-        AppLogger.e('Error while loading news feed.', error, stacktrace);
       }
-      try {
-        final faculties = await _facultyRepository.getAll();
-        final additionalFeeds = await _getAdditionalSelectedFeeds();
-        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
-        final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          faculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
-        );
-      } on Exception catch (error, stacktrace) {
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
-        AppLogger.e('Error while loading news feed.', error, stacktrace);
-      }
-    } else if (event is UpdateNewsFeed) {
-      try {
-        final faculties = await _facultyStore.getAll();
-        final additionalFeeds =
-            await _getAdditionalSelectedFeeds() ?? List<Feed>.empty();
-        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
-        final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          faculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
-        );
-        final detailedFaculties = <Faculty>[];
-        for (final faculty in faculties) {
-          if (faculty.selectedInFeed) {
-            final detailedFaculty =
-                await _facultyRepository.getFacultyById(faculty.identifier);
-            detailedFaculty.selectedInFeed = true;
-            detailedFaculties.add(detailedFaculty);
-          } else {
-            faculty
-              ..professors = null
-              ..semesters = null;
-            detailedFaculties.add(faculty);
-          }
+      for (final feed in additionalFeeds) {
+        if (feed.selected != null && feed.selected) {
+          feed.selected = true;
         }
-        for (final feed in additionalFeeds) {
-          if (feed.selected != null && feed.selected) {
-            feed.selected = true;
-          }
-        }
-        await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          detailedFaculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
-        );
-      } on Exception catch (error, stacktrace) {
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
-        AppLogger.e('Error while updating news feed.', error, stacktrace);
       }
-    } else if (event is UpdateDateNewsFeed) {
-      try {
-        final tmpFaculties = state.myFaculties;
-        final tmpItems = state.myItems;
-        final tmpAdditionalFeeds = state.myAdditionalFeeds;
-        final newItemCount = _calcNewItemCount(tmpItems, lastDate);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          tmpFaculties,
-          tmpAdditionalFeeds,
-          tmpItems,
-          newItemCount,
-        );
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while updating news feed.', error, stacktrace);
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
-      }
+      await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
+
+      emit(NewsFeedLoaded(faculties, additionalFeeds, feedItems, newItemCount));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while updating news feed.', error, stacktrace);
+      emit(NewsFeedLoadingError());
+    }
+  }
+
+  Future<void> _mapUpdateDateNewsFeedToState(
+    UpdateDateNewsFeed event,
+    Emitter<NewsFeedState> emit,
+  ) async {
+    emit(NewsFeedLoading());
+    try {
+      final lastDate = await RssFeedScreen.getLastVisitedDate();
+      final faculties = await _facultyRepository.getAll();
+      final additionalFeeds = await _getAdditionalSelectedFeeds();
+      final feedItems = await _loadFeedItems(faculties, additionalFeeds);
+      final newItemCount = _calcNewItemCount(feedItems, lastDate);
+
+      emit(NewsFeedLoaded(faculties, additionalFeeds, feedItems, newItemCount));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while updating news feed date.', error, stacktrace);
+      emit(NewsFeedLoadingError());
     }
   }
 

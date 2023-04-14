@@ -34,9 +34,9 @@ class NotificationsScreen extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(30),
                 child: state is PushNotificationLoadingError
-                    ? _Error(state.message)
+                    ? const _Error('Push notification failed')
                     : _SelectTopicsWidget(
-                        (state as PushNotificationState).topics,
+                        (state as PushNotificationLoaded).topics,
                       ),
               ),
             )
