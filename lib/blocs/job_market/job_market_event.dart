@@ -37,10 +37,10 @@ class UpdateJobMarket extends JobMarketEvent {
   final int max;
 }
 
-class UpdateFavouriteStatus extends JobMarketEvent {
-  const UpdateFavouriteStatus(this.jobItem);
+class UpdateFavoriteStatus extends JobMarketEvent {
+  const UpdateFavoriteStatus(this.jobItem);
 
   final JobItem jobItem;
 }
 
-class DeleteFavourites extends JobMarketEvent {}
+class DeleteFavorites extends JobMarketEvent {}

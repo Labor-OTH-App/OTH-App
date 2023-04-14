@@ -5,34 +5,42 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
 class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
-  ElectionBloc() {
+  ElectionBloc() : super(ElectionUninitialized()) {
     _electionRepository = ElectionRepository.instance;
+
+    on<InitElection>(_mapInitElectionToState);
+    on<UpdateElection>(_mapUpdateElectionToState);
   }
 
   ElectionRepository _electionRepository;
 
-  @override
-  ElectionState get initialState => ElectionUninitialized();
+  Future<void> _mapInitElectionToState(
+    InitElection event,
+    Emitter<ElectionState> emit,
+  ) async {
+    emit(ElectionLoading());
+    try {
+      final info = await _electionRepository.fetchElectionInfo();
 
-  @override
-  Stream<ElectionState> mapEventToState(ElectionEvent event) async* {
-    if (event is InitElection) {
-      yield ElectionLoading();
-      try {
-        final info = await _electionRepository.fetchElectionInfo();
-        yield ElectionLoaded(info);
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while loading election info.', error, stacktrace);
-        yield ElectionLoadingError();
-      }
-    } else if (event is UpdateElection) {
-      try {
-        final info = await _electionRepository.fetchElectionInfo();
-        yield ElectionLoaded(info);
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while updating election info.', error, stacktrace);
-        yield ElectionLoadingError();
-      }
+      emit(ElectionLoaded(info));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading election info.', error, stacktrace);
+      emit(ElectionLoadingError());
+    }
+  }
+
+  Future<void> _mapUpdateElectionToState(
+    UpdateElection event,
+    Emitter<ElectionState> emit,
+  ) async {
+    emit(ElectionLoading());
+    try {
+      final info = await _electionRepository.fetchElectionInfo();
+
+      emit(ElectionLoaded(info));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while updating election info.', error, stacktrace);
+      emit(ElectionLoadingError());
     }
   }
 }

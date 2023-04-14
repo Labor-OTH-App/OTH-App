@@ -84,7 +84,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       return _getLoadedContent(state.feedItems);
-    } else if (state is NewsFeedFailed) {
+    } else if (state is NewsFeedLoadingError) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       return _getErrorContent();

@@ -94,7 +94,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
               faculties: _faculties,
               additionalFeeds: _additionalFeeds,
             );
-          } else if (state is NewsFeedFailed) {
+          } else if (state is NewsFeedLoadingError) {
             return _getErrorContent();
           }
 

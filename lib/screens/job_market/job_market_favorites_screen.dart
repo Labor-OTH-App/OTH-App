@@ -43,7 +43,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
               setState(() {
                 if (action == ConfirmAction.accept) {
                   BlocProvider.of<JobMarketBloc>(context)
-                      .add(DeleteFavourites());
+                      .add(DeleteFavorites());
                 }
               });
             },
@@ -60,7 +60,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
             return _getLoadingContent();
           } else if (state is JobMarketLoaded) {
             return _getLoadedContent(state.favoriteJobItems);
-          } else if (state is DataFailed) {
+          } else if (state is DataLoadingError) {
             return _getErrorContent();
           }
 
