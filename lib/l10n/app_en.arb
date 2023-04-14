@@ -470,6 +470,7 @@
     "timetable_add_subject_dialog_not_saved_content": "The changes were not saved. Do you still want to continue?",
     "timetable_add_subject_dialog_not_saved_cancel": "Cancel",
     "timetable_add_subject_dialog_not_saved_leave": "Leave",
+    "timetable_add_subject_dialog_reminder_notes": "starts in 15 min",
 
     "timetable_occurrence_edit_tooltip": "Edit subject",
     "timetable_occurrence_delete_tooltip": "Delete series item",

@@ -463,6 +463,7 @@
     "timetable_add_subject_dialog_not_saved_content": "Die Änderungen wurden nicht gespeichert. Willst du trotzdem fortfahren?",
     "timetable_add_subject_dialog_not_saved_cancel": "Abbrechen",
     "timetable_add_subject_dialog_not_saved_leave": "Verlassen",
+    "timetable_add_subject_dialog_reminder_notes": "beginnt in 15 min",
 
     "timetable_subjects_overview_title": "Fächer",
     "timetable_subjects_overview_error": "Ups! Es ist leider ein Fehler aufgetreten.\n Probier's später nochmal.",
