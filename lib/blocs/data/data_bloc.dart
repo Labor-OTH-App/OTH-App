@@ -12,23 +12,63 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     _calendarRepository = CalendarRepository.instance;
     _eventCategoriesStore = CalendarCategoriesStore.instance;
 
+    on<DataEvent>(_mapDataEventToState);
+
+    // Replace handling of general event with handling of concrete events
+    /*
     on<InitData>(_mapInitDataToState);
     on<UpdateData>(_mapUpdateDataToState);
+    */
   }
 
   CalendarRepository _calendarRepository;
   CalendarCategoriesStore _eventCategoriesStore;
 
+  Future<void> _mapDataEventToState(
+    DataEvent event,
+    Emitter<DataState> emit,
+  ) async {
+    if (event is InitData) {
+      emit(DataLoading());
+      try {
+        final eventCategories = await _eventCategoriesStore.getAll();
+        if (eventCategories.isNotEmpty) {
+          emit(DataLoaded(eventCategories));
+        }
+      } on Exception catch (error, stacktrace) {
+        AppLogger.e('Error while loading category data.', error, stacktrace);
+      }
+      try {
+        final eventCategories = await _calendarRepository.getAllCategories();
+        emit(DataLoading());
+        emit(DataLoaded(eventCategories));
+      } on Exception catch (error, stacktrace) {
+        AppLogger.e('Error while loading category data.', error, stacktrace);
+      }
+    } else if (event is UpdateData) {
+      try {
+        final eventCategories = await _eventCategoriesStore.getAll();
+        emit(DataLoading());
+        emit(DataLoaded(eventCategories));
+      } on Exception catch (error, stacktrace) {
+        AppLogger.e('Error while updating category data.', error, stacktrace);
+      }
+    }
+  }
+
+  // Replace handling of general event with handling of concrete events
+  /*
   Future<void> _mapInitDataToState(
     InitData event,
     Emitter<DataState> emit,
   ) async {
     emit(DataLoading());
     try {
-      final eventCategories = await _eventCategoriesStore.getAll();
+      final eventCategories = await _calendarRepository.getAllCategories();
       emit(DataLoaded(eventCategories));
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading category data.', error, stacktrace);
+      emit(DataLoadingError());
     }
   }
 
@@ -42,6 +82,8 @@ class DataBloc extends Bloc<DataEvent, DataState> {
       emit(DataLoaded(eventCategories));
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while updating category data.', error, stacktrace);
+      emit(DataLoadingError());
     }
   }
+  */
 }

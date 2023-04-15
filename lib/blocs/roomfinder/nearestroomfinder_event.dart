@@ -26,4 +26,14 @@ class UpdateNearestRoomFinder extends NearestRoomFinderEvent {
   final double latitude;
   final double longitude;
   final int numberOfRooms;
+
+  @override
+  List<Object> get props => [
+        date,
+        roomTime,
+        floor,
+        latitude,
+        longitude,
+        numberOfRooms,
+      ];
 }

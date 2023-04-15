@@ -11,12 +11,51 @@ class FeatureButtonOrderBloc
   FeatureButtonOrderBloc() : super(FeatureButtonOrderUninitialized()) {
     featureStrings = [];
 
+    on<FeatureButtonOrderEvent>(_mapFeatureButtonOrderEventToState);
+
+    // Replace handling of general event with handling of concrete events
+    /*
     on<InitFeatureButtonOrder>(_mapInitFeatureButtonOrderToState);
     on<UpdateFeatureButtonOrder>(_mapUpdateFeatureButtonOrderToState);
+    */
   }
 
   List<String> featureStrings;
 
+  Future<void> _mapFeatureButtonOrderEventToState(
+    FeatureButtonOrderEvent event,
+    Emitter<FeatureButtonOrderState> emit,
+  ) async {
+    try {
+      List<String> featureStrings;
+      emit(FeatureButtonOrderLoading());
+      if (event is InitFeatureButtonOrder) {
+        final pref = await SharedPreferences.getInstance();
+        if (pref.getBool('removeCounter') == false) {
+          unawaited(pref.setBool('removeCounter', true));
+          await pref.remove('featureButtonOrder');
+        }
+        featureStrings = pref.getStringList('featureButtonOrder');
+      } else if (event is UpdateFeatureButtonOrder) {
+        featureStrings = event.featureStrings;
+        final pref = await SharedPreferences.getInstance();
+        unawaited(
+          pref.setStringList('featureButtonOrder', event.featureStrings),
+        );
+      }
+      emit(FeatureButtonOrderLoaded(featureStrings));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e(
+        'Error while processing FeatureButtonOrderEvent.',
+        error,
+        stacktrace,
+      );
+      emit(FeatureButtonOrderLoadingError());
+    }
+  }
+
+  // Replace handling of general event with handling of concrete events
+  /*
   Future<void> _mapInitFeatureButtonOrderToState(
     InitFeatureButtonOrder event,
     Emitter<FeatureButtonOrderState> emit,
@@ -63,4 +102,5 @@ class FeatureButtonOrderBloc
       emit(FeatureButtonOrderLoadingError());
     }
   }
+  */
 }

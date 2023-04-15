@@ -35,12 +35,28 @@ class UpdateJobMarket extends JobMarketEvent {
   final JobLocation location;
   final DateTime since;
   final int max;
+
+  @override
+  List<Object> get props => [
+        faculty,
+        type,
+        industries,
+        jobTitle,
+        country,
+        company,
+        location,
+        since,
+        max,
+      ];
 }
 
 class UpdateFavoriteStatus extends JobMarketEvent {
   const UpdateFavoriteStatus(this.jobItem);
 
   final JobItem jobItem;
+
+  @override
+  List<Object> get props => [jobItem];
 }
 
 class DeleteFavorites extends JobMarketEvent {}
