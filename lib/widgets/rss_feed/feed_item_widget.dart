@@ -36,7 +36,7 @@ class FeedItemWidget extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
                         child: HtmlWidget(
-                          feedItem.description + feedItem.content
+                          feedItem.description + feedItem.content,
                           textStyle: const TextStyle(
                             color: Colors.black,
                           ),

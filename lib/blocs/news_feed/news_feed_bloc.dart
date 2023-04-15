@@ -23,9 +23,14 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
 
+    on<NewsFeedEvent>(_mapNewsFeedEventToState);
+
+    // Replace handling of general event with handling of concrete events
+    /*
     on<InitNewsFeed>(_mapInitNewsFeedToState);
     on<UpdateNewsFeed>(_mapUpdateNewsFeedToState);
     on<UpdateDateNewsFeed>(_mapUpdateDateNewsFeedToState);
+    */
   }
 
   static const int _fliterMonthsFuture = 3;
@@ -34,6 +39,127 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
 
+  Future<void> _mapNewsFeedEventToState(
+    NewsFeedEvent event,
+    Emitter<NewsFeedState> emit,
+  ) async {
+    final lastDate = await RssFeedScreen.getLastVisitedDate();
+    if (event is InitNewsFeed) {
+      emit(NewsFeedLoading());
+      try {
+        final faculties = await _facultyStore.getAll();
+        final feedItems = await _newsFeedStore.getAll();
+        final additionalFeeds = await _getAdditionalSelectedFeeds();
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
+        if (faculties.isNotEmpty || feedItems.isNotEmpty) {
+          emit(
+            NewsFeedLoaded(
+              faculties,
+              additionalFeeds,
+              feedItems,
+              newItemCount,
+            ),
+          );
+        }
+      } on Exception catch (error, stacktrace) {
+        emit(NewsFeedLoading());
+        emit(NewsFeedLoadingError());
+        AppLogger.e('Error while loading news feed.', error, stacktrace);
+      }
+      try {
+        final faculties = await _facultyRepository.getAll();
+        final additionalFeeds = await _getAdditionalSelectedFeeds();
+        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            faculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
+        );
+      } on Exception catch (error, stacktrace) {
+        emit(NewsFeedLoading());
+        emit(NewsFeedLoadingError());
+        AppLogger.e('Error while loading news feed.', error, stacktrace);
+      }
+    } else if (event is UpdateNewsFeed) {
+      try {
+        final faculties = await _facultyStore.getAll();
+        final additionalFeeds =
+            await _getAdditionalSelectedFeeds() ?? List<Feed>.empty();
+        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            faculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
+        );
+        final detailedFaculties = <Faculty>[];
+        for (final faculty in faculties) {
+          if (faculty.selectedInFeed) {
+            final detailedFaculty =
+                await _facultyRepository.getFacultyById(faculty.identifier);
+            detailedFaculty.selectedInFeed = true;
+            detailedFaculties.add(detailedFaculty);
+          } else {
+            faculty
+              ..professors = null
+              ..semesters = null;
+            detailedFaculties.add(faculty);
+          }
+        }
+        for (final feed in additionalFeeds) {
+          if (feed.selected != null && feed.selected) {
+            feed.selected = true;
+          }
+        }
+        await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            detailedFaculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
+        );
+      } on Exception catch (error, stacktrace) {
+        emit(NewsFeedLoading());
+        emit(NewsFeedLoadingError());
+        AppLogger.e('Error while updating news feed.', error, stacktrace);
+      }
+    } else if (event is UpdateDateNewsFeed) {
+      try {
+        final faculties = await _facultyRepository.getAll();
+        final additionalFeeds = await _getAdditionalSelectedFeeds();
+        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            faculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
+        );
+      } on Exception catch (error, stacktrace) {
+        AppLogger.e('Error while updating news feed.', error, stacktrace);
+        emit(NewsFeedLoading());
+        emit(NewsFeedLoadingError());
+      }
+    }
+  }
+
+  // Replace handling of general event with handling of concrete events
+  /*
   Future<void> _mapInitNewsFeedToState(
     InitNewsFeed event,
     Emitter<NewsFeedState> emit,
@@ -116,6 +242,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       emit(NewsFeedLoadingError());
     }
   }
+  */
 
   Future<List<FeedItem>> _loadFeedItems(
     List<Faculty> faculties,

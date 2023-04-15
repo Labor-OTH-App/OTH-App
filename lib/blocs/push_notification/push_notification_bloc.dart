@@ -12,14 +12,68 @@ class PushNotificationBloc
     _pushNotificationService = PushNotificationService();
     _topicsRepository = PushNotificationTopicsRepository.instance;
 
+    on<PushNotificationEvent>(_mapPushNotificationEventToState);
+
+    // Replace handling of general event with handling of concrete events
+    /*
     on<InitPushNotification>(_mapInitPushNotificationToState);
     on<UpdateTopic>(_mapUpdateTopicToState);
     on<UpdateAllTopics>(_mapUpdateAllTopicsToState);
+    */
   }
 
   PushNotificationService _pushNotificationService;
   PushNotificationTopicsRepository _topicsRepository;
 
+  Future<void> _mapPushNotificationEventToState(
+    PushNotificationEvent event,
+    Emitter<PushNotificationState> emit,
+  ) async {
+    try {
+      emit(PushNotificationLoading());
+      if (event is InitPushNotification) {
+        await _pushNotificationService.initialize(event.context);
+        final topics = await _getSupportedTopics();
+        emit(PushNotificationLoaded(List.unmodifiable(topics)));
+      } else if (event is UpdateTopic) {
+        await _pushNotificationService.updateTopicSubscription(event.topic);
+        await _topicsRepository.setTopic(event.topic);
+
+        final topics = await _topicsRepository.getTopics();
+        final newTopics = [...topics.where((t) => t != event.topic)];
+        final idx = newTopics.indexOf(event.topic);
+        if (idx == -1) {
+          newTopics.add(event.topic);
+        } else {
+          newTopics[idx] = event.topic;
+        }
+
+        emit(PushNotificationLoaded(newTopics));
+      } else if (event is UpdateAllTopics) {
+        final subscriptions = <Future<void>>[];
+        for (final topic in event.topics) {
+          subscriptions
+              .add(_pushNotificationService.updateTopicSubscription(topic));
+        }
+        await _topicsRepository.setTopics(event.topics);
+        await Future.wait(subscriptions);
+
+        emit(PushNotificationLoaded(List.unmodifiable(event.topics)));
+      } else {
+        throw Exception('Event not supported $event');
+      }
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e(
+        'Error occured while processing event $event',
+        error,
+        stacktrace,
+      );
+      emit(PushNotificationLoadingError());
+    }
+  }
+
+  // Replace handling of general event with handling of concrete events
+  /*
   Future<void> _mapInitPushNotificationToState(
     InitPushNotification event,
     Emitter<PushNotificationState> emit,
@@ -94,6 +148,7 @@ class PushNotificationBloc
       emit(PushNotificationLoadingError());
     }
   }
+  */
 
   Future<List<PushNotificationTopic>> _getSupportedTopics() async {
     final storedTopics = await _topicsRepository.getTopics();

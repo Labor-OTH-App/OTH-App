@@ -17,10 +17,15 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     _loadedJobItems = [];
     _favoriteJobItems = [];
 
+    on<JobMarketEvent>(_mapJobMarketEventToState);
+
+    // Replace handling of general event with handling of concrete events
+    /*
     on<InitJobMarket>(_mapInitJobMarketToState);
     on<UpdateJobMarket>(_mapUpdateJobMarketToState);
     on<UpdateFavoriteStatus>(_mapUpdateFavoriteStatusToState);
     on<DeleteFavorites>(_mapDeleteFavoritesToState);
+    */
   }
 
   JobMarketRepository _jobMarketRepository;
@@ -30,6 +35,54 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
   List<JobItem> _loadedJobItems;
   List<JobItem> _favoriteJobItems;
 
+  Future<void> _mapJobMarketEventToState(
+    JobMarketEvent event,
+    Emitter<JobMarketState> emit,
+  ) async {
+    try {
+      emit(JobMarketLoading());
+      if (event is InitJobMarket) {
+        // Loading the data stored on the device
+        _favoriteJobItems = await _loadFavoriteJobItems();
+
+        // Loading the data from the backend
+        final backendJobItems = await _jobMarketRepository.getJobs();
+
+        // Set the favourite state for all jobs being loaded from the backend
+        // and also being part of the favourites list
+        _loadedJobItems = _markFavoriteJobs(backendJobItems, _favoriteJobItems);
+      } else if (event is UpdateJobMarket) {
+        // Loading the data from the backend using the search parameters set
+        // in the event
+        final jobItems = await _jobMarketRepository.getJobs(
+          faculty: event.faculty,
+          type: event.type,
+          industry: event.industries,
+          text: event.jobTitle,
+          country: event.country,
+          company: event.company,
+          location: event.location,
+          since: event.since,
+          max: event.max,
+        );
+
+        _loadedJobItems = _markFavoriteJobs(jobItems, _favoriteJobItems);
+      } else if (event is UpdateFavoriteStatus) {
+        _updateFavoritesList(event.jobItem);
+      } else if (event is DeleteFavorites) {
+        _deleteFavoritesList();
+      }
+      final lastDate = await JobMarketScreen.getLastVisitedDate();
+      final newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
+      emit(JobMarketLoaded(_loadedJobItems, _favoriteJobItems, newItemCount));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading job market data.', error, stacktrace);
+      emit(JobMarketLoadingError());
+    }
+  }
+
+  // Replace handling of general event with handling of concrete events
+  /*
   Future<void> _mapInitJobMarketToState(
     InitJobMarket event,
     Emitter<JobMarketState> emit,
@@ -127,6 +180,7 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       emit(JobMarketLoadingError());
     }
   }
+  */
 
   Future<List<JobItem>> _loadFavoriteJobItems() async =>
       _jobMarketFavoriteJobsStore.getAll();

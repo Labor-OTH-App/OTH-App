@@ -10,6 +10,8 @@ abstract class LectureState extends Equatable {
 
 class LectureUninitialized extends LectureState {}
 
+class LectureLoading extends LectureState {}
+
 class LectureLoaded extends LectureState {
   const LectureLoaded(this.lectures);
 
@@ -18,7 +20,5 @@ class LectureLoaded extends LectureState {
   @override
   List<Object> get props => [lectures];
 }
-
-class LectureLoading extends LectureState {}
 
 class LectureLoadingError extends LectureState {}

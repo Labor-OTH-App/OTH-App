@@ -18,10 +18,15 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
 
     _type = 'Senat';
 
+    on<CandidateEvent>(_mapCandidateEventToState);
+
+    // Replace handling of general event with handling of concrete events
+    /*
     on<InitCandidate>(_mapInitCandidateToState);
     on<UpdateFavoriteStatus>(_mapUpdateFavoriteStatusToState);
     on<DeleteFavorites>(_mapDeleteFavoritesToState);
     on<UpdateFilterType>(_mapUpdateFilterTypeToState);
+    */
   }
 
   ElectionRepository _electionRepository;
@@ -30,6 +35,35 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   List<Candidate> _favoriteCandidates;
   String _type;
 
+  Future<void> _mapCandidateEventToState(
+    CandidateEvent event,
+    Emitter<CandidateState> emit,
+  ) async {
+    try {
+      emit(CandidateLoading());
+      if (event is InitCandidate) {
+        _favoriteCandidates = await _loadFavoriteCandidates();
+
+        // Loading the data from the backend
+        final candidatesBackend = await _electionRepository.getCandidates();
+        _candidates =
+            _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
+      } else if (event is UpdateFavoriteStatus) {
+        _updateFavoritesList(event.candidate);
+      } else if (event is DeleteFavorites) {
+        _deleteFavoritesList();
+      } else if (event is UpdateFilterType) {
+        _type = event.type;
+      }
+      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e('Error while loading candidates.', error, stacktrace);
+      emit(CandidateLoadingError());
+    }
+  }
+
+  // Replace handling of general event with handling of concrete events
+  /*
   Future<void> _mapInitCandidateToState(
     InitCandidate event,
     Emitter<CandidateState> emit,
@@ -75,7 +109,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   ) async {
     emit(CandidateLoading());
     try {
-      _deleteFavouritesList();
+      _deleteFavoritesList();
 
       emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
     } on Exception catch (error, stacktrace) {
@@ -106,6 +140,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       emit(CandidateLoadingError());
     }
   }
+  */
 
   Future<List<Candidate>> _loadFavoriteCandidates() async =>
       _electionFavoriteStore.getAll();
@@ -131,7 +166,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     unawaited(_electionFavoriteStore.update(_favoriteCandidates));
   }
 
-  void _deleteFavouritesList() {
+  void _deleteFavoritesList() {
     for (final favorite in _favoriteCandidates) {
       final candidateIndex =
           _candidates.indexWhere((candidate) => candidate.id == favorite.id);

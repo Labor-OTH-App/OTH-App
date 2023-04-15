@@ -14,12 +14,18 @@ class UpdateFavoriteStatus extends CandidateEvent {
   const UpdateFavoriteStatus(this.candidate);
 
   final Candidate candidate;
+
+  @override
+  List<Object> get props => [candidate];
 }
 
 class UpdateFilterType extends CandidateEvent {
   const UpdateFilterType(this.type);
 
   final String type;
+
+  @override
+  List<Object> get props => [type];
 }
 
 class DeleteFavorites extends CandidateEvent {}
