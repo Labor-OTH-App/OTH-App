@@ -271,17 +271,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         break;
 
       case Repetition.weekly:
-        // Repetition starts at the beginning of the semester
-        final weeksFromSemStartInDays = (-1) *
-            ((newOcc.startTime.difference(currentPeriod.start).inDays ~/ 7) *
-                7);
-        newOcc.startTime =
-            changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
-        newOcc.endTime =
-            changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
-
         repeatingDays = 7;
-        break;
         break;
 
       case Repetition.twoWeekly:
