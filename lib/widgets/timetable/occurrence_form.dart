@@ -452,14 +452,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               }
             }
           }
-
-          if (Repetition.values.firstWhere(
-                (e) => e.name == _dayController.value.text,
-                orElse: () => null,
-              ) ==
-              null) {
-            _dayController.clear();
-          }
         }
       }
     });
