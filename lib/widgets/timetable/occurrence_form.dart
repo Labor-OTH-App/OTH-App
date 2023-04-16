@@ -587,7 +587,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               height: textFieldHeight,
               child: TextFormField(
                 decoration: _getInputDecoration(
-                  _repetitionController?.value?.text == Repetition.weekly.name
+                  _repetitionController?.value?.text == _loc.repetition_weekly
                       ? _loc.timetable_occurrence_form_day_field_day
                       : _loc.timetable_occurrence_form_day_field_date,
                   dropdown: true,
@@ -596,7 +596,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                 validator: _occurrenceDeleted ? _validateNull : _validateDay,
                 onSaved: (_occurrenceDeleted ||
                         _repetitionController?.value?.text !=
-                            Repetition.weekly.name)
+                            _loc.repetition_weekly)
                     ? null
                     : _saveDay,
               ),
