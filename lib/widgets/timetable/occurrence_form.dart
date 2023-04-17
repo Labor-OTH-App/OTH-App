@@ -545,9 +545,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               height: textFieldHeight,
               child: TextFormField(
                 decoration: _getInputDecoration(
-                  _repetitionController?.value?.text == _loc.repetition_weekly
-                      ? _loc.timetable_occurrence_form_day_field_day
-                      : _loc.timetable_occurrence_form_day_field_date,
+                  _loc.timetable_occurrence_form_day_field_date,
                   dropdown: true,
                 ),
                 controller: _dayController,
