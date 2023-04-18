@@ -13,7 +13,6 @@ import 'package:oth_app/blocs/university_room/room_state.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/models/timetable/occurrence.dart';
 import 'package:oth_app/models/university_room/university_room.dart';
-import 'package:oth_app/widgets/timetable/dialogs/day_selection_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/repetition_selection_dialog.dart';
 import 'package:oth_app/widgets/timetable/dialogs/time_selection_dialog.dart';
 import 'package:uuid/uuid.dart';
@@ -120,23 +119,13 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       );
 
       _repetitionController.addListener(() => widget.onChanged(''));
-      if (_repetitionController.value.text ==
-          getLocalizedRepetitionIntervalsByIndex(context, 1)) {
-        _dayController = TextEditingController(
-          text: _occurrence.startTime == null
-              ? null
-              : getLocalizedWeekdayByIndex(
-                  context,
-                  _occurrence.startTime.weekday - 1,
-                ),
-        );
-      } else {
-        _dayController = TextEditingController(
+
+      _dayController = TextEditingController(
           text: _occurrence.startTime == null
               ? null
               : DateFormat.MMMEd('de_DE').format(_occurrence.startTime),
         );
-      }
+
       _dayController.addListener(() => widget.onChanged(''));
       _startTime = _occurrence.startTime;
       _endTime = _occurrence.endTime;
@@ -341,25 +330,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
     widget.onSaved(_occurrence, _occurrenceDeleted);
   }
 
-  Future<void> _openDaySelectionDialog(int selectedWeekday) async {
-    FocusScope.of(context).requestFocus(FocusNode());
-
-    await Future.delayed(const Duration(milliseconds: 80), () async {
-      final result = await showDialog<int>(
-        context: context,
-        builder: (ctx) => DaySelectionDialog(
-          selectedWeekday: selectedWeekday,
-        ),
-      );
-
-      if (mounted) {
-        if (result != null) {
-          _dayController.text = getLocalizedWeekdayByIndex(context, result);
-        }
-      }
-    });
-  }
-
   Future<void> _openDateSelection() async => DatePicker.showDatePicker(
         context,
         currentTime: DateTime.now(),
@@ -451,14 +421,6 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
                 break;
               }
             }
-          }
-
-          if (Repetition.values.firstWhere(
-                (e) => e.name == _dayController.value.text,
-                orElse: () => null,
-              ) ==
-              null) {
-            _dayController.clear();
           }
         }
       }
@@ -573,12 +535,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       );
 
   Widget _getDayField() => InkWell(
-        onTap: () async =>
-            (_repetitionController.value.text == Repetition.weekly.name)
-                ? _openDaySelectionDialog(
-                    getIndexByLocalizedString(context, _dayController.text),
-                  )
-                : _openDateSelection(),
+        onTap: () async => _openDateSelection(),
+
         child: IgnorePointer(
           child: Container(
             width: (MediaQuery.of(context).size.width - textFieldHeight) / 2,
@@ -587,16 +545,14 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
               height: textFieldHeight,
               child: TextFormField(
                 decoration: _getInputDecoration(
-                  _repetitionController?.value?.text == Repetition.weekly.name
-                      ? _loc.timetable_occurrence_form_day_field_day
-                      : _loc.timetable_occurrence_form_day_field_date,
+                  _loc.timetable_occurrence_form_day_field_date,
                   dropdown: true,
                 ),
                 controller: _dayController,
                 validator: _occurrenceDeleted ? _validateNull : _validateDay,
                 onSaved: (_occurrenceDeleted ||
                         _repetitionController?.value?.text !=
-                            Repetition.weekly.name)
+                            _loc.repetition_weekly)
                     ? null
                     : _saveDay,
               ),
