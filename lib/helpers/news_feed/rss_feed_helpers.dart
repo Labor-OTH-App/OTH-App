@@ -8,17 +8,6 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart';
 
 class RssFeedHelpers {
-  static const String rzUrl =
-      'https://www.oth-regensburg.de/rechenzentrum/mitteilungen/rss.xml';
-  static const String bibUrl =
-      'https://www.oth-regensburg.de/hochschule/einrichtungen/hochschulbibliothek/rss-feed-nur-oth-app/rss.xml';
-  static const String presseUrl =
-      'https://www.oth-regensburg.de/presse/rss-feed-nur-oth-app/rss.xml';
-  static const String studiumUrl =
-      'https://www.oth-regensburg.de/studentenverwaltung/rss-feed-nur-oth-app/rss.xml';
-  static const String gutUrl =
-      'https://www.oth-regensburg.de/hochschule/organisation/verwaltung/abteilung-gebaeude-und-technik/rss-feed-nur-oth-app/rss.xml';
-
   List<String> months = <String>[
     'Jan',
     'Feb',
@@ -34,12 +23,9 @@ class RssFeedHelpers {
     'Dec'
   ];
 
-  List<Feed> getAdditionalFeeds() => <Feed>[
-        Feed(rssUrl: rzUrl, alias: 'Rechenzentrum'),
-        Feed(rssUrl: bibUrl, alias: 'Bibliothek'),
-        Feed(rssUrl: presseUrl, alias: 'Presse'),
-        Feed(rssUrl: gutUrl, alias: 'Gebäude und Technik')
-      ];
+  // Currently empty since no general rss feeds are available.
+  // If one should be implemented, please add it here.
+  List<Feed> getAdditionalFeeds() => <Feed>[];
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
     final httpClient = HttpClient();
