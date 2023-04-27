@@ -36,7 +36,7 @@ Future<void> scheduleTimetableOccurrenceNotification(
     '${ttOcc.exercise ? 'Übung' : 'Vorlesung'} beginnt in 15 Minuten.',
     toTZDateTime(ttOcc.startTime.subtract(const Duration(minutes: 15))),
     platformChannelSpecifics,
-    androidAllowWhileIdle: true,
+    androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     payload: jsonEncode(
       TimetableOccurrenceScreenArguments(subject, ttOcc).toMap(),
     ),
