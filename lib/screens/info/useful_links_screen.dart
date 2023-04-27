@@ -9,22 +9,15 @@ class UsefulLinksScreen extends StatelessWidget {
 
   static const routeName = '/useful-links-screen';
   static const Map<String, String> linksToModuleHandBooks = {
-    'ANK':
-        'https://natur-kulturwissenschaften.oth-regensburg.de/studium#c7299',
+    'ANK': 'https://natur-kulturwissenschaften.oth-regensburg.de/studium#c7299',
     'ARC':
         'https://architektur.oth-regensburg.de/studium/studierende/katalog-der-modulhandbuecher',
-    'BAU':
-        'https://bauingenieurwesen.oth-regensburg.de/studium',
-    'BW':
-        'https://betriebswirtschaft.oth-regensburg.de/studium',
-    'EI':
-        'https://elektro-informationstechnik.oth-regensburg.de/studium',
-    'MB':
-        'https://maschinenbau.oth-regensburg.de/',
-    'ASG':
-        'https://sozial-gesundheitswissenschaften.oth-regensburg.de/studium',
-    'IM':
-        'https://informatik-mathematik.oth-regensburg.de/studium#c15930',
+    'BAU': 'https://bauingenieurwesen.oth-regensburg.de/studium',
+    'BW': 'https://betriebswirtschaft.oth-regensburg.de/studium',
+    'EI': 'https://elektro-informationstechnik.oth-regensburg.de/studium',
+    'MB': 'https://maschinenbau.oth-regensburg.de/',
+    'ASG': 'https://sozial-gesundheitswissenschaften.oth-regensburg.de/studium',
+    'IM': 'https://informatik-mathematik.oth-regensburg.de/studium#c15930',
     'AL': '',
     'EXT': ''
   };
@@ -34,7 +27,7 @@ class UsefulLinksScreen extends StatelessWidget {
         child: Text(
           title,
           style: TextStyle(
-            fontSize: Theme.of(context).textTheme.headline6.fontSize,
+            fontSize: Theme.of(context).textTheme.titleLarge.fontSize,
             color: Theme.of(context).primaryColor,
           ),
         ),
@@ -61,7 +54,7 @@ class UsefulLinksScreen extends StatelessWidget {
       }
     });
 
-    if (link.isNotEmpty) {
+    if (link.isEmpty == false) {
       return _buildListTile(
         '${loc.useful_links_btn_faculty_modules} ($selectedFaculty)',
         link,
