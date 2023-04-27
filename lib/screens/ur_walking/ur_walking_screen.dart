@@ -1,9 +1,11 @@
+// ignore_for_file: diagnostic_describe_all_properties
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-class UrWalkingScreen extends StatelessWidget {
+class UrWalkingScreen extends StatefulWidget {
   const UrWalkingScreen({
     Key key,
     this.start = '%5B58,1,othseybothstr%5D',
@@ -19,20 +21,25 @@ class UrWalkingScreen extends StatelessWidget {
   final String dest;
   final String destLabel;
 
+  @override
+  State<UrWalkingScreen> createState() => _UrWalkingScreenState();
+}
+
+class _UrWalkingScreenState extends State<UrWalkingScreen> {
   String buildUrl() {
     final buffer = StringBuffer('https://urwalking.ur.de/navi/?');
 
-    if (start != null) {
-      buffer.write('start=$start&');
-      if (startLabel != null) {
-        buffer.write('startlabel=$startLabel&');
+    if (widget.start != null) {
+      buffer.write('start=${widget.start}&');
+      if (widget.startLabel != null) {
+        buffer.write('startlabel=${widget.startLabel}&');
       }
     }
 
-    if (dest != null) {
-      buffer.write('dest=$dest&');
-      if (destLabel != null) {
-        buffer.write('destlabel=$destLabel&');
+    if (widget.dest != null) {
+      buffer.write('dest=${widget.dest}&');
+      if (widget.destLabel != null) {
+        buffer.write('destlabel=${widget.destLabel}&');
       }
     }
 
@@ -40,16 +47,20 @@ class UrWalkingScreen extends StatelessWidget {
     return buffer.toString();
   }
 
+  WebViewController controller = WebViewController()
+    ..setJavaScriptMode(JavaScriptMode.unrestricted);
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
+    controller.loadRequest(Uri.parse(buildUrl()));
+
     return Scaffold(
       appBar: AppBar(
         title: Text(loc.ur_walking_title.toUpperCase()),
       ),
-      body: WebView(
-        initialUrl: buildUrl(),
-        javascriptMode: JavaScriptMode.unrestricted,
+      body: WebViewWidget(
+        controller: controller,
       ),
     );
   }
@@ -58,9 +69,9 @@ class UrWalkingScreen extends StatelessWidget {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
-      ..add(StringProperty('destLabel', destLabel))
-      ..add(StringProperty('dest', dest))
-      ..add(StringProperty('startLabel', startLabel))
-      ..add(StringProperty('start', start));
+      ..add(StringProperty('destLabel', widget.destLabel))
+      ..add(StringProperty('dest', widget.dest))
+      ..add(StringProperty('startLabel', widget.startLabel))
+      ..add(StringProperty('start', widget.start));
   }
 }

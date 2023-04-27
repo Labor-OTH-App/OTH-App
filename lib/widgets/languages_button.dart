@@ -10,8 +10,11 @@ class LanguagesSwitcher extends StatelessWidget {
   static const languageList = AppLanguage.values;
 
   Color get backgroundColorSelected => Colors.black26;
+
   Color get backgroundColor => Colors.white70;
+
   Color get textColor => Colors.black;
+
   Color get textColorSelected => Colors.white;
 
   String _localizedTextForLanguage(BuildContext context, AppLanguage lang) {
@@ -30,7 +33,7 @@ class LanguagesSwitcher extends StatelessWidget {
     if (describeEnum(lang) == currentLanguageCode) {
       return Border.all(
         color: Colors.black38,
-        strokeAlign: StrokeAlign.outside,
+        strokeAlign: BorderSide.strokeAlignOutside,
         width: 3,
       );
     }
