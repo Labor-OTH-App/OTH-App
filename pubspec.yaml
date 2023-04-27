@@ -70,7 +70,7 @@ dependencies:
   sembast: ^3.4.3+1
   share_plus: ^6.3.2
   shared_preferences: ^2.1.0
-  syncfusion_flutter_pdfviewer: ^21.1.39
+  syncfusion_flutter_pdfviewer: ^20.3.47
   table_calendar: ^3.0.8
   timezone: ^0.9.1 # Used by device_calendar
   url_launcher: ^6.0.20
