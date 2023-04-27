@@ -8,6 +8,9 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart';
 
 class RssFeedHelpers {
+  static const String generalNewsUrl =
+      'https://www.oth-regensburg.de/api/news.json?tx_othsolr_solrapi%5BadditionalFilters%5D%5B%5D=pid%3A%281062%29';
+
   List<String> months = <String>[
     'Jan',
     'Feb',
@@ -23,9 +26,10 @@ class RssFeedHelpers {
     'Dec'
   ];
 
-  // Currently empty since no general rss feeds are available.
-  // If one should be implemented, please add it here.
-  List<Feed> getAdditionalFeeds() => <Feed>[];
+  // Main entry point for additional feeds.
+  // Supported types: RSS, JSON, WEB
+  List<Feed> getAdditionalFeeds() =>
+      <Feed>[Feed(rssUrl: generalNewsUrl, type: 'JSON', alias: 'News')];
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
     final httpClient = HttpClient();

@@ -1,0 +1,58 @@
+import 'dart:convert';
+import 'dart:ui';
+
+import 'package:dio/dio.dart';
+import 'package:http/http.dart' as http;
+import 'package:oth_app/logger/logger.dart';
+import 'package:oth_app/models/news_feed/feed_item.dart';
+
+class JsonFeedHelper {
+  Future<List<FeedItem>> getNewsList(String url, Color color) async {
+    final result = <FeedItem>[];
+
+    try {
+      // Get news json
+      final response = await http.Client().get(Uri.parse(url));
+
+      if (response.statusCode == 200) {
+        // Parse
+        final json = jsonDecode(response.body);
+        // We get a page back, so we need to read the item array
+        final entries = json['items'];
+        for (var entry in entries) {
+          final item = FeedItem(
+            entry['title'],
+            entry['description'] ?? '',
+            'https://www.oth-regensburg.de/news/detailansicht/${entry['url']}',
+            DateTime.fromMillisecondsSinceEpoch(entry['date'] * 1000),
+            '',
+            color,
+          );
+          result.add(item);
+        }
+      } else {
+        throw Exception();
+      }
+      return result;
+    } on DioError catch (error, stacktrace) {
+      AppLogger.e(
+        'Error while fetching news',
+        error,
+        stacktrace,
+      );
+
+      if (error.response.statusCode == 404) {
+        return List<FeedItem>.empty();
+      } else {
+        return Future.error(error);
+      }
+    } on Exception catch (error, stacktrace) {
+      AppLogger.e(
+        'Error while fetching news',
+        error,
+        stacktrace,
+      );
+      return Future.error(error);
+    }
+  }
+}

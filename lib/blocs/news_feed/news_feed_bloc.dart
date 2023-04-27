@@ -16,6 +16,8 @@ import 'package:oth_app/repositories/faculty_repository.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/news_feed/json_feed_helper.dart';
+
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   NewsFeedBloc() {
     _facultyRepository = FacultyRepository.instance;
@@ -173,9 +175,16 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     if (additionalFeeds != null) {
       for (final feed in additionalFeeds) {
         if (feed.selected != null && feed.selected) {
-          feedItems.addAll(
-            await RssFeedHelpers().getFeed(feed.rssUrl, Colors.black),
-          );
+          if (feed.type == 'JSON') {
+            // Special handling for JSON feeds (general news)
+            feedItems.addAll(
+              await JsonFeedHelper().getNewsList(feed.rssUrl, Colors.black),
+            );
+          } else {
+            feedItems.addAll(
+              await RssFeedHelpers().getFeed(feed.rssUrl, Colors.black),
+            );
+          }
         }
       }
     }
