@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:oth_app/models/webview_screen_arguments.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -21,7 +23,7 @@ class _WebviewScreenState extends State<WebviewScreen> {
   @override
   Widget build(BuildContext context) {
     final arguments = _getArguments(context);
-    _controller.loadRequest(Uri.parse(arguments.url));
+    unawaited(_controller.loadRequest(Uri.parse(arguments.url)));
 
     return Scaffold(
       appBar: AppBar(

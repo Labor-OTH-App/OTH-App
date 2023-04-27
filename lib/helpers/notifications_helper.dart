@@ -47,7 +47,7 @@ Future<void> scheduleTimetableOccurrenceNotification(
     notificationBody,
     toTZDateTime(ttOcc.startTime.subtract(const Duration(minutes: 15))),
     platformChannelSpecifics,
-    androidAllowWhileIdle: true,
+    androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     payload: jsonEncode(
       TimetableOccurrenceScreenArguments(subject, ttOcc).toMap(),
     ),

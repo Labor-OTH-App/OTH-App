@@ -1,4 +1,4 @@
-// ignore_for_file: diagnostic_describe_all_properties
+import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +23,15 @@ class UrWalkingScreen extends StatefulWidget {
 
   @override
   State<UrWalkingScreen> createState() => _UrWalkingScreenState();
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(StringProperty('start', start))
+      ..add(StringProperty('startLabel', startLabel))
+      ..add(StringProperty('dest', dest))
+      ..add(StringProperty('destLabel', destLabel));
+  }
 }
 
 class _UrWalkingScreenState extends State<UrWalkingScreen> {
@@ -53,7 +62,7 @@ class _UrWalkingScreenState extends State<UrWalkingScreen> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
-    controller.loadRequest(Uri.parse(buildUrl()));
+    unawaited(controller.loadRequest(Uri.parse(buildUrl())));
 
     return Scaffold(
       appBar: AppBar(
@@ -72,6 +81,7 @@ class _UrWalkingScreenState extends State<UrWalkingScreen> {
       ..add(StringProperty('destLabel', widget.destLabel))
       ..add(StringProperty('dest', widget.dest))
       ..add(StringProperty('startLabel', widget.startLabel))
-      ..add(StringProperty('start', widget.start));
+      ..add(StringProperty('start', widget.start))
+      ..add(DiagnosticsProperty<WebViewController>('controller', controller));
   }
 }
