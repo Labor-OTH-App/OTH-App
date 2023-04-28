@@ -44,7 +44,7 @@ class UsefulLinksScreen extends StatelessWidget {
     AppLocalizations loc,
     BuildContext context,
   ) {
-    String link;
+    var link = '';
     final selectedFaculty =
         Provider.of<Config>(context, listen: false).selectedFaculty;
 
@@ -61,6 +61,7 @@ class UsefulLinksScreen extends StatelessWidget {
         Icons.view_module,
       );
     }
+
     return const Text('');
   }
 
