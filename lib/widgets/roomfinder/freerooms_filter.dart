@@ -15,12 +15,10 @@ class FreeRoomsFilter extends StatefulWidget {
     Key key,
     this.equipmentFilter,
     this.roomTypeFilter,
-    this.onSearchClicked,
   }) : super(key: key);
 
   final List<String> roomTypeFilter;
   final List<Equipment> equipmentFilter;
-  final VoidCallback onSearchClicked;
 
   @override
   State<FreeRoomsFilter> createState() => _FreeRoomsFilter();
@@ -30,13 +28,7 @@ class FreeRoomsFilter extends StatefulWidget {
     super.debugFillProperties(properties);
     properties
       ..add(IterableProperty<String>('roomTypeFilter', roomTypeFilter))
-      ..add(IterableProperty<Equipment>('equipmentFilter', equipmentFilter))
-      ..add(
-        ObjectFlagProperty<VoidCallback>.has(
-          'onSearchClicked',
-          onSearchClicked,
-        ),
-      );
+      ..add(IterableProperty<Equipment>('equipmentFilter', equipmentFilter));
   }
 }
 
@@ -554,8 +546,6 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
   }
 
   void _getSearchedRooms() {
-    // Add update of nearest free rooms here
-
     // Update freerooms with filter parameters
     BlocProvider.of<RoomFinderBloc>(context).add(
       UpdateRoomFinder(
