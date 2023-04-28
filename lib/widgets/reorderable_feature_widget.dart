@@ -23,6 +23,7 @@ import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
 
@@ -680,7 +681,7 @@ class _RearrangeableFeaturePageviewState
         _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
         () async => Navigator.pushNamed(
           context,
-          WebviewScreen.routeName,
+          UrWalkingScreen.routeName,
           arguments: WebViewScreenArguments(
             title: _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
             url: APIConfig.urWalkingUrl,
