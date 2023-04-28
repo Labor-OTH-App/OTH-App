@@ -425,8 +425,10 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
         child: Container(
           width: fieldHeightFilter,
           height: fieldHeightFilter,
-          decoration:
-              const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+          decoration: const BoxDecoration(
+            color: Colors.black,
+            shape: BoxShape.circle,
+          ),
           child: Icon(
             Icons.delete,
             size: 26,
