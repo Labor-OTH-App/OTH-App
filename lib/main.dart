@@ -72,6 +72,7 @@ import 'package:oth_app/screens/timetable/add_subject_screen.dart';
 import 'package:oth_app/screens/timetable/subjects_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_occurrence_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 import 'package:oth_app/screens/webview_screen.dart';
 import 'package:oth_app/services/languages_service.dart';
 import 'package:oth_app/widgets/reorderable_feature_widget.dart';
@@ -264,6 +265,7 @@ class OthApp extends StatelessWidget {
               SettingsScreen.routeName: (ctx) => const SettingsScreen(),
               RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
               WebviewScreen.routeName: (ctx) => const WebviewScreen(),
+              UrWalkingScreen.routeName: (ctx) => const UrWalkingScreen(),
               RoomFinderOverviewScreen.routeName: (ctx) =>
                   const RoomFinderOverviewScreen(),
               RoomFinderDetailRoomsScreen.routeName: (ctx) =>

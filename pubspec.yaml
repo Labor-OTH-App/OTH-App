@@ -73,8 +73,8 @@ dependencies:
   table_calendar: ^2.3.0
   timezone: ^0.8.0 # Used by device_calendar
   url_launcher: ^6.0.20
-  uuid: 3.0.6
-  webview_flutter: ^3.0.1
+  uuid: ^3.0.6
+  webview_flutter: ^4.2.0
   xml: ^5.0.2
 
 dev_dependencies:
