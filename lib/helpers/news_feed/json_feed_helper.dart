@@ -16,18 +16,22 @@ class JsonFeedHelper {
 
       if (response.statusCode == 200) {
         // Parse
-        final json = jsonDecode(response.body);
+        final Map json = jsonDecode(response.body);
         // We get a page back, so we need to read the item array
-        final entries = json['items'];
-        for (var entry in entries) {
+        final List entries = json['items'];
+        for (final Map entry in entries) {
+          final int epoch = entry['date'];
+          final dateTime = DateTime.fromMillisecondsSinceEpoch(epoch * 1000);
+
           final item = FeedItem(
             entry['title'],
             entry['description'] ?? '',
             'https://www.oth-regensburg.de/news/detailansicht/${entry['url']}',
-            DateTime.fromMillisecondsSinceEpoch(entry['date'] * 1000),
+            dateTime,
             '',
             color,
           );
+
           result.add(item);
         }
       } else {

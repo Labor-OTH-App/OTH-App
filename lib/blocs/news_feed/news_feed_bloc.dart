@@ -6,6 +6,7 @@ import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
+import 'package:oth_app/helpers/news_feed/json_feed_helper.dart';
 import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
 import 'package:oth_app/helpers/news_feed/webscraping_feed_helper.dart';
 import 'package:oth_app/logger/logger.dart';
@@ -15,8 +16,6 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../helpers/news_feed/json_feed_helper.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   NewsFeedBloc() {
