@@ -8,8 +8,14 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart';
 
 class RssFeedHelpers {
+  static const String typeJSON = 'JSON';
+  static const String typeWebCarousel = 'WEB-CAROUSEL';
+  static const String typeWebBoard = 'WEB_BOARD';
+
   static const String generalNewsUrl =
       'https://www.oth-regensburg.de/api/news.json?tx_othsolr_solrapi%5BadditionalFilters%5D%5B%5D=pid%3A%281062%29';
+
+  static const String libraryNewsUrl = 'https://bibliothek.oth-regensburg.de/';
 
   List<String> months = <String>[
     'Jan',
@@ -27,9 +33,11 @@ class RssFeedHelpers {
   ];
 
   // Main entry point for additional feeds.
-  // Supported types: RSS, JSON, WEB
-  List<Feed> getAdditionalFeeds() =>
-      <Feed>[Feed(rssUrl: generalNewsUrl, type: 'JSON', alias: 'News')];
+  // Supported types: RSS, JSON, WEB-BOARD, WEB-CAROUSEL
+  List<Feed> getAdditionalFeeds() => <Feed>[
+        Feed(rssUrl: generalNewsUrl, type: typeJSON, alias: 'News'),
+        Feed(rssUrl: libraryNewsUrl, type: typeWebCarousel, alias: 'Bibliothek')
+      ];
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
     final httpClient = HttpClient();

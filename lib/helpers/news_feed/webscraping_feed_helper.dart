@@ -10,7 +10,21 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 
 class WebscrapingFeedHelper {
+  // Used for schwarzes Brett news
   Future<List<FeedItem>> getNewsList(String url, Color color) async {
+    return _fetchLinksFromHtml(url, color, 'more');
+  }
+
+  // Used for library news
+  Future<List<FeedItem>> getCarouselList(String url, Color color) async {
+    return _fetchLinksFromHtml(url, color, 'c-teaserbox__link');
+  }
+
+  Future<List<FeedItem>> _fetchLinksFromHtml(
+    String url,
+    Color color,
+    String linkElementClass,
+  ) async {
     final result = <FeedItem>[];
 
     try {
@@ -24,7 +38,7 @@ class WebscrapingFeedHelper {
 
         // Get all links to the sub-entries
         final resultTables = document
-            .getElementsByClassName('more')
+            .getElementsByClassName(linkElementClass)
             .where((element) => element.localName == 'a')
             .toList();
 
@@ -48,7 +62,7 @@ class WebscrapingFeedHelper {
       return result;
     } on DioError catch (error, stacktrace) {
       AppLogger.e(
-        'Error while fetching schwarzes Brett ($url)',
+        'Error while fetching news from $url\nwith class $linkElementClass',
         error,
         stacktrace,
       );
@@ -60,7 +74,7 @@ class WebscrapingFeedHelper {
       }
     } on Exception catch (error, stacktrace) {
       AppLogger.e(
-        'Error while fetching schwarzes Brett ($url)',
+        'Error while fetching news from $url\nwith class $linkElementClass',
         error,
         stacktrace,
       );

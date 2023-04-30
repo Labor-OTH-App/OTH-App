@@ -155,9 +155,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
             // Special handling for IM faculty (use webscraping instead of RSS)
             feedItems.addAll(
               await WebscrapingFeedHelper().getNewsList(
-                // TODO(maj36600): The url should be distributed by the backend
-                //feed.rssUrl
-                'https://informatik-mathematik.oth-regensburg.de/schwarzes-brett',
+                feed.rssUrl,
                 faculty.color,
               ),
             );
@@ -175,10 +173,20 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     if (additionalFeeds != null) {
       for (final feed in additionalFeeds) {
         if (feed.selected != null && feed.selected) {
-          if (feed.type == 'JSON') {
+          if (feed.type == RssFeedHelpers.typeJSON) {
             // Special handling for JSON feeds (general news)
             feedItems.addAll(
               await JsonFeedHelper().getNewsList(feed.rssUrl, Colors.black),
+            );
+          } else if (feed.type == RssFeedHelpers.typeWebBoard) {
+            feedItems.addAll(
+              await WebscrapingFeedHelper()
+                  .getNewsList(feed.rssUrl, Colors.black),
+            );
+          } else if (feed.type == RssFeedHelpers.typeWebCarousel) {
+            feedItems.addAll(
+              await WebscrapingFeedHelper()
+                  .getCarouselList(feed.rssUrl, Colors.black),
             );
           } else {
             feedItems.addAll(
