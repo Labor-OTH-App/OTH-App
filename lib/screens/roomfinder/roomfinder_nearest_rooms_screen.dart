@@ -65,8 +65,8 @@ class _RoomFinderNearestRoomsScreenState
 
   Future<void> getLocation() async {
     position = await _locationService.getLocation();
-    _latitude = 49.0024345870420;
-    _longitude = 12.0974451377454;
+    _latitude = position.latitude;
+    _longitude = position.longitude;
   }
 
   // callback function to update the selected floor from the slider
