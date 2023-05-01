@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:oth_app/config/api_config.dart';
 import 'package:oth_app/models/urwalking_screen_arguments.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 class UrWalkingScreen extends StatelessWidget {
   const UrWalkingScreen({Key key}) : super(key: key);
@@ -17,16 +17,16 @@ class UrWalkingScreen extends StatelessWidget {
     final arguments = _getArguments(context);
     final buffer = StringBuffer('${APIConfig.urWalkingUrl}?');
 
-    if (arguments.start != null) {
+    if (arguments.start.isNotEmpty) {
       buffer.write('start=${arguments.start}&');
-      if (arguments.startLabel != null) {
+      if (arguments.startLabel.isNotEmpty) {
         buffer.write('startlabel=${arguments.startLabel}&');
       }
     }
 
-    if (arguments.dest != null) {
+    if (arguments.dest.isNotEmpty) {
       buffer.write('dest=${arguments.dest}&');
-      if (arguments.destLabel != null) {
+      if (arguments.destLabel.isNotEmpty) {
         buffer.write('destlabel=${arguments.destLabel}&');
       }
     }
@@ -45,9 +45,12 @@ class UrWalkingScreen extends StatelessWidget {
         title:
             Text(loc.reorderable_feature_nav_campus_navigation.toUpperCase()),
       ),
-      body: WebView(
-        initialUrl: _buildUrl(context),
-        javascriptMode: JavascriptMode.unrestricted,
+      body: InAppWebView(
+        initialUrlRequest: URLRequest(
+          url: Uri.parse(
+            _buildUrl(context),
+          ),
+        ),
       ),
     );
   }
