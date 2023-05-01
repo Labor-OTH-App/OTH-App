@@ -40,6 +40,7 @@ class _RoomFinderNearestRoomsScreenState
   PermissionType permission;
   List<Equipment> _equipments;
   int currentFloor = 0; // start at floor zero
+
   @override
   void initState() {
     unawaited(initLocation());
@@ -64,13 +65,23 @@ class _RoomFinderNearestRoomsScreenState
 
   Future<void> getLocation() async {
     position = await _locationService.getLocation();
-    _latitude = position.latitude;
-    _longitude = position.longitude;
+    _latitude = 49.0024345870420;
+    _longitude = 12.0974451377454;
   }
 
+  // callback function to update the selected floor from the slider
   void _updateCurrentFloor(int floor){
     AppLogger.e('Updated Slider to floor $floor');
     currentFloor = floor;
+
+    BlocProvider.of<NearestRoomFinderBloc>(context).add(
+      UpdateNearestRoomFinder(
+        latitude: _latitude,
+        longitude: _longitude,
+        floor: currentFloor,
+        numberOfRooms: 5,
+      ),
+    );
   }
 
   Widget _getLocationUninitializedContent() => Scaffold(
@@ -234,6 +245,7 @@ class _RoomFinderNearestRoomsScreenState
                     FloorSelectionSlider(
                       floors: _floors,
                       sliderWidth: MediaQuery.of(context).size.width * 0.6,
+                      currentFloor: currentFloor,
                       // pass the callback function to the child widget
                       updateCurrentFloor: _updateCurrentFloor,
                     )
@@ -262,7 +274,7 @@ class _RoomFinderNearestRoomsScreenState
     if (roomFinderState is RoomFinderLoaded) {
       _equipments = roomFinderState.roomfinderData.equipments;
     } else {
-      // this screen is not accessable without internet connection
+      // this screen is not accessible without internet connection
       _equipments = [];
     }
     if (permission == null) {

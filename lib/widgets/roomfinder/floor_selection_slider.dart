@@ -1,19 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
-import 'package:oth_app/blocs/roomfinder/nearestroomfinder_event.dart';
 
 class FloorSelectionSlider extends StatefulWidget {
   const FloorSelectionSlider({Key key, this.floors, this.sliderWidth,
-    this.latitude, this.longitude, this.updateCurrentFloor,})
-      : super(key: key);
+    this.currentFloor, this.updateCurrentFloor,}) : super(key: key);
 
   final List<int> floors;
   final double sliderWidth;
+  final int currentFloor;
 
-  final double latitude;
-  final double longitude;
 
   // callback function to update current floor of the parent class
   final void Function(int) updateCurrentFloor;
@@ -28,14 +23,11 @@ class FloorSelectionSlider extends StatefulWidget {
     ..add(IterableProperty<int>('floors', floors))
     ..add(ObjectFlagProperty<void Function(int p1)>.has
       ('updateCurrentFloor', updateCurrentFloor),)
-    ..add(DoubleProperty('latitude', latitude))
-    ..add(DoubleProperty('longitude', longitude));
+      ..add(IntProperty('currentFloor', currentFloor));
   }
 }
 
 class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
-  int currentFloor = 0;
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -43,23 +35,14 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
       child: Slider(
         min: widget.floors[0].toDouble(),
         max: widget.floors[widget.floors.length - 1].toDouble(),
-        value: currentFloor.toDouble(),
+        value: widget.currentFloor.toDouble(),
         // assert 1 as division factor in case there is only one available floor
         divisions: widget.floors.length > 1 ? widget.floors.length - 1 : 1,
         label: floorLabel(),
         onChanged: (value) {
           setState(() {
-            currentFloor = value.toInt();
             // callback the parent class to update the selected floor
-            widget.updateCurrentFloor(currentFloor);
-            BlocProvider.of<NearestRoomFinderBloc>(context).add(
-              UpdateNearestRoomFinder(
-                latitude: widget.latitude,
-                longitude: widget.longitude,
-                floor: currentFloor,
-                numberOfRooms: 5,
-              ),
-            );
+            widget.updateCurrentFloor(value.toInt());
           });
         },
       ),
@@ -67,7 +50,7 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
   }
 
   String floorLabel() {
-    switch (currentFloor) {
+    switch (widget.currentFloor) {
       case -2:
         return 'UG 2';
         break;
@@ -89,10 +72,5 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
       default:
         return '';
     }
-  }
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(IntProperty('currentFloor', currentFloor));
   }
 }

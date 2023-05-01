@@ -60,4 +60,15 @@ class Building {
     numFloors.sort();
     return numFloors;
   }
+
+  // returns all rooms of a selected floor
+  List<Room> getRoomsOfFloor(int floor){
+    final rooms = <Room>[];
+    for(final room in _rooms){
+      if(floor == room.floor){
+        rooms.add(room);
+      }
+    }
+    return rooms;
+  }
 }

@@ -3,10 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
+import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:oth_app/widgets/roomfinder/floor_selection_slider.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
 class RoomFinderDetailRoomsScreen extends StatefulWidget {
@@ -25,7 +29,24 @@ class _RoomFinderDetailRoomsScreenState
   Building buildings;
   List<Equipment> _equipments;
 
-  Widget _getLoadingContent() => Center(
+  int currentFloor = 0; // start at floor zero
+  List<Room> selectedRooms;
+
+  void _updateCurrentFloor(int floor){
+    AppLogger.e('Updated Slider to floor $floor');
+    currentFloor = floor;
+    _selectRoomsFromCurrentFloor();
+
+    BlocProvider.of<RoomFinderBloc>(context).add(const UpdateRoomFinder(),);
+  }
+
+  void _selectRoomsFromCurrentFloor(){
+    selectedRooms = buildings.getRoomsOfFloor(currentFloor);
+  }
+
+  Widget _getLoadingContent() => Scaffold(
+        appBar: _appBarView(),
+        body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -38,7 +59,8 @@ class _RoomFinderDetailRoomsScreenState
             ),
           ],
         ),
-      );
+      ),
+  );
 
   Widget _getErrorContent() => Padding(
         padding: const EdgeInsets.all(16),
@@ -55,6 +77,39 @@ class _RoomFinderDetailRoomsScreenState
         body: ListView(
           primary: true,
           children: <Widget>[
+            SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  left: 10,
+                  right: 10,
+                ),
+                child: Card(
+                  elevation: 5,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          _loc.roomfinder_nearest_rooms_floor,
+                          style: const TextStyle(fontSize: 20),
+                        ),
+                      ),
+                      FloorSelectionSlider(
+                        floors: buildings.getFloors(),
+                        sliderWidth: MediaQuery.of(context).size.width * 0.6,
+                        currentFloor: currentFloor,
+                        // pass the callback function to the child widget
+                        updateCurrentFloor: _updateCurrentFloor,
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
             _roomItemsListView(),
           ],
         ),
@@ -73,9 +128,9 @@ class _RoomFinderDetailRoomsScreenState
   Widget _roomItemsListView() => ListView.builder(
         primary: false,
         shrinkWrap: true,
-        itemCount: buildings.rooms.length,
+        itemCount: selectedRooms.length,
         itemBuilder: (context, index) {
-          final room = buildings.rooms[index];
+          final room = selectedRooms[index];
           return RoomItemWidget(room: room, equipments: _equipments);
         },
       );
@@ -84,6 +139,7 @@ class _RoomFinderDetailRoomsScreenState
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
     buildings = ModalRoute.of(context).settings.arguments;
+    _selectRoomsFromCurrentFloor();
 
     return BlocBuilder(
       bloc: BlocProvider.of<RoomFinderBloc>(context),
@@ -107,6 +163,8 @@ class _RoomFinderDetailRoomsScreenState
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<Building>('buildings', buildings));
+    properties..add(DiagnosticsProperty<Building>('buildings', buildings))
+    ..add(IntProperty('currentFloor', currentFloor))
+    ..add(IterableProperty<Room>('selectedRooms', selectedRooms));
   }
 }
