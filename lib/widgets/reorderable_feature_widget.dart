@@ -680,11 +680,10 @@ class _RearrangeableFeaturePageviewState
         () async => Navigator.pushNamed(
           context,
           UrWalkingScreen.routeName,
-          arguments: UrWalkingScreenArguments(),
-          /* arguments: WebViewScreenArguments(
-            title: _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
-            url: '${APIConfig.urWalkingUrl}&lang=${_loc.localeName}',
-          ), */
+          arguments: UrWalkingScreenArguments(
+            start: '%5B58,1,othseybothstr%5D',
+            startLabel: 'Infopoint%20(OTH%20Seybothstr.%20EG)',
+          ),
         ),
         Feature.ur_walking,
       ),
