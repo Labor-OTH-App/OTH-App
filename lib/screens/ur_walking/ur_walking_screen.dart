@@ -32,7 +32,6 @@ class UrWalkingScreen extends StatelessWidget {
     }
 
     buffer.write('v=ur&lang=${loc.localeName}');
-    debugPrint(buffer.toString());
     return buffer.toString();
   }
 
