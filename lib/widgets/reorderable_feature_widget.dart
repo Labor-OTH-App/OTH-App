@@ -13,8 +13,7 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
-import 'package:oth_app/config/api_config.dart';
-import 'package:oth_app/models/webview_screen_arguments.dart';
+import 'package:oth_app/models/urwalking_screen_arguments.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
@@ -24,7 +23,6 @@ import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
 import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
-import 'package:oth_app/screens/webview_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
@@ -682,10 +680,11 @@ class _RearrangeableFeaturePageviewState
         () async => Navigator.pushNamed(
           context,
           UrWalkingScreen.routeName,
-          arguments: WebViewScreenArguments(
+          arguments: UrWalkingScreenArguments(),
+          /* arguments: WebViewScreenArguments(
             title: _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
-            url: APIConfig.urWalkingUrl,
-          ),
+            url: '${APIConfig.urWalkingUrl}&lang=${_loc.localeName}',
+          ), */
         ),
         Feature.ur_walking,
       ),

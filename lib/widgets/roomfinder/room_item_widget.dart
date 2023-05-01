@@ -5,6 +5,7 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
+import 'package:oth_app/models/urwalking_screen_arguments.dart';
 import 'package:oth_app/screens/ur_walking/ur_walking_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
@@ -208,15 +209,26 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                             ),
                           ),
                           GestureDetector(
-                            onTap: () async => Navigator.push(
+                            onTap: () async => Navigator.pushNamed(
                               context,
-                              MaterialPageRoute(
-                                builder: (context) => UrWalkingScreen(
-                                  dest: widget.room.urWalkingName,
-                                  destLabel: widget.room.name,
-                                ),
+                              UrWalkingScreen.routeName,
+                              arguments: UrWalkingScreenArguments(
+                                dest: widget.room.urWalkingName,
+                                destLabel: widget.room.name,
                               ),
                             ),
+                            /* onTap: () async => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const UrWalkingScreen(),
+                                settings: RouteSettings(
+                                  arguments: UrWalkingScreenArguments(
+                                    dest: widget.room.urWalkingName,
+                                    destLabel: widget.room.name,
+                                  ),
+                                ),
+                              ),
+                            ), */
                             child: const Icon(
                               Icons.location_on,
                               size: 25,
