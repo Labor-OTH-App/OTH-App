@@ -719,7 +719,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _buildTimetableLoadedState(int week) {
     final widgets = <Widget>[];
-    var timeSlot = -1;
+    const crossAxisCount = 7;
     _scrollController = ScrollController();
 
     widgets
@@ -736,21 +736,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
             ),
             child: AlignedGridView.count(
               controller: _scrollController,
-              crossAxisCount: 7,
+              crossAxisCount: crossAxisCount,
               shrinkWrap: true,
               itemCount: 49,
               mainAxisSpacing: breakSlotHeight,
               itemBuilder: (context, index) {
-                // Make 11:45 - 13:30 time slot a big tile
-                final height = (index > 13 && index < 21)
-                    ? longTimeSlotHeight
-                    : defaultTimeSlotHeight;
+                final row = index ~/ crossAxisCount;
 
-                if (index % 7 == 0) {
-                  timeSlot++;
-                  return _getLectureTime(timeSlot, height);
+                if (index % crossAxisCount == 0) {
+                  return _getLectureTime(row, defaultTimeSlotHeight);
                 }
-                return _lectureWidgets(timeSlot, index % 7 - 1, week);
+                return _lectureWidgets(row, index % 7 - 1, week);
               },
             ),
           ),

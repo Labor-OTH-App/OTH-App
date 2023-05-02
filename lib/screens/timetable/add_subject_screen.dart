@@ -372,7 +372,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
     var last = false;
 
-    // TODO: Refactor unreadable for loop
     for (var i = 0; i < _subject.occurrences.length; i++) {
       if (_newOccurrences == _hiddenOccurrences &&
           (i + 1) == _existingOccurrences) {
