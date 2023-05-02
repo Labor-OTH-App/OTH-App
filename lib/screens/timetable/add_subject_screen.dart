@@ -132,7 +132,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
   }
 
-  void _onChanged(String _) {
+  void _onChanged() {
     _changed = true;
   }
 
@@ -240,6 +240,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       for (final occ in _subject.occurrences) {
         final origOcc = originalSubject.occurrences
             .firstWhere((origOcc) => origOcc.id == occ.id, orElse: () => null);
+
         if (origOcc != null && origOcc.reminder) {
           if (occ.reminder || _changed || occ.isDeleted) {
             for (final ttOcc in occ.timetableOccurrences) {
@@ -364,7 +365,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       );
 
   List<Widget> _getListView() {
-    final basic = <Widget>[
+    final dialogs = <Widget>[
       SubjectForm(
         subject: _subject,
         onChanged: _onChanged,
@@ -373,13 +374,14 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
     var last = false;
 
+    // TODO: Refactor unreadable for loop
     for (var i = 0; i < _subject.occurrences.length; i++) {
       if (_newOccurrences == _hiddenOccurrences &&
           (i + 1) == _existingOccurrences) {
         last = true;
       }
 
-      basic.add(
+      dialogs.add(
         OccurrenceForm(
           occurrence: _subject.occurrences[i],
           onSaved: _saveOccurrences,
@@ -395,7 +397,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       if (i + 1 == (_newOccurrences - _hiddenOccurrences)) {
         last = true;
       }
-      basic.add(
+      dialogs.add(
         OccurrenceForm(
           timeSlotStartDate: _timeSlotStartDate,
           onSaved: _saveOccurrences,
@@ -408,10 +410,10 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
 
     if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0) {
-      basic.add(_getAddButton());
+      dialogs.add(_getAddButton());
     }
 
-    return basic;
+    return dialogs;
   }
 
   Widget _getAddButton() => Padding(
