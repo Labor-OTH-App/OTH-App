@@ -273,6 +273,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   void _saveStartTime(String _) {
     final savedStartTime = _occurrence.startTime;
+
     _occurrence.startTime = DateTime(
       savedStartTime.year,
       savedStartTime.month,
@@ -300,6 +301,7 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
   void _saveEndTime(String _) {
     final savedEndTime = _occurrence.endTime;
+
     _occurrence.endTime = DateTime(
       savedEndTime.year,
       savedEndTime.month,
