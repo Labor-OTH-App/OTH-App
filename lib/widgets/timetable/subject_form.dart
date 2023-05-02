@@ -18,7 +18,7 @@ class SubjectForm extends StatefulWidget {
   const SubjectForm({Key key, this.subject, this.onChanged}) : super(key: key);
 
   final Subject subject;
-  final Function(String) onChanged;
+  final VoidCallback onChanged;
 
   @override
   State<SubjectForm> createState() => _SubjectFormState();
@@ -29,7 +29,7 @@ class SubjectForm extends StatefulWidget {
     properties
       ..add(DiagnosticsProperty<Subject>('subject', subject))
       ..add(
-        ObjectFlagProperty<Function(String p1)>.has('onChanged', onChanged),
+        ObjectFlagProperty<Function()>.has('onChanged', onChanged),
       );
   }
 }
@@ -181,7 +181,7 @@ class _SubjectFormState extends State<SubjectForm> {
 
   void _selectColor(Color color) {
     if (_selectedColor != color) {
-      widget.onChanged('_');
+      widget.onChanged();
     }
     setState(() {
       _selectedColor = color;
@@ -292,7 +292,7 @@ class _SubjectFormState extends State<SubjectForm> {
           _changeFieldFocus(context, _nameFocus, _shortNameFocus);
         },
         validator: _validateName,
-        onChanged: widget.onChanged,
+        onChanged: (_) => widget.onChanged,
         onSaved: (name) => _subject.name = name,
       );
 
@@ -309,9 +309,7 @@ class _SubjectFormState extends State<SubjectForm> {
         },
         textFieldConfiguration: TextFieldConfiguration(
           decoration: _getInputDecoration(_loc.timetable_subject_form_name),
-          onChanged: (text) {
-            widget.onChanged(text);
-          },
+          onChanged: (_) => widget.onChanged(),
           controller: _nameController,
           focusNode: _nameFocus,
           textInputAction: TextInputAction.next,
@@ -348,7 +346,7 @@ class _SubjectFormState extends State<SubjectForm> {
             _changeFieldFocus(context, _shortNameFocus, _professorFocus);
           },
           validator: _validateShortName,
-          onChanged: widget.onChanged,
+          onChanged: (_) => widget.onChanged,
           onSaved: (shortName) => _subject.shortName = shortName,
         ),
       );
@@ -372,9 +370,7 @@ class _SubjectFormState extends State<SubjectForm> {
             textFieldConfiguration: TextFieldConfiguration(
               decoration:
                   _getInputDecoration(_loc.timetable_subject_form_professor),
-              onChanged: (text) {
-                widget.onChanged(text);
-              },
+              onChanged: (_) => widget.onChanged(),
               controller: _professorController,
               focusNode: _professorFocus,
               textInputAction: TextInputAction.next,
@@ -404,7 +400,7 @@ class _SubjectFormState extends State<SubjectForm> {
             },
             maxLines: null,
             keyboardType: TextInputType.multiline,
-            onChanged: widget.onChanged,
+            onChanged: (_) => widget.onChanged,
             onSaved: _saveGeneralNote,
           ),
         ),
