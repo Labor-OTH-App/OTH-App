@@ -155,9 +155,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     return Scaffold(
       appBar: _appBarView(),
       body: RefreshIndicator(
-        color: Theme
-            .of(context)
-            .primaryColor,
+        color: Theme.of(context).primaryColor,
         onRefresh: _refresh,
         child: _feedItemsListView(),
       ),
