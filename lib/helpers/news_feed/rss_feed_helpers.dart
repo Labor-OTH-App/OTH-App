@@ -51,6 +51,10 @@ class RssFeedHelpers {
       final rawOut = await response.transform(utf8.decoder).join();
       final Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
       xmlOut.map((node) => parseFeedItem(node, color)).forEach(result.add);
+    } else if (response.statusCode == HttpStatus.notFound ||
+        response.statusCode == HttpStatus.internalServerError) {
+      // Ignore 404 and 500 errors to ensure that
+      // other feeds are being loaded and displayed
     } else {
       throw Exception(
         'Error getting URL:\nHttp status ${response.statusCode}',

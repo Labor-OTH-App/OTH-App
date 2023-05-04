@@ -108,7 +108,7 @@
     "repetition_weekly": "wöchentlich",
     "repetition_two_weekly": "zwei-wöchentlich",
     "repetition_four_weekly": "vier-wöchentlich",
-    
+
     "all_day": "ganztägig",
     "o_clock": "Uhr",
 
@@ -288,17 +288,15 @@
     "job_market_favorites_alert_remove_content": "Sollen alle Favoriten gelöscht werden?",
     "job_market_favorites_alert_remove_cancel": "Abbrechen",
     "job_market_favorites_alert_remove_okay": "Okay",
-
     "job_market_title": "Jobbörse",
     "job_market_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
     "job_market_tooltip_refresh": "Aktualisieren",
     "job_market_filter_no_results": "Es wurden keine Jobs für den ausgewählten Filter gefunden.",
-
     "rss_feed_title": "Neuigkeiten",
     "rss_feed_tooltip_filter": "Liste filtern",
     "rss_feed_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
+    "rss_feed_no_items": "Zurzeit sind keine Neuigkeiten verfügbar.\nProbier's später nochmal.",
     "rss_feed_tooltip_refresh": "Aktualisieren",
-
     "reorderable_feature_notification_count": "Benachrichtigungsanzahl für",
     "reorderable_feature_nav_news": "Neuigkeiten",
     "reorderable_feature_nav_timetable": "Stundenplan",
@@ -488,7 +486,6 @@
     "rss_feed_faculty_filter_dialog_okay": "Okay",
     "rss_feed_faculty_filter_error": "Ups! Es ist leider ein Fehler aufgetreten.\nProbier's später nochmal.",
     "rss_feed_faculty_filter_select_all": "Alle auswählen",
-    
     "help_header": "Hilfe",
     "help_description": "Hier erfährst du wie du die App optimal benutzen kannst und es werden häufig gestellte Fragen beantwortet.",
     "help_entry_bus_connection_title": "Fahrpläne",
@@ -652,7 +649,6 @@
     "imprint_30": "Urheberrecht\n",
     "imprint_31": "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.\n",
     "imprint_32": "Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. BeiBekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.",
-    
     "privacy_policy_title": "Datenschutzerklärung",
     "privacy_policy_1": "Datenschutzerklärung\n",
     "privacy_policy_2": "Personenbezogene Daten (nachfolgend zumeist nur „Daten“ genannt) werden von uns nur im Rahmen der Erforderlichkeit sowie zum Zwecke der Bereitstellung einerfunktionsfähigen und nutzerfreundlichen Applikation für mobile Endgeräte, inklusive ihrer Inhalte und der dort angebotenen Leistungen, verarbeitet.\n\n",
