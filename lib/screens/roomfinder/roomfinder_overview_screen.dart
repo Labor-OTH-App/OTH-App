@@ -54,7 +54,7 @@ class _RoomFinderOverviewScreenState extends State<RoomFinderOverviewScreen> {
   // (e.x. first all Faculty 'IM' instead of the Building Letter)
   void sortSelectedFacultyRoomsFirst(List<Building> buildingList) {
     final config = Provider.of<Config>(context, listen: false);
-    final selectedFaculty = config.selectedFaculty;
+    final selectedFaculty = config.getSelectedFaculty();
     buildingList.sort((a, b) {
       final buildingOne = a.faculties.contains(selectedFaculty);
       final buildingTwo = b.faculties.contains(selectedFaculty);

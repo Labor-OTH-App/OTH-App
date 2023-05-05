@@ -29,7 +29,6 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/firebase_options.dart';
-import 'package:oth_app/helpers/colors_helper.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
@@ -154,16 +153,36 @@ void main() async {
 
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final config = Config();
+  await config.checkForStoredConfig();
   // restrict the app orientation to portrait
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
-  ]).then((_) => runApp(const OthApp()));
+  ]).then(
+    (_) => runApp(
+      OthApp(
+        config: config,
+      ),
+    ),
+  );
 }
 
-class OthApp extends StatelessWidget {
-  const OthApp({Key key}) : super(key: key);
+class OthApp extends StatefulWidget {
+  const OthApp({Key key, @required this.config}) : super(key: key);
+  final Config config;
 
+  @override
+  State<OthApp> createState() => _OthAppState();
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Config>('config', config));
+  }
+}
+
+class _OthAppState extends State<OthApp> {
+  ThemeData _themeData;
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
@@ -171,7 +190,7 @@ class OthApp extends StatelessWidget {
     return MultiProvider(
       providers: <SingleChildWidget>[
         // Change Notifier
-        ChangeNotifierProvider(create: (_) => Config()),
+        ChangeNotifierProvider(create: (context) => widget.config),
         ChangeNotifierProvider(create: (_) => LanguagesStore()),
         // Bloc
         BlocProvider<DataBloc>(create: (context) => DataBloc()),
@@ -199,105 +218,101 @@ class OthApp extends StatelessWidget {
           create: (_) => PushNotificationBloc(),
         ),
       ],
-      child: Shortcuts(
-        shortcuts: <LogicalKeySet, Intent>{
-          LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
-        },
-        child: Consumer<LanguagesStore>(
-          builder: (context, languageStore, _) => MaterialApp(
-            title: (loc?.main_title ?? '').toUpperCase(),
-            theme: ThemeData(
-              primaryColor: ColorsHelper.primaryColor,
-              colorScheme: ColorScheme.fromSwatch(
-                primarySwatch: ColorsHelper.primarySwatch,
-              ).copyWith(secondary: ColorsHelper.secondaryColor),
-              buttonTheme: ButtonThemeData(
-                buttonColor: Theme.of(context).colorScheme.secondary,
-                textTheme: ButtonTextTheme.primary,
-              ),
-              canvasColor: ColorsHelper.canvasColor,
-              focusColor: ColorsHelper.focusColor,
-              fontFamily: 'ABeeZee',
-            ),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            locale: Locale(languageStore.getLanguage().name),
-            home: const HomeScreen(),
-            onGenerateRoute: (settings) {
-              final arguments = settings.arguments;
-              switch (settings.name) {
-                case EventDetailScreen.routeName:
-                  if (arguments is Event) {
-                    return MaterialPageRoute(
-                      builder: (context) => EventDetailScreen(
-                        event: arguments,
-                      ),
-                    );
-                  } else {
-                    // TODO(unknown): throw error
-                    return null;
+      child: Builder(
+        builder: (context) {
+          _themeData = Provider.of<Config>(context).themeData;
+          return Shortcuts(
+            shortcuts: <LogicalKeySet, Intent>{
+              LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
+            },
+            child: Consumer<LanguagesStore>(
+              builder: (context, languageStore, _) => MaterialApp(
+                title: (loc?.main_title ?? '').toUpperCase(),
+                theme: _themeData,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                locale: Locale(languageStore.getLanguage().name),
+                home: const HomeScreen(),
+                onGenerateRoute: (settings) {
+                  final arguments = settings.arguments;
+                  switch (settings.name) {
+                    case EventDetailScreen.routeName:
+                      if (arguments is Event) {
+                        return MaterialPageRoute(
+                          builder: (context) => EventDetailScreen(
+                            event: arguments,
+                          ),
+                        );
+                      } else {
+                        // TODO(unknown): throw error
+                        return null;
+                      }
+                      break;
+                    default:
+                      return null;
                   }
-                  break;
-                default:
-                  return null;
-              }
-            },
-            routes: {
-              HomeScreen.routeName: (ctx) => const HomeScreen(),
-              CalendarOverviewScreen.routeName: (ctx) =>
-                  const CalendarOverviewScreen(),
-              BusConnectionOverviewScreen.routeName: (ctx) =>
-                  const BusConnectionOverviewScreen(),
-              CanteenOverviewScreen.routeName: (ctx) =>
-                  const CanteenOverviewScreen(),
-              FirstConfigScreen.routeName: (ctx) => const FirstConfigScreen(),
-              CopyrightScreen.routeName: (ctx) => const CopyrightScreen(),
-              DsgvoStatementScreen.routeName: (ctx) =>
-                  const DsgvoStatementScreen(),
-              AcknowledgementsScreen.routeName: (ctx) =>
-                  const AcknowledgementsScreen(),
-              HelpScreen.routeName: (ctx) => const HelpScreen(),
-              NotificationsScreen.routeName: (ctx) =>
-                  const NotificationsScreen(),
-              LanguagesScreen.routeName: (ctx) => const LanguagesScreen(),
-              FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
-              SettingsScreen.routeName: (ctx) => const SettingsScreen(),
-              RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
-              WebviewScreen.routeName: (ctx) => const WebviewScreen(),
-              RoomFinderOverviewScreen.routeName: (ctx) =>
-                  const RoomFinderOverviewScreen(),
-              RoomFinderDetailRoomsScreen.routeName: (ctx) =>
-                  const RoomFinderDetailRoomsScreen(),
-              RoomFinderNearestRoomsScreen.routeName: (ctx) =>
-                  const RoomFinderNearestRoomsScreen(),
-              JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
-              JobMarketFavoritesScreen.routeName: (ctx) =>
-                  const JobMarketFavoritesScreen(),
-              JobItemDetailScreen.routeName: (ctx) =>
-                  const JobItemDetailScreen(),
-              PdfFromUrlScreen.routeName: (ctx) => const PdfFromUrlScreen(),
-              PdfFromDataScreen.routeName: (ctx) => const PdfFromDataScreen(),
-              TimetableScreen.routeName: (ctx) => const TimetableScreen(),
-              SubjectsOverviewScreen.routeName: (ctx) =>
-                  const SubjectsOverviewScreen(),
-              AddSubjectScreen.routeName: (ctx) => const AddSubjectScreen(),
-              TimetableOccurrenceScreen.routeName: (ctx) =>
-                  const TimetableOccurrenceScreen(),
-              InfoScreen.routeName: (ctx) => const InfoScreen(),
-              UsefulLinksScreen.routeName: (ctx) => const UsefulLinksScreen(),
-              ElectionOverviewScreen.routeName: (ctx) =>
-                  const ElectionOverviewScreen(),
-              ElectionInformationScreen.routeName: (ctx) =>
-                  const ElectionInformationScreen(),
-              CandidateOverviewScreen.routeName: (ctx) =>
-                  const CandidateOverviewScreen(),
-              CandidateFavoritesScreen.routeName: (ctx) =>
-                  const CandidateFavoritesScreen(),
-              CandidateDetailScreen.routeName: (ctx) =>
-                  const CandidateDetailScreen(),
-            },
-          ),
-        ),
+                },
+                routes: {
+                  HomeScreen.routeName: (ctx) => const HomeScreen(),
+                  CalendarOverviewScreen.routeName: (ctx) =>
+                      const CalendarOverviewScreen(),
+                  BusConnectionOverviewScreen.routeName: (ctx) =>
+                      const BusConnectionOverviewScreen(),
+                  CanteenOverviewScreen.routeName: (ctx) =>
+                      const CanteenOverviewScreen(),
+                  FirstConfigScreen.routeName: (ctx) =>
+                      const FirstConfigScreen(),
+                  CopyrightScreen.routeName: (ctx) => const CopyrightScreen(),
+                  DsgvoStatementScreen.routeName: (ctx) =>
+                      const DsgvoStatementScreen(),
+                  AcknowledgementsScreen.routeName: (ctx) =>
+                      const AcknowledgementsScreen(),
+                  HelpScreen.routeName: (ctx) => const HelpScreen(),
+                  NotificationsScreen.routeName: (ctx) =>
+                      const NotificationsScreen(),
+                  LanguagesScreen.routeName: (ctx) => const LanguagesScreen(),
+                  FeedbackScreen.routeName: (ctx) => const FeedbackScreen(),
+                  SettingsScreen.routeName: (ctx) => const SettingsScreen(),
+                  RssFeedScreen.routeName: (ctx) => const RssFeedScreen(),
+                  WebviewScreen.routeName: (ctx) => const WebviewScreen(),
+                  RoomFinderOverviewScreen.routeName: (ctx) =>
+                      const RoomFinderOverviewScreen(),
+                  RoomFinderDetailRoomsScreen.routeName: (ctx) =>
+                      const RoomFinderDetailRoomsScreen(),
+                  RoomFinderNearestRoomsScreen.routeName: (ctx) =>
+                      const RoomFinderNearestRoomsScreen(),
+                  JobMarketScreen.routeName: (ctx) => const JobMarketScreen(),
+                  JobMarketFavoritesScreen.routeName: (ctx) =>
+                      const JobMarketFavoritesScreen(),
+                  JobItemDetailScreen.routeName: (ctx) =>
+                      const JobItemDetailScreen(),
+                  PdfFromUrlScreen.routeName: (ctx) => const PdfFromUrlScreen(),
+                  PdfFromDataScreen.routeName: (ctx) =>
+                      const PdfFromDataScreen(),
+                  TimetableScreen.routeName: (ctx) => const TimetableScreen(),
+                  SubjectsOverviewScreen.routeName: (ctx) =>
+                      const SubjectsOverviewScreen(),
+                  AddSubjectScreen.routeName: (ctx) => const AddSubjectScreen(),
+                  TimetableOccurrenceScreen.routeName: (ctx) =>
+                      const TimetableOccurrenceScreen(),
+                  InfoScreen.routeName: (ctx) => const InfoScreen(),
+                  UsefulLinksScreen.routeName: (ctx) =>
+                      const UsefulLinksScreen(),
+                  ElectionOverviewScreen.routeName: (ctx) =>
+                      const ElectionOverviewScreen(),
+                  ElectionInformationScreen.routeName: (ctx) =>
+                      const ElectionInformationScreen(),
+                  CandidateOverviewScreen.routeName: (ctx) =>
+                      const CandidateOverviewScreen(),
+                  CandidateFavoritesScreen.routeName: (ctx) =>
+                      const CandidateFavoritesScreen(),
+                  CandidateDetailScreen.routeName: (ctx) =>
+                      const CandidateDetailScreen(),
+                },
+              ),
+            ),
+          );
+        },
       ),
     );
   }

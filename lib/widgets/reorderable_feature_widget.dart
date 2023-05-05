@@ -866,14 +866,19 @@ class _RearrangeableFeaturePageviewState
     return BlocBuilder(
       bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
       builder: (context, state) {
-        if (!_isUpdatingBeforeAnimation) {
-          if (state is FeatureButtonOrderLoaded) {
-            final featureStrings = state.featureStrings ??
-                _buildFeatureStringsFromFeatures(Feature.values);
-            featureOrder = _buildFeatureListFromStrings(featureStrings);
-          }
+        if (state is FeatureButtonOrderLoaded) {
+          final featureStrings = state.featureStrings ??
+              _buildFeatureStringsFromFeatures(Feature.values);
+          featureOrder = _buildFeatureListFromStrings(featureStrings);
+          return _getContent();
+        } else {
+          // Content still loading ...
+          return const Center(
+            child: CircularProgressIndicator(
+              backgroundColor: Colors.black,
+            ),
+          );
         }
-        return _getContent();
       },
     );
   }
