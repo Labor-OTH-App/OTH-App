@@ -7,6 +7,8 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 
 class JsonFeedHelper {
+  /// Gets a list of [FeedItem] from an news json endpoint
+  /// Supports page of news entries
   Future<List<FeedItem>> getNewsList(String url, Color color) async {
     final result = <FeedItem>[];
 

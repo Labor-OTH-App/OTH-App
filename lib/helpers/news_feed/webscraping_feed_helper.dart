@@ -10,16 +10,20 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 
 class WebscrapingFeedHelper {
-  // Used for schwarzes Brett news
+  /// Gets a list of [FeedItem] from an article news list
+  /// Used for Schwarzes Brett news
   Future<List<FeedItem>> getNewsList(String url, Color color) async {
     return _fetchLinksFromHtml(url, color, 'more');
   }
 
-  // Used for library news
+  /// Gets a list of [FeedItem] from an article news carousel
+  /// Used for library news
   Future<List<FeedItem>> getCarouselList(String url, Color color) async {
     return _fetchLinksFromHtml(url, color, 'c-teaserbox__link');
   }
 
+  /// Gets a list of [FeedItem] from an article news container.
+  /// The URL should contain <a> elements of linkElementClass
   Future<List<FeedItem>> _fetchLinksFromHtml(
     String url,
     Color color,
@@ -82,6 +86,8 @@ class WebscrapingFeedHelper {
     }
   }
 
+  /// Parses an article detail page into [FeedItem]
+  /// detailPage takes a URL of the detail page
   Future<FeedItem> parseDetailPage(String detailPage, Color color) async {
     try {
       // Dont work with _baseService,

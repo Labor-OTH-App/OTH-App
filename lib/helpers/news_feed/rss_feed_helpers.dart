@@ -10,7 +10,7 @@ import 'package:xml/xml.dart';
 class RssFeedHelpers {
   static const String typeJSON = 'JSON';
   static const String typeWebCarousel = 'WEB-CAROUSEL';
-  static const String typeWebBoard = 'WEB_BOARD';
+  static const String typeWebBoard = 'WEB-BOARD';
 
   static const String generalNewsUrl =
       'https://www.oth-regensburg.de/api/news.json?tx_othsolr_solrapi%5BadditionalFilters%5D%5B%5D=pid%3A%281062%29';
