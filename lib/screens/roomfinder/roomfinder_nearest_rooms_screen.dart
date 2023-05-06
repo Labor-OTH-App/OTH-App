@@ -10,10 +10,12 @@ import 'package:oth_app/blocs/roomfinder/nearestroomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
+import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/services/location_service.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
+import 'package:oth_app/widgets/roomfinder/floor_selection_slider.dart';
 import 'package:oth_app/widgets/roomfinder/room_item_widget.dart';
 
 class RoomFinderNearestRoomsScreen extends StatefulWidget {
@@ -38,6 +40,7 @@ class _RoomFinderNearestRoomsScreenState
   PermissionType permission;
   List<Equipment> _equipments;
   int currentFloor = 0; // start at floor zero
+
   @override
   void initState() {
     unawaited(initLocation());
@@ -64,6 +67,21 @@ class _RoomFinderNearestRoomsScreenState
     position = await _locationService.getLocation();
     _latitude = position.latitude;
     _longitude = position.longitude;
+  }
+
+  // callback function to update the selected floor from the slider
+  void _updateCurrentFloor(int floor){
+    AppLogger.e('Updated Slider to floor $floor');
+    currentFloor = floor;
+
+    BlocProvider.of<NearestRoomFinderBloc>(context).add(
+      UpdateNearestRoomFinder(
+        latitude: _latitude,
+        longitude: _longitude,
+        floor: currentFloor,
+        numberOfRooms: 5,
+      ),
+    );
   }
 
   Widget _getLocationUninitializedContent() => Scaffold(
@@ -104,58 +122,6 @@ class _RoomFinderNearestRoomsScreenState
         ),
       ),
     );
-  }
-
-  Widget _buildSlider(List<int> floors, double sliderWidth) {
-    return SizedBox(
-      width: sliderWidth,
-      child: Slider(
-        min: floors[0].toDouble(),
-        max: floors[floors.length - 1].toDouble(),
-        value: currentFloor.toDouble(),
-        // assert 1 as division factor in case there is only one available floor
-        divisions: floors.length > 1 ? floors.length - 1 : 1,
-        label: floorLabel(),
-        onChanged: (value) {
-          setState(() {
-            currentFloor = value.toInt();
-            BlocProvider.of<NearestRoomFinderBloc>(context).add(
-              UpdateNearestRoomFinder(
-                latitude: _latitude,
-                longitude: _longitude,
-                floor: currentFloor,
-                numberOfRooms: 5,
-              ),
-            );
-          });
-        },
-      ),
-    );
-  }
-
-  String floorLabel() {
-    switch (currentFloor) {
-      case -2:
-        return 'UG 2';
-        break;
-      case -1:
-        return 'UG 1';
-        break;
-      case 0:
-        return 'EG';
-        break;
-      case 1:
-        return 'OG 1';
-        break;
-      case 2:
-        return 'OG 2';
-        break;
-      case 3:
-        return 'OG 3';
-        break;
-      default:
-        return '';
-    }
   }
 
   Widget _getLocationLoadingErrorContent() => Scaffold(
@@ -276,9 +242,12 @@ class _RoomFinderNearestRoomsScreenState
                         style: const TextStyle(fontSize: 20),
                       ),
                     ),
-                    _buildSlider(
-                      _floors,
-                      MediaQuery.of(context).size.width * 0.6,
+                    FloorSelectionSlider(
+                      floors: _floors,
+                      sliderWidth: MediaQuery.of(context).size.width * 0.6,
+                      currentFloor: currentFloor,
+                      // pass the callback function to the child widget
+                      updateCurrentFloor: _updateCurrentFloor,
                     )
                   ],
                 ),
@@ -305,7 +274,7 @@ class _RoomFinderNearestRoomsScreenState
     if (roomFinderState is RoomFinderLoaded) {
       _equipments = roomFinderState.roomfinderData.equipments;
     } else {
-      // this screen is not accessable without internet connection
+      // this screen is not accessible without internet connection
       _equipments = [];
     }
     if (permission == null) {
