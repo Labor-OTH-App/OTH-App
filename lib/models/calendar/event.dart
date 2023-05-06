@@ -100,5 +100,5 @@ class Event {
       'Event{eventId: $eventId, masterId: $masterId, eventType: $eventType, '
       'categories: $categories, name: $name, startTime: $startTime, '
       'endTime: $endTime, isAllDay: $isAllDay, location: $location, '
-      'organizer: ${organizer.toString()}, description: $description}';
+      'organizer: $organizer, description: $description}';
 }

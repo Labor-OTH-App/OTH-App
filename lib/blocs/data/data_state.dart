@@ -16,7 +16,7 @@ class DataLoaded extends DataState {
   final List<EventCategory> eventCategories;
 
   @override
-  String toString() => 'DataLoaded { Data: ${eventCategories.toString()}} ';
+  String toString() => 'DataLoaded { Data: $eventCategories} ';
 }
 
 class DataLoading extends DataState {

@@ -19,7 +19,7 @@ class BusConnectionPlanLoaded extends BusConnectionPlanState {
   final List<BusLine> busLine;
 
   @override
-  String toString() => 'BusLineLoaded { Data: ${busLine.toString()}} ';
+  String toString() => 'BusLineLoaded { Data: $busLine} ';
 }
 
 class BusConnectionPlanLoading extends BusConnectionPlanState {

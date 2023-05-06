@@ -104,7 +104,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       ),
     );
     //"Serie" = true
-    if (result == true) {
+    if (result && context.mounted) {
       await showDialog(
         context: context,
         builder: (ctx) => OthDeleteDialog(
