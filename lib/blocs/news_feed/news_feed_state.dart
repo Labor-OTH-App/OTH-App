@@ -46,8 +46,8 @@ class NewsFeedLoaded extends NewsFeedState {
   List<Feed> get myAdditionalFeeds => additionalFeeds;
 
   @override
-  String toString() => 'NewsFeedLoaded { NewsFeed: ${faculties.toString()}, '
-      '${feedItems.toString()}}} ';
+  String toString() => 'NewsFeedLoaded { NewsFeed: $faculties, '
+      'feedItems } ';
 }
 
 class NewsFeedFailed extends NewsFeedState {
