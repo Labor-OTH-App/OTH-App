@@ -98,7 +98,10 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
         child: LoadingIndicator(context).get(),
       );
 
-  Widget _getErrorContent() => RefreshIndicator(
+  Widget _getErrorContent() => _getRefreshableText(_loc.rss_feed_loading_error);
+
+  // Generalized Text with refresh icon
+  Widget _getRefreshableText(String text) => RefreshIndicator(
         onRefresh: _refresh,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -109,7 +112,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
                 padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
                 child: Center(
                   child: Text(
-                    _loc.rss_feed_loading_error,
+                    text,
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -132,11 +135,18 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
         ),
       );
 
-  Widget _getLoadedContent(List<FeedItem> feedItems) => ListView.builder(
-        itemCount: feedItems.length,
-        itemBuilder: (context, index) =>
-            FeedItemWidget(feedItem: feedItems[index]),
-      );
+  Widget _getLoadedContent(List<FeedItem> feedItems) {
+    if (feedItems.isEmpty) {
+      // Show notice if list is empty
+      return _getRefreshableText(_loc.rss_feed_no_items);
+    }
+
+    return ListView.builder(
+      itemCount: feedItems.length,
+      itemBuilder: (context, index) =>
+          FeedItemWidget(feedItem: feedItems[index]),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
