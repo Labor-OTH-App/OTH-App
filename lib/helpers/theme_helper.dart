@@ -14,6 +14,7 @@ class ThemeHelper {
   static const focusColorNum = 0xffA1CD08;
   static const focusColor = Color(focusColorNum);
 
+  //keys related to the faculty colors
   static const Map<String, Color> primaryColorsMap = {
     'OTH': primaryColorOTH,
     'ANK': primaryColorANK,
@@ -26,9 +27,6 @@ class ThemeHelper {
     'ASG': primaryColorS,
   };
 
-  ///
-  /// OTH Regensburg
-  ///
   static const primaryHexColorOTH = 0xFF000000;
   static const primaryColorOTH = Color(primaryHexColorOTH);
 
@@ -46,9 +44,6 @@ class ThemeHelper {
     900: Color(0xFF000000),
   });
 
-  ///
-  /// Fakultät Angewandte Natur- und Kulturwissenschaften
-  ///
   static const int primaryHexColorANK = 0xFFD5D2C2;
   static const primaryColorANK = Color(primaryHexColorANK);
 
@@ -66,9 +61,6 @@ class ThemeHelper {
     900: Color(0xFFBAB69F),
   });
 
-  ///
-  /// Fakultät Architektur
-  ///
   static const int primaryHexColorA = 0xFFFFED00;
   static const primaryColorA = Color(primaryHexColorA);
 
@@ -86,9 +78,6 @@ class ThemeHelper {
     900: Color(0xFFFFE000),
   });
 
-  ///
-  /// Fakultät Bauingenieurwesen
-  ///
   static const int primaryHexColorB = 0xFFEF7D00;
   static const primaryColorB = Color(primaryHexColorB);
 
@@ -106,9 +95,6 @@ class ThemeHelper {
     900: Color(0xFFE44D00),
   });
 
-  ///
-  /// Fakultät Betriebswirtschaft
-  ///
   static const int primaryHexColorBW = 0xFFC22E0C;
   static const primaryColorBW = Color(primaryHexColorBW);
 
@@ -126,9 +112,6 @@ class ThemeHelper {
     900: Color(0xFF9F1203),
   });
 
-  ///
-  /// Fakultät Elektro- und Informationstechnik
-  ///
   static const int primaryHexColorEI = 0xFF831F82;
   static const primaryColorEI = Color(primaryHexColorEI);
 
@@ -146,9 +129,6 @@ class ThemeHelper {
     900: Color(0xFF530A52),
   });
 
-  ///
-  /// Fakultät Informatik und Mathematik
-  ///
   static const int primaryHexColorIM = 0xFF164194;
   static const primaryColorIM = Color(primaryHexColorIM);
 
@@ -166,9 +146,6 @@ class ThemeHelper {
     900: Color(0xFF061C65),
   });
 
-  ///
-  /// Fakultät Maschinenbau
-  ///
   static const int primaryHexColorM = 0xFF009BAC;
   static const primaryColorM = Color(primaryHexColorM);
 
@@ -186,9 +163,6 @@ class ThemeHelper {
     900: Color(0xFF006D82),
   });
 
-  ///
-  /// Fakultät Angewandte Sozial- und Gesundheitswissenschaften
-  ///
   static const int primaryHexColorS = 0xFF008C49;
   static const primaryColorS = Color(primaryHexColorS);
 
