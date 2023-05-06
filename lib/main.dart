@@ -542,10 +542,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       future:
           // Future has to be used for the FutureBuilder
           // ignore: discarded_futures
-          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
-      builder: (ctx, configResultSnapshot) {
-        if (configResultSnapshot.connectionState == ConnectionState.done) {
-          return !configResultSnapshot.hasData
+          Provider.of<Config>(context, listen: false).isAppConfigured(),
+      builder: (ctx, snapshot) {
+        if (snapshot.hasData) {
+          return !(snapshot.data as bool)
               ? const FirstConfigScreen()
               : Scaffold(
                   appBar: AppBar(

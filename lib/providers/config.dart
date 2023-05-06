@@ -21,7 +21,7 @@ class Config extends ChangeNotifier {
       _selectedFaculty == '' ? null : _selectedFaculty;
   String _selectedFaculty = '';
 
-  Future<bool> checkForStoredConfig() async {
+  Future<bool> isAppConfigured() async {
     final prefs = await SharedPreferences.getInstance();
 
     if (prefs.containsKey('configData')) {
@@ -32,6 +32,7 @@ class Config extends ChangeNotifier {
 
       return true;
     }
+
     return false;
   }
 
