@@ -239,22 +239,6 @@ class ThemeHelper {
     }
   }
 
-  static Image getBannerImage(String faculty, {double height = 36}) {
-    switch (faculty) {
-      case 'ANK':
-      case 'ARC':
-        return Image.asset(
-          'assets/images/othr_banner.png',
-          height: height,
-        );
-      default:
-        return Image.asset(
-          'assets/images/othr_banner_inverted.png',
-          height: height,
-        );
-    }
-  }
-
   static ThemeData getDynamicFacultyTheme(String faculty) {
     final appBarColor = getFacultyMaterialColor(faculty);
     final textColor = getFacultyTextColor(faculty);
