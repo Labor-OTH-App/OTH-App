@@ -27,6 +27,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
   Stream<LectureState> mapEventToState(LectureEvent event) async* {
     if (event is InitLecture) {
       yield LectureLoading();
+
       try {
         final lectures = await _lectureStore.getAll();
         if (lectures.isNotEmpty) {
@@ -39,24 +40,27 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           stacktrace,
         );
       }
-      try {
-        final faculties = await _facultyStore.getAll();
-        final lectures = <Lecture>[];
-        for (final faculty in faculties) {
-          if (faculty.selectedInFeed) {
-            lectures.addAll(
-              await _lectureService.getLecturesOfFaculty(faculty.identifier),
-            );
-          }
-        }
-        await _lectureStore.update(lectures);
-        if (lectures.isNotEmpty) {
-          yield LectureLoading();
-          yield LectureLoaded(lectures);
-        }
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while loading lectures.', error, stacktrace);
-      }
+
+      // try {
+      //   final faculties = await _facultyStore.getAll();
+      //   final lectures = <Lecture>[];
+      //   for (final faculty in faculties) {
+      //     if (faculty.selectedInFeed) {
+      //       lectures.addAll(
+      //         await _lectureService.getLecturesOfFaculty(faculty.identifier),
+      //       );
+      //     }
+      //   }
+
+      //   await _lectureStore.update(lectures);
+
+      //   if (lectures.isNotEmpty) {
+      //     yield LectureLoading();
+      //     yield LectureLoaded(lectures);
+      //   }
+      // } on Exception catch (error, stacktrace) {
+      //   AppLogger.e('Error while loading lectures.', error, stacktrace);
+      // }
     } else if (event is UpdateLecture) {
       try {
         final faculties = await _facultyStore.getAll();

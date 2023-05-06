@@ -39,9 +39,7 @@ class Config extends ChangeNotifier {
   Future<void> storeConfigData(String newFaculty) async {
     // Updating selected Faculty
     final prefs = await SharedPreferences.getInstance();
-    final configData = json.encode({
-      'selectedFaculty': newFaculty,
-    });
+    final configData = json.encode({'selectedFaculty': newFaculty});
     unawaited(prefs.setString('configData', configData));
     _selectedFaculty = newFaculty;
 
