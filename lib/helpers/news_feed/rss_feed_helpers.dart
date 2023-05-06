@@ -8,16 +8,14 @@ import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:xml/xml.dart';
 
 class RssFeedHelpers {
-  static const String rzUrl =
-      'https://www.oth-regensburg.de/rechenzentrum/mitteilungen/rss.xml';
-  static const String bibUrl =
-      'https://www.oth-regensburg.de/hochschule/einrichtungen/hochschulbibliothek/rss-feed-nur-oth-app/rss.xml';
-  static const String presseUrl =
-      'https://www.oth-regensburg.de/presse/rss-feed-nur-oth-app/rss.xml';
-  static const String studiumUrl =
-      'https://www.oth-regensburg.de/studentenverwaltung/rss-feed-nur-oth-app/rss.xml';
-  static const String gutUrl =
-      'https://www.oth-regensburg.de/hochschule/organisation/verwaltung/abteilung-gebaeude-und-technik/rss-feed-nur-oth-app/rss.xml';
+  static const String typeJSON = 'JSON';
+  static const String typeWebCarousel = 'WEB-CAROUSEL';
+  static const String typeWebBoard = 'WEB-BOARD';
+
+  static const String generalNewsUrl =
+      'https://www.oth-regensburg.de/api/news.json?tx_othsolr_solrapi%5BadditionalFilters%5D%5B%5D=pid%3A%281062%29';
+
+  static const String libraryNewsUrl = 'https://bibliothek.oth-regensburg.de/';
 
   List<String> months = <String>[
     'Jan',
@@ -34,11 +32,11 @@ class RssFeedHelpers {
     'Dec'
   ];
 
+  // Main entry point for additional feeds.
+  // Supported types: RSS, JSON, WEB-BOARD, WEB-CAROUSEL
   List<Feed> getAdditionalFeeds() => <Feed>[
-        Feed(rssUrl: rzUrl, alias: 'Rechenzentrum'),
-        Feed(rssUrl: bibUrl, alias: 'Bibliothek'),
-        Feed(rssUrl: presseUrl, alias: 'Presse'),
-        Feed(rssUrl: gutUrl, alias: 'Gebäude und Technik')
+        Feed(rssUrl: generalNewsUrl, type: typeJSON, alias: 'News'),
+        Feed(rssUrl: libraryNewsUrl, type: typeWebCarousel, alias: 'Bibliothek')
       ];
 
   Future<List<FeedItem>> getFeed(String rssFeedUrl, Color color) async {
@@ -51,6 +49,10 @@ class RssFeedHelpers {
       final rawOut = await response.transform(utf8.decoder).join();
       final Iterable xmlOut = XmlDocument.parse(rawOut).findAllElements('item');
       xmlOut.map((node) => parseFeedItem(node, color)).forEach(result.add);
+    } else if (response.statusCode == HttpStatus.notFound ||
+        response.statusCode == HttpStatus.internalServerError) {
+      // Ignore 404 and 500 errors to ensure that
+      // other feeds are being loaded and displayed
     } else {
       throw Exception(
         'Error getting URL:\nHttp status ${response.statusCode}',

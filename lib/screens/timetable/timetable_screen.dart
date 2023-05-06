@@ -370,7 +370,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
     return heights;
   }
 
-
   Future<void> _showHolidayDialog(BuildContext context) async => showDialog(
         builder: (context) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -649,7 +648,7 @@ class _TimetableScreenState extends State<TimetableScreen> {
 
   Widget _buildTimetableLoadedState(int week) {
     final widgets = <Widget>[];
-    var timeSlot = -1;
+    const crossAxisCount = 7;
     _scrollController = ScrollController();
 
     widgets
@@ -666,19 +665,17 @@ class _TimetableScreenState extends State<TimetableScreen> {
             ),
             child: AlignedGridView.count(
               controller: _scrollController,
-              crossAxisCount: 7,
+              crossAxisCount: crossAxisCount,
               shrinkWrap: true,
               itemCount: 49,
               mainAxisSpacing: breakSlotHeight,
               itemBuilder: (context, index) {
+                final row = index ~/ crossAxisCount;
 
-                const height = defaultTimeSlotHeight;
-
-                if (index % 7 == 0) {
-                  timeSlot++;
-                  return _getLectureTime(timeSlot, height);
+                if (index % crossAxisCount == 0) {
+                  return _getLectureTime(row, defaultTimeSlotHeight);
                 }
-                return _lectureWidgets(timeSlot, index % 7 - 1, week);
+                return _lectureWidgets(row, index % 7 - 1, week);
               },
             ),
           ),
@@ -1027,11 +1024,11 @@ class CurrentTimeIndicatorPainter extends CustomPainter {
             .isAfter(DateTime(time.year, time.month, time.day, 13, 30)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 13, 45))) {
       return 3;
-    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 15,15)) &&
+    } else if (time
+            .isAfter(DateTime(time.year, time.month, time.day, 15, 15)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 15, 30))) {
       return 4;
-    } else if (time
-            .isAfter(DateTime(time.year, time.month, time.day, 17)) &&
+    } else if (time.isAfter(DateTime(time.year, time.month, time.day, 17)) &&
         time.isBefore(DateTime(time.year, time.month, time.day, 17, 15))) {
       return 5;
     } else if (time
