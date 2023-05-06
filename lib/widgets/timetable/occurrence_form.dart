@@ -118,23 +118,11 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
 
       _repetitionController.addListener(() => widget.onChanged());
 
-      if (_repetitionController.value.text ==
-          getLocalizedRepetitionIntervalsByIndex(context, 1)) {
-        _dayController = TextEditingController(
-          text: _occurrence.startTime == null
-              ? null
-              : getLocalizedWeekdayByIndex(
-                  context,
-                  _occurrence.startTime.weekday - 1,
-                ),
-        );
-      } else {
-        _dayController = TextEditingController(
-          text: _occurrence.startTime == null
-              ? null
-              : DateFormat.MMMEd('de_DE').format(_occurrence.startTime),
-        );
-      }
+      _dayController = TextEditingController(
+        text: _occurrence.startTime == null
+            ? null
+            : DateFormat.MMMEd('de_DE').format(_occurrence.startTime),
+      );
 
       _dayController.addListener(() => widget.onChanged());
       _startTime = _occurrence.startTime;
