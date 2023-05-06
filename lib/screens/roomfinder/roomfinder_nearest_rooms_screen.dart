@@ -113,7 +113,8 @@ class _RoomFinderNearestRoomsScreenState
         min: floors[0].toDouble(),
         max: floors[floors.length - 1].toDouble(),
         value: currentFloor.toDouble(),
-        divisions: floors.length - 1,
+        // assert 1 as division factor in case there is only one available floor
+        divisions: floors.length > 1 ? floors.length - 1 : 1,
         label: floorLabel(),
         onChanged: (value) {
           setState(() {
@@ -254,8 +255,6 @@ class _RoomFinderNearestRoomsScreenState
   Widget _getLoadedRoomsContent() {
     return Column(
       children: <Widget>[
-        // build slider only if there is more than 1 floor
-        if (_floors.length > 1)
           SizedBox(
             width: MediaQuery.of(context).size.width,
             child: Padding(
@@ -285,9 +284,7 @@ class _RoomFinderNearestRoomsScreenState
                 ),
               ),
             ),
-          )
-        else
-          const SizedBox(),
+          ),
         ListView.builder(
           primary: false,
           shrinkWrap: true,
