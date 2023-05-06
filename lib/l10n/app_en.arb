@@ -297,6 +297,7 @@
     "rss_feed_title": "News",
     "rss_feed_tooltip_filter": "Filter list",
     "rss_feed_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
+    "rss_feed_no_items": "There are currently no news available.\nTry again later.",
     "rss_feed_tooltip_refresh": "Refresh",
 
     "reorderable_feature_notification_count": "Notification count for",
