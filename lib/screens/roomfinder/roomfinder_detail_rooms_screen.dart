@@ -32,12 +32,19 @@ class _RoomFinderDetailRoomsScreenState
   int currentFloor = 0; // start at floor zero
   List<Room> selectedRooms;
 
+  bool sliderActive = false;
+
   void _updateCurrentFloor(int floor){
     AppLogger.e('Updated Slider to floor $floor');
     currentFloor = floor;
     _selectRoomsFromCurrentFloor();
 
     BlocProvider.of<RoomFinderBloc>(context).add(const UpdateRoomFinder(),);
+  }
+
+  void _updateSliderActive(bool active){
+    AppLogger.e('Updated Slider to State $active');
+    sliderActive = active;
   }
 
   void _selectRoomsFromCurrentFloor(){
@@ -100,10 +107,13 @@ class _RoomFinderDetailRoomsScreenState
                       ),
                       FloorSelectionSlider(
                         floors: buildings.getFloors(),
-                        sliderWidth: MediaQuery.of(context).size.width * 0.6,
+                        // Consider text field and subtract paddings
+                        widgetWidth: MediaQuery.of(context).size.width - 100.0,
                         currentFloor: currentFloor,
+                        sliderActive: sliderActive,
                         // pass the callback function to the child widget
-                        updateCurrentFloor: _updateCurrentFloor,
+                        updateSelectedFloor: _updateCurrentFloor,
+                        updateSliderActive: _updateSliderActive,
                       )
                     ],
                   ),
@@ -165,6 +175,7 @@ class _RoomFinderDetailRoomsScreenState
     super.debugFillProperties(properties);
     properties..add(DiagnosticsProperty<Building>('buildings', buildings))
     ..add(IntProperty('currentFloor', currentFloor))
-    ..add(IterableProperty<Room>('selectedRooms', selectedRooms));
+    ..add(IterableProperty<Room>('selectedRooms', selectedRooms))
+    ..add(DiagnosticsProperty<bool>('sliderActive', sliderActive));
   }
 }
