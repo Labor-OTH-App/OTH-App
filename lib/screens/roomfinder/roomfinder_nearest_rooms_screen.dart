@@ -41,6 +41,8 @@ class _RoomFinderNearestRoomsScreenState
   List<Equipment> _equipments;
   int currentFloor = 0; // start at floor zero
 
+  bool sliderActive = false;
+
   @override
   void initState() {
     unawaited(initLocation());
@@ -73,6 +75,20 @@ class _RoomFinderNearestRoomsScreenState
   void _updateCurrentFloor(int floor){
     AppLogger.e('Updated Slider to floor $floor');
     currentFloor = floor;
+
+    BlocProvider.of<NearestRoomFinderBloc>(context).add(
+      UpdateNearestRoomFinder(
+        latitude: _latitude,
+        longitude: _longitude,
+        floor: currentFloor,
+        numberOfRooms: 5,
+      ),
+    );
+  }
+
+  void _updateSliderActive(bool active){
+    AppLogger.e('Updated Slider to State $active');
+    sliderActive = active;
 
     BlocProvider.of<NearestRoomFinderBloc>(context).add(
       UpdateNearestRoomFinder(
@@ -244,10 +260,13 @@ class _RoomFinderNearestRoomsScreenState
                     ),
                     FloorSelectionSlider(
                       floors: _floors,
-                      sliderWidth: MediaQuery.of(context).size.width * 0.6,
+                      // Consider text field and subtract paddings
+                      widgetWidth: MediaQuery.of(context).size.width - 100,
                       currentFloor: currentFloor,
+                      sliderActive: sliderActive,
                       // pass the callback function to the child widget
-                      updateCurrentFloor: _updateCurrentFloor,
+                      updateSelectedFloor: _updateCurrentFloor,
+                      updateSliderActive: _updateSliderActive,
                     )
                   ],
                 ),
@@ -295,6 +314,7 @@ class _RoomFinderNearestRoomsScreenState
     properties
       ..add(IntProperty('currentFloor', currentFloor))
       ..add(EnumProperty<PermissionType>('permission', permission))
-      ..add(DiagnosticsProperty<Position>('position', position));
+      ..add(DiagnosticsProperty<Position>('position', position))
+      ..add(DiagnosticsProperty<bool>('sliderActive', sliderActive));
   }
 }
