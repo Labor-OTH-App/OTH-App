@@ -98,6 +98,8 @@ class _RearrangeableFeaturePageviewState
   // boolean used for stoping shake animation
   bool _allShaking = false;
 
+  bool _isUpdatingBeforeAnimation = false;
+
   Widget _buildNotificationIcon(
     int notificationCount,
     bool visible,
@@ -179,6 +181,7 @@ class _RearrangeableFeaturePageviewState
       // before animations are run
       _opacityMap[draggedFeature] = 0.0;
       // set to true to not update feature list again
+      _isUpdatingBeforeAnimation = true;
     });
 
     // wait very short time to make animation look smoother at the beginning
@@ -238,6 +241,7 @@ class _RearrangeableFeaturePageviewState
       // make dragged feature visible again
       _opacityMap[draggedFeature] = 1.0;
       // set to false to update feature list before building again
+      _isUpdatingBeforeAnimation = false;
       BlocProvider.of<FeatureButtonOrderBloc>(context).add(
         UpdateFeatureButtonOrder(
           _buildFeatureStringsFromFeatures(featureOrder),
@@ -863,19 +867,21 @@ class _RearrangeableFeaturePageviewState
     return BlocBuilder(
       bloc: BlocProvider.of<FeatureButtonOrderBloc>(context),
       builder: (context, state) {
-        if (state is FeatureButtonOrderLoaded) {
-          final featureStrings = state.featureStrings ??
-              _buildFeatureStringsFromFeatures(Feature.values);
-          featureOrder = _buildFeatureListFromStrings(featureStrings);
-          return _getContent();
-        } else {
-          // Content still loading ...
-          return const Center(
-            child: CircularProgressIndicator(
-              backgroundColor: Colors.black,
-            ),
-          );
+        if (!_isUpdatingBeforeAnimation) {
+          if (state is FeatureButtonOrderLoaded) {
+            final featureStrings = state.featureStrings ??
+                _buildFeatureStringsFromFeatures(Feature.values);
+            featureOrder = _buildFeatureListFromStrings(featureStrings);
+          } else {
+            // Content still loading ...
+            return const Center(
+              child: CircularProgressIndicator(
+                backgroundColor: Colors.black,
+              ),
+            );
+          }
         }
+        return _getContent();
       },
     );
   }
