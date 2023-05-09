@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -13,6 +14,8 @@ import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/meta/professor.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:oth_app/providers/config.dart';
+import 'package:provider/provider.dart';
 
 class SubjectForm extends StatefulWidget {
   const SubjectForm({Key key, this.subject, this.onChanged}) : super(key: key);
@@ -87,7 +90,7 @@ class _SubjectFormState extends State<SubjectForm> {
     super.initState();
 
     unawaited(_setUsedAndShownColors());
-    unawaited(_loadProfessors());
+    _loadProfessors();
 
     _subject = widget.subject;
     if (_subject.color != null) {
@@ -100,6 +103,7 @@ class _SubjectFormState extends State<SubjectForm> {
 
   Future<void> _setUsedAndShownColors() async {
     final subjects = await TimetableStore.instance.getAll();
+
     for (final s in subjects) {
       _usedColors.add(s.color);
     }
@@ -111,15 +115,19 @@ class _SubjectFormState extends State<SubjectForm> {
     setState(() {});
   }
 
-  Future<void> _loadProfessors() async {
-    final faculties = await FacultyStore.instance.getAll();
-    for (final faculty in faculties) {
-      if (faculty.professors != null && faculty.professors.isNotEmpty) {
-        _professors.addAll(faculty.professors);
-      }
-    }
-    _professors
-        .sort((prof1, prof2) => prof1.longName.compareTo(prof2.longName));
+  /// Loads professors by selected faculty
+  void _loadProfessors() {
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      final selectedFaculty =
+          Provider.of<Config>(context, listen: false).selectedFaculty;
+      final faculties =
+          await FacultyStore.instance.getFacultyByIdentifier(selectedFaculty);
+
+      _professors
+        ..clear()
+        ..addAll(faculties.professors ?? [])
+        ..sort((a, b) => a.longName.compareTo(b.longName));
+    });
   }
 
   List<String> _getProfSuggestions(String query) {

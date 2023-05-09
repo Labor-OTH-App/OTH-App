@@ -29,9 +29,11 @@ class FacultyStore {
       for (final faculty in savedFaculties) {
         final index =
             faculties.indexWhere((fac) => fac.identifier == faculty.identifier);
+
         if (faculty.selectedInFeed) {
           faculties[index].selectedInFeed = true;
         }
+
         if (faculties[index].professors == null && faculty.professors != null) {
           faculties[index].professors = faculty.professors;
         }
@@ -40,6 +42,7 @@ class FacultyStore {
         }
       }
     }
+
     final db = await _db;
     await db.transaction((txn) async {
       await _facultyStore.delete(txn);
@@ -61,10 +64,24 @@ class FacultyStore {
   }
 
   Future<List<Faculty>> getAll() async {
-    final recordSnapshots = await _facultyStore.find(await _db);
+    final snapshot = await _facultyStore.find(await _db);
 
-    return recordSnapshots
-        .map((snapshot) => Faculty.fromJson(snapshot.value))
-        .toList();
+    return snapshot.map((e) => Faculty.fromJson(e.value)).toList();
+  }
+
+  /// Retrieves faculty by identifier
+  Future<Faculty> getFacultyByIdentifier(String identifier) async {
+    final snapshot = await _facultyStore.find(
+      await _db,
+      finder: Finder(
+        filter: Filter.matches('identifier', identifier),
+      ),
+    );
+
+    if (snapshot.length != 1) {
+      return Faculty();
+    }
+
+    return snapshot.map((e) => Faculty.fromJson(e.value)).first;
   }
 }

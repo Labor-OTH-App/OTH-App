@@ -51,6 +51,7 @@ class Config extends ChangeNotifier {
           faculty.selectedInFeed = true;
         }
       }
+
       await FacultyStore.instance.update(faculties, saveFeedSelection: false);
     } else {
       await FacultyStore.instance.insert([
@@ -62,6 +63,9 @@ class Config extends ChangeNotifier {
         )
       ]);
     }
+
+    // Notify listeners
+    notifyListeners();
   }
 
   Future<void> loadFaculties(BuildContext context) async {
