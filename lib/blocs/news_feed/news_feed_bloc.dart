@@ -19,19 +19,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   NewsFeedBloc() : super(NewsFeedUninitialized()) {
-  NewsFeedBloc() : super(NewsFeedUninitialized()) {
     _facultyRepository = FacultyRepository.instance;
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
-
-    on<NewsFeedEvent>(_mapNewsFeedEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitNewsFeed>(_mapInitNewsFeedToState);
-    on<UpdateNewsFeed>(_mapUpdateNewsFeedToState);
-    on<UpdateDateNewsFeed>(_mapUpdateDateNewsFeedToState);
-    */
 
     on<NewsFeedEvent>(_mapNewsFeedEventToState);
 
@@ -53,10 +43,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     NewsFeedEvent event,
     Emitter<NewsFeedState> emit,
   ) async {
-  Future<void> _mapNewsFeedEventToState(
-    NewsFeedEvent event,
-    Emitter<NewsFeedState> emit,
-  ) async {
     final lastDate = await RssFeedScreen.getLastVisitedDate();
     if (event is InitNewsFeed) {
       emit(NewsFeedLoading());
@@ -67,13 +53,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         final additionalFeeds = await _getAdditionalSelectedFeeds();
         final newItemCount = _calcNewItemCount(feedItems, lastDate);
         if (faculties.isNotEmpty || feedItems.isNotEmpty) {
-          emit(
-            NewsFeedLoaded(
-              faculties,
-              additionalFeeds,
-              feedItems,
-              newItemCount,
-            ),
           emit(
             NewsFeedLoaded(
               faculties,
@@ -103,14 +82,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
             feedItems,
             newItemCount,
           ),
-        emit(NewsFeedLoading());
-        emit(
-          NewsFeedLoaded(
-            faculties,
-            additionalFeeds,
-            feedItems,
-            newItemCount,
-          ),
         );
       } on Exception catch (error, stacktrace) {
         emit(NewsFeedLoading());
@@ -126,14 +97,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
             await _getAdditionalSelectedFeeds() ?? List<Feed>.empty();
         final feedItems = await _loadFeedItems(faculties, additionalFeeds);
         final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        emit(NewsFeedLoading());
-        emit(
-          NewsFeedLoaded(
-            faculties,
-            additionalFeeds,
-            feedItems,
-            newItemCount,
-          ),
         emit(NewsFeedLoading());
         emit(
           NewsFeedLoaded(
@@ -171,14 +134,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
             feedItems,
             newItemCount,
           ),
-        emit(NewsFeedLoading());
-        emit(
-          NewsFeedLoaded(
-            detailedFaculties,
-            additionalFeeds,
-            feedItems,
-            newItemCount,
-          ),
         );
       } on Exception catch (error, stacktrace) {
         emit(NewsFeedLoading());
@@ -189,18 +144,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     } else if (event is UpdateDateNewsFeed) {
       try {
-        final faculties = await _facultyRepository.getAll();
-        final additionalFeeds = await _getAdditionalSelectedFeeds();
-        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
-        final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        emit(NewsFeedLoading());
-        emit(
-          NewsFeedLoaded(
-            faculties,
-            additionalFeeds,
-            feedItems,
-            newItemCount,
-          ),
         final faculties = await _facultyRepository.getAll();
         final additionalFeeds = await _getAdditionalSelectedFeeds();
         final feedItems = await _loadFeedItems(faculties, additionalFeeds);
