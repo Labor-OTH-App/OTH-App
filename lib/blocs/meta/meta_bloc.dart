@@ -26,12 +26,6 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
     );
 
     on<MetaDataEvent>(_mapMetaDataEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitMetaData>(_mapInitMetaDataToState);
-    on<UpdateSelectedJobFilter>(_mapUpdateSelectedJobFilter);
-    */
   }
 
   MetaDataService _metaDataService;
@@ -64,52 +58,6 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
       emit(MetaDataLoadingError());
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitMetaDataToState(
-    InitMetaData event,
-    Emitter<MetaDataState> emit,
-  ) async {
-    emit(MetaDataLoading());
-    try {
-      final metaData = await _metaDataService.getMetaData();
-      final jobFilterOptions =
-          await _jobMarketRepository.getJobMarketInformation()
-            ..faculties = await FacultyStore.instance.getAll();
-      _selectedJobFilter = await _loadSelectedFilter();
-
-      emit(MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading meta data.', error, stacktrace);
-      emit(MetaDataLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateSelectedJobFilter(
-    UpdateSelectedJobFilter event,
-    Emitter<MetaDataState> emit,
-  ) async {
-    emit(MetaDataLoading());
-    try {
-      final metaData = await _metaDataService.getMetaData();
-      final jobFilterOptions =
-          await _jobMarketRepository.getJobMarketInformation()
-            ..faculties = await FacultyStore.instance.getAll();
-      _updateSelectedJobFilter(event.jobFilter);
-      _selectedJobFilter = event.jobFilter;
-
-      emit(MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while updating selected job filter.',
-        error,
-        stacktrace,
-      );
-      emit(MetaDataLoadingError());
-    }
-  }
-  */
 
   Future<JobFilter> _loadSelectedFilter() async {
     final filter = await _jobMarketSelectedFilterStore.getAll();

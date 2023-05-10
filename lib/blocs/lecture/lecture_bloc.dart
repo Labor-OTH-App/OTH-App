@@ -16,12 +16,6 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
     _facultyStore = FacultyStore.instance;
 
     on<LectureEvent>(_mapLectureEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitLecture>(_mapInitLectureToState);
-    on<UpdateLecture>(_mapUpdateLectureToState);
-    */
   }
 
   LectureStore _lectureStore;
@@ -85,57 +79,4 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
       }
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitLectureToState(
-    InitLecture event,
-    Emitter<LectureState> emit,
-  ) async {
-    emit(LectureLoading());
-    try {
-      var lectures = await _lectureStore.getAll();
-
-      final faculties = await _facultyStore.getAll();
-      lectures = <Lecture>[];
-      for (final faculty in faculties) {
-        if (faculty.selectedInFeed) {
-          lectures.addAll(
-            await _lectureService.getLecturesOfFaculty(faculty.identifier),
-          );
-        }
-      }
-      await _lectureStore.update(lectures);
-
-      emit(LectureLoaded(lectures));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading lectures.', error, stacktrace);
-      emit(LectureLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateLectureToState(
-    UpdateLecture event,
-    Emitter<LectureState> emit,
-  ) async {
-    emit(LectureLoading());
-    try {
-      final faculties = await _facultyStore.getAll();
-      final lectures = <Lecture>[];
-      for (final faculty in faculties) {
-        if (faculty.selectedInFeed) {
-          lectures.addAll(
-            await _lectureService.getLecturesOfFaculty(faculty.identifier),
-          );
-        }
-      }
-      await _lectureStore.update(lectures);
-
-      emit(LectureLoaded(lectures));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while updating lectures.', error, stacktrace);
-      emit(LectureLoadingError());
-    }
-  }
-  */
 }

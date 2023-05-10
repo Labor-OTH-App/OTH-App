@@ -15,14 +15,6 @@ class BusConnectionPlanBloc
     _busLine = [];
 
     on<BusConnectionPlanEvent>(_mapBusConnectionPlanEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitBusConnectionPlan>(_mapInitBusConnectionPlanToState);
-    on<UpdateSelectedBusStartLocation>(
-      _mapUpdateSelectedBusStartLocationToState,
-    );
-    */
   }
 
   BusConnectionRepository _busConnectionRepository;
@@ -55,50 +47,4 @@ class BusConnectionPlanBloc
       emit(BusConnectionPlanLoadingError());
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitBusConnectionPlanToState(
-    InitBusConnectionPlan event,
-    Emitter<BusConnectionPlanState> emit,
-  ) async {
-    emit(BusConnectionPlanLoading());
-
-    try {
-      _selectedBusStartLocation =
-          await _busConnectionRepository.getStoredBusStartLocation();
-      _busLine = await _busConnectionRepository
-          .fetchBusLinePlan(_selectedBusStartLocation);
-
-      emit(BusConnectionPlanLoaded(_busLine));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading bus connection.', error, stacktrace);
-      emit(BusConnectionPlanLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateSelectedBusStartLocationToState(
-    UpdateSelectedBusStartLocation event,
-    Emitter<BusConnectionPlanState> emit,
-  ) async {
-    emit(BusConnectionPlanLoading());
-    try {
-      _selectedBusStartLocation = event.busStartLocation;
-      unawaited(
-        _busConnectionRepository
-            .storeSelectedBusStartLocation(_selectedBusStartLocation),
-      );
-      _busLine = await _busConnectionRepository
-          .fetchBusLinePlan(_selectedBusStartLocation);
-      emit(BusConnectionPlanLoaded(_busLine));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while updating bus start location.',
-        error,
-        stacktrace,
-      );
-      emit(BusConnectionPlanLoadingError());
-    }
-  }
-  */
 }

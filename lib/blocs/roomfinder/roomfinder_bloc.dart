@@ -9,12 +9,6 @@ import 'package:oth_app/repositories/roomfinder_repository.dart';
 class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
   RoomFinderBloc() : super(RoomFinderUninitialized()) {
     on<RoomFinderEvent>(_mapRoomFinderEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitRoomFinder>(_mapInitRoomFinderToState);
-    on<UpdateRoomFinder>(_mapUpdateRoomFinderToState);
-    */
   }
 
   final RoomFinderStore _roomFinderStore = RoomFinderStore.instance;
@@ -81,46 +75,4 @@ class RoomFinderBloc extends Bloc<RoomFinderEvent, RoomFinderState> {
       }
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitRoomFinderToState(
-    InitRoomFinder event,
-    Emitter<RoomFinderState> emit,
-  ) async {
-    emit(RoomFinderLoading());
-    try {
-      var buildings = await _roomFinderStore.getAll();
-      final roomfinderData =
-          await _roomFinderRepository.getRoomFinderMetaData();
-      buildings = await _roomFinderRepository.getBuildings();
-
-      emit(RoomFinderLoaded(buildings, roomfinderData));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading buildings.', error, stacktrace);
-      emit(RoomFinderLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateRoomFinderToState(
-    UpdateRoomFinder event,
-    Emitter<RoomFinderState> emit,
-  ) async {
-    emit(RoomFinderLoading());
-    try {
-      final buildings = await _roomFinderRepository.getBuildings(
-        date: event.date,
-        roomTime: event.roomTime,
-        buildingLetter: event.buildingLetter,
-        equipment: event.equipment,
-        roomTypes: event.roomTypes,
-      );
-
-      emit(RoomFinderLoaded(buildings, roomfinderData));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while updating free rooms.', error, stacktrace);
-      emit(RoomFinderLoadingError());
-    }
-  }
-  */
 }

@@ -13,13 +13,6 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
     _canteenRepository = CanteenRepository.instance;
 
     on<CanteenPlanEvent>(mapCanteenPlanEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitCanteenPlan>(_mapInitCanteenPlanToState);
-    on<UpdateSelectedCanteen>(_mapUpdateSelectedCanteenToState);
-    on<UpdateSelectedDate>(_mapUpdateSelectedDateToState);
-    */
   }
 
   CanteenRepository _canteenRepository;
@@ -60,62 +53,4 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
       emit(CanteenPlanLoadingError());
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitCanteenPlanToState(
-    InitCanteenPlan event,
-    Emitter<CanteenPlanState> emit,
-  ) async {
-    emit(CanteenPlanLoading());
-    try {
-      selectedCanteen = await _canteenRepository.getStoredCanteen();
-      selectedDate = getSelectedDate();
-      final food =
-          await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
-
-      emit(CanteenPlanLoaded(food));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading canteen plan.', error, stacktrace);
-      emit(CanteenPlanLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateSelectedCanteenToState(
-    UpdateSelectedCanteen event,
-    Emitter<CanteenPlanState> emit,
-  ) async {
-    emit(CanteenPlanLoading());
-    try {
-      selectedCanteen = event.canteen;
-      unawaited(_canteenRepository.storeSelectedCanteen(selectedCanteen));
-
-      final food =
-          await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
-
-      emit(CanteenPlanLoaded(food));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while updating selected canteen.', error, stacktrace);
-      emit(CanteenPlanLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateSelectedDateToState(
-    UpdateSelectedDate event,
-    Emitter<CanteenPlanState> emit,
-  ) async {
-    emit(CanteenPlanLoading());
-    try {
-      selectedDate = event.date;
-
-      final food =
-          await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
-
-      emit(CanteenPlanLoaded(food));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while updating selected canteen.', error, stacktrace);
-      emit(CanteenPlanLoadingError());
-    }
-  }
-  */
 }

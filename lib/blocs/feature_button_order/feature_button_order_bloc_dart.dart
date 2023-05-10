@@ -12,12 +12,6 @@ class FeatureButtonOrderBloc
     featureStrings = [];
 
     on<FeatureButtonOrderEvent>(_mapFeatureButtonOrderEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitFeatureButtonOrder>(_mapInitFeatureButtonOrderToState);
-    on<UpdateFeatureButtonOrder>(_mapUpdateFeatureButtonOrderToState);
-    */
   }
 
   List<String> featureStrings;
@@ -53,54 +47,4 @@ class FeatureButtonOrderBloc
       emit(FeatureButtonOrderLoadingError());
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitFeatureButtonOrderToState(
-    InitFeatureButtonOrder event,
-    Emitter<FeatureButtonOrderState> emit,
-  ) async {
-    emit(FeatureButtonOrderLoading());
-    try {
-      final pref = await SharedPreferences.getInstance();
-      if (pref.getBool('removeCounter') == false) {
-        unawaited(pref.setBool('removeCounter', true));
-        await pref.remove('featureButtonOrder');
-      }
-      featureStrings = pref.getStringList('featureButtonOrder');
-
-      emit(FeatureButtonOrderLoaded(featureStrings));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while loading feature button order.',
-        error,
-        stacktrace,
-      );
-      emit(FeatureButtonOrderLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateFeatureButtonOrderToState(
-    UpdateFeatureButtonOrder event,
-    Emitter<FeatureButtonOrderState> emit,
-  ) async {
-    emit(FeatureButtonOrderLoading());
-    try {
-      featureStrings = event.featureStrings;
-      final pref = await SharedPreferences.getInstance();
-      unawaited(
-        pref.setStringList('featureButtonOrder', featureStrings),
-      );
-
-      emit(FeatureButtonOrderLoaded(featureStrings));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while updating feature button order.',
-        error,
-        stacktrace,
-      );
-      emit(FeatureButtonOrderLoadingError());
-    }
-  }
-  */
 }

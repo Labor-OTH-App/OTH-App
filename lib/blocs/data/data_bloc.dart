@@ -13,12 +13,6 @@ class DataBloc extends Bloc<DataEvent, DataState> {
     _eventCategoriesStore = CalendarCategoriesStore.instance;
 
     on<DataEvent>(_mapDataEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitData>(_mapInitDataToState);
-    on<UpdateData>(_mapUpdateDataToState);
-    */
   }
 
   CalendarRepository _calendarRepository;
@@ -55,35 +49,4 @@ class DataBloc extends Bloc<DataEvent, DataState> {
       }
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitDataToState(
-    InitData event,
-    Emitter<DataState> emit,
-  ) async {
-    emit(DataLoading());
-    try {
-      final eventCategories = await _calendarRepository.getAllCategories();
-      emit(DataLoaded(eventCategories));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading category data.', error, stacktrace);
-      emit(DataLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateDataToState(
-    UpdateData event,
-    Emitter<DataState> emit,
-  ) async {
-    emit(DataLoading());
-    try {
-      final eventCategories = await _calendarRepository.getAllCategories();
-      emit(DataLoaded(eventCategories));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while updating category data.', error, stacktrace);
-      emit(DataLoadingError());
-    }
-  }
-  */
 }

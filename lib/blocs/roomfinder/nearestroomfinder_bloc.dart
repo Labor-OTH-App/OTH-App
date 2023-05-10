@@ -12,12 +12,6 @@ class NearestRoomFinderBloc
     _nearestRoomFinderRepository = NearestRoomFinderRepository.instance;
 
     on<NearestRoomFinderEvent>(_mapNearestRoomFinderEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitNearestRoomFinder>(_mapInitNearestRoomFinderToState);
-    on<UpdateNearestRoomFinder>(_mapUpdateNearestRoomFinderToState);
-    */
   }
 
   NearestRoomFinderStore _nearestRoomFinderStore;
@@ -59,50 +53,4 @@ class NearestRoomFinderBloc
       }
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitNearestRoomFinderToState(
-    InitNearestRoomFinder event,
-    Emitter<NearestRoomFinderState> emit,
-  ) async {
-    emit(NearestRoomFinderLoading());
-    try {
-      final building = await _nearestRoomFinderStore.getAll();
-
-      emit(NearestRoomFinderLoaded(building));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while loading nearest building.',
-        error,
-        stacktrace,
-      );
-      emit(NearestRoomFinderLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateNearestRoomFinderToState(
-    UpdateNearestRoomFinder event,
-    Emitter<NearestRoomFinderState> emit,
-  ) async {
-    emit(NearestRoomFinderLoading());
-    try {
-      final building = await _nearestRoomFinderRepository.getNearestFreeRooms(
-        latitude: event.latitude,
-        longitude: event.longitude,
-        floor: event.floor,
-        numRooms: event.numberOfRooms,
-      );
-
-      emit(NearestRoomFinderLoaded(building));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while updating nearest free rooms.',
-        error,
-        stacktrace,
-      );
-      emit(NearestRoomFinderLoadingError());
-    }
-  }
-  */
 }

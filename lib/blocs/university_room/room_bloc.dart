@@ -11,12 +11,6 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
     _roomStore = RoomStore.instance;
 
     on<RoomEvent>(_mapRoomEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitRooms>(_mapInitRoomsToState);
-    on<UpdateRooms>(_mapUpdateRoomsToState);
-    */
   }
 
   RoomService _roomService;
@@ -63,40 +57,4 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
       }
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitRoomsToState(
-    InitRooms event,
-    Emitter<RoomState> emit,
-  ) async {
-    emit(RoomLoading());
-    try {
-      var rooms = await _roomStore.getAll();
-      rooms = await _roomService.getUniversityRooms();
-      await _roomStore.update(rooms);
-
-      emit(RoomLoaded(rooms));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading university rooms.', error, stacktrace);
-      emit(RoomLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateRoomsToState(
-    UpdateRooms event,
-    Emitter<RoomState> emit,
-  ) async {
-    emit(RoomLoading());
-    try {
-      final rooms = await _roomService.getUniversityRooms();
-      await _roomStore.update(rooms);
-
-      emit(RoomLoaded(rooms));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while updating university rooms.', error, stacktrace);
-      emit(RoomLoadingError());
-    }
-  }
-  */
 }

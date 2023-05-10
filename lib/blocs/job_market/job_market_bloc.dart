@@ -18,14 +18,6 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
     _favoriteJobItems = [];
 
     on<JobMarketEvent>(_mapJobMarketEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitJobMarket>(_mapInitJobMarketToState);
-    on<UpdateJobMarket>(_mapUpdateJobMarketToState);
-    on<UpdateFavoriteStatus>(_mapUpdateFavoriteStatusToState);
-    on<DeleteFavorites>(_mapDeleteFavoritesToState);
-    */
   }
 
   JobMarketRepository _jobMarketRepository;
@@ -80,107 +72,6 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       emit(JobMarketLoadingError());
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitJobMarketToState(
-    InitJobMarket event,
-    Emitter<JobMarketState> emit,
-  ) async {
-    emit(JobMarketLoading());
-    try {
-      // Loading the data stored on the device
-      _favoriteJobItems = await _loadFavoriteJobItems();
-
-      // Loading the data from the backend
-      final backendJobItems = await _jobMarketRepository.getJobs();
-
-      // Set the favourite state for all jobs being loaded from the backend
-      // and also being part of the favourites list
-      _loadedJobItems = _markFavoriteJobs(backendJobItems, _favoriteJobItems);
-
-      // Load the number of new jobs
-      final lastDate = await JobMarketScreen.getLastVisitedDate();
-      final newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
-
-      emit(JobMarketLoaded(_loadedJobItems, _favoriteJobItems, newItemCount));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading job market data.', error, stacktrace);
-      emit(JobMarketLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateJobMarketToState(
-    UpdateJobMarket event,
-    Emitter<JobMarketState> emit,
-  ) async {
-    emit(JobMarketLoading());
-    try {
-      // Loading the data from the backend using the search parameters set
-      // in the event
-      final jobItems = await _jobMarketRepository.getJobs(
-        faculty: event.faculty,
-        type: event.type,
-        industry: event.industries,
-        text: event.jobTitle,
-        country: event.country,
-        company: event.company,
-        location: event.location,
-        since: event.since,
-        max: event.max,
-      );
-
-      _loadedJobItems = _markFavoriteJobs(jobItems, _favoriteJobItems);
-
-      // Load the number of new jobs
-      final lastDate = await JobMarketScreen.getLastVisitedDate();
-      final newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
-
-      emit(JobMarketLoaded(_loadedJobItems, _favoriteJobItems, newItemCount));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading job market data.', error, stacktrace);
-      emit(JobMarketLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateFavoriteStatusToState(
-    UpdateFavoriteStatus event,
-    Emitter<JobMarketState> emit,
-  ) async {
-    emit(JobMarketLoading());
-    try {
-      _updateFavoritesList(event.jobItem);
-
-      // Load the number of new jobs
-      final lastDate = await JobMarketScreen.getLastVisitedDate();
-      final newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
-
-      emit(JobMarketLoaded(_loadedJobItems, _favoriteJobItems, newItemCount));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading job market data.', error, stacktrace);
-      emit(JobMarketLoadingError());
-    }
-  }
-
-  Future<void> _mapDeleteFavoritesToState(
-    DeleteFavorites event,
-    Emitter<JobMarketState> emit,
-  ) async {
-    emit(JobMarketLoading());
-    try {
-      _deleteFavoritesList();
-
-      // Load the number of new jobs
-      final lastDate = await JobMarketScreen.getLastVisitedDate();
-      final newItemCount = _calcNewItemCount(_loadedJobItems, lastDate);
-
-      emit(JobMarketLoaded(_loadedJobItems, _favoriteJobItems, newItemCount));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading job market data.', error, stacktrace);
-      emit(JobMarketLoadingError());
-    }
-  }
-  */
 
   Future<List<JobItem>> _loadFavoriteJobItems() async =>
       _jobMarketFavoriteJobsStore.getAll();

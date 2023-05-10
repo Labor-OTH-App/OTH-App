@@ -9,12 +9,6 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
     _timetableStore = TimetableStore.instance;
 
     on<TimetableEvent>(_mapTimetableEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitTimetable>(_mapInitTimetableToState);
-    on<UpdateTimetable>(_mapUpdateTimetableToState);
-    */
   }
 
   TimetableStore _timetableStore;
@@ -44,35 +38,4 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
       }
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitTimetableToState(
-    InitTimetable event,
-    Emitter<TimetableState> emit,
-  ) async {
-    emit(TimetableLoading());
-    try {
-      final subjects = await _timetableStore.getAll();
-      emit(TimetableLoaded(subjects));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading timetable.', error, stacktrace);
-      emit(TimetableLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateTimetableToState(
-    UpdateTimetable event,
-    Emitter<TimetableState> emit,
-  ) async {
-    emit(TimetableLoading());
-    try {
-      final subjects = await _timetableStore.getAll();
-      emit(TimetableLoaded(subjects));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while updating timetable.', error, stacktrace);
-      emit(TimetableLoadingError());
-    }
-  }
-  */
 }

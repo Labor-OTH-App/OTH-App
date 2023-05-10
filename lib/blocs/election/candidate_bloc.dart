@@ -19,14 +19,6 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     _type = 'Senat';
 
     on<CandidateEvent>(_mapCandidateEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitCandidate>(_mapInitCandidateToState);
-    on<UpdateFavoriteStatus>(_mapUpdateFavoriteStatusToState);
-    on<DeleteFavorites>(_mapDeleteFavoritesToState);
-    on<UpdateFilterType>(_mapUpdateFilterTypeToState);
-    */
   }
 
   ElectionRepository _electionRepository;
@@ -61,86 +53,6 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       emit(CandidateLoadingError());
     }
   }
-
-  // Replace handling of general event with handling of concrete events
-  /*
-  Future<void> _mapInitCandidateToState(
-    InitCandidate event,
-    Emitter<CandidateState> emit,
-  ) async {
-    emit(CandidateLoading());
-    try {
-      _favoriteCandidates = await _loadFavoriteCandidates();
-
-      // Loading the data from the backend
-      final candidatesBackend = await _electionRepository.getCandidates();
-      _candidates =
-          _markFavoriteCandidates(candidatesBackend, _favoriteCandidates);
-
-      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e('Error while loading candidates.', error, stacktrace);
-      emit(CandidateLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateFavoriteStatusToState(
-    UpdateFavoriteStatus event,
-    Emitter<CandidateState> emit,
-  ) async {
-    emit(CandidateLoading());
-    try {
-      _updateFavoritesList(event.candidate);
-
-      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while updating candidate favorites.',
-        error,
-        stacktrace,
-      );
-      emit(CandidateLoadingError());
-    }
-  }
-
-  Future<void> _mapDeleteFavoritesToState(
-    DeleteFavorites event,
-    Emitter<CandidateState> emit,
-  ) async {
-    emit(CandidateLoading());
-    try {
-      _deleteFavoritesList();
-
-      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while deleting candidate favorites.',
-        error,
-        stacktrace,
-      );
-      emit(CandidateLoadingError());
-    }
-  }
-
-  Future<void> _mapUpdateFilterTypeToState(
-    UpdateFilterType event,
-    Emitter<CandidateState> emit,
-  ) async {
-    emit(CandidateLoading());
-    try {
-      _type = event.type;
-
-      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while updating candidate filter type.',
-        error,
-        stacktrace,
-      );
-      emit(CandidateLoadingError());
-    }
-  }
-  */
 
   Future<List<Candidate>> _loadFavoriteCandidates() async =>
       _electionFavoriteStore.getAll();
