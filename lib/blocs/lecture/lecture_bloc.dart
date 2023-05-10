@@ -39,7 +39,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           orElse: () => Faculty(),
         );
 
-        if (faculty.identifier.isNotEmpty) {
+        if (faculty.identifier != null && faculty.identifier.isNotEmpty) {
           final lectures = await _lectureService.getLecturesOfFaculty(
             faculty.identifier,
           );

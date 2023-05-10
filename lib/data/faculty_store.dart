@@ -24,19 +24,23 @@ class FacultyStore {
   }
 
   Future<void> update(List<Faculty> faculties, {bool saveFeedSelection}) async {
-    if (saveFeedSelection) {
-      final savedFaculties = await getAll();
-      for (final faculty in savedFaculties) {
-        final index =
-            faculties.indexWhere((fac) => fac.identifier == faculty.identifier);
+    final savedFaculties = await getAll();
+    for (final faculty in savedFaculties) {
+      final index =
+          faculties.indexWhere((fac) => fac.identifier == faculty.identifier);
 
-        if (faculty.selectedInFeed) {
+      if (index > -1) {
+        // Update selectedinFeed
+        if (saveFeedSelection && faculty.selectedInFeed) {
           faculties[index].selectedInFeed = true;
         }
 
+        // Update professors
         if (faculties[index].professors == null && faculty.professors != null) {
           faculties[index].professors = faculty.professors;
         }
+
+        // Update semesters
         if (faculties[index].semesters == null && faculty.semesters != null) {
           faculties[index].semesters = faculty.semesters;
         }
