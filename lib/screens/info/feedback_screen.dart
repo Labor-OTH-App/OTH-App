@@ -483,10 +483,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                             iImg: 1,
                           ),
                           _buildSelectedImageButton(
-                            img: selectedImages.length >= 3
+                            img: selectedImages.length == 3
                                 ? MemoryImage(selectedImages.elementAt(2))
                                 : emptyImg,
-                            iImg: 1,
+                            iImg: 2,
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 4),
