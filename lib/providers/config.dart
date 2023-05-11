@@ -39,9 +39,7 @@ class Config extends ChangeNotifier {
   Future<void> storeConfigData(String newFaculty) async {
     // Updating selected Faculty
     final prefs = await SharedPreferences.getInstance();
-    final configData = json.encode({
-      'selectedFaculty': newFaculty,
-    });
+    final configData = json.encode({'selectedFaculty': newFaculty});
     unawaited(prefs.setString('configData', configData));
     _selectedFaculty = newFaculty;
 
@@ -53,6 +51,7 @@ class Config extends ChangeNotifier {
           faculty.selectedInFeed = true;
         }
       }
+
       await FacultyStore.instance.update(faculties, saveFeedSelection: false);
     } else {
       await FacultyStore.instance.insert([
@@ -64,6 +63,9 @@ class Config extends ChangeNotifier {
         )
       ]);
     }
+
+    // Notify listeners
+    notifyListeners();
   }
 
   Future<void> loadFaculties(BuildContext context) async {
