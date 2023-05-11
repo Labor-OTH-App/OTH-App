@@ -6,14 +6,16 @@ import 'package:oth_app/blocs/lecture/lecture_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/lecture_store.dart';
 import 'package:oth_app/logger/logger.dart';
-import 'package:oth_app/models/timetable/lecture.dart';
+import 'package:oth_app/models/meta/faculty.dart';
+import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/services/lecture_service.dart';
 
 class LectureBloc extends Bloc<LectureEvent, LectureState> {
-  LectureBloc() : super(LectureUninitialized()) {
+  LectureBloc(Config appConfig) : super(LectureUninitialized()) {
     _lectureStore = LectureStore.instance;
     _lectureService = LectureService();
     _facultyStore = FacultyStore.instance;
+    _config = appConfig;
 
     on<LectureEvent>(_mapLectureEventToState);
   }
@@ -21,6 +23,7 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
   LectureStore _lectureStore;
   LectureService _lectureService;
   FacultyStore _facultyStore;
+  Config _config;
 
   Future<void> _mapLectureEventToState(
     LectureEvent event,
@@ -29,53 +32,29 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
     if (event is InitLecture) {
       emit(LectureLoading());
       try {
-        final lectures = await _lectureStore.getAll();
-        if (lectures.isNotEmpty) {
-          emit(LectureLoaded(lectures));
-        }
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e(
-          'Error while loading lectures from store.',
-          error,
-          stacktrace,
+        final faculty = (await _facultyStore.getAll()).firstWhere(
+          (f) => f.identifier == _config.selectedFaculty,
+          orElse: () => Faculty(),
         );
-      }
-      try {
-        final faculties = await _facultyStore.getAll();
-        final lectures = <Lecture>[];
-        for (final faculty in faculties) {
-          if (faculty.selectedInFeed) {
-            lectures.addAll(
-              await _lectureService.getLecturesOfFaculty(faculty.identifier),
-            );
+
+        if (faculty.identifier != null && faculty.identifier.isNotEmpty) {
+          final lectures = await _lectureService.getLecturesOfFaculty(
+            faculty.identifier,
+          );
+
+          await _lectureStore.update(lectures);
+
+          if (lectures.isNotEmpty) {
+            yield LectureLoading();
+            yield LectureLoaded(lectures);
           }
         }
-        await _lectureStore.update(lectures);
-        if (lectures.isNotEmpty) {
-          emit(LectureLoading());
-          emit(LectureLoaded(lectures));
-        }
       } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while loading lectures.', error, stacktrace);
-      }
-    } else if (event is UpdateLecture) {
-      try {
-        final faculties = await _facultyStore.getAll();
-        final lectures = <Lecture>[];
-        for (final faculty in faculties) {
-          if (faculty.selectedInFeed) {
-            lectures.addAll(
-              await _lectureService.getLecturesOfFaculty(faculty.identifier),
-            );
-          }
+        if (event is InitLecture) {
+          AppLogger.e('Error while loading lectures.', error, stacktrace);
+        } else if (event is UpdateLecture) {
+          AppLogger.e('Error while updating lectures.', error, stacktrace);
         }
-        await _lectureStore.update(lectures);
-        if (lectures.isNotEmpty) {
-          emit(LectureLoading());
-          emit(LectureLoaded(lectures));
-        }
-      } on Exception catch (error, stacktrace) {
-        AppLogger.e('Error while updating lectures.', error, stacktrace);
       }
     }
   }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:collection/collection.dart';
 import 'package:oth_app/data/app_database.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:sembast/sembast.dart';
@@ -39,10 +40,10 @@ class NearestRoomFinderStore {
   }
 
   Future<Building> getAll() async {
-    final recordSnapshots = await _roomFinderStore.find(await _db);
-    return recordSnapshots.map((snapshot) {
-      final freeRooms = Building.fromJson(snapshot.value);
-      return freeRooms;
-    }).toList()[0];
+    final recordSnapshots = (await _roomFinderStore.find(await _db))
+        .map((e) => Building.fromJson(e.value))
+        .toList();
+
+    return recordSnapshots.firstOrNull;
   }
 }

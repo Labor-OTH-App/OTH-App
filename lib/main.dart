@@ -191,7 +191,11 @@ class OthApp extends StatelessWidget {
         BlocProvider<BusConnectionPlanBloc>(
           create: (context) => BusConnectionPlanBloc(),
         ),
-        BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
+        BlocProvider<LectureBloc>(
+          create: (context) => LectureBloc(
+            Provider.of<Config>(context, listen: false),
+          ),
+        ),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
         BlocProvider<FeatureButtonOrderBloc>(
