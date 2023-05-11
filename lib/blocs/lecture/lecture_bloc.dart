@@ -45,8 +45,8 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           await _lectureStore.update(lectures);
 
           if (lectures.isNotEmpty) {
-            yield LectureLoading();
-            yield LectureLoaded(lectures);
+            emit(LectureLoading());
+            emit(LectureLoaded(lectures));
           }
         }
       } on Exception catch (error, stacktrace) {

@@ -24,13 +24,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     _newsFeedStore = NewsFeedStore.instance;
 
     on<NewsFeedEvent>(_mapNewsFeedEventToState);
-
-    // Replace handling of general event with handling of concrete events
-    /*
-    on<InitNewsFeed>(_mapInitNewsFeedToState);
-    on<UpdateNewsFeed>(_mapUpdateNewsFeedToState);
-    on<UpdateDateNewsFeed>(_mapUpdateDateNewsFeedToState);
-    */
   }
 
   static const int _fliterMonthsFuture = 3;
@@ -45,7 +38,7 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   ) async {
     final lastDate = await RssFeedScreen.getLastVisitedDate();
     if (event is InitNewsFeed || event is UpdateNewsFeed) {
-      yield NewsFeedLoading();
+      emit(NewsFeedLoading());
 
       try {
         final faculties = await _facultyRepository.getAll();
@@ -84,16 +77,17 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
         await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
 
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          detailedFaculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            detailedFaculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
         );
       } on Exception catch (error, stacktrace) {
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
+        emit(NewsFeedLoadingError());
 
         if (event is InitNewsFeed) {
           AppLogger.e('Error while loading news feed.', error, stacktrace);
@@ -118,8 +112,6 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
         );
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating news feed.', error, stacktrace);
-        emit(NewsFeedLoading());
-        emit(NewsFeedLoadingError());
         emit(NewsFeedLoading());
         emit(NewsFeedLoadingError());
       }
