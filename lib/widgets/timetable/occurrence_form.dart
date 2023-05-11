@@ -361,11 +361,8 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       if (startTime) {
         _startTime = result;
         _startTimeController.text = DateFormat('HH:mm').format(_startTime);
-        if (_endTime != null && _startTime.isAfter(_endTime) ||
-            _endTimeController.text == '') {
-          _endTime = _startTime.add(const Duration(hours: 1, minutes: 30));
-          _endTimeController.text = DateFormat('HH:mm').format(_endTime);
-        }
+        _endTime = _startTime.add(const Duration(hours: 1, minutes: 30));
+        _endTimeController.text = DateFormat('HH:mm').format(_endTime);
       } else {
         _endTime = result;
         _endTimeController.text = DateFormat('HH:mm').format(_endTime);
