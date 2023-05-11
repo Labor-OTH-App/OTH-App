@@ -482,6 +482,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                 : emptyImg,
                             iImg: 1,
                           ),
+                          _buildSelectedImageButton(
+                            img: selectedImages.length >= 3
+                                ? MemoryImage(selectedImages.elementAt(2))
+                                : emptyImg,
+                            iImg: 1,
+                          ),
                           Padding(
                             padding: const EdgeInsets.only(left: 4),
                             child: Text(
