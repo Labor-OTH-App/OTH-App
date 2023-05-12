@@ -102,13 +102,13 @@ class _RoomFinderDetailRoomsScreenState
                         padding: const EdgeInsets.only(left: 10),
                         child: Text(
                           _loc.roomfinder_nearest_rooms_floor,
-                          style: const TextStyle(fontSize: 20),
+                          style: const TextStyle(fontSize: 18),
                         ),
                       ),
                       FloorSelectionSlider(
                         floors: buildings.getFloors(),
                         // Consider text field and subtract paddings
-                        widgetWidth: MediaQuery.of(context).size.width - 100.0,
+                        widgetWidth: MediaQuery.of(context).size.width * 0.65,
                         currentFloor: currentFloor,
                         sliderActive: sliderActive,
                         // pass the callback function to the child widget
