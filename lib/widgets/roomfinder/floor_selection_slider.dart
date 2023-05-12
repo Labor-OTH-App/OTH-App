@@ -32,11 +32,19 @@ class FloorSelectionSlider extends StatefulWidget {
       ..add(DoubleProperty('sliderWidth', widgetWidth))
       ..add(IterableProperty<int>('floors', floors))
       ..add(IntProperty('currentFloor', currentFloor))
-      ..add(ObjectFlagProperty<void Function(int p1)>.has('updateSelectedFloor'
-          , updateSelectedFloor,),)
-      ..add(ObjectFlagProperty<void Function(bool p1)>.has('updateSliderActive'
-          , updateSliderActive,),)
-          ..add(DiagnosticsProperty<bool>('sliderActive', sliderActive));
+      ..add(
+        ObjectFlagProperty<void Function(int p1)>.has(
+          'updateSelectedFloor',
+          updateSelectedFloor,
+        ),
+      )
+      ..add(
+        ObjectFlagProperty<void Function(bool p1)>.has(
+          'updateSliderActive',
+          updateSliderActive,
+        ),
+      )
+      ..add(DiagnosticsProperty<bool>('sliderActive', sliderActive));
   }
 }
 
@@ -59,7 +67,33 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
       width: widget.widgetWidth,
       child: Row(
         children: <Widget>[
-          Slider(
+          SizedBox(
+            width: widget.widgetWidth * 0.60,
+            child: _getSlider(),
+          ),
+          SizedBox(
+            width: widget.widgetWidth * 0.4,
+            child: _getSwitch(
+              _loc.timetable_occurrence_form_reminder_off,
+              _loc.timetable_occurrence_form_reminder_on,
+              _sliderActive,
+              (nV) => _sliderActive = nV,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _getSlider() {
+      return Padding(
+        // add a constant padding for the adjusted slider
+        padding: const EdgeInsets.only(left: 15, right: 15),
+        child: SliderTheme(
+          data: SliderThemeData(
+            trackShape: CustomTrackShape(),
+          ),
+          child: Slider(
             min: widget.floors[0].toDouble(),
             max: widget.floors[widget.floors.length - 1].toDouble(),
             value: widget.currentFloor.toDouble(),
@@ -75,14 +109,7 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
                   }
                 : null,
           ),
-          _getSwitch(
-            _loc.timetable_occurrence_form_reminder_off,
-            _loc.timetable_occurrence_form_reminder_on,
-            _sliderActive,
-            (nV) => _sliderActive = nV,
-          ),
-        ],
-      ),
+        ),
     );
   }
 
@@ -111,56 +138,73 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
     }
   }
 
+  // get the switch which controls the slider
   Widget _getSwitch(
     String option1,
     String option2,
     bool value,
     ValueChanged<bool> updateValue,
   ) =>
-      SizedBox(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              option1,
-              style: TextStyle(
-                fontWeight: (value != null && value)
-                    ? FontWeight.normal
-                    : FontWeight.bold,
-              ),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Text(
+            option1,
+            style: TextStyle(
+              fontWeight: (value != null && value)
+                  ? FontWeight.normal
+                  : FontWeight.bold,
             ),
-            Transform.scale(
-              scale: 0.8,
-              child: Switch(
-                activeTrackColor: Colors.grey,
-                inactiveTrackColor: Colors.grey,
-                activeColor: Theme.of(context).primaryColor,
-                inactiveThumbColor: Theme.of(context).primaryColor,
-                value: value,
-                onChanged: (newValue) {
-                  updateValue(newValue);
-                  _sliderActive = newValue;
-                  setState(() {
-                    widget.updateSliderActive(_sliderActive);
-                  });
-                },
-              ),
+          ),
+          Transform.scale(
+            scale: 0.8,
+            child: Switch(
+              activeTrackColor: Colors.grey,
+              inactiveTrackColor: Colors.grey,
+              activeColor: Theme.of(context).primaryColor,
+              inactiveThumbColor: Theme.of(context).primaryColor,
+              value: value,
+              onChanged: (newValue) {
+                updateValue(newValue);
+                _sliderActive = newValue;
+                setState(() {
+                  widget.updateSliderActive(_sliderActive);
+                });
+              },
             ),
-            Text(
-              option2,
-              style: TextStyle(
-                fontWeight: (value != null && value)
-                    ? FontWeight.bold
-                    : FontWeight.normal,
-              ),
+          ),
+          Text(
+            option2,
+            style: TextStyle(
+              fontWeight: (value != null && value)
+                  ? FontWeight.bold
+                  : FontWeight.normal,
             ),
-          ],
-        ),
+          ),
+        ],
       );
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<bool>('sliderActive', _sliderActive));
+  }
+}
+
+// this class defines a custom shape for the slider to adjust paddings
+class CustomTrackShape extends RoundedRectSliderTrackShape {
+  @override
+  Rect getPreferredRect({
+    @required RenderBox parentBox,
+    Offset offset = Offset.zero,
+    @required SliderThemeData sliderTheme,
+    bool isEnabled = false,
+    bool isDiscrete = false,
+  }) {
+    final trackHeight = sliderTheme.trackHeight;
+    final trackLeft = offset.dx;
+    final trackTop = offset.dy + (parentBox.size.height - trackHeight) / 2;
+    final trackWidth = parentBox.size.width;
+    return Rect.fromLTWH(trackLeft, trackTop, trackWidth, trackHeight);
   }
 }
