@@ -5,7 +5,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
-import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/building.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
@@ -35,7 +34,6 @@ class _RoomFinderDetailRoomsScreenState
   bool sliderActive = false;
 
   void _updateCurrentFloor(int floor){
-    AppLogger.e('Updated Slider to floor $floor');
     currentFloor = floor;
     _selectRoomsFromCurrentFloor();
 
@@ -43,7 +41,6 @@ class _RoomFinderDetailRoomsScreenState
   }
 
   void _updateSliderActive(bool active){
-    AppLogger.e('Updated Slider to State $active');
     sliderActive = active;
   }
 
