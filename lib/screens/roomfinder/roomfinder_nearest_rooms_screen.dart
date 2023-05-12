@@ -10,7 +10,6 @@ import 'package:oth_app/blocs/roomfinder/nearestroomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
-import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/services/location_service.dart';
@@ -73,7 +72,6 @@ class _RoomFinderNearestRoomsScreenState
 
   // callback function to update the selected floor from the slider
   void _updateCurrentFloor(int floor){
-    AppLogger.e('Updated Slider to floor $floor');
     currentFloor = floor;
 
     BlocProvider.of<NearestRoomFinderBloc>(context).add(
@@ -87,7 +85,6 @@ class _RoomFinderNearestRoomsScreenState
   }
 
   void _updateSliderActive(bool active){
-    AppLogger.e('Updated Slider to State $active');
     sliderActive = active;
 
     BlocProvider.of<NearestRoomFinderBloc>(context).add(
