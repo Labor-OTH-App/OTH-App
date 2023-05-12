@@ -42,10 +42,16 @@ class _RoomFinderDetailRoomsScreenState
 
   void _updateSliderActive(bool active){
     sliderActive = active;
+    _selectRoomsFromCurrentFloor();
+    BlocProvider.of<RoomFinderBloc>(context).add(const UpdateRoomFinder(),);
   }
 
   void _selectRoomsFromCurrentFloor(){
-    selectedRooms = buildings.getRoomsOfFloor(currentFloor);
+    if(sliderActive) {
+      selectedRooms = buildings.getRoomsOfFloor(currentFloor);
+    } else {
+      selectedRooms = buildings.rooms;
+    }
   }
 
   Widget _getLoadingContent() => Scaffold(
@@ -146,6 +152,7 @@ class _RoomFinderDetailRoomsScreenState
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
     buildings = ModalRoute.of(context).settings.arguments;
+
     _selectRoomsFromCurrentFloor();
 
     return BlocBuilder(
