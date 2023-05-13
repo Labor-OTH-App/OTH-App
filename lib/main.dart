@@ -25,6 +25,7 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_building_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/config/debug_config.dart';
@@ -182,6 +183,9 @@ class OthApp extends StatelessWidget {
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
         BlocProvider<NearestRoomFinderBloc>(
           create: (context) => NearestRoomFinderBloc(),
+        ),
+        BlocProvider<RoomFinderBuildingBloc>(
+          create: (context) => RoomFinderBuildingBloc(),
         ),
         BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
