@@ -178,6 +178,7 @@
     "useful_links_btn_unidays": "UNiDAYS",
     "useful_links_btn_studentbeans": "StudentBeans",
     "useful_links_btn_iamstudent": "iamstudent",
+    "useful_links_btn_opening_hours": "Dates and opening hours",
 
     "acknowledgements_title": "Acknowledgements",
     "acknowledgements_text_1": "In the name of all students of the OTH Regensburg, the student council would like to thank all helpers, the university management and especially the developers themselves for their active support in the realization of the OTH app.",
@@ -297,6 +298,7 @@
     "rss_feed_title": "News",
     "rss_feed_tooltip_filter": "Filter list",
     "rss_feed_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
+    "rss_feed_no_items": "There are currently no news available.\nTry again later.",
     "rss_feed_tooltip_refresh": "Refresh",
 
     "reorderable_feature_notification_count": "Notification count for",

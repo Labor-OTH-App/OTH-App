@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -13,12 +14,14 @@ import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/meta/professor.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/models/timetable/subject.dart';
+import 'package:oth_app/providers/config.dart';
+import 'package:provider/provider.dart';
 
 class SubjectForm extends StatefulWidget {
   const SubjectForm({Key key, this.subject, this.onChanged}) : super(key: key);
 
   final Subject subject;
-  final Function(String) onChanged;
+  final VoidCallback onChanged;
 
   @override
   State<SubjectForm> createState() => _SubjectFormState();
@@ -29,7 +32,7 @@ class SubjectForm extends StatefulWidget {
     properties
       ..add(DiagnosticsProperty<Subject>('subject', subject))
       ..add(
-        ObjectFlagProperty<Function(String p1)>.has('onChanged', onChanged),
+        ObjectFlagProperty<Function()>.has('onChanged', onChanged),
       );
   }
 }
@@ -87,7 +90,7 @@ class _SubjectFormState extends State<SubjectForm> {
     super.initState();
 
     unawaited(_setUsedAndShownColors());
-    unawaited(_loadProfessors());
+    _loadProfessors();
 
     _subject = widget.subject;
     if (_subject.color != null) {
@@ -98,17 +101,9 @@ class _SubjectFormState extends State<SubjectForm> {
     _shortNameController = TextEditingController(text: _subject.shortName);
   }
 
-  void _changeFieldFocus(
-    BuildContext context,
-    FocusNode currentFocus,
-    FocusNode nextFocus,
-  ) {
-    currentFocus.unfocus();
-    FocusScope.of(context).requestFocus(nextFocus);
-  }
-
   Future<void> _setUsedAndShownColors() async {
     final subjects = await TimetableStore.instance.getAll();
+
     for (final s in subjects) {
       _usedColors.add(s.color);
     }
@@ -120,15 +115,19 @@ class _SubjectFormState extends State<SubjectForm> {
     setState(() {});
   }
 
-  Future<void> _loadProfessors() async {
-    final faculties = await FacultyStore.instance.getAll();
-    for (final faculty in faculties) {
-      if (faculty.professors != null && faculty.professors.isNotEmpty) {
-        _professors.addAll(faculty.professors);
-      }
-    }
-    _professors
-        .sort((prof1, prof2) => prof1.longName.compareTo(prof2.longName));
+  /// Loads professors by selected faculty
+  void _loadProfessors() {
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      final selectedFaculty =
+          Provider.of<Config>(context, listen: false).selectedFaculty;
+      final faculties =
+          await FacultyStore.instance.getFacultyByIdentifier(selectedFaculty);
+
+      _professors
+        ..clear()
+        ..addAll(faculties.professors ?? [])
+        ..sort((a, b) => a.longName.compareTo(b.longName));
+    });
   }
 
   List<String> _getProfSuggestions(String query) {
@@ -181,7 +180,7 @@ class _SubjectFormState extends State<SubjectForm> {
 
   void _selectColor(Color color) {
     if (_selectedColor != color) {
-      widget.onChanged('_');
+      widget.onChanged();
     }
     setState(() {
       _selectedColor = color;
@@ -288,11 +287,8 @@ class _SubjectFormState extends State<SubjectForm> {
         initialValue: _subject.name,
         focusNode: _nameFocus,
         textInputAction: TextInputAction.next,
-        onFieldSubmitted: (_) {
-          _changeFieldFocus(context, _nameFocus, _shortNameFocus);
-        },
         validator: _validateName,
-        onChanged: widget.onChanged,
+        onChanged: (_) => widget.onChanged,
         onSaved: (name) => _subject.name = name,
       );
 
@@ -305,19 +301,13 @@ class _SubjectFormState extends State<SubjectForm> {
         onSuggestionSelected: (suggestion) {
           _nameController.text = suggestion.name;
           _shortNameController.text = suggestion.shortName;
-          _changeFieldFocus(context, _nameFocus, _professorFocus);
         },
         textFieldConfiguration: TextFieldConfiguration(
           decoration: _getInputDecoration(_loc.timetable_subject_form_name),
-          onChanged: (text) {
-            widget.onChanged(text);
-          },
+          onChanged: (_) => widget.onChanged(),
           controller: _nameController,
           focusNode: _nameFocus,
           textInputAction: TextInputAction.next,
-          onSubmitted: (_) {
-            _changeFieldFocus(context, _nameFocus, _shortNameFocus);
-          },
         ),
         validator: _validateName,
         onSaved: (name) => _subject.name = name,
@@ -344,11 +334,8 @@ class _SubjectFormState extends State<SubjectForm> {
           controller: _shortNameController,
           focusNode: _shortNameFocus,
           textInputAction: TextInputAction.next,
-          onFieldSubmitted: (_) {
-            _changeFieldFocus(context, _shortNameFocus, _professorFocus);
-          },
           validator: _validateShortName,
-          onChanged: widget.onChanged,
+          onChanged: (_) => widget.onChanged,
           onSaved: (shortName) => _subject.shortName = shortName,
         ),
       );
@@ -367,20 +354,14 @@ class _SubjectFormState extends State<SubjectForm> {
             noItemsFoundBuilder: _getNoItemsFoundWidget,
             onSuggestionSelected: (suggestion) {
               _professorController.text = suggestion;
-              _changeFieldFocus(context, _professorFocus, _informationFocus);
             },
             textFieldConfiguration: TextFieldConfiguration(
               decoration:
                   _getInputDecoration(_loc.timetable_subject_form_professor),
-              onChanged: (text) {
-                widget.onChanged(text);
-              },
+              onChanged: (_) => widget.onChanged(),
               controller: _professorController,
               focusNode: _professorFocus,
               textInputAction: TextInputAction.next,
-              onSubmitted: (_) {
-                _changeFieldFocus(context, _professorFocus, _informationFocus);
-              },
             ),
             validator: _validateProfessorAndColor,
             onSaved: (professor) => _subject.professor = professor,
@@ -399,12 +380,9 @@ class _SubjectFormState extends State<SubjectForm> {
             initialValue: _subject.generalNote,
             focusNode: _informationFocus,
             textInputAction: TextInputAction.done,
-            onFieldSubmitted: (_) {
-              _changeFieldFocus(context, _informationFocus, FocusNode());
-            },
             maxLines: null,
             keyboardType: TextInputType.multiline,
-            onChanged: widget.onChanged,
+            onChanged: (_) => widget.onChanged,
             onSaved: _saveGeneralNote,
           ),
         ),

@@ -126,12 +126,13 @@ class EventTile extends StatelessWidget {
                         event.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.subtitle1,
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                       Text(
                         getFormattedHourString(context, event),
-                        style: Theme.of(context).textTheme.bodyText2.copyWith(
-                              color: Theme.of(context).textTheme.caption.color,
+                        style: Theme.of(context).textTheme.bodyMedium.copyWith(
+                              color:
+                                  Theme.of(context).textTheme.bodySmall.color,
                             ),
                       ),
                     ],

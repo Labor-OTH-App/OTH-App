@@ -94,6 +94,11 @@ class UsefulLinksScreen extends StatelessWidget {
               'https://elearning.hs-regensburg.de/',
               Icons.view_list,
             ),
+            _buildListTile(
+              loc.useful_links_btn_opening_hours,
+              'https://www.oth-regensburg.de/die-oth/termine-und-oeffnungszeiten/',
+              Icons.calendar_today,
+            ),
             _buildListTileForModuleHandBooks(loc, context),
             _buildDivider(loc.useful_links_divider_study_organization, context),
             _buildListTile(
