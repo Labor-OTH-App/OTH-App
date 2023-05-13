@@ -86,30 +86,32 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
   }
 
   Widget _getSlider() {
-      return Padding(
-        // add a constant padding for the adjusted slider
-        padding: const EdgeInsets.only(left: 15, right: 15),
-        child: SliderTheme(
-          data: SliderThemeData(
-            trackShape: CustomTrackShape(),
-          ),
-          child: Slider(
-            min: widget.floors[0].toDouble(),
-            max: widget.floors[widget.floors.length - 1].toDouble(),
-            value: widget.currentFloor.toDouble(),
-            // assert 1 as division factor if there is only one available floor
-            divisions: widget.floors.length > 1 ? widget.floors.length - 1 : 1,
-            label: floorLabel(),
-            onChanged: _sliderActive
-                ? (value) {
-                    setState(() {
-                      // callback the parent class to update the selected floor
-                      widget.updateSelectedFloor(value.toInt());
-                    });
-                  }
-                : null,
-          ),
+    return Padding(
+      // add a constant padding for the adjusted slider
+      padding: const EdgeInsets.only(left: 15, right: 15),
+      child: SliderTheme(
+        data: SliderThemeData(
+          trackShape: CustomTrackShape(),
         ),
+        child: Slider(
+          min: widget.floors.isNotEmpty ? widget.floors[0].toDouble() : 0,
+          max: widget.floors.isNotEmpty
+              ? widget.floors[widget.floors.length - 1].toDouble()
+              : 0,
+          value: widget.currentFloor.toDouble(),
+          // assert 1 as division factor if there is only one available floor
+          divisions: widget.floors.length > 1 ? widget.floors.length - 1 : 1,
+          label: floorLabel(),
+          onChanged: _sliderActive
+              ? (value) {
+                  setState(() {
+                    // callback the parent class to update the selected floor
+                    widget.updateSelectedFloor(value.toInt());
+                  });
+                }
+              : null,
+        ),
+      ),
     );
   }
 
