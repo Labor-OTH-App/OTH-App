@@ -27,6 +27,7 @@ class ColorSelectionDialog extends StatelessWidget {
             await config.storeColorConfigData(
               colorString,
             );
+            // ignore: use_build_context_synchronously
             Navigator.of(context).pop();
           },
           availableColors: ThemeHelper.primaryColorsMap.values.toList(),
