@@ -36,6 +36,9 @@ class UrWalkingScreen extends StatelessWidget {
     return buffer.toString();
   }
 
+  WebViewController controller = WebViewController()
+    ..setJavaScriptMode(JavaScriptMode.unrestricted);
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);

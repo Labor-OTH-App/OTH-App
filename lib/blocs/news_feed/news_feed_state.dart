@@ -4,24 +4,15 @@ import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 
 abstract class NewsFeedState extends Equatable {
-  const NewsFeedState([List props = const []]) : super(props);
+  const NewsFeedState();
 
-  List<FeedItem> get myItems => [];
-
-  List<Faculty> get myFaculties => [];
-
-  List<Feed> get myAdditionalFeeds => [];
-}
-
-class NewsFeedUninitialized extends NewsFeedState {
   @override
-  String toString() => 'NewsFeedUninitialized';
+  List<Object> get props => [];
 }
 
-class NewsFeedLoading extends NewsFeedState {
-  @override
-  String toString() => 'NewsFeedLoading';
-}
+class NewsFeedUninitialized extends NewsFeedState {}
+
+class NewsFeedLoading extends NewsFeedState {}
 
 class NewsFeedLoaded extends NewsFeedState {
   const NewsFeedLoaded(
@@ -37,20 +28,12 @@ class NewsFeedLoaded extends NewsFeedState {
   final int newItemCount;
 
   @override
-  List<FeedItem> get myItems => feedItems;
-
-  @override
-  List<Faculty> get myFaculties => faculties;
-
-  @override
-  List<Feed> get myAdditionalFeeds => additionalFeeds;
-
-  @override
-  String toString() => 'NewsFeedLoaded { NewsFeed: $faculties, '
-      'feedItems } ';
+  List<Object> get props => [
+        faculties,
+        feedItems,
+        additionalFeeds,
+        newItemCount,
+      ];
 }
 
-class NewsFeedFailed extends NewsFeedState {
-  @override
-  String toString() => 'NewsFeedFailed';
-}
+class NewsFeedLoadingError extends NewsFeedState {}

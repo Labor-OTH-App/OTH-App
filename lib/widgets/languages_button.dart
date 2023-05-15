@@ -10,8 +10,11 @@ class LanguagesSwitcher extends StatelessWidget {
   static const languageList = AppLanguage.values;
 
   Color get backgroundColorSelected => Colors.black26;
+
   Color get backgroundColor => Colors.white70;
+
   Color get textColor => Colors.black;
+
   Color get textColorSelected => Colors.white;
 
   String _localizedTextForLanguage(BuildContext context, AppLanguage lang) {

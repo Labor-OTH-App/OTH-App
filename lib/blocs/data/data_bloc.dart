@@ -8,41 +8,42 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 
 class DataBloc extends Bloc<DataEvent, DataState> {
-  DataBloc() {
+  DataBloc() : super(DataUninitialized()) {
     _calendarRepository = CalendarRepository.instance;
     _eventCategoriesStore = CalendarCategoriesStore.instance;
+
+    on<DataEvent>(_mapDataEventToState);
   }
 
   CalendarRepository _calendarRepository;
   CalendarCategoriesStore _eventCategoriesStore;
 
-  @override
-  DataState get initialState => DataUninitialized();
-
-  @override
-  Stream<DataState> mapEventToState(DataEvent event) async* {
+  Future<void> _mapDataEventToState(
+    DataEvent event,
+    Emitter<DataState> emit,
+  ) async {
     if (event is InitData) {
-      yield DataLoading();
+      emit(DataLoading());
       try {
         final eventCategories = await _eventCategoriesStore.getAll();
         if (eventCategories.isNotEmpty) {
-          yield DataLoaded(eventCategories);
+          emit(DataLoaded(eventCategories));
         }
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading category data.', error, stacktrace);
       }
       try {
         final eventCategories = await _calendarRepository.getAllCategories();
-        yield DataLoading();
-        yield DataLoaded(eventCategories);
+        emit(DataLoading());
+        emit(DataLoaded(eventCategories));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading category data.', error, stacktrace);
       }
     } else if (event is UpdateData) {
       try {
         final eventCategories = await _eventCategoriesStore.getAll();
-        yield DataLoading();
-        yield DataLoaded(eventCategories);
+        emit(DataLoading());
+        emit(DataLoaded(eventCategories));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating category data.', error, stacktrace);
       }

@@ -7,37 +7,36 @@ import 'package:oth_app/repositories/nearestroomfinder_repository.dart';
 
 class NearestRoomFinderBloc
     extends Bloc<NearestRoomFinderEvent, NearestRoomFinderState> {
-  NearestRoomFinderBloc() {
+  NearestRoomFinderBloc() : super(NearestRoomFinderUninitialized()) {
     _nearestRoomFinderStore = NearestRoomFinderStore.instance;
     _nearestRoomFinderRepository = NearestRoomFinderRepository.instance;
+
+    on<NearestRoomFinderEvent>(_mapNearestRoomFinderEventToState);
   }
 
   NearestRoomFinderStore _nearestRoomFinderStore;
   NearestRoomFinderRepository _nearestRoomFinderRepository;
 
-  @override
-  NearestRoomFinderState get initialState => NearestRoomFinderUninitialized();
-
-  @override
-  Stream<NearestRoomFinderState> mapEventToState(
+  Future<void> _mapNearestRoomFinderEventToState(
     NearestRoomFinderEvent event,
-  ) async* {
+    Emitter<NearestRoomFinderState> emit,
+  ) async {
     if (event is InitNearestRoomFinder) {
-      yield NearestRoomFinderLoading();
+      emit(NearestRoomFinderLoading());
       try {
         final building = await _nearestRoomFinderStore.getAll();
         if (building != null) {
-          yield NearestRoomFinderLoaded(building);
+          emit(NearestRoomFinderLoaded(building));
         }
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading buildings. $error, $stacktrace');
-        yield NearestRoomFinderLoading();
-        yield NearestRoomFinderLoadingError();
+        emit(NearestRoomFinderLoading());
+        emit(NearestRoomFinderLoadingError());
       }
     }
 
     if (event is UpdateNearestRoomFinder) {
-      yield NearestRoomFinderLoading();
+      emit(NearestRoomFinderLoading());
       try {
         final building = await _nearestRoomFinderRepository.getNearestFreeRooms(
           latitude: event.latitude,
@@ -45,12 +44,12 @@ class NearestRoomFinderBloc
           floor: event.floor,
           numRooms: event.numberOfRooms,
         );
-        yield NearestRoomFinderLoading();
-        yield NearestRoomFinderLoaded(building);
+        emit(NearestRoomFinderLoading());
+        emit(NearestRoomFinderLoaded(building));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating rooms. $error, $stacktrace');
-        yield NearestRoomFinderLoading();
-        yield NearestRoomFinderLoadingError();
+        emit(NearestRoomFinderLoading());
+        emit(NearestRoomFinderLoadingError());
       }
     }
   }

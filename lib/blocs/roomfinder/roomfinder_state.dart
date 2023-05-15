@@ -14,17 +14,13 @@ class RoomFinderUninitialized extends RoomFinderState {}
 class RoomFinderLoading extends RoomFinderState {}
 
 class RoomFinderLoaded extends RoomFinderState {
-  const RoomFinderLoaded(this._buildings, this._roomfinderData);
+  const RoomFinderLoaded(this.buildings, this.roomfinderData);
 
-  final List<Building> _buildings;
-  final RoomfinderData _roomfinderData;
-
-  List<Building> get buildings => _buildings;
-
-  RoomfinderData get roomfinderData => _roomfinderData;
+  final List<Building> buildings;
+  final RoomfinderData roomfinderData;
 
   @override
-  List<Object> get props => [_buildings];
+  List<Object> get props => [buildings, roomfinderData];
 }
 
 class RoomFinderLoadingError extends RoomFinderState {}

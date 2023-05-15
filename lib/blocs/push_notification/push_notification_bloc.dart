@@ -8,36 +8,32 @@ import 'package:oth_app/services/push_notification_service.dart';
 
 class PushNotificationBloc
     extends Bloc<PushNotificationEvent, PushNotificationState> {
-  PushNotificationBloc() {
+  PushNotificationBloc() : super(PushNotificationUninitialized()) {
     _pushNotificationService = PushNotificationService();
     _topicsRepository = PushNotificationTopicsRepository.instance;
+
+    on<PushNotificationEvent>(_mapPushNotificationEventToState);
   }
 
   PushNotificationService _pushNotificationService;
   PushNotificationTopicsRepository _topicsRepository;
 
-  @override
-  PushNotificationState get initialState =>
-      const PushNotificationUninitialized();
-
-  @override
-  Stream<PushNotificationState> mapEventToState(
+  Future<void> _mapPushNotificationEventToState(
     PushNotificationEvent event,
-  ) async* {
+    Emitter<PushNotificationState> emit,
+  ) async {
     try {
-      yield PushNotificationLoading(topics: state.topics);
+      emit(PushNotificationLoading());
       if (event is InitPushNotification) {
         await _pushNotificationService.initialize(event.context);
         final topics = await _getSupportedTopics();
-        yield PushNotificationLoaded(List.unmodifiable(topics));
+        emit(PushNotificationLoaded(List.unmodifiable(topics)));
       } else if (event is UpdateTopic) {
         await _pushNotificationService.updateTopicSubscription(event.topic);
         await _topicsRepository.setTopic(event.topic);
 
-        //final topics = [event.topic]
-        //  ..addAll(state.topics.where((t) => t != event.topic));
-
-        final newTopics = List.from(state.topics);
+        final topics = await _topicsRepository.getTopics();
+        final newTopics = [...topics.where((t) => t != event.topic)];
         final idx = newTopics.indexOf(event.topic);
         if (idx == -1) {
           newTopics.add(event.topic);
@@ -45,7 +41,7 @@ class PushNotificationBloc
           newTopics[idx] = event.topic;
         }
 
-        yield PushNotificationLoaded(List.unmodifiable(newTopics));
+        emit(PushNotificationLoaded(newTopics));
       } else if (event is UpdateAllTopics) {
         final subscriptions = <Future<void>>[];
         for (final topic in event.topics) {
@@ -55,7 +51,7 @@ class PushNotificationBloc
         await _topicsRepository.setTopics(event.topics);
         await Future.wait(subscriptions);
 
-        yield PushNotificationLoaded(List.unmodifiable(event.topics));
+        emit(PushNotificationLoaded(List.unmodifiable(event.topics)));
       } else {
         throw Exception('Event not supported $event');
       }
@@ -65,7 +61,7 @@ class PushNotificationBloc
         error,
         stacktrace,
       );
-      yield PushNotificationLoadingError(error.toString());
+      emit(PushNotificationLoadingError());
     }
   }
 

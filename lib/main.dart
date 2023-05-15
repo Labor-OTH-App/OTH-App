@@ -131,7 +131,7 @@ void main() async {
       AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
-  final initializationSettingsIOS = IOSInitializationSettings(
+  final initializationSettingsDarwin = DarwinInitializationSettings(
     onDidReceiveLocalNotification: (id, title, body, payload) =>
         didReceiveLocalNotificationSubject.add(
       ReceivedNotification(
@@ -146,11 +146,13 @@ void main() async {
   // initialize the settings
   final initializationSettings = InitializationSettings(
     android: initializationSettingsAndroid,
-    iOS: initializationSettingsIOS,
+    iOS: initializationSettingsDarwin,
   );
   await getLocalNotificationsPlugin().initialize(
     initializationSettings,
-    onSelectNotification: selectNotificationSubject.add,
+    onDidReceiveNotificationResponse: (notificationResponse) {
+      selectNotificationSubject.add(notificationResponse.payload);
+    },
   );
 
   // initialize firebase app (necessary for push notifications)

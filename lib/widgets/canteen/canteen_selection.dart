@@ -106,7 +106,7 @@ class _CanteenSelectionState extends State<CanteenSelection> {
   void _selectCanteen(Canteen canteen) {
     setState(() => _selectedCanteen = canteen);
     BlocProvider.of<CanteenPlanBloc>(context)
-        .add(UpdateSelectedCanteen(canteen: _selectedCanteen));
+        .add(UpdateSelectedCanteen(_selectedCanteen));
     Navigator.of(context).pop();
   }
 

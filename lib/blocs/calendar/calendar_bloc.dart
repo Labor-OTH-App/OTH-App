@@ -7,65 +7,62 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/repositories/calendar_repository.dart';
 
 class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
-  CalendarBloc() {
+  CalendarBloc() : super(CalendarUninitialized()) {
     _calendarStore = CalendarStore.instance;
     _calendarRepository = CalendarRepository.instance;
+
+    on<CalendarEvent>(_mapCalendarEventToState);
   }
 
   CalendarStore _calendarStore;
   CalendarRepository _calendarRepository;
 
-  @override
-  CalendarState get initialState => CalendarUninitialized();
-
-  @override
-  Stream<CalendarState> mapEventToState(CalendarEvent event) async* {
+  Future<void> _mapCalendarEventToState(
+    CalendarEvent event,
+    Emitter<CalendarState> emit,
+  ) async {
     if (event is InitCalendar) {
-      yield CalendarLoading();
+      emit(CalendarLoading());
       try {
         final events = await _calendarStore.getAll();
         if (events.isNotEmpty) {
           final filters = await _getFilters();
-          yield CalendarLoaded(events, filters);
+          emit(CalendarLoaded(events, filters));
         }
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading calendar.', error, stacktrace);
-        yield CalendarLoadingError();
+        emit(CalendarLoadingError());
       }
 
       try {
         final events = await _calendarRepository.getEvents();
         final filters = await _getFilters();
-        yield CalendarLoading();
-        yield CalendarLoaded(events, filters);
+        emit(CalendarLoading());
+        emit(CalendarLoaded(events, filters));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating calendar filter.', error, stacktrace);
-        yield CalendarLoadingError();
+        emit(CalendarLoadingError());
       }
     }
     if (event is UpdateCalendar) {
       try {
         final events = await _calendarRepository.getEvents();
         final filters = await _getFilters();
-        yield CalendarLoading();
-        yield CalendarLoaded(events, filters);
+        emit(CalendarLoading());
+        emit(CalendarLoaded(events, filters));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating calendar.', error, stacktrace);
-        yield CalendarLoadingError();
+        emit(CalendarLoadingError());
       }
     }
   }
 
   Future<List<String>> _getFilters() async {
     final categories = await CalendarCategoriesStore.instance.getAll();
-    final filters = <String>[];
-    if (categories.isNotEmpty) {
-      for (final category in categories) {
-        if (category.isSelected) {
-          filters.add(category.name);
-        }
-      }
-    }
+    final selectedCategories =
+        categories.where((category) => category.isSelected).toList();
+    final filters =
+        selectedCategories.map((category) => category.name).toList();
     return filters;
   }
 }
