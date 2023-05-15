@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:http2/transport.dart';
 import 'package:oth_app/data/faculty_store.dart';
+import 'package:oth_app/helpers/theme_helper.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,7 +20,12 @@ class Config extends ChangeNotifier {
 
   String get selectedFaculty =>
       _selectedFaculty == '' ? null : _selectedFaculty;
+
+  String get selectedColor => _selectedColor == '' ? null : _selectedColor;
+
   String _selectedFaculty = '';
+  String _selectedColor = '';
+  ThemeData themeData = ThemeHelper.getDynamicFacultyTheme('');
 
   Future<bool> isAppConfigured() async {
     final prefs = await SharedPreferences.getInstance();
@@ -29,6 +35,8 @@ class Config extends ChangeNotifier {
           Map<String, dynamic>.from(json.decode(prefs.getString('configData')));
 
       _selectedFaculty = extractedConfigData['selectedFaculty'];
+      _selectedColor = extractedConfigData['selectedColor'];
+      themeData = ThemeHelper.getDynamicFacultyTheme(_selectedColor);
 
       return true;
     }
@@ -36,10 +44,12 @@ class Config extends ChangeNotifier {
     return false;
   }
 
-  Future<void> storeConfigData(String newFaculty) async {
+  Future<void> storeFacultyConfigData(String newFaculty) async {
     // Updating selected Faculty
     final prefs = await SharedPreferences.getInstance();
-    final configData = json.encode({'selectedFaculty': newFaculty});
+    final configData = json.encode(
+      {'selectedFaculty': newFaculty, 'selectedColor': selectedColor},
+    );
     unawaited(prefs.setString('configData', configData));
     _selectedFaculty = newFaculty;
 
@@ -63,8 +73,18 @@ class Config extends ChangeNotifier {
         )
       ]);
     }
+  }
 
-    // Notify listeners
+  Future<void> storeColorConfigData(String color) async {
+    _selectedColor = color;
+    themeData = ThemeHelper.getDynamicFacultyTheme(color);
+
+    // Updating selected Faculty
+    final prefs = await SharedPreferences.getInstance();
+    final configData = json.encode(
+      {'selectedFaculty': _selectedFaculty, 'selectedColor': color},
+    );
+    unawaited(prefs.setString('configData', configData));
     notifyListeners();
   }
 

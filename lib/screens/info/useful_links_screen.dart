@@ -46,7 +46,7 @@ class UsefulLinksScreen extends StatelessWidget {
   ) {
     var link = '';
     final selectedFaculty =
-        Provider.of<Config>(context, listen: false).getSelectedFaculty();
+        Provider.of<Config>(context, listen: false).selectedFaculty;
 
     linksToModuleHandBooks.forEach((key, value) {
       if (key == selectedFaculty) {

@@ -193,8 +193,8 @@ class _CandidateOverviewScreenState extends State<CandidateOverviewScreen> {
         for (final office in candidate.offices) {
           if (office == type) {
             if (office == 'Fakultaetsrat') {
-              final faculty = Provider.of<Config>(context, listen: false)
-                  .getSelectedFaculty();
+              final faculty =
+                  Provider.of<Config>(context, listen: false).selectedFaculty;
               if (faculty == candidate.faculty) {
                 if (!filteredCandidates.contains(candidate)) {
                   filteredCandidates.add(candidate);
