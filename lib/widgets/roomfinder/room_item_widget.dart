@@ -208,24 +208,25 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                               color: Colors.white,
                             ),
                           ),
-                          GestureDetector(
-                            onTap: () async {
-                              final url = buildUrWalkingUrl(
-                                _loc,
-                                dest: widget.room.urWalkingName,
-                                destLabel: widget.room.name,
-                              );
-                              await launchUrlString(
-                                url,
-                                mode: LaunchMode.externalApplication,
-                              );
-                            },
-                            child: const Icon(
-                              Icons.location_on,
-                              size: 25,
-                              color: Colors.white,
+                          if (widget.room.urWalkingName != null)
+                            GestureDetector(
+                              onTap: () async {
+                                final url = buildUrWalkingUrl(
+                                  _loc,
+                                  dest: widget.room.urWalkingName,
+                                  destLabel: widget.room.name,
+                                );
+                                await launchUrlString(
+                                  url,
+                                  mode: LaunchMode.externalApplication,
+                                );
+                              },
+                              child: const Icon(
+                                Icons.location_on,
+                                size: 25,
+                                color: Colors.white,
+                              ),
                             ),
-                          ),
                         ],
                       ),
                     ],
