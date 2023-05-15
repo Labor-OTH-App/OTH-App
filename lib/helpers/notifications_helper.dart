@@ -23,8 +23,8 @@ AndroidNotificationDetails androidPlatformChannelSpecifics =
   ticker: 'ticker',
   icon: 'notification_icon',
 );
-IOSNotificationDetails iOSPlatformChannelSpecifics =
-    const IOSNotificationDetails();
+DarwinNotificationDetails iOSPlatformChannelSpecifics =
+    const DarwinNotificationDetails();
 NotificationDetails platformChannelSpecifics = NotificationDetails(
   android: androidPlatformChannelSpecifics,
   iOS: iOSPlatformChannelSpecifics,
@@ -47,7 +47,7 @@ Future<void> scheduleTimetableOccurrenceNotification(
     notificationBody,
     toTZDateTime(ttOcc.startTime.subtract(const Duration(minutes: 15))),
     platformChannelSpecifics,
-    androidAllowWhileIdle: true,
+    androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     payload: jsonEncode(
       TimetableOccurrenceScreenArguments(subject, ttOcc).toMap(),
     ),

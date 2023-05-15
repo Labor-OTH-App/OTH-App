@@ -41,8 +41,7 @@ class _CanteenOverviewScreenState extends State<CanteenOverviewScreen> {
   void _updateDateFrom(int index) {
     final date = selectableDates[index];
     setState(() => selectedDate = date);
-    BlocProvider.of<CanteenPlanBloc>(context)
-        .add(UpdateSelectedDate(date: date));
+    BlocProvider.of<CanteenPlanBloc>(context).add(UpdateSelectedDate(date));
   }
 
   Widget _buildIngredientPopupMenu() => PopupMenuButton(

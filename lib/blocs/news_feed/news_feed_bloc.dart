@@ -18,10 +18,12 @@ import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
-  NewsFeedBloc() {
+  NewsFeedBloc() : super(NewsFeedUninitialized()) {
     _facultyRepository = FacultyRepository.instance;
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
+
+    on<NewsFeedEvent>(_mapNewsFeedEventToState);
   }
 
   static const int _fliterMonthsFuture = 3;
@@ -30,14 +32,13 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
 
-  @override
-  NewsFeedState get initialState => NewsFeedUninitialized();
-
-  @override
-  Stream<NewsFeedState> mapEventToState(NewsFeedEvent event) async* {
+  Future<void> _mapNewsFeedEventToState(
+    NewsFeedEvent event,
+    Emitter<NewsFeedState> emit,
+  ) async {
     final lastDate = await RssFeedScreen.getLastVisitedDate();
     if (event is InitNewsFeed || event is UpdateNewsFeed) {
-      yield NewsFeedLoading();
+      emit(NewsFeedLoading());
 
       try {
         final faculties = await _facultyRepository.getAll();
@@ -45,12 +46,14 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
             await _getAdditionalSelectedFeeds() ?? List<Feed>.empty();
         final feedItems = await _loadFeedItems(faculties, additionalFeeds);
         final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          faculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            faculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
         );
 
         // Load detailed faculties (e.g. professors, semesters, ...)
@@ -74,16 +77,17 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
 
         await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
 
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          detailedFaculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            detailedFaculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
         );
       } on Exception catch (error, stacktrace) {
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
+        emit(NewsFeedLoadingError());
 
         if (event is InitNewsFeed) {
           AppLogger.e('Error while loading news feed.', error, stacktrace);
@@ -93,21 +97,23 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
       }
     } else if (event is UpdateDateNewsFeed) {
       try {
-        final tmpFaculties = state.myFaculties;
-        final tmpItems = state.myItems;
-        final tmpAdditionalFeeds = state.myAdditionalFeeds;
-        final newItemCount = _calcNewItemCount(tmpItems, lastDate);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          tmpFaculties,
-          tmpAdditionalFeeds,
-          tmpItems,
-          newItemCount,
+        final faculties = await _facultyRepository.getAll();
+        final additionalFeeds = await _getAdditionalSelectedFeeds();
+        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            faculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
         );
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating news feed.', error, stacktrace);
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
+        emit(NewsFeedLoading());
+        emit(NewsFeedLoadingError());
       }
     }
   }

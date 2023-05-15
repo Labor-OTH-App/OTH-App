@@ -101,9 +101,7 @@ class _BusStartLocationSelectionState extends State<BusStartLocationSelection> {
   void _selectBusStartLocation(BusStartLocation busStartLocation) {
     setState(() => _selectedBusStartLocation = busStartLocation);
     BlocProvider.of<BusConnectionPlanBloc>(context).add(
-      UpdateSelectedBusStartLocation(
-        busStartLocation: _selectedBusStartLocation,
-      ),
+      UpdateSelectedBusStartLocation(_selectedBusStartLocation),
     );
     Navigator.of(context).pop();
   }
