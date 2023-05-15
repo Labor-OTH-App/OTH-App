@@ -6,34 +6,33 @@ import 'package:oth_app/models/roomfinder/room.dart';
 
 class RoomFinderBuildingBloc
     extends Bloc<RoomFinderBuildingEvent, RoomFinderBuildingState> {
-  RoomFinderBuildingBloc();
+  RoomFinderBuildingBloc() : super(RoomFinderBuildingUninitialized()) {
+    on<RoomFinderBuildingEvent>(_mapRoomFinderBuildingEventToState);
+  }
 
-  @override
-  RoomFinderBuildingState get initialState => RoomFinderBuildingUninitialized();
-
-  @override
-  Stream<RoomFinderBuildingState> mapEventToState(
+  Future<void> _mapRoomFinderBuildingEventToState(
     RoomFinderBuildingEvent event,
-  ) async* {
+      Emitter<RoomFinderBuildingState> emit,
+  ) async {
     if (event is UninitializedRoomFinderBuilding) {
-      yield RoomFinderBuildingUninitialized();
+      emit(RoomFinderBuildingUninitialized());
     }
 
     if (event is InitRoomFinderBuilding) {
-      yield RoomFinderBuildingLoading();
+      emit(RoomFinderBuildingLoading());
       try {
         // initially return all rooms of the building
-        yield RoomFinderBuildingLoaded(event.building.rooms);
+        emit(RoomFinderBuildingLoaded(event.building.rooms));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading buildings. $error, $stacktrace');
-        yield RoomFinderBuildingLoading();
-        yield RoomFinderBuildingLoadingError();
+        emit(RoomFinderBuildingLoading());
+            emit(RoomFinderBuildingLoadingError());
       }
     }
 
     // triggered e. g. when slider is updated
     if (event is UpdateRoomFinderBuilding) {
-      yield RoomFinderBuildingLoading();
+      emit(RoomFinderBuildingLoading());
       try {
         List<Room> selectedRooms;
         // check if floor selection is active
@@ -44,11 +43,11 @@ class RoomFinderBuildingBloc
         }
 
         // return updated selected rooms
-        yield RoomFinderBuildingLoaded(selectedRooms);
+        emit(RoomFinderBuildingLoaded(selectedRooms));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating rooms. $error, $stacktrace');
-        yield RoomFinderBuildingLoading();
-        yield RoomFinderBuildingLoadingError();
+        emit(RoomFinderBuildingLoading());
+        emit(RoomFinderBuildingLoadingError());
       }
     }
   }
