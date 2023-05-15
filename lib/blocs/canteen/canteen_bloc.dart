@@ -9,28 +9,29 @@ import 'package:oth_app/models/canteen/canteen.dart';
 import 'package:oth_app/repositories/canteen_repository.dart';
 
 class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
-  CanteenPlanBloc() {
+  CanteenPlanBloc() : super(CanteenPlanUninitialized()) {
     _canteenRepository = CanteenRepository.instance;
+
+    on<CanteenPlanEvent>(mapCanteenPlanEventToState);
   }
 
   CanteenRepository _canteenRepository;
   Canteen selectedCanteen;
   DateTime selectedDate;
 
-  @override
-  CanteenPlanState get initialState => CanteenPlanUninitialized();
-
-  @override
-  Stream<CanteenPlanState> mapEventToState(CanteenPlanEvent event) async* {
+  Future<void> mapCanteenPlanEventToState(
+    CanteenPlanEvent event,
+    Emitter<CanteenPlanState> emit,
+  ) async {
     try {
-      yield CanteenPlanLoading();
+      emit(CanteenPlanLoading());
       if (event is InitCanteenPlan) {
         selectedCanteen = await _canteenRepository.getStoredCanteen();
         selectedDate = getSelectedDate();
         final food =
             await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
 
-        yield CanteenPlanLoaded(food);
+        emit(CanteenPlanLoaded(food));
       } else if (event is UpdateSelectedCanteen) {
         selectedCanteen = event.canteen;
         unawaited(_canteenRepository.storeSelectedCanteen(selectedCanteen));
@@ -38,18 +39,18 @@ class CanteenPlanBloc extends Bloc<CanteenPlanEvent, CanteenPlanState> {
         final food =
             await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
 
-        yield CanteenPlanLoaded(food);
+        emit(CanteenPlanLoaded(food));
       } else if (event is UpdateSelectedDate) {
         selectedDate = event.date;
 
         final food =
             await _canteenRepository.fetchFood(selectedCanteen, selectedDate);
 
-        yield CanteenPlanLoaded(food);
+        emit(CanteenPlanLoaded(food));
       }
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading canteen plan.', error, stacktrace);
-      yield CanteenPlanLoadingError();
+      emit(CanteenPlanLoadingError());
     }
   }
 }

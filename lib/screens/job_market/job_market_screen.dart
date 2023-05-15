@@ -98,7 +98,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         return _getNoContent();
       }
       return _getLoadedContent(state.jobItems);
-    } else if (state is JobMarketFailed) {
+    } else if (state is JobMarketLoadingError) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
       return _getErrorContent();

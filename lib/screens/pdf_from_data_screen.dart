@@ -1,7 +1,6 @@
 import 'package:advance_pdf_viewer/advance_pdf_viewer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/pdf_data_screen_arguments.dart';
 import 'package:share_plus/share_plus.dart';

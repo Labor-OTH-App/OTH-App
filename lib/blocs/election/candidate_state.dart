@@ -23,4 +23,4 @@ class CandidateLoaded extends CandidateState {
   List<Object> get props => [candidates, favoriteCandidates, type];
 }
 
-class CandidateFailed extends CandidateState {}
+class CandidateLoadingError extends CandidateState {}

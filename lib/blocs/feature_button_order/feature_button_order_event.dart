@@ -13,4 +13,7 @@ class UpdateFeatureButtonOrder extends FeatureButtonOrderEvent {
   const UpdateFeatureButtonOrder(this.featureStrings);
 
   final List<String> featureStrings;
+
+  @override
+  List<Object> get props => [featureStrings];
 }

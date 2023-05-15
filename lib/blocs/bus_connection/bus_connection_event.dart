@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:oth_app/models/bus_connection/bus_start_location.dart';
 
 abstract class BusConnectionPlanEvent extends Equatable {
@@ -12,7 +11,10 @@ abstract class BusConnectionPlanEvent extends Equatable {
 class InitBusConnectionPlan extends BusConnectionPlanEvent {}
 
 class UpdateSelectedBusStartLocation extends BusConnectionPlanEvent {
-  const UpdateSelectedBusStartLocation({@required this.busStartLocation});
+  const UpdateSelectedBusStartLocation(this.busStartLocation);
 
   final BusStartLocation busStartLocation;
+
+  @override
+  List<Object> get props => [busStartLocation];
 }

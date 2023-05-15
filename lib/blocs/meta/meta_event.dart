@@ -14,4 +14,7 @@ class UpdateSelectedJobFilter extends MetaDataEvent {
   const UpdateSelectedJobFilter(this.jobFilter);
 
   final JobFilter jobFilter;
+
+  @override
+  List<Object> get props => [jobFilter];
 }

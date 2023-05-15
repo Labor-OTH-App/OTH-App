@@ -10,24 +10,23 @@ import 'package:oth_app/repositories/bus_connection_repository.dart';
 
 class BusConnectionPlanBloc
     extends Bloc<BusConnectionPlanEvent, BusConnectionPlanState> {
-  BusConnectionPlanBloc() {
+  BusConnectionPlanBloc() : super(BusConnectionPlanUninitialized()) {
     _busConnectionRepository = BusConnectionRepository.instance;
     _busLine = [];
+
+    on<BusConnectionPlanEvent>(_mapBusConnectionPlanEventToState);
   }
 
   BusConnectionRepository _busConnectionRepository;
   List<BusLine> _busLine;
   BusStartLocation _selectedBusStartLocation;
 
-  @override
-  BusConnectionPlanState get initialState => BusConnectionPlanUninitialized();
-
-  @override
-  Stream<BusConnectionPlanState> mapEventToState(
+  Future<void> _mapBusConnectionPlanEventToState(
     BusConnectionPlanEvent event,
-  ) async* {
+    Emitter<BusConnectionPlanState> emit,
+  ) async {
+    emit(BusConnectionPlanLoading());
     try {
-      yield BusConnectionPlanLoading();
       if (event is InitBusConnectionPlan) {
         _selectedBusStartLocation =
             await _busConnectionRepository.getStoredBusStartLocation();
@@ -42,10 +41,10 @@ class BusConnectionPlanBloc
         _busLine = await _busConnectionRepository
             .fetchBusLinePlan(_selectedBusStartLocation);
       }
-      yield BusConnectionPlanLoaded(_busLine);
+      emit(BusConnectionPlanLoaded(_busLine));
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading bus connection.', error, stacktrace);
-      yield BusConnectionPlanLoadingError();
+      emit(BusConnectionPlanLoadingError());
     }
   }
 }

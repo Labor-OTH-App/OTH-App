@@ -62,7 +62,7 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
               _eventCategories.add(EventCategory.fromJson(category.toMap()));
             }
             return FilterList(eventCategories: _eventCategories);
-          } else if (state is DataFailed) {
+          } else if (state is DataLoadingError) {
             return _getErrorContent();
           }
 

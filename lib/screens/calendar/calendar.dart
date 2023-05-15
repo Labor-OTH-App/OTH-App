@@ -52,7 +52,6 @@ class _CalendarState extends State<Calendar> {
   AppLocalizations _loc;
   bool _calendarVisible = false;
   DateTime _selectedDate;
-  CalendarController _calendarController;
   List<PendingNotificationRequest> activeNotifications;
   List<DateTime> notificationDate;
 
@@ -61,7 +60,6 @@ class _CalendarState extends State<Calendar> {
     notificationDate = <DateTime>[];
     unawaited(_getNotificationDates());
     super.initState();
-    _calendarController = CalendarController();
     final now = DateTime.now();
     _selectedDate = DateTime.utc(now.year, now.month, now.day, 12);
     unawaited(_startCalendarDemo());
@@ -70,7 +68,6 @@ class _CalendarState extends State<Calendar> {
 
   @override
   void dispose() {
-    _calendarController.dispose();
     super.dispose();
   }
 
@@ -142,7 +139,7 @@ class _CalendarState extends State<Calendar> {
                   12,
                 );
 
-          _calendarController.setSelectedDay(newDate);
+          _selectedDate = newDate;
           widget.selectedDateCallback(newDate);
         },
       );
@@ -201,7 +198,6 @@ class _CalendarState extends State<Calendar> {
     _selectedDate = DateTime(first.year, first.month, first.day, 12);
     widget.selectedDateCallback(_selectedDate);
     // update selected day of calendar to the first of the month
-    _calendarController.setSelectedDay(_selectedDate);
     // update calendar title to the right month
     setState(() {});
     // scroll to the top of the events list
@@ -210,12 +206,12 @@ class _CalendarState extends State<Calendar> {
 
   Widget _buildCalendarWeekdayText(
     BuildContext context,
-    String day,
+    DateTime day,
     Color color,
   ) =>
       Center(
         child: Text(
-          day,
+          day.toString(),
           style: TextStyle(color: color, fontWeight: FontWeight.w500),
         ),
       );
@@ -276,39 +272,41 @@ class _CalendarState extends State<Calendar> {
             child: TableCalendar(
               locale: 'de_DE',
               calendarStyle: CalendarStyle(
-                selectedColor: _calendarTodaySelectedDayColor,
+                selectedDecoration: BoxDecoration(
+                  color: _calendarTodaySelectedDayColor,
+                ),
                 outsideDaysVisible: false,
-                todayColor: _calendarDayColor,
+                todayDecoration: BoxDecoration(
+                  color: _calendarDayColor,
+                ),
               ),
+              firstDay: DateTime(2000),
+              lastDay: DateTime(2050, 12, 31),
+              focusedDay: _selectedDate,
+              selectedDayPredicate: (day) {
+                return isSameDay(_selectedDate, day);
+              },
+              onDaySelected: (selectedDate, focusedDay) =>
+                  _onDaySelected(selectedDate),
+              onPageChanged: (focusedDay) => _handleHorizontalSwipeInCalendar,
               availableGestures: AvailableGestures.horizontalSwipe,
               startingDayOfWeek: StartingDayOfWeek.monday,
               headerVisible: false,
-              onVisibleDaysChanged: _handleHorizontalSwipeInCalendar,
-              calendarController: _calendarController,
-              initialSelectedDay: _selectedDate,
-              onDaySelected: (date, list, list2) => _onDaySelected(date),
-              builders: CalendarBuilders(
-                dayBuilder: (context, date, _) =>
+              calendarBuilders: CalendarBuilders(
+                defaultBuilder: (context, date, _) =>
                     _buildCalendarDayCircle(date.day, _calendarDayColor, false),
-                selectedDayBuilder: (context, date, _) =>
-                    _buildCalendarDayCircle(
+                selectedBuilder: (context, date, _) => _buildCalendarDayCircle(
                   date.day,
                   _calendarTodaySelectedDayColor,
                   true,
                 ),
-                todayDayBuilder: (context, date, _) =>
+                todayBuilder: (context, date, _) =>
                     _buildCalendarDayCircle(date.day, _calendarDayColor, true),
-                dowWeekendBuilder: (context, day) => _buildCalendarWeekdayText(
-                  context,
-                  day,
-                  _calendarTodaySelectedDayColor,
-                ),
-                dowWeekdayBuilder: (context, day) => _buildCalendarWeekdayText(
+                dowBuilder: (context, day) => _buildCalendarWeekdayText(
                   context,
                   day,
                   Theme.of(context).primaryColor,
                 ),
-                markersBuilder: (context, date, events, holidays) => <Widget>[],
               ),
             ),
           ),

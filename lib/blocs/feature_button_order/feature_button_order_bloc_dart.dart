@@ -8,18 +8,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class FeatureButtonOrderBloc
     extends Bloc<FeatureButtonOrderEvent, FeatureButtonOrderState> {
-  FeatureButtonOrderBloc();
+  FeatureButtonOrderBloc() : super(FeatureButtonOrderUninitialized()) {
+    featureStrings = [];
 
-  @override
-  FeatureButtonOrderState get initialState => FeatureButtonOrderUninitialized();
+    on<FeatureButtonOrderEvent>(_mapFeatureButtonOrderEventToState);
+  }
 
-  @override
-  Stream<FeatureButtonOrderState> mapEventToState(
+  List<String> featureStrings;
+
+  Future<void> _mapFeatureButtonOrderEventToState(
     FeatureButtonOrderEvent event,
-  ) async* {
+    Emitter<FeatureButtonOrderState> emit,
+  ) async {
     try {
       List<String> featureStrings;
-      yield FeatureButtonOrderLoading();
+      emit(FeatureButtonOrderLoading());
       if (event is InitFeatureButtonOrder) {
         final pref = await SharedPreferences.getInstance();
         if (pref.getBool('removeCounter') == false) {
@@ -34,14 +37,14 @@ class FeatureButtonOrderBloc
           pref.setStringList('featureButtonOrder', event.featureStrings),
         );
       }
-      yield FeatureButtonOrderLoaded(featureStrings);
+      emit(FeatureButtonOrderLoaded(featureStrings));
     } on Exception catch (error, stacktrace) {
       AppLogger.e(
         'Error while processing FeatureButtonOrderEvent.',
         error,
         stacktrace,
       );
-      yield FeatureButtonOrderLoadingError();
+      emit(FeatureButtonOrderLoadingError());
     }
   }
 }
