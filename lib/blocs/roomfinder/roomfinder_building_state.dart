@@ -1,8 +1,11 @@
 import 'package:equatable/equatable.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 
-abstract class RoomFinderBuildingState extends Equatable{
+abstract class RoomFinderBuildingState extends Equatable {
   const RoomFinderBuildingState();
+
+  @override
+  List<Object> get props => [];
 }
 
 class RoomFinderBuildingUninitialized extends RoomFinderBuildingState {}
