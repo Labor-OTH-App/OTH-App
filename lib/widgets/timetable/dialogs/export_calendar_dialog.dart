@@ -100,10 +100,15 @@ class _ExportCalendarDialogState extends State<ExportCalendarDialog> {
       }
       final calendarsResult = await _deviceCalendarPlugin.retrieveCalendars();
       setState(() {
-        _calendars = List.from(calendarsResult?.data);
-        if (_calendars.isNotEmpty) {
-          _selectedCalendar = _calendars[0];
-        } else {
+        if (calendarsResult?.isSuccess == true) {
+          _calendars = List.from(calendarsResult?.data);
+          if (_calendars.isNotEmpty) {
+            _selectedCalendar = _calendars[0];
+          }
+        }
+
+        // Could not find calendars or encountered an error
+        if (_calendars == null || _calendars.isEmpty) {
           Navigator.of(context).pop();
           showSuccessOrFailureDialog(
             _loc.timetable_dialogs_export_calendar_error_no_calendar,
