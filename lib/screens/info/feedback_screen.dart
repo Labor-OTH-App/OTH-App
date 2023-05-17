@@ -89,7 +89,6 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               padding:
                   const EdgeInsets.only(left: 8, right: 8, top: 8, bottom: 8),
               child: Text(
-                //_selectedCat.toString(),
                 giveTextback(_selectedCat),
                 style: const TextStyle(fontSize: 12),
               ),
@@ -103,7 +102,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       return _loc.feedback_form_hint_type_bug;
     } else if (selectedCat == 'Feedback') {
       return _loc.feedback_form_hint_type_feedback;
-    } else if (selectedCat == 'Idee') {
+    } else if (selectedCat == 'Idea') {
       return _loc.feedback_form_hint_type_idea;
     }
 
@@ -427,11 +426,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
     queryData = MediaQuery.of(context);
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         title: Text(_loc.feedback_title.toUpperCase()),
       ),
       body: SizedBox(
-        //height: 370,
         height: 440,
         child: Padding(
           padding: const EdgeInsets.only(top: 10, left: 8, right: 8),
@@ -445,66 +444,69 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 left: 8,
                 right: 8,
               ),
-              child: Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: _categoryDropDownButton(),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: _textFieldWidget(
-                      _loc.feedback_input_contact_mail,
-                      _contactAddressController,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _categoryDropDownButton(),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: _largeTextFieldWidget(
-                      _loc.feedback_input_message,
-                      _messageController,
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _textFieldWidget(
+                        _loc.feedback_input_contact_mail,
+                        _contactAddressController,
+                      ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Row(
-                      children: <Widget>[
-                        _buildImageUploadButton(onTap: _uploadImage),
-                        _buildSelectedImageButton(
-                          img: selectedImages.isNotEmpty
-                              ? MemoryImage(selectedImages.elementAt(0))
-                              : emptyImg,
-                          iImg: 0,
-                        ),
-                        _buildSelectedImageButton(
-                          img: selectedImages.length >= 2
-                              ? MemoryImage(selectedImages.elementAt(1))
-                              : emptyImg,
-                          iImg: 1,
-                        ),
-                        // _buildSelectedImageButton(
-                        //     img: selectedImages.length == 3
-                        //         ? MemoryImage(selectedImages.elementAt(2))
-                        //         : emptyImg,
-                        //     iImg: 2),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 4),
-                          child: Text(
-                            '${selectedImages.length}/3',
-                            style: const TextStyle(
-                              color: Colors.black54,
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _largeTextFieldWidget(
+                        _loc.feedback_input_message,
+                        _messageController,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Row(
+                        children: <Widget>[
+                          _buildImageUploadButton(onTap: _uploadImage),
+                          _buildSelectedImageButton(
+                            img: selectedImages.isNotEmpty
+                                ? MemoryImage(selectedImages.elementAt(0))
+                                : emptyImg,
+                            iImg: 0,
+                          ),
+                          _buildSelectedImageButton(
+                            img: selectedImages.length >= 2
+                                ? MemoryImage(selectedImages.elementAt(1))
+                                : emptyImg,
+                            iImg: 1,
+                          ),
+                          _buildSelectedImageButton(
+                            img: selectedImages.length == 3
+                                ? MemoryImage(selectedImages.elementAt(2))
+                                : emptyImg,
+                            iImg: 2,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4),
+                            child: Text(
+                              '${selectedImages.length}/3',
+                              style: const TextStyle(
+                                color: Colors.black54,
+                              ),
                             ),
                           ),
-                        ),
-                        const Spacer(),
-                        _buildSendButton(
-                          text: _loc.feedback_btn_send,
-                          onTap: _sendFeedback,
-                        ),
-                      ],
-                    ),
-                  )
-                ],
+                          const Spacer(),
+                          _buildSendButton(
+                            text: _loc.feedback_btn_send,
+                            onTap: _sendFeedback,
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
           ),
