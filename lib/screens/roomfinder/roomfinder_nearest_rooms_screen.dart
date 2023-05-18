@@ -10,7 +10,6 @@ import 'package:oth_app/blocs/roomfinder/nearestroomfinder_event.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_state.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_state.dart';
-import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/services/location_service.dart';
@@ -41,6 +40,8 @@ class _RoomFinderNearestRoomsScreenState
   List<Equipment> _equipments;
   int currentFloor = 0; // start at floor zero
 
+  bool sliderActive = false;
+
   @override
   void initState() {
     unawaited(initLocation());
@@ -70,8 +71,7 @@ class _RoomFinderNearestRoomsScreenState
   }
 
   // callback function to update the selected floor from the slider
-  void _updateCurrentFloor(int floor){
-    AppLogger.e('Updated Slider to floor $floor');
+  void _updateCurrentFloor(int floor) {
     currentFloor = floor;
 
     BlocProvider.of<NearestRoomFinderBloc>(context).add(
@@ -79,6 +79,19 @@ class _RoomFinderNearestRoomsScreenState
         latitude: _latitude,
         longitude: _longitude,
         floor: currentFloor,
+        numberOfRooms: 5,
+      ),
+    );
+  }
+
+  void _updateSliderActive(bool active) {
+    sliderActive = active;
+
+    BlocProvider.of<NearestRoomFinderBloc>(context).add(
+      UpdateNearestRoomFinder(
+        latitude: _latitude,
+        longitude: _longitude,
+        floor: sliderActive ? currentFloor : null,
         numberOfRooms: 5,
       ),
     );
@@ -221,39 +234,42 @@ class _RoomFinderNearestRoomsScreenState
   Widget _getLoadedRoomsContent() {
     return Column(
       children: <Widget>[
-          SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: Padding(
-              padding: const EdgeInsets.only(
-                left: 10,
-                right: 10,
+        SizedBox(
+          width: MediaQuery.of(context).size.width,
+          child: Padding(
+            padding: const EdgeInsets.only(
+              left: 10,
+              right: 10,
+            ),
+            child: Card(
+              elevation: 5,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
-              child: Card(
-                elevation: 5,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Text(
-                        _loc.roomfinder_nearest_rooms_floor,
-                        style: const TextStyle(fontSize: 20),
-                      ),
+              child: Row(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10),
+                    child: Text(
+                      _loc.roomfinder_nearest_rooms_floor,
+                      style: const TextStyle(fontSize: 18),
                     ),
-                    FloorSelectionSlider(
-                      floors: _floors,
-                      sliderWidth: MediaQuery.of(context).size.width * 0.6,
-                      currentFloor: currentFloor,
-                      // pass the callback function to the child widget
-                      updateCurrentFloor: _updateCurrentFloor,
-                    )
-                  ],
-                ),
+                  ),
+                  FloorSelectionSlider(
+                    floors: _floors,
+                    // Consider text field and subtract paddings
+                    widgetWidth: MediaQuery.of(context).size.width * 0.65,
+                    currentFloor: currentFloor,
+                    sliderActive: sliderActive,
+                    // pass the callback function to the child widget
+                    updateSelectedFloor: _updateCurrentFloor,
+                    updateSliderActive: _updateSliderActive,
+                  )
+                ],
               ),
             ),
           ),
+        ),
         ListView.builder(
           primary: false,
           shrinkWrap: true,
@@ -295,6 +311,7 @@ class _RoomFinderNearestRoomsScreenState
     properties
       ..add(IntProperty('currentFloor', currentFloor))
       ..add(EnumProperty<PermissionType>('permission', permission))
-      ..add(DiagnosticsProperty<Position>('position', position));
+      ..add(DiagnosticsProperty<Position>('position', position))
+      ..add(DiagnosticsProperty<bool>('sliderActive', sliderActive));
   }
 }
