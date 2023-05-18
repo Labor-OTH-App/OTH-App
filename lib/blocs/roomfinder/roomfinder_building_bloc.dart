@@ -25,7 +25,6 @@ class RoomFinderBuildingBloc
         emit(RoomFinderBuildingLoaded(event.building.rooms));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading buildings. $error, $stacktrace');
-        emit(RoomFinderBuildingLoading());
         emit(RoomFinderBuildingLoadingError());
       }
     }
@@ -46,7 +45,6 @@ class RoomFinderBuildingBloc
         emit(RoomFinderBuildingLoaded(selectedRooms));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating rooms. $error, $stacktrace');
-        emit(RoomFinderBuildingLoading());
         emit(RoomFinderBuildingLoadingError());
       }
     }
