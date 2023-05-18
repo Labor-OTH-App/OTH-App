@@ -12,7 +12,7 @@ class RoomFinderBuildingBloc
 
   Future<void> _mapRoomFinderBuildingEventToState(
     RoomFinderBuildingEvent event,
-      Emitter<RoomFinderBuildingState> emit,
+    Emitter<RoomFinderBuildingState> emit,
   ) async {
     if (event is UninitializedRoomFinderBuilding) {
       emit(RoomFinderBuildingUninitialized());
@@ -26,7 +26,7 @@ class RoomFinderBuildingBloc
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading buildings. $error, $stacktrace');
         emit(RoomFinderBuildingLoading());
-            emit(RoomFinderBuildingLoadingError());
+        emit(RoomFinderBuildingLoadingError());
       }
     }
 

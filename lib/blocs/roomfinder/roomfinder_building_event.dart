@@ -18,10 +18,9 @@ class InitRoomFinderBuilding extends RoomFinderBuildingEvent {
   final Building building;
 
   @override
-  List<Object> get props =>
-  [
-    building,
-  ];
+  List<Object> get props => [
+        building,
+      ];
 }
 
 class UpdateRoomFinderBuilding extends RoomFinderBuildingEvent {
@@ -37,8 +36,8 @@ class UpdateRoomFinderBuilding extends RoomFinderBuildingEvent {
 
   @override
   List<Object> get props => [
-    building,
-    currentFloor,
-    floorSelectionActive,
-  ];
+        building,
+        currentFloor,
+        floorSelectionActive,
+      ];
 }
