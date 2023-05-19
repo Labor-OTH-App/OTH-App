@@ -871,6 +871,13 @@ class _RearrangeableFeaturePageviewState
             final featureStrings = state.featureStrings ??
                 _buildFeatureStringsFromFeatures(Feature.values);
             featureOrder = _buildFeatureListFromStrings(featureStrings);
+          } else {
+            // Content still loading ...
+            return const Center(
+              child: CircularProgressIndicator(
+                backgroundColor: Colors.black,
+              ),
+            );
           }
         }
         return _getContent();
