@@ -361,22 +361,32 @@ class _OccurrenceFormState extends State<OccurrenceForm> {
       if (startTime) {
         _startTime = result;
         _startTimeController.text = DateFormat('HH:mm').format(_startTime);
-        if (_endTime != null && _startTime.isBefore(_endTime) ||
-            _endTimeController.text == '') {
-          _endTimeController.text = DateFormat('HH:mm').format(_endTime);
-        } else {
+        if (_endTime == null ||
+            _endTimeController.text == '' ||
+            dateTimeCompare()) {
           _endTime = _startTime.add(const Duration(hours: 1, minutes: 30));
-          _endTimeController.text = DateFormat('HH:mm').format(_endTime);
         }
+        _endTimeController.text = DateFormat('HH:mm').format(_endTime);
       } else {
         _endTime = result;
         _endTimeController.text = DateFormat('HH:mm').format(_endTime);
-        if (_startTime != null && _endTime.isBefore(_startTime) ||
-            _startTimeController.text == '') {
+        if (_startTime == null ||
+            _startTimeController.text == '' ||
+            dateTimeCompare()) {
           _startTime = _endTime.subtract(const Duration(hours: 1, minutes: 30));
-          _startTimeController.text = DateFormat('HH:mm').format(_startTime);
         }
+        _startTimeController.text = DateFormat('HH:mm').format(_startTime);
       }
+    }
+  }
+
+  bool dateTimeCompare() {
+    if ((_startTime.hour < _endTime.hour) ||
+        ((_startTime.hour == _endTime.hour) &&
+            (_startTime.minute <= _endTime.minute))) {
+      return false;
+    } else {
+      return true;
     }
   }
 
