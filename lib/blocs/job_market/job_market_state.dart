@@ -8,10 +8,7 @@ abstract class JobMarketState extends Equatable {
   List<Object> get props => [];
 }
 
-class JobMarketUninitialized extends JobMarketState {
-  @override
-  String toString() => 'DataUninitialized';
-}
+class JobMarketUninitialized extends JobMarketState {}
 
 class JobMarketLoaded extends JobMarketState {
   const JobMarketLoaded(
@@ -25,16 +22,9 @@ class JobMarketLoaded extends JobMarketState {
   final int newItemCount;
 
   @override
-  String toString() => 'JobMarketLoaded { Data: $jobItems '
-      '$favoriteJobItems} ';
+  List<Object> get props => [jobItems, favoriteJobItems, newItemCount];
 }
 
-class JobMarketLoading extends JobMarketState {
-  @override
-  String toString() => 'JobMarketLoading';
-}
+class JobMarketLoading extends JobMarketState {}
 
-class JobMarketFailed extends JobMarketState {
-  @override
-  String toString() => 'JobMarketFailed';
-}
+class JobMarketLoadingError extends JobMarketState {}

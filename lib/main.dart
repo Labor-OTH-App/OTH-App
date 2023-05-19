@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
@@ -25,6 +26,7 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_building_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/config/debug_config.dart';
@@ -130,7 +132,7 @@ void main() async {
       AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
-  final initializationSettingsIOS = IOSInitializationSettings(
+  final initializationSettingsDarwin = DarwinInitializationSettings(
     onDidReceiveLocalNotification: (id, title, body, payload) =>
         didReceiveLocalNotificationSubject.add(
       ReceivedNotification(
@@ -145,12 +147,19 @@ void main() async {
   // initialize the settings
   final initializationSettings = InitializationSettings(
     android: initializationSettingsAndroid,
-    iOS: initializationSettingsIOS,
+    iOS: initializationSettingsDarwin,
   );
   await getLocalNotificationsPlugin().initialize(
     initializationSettings,
-    onSelectNotification: selectNotificationSubject.add,
+    onDidReceiveNotificationResponse: (notificationResponse) {
+      selectNotificationSubject.add(notificationResponse.payload);
+    },
   );
+
+  // unlock hertz limit for android devices
+  if (Platform.isAndroid) {
+    await FlutterDisplayMode.setHighRefreshRate();
+  }
 
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -180,6 +189,9 @@ class OthApp extends StatelessWidget {
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
         BlocProvider<NearestRoomFinderBloc>(
           create: (context) => NearestRoomFinderBloc(),
+        ),
+        BlocProvider<RoomFinderBuildingBloc>(
+          create: (context) => RoomFinderBuildingBloc(),
         ),
         BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),

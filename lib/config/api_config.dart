@@ -77,7 +77,7 @@ class APIConfig {
   /// URL for UR Walking
   ///
   static const String urWalkingUrl =
-      'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur';
+      'https://urwalking.uni-regensburg.de/navi/';
 }
 
 enum ApiMode {

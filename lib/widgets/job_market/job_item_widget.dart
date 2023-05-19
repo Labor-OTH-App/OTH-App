@@ -117,7 +117,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                             BlocProvider.of<JobMarketBloc>(
                                               context,
                                             ).add(
-                                              UpdateFavouriteStatus(
+                                              UpdateFavoriteStatus(
                                                 jobItem,
                                               ),
                                             );
@@ -129,7 +129,7 @@ class _JobItemWidgetState extends State<JobItemWidget> {
                                           BlocProvider.of<JobMarketBloc>(
                                             context,
                                           ).add(
-                                            UpdateFavouriteStatus(
+                                            UpdateFavoriteStatus(
                                               jobItem,
                                             ),
                                           );

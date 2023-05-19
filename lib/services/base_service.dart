@@ -18,8 +18,8 @@ class BaseService {
     ..options = BaseOptions(
       baseUrl: getApiUrl(),
       contentType: ContentType.json.toString(),
-      connectTimeout: 220000,
-      receiveTimeout: 220000,
+      connectTimeout: const Duration(seconds: 220),
+      receiveTimeout: const Duration(seconds: 220),
     )
     ..httpClientAdapter = Http2Adapter(
       // Currently uses default settings, 'The main responsibility of
@@ -76,13 +76,13 @@ class BaseService {
 
   dynamic _parseError(Exception error, stacktrace) {
     if (error is DioError) {
-      if (error.type == DioErrorType.response) {
+      if (error.type == DioErrorType.badResponse) {
         return error;
-      } else if (error.type == DioErrorType.connectTimeout ||
+      } else if (error.type == DioErrorType.connectionTimeout ||
           error.type == DioErrorType.sendTimeout ||
           error.type == DioErrorType.receiveTimeout) {
         return ResponseError.timeout;
-      } else if (error.type == DioErrorType.other) {
+      } else if (error.type == DioErrorType.unknown) {
         if (error.error is SocketException) {
           final SocketException socketException = error.error;
           if (socketException.osError.errorCode == 7) {
@@ -103,8 +103,8 @@ class BaseService {
       final dio = Dio(
         BaseOptions(
           baseUrl: path,
-          connectTimeout: 5000,
-          receiveTimeout: 100000,
+          connectTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 100),
         ),
       );
 

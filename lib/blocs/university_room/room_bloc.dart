@@ -6,25 +6,26 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/services/room_service.dart';
 
 class RoomBloc extends Bloc<RoomEvent, RoomState> {
-  RoomBloc() {
+  RoomBloc() : super(RoomUninitialized()) {
     _roomService = RoomService();
     _roomStore = RoomStore.instance;
+
+    on<RoomEvent>(_mapRoomEventToState);
   }
 
   RoomService _roomService;
   RoomStore _roomStore;
 
-  @override
-  RoomState get initialState => RoomUninitialized();
-
-  @override
-  Stream<RoomState> mapEventToState(RoomEvent event) async* {
+  Future<void> _mapRoomEventToState(
+    RoomEvent event,
+    Emitter<RoomState> emit,
+  ) async {
     if (event is InitRooms) {
-      yield RoomLoading();
+      emit(RoomLoading());
       try {
         final rooms = await _roomStore.getAll();
         if (rooms.isNotEmpty) {
-          yield RoomLoaded(rooms);
+          emit(RoomLoaded(rooms));
         }
       } on Exception catch (error, stacktrace) {
         AppLogger.e(
@@ -36,8 +37,8 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
       try {
         final rooms = await _roomService.getUniversityRooms();
         await _roomStore.update(rooms);
-        yield RoomLoading();
-        yield RoomLoaded(rooms);
+        emit(RoomLoading());
+        emit(RoomLoaded(rooms));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading university rooms.', error, stacktrace);
       }
@@ -45,8 +46,8 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
       try {
         final rooms = await _roomService.getUniversityRooms();
         await _roomStore.update(rooms);
-        yield RoomLoading();
-        yield RoomLoaded(rooms);
+        emit(RoomLoading());
+        emit(RoomLoaded(rooms));
       } on Exception catch (error, stacktrace) {
         AppLogger.e(
           'Error while updating university rooms.',

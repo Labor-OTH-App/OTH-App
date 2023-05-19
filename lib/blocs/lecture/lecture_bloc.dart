@@ -11,11 +11,13 @@ import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/services/lecture_service.dart';
 
 class LectureBloc extends Bloc<LectureEvent, LectureState> {
-  LectureBloc(Config appConfig) {
+  LectureBloc(Config appConfig) : super(LectureUninitialized()) {
     _lectureStore = LectureStore.instance;
     _lectureService = LectureService();
     _facultyStore = FacultyStore.instance;
     _config = appConfig;
+
+    on<LectureEvent>(_mapLectureEventToState);
   }
 
   LectureStore _lectureStore;
@@ -23,16 +25,12 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
   FacultyStore _facultyStore;
   Config _config;
 
-  @override
-  LectureState get initialState => LectureUninitialized();
-
-  @override
-  Stream<LectureState> mapEventToState(LectureEvent event) async* {
-    if (event is InitLecture || event is UpdateLecture) {
-      if (event is InitLecture) {
-        yield LectureLoading();
-      }
-
+  Future<void> _mapLectureEventToState(
+    LectureEvent event,
+    Emitter<LectureState> emit,
+  ) async {
+    if (event is InitLecture) {
+      emit(LectureLoading());
       try {
         final faculty = (await _facultyStore.getAll()).firstWhere(
           (f) => f.identifier == _config.selectedFaculty,
@@ -47,8 +45,8 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           await _lectureStore.update(lectures);
 
           if (lectures.isNotEmpty) {
-            yield LectureLoading();
-            yield LectureLoaded(lectures);
+            emit(LectureLoading());
+            emit(LectureLoaded(lectures));
           }
         }
       } on Exception catch (error, stacktrace) {

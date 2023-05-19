@@ -25,4 +25,13 @@ class UpdateRoomFinder extends RoomFinderEvent {
   final String buildingLetter;
   final List<Equipment> equipment;
   final List<String> roomTypes;
+
+  @override
+  List<Object> get props => [
+        date,
+        roomTime,
+        buildingLetter,
+        equipment,
+        roomTypes,
+      ];
 }

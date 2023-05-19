@@ -9,7 +9,7 @@ import 'package:oth_app/models/election/candidate.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
 class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
-  CandidateBloc() {
+  CandidateBloc() : super(CandidateUninitialized()) {
     _electionRepository = ElectionRepository.instance;
     _electionFavoriteStore = ElectionFavoriteStore.instance;
 
@@ -17,6 +17,8 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     _favoriteCandidates = [];
 
     _type = 'Senat';
+
+    on<CandidateEvent>(_mapCandidateEventToState);
   }
 
   ElectionRepository _electionRepository;
@@ -25,13 +27,12 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
   List<Candidate> _favoriteCandidates;
   String _type;
 
-  @override
-  CandidateState get initialState => CandidateUninitialized();
-
-  @override
-  Stream<CandidateState> mapEventToState(CandidateEvent event) async* {
+  Future<void> _mapCandidateEventToState(
+    CandidateEvent event,
+    Emitter<CandidateState> emit,
+  ) async {
     try {
-      yield CandidateLoading();
+      emit(CandidateLoading());
       if (event is InitCandidate) {
         _favoriteCandidates = await _loadFavoriteCandidates();
 
@@ -42,14 +43,14 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
       } else if (event is UpdateFavoriteStatus) {
         _updateFavoritesList(event.candidate);
       } else if (event is DeleteFavorites) {
-        _deleteFavouritesList();
+        _deleteFavoritesList();
       } else if (event is UpdateFilterType) {
         _type = event.type;
       }
-      yield CandidateLoaded(_candidates, _favoriteCandidates, _type);
+      emit(CandidateLoaded(_candidates, _favoriteCandidates, _type));
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading candidates.', error, stacktrace);
-      yield CandidateFailed();
+      emit(CandidateLoadingError());
     }
   }
 
@@ -77,7 +78,7 @@ class CandidateBloc extends Bloc<CandidateEvent, CandidateState> {
     unawaited(_electionFavoriteStore.update(_favoriteCandidates));
   }
 
-  void _deleteFavouritesList() {
+  void _deleteFavoritesList() {
     for (final favorite in _favoriteCandidates) {
       final candidateIndex =
           _candidates.indexWhere((candidate) => candidate.id == favorite.id);

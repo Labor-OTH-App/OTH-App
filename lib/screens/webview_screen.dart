@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:oth_app/models/webview_screen_arguments.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
-class WebviewScreen extends StatelessWidget {
+class WebviewScreen extends StatefulWidget {
   const WebviewScreen({Key key}) : super(key: key);
 
   static const routeName = '/feed_item_webview_screen';
 
+  @override
+  State<WebviewScreen> createState() => _WebviewScreenState();
+}
+
+class _WebviewScreenState extends State<WebviewScreen> {
   WebViewScreenArguments _getArguments(BuildContext context) =>
       ModalRoute.of(context).settings.arguments;
 
@@ -18,9 +23,8 @@ class WebviewScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(arguments.title),
       ),
-      body: WebView(
-        initialUrl: arguments.url,
-        javascriptMode: JavascriptMode.unrestricted,
+      body: InAppWebView(
+        initialUrlRequest: URLRequest(url: Uri.parse(arguments.url)),
       ),
     );
   }
