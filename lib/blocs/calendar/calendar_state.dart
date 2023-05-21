@@ -13,13 +13,14 @@ class CalendarUninitialized extends CalendarState {}
 class CalendarLoading extends CalendarState {}
 
 class CalendarLoaded extends CalendarState {
-  const CalendarLoaded(this.events, this.filters);
+  const CalendarLoaded(this._events, this._filters);
 
-  final List<Event> events;
-  final List<String> filters;
+  final List<Event> _events;
+  final List<String> _filters;
 
-  @override
-  List<Object> get props => [events, filters];
+  List<Event> get events => _events;
+
+  List<String> get filters => _filters;
 }
 
 class CalendarLoadingError extends CalendarState {}

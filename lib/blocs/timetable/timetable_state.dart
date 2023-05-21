@@ -13,12 +13,11 @@ class TimetableUninitialized extends TimetableState {}
 class TimetableLoading extends TimetableState {}
 
 class TimetableLoaded extends TimetableState {
-  const TimetableLoaded(this.subjects);
+  const TimetableLoaded(this._subjects);
 
-  final List<Subject> subjects;
+  final List<Subject> _subjects;
 
-  @override
-  List<Object> get props => [subjects];
+  List<Subject> get subjects => _subjects;
 }
 
 class TimetableLoadingError extends TimetableState {}

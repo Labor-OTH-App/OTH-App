@@ -13,14 +13,15 @@ class CandidateUninitialized extends CandidateState {}
 class CandidateLoading extends CandidateState {}
 
 class CandidateLoaded extends CandidateState {
-  const CandidateLoaded(this.candidates, this.favoriteCandidates, this.type);
+  const CandidateLoaded(this._candidates, this._favoriteCandidates, this._type);
 
-  final List<Candidate> candidates;
-  final List<Candidate> favoriteCandidates;
-  final String type;
+  final List<Candidate> _candidates;
+  final List<Candidate> _favoriteCandidates;
+  final String _type;
 
-  @override
-  List<Object> get props => [candidates, favoriteCandidates, type];
+  List<Candidate> get candidates => _candidates;
+  List<Candidate> get favoriteCandidates => _favoriteCandidates;
+  String get type => _type;
 }
 
 class CandidateLoadingError extends CandidateState {}

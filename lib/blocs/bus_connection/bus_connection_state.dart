@@ -11,9 +11,11 @@ abstract class BusConnectionPlanState extends Equatable {
 class BusConnectionPlanUninitialized extends BusConnectionPlanState {}
 
 class BusConnectionPlanLoaded extends BusConnectionPlanState {
-  const BusConnectionPlanLoaded(this.busLine);
+  const BusConnectionPlanLoaded(this._busLine);
 
-  final List<BusLine> busLine;
+  final List<BusLine> _busLine;
+
+  List<BusLine> get busLine => _busLine;
 }
 
 class BusConnectionPlanLoading extends BusConnectionPlanState {}

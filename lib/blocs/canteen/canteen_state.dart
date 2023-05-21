@@ -13,12 +13,11 @@ class CanteenPlanUninitialized extends CanteenPlanState {}
 class CanteenPlanLoading extends CanteenPlanState {}
 
 class CanteenPlanLoaded extends CanteenPlanState {
-  const CanteenPlanLoaded(this.food);
+  const CanteenPlanLoaded(this._food);
 
-  final List<Food> food;
+  final List<Food> _food;
 
-  @override
-  List<Object> get props => [food];
+  List<Food> get food => _food;
 }
 
 class CanteenPlanLoadingError extends CanteenPlanState {}

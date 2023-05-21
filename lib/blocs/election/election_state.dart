@@ -13,12 +13,11 @@ class ElectionUninitialized extends ElectionState {}
 class ElectionLoading extends ElectionState {}
 
 class ElectionLoaded extends ElectionState {
-  const ElectionLoaded(this.info);
+  const ElectionLoaded(this._info);
 
-  final ElectionInfo info;
+  final ElectionInfo _info;
 
-  @override
-  List<Object> get props => [info];
+  ElectionInfo get info => _info;
 }
 
 class ElectionLoadingError extends ElectionState {}
