@@ -11,10 +11,9 @@ abstract class BusConnectionPlanEvent extends Equatable {
 class InitBusConnectionPlan extends BusConnectionPlanEvent {}
 
 class UpdateSelectedBusStartLocation extends BusConnectionPlanEvent {
-  const UpdateSelectedBusStartLocation(this.busStartLocation);
+  const UpdateSelectedBusStartLocation(this._busStartLocation);
 
-  final BusStartLocation busStartLocation;
+  final BusStartLocation _busStartLocation;
 
-  @override
-  List<Object> get props => [busStartLocation];
+  BusStartLocation get busStartLocation => _busStartLocation;
 }

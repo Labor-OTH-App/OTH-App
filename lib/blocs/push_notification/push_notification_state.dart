@@ -11,12 +11,11 @@ class PushNotificationUninitialized extends PushNotificationState {}
 class PushNotificationLoading extends PushNotificationState {}
 
 class PushNotificationLoaded extends PushNotificationState {
-  PushNotificationLoaded(this.topics);
+  PushNotificationLoaded(this._topics);
 
-  final List<PushNotificationTopic> topics;
+  final List<PushNotificationTopic> _topics;
 
-  @override
-  List<Object> get props => [topics];
+  List<PushNotificationTopic> get topics => _topics;
 }
 
 class PushNotificationLoadingError extends PushNotificationState {}

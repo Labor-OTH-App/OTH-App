@@ -16,17 +16,20 @@ class MetaDataLoading extends MetaDataState {}
 
 class MetaDataLoaded extends MetaDataState {
   const MetaDataLoaded(
-    this.metaData,
-    this.jobFilterOptions,
-    this.selectedFilter,
+    this._metaData,
+    this._jobFilterOptions,
+    this._selectedFilter,
   );
 
-  final MetaData metaData;
-  final JobFilterOptions jobFilterOptions;
-  final JobFilter selectedFilter;
+  final MetaData _metaData;
+  final JobFilterOptions _jobFilterOptions;
+  final JobFilter _selectedFilter;
 
-  @override
-  List<Object> get props => [metaData, jobFilterOptions, selectedFilter];
+  MetaData get metaData => _metaData;
+
+  JobFilterOptions get jobFilterOptions => _jobFilterOptions;
+
+  JobFilter get selectedFilter => _selectedFilter;
 }
 
 class MetaDataLoadingError extends MetaDataState {}

@@ -11,19 +11,17 @@ abstract class CanteenPlanEvent extends Equatable {
 class InitCanteenPlan extends CanteenPlanEvent {}
 
 class UpdateSelectedDate extends CanteenPlanEvent {
-  const UpdateSelectedDate(this.date);
+  const UpdateSelectedDate(this._date);
 
-  final DateTime date;
+  final DateTime _date;
 
-  @override
-  List<Object> get props => [date];
+  DateTime get date => _date;
 }
 
 class UpdateSelectedCanteen extends CanteenPlanEvent {
-  const UpdateSelectedCanteen(this.canteen);
+  const UpdateSelectedCanteen(this._canteen);
 
-  final Canteen canteen;
+  final Canteen _canteen;
 
-  @override
-  List<Object> get props => [canteen];
+  Canteen get canteen => _canteen;
 }

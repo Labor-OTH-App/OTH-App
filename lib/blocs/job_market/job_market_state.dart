@@ -12,17 +12,20 @@ class JobMarketUninitialized extends JobMarketState {}
 
 class JobMarketLoaded extends JobMarketState {
   const JobMarketLoaded(
-    this.jobItems,
-    this.favoriteJobItems,
-    this.newItemCount,
+    this._jobItems,
+    this._favoriteJobItems,
+    this._newItemCount,
   );
 
-  final List<JobItem> jobItems;
-  final List<JobItem> favoriteJobItems;
-  final int newItemCount;
+  final List<JobItem> _jobItems;
+  final List<JobItem> _favoriteJobItems;
+  final int _newItemCount;
 
-  @override
-  List<Object> get props => [jobItems, favoriteJobItems, newItemCount];
+  List<JobItem> get favoriteJobItems => _favoriteJobItems;
+
+  int get newItemCount => _newItemCount;
+
+  List<JobItem> get jobItems => _jobItems;
 }
 
 class JobMarketLoading extends JobMarketState {}

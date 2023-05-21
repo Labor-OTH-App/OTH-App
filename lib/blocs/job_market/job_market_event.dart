@@ -15,48 +15,60 @@ class UpdateJobMarket extends JobMarketEvent {
   // Make it possible to pass the set filters to the event to fetch them later
   // in the BloC
   const UpdateJobMarket({
-    this.faculty = '',
-    this.type,
-    this.industries,
-    this.jobTitle = '',
-    this.country = '',
-    this.company = '',
-    this.location,
-    this.since,
-    this.max = 20,
-  });
+    String faculty = '',
+    List<int> type,
+    List<int> industries,
+    String jobTitle = '',
+    String country = '',
+    String company = '',
+    JobLocation location,
+    DateTime since,
+    int max = 20,
+  })  : _faculty = faculty,
+        _type = type,
+        _industries = industries,
+        _jobTitle = jobTitle,
+        _country = country,
+        _company = company,
+        _location = location,
+        _since = since,
+        _max = max;
 
-  final String faculty;
-  final List<int> type;
-  final List<int> industries;
-  final String jobTitle;
-  final String country;
-  final String company;
-  final JobLocation location;
-  final DateTime since;
-  final int max;
+  final String _faculty;
+  final List<int> _type;
+  final List<int> _industries;
+  final String _jobTitle;
+  final String _country;
+  final String _company;
+  final JobLocation _location;
+  final DateTime _since;
+  final int _max;
 
-  @override
-  List<Object> get props => [
-        faculty,
-        type,
-        industries,
-        jobTitle,
-        country,
-        company,
-        location,
-        since,
-        max,
-      ];
+  String get faculty => _faculty;
+
+  List<int> get type => _type;
+
+  List<int> get industries => _industries;
+
+  String get jobTitle => _jobTitle;
+
+  String get country => _country;
+
+  String get company => _company;
+
+  JobLocation get location => _location;
+
+  DateTime get since => _since;
+
+  int get max => _max;
 }
 
 class UpdateFavoriteStatus extends JobMarketEvent {
-  const UpdateFavoriteStatus(this.jobItem);
+  const UpdateFavoriteStatus(this._jobItem);
 
-  final JobItem jobItem;
+  final JobItem _jobItem;
 
-  @override
-  List<Object> get props => [jobItem];
+  JobItem get jobItem => _jobItem;
 }
 
 class DeleteFavorites extends JobMarketEvent {}
