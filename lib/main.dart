@@ -14,13 +14,13 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar_event/calendar_event_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
-import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/election/election_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
@@ -187,7 +187,8 @@ class OthApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => Config()),
         ChangeNotifierProvider(create: (_) => LanguagesStore()),
         // Bloc
-        BlocProvider<DataBloc>(create: (context) => DataBloc()),
+        BlocProvider<CalendarEventBloc>(
+            create: (context) => CalendarEventBloc()),
         BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
@@ -205,8 +206,8 @@ class OthApp extends StatelessWidget {
         BlocProvider<BusConnectionPlanBloc>(
           create: (context) => BusConnectionPlanBloc(),
         ),
-        BlocProvider<LectureBloc>(
-          create: (context) => LectureBloc(
+        BlocProvider<FacultyBloc>(
+          create: (context) => FacultyBloc(
             Provider.of<Config>(context, listen: false),
           ),
         ),

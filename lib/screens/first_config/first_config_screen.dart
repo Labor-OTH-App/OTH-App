@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_event.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_event.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/main.dart';
 import 'package:oth_app/providers/config.dart';
@@ -116,8 +116,8 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                           await config.storeFacultyConfigData(_newFaculty);
 
                           if (mounted) {
-                            BlocProvider.of<LectureBloc>(context)
-                                .add(UpdateLecture());
+                            BlocProvider.of<FacultyBloc>(context)
+                                .add(UpdateFaculty());
                             unawaited(loadSelectedFacultyDetails(context));
                             unawaited(
                               Navigator.of(context).pushNamedAndRemoveUntil(

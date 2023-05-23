@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_event.dart';
-import 'package:oth_app/blocs/lecture/lecture_state.dart';
+import 'package:oth_app/blocs/faculty/faculty_event.dart';
+import 'package:oth_app/blocs/faculty/faculty_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/lecture_store.dart';
 import 'package:oth_app/logger/logger.dart';
@@ -10,14 +10,14 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/services/lecture_service.dart';
 
-class LectureBloc extends Bloc<LectureEvent, LectureState> {
-  LectureBloc(Config appConfig) : super(LectureUninitialized()) {
+class FacultyBloc extends Bloc<FacultyEvent, FacultyState> {
+  FacultyBloc(Config appConfig) : super(FacultyUninitialized()) {
     _lectureStore = LectureStore.instance;
     _lectureService = LectureService();
     _facultyStore = FacultyStore.instance;
     _config = appConfig;
 
-    on<LectureEvent>(_mapLectureEventToState);
+    on<FacultyEvent>(_mapLectureEventToState);
   }
 
   LectureStore _lectureStore;
@@ -26,11 +26,11 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
   Config _config;
 
   Future<void> _mapLectureEventToState(
-    LectureEvent event,
-    Emitter<LectureState> emit,
+    FacultyEvent event,
+    Emitter<FacultyState> emit,
   ) async {
-    if (event is InitLecture) {
-      emit(LectureLoading());
+    if (event is InitFaculty) {
+      emit(FacultyLoading());
       try {
         final faculty = (await _facultyStore.getAll()).firstWhere(
           (f) => f.identifier == _config.selectedFaculty,
@@ -45,14 +45,14 @@ class LectureBloc extends Bloc<LectureEvent, LectureState> {
           await _lectureStore.update(lectures);
 
           if (lectures.isNotEmpty) {
-            emit(LectureLoading());
-            emit(LectureLoaded(lectures));
+            emit(FacultyLoading());
+            emit(FacultyLoaded(lectures));
           }
         }
       } on Exception catch (error, stacktrace) {
-        if (event is InitLecture) {
+        if (event is InitFaculty) {
           AppLogger.e('Error while loading lectures.', error, stacktrace);
-        } else if (event is UpdateLecture) {
+        } else if (event is UpdateFaculty) {
           AppLogger.e('Error while updating lectures.', error, stacktrace);
         }
       }

@@ -4,9 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
-import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/data/data_event.dart';
-import 'package:oth_app/blocs/data/data_state.dart';
+import 'package:oth_app/blocs/calendar_event/calendar_event_bloc.dart';
+import 'package:oth_app/blocs/calendar_event/calendar_event_event.dart';
+import 'package:oth_app/blocs/calendar_event/calendar_event_state.dart';
 import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/models/calendar/event_category.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
@@ -51,18 +51,18 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
     return AlertDialog(
       title: Text(_loc.event_category_title),
       content: BlocBuilder(
-        bloc: BlocProvider.of<DataBloc>(context),
+        bloc: BlocProvider.of<CalendarEventBloc>(context),
         builder: (context, state) {
-          if (state is DataUninitialized) {
+          if (state is CalendarEventUninitialized) {
             return _getLoadingContent();
-          } else if (state is DataLoading) {
+          } else if (state is CalendarEventLoading) {
             return _getLoadingContent();
-          } else if (state is DataLoaded) {
+          } else if (state is CalendarEventLoaded) {
             for (final category in state.eventCategories) {
               _eventCategories.add(EventCategory.fromJson(category.toMap()));
             }
             return FilterList(eventCategories: _eventCategories);
-          } else if (state is DataLoadingError) {
+          } else if (state is CalendarEventLoadingError) {
             return _getErrorContent();
           }
 
@@ -84,7 +84,8 @@ class _EventCategoryDialogState extends State<EventCategoryDialog> {
                   .update(_eventCategories, saveSelection: false);
 
               if (mounted) {
-                BlocProvider.of<DataBloc>(context).add(UpdateData());
+                BlocProvider.of<CalendarEventBloc>(context)
+                    .add(UpdateCalendarEvent());
                 BlocProvider.of<CalendarBloc>(context).add(UpdateCalendar());
               }
             }

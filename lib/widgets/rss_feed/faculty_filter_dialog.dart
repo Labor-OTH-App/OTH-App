@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_event.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
@@ -128,7 +128,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
 
               if (mounted) {
                 BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
-                BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
+                BlocProvider.of<FacultyBloc>(context).add(UpdateFaculty());
               }
             }
 

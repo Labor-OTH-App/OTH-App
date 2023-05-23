@@ -7,8 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
-import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_state.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/meta/professor.dart';
@@ -268,12 +268,12 @@ class _SubjectFormState extends State<SubjectForm> {
         width: MediaQuery.of(context).size.width - 132,
         height: textFieldHeight,
         decoration: _getBoxDecoration(),
-        child: BlocBuilder<LectureBloc, LectureState>(
-          bloc: BlocProvider.of<LectureBloc>(context),
+        child: BlocBuilder<FacultyBloc, FacultyState>(
+          bloc: BlocProvider.of<FacultyBloc>(context),
           builder: (context, state) {
-            if (state is LectureLoading) {
+            if (state is FacultyLoading) {
               return _buildDefaultTextFormField();
-            } else if (state is LectureLoaded) {
+            } else if (state is FacultyLoaded) {
               _lectures = state.lectures;
               return _buildTypeAheadFormField();
             }

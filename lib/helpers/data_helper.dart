@@ -6,20 +6,20 @@ import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
+import 'package:oth_app/blocs/calendar_event/calendar_event_bloc.dart';
+import 'package:oth_app/blocs/calendar_event/calendar_event_event.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_event.dart';
-import 'package:oth_app/blocs/data/data_bloc.dart';
-import 'package:oth_app/blocs/data/data_event.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_event.dart';
 import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/election/election_event.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_event.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
-import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_event.dart';
 import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/meta/meta_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
@@ -48,7 +48,7 @@ Future<void> initBlocs(BuildContext context) async =>
       _initNearestRoomFinder(context);
       _initJobMarket(context);
       _initCanteenPlan(context);
-      _initLectureBloc(context);
+      _initFacultyBloc(context);
       _initBusConnectionPlan(context);
       _initCandidateBloc(context);
       _initElection(context);
@@ -60,7 +60,7 @@ Future<void> initBlocs(BuildContext context) async =>
     });
 
 void _initData(BuildContext context) {
-  BlocProvider.of<DataBloc>(context).add(InitData());
+  BlocProvider.of<CalendarEventBloc>(context).add(InitCalendarEvent());
 }
 
 void _initMetaData(BuildContext context) {
@@ -95,8 +95,8 @@ void _initCanteenPlan(BuildContext context) {
   BlocProvider.of<CanteenPlanBloc>(context).add(InitCanteenPlan());
 }
 
-void _initLectureBloc(BuildContext context) {
-  BlocProvider.of<LectureBloc>(context).add(InitLecture());
+void _initFacultyBloc(BuildContext context) {
+  BlocProvider.of<FacultyBloc>(context).add(InitFaculty());
 }
 
 void _initBusConnectionPlan(BuildContext context) {
