@@ -11,19 +11,21 @@ abstract class CandidateEvent extends Equatable {
 class InitCandidate extends CandidateEvent {}
 
 class UpdateFavoriteStatus extends CandidateEvent {
-  const UpdateFavoriteStatus(this._candidate);
+  const UpdateFavoriteStatus(this.candidate);
 
-  final Candidate _candidate;
+  final Candidate candidate;
 
-  Candidate get candidate => _candidate;
+  @override
+  List<Object> get props => [candidate];
 }
 
 class UpdateFilterType extends CandidateEvent {
-  const UpdateFilterType(this._type);
+  const UpdateFilterType(this.type);
 
-  final String _type;
+  final String type;
 
-  String get type => _type;
+  @override
+  List<Object> get props => [type];
 }
 
 class DeleteFavorites extends CandidateEvent {}

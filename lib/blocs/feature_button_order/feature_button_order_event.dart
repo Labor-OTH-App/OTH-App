@@ -10,9 +10,10 @@ abstract class FeatureButtonOrderEvent extends Equatable {
 class InitFeatureButtonOrder extends FeatureButtonOrderEvent {}
 
 class UpdateFeatureButtonOrder extends FeatureButtonOrderEvent {
-  const UpdateFeatureButtonOrder(this._featureStrings);
+  const UpdateFeatureButtonOrder(this.featureStrings);
 
-  final List<String> _featureStrings;
+  final List<String> featureStrings;
 
-  List<String> get featureStrings => _featureStrings;
+  @override
+  List<Object> get props => [featureStrings];
 }

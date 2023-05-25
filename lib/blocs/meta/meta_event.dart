@@ -11,9 +11,10 @@ abstract class MetaDataEvent extends Equatable {
 class InitMetaData extends MetaDataEvent {}
 
 class UpdateSelectedJobFilter extends MetaDataEvent {
-  const UpdateSelectedJobFilter(this._jobFilter);
+  const UpdateSelectedJobFilter(this.jobFilter);
 
-  final JobFilter _jobFilter;
+  final JobFilter jobFilter;
 
-  JobFilter get jobFilter => _jobFilter;
+  @override
+  List<Object> get props => [jobFilter];
 }

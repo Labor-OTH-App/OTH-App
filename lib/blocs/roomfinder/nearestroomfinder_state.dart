@@ -13,11 +13,12 @@ class NearestRoomFinderUninitialized extends NearestRoomFinderState {}
 class NearestRoomFinderLoading extends NearestRoomFinderState {}
 
 class NearestRoomFinderLoaded extends NearestRoomFinderState {
-  const NearestRoomFinderLoaded(this._building);
+  const NearestRoomFinderLoaded(this.building);
 
-  final Building _building;
+  final Building building;
 
-  Building get building => _building;
+  @override
+  List<Object> get props => [building];
 }
 
 class NearestRoomFinderLoadingError extends NearestRoomFinderState {}

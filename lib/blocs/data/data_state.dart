@@ -11,11 +11,12 @@ abstract class DataState extends Equatable {
 class DataUninitialized extends DataState {}
 
 class DataLoaded extends DataState {
-  const DataLoaded(this._eventCategories);
+  const DataLoaded(this.eventCategories);
 
-  final List<EventCategory> _eventCategories;
+  final List<EventCategory> eventCategories;
 
-  List<EventCategory> get eventCategories => _eventCategories;
+  @override
+  List<Object> get props => [eventCategories];
 }
 
 class DataLoading extends DataState {}
