@@ -8,7 +8,8 @@ class TimetableOccurrenceScreenArguments {
   });
 
   factory TimetableOccurrenceScreenArguments.fromJson(
-          Map<String, dynamic> data) =>
+    Map<String, dynamic> data,
+  ) =>
       TimetableOccurrenceScreenArguments(
         subject: Subject.fromJson(data['subject']),
         timetableOccurrence:
