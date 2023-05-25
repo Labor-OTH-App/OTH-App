@@ -13,30 +13,25 @@ class InitRoomFinder extends RoomFinderEvent {}
 
 class UpdateRoomFinder extends RoomFinderEvent {
   const UpdateRoomFinder({
-    DateTime date,
-    RoomTime roomTime,
-    String buildingLetter,
-    List<Equipment> equipment,
-    List<String> roomTypes,
-  })  : _date = date,
-        _roomTime = roomTime,
-        _buildingLetter = buildingLetter,
-        _equipment = equipment,
-        _roomTypes = roomTypes;
+    this.buildingLetter,
+    this.roomTypes,
+    this.equipment,
+    this.date,
+    this.roomTime,
+  });
 
-  final DateTime _date;
-  final RoomTime _roomTime;
-  final String _buildingLetter;
-  final List<Equipment> _equipment;
-  final List<String> _roomTypes;
+  final DateTime date;
+  final RoomTime roomTime;
+  final String buildingLetter;
+  final List<Equipment> equipment;
+  final List<String> roomTypes;
 
-  DateTime get date => _date;
-
-  RoomTime get roomTime => _roomTime;
-
-  String get buildingLetter => _buildingLetter;
-
-  List<Equipment> get equipment => _equipment;
-
-  List<String> get roomTypes => _roomTypes;
+  @override
+  List<Object> get props => [
+        date,
+        roomTime,
+        buildingLetter,
+        equipment,
+        roomTypes,
+      ];
 }

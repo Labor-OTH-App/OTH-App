@@ -12,11 +12,12 @@ class FeatureButtonOrderUninitialized extends FeatureButtonOrderState {}
 class FeatureButtonOrderLoading extends FeatureButtonOrderState {}
 
 class FeatureButtonOrderLoaded extends FeatureButtonOrderState {
-  const FeatureButtonOrderLoaded(this._featureStrings);
+  const FeatureButtonOrderLoaded(this.featureStrings);
 
-  final List<String> _featureStrings;
+  final List<String> featureStrings;
 
-  List<String> get featureStrings => _featureStrings;
+  @override
+  List<Object> get props => [featureStrings];
 }
 
 class FeatureButtonOrderLoadingError extends FeatureButtonOrderState {}

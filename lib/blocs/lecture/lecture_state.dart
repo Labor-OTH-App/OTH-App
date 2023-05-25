@@ -13,11 +13,12 @@ class LectureUninitialized extends LectureState {}
 class LectureLoading extends LectureState {}
 
 class LectureLoaded extends LectureState {
-  const LectureLoaded(this._lectures);
+  const LectureLoaded(this.lectures);
 
-  final List<Lecture> _lectures;
+  final List<Lecture> lectures;
 
-  List<Lecture> get lectures => _lectures;
+  @override
+  List<Object> get props => [lectures];
 }
 
 class LectureLoadingError extends LectureState {}
