@@ -13,12 +13,11 @@ class RoomUninitialized extends RoomState {}
 class RoomLoading extends RoomState {}
 
 class RoomLoaded extends RoomState {
-  const RoomLoaded(this.rooms);
+  const RoomLoaded(this._rooms);
 
-  final List<UniversityRoom> rooms;
+  final List<UniversityRoom> _rooms;
 
-  @override
-  List<Object> get props => [rooms];
+  List<UniversityRoom> get rooms => _rooms;
 }
 
 class RoomLoadingError extends RoomState {}

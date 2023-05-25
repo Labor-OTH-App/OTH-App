@@ -16,24 +16,24 @@ class NewsFeedLoading extends NewsFeedState {}
 
 class NewsFeedLoaded extends NewsFeedState {
   const NewsFeedLoaded(
-    this.faculties,
-    this.additionalFeeds,
-    this.feedItems,
-    this.newItemCount,
+    this._faculties,
+    this._additionalFeeds,
+    this._feedItems,
+    this._newItemCount,
   );
 
-  final List<Faculty> faculties;
-  final List<FeedItem> feedItems;
-  final List<Feed> additionalFeeds;
-  final int newItemCount;
+  final List<Faculty> _faculties;
+  final List<FeedItem> _feedItems;
+  final List<Feed> _additionalFeeds;
+  final int _newItemCount;
 
-  @override
-  List<Object> get props => [
-        faculties,
-        feedItems,
-        additionalFeeds,
-        newItemCount,
-      ];
+  List<Faculty> get faculties => _faculties;
+
+  List<FeedItem> get feedItems => _feedItems;
+
+  List<Feed> get additionalFeeds => _additionalFeeds;
+
+  int get newItemCount => _newItemCount;
 }
 
 class NewsFeedLoadingError extends NewsFeedState {}
