@@ -3,16 +3,19 @@ import 'package:flutter/material.dart';
 class EventCategory {
   EventCategory({this.name, this.isSelected, this.color});
 
-  EventCategory.fromJson(Map<String, dynamic> data) {
-    name = data['name'];
-    isSelected = data['isSelected'] ?? true;
-    color =
-        data['color'] != null ? Color(int.parse('0xff${data['color']}')) : null;
-  }
+  factory EventCategory.fromJson(Map<String, dynamic> data) => EventCategory(
+        name: data['name'],
+        isSelected: data['isSelected'] ?? true,
+        color: data['color'] != null
+            ? Color(int.parse('0xff${data['color']}'))
+            : null,
+      );
 
-  String name;
+  final String name;
+  final Color color;
+
+  // changeable
   bool isSelected;
-  Color color;
 
   Map<String, dynamic> toMap() => {
         'name': name,

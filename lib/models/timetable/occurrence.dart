@@ -13,21 +13,21 @@ class Occurrence {
     this.reminder,
   });
 
-  Occurrence.fromJson(Map<String, dynamic> data) {
-    id = data['id'];
-    exercise = data['exercise'];
-    room = data['room'];
-    startTime = DateTime.parse(data['startTime']);
-    endTime = DateTime.parse(data['endTime']);
-    repetition = _enumDecode(repetitionEnumMap, data['repetition']);
-    timetableOccurrences = List<dynamic>.of(data['timetableOccurrences'])
-        .map<TimetableOccurrence>(
-          (event) => TimetableOccurrence.fromJson(event),
-        )
-        .toList();
-    isDeleted = data['isDeleted'];
-    reminder = data['reminder'];
-  }
+  factory Occurrence.fromJson(Map<String, dynamic> data) => Occurrence(
+        id: data['id'],
+        exercise: data['exercise'],
+        room: data['room'],
+        startTime: DateTime.parse(data['startTime']),
+        endTime: DateTime.parse(data['endTime']),
+        repetition: _enumDecode(repetitionEnumMap, data['repetition']),
+        timetableOccurrences: List<dynamic>.of(data['timetableOccurrences'])
+            .map<TimetableOccurrence>(
+              (event) => TimetableOccurrence.fromJson(event),
+            )
+            .toList(),
+        isDeleted: data['isDeleted'],
+        reminder: data['reminder'],
+      );
 
   static Repetition _enumDecode<Repetition>(
     Map<Repetition, int> enumValues,
@@ -49,7 +49,9 @@ class Occurrence {
     return value ?? unknownValue;
   }
 
-  String id;
+  final String id;
+
+  // changeable
   bool exercise;
   String room;
   DateTime startTime;

@@ -1,13 +1,16 @@
 class Lecture {
-  Lecture(this.name, this.shortName);
+  Lecture({
+    this.name,
+    this.shortName,
+  });
 
-  Lecture.fromJson(Map<String, dynamic> data) {
-    name = data['name'];
-    shortName = data['shortName'];
-  }
+  factory Lecture.fromJson(Map<String, dynamic> data) => Lecture(
+        name: data['name'],
+        shortName: data['shortName'],
+      );
 
-  String name;
-  String shortName;
+  final String name;
+  final String shortName;
 
   Map<String, dynamic> toMap() => {
         'name': name,

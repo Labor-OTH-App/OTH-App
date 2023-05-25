@@ -553,8 +553,8 @@ class _FreeRoomsFilter extends State<FreeRoomsFilter> {
       UpdateRoomFinder(
         date: _isDateSelected ? selectedDate : null,
         roomTime: RoomTime(
-          _isStartTimeSelected ? formatTimeOfDay(selectedStartTime) : '',
-          _isEndTimeSelected ? formatTimeOfDay(selectedEndTime) : '',
+          start: _isStartTimeSelected ? formatTimeOfDay(selectedStartTime) : '',
+          end: _isEndTimeSelected ? formatTimeOfDay(selectedEndTime) : '',
         ),
         buildingLetter: buildingLetter,
         equipment:

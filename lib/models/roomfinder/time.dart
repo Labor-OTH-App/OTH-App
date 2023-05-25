@@ -1,13 +1,16 @@
 class RoomTime {
-  RoomTime(this.start, this.end);
+  RoomTime({
+    this.start,
+    this.end,
+  });
 
-  RoomTime.fromJson(Map<String, dynamic> data) {
-    start = data['start'];
-    end = data['end'];
-  }
+  factory RoomTime.fromJson(Map<String, dynamic> data) => RoomTime(
+        start: data['start'],
+        end: data['end'],
+      );
 
-  String start;
-  String end;
+  final String start;
+  final String end;
 
   Map<String, dynamic> toMap() => {'start': start, 'end': end};
 }

@@ -1,26 +1,42 @@
 class JobItem {
-  JobItem(this.id, this.title, this.logo, this.url, this.company, this.country);
+  JobItem({
+    this.id,
+    this.title,
+    this.logo,
+    this.url,
+    this.company,
+    this.country,
+    this.isFavorite,
+    this.refreshDate,
+  });
 
-  JobItem.fromJson(Map<String, dynamic> data) {
-    id = data['id'];
-    title = decode(data['title']);
-    logo = data['logo'];
-    url = data['url'];
-    company = decode(data['company']);
-    country = data['country'];
-    isFavorite = data['isFavorite'] ?? false;
-    refreshDate = data['refreshDate'] == null
-        ? null
-        : DateTime.parse(data['refreshDate']);
+  factory JobItem.fromJson(Map<String, dynamic> data) {
+    String decode(String input) =>
+        input.replaceAll(RegExp(r'[^\x20-\x7E-ÄÖÜäöü]'), '');
+
+    return JobItem(
+      id: data['id'],
+      title: decode(data['title']),
+      logo: data['logo'],
+      url: data['url'],
+      company: decode(data['company']),
+      country: data['country'],
+      isFavorite: data['isFavorite'] ?? false,
+      refreshDate: data['refreshDate'] == null
+          ? null
+          : DateTime.parse(data['refreshDate']),
+    );
   }
 
-  int id;
-  String title;
-  String logo;
-  String url;
-  String company;
-  String country;
-  DateTime refreshDate;
+  final int id;
+  final String title;
+  final String logo;
+  final String url;
+  final String company;
+  final String country;
+  final DateTime refreshDate;
+
+  // changeable
   bool isFavorite = false;
 
   Map<String, dynamic> toMap() => {
@@ -33,7 +49,4 @@ class JobItem {
         'refreshDate': refreshDate?.toString(),
         'isFavorite': isFavorite ?? false,
       };
-
-  String decode(String input) =>
-      input.replaceAll(RegExp(r'[^\x20-\x7E-ÄÖÜäöü]'), '');
 }

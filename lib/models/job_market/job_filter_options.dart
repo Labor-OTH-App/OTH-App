@@ -28,10 +28,12 @@ class JobFilterOptions {
         companies: List<String>.from(json['companies']),
       );
 
-  List<JobIndustry> industries;
-  List<JobType> jobTypes;
-  List<String> countries;
-  List<String> companies;
+  final List<JobIndustry> industries;
+  final List<JobType> jobTypes;
+  final List<String> countries;
+  final List<String> companies;
+
+  // changeable
   List<Faculty> faculties;
 
   Map<String, dynamic> toJson() => {
