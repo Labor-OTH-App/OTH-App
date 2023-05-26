@@ -143,6 +143,8 @@
 
     "help_title": "Help",
 
+    "color_change" : "Color selection",
+
     "useful_links_title": "Useful links",
     "useful_links_divider_common": "Commonly needed",
     "useful_links_divider_study_organization": "Study organization",

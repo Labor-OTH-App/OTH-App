@@ -31,10 +31,10 @@ import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/firebase_options.dart';
-import 'package:oth_app/helpers/colors_helper.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
+import 'package:oth_app/helpers/theme_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/election/election_info.dart';
@@ -167,7 +167,11 @@ void main() async {
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
-  ]).then((_) => runApp(const OthApp()));
+  ]).then(
+    (_) => runApp(
+      const OthApp(),
+    ),
+  );
 }
 
 class OthApp extends StatelessWidget {
@@ -176,7 +180,6 @@ class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
-
     return MultiProvider(
       providers: <SingleChildWidget>[
         // Change Notifier
@@ -222,18 +225,8 @@ class OthApp extends StatelessWidget {
         child: Consumer<LanguagesStore>(
           builder: (context, languageStore, _) => MaterialApp(
             title: (loc?.main_title ?? '').toUpperCase(),
-            theme: ThemeData(
-              primaryColor: ColorsHelper.primaryColor,
-              colorScheme: ColorScheme.fromSwatch(
-                primarySwatch: ColorsHelper.primarySwatch,
-              ).copyWith(secondary: ColorsHelper.secondaryColor),
-              buttonTheme: ButtonThemeData(
-                buttonColor: Theme.of(context).colorScheme.secondary,
-                textTheme: ButtonTextTheme.primary,
-              ),
-              canvasColor: ColorsHelper.canvasColor,
-              focusColor: ColorsHelper.focusColor,
-              fontFamily: 'ABeeZee',
+            theme: ThemeHelper.getDynamicFacultyTheme(
+              Provider.of<Config>(context).selectedColor,
             ),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
