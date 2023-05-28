@@ -21,6 +21,8 @@ class APIConfig {
   ///
   static const String facultyPath = '/faculty';
   static const String lecturesPath = '/lectures';
+  static const String professorsPath = '/professors';
+  static const String subjectsPath = '/subjects';
 
   ///
   /// Paths for roomfinder endpoint
