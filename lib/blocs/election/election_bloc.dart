@@ -5,33 +5,34 @@ import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/repositories/election_repository.dart';
 
 class ElectionBloc extends Bloc<ElectionEvent, ElectionState> {
-  ElectionBloc() {
+  ElectionBloc() : super(ElectionUninitialized()) {
     _electionRepository = ElectionRepository.instance;
+
+    on<ElectionEvent>(_mapElectionEventToState);
   }
 
   ElectionRepository _electionRepository;
 
-  @override
-  ElectionState get initialState => ElectionUninitialized();
-
-  @override
-  Stream<ElectionState> mapEventToState(ElectionEvent event) async* {
+  Future<void> _mapElectionEventToState(
+    ElectionEvent event,
+    Emitter<ElectionState> emit,
+  ) async {
     if (event is InitElection) {
-      yield ElectionLoading();
+      emit(ElectionLoading());
       try {
         final info = await _electionRepository.fetchElectionInfo();
-        yield ElectionLoaded(info);
+        emit(ElectionLoaded(info));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while loading election info.', error, stacktrace);
-        yield ElectionLoadingError();
+        emit(ElectionLoadingError());
       }
     } else if (event is UpdateElection) {
       try {
         final info = await _electionRepository.fetchElectionInfo();
-        yield ElectionLoaded(info);
+        emit(ElectionLoaded(info));
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating election info.', error, stacktrace);
-        yield ElectionLoadingError();
+        emit(ElectionLoadingError());
       }
     }
   }

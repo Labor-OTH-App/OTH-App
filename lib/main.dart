@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
@@ -25,13 +26,15 @@ import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
+import 'package:oth_app/blocs/roomfinder/roomfinder_building_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
 import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/firebase_options.dart';
-import 'package:oth_app/helpers/colors_helper.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/helpers/election_informations/election_information_helper.dart';
+import 'package:oth_app/helpers/notifications_helper.dart';
+import 'package:oth_app/helpers/theme_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
 import 'package:oth_app/models/election/election_info.dart';
@@ -77,9 +80,6 @@ import 'package:oth_app/widgets/reorderable_feature_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:rxdart/rxdart.dart';
-
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
 
 // Streams are created so that app can respond to notification-related events
 // since the plugin is initialised in the `main` function
@@ -132,7 +132,7 @@ void main() async {
       AndroidInitializationSettings('app_icon');
 
   // iOS initialization settings of local notifications
-  final initializationSettingsIOS = IOSInitializationSettings(
+  final initializationSettingsDarwin = DarwinInitializationSettings(
     onDidReceiveLocalNotification: (id, title, body, payload) =>
         didReceiveLocalNotificationSubject.add(
       ReceivedNotification(
@@ -147,12 +147,19 @@ void main() async {
   // initialize the settings
   final initializationSettings = InitializationSettings(
     android: initializationSettingsAndroid,
-    iOS: initializationSettingsIOS,
+    iOS: initializationSettingsDarwin,
   );
-  await flutterLocalNotificationsPlugin.initialize(
+  await getLocalNotificationsPlugin().initialize(
     initializationSettings,
-    onSelectNotification: selectNotificationSubject.add,
+    onDidReceiveNotificationResponse: (notificationResponse) {
+      selectNotificationSubject.add(notificationResponse.payload);
+    },
   );
+
+  // unlock hertz limit for android devices
+  if (Platform.isAndroid) {
+    await FlutterDisplayMode.setHighRefreshRate();
+  }
 
   // initialize firebase app (necessary for push notifications)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -160,7 +167,11 @@ void main() async {
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
-  ]).then((_) => runApp(const OthApp()));
+  ]).then(
+    (_) => runApp(
+      const OthApp(),
+    ),
+  );
 }
 
 class OthApp extends StatelessWidget {
@@ -169,7 +180,6 @@ class OthApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
-
     return MultiProvider(
       providers: <SingleChildWidget>[
         // Change Notifier
@@ -183,6 +193,9 @@ class OthApp extends StatelessWidget {
         BlocProvider<NearestRoomFinderBloc>(
           create: (context) => NearestRoomFinderBloc(),
         ),
+        BlocProvider<RoomFinderBuildingBloc>(
+          create: (context) => RoomFinderBuildingBloc(),
+        ),
         BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
@@ -191,7 +204,11 @@ class OthApp extends StatelessWidget {
         BlocProvider<BusConnectionPlanBloc>(
           create: (context) => BusConnectionPlanBloc(),
         ),
-        BlocProvider<LectureBloc>(create: (context) => LectureBloc()),
+        BlocProvider<LectureBloc>(
+          create: (context) => LectureBloc(
+            Provider.of<Config>(context, listen: false),
+          ),
+        ),
         BlocProvider<RoomBloc>(create: (context) => RoomBloc()),
         BlocProvider<ElectionBloc>(create: (context) => ElectionBloc()),
         BlocProvider<FeatureButtonOrderBloc>(
@@ -208,18 +225,8 @@ class OthApp extends StatelessWidget {
         child: Consumer<LanguagesStore>(
           builder: (context, languageStore, _) => MaterialApp(
             title: (loc?.main_title ?? '').toUpperCase(),
-            theme: ThemeData(
-              primaryColor: ColorsHelper.primaryColor,
-              colorScheme: ColorScheme.fromSwatch(
-                primarySwatch: ColorsHelper.primarySwatch,
-              ).copyWith(secondary: ColorsHelper.secondaryColor),
-              buttonTheme: ButtonThemeData(
-                buttonColor: Theme.of(context).colorScheme.secondary,
-                textTheme: ButtonTextTheme.primary,
-              ),
-              canvasColor: ColorsHelper.canvasColor,
-              focusColor: ColorsHelper.focusColor,
-              fontFamily: 'ABeeZee',
+            theme: ThemeHelper.getDynamicFacultyTheme(
+              Provider.of<Config>(context).selectedColor,
             ),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -544,10 +551,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       future:
           // Future has to be used for the FutureBuilder
           // ignore: discarded_futures
-          Provider.of<Config>(context, listen: false).checkForStoredConfig(),
-      builder: (ctx, configResultSnapshot) {
-        if (configResultSnapshot.connectionState == ConnectionState.done) {
-          return !configResultSnapshot.hasData
+          Provider.of<Config>(context, listen: false).isAppConfigured(),
+      builder: (ctx, snapshot) {
+        if (snapshot.hasData) {
+          return !(snapshot.data as bool)
               ? const FirstConfigScreen()
               : Scaffold(
                   appBar: AppBar(

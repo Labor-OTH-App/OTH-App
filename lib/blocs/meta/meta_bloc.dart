@@ -13,7 +13,7 @@ import 'package:oth_app/repositories/job_market_repository.dart';
 import 'package:oth_app/services/meta_service.dart';
 
 class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
-  MetaDataBloc() {
+  MetaDataBloc() : super(MetaDataUninitialized()) {
     _metaDataService = MetaDataService();
     _jobMarketRepository = JobMarketRepository.instance;
     _jobMarketSelectedFilterStore = JobMarketSelectedFilterStore.instance;
@@ -24,6 +24,8 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
       country: '',
       industries: <JobIndustry>[],
     );
+
+    on<MetaDataEvent>(_mapMetaDataEventToState);
   }
 
   MetaDataService _metaDataService;
@@ -32,15 +34,14 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
 
   JobFilter _selectedJobFilter;
 
-  @override
-  MetaDataState get initialState => MetaDataUninitialized();
-
-  @override
-  Stream<MetaDataState> mapEventToState(MetaDataEvent event) async* {
+  Future<void> _mapMetaDataEventToState(
+    MetaDataEvent event,
+    Emitter<MetaDataState> emit,
+  ) async {
     try {
       MetaData metaData;
       JobFilterOptions jobFilterOptions;
-      yield MetaDataLoading();
+      emit(MetaDataLoading());
       if (event is InitMetaData) {
         metaData = await _metaDataService.getMetaData();
         jobFilterOptions = await _jobMarketRepository.getJobMarketInformation()
@@ -50,11 +51,11 @@ class MetaDataBloc extends Bloc<MetaDataEvent, MetaDataState> {
         _updateSelectedJobFilter(event.jobFilter);
         _selectedJobFilter = event.jobFilter;
       }
-      yield MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter);
+      emit(MetaDataLoaded(metaData, jobFilterOptions, _selectedJobFilter));
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while loading meta data.', error, stacktrace);
-      yield MetaDataLoading();
-      yield MetaDataLoadingError();
+      emit(MetaDataLoading());
+      emit(MetaDataLoadingError());
     }
   }
 

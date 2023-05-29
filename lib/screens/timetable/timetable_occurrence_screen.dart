@@ -104,7 +104,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       ),
     );
     //"Serie" = true
-    if (result == true) {
+    if (result && mounted) {
       await showDialog(
         context: context,
         builder: (ctx) => OthDeleteDialog(
@@ -242,6 +242,7 @@ class _TimetableOccurrenceScreenState extends State<TimetableOccurrenceScreen> {
       await scheduleTimetableOccurrenceNotification(
         _subject,
         _timetableOccurrence,
+        _loc,
       );
     }
 

@@ -6,7 +6,9 @@ import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/data/news_feed_store.dart';
+import 'package:oth_app/helpers/news_feed/json_feed_helper.dart';
 import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
+import 'package:oth_app/helpers/news_feed/webscraping_feed_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
@@ -16,10 +18,12 @@ import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
-  NewsFeedBloc() {
+  NewsFeedBloc() : super(NewsFeedUninitialized()) {
     _facultyRepository = FacultyRepository.instance;
     _facultyStore = FacultyStore.instance;
     _newsFeedStore = NewsFeedStore.instance;
+
+    on<NewsFeedEvent>(_mapNewsFeedEventToState);
   }
 
   static const int _fliterMonthsFuture = 3;
@@ -28,112 +32,88 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
   FacultyStore _facultyStore;
   NewsFeedStore _newsFeedStore;
 
-  @override
-  NewsFeedState get initialState => NewsFeedUninitialized();
-
-  @override
-  Stream<NewsFeedState> mapEventToState(NewsFeedEvent event) async* {
+  Future<void> _mapNewsFeedEventToState(
+    NewsFeedEvent event,
+    Emitter<NewsFeedState> emit,
+  ) async {
     final lastDate = await RssFeedScreen.getLastVisitedDate();
-    if (event is InitNewsFeed) {
-      yield NewsFeedLoading();
-      try {
-        final faculties = await _facultyStore.getAll();
-        final feedItems = await _newsFeedStore.getAll();
-        final additionalFeeds = await _getAdditionalSelectedFeeds();
-        final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        if (faculties.isNotEmpty || feedItems.isNotEmpty) {
-          yield NewsFeedLoaded(
-            faculties,
-            additionalFeeds,
-            feedItems,
-            newItemCount,
-          );
-        }
-      } on Exception catch (error, stacktrace) {
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
-        AppLogger.e('Error while loading news feed.', error, stacktrace);
-      }
+    if (event is InitNewsFeed || event is UpdateNewsFeed) {
+      emit(NewsFeedLoading());
+
       try {
         final faculties = await _facultyRepository.getAll();
-        final additionalFeeds = await _getAdditionalSelectedFeeds();
-        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
-        final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          faculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
-        );
-      } on Exception catch (error, stacktrace) {
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
-        AppLogger.e('Error while loading news feed.', error, stacktrace);
-      }
-    } else if (event is UpdateNewsFeed) {
-      try {
-        final faculties = await _facultyStore.getAll();
         final additionalFeeds =
             await _getAdditionalSelectedFeeds() ?? List<Feed>.empty();
         final feedItems = await _loadFeedItems(faculties, additionalFeeds);
         final newItemCount = _calcNewItemCount(feedItems, lastDate);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          faculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            faculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
         );
+
+        // Load detailed faculties (e.g. professors, semesters, ...)
+        // needed for other features
+        // this should be changed!
         final detailedFaculties = <Faculty>[];
         for (final faculty in faculties) {
+          final detailedFaculty =
+              await _facultyRepository.getFacultyById(faculty.identifier);
           if (faculty.selectedInFeed) {
-            final detailedFaculty =
-                await _facultyRepository.getFacultyById(faculty.identifier);
             detailedFaculty.selectedInFeed = true;
-            detailedFaculties.add(detailedFaculty);
-          } else {
-            faculty
-              ..professors = null
-              ..semesters = null;
-            detailedFaculties.add(faculty);
           }
+          detailedFaculties.add(detailedFaculty);
         }
+
         for (final feed in additionalFeeds) {
           if (feed.selected != null && feed.selected) {
             feed.selected = true;
           }
         }
+
         await _facultyStore.update(detailedFaculties, saveFeedSelection: false);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          detailedFaculties,
-          additionalFeeds,
-          feedItems,
-          newItemCount,
+
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            detailedFaculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
         );
       } on Exception catch (error, stacktrace) {
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
-        AppLogger.e('Error while updating news feed.', error, stacktrace);
+        emit(NewsFeedLoadingError());
+
+        if (event is InitNewsFeed) {
+          AppLogger.e('Error while loading news feed.', error, stacktrace);
+        } else if (event is UpdateNewsFeed) {
+          AppLogger.e('Error while updating news feed.', error, stacktrace);
+        }
       }
     } else if (event is UpdateDateNewsFeed) {
       try {
-        final tmpFaculties = state.myFaculties;
-        final tmpItems = state.myItems;
-        final tmpAdditionalFeeds = state.myAdditionalFeeds;
-        final newItemCount = _calcNewItemCount(tmpItems, lastDate);
-        yield NewsFeedLoading();
-        yield NewsFeedLoaded(
-          tmpFaculties,
-          tmpAdditionalFeeds,
-          tmpItems,
-          newItemCount,
+        final faculties = await _facultyRepository.getAll();
+        final additionalFeeds = await _getAdditionalSelectedFeeds();
+        final feedItems = await _loadFeedItems(faculties, additionalFeeds);
+        final newItemCount = _calcNewItemCount(feedItems, lastDate);
+        emit(NewsFeedLoading());
+        emit(
+          NewsFeedLoaded(
+            faculties,
+            additionalFeeds,
+            feedItems,
+            newItemCount,
+          ),
         );
       } on Exception catch (error, stacktrace) {
         AppLogger.e('Error while updating news feed.', error, stacktrace);
-        yield NewsFeedLoading();
-        yield NewsFeedFailed();
+        emit(NewsFeedLoading());
+        emit(NewsFeedLoadingError());
       }
     }
   }
@@ -143,31 +123,53 @@ class NewsFeedBloc extends Bloc<NewsFeedEvent, NewsFeedState> {
     List<Feed> additionalFeeds,
   ) async {
     var feedItems = <FeedItem>[];
+
+    // Process faculty feeds
     for (final faculty in faculties) {
       if (faculty.selectedInFeed) {
         for (final feed in faculty.feeds) {
-          feedItems.addAll(
-            await RssFeedHelpers().getFeed(feed.rssUrl, faculty.color),
-          );
+          if (faculty.identifier == 'IM') {
+            // Special handling for IM faculty (use webscraping instead of RSS)
+            feedItems.addAll(
+              await WebscrapingFeedHelper().getNewsList(
+                feed.rssUrl,
+                faculty.color,
+              ),
+            );
+          } else {
+            // Fetch RSS-Feeds
+            feedItems.addAll(
+              await RssFeedHelpers().getFeed(feed.rssUrl, faculty.color),
+            );
+          }
         }
       }
     }
-    for (final faculty in faculties) {
-      if (faculty.name != 'Alumni' && faculty.selectedInFeed) {
-        feedItems.addAll(
-          await RssFeedHelpers()
-              .getFeed(RssFeedHelpers.studiumUrl, Colors.black),
-        );
-        break;
-      }
-    }
 
+    // Process additional RSS-Feeds (general)
     if (additionalFeeds != null) {
       for (final feed in additionalFeeds) {
         if (feed.selected != null && feed.selected) {
-          feedItems.addAll(
-            await RssFeedHelpers().getFeed(feed.rssUrl, Colors.black),
-          );
+          if (feed.type == RssFeedHelpers.typeJSON) {
+            // Special handling for JSON feeds (general news)
+            feedItems.addAll(
+              await JsonFeedHelper().getNewsList(feed.rssUrl, Colors.black),
+            );
+          } else if (feed.type == RssFeedHelpers.typeWebBoard) {
+            feedItems.addAll(
+              await WebscrapingFeedHelper()
+                  .getNewsList(feed.rssUrl, Colors.black),
+            );
+          } else if (feed.type == RssFeedHelpers.typeWebCarousel) {
+            feedItems.addAll(
+              await WebscrapingFeedHelper()
+                  .getCarouselList(feed.rssUrl, Colors.black),
+            );
+          } else {
+            feedItems.addAll(
+              await RssFeedHelpers().getFeed(feed.rssUrl, Colors.black),
+            );
+          }
         }
       }
     }

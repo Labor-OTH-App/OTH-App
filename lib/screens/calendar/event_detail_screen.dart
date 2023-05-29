@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:add_2_calendar/add_2_calendar.dart' as add2;
+import 'package:csslib/visitor.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -430,7 +431,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                     '${_loc.calendar_event_detail_category}:',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle1
+                                        .titleMedium
                                         .merge(
                                           const TextStyle(
                                             color: Colors.grey,
@@ -445,7 +446,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                     widget.event.categories[index],
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle1
+                                        .titleMedium
                                         .merge(
                                           TextStyle(
                                             color:
@@ -687,7 +688,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
       scheduleBody,
       toTZDateTime(_date),
       platformChannelSpecifics,
-      androidAllowWhileIdle: true,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       payload: jsonEncode({'event': _event.toMap(), 'time': time}),
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
@@ -761,7 +762,7 @@ class _NotificationDialogState extends State<NotificationDialog> {
                         _earlier = text;
                         setState(() {
                           _isButtonDisabled =
-                              !RegExp(r'^[0-9]*$').hasMatch(_earlier) ||
+                              !RegExp(r'^\d*$').hasMatch(_earlier) ||
                                   _earlier.isEmpty;
                         });
                       },
@@ -853,13 +854,14 @@ class _NotificationDialogState extends State<NotificationDialog> {
 
 class CustomWidgetFactory extends WidgetFactory {
   @override
-  void parseStyle(BuildMetadata meta, String key, String value) {
-    if (key == 'font-family') {
+  void parseStyle(BuildMetadata meta, Declaration style) {
+    // ignore: unrelated_type_equality_checks
+    if (style == 'font-family') {
       // prevent built-in font support from running
       return;
     }
 
-    super.parseStyle(meta, key, value);
+    super.parseStyle(meta, style);
   }
 }
 
@@ -868,29 +870,26 @@ class CustomHtmlWidget extends HtmlWidget {
     String html, {
     Key key,
     bool buildAsync,
-    AsyncWidgetBuilder<Widget> buildAsyncBuilder,
     bool enableCaching,
     WidgetFactory Function() factoryBuilder,
     Uri baseUrl,
     CustomStylesBuilder customStylesBuilder,
     CustomWidgetBuilder customWidgetBuilder,
-    Color hyperlinkColor,
     void Function(String) onTapUrl,
     RebuildTriggers rebuildTriggers,
-    TextStyle textStyle,
   }) : super(
           html,
           baseUrl: baseUrl,
           buildAsync: buildAsync,
-          buildAsyncBuilder: buildAsyncBuilder,
           customStylesBuilder: customStylesBuilder,
           customWidgetBuilder: customWidgetBuilder,
           enableCaching: enableCaching,
           factoryBuilder: factoryBuilder ?? () => CustomWidgetFactory(),
-          hyperlinkColor: hyperlinkColor = const Color(0xff0000FF),
+          textStyle: const TextStyle(
+            color: Color(0xff0000FF),
+          ),
           onTapUrl: onTapUrl,
           rebuildTriggers: rebuildTriggers,
-          textStyle: textStyle,
           key: key,
         );
 }

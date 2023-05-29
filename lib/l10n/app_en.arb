@@ -143,6 +143,8 @@
 
     "help_title": "Help",
 
+    "color_change" : "Color selection",
+
     "useful_links_title": "Useful links",
     "useful_links_divider_common": "Commonly needed",
     "useful_links_divider_study_organization": "Study organization",
@@ -178,6 +180,7 @@
     "useful_links_btn_unidays": "UNiDAYS",
     "useful_links_btn_studentbeans": "StudentBeans",
     "useful_links_btn_iamstudent": "iamstudent",
+    "useful_links_btn_opening_hours": "Dates and opening hours",
 
     "acknowledgements_title": "Acknowledgements",
     "acknowledgements_text_1": "In the name of all students of the OTH Regensburg, the student council would like to thank all helpers, the university management and especially the developers themselves for their active support in the realization of the OTH app.",
@@ -297,6 +300,7 @@
     "rss_feed_title": "News",
     "rss_feed_tooltip_filter": "Filter list",
     "rss_feed_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
+    "rss_feed_no_items": "There are currently no news available.\nTry again later.",
     "rss_feed_tooltip_refresh": "Refresh",
 
     "reorderable_feature_notification_count": "Notification count for",
@@ -413,6 +417,7 @@
 
     "timetable_occurrence_form_unfold": "Unfold",
     "timetable_occurrence_form_validate_day": "You must specify the day of the event.",
+    "timetable_occurrence_form_validate_day_not_sundays": "Subjects can not be planned on sundays. Please choose another date.",
     "timetable_occurrence_form_validate_start_time": "You must specify a regular start time.",
     "timetable_occurrence_form_validate_end_time": "You must specify a regular end time.",
     "timetable_occurrence_form_validate_room": "You must specify the room of the event.",
@@ -469,6 +474,7 @@
     "timetable_add_subject_dialog_not_saved_content": "The changes were not saved. Do you still want to continue?",
     "timetable_add_subject_dialog_not_saved_cancel": "Cancel",
     "timetable_add_subject_dialog_not_saved_leave": "Leave",
+    "timetable_add_subject_dialog_reminder_notes": "starts in 15 min",
 
     "timetable_occurrence_edit_tooltip": "Edit subject",
     "timetable_occurrence_delete_tooltip": "Delete series item",

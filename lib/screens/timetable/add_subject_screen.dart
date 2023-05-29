@@ -132,7 +132,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
   }
 
-  void _onChanged(String _) {
+  void _onChanged() {
     _changed = true;
   }
 
@@ -165,6 +165,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       if (_subject.color == null) {
         unawaited(_showMissingInformationDialog());
+        return;
+      }
+
+      if (_subject.occurrences[0].startTime.weekday == DateTime.sunday) {
+        unawaited(_showNoSundaysDialog());
         return;
       }
 
@@ -204,6 +209,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         _loc.timetable_add_subject_dialog_missing_informations_content,
       );
 
+  Future<void> _showNoSundaysDialog() async => _showMissingDialog(
+        _loc.timetable_add_subject_dialog_missing_informations_title,
+        _loc.timetable_occurrence_form_validate_day_not_sundays,
+      );
+
   Future<void> _showMissingDialog(String title, String content) async =>
       showDialog(
         context: context,
@@ -230,6 +240,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       for (final occ in _subject.occurrences) {
         final origOcc = originalSubject.occurrences
             .firstWhere((origOcc) => origOcc.id == occ.id, orElse: () => null);
+
         if (origOcc != null && origOcc.reminder) {
           if (occ.reminder || _changed || occ.isDeleted) {
             for (final ttOcc in occ.timetableOccurrences) {
@@ -261,17 +272,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         break;
 
       case Repetition.weekly:
-        // Repetition starts at the beginning of the semester
-        final weeksFromSemStartInDays = (-1) *
-            ((newOcc.startTime.difference(currentPeriod.start).inDays ~/ 7) *
-                7);
-        newOcc.startTime =
-            changeDaysSecure(newOcc.startTime, weeksFromSemStartInDays);
-        newOcc.endTime =
-            changeDaysSecure(newOcc.endTime, weeksFromSemStartInDays);
-
         repeatingDays = 7;
-        break;
         break;
 
       case Repetition.twoWeekly:
@@ -339,7 +340,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
       newOcc.timetableOccurrences.add(newTtOcc);
       if (newOcc.reminder) {
-        await scheduleTimetableOccurrenceNotification(_subject, newTtOcc);
+        await scheduleTimetableOccurrenceNotification(_subject, newTtOcc, _loc);
       }
 
       i++;
@@ -364,7 +365,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       );
 
   List<Widget> _getListView() {
-    final basic = <Widget>[
+    final dialogs = <Widget>[
       SubjectForm(
         subject: _subject,
         onChanged: _onChanged,
@@ -379,7 +380,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         last = true;
       }
 
-      basic.add(
+      dialogs.add(
         OccurrenceForm(
           occurrence: _subject.occurrences[i],
           onSaved: _saveOccurrences,
@@ -395,7 +396,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
       if (i + 1 == (_newOccurrences - _hiddenOccurrences)) {
         last = true;
       }
-      basic.add(
+      dialogs.add(
         OccurrenceForm(
           timeSlotStartDate: _timeSlotStartDate,
           onSaved: _saveOccurrences,
@@ -408,10 +409,10 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     }
 
     if (_newOccurrences == _hiddenOccurrences && _existingOccurrences == 0) {
-      basic.add(_getAddButton());
+      dialogs.add(_getAddButton());
     }
 
-    return basic;
+    return dialogs;
   }
 
   Widget _getAddButton() => Padding(
