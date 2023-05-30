@@ -1,6 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:oth_app/models/job_market/job_filter.dart';
-import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/meta/meta_data.dart';
 
 abstract class MetaDataState extends Equatable {
@@ -15,18 +13,12 @@ class MetaDataUninitialized extends MetaDataState {}
 class MetaDataLoading extends MetaDataState {}
 
 class MetaDataLoaded extends MetaDataState {
-  const MetaDataLoaded(
-    this.metaData,
-    this.jobFilterOptions,
-    this.selectedFilter,
-  );
+  const MetaDataLoaded(this.metaData);
 
   final MetaData metaData;
-  final JobFilterOptions jobFilterOptions;
-  final JobFilter selectedFilter;
 
   @override
-  List<Object> get props => [metaData, jobFilterOptions, selectedFilter];
+  List<Object> get props => [metaData];
 }
 
 class MetaDataLoadingError extends MetaDataState {}

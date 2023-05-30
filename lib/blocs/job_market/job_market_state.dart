@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import 'package:oth_app/models/job_market/job_filter.dart';
+import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/job_market/job_item.dart';
 
 abstract class JobMarketState extends Equatable {
@@ -15,14 +17,24 @@ class JobMarketLoaded extends JobMarketState {
     this.jobItems,
     this.favoriteJobItems,
     this.newItemCount,
-  );
+    this.selectedFilter, [
+    this.jobFilterOptions,
+  ]);
 
   final List<JobItem> jobItems;
   final List<JobItem> favoriteJobItems;
   final int newItemCount;
+  final JobFilter selectedFilter;
+  final JobFilterOptions jobFilterOptions;
 
   @override
-  List<Object> get props => [jobItems, favoriteJobItems, newItemCount];
+  List<Object> get props => [
+        jobItems,
+        favoriteJobItems,
+        newItemCount,
+        selectedFilter,
+        jobFilterOptions
+      ];
 }
 
 class JobMarketLoading extends JobMarketState {}
