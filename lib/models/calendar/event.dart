@@ -26,10 +26,10 @@ class Event {
       eventId: json['eventId'],
       eventType: json['eventType'],
       // default category : 'Sonstiges'
-      categories: (List.from(json['categories']) == null ||
-              List.from(json['categories']).isEmpty)
+      categories: (json['categories'] == null ||
+              json['categories'].isEmpty)
           ? ['Sonstiges']
-          : List.from(json['categories']),
+          : json['categories'],
       name: checkNullOrEmpty(json['name'])
           ? 'kein Name festgelegt'
           : json['name'],
