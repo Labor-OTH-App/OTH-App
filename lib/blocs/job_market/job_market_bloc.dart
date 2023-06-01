@@ -62,47 +62,18 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
         _favoriteJobItems = await _loadFavoriteJobItems();
 
         // Load the data from the backend
-        final backendJobItems = await _jobMarketRepository.getJobs(
-          faculty: _selectedJobFilter.faculty == null
-              ? ''
-              : _selectedJobFilter.faculty.identifier,
-          text: _selectedJobFilter.jobTitle ?? '',
-          country: _selectedJobFilter.country ?? '',
-          type: _selectedJobFilter.jobTypes == null
-              ? null
-              : jobTypeListToIdList(_selectedJobFilter.jobTypes),
-          industry: _selectedJobFilter.industries == null
-              ? null
-              : jobIndustryListToIdList(_selectedJobFilter.industries),
-        );
+        final backendJobItems =
+            await _getJobsFromSelectedFilter(_selectedJobFilter);
 
         // Set the favorite state for all jobs being loaded from the backend
         // and also being part of the favourites list
         _loadedJobItems = _markFavoriteJobs(backendJobItems, _favoriteJobItems);
       } else if (event is UpdateJobMarket) {
-        _selectedJobFilter = JobFilter(
-          jobTitle: event.jobTitle,
-          jobTypes: event.types,
-          industries: event.industries,
-          faculty: event.faculty,
-          country: event.country,
-        );
+        _selectedJobFilter = event.jobFilter;
         _updateSelectedJobFilter();
         // Load the data from the backend using the search parameters set
         // in the event
-        final jobItems = await _jobMarketRepository.getJobs(
-          faculty: event.faculty == null ? '' : event.faculty.identifier,
-          type: event.types == null ? null : jobTypeListToIdList(event.types),
-          industry: event.industries == null
-              ? null
-              : jobIndustryListToIdList(event.industries),
-          text: event.jobTitle ?? '',
-          country: event.country ?? '',
-          company: event.company ?? '',
-          location: event.location,
-          since: event.since,
-          max: event.max,
-        );
+        final jobItems = await _getJobsFromSelectedFilter(_selectedJobFilter);
 
         _loadedJobItems = _markFavoriteJobs(jobItems, _favoriteJobItems);
       } else if (event is UpdateFavoriteStatus) {
@@ -124,6 +95,21 @@ class JobMarketBloc extends Bloc<JobMarketEvent, JobMarketState> {
       emit(JobMarketLoadingError());
     }
   }
+
+  Future<List<JobItem>> _getJobsFromSelectedFilter(JobFilter selectedFilter) =>
+      _jobMarketRepository.getJobs(
+        faculty: _selectedJobFilter.faculty == null
+            ? ''
+            : _selectedJobFilter.faculty.identifier,
+        text: _selectedJobFilter.jobTitle ?? '',
+        country: _selectedJobFilter.country ?? '',
+        type: _selectedJobFilter.jobTypes == null
+            ? null
+            : jobTypeListToIdList(_selectedJobFilter.jobTypes),
+        industry: _selectedJobFilter.industries == null
+            ? null
+            : jobIndustryListToIdList(_selectedJobFilter.industries),
+      );
 
   Future<JobFilter> _loadSelectedFilter() async {
     final filter = await _jobMarketSelectedFilterStore.getAll();

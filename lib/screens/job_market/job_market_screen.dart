@@ -64,13 +64,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Future<void> _refresh() async {
     BlocProvider.of<JobMarketBloc>(context).add(
-      UpdateJobMarket(
-        jobTitle: _selectedFilter.jobTitle,
-        types: _selectedFilter.jobTypes,
-        faculty: _selectedFilter.faculty,
-        industries: _selectedFilter.industries,
-        country: _selectedFilter.country,
-      ),
+      UpdateJobMarket(jobFilter: _selectedFilter),
     );
 
     return _refreshCompleter.future;
@@ -84,9 +78,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     } else if (state is JobMarketLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
-      if (state.jobItems.isEmpty) {
-        return _getNoContent();
-      }
       return _getLoadedContent(
         state.jobFilterOptions,
         state.selectedFilter,
@@ -157,14 +148,6 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         ),
       );
 
-  Widget _getNoContent() => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          _loc.job_market_filter_no_results,
-          textAlign: TextAlign.center,
-        ),
-      );
-
   Widget _getLoadedContent(
     JobFilterOptions filterOptions,
     JobFilter selectedFilter,
@@ -180,15 +163,23 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
             child: RefreshIndicator(
               color: Theme.of(context).primaryColor,
               onRefresh: _refresh,
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: jobItems.length,
-                itemBuilder: (context, index) => JobItemWidget(
-                  jobItem: jobItems[index],
-                  isFavorite: jobItems[index].isFavorite,
-                  showDeleteDialog: false,
-                ),
-              ),
+              child: (jobItems.isNotEmpty)
+                  ? ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: jobItems.length,
+                      itemBuilder: (context, index) => JobItemWidget(
+                        jobItem: jobItems[index],
+                        isFavorite: jobItems[index].isFavorite,
+                        showDeleteDialog: false,
+                      ),
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(
+                        _loc.job_market_filter_no_results,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
             ),
           ),
         ],

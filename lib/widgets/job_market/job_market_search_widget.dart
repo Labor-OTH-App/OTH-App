@@ -70,15 +70,6 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     savedFilter = widget.selectedFilter;
     jobFilterOptions.countries.sort();
     setSelectedFilterToSavedFilter(savedFilter, jobFilterOptions);
-    /* BlocProvider.of<JobMarketBloc>(context).add(
-      UpdateJobMarket(
-        jobTitle: selectedFilter.jobTitle,
-        types: selectedFilter.jobTypes,
-        faculty: selectedFilter.faculty,
-        industries: selectedFilter.industries,
-        country: selectedFilter.country,
-      ),
-    ); */
   }
 
   @override
@@ -858,13 +849,7 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     selectedFilter.jobTitle = _jobTitleController.text;
 
     BlocProvider.of<JobMarketBloc>(context).add(
-      UpdateJobMarket(
-        jobTitle: selectedFilter.jobTitle,
-        types: selectedFilter.jobTypes,
-        faculty: selectedFilter.faculty,
-        industries: selectedFilter.industries,
-        country: selectedFilter.country,
-      ),
+      UpdateJobMarket(jobFilter: selectedFilter),
     );
 
     // Close the keyboard and the filter mask
