@@ -11,14 +11,12 @@ Future<void> launchURL(String url) async {
 }
 
 String formatTimeOfDay(TimeOfDay time) {
-  var timeString = '';
-  time.hour < 10 ? timeString += '0${time.hour}' : timeString += '${time.hour}';
-  timeString += ':';
-  time.minute < 10
-      ? timeString += '0${time.minute}'
-      : timeString += '${time.minute}';
+  final timeStringBuffer = StringBuffer()
+    ..write(time.hour.toString().padLeft(2, '0'))
+    ..write(':')
+    ..write(time.minute.toString().padLeft(2, '0'));
 
-  return timeString;
+  return timeStringBuffer.toString();
 }
 
 String getFloorDescription(int floor) {
