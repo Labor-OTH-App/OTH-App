@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:oth_app/blocs/data/data_state.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
@@ -60,7 +59,7 @@ class _JobMarketFavoritesScreenState extends State<JobMarketFavoritesScreen> {
             return _getLoadingContent();
           } else if (state is JobMarketLoaded) {
             return _getLoadedContent(state.favoriteJobItems);
-          } else if (state is DataLoadingError) {
+          } else if (state is JobMarketLoadingError) {
             return _getErrorContent();
           }
 
