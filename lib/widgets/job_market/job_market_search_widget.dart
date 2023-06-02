@@ -6,8 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_event.dart';
 import 'package:oth_app/helpers/job_market/job_market_helper.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
@@ -67,26 +65,11 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
 
   @override
   void initState() {
+    super.initState();
     jobFilterOptions = widget.filterOptions;
     savedFilter = widget.selectedFilter;
     jobFilterOptions.countries.sort();
     setSelectedFilterToSavedFilter(savedFilter, jobFilterOptions);
-    BlocProvider.of<JobMarketBloc>(context).add(
-      UpdateJobMarket(
-        jobTitle: selectedFilter.jobTitle ?? '',
-        type: selectedFilter.jobTypes == null
-            ? null
-            : jobTypeListToIdList(selectedFilter.jobTypes),
-        faculty: selectedFilter.faculty == null
-            ? ''
-            : selectedFilter.faculty.identifier,
-        industries: selectedFilter.industries == null
-            ? null
-            : jobIndustryListToIdList(selectedFilter.industries),
-        country: selectedFilter.country ?? '',
-      ),
-    );
-    super.initState();
   }
 
   @override
@@ -685,14 +668,8 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
         jobTypes: <JobType>[],
         country: '',
       );
-      _filterCountryController.text = '';
-      selectedFilter.country = _filterCountryController.text;
-      _jobTitleController.text = '';
-      selectedFilter.jobTitle = _jobTitleController.text;
+      setSelectedFilterToSavedFilter(savedFilter, jobFilterOptions);
     });
-    BlocProvider.of<MetaDataBloc>(context)
-        .add(UpdateSelectedJobFilter(selectedFilter));
-    BlocProvider.of<JobMarketBloc>(context).add(const UpdateJobMarket());
   }
 
   void setSelectedFilterToSavedFilter(
@@ -872,27 +849,12 @@ class _JobMarketSearchWidgetState extends State<JobMarketSearchWidget> {
     selectedFilter.jobTitle = _jobTitleController.text;
 
     BlocProvider.of<JobMarketBloc>(context).add(
-      UpdateJobMarket(
-        jobTitle: selectedFilter.jobTitle,
-        type: selectedFilter.jobTypes == null
-            ? null
-            : jobTypeListToIdList(selectedFilter.jobTypes),
-        faculty: selectedFilter.faculty == null
-            ? ''
-            : selectedFilter.faculty.identifier,
-        industries: selectedFilter.industries == null
-            ? null
-            : jobIndustryListToIdList(selectedFilter.industries),
-        country: selectedFilter.country,
-      ),
+      UpdateJobMarket(jobFilter: selectedFilter),
     );
 
     // Close the keyboard and the filter mask
     FocusScope.of(context).unfocus();
     setState(() => _isExpanded = false);
-
-    BlocProvider.of<MetaDataBloc>(context)
-        .add(UpdateSelectedJobFilter(selectedFilter));
   }
 
   void _showCountrySingleChoiceAlertDialog(BuildContext context) {

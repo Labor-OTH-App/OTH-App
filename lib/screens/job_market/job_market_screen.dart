@@ -6,9 +6,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_state.dart';
-import 'package:oth_app/helpers/job_market/job_market_helper.dart';
 import 'package:oth_app/models/job_market/job_filter.dart';
 import 'package:oth_app/models/job_market/job_filter_options.dart';
 import 'package:oth_app/models/job_market/job_item.dart';
@@ -67,26 +64,13 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
 
   Future<void> _refresh() async {
     BlocProvider.of<JobMarketBloc>(context).add(
-      UpdateJobMarket(
-        jobTitle: _selectedFilter.jobTitle ?? '',
-        type: _selectedFilter.jobTypes == null
-            ? null
-            : jobTypeListToIdList(_selectedFilter.jobTypes),
-        faculty: _selectedFilter.faculty == null
-            ? ''
-            : _selectedFilter.faculty.identifier,
-        industries: _selectedFilter.industries == null
-            ? null
-            : jobIndustryListToIdList(_selectedFilter.industries),
-        //_selectedFilter.industries.toList(),
-        country: _selectedFilter.country ?? '',
-      ),
+      UpdateJobMarket(jobFilter: _selectedFilter),
     );
 
     return _refreshCompleter.future;
   }
 
-  Widget buildUiOnState(BuildContext context, JobMarketState state) {
+  Widget _buildUiOnState(BuildContext context, JobMarketState state) {
     if (state is JobMarketUninitialized) {
       return _getLoadingContent();
     } else if (state is JobMarketLoading) {
@@ -94,10 +78,11 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     } else if (state is JobMarketLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
-      if (state.jobItems.isEmpty) {
-        return _getNoContent();
-      }
-      return _getLoadedContent(state.jobItems);
+      return _getLoadedContent(
+        state.jobFilterOptions,
+        state.selectedFilter,
+        state.jobItems,
+      );
     } else if (state is JobMarketLoadingError) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
@@ -108,10 +93,10 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
     return _getErrorContent();
   }
 
-  Widget _jobItemsListView() => BlocConsumer(
+  Widget _jobMarketSearchAndItems() => BlocConsumer(
         bloc: BlocProvider.of<JobMarketBloc>(context),
-        listener: buildUiOnState,
-        builder: buildUiOnState,
+        listener: _buildUiOnState,
+        builder: _buildUiOnState,
       );
 
   Widget _appBarView() => AppBar(
@@ -163,54 +148,41 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
         ),
       );
 
-  Widget _getNoContent() => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          _loc.job_market_filter_no_results,
-          textAlign: TextAlign.center,
-        ),
-      );
-
-  Widget _getLoadedContent(List<JobItem> jobItems) => ListView.builder(
-        shrinkWrap: true,
-        itemCount: jobItems.length,
-        itemBuilder: (context, index) => JobItemWidget(
-          jobItem: jobItems[index],
-          isFavorite: jobItems[index].isFavorite,
-          showDeleteDialog: false,
-        ),
-      );
-
-  Widget _jobMarketSearchWidget() => BlocBuilder(
-        bloc: BlocProvider.of<MetaDataBloc>(context),
-        builder: buildFilterOnState,
-      );
-
-  Widget buildFilterOnState(BuildContext context, MetaDataState state) {
-    if (state is MetaDataUninitialized) {
-      return _getLoadingContent();
-    } else if (state is MetaDataLoading) {
-      return _getLoadingContent();
-    } else if (state is MetaDataLoaded) {
-      _selectedFilter = state.selectedFilter;
-      return _buildSearchWidget(state.jobFilterOptions, state.selectedFilter);
-    } else if (state is MetaDataLoadingError) {
-      // return empty text instead of error content because otherwise
-      // the error msg will be displayed twice
-      return const SizedBox.shrink();
-    }
-    // return empty text instead of error content because otherwise
-    // the error msg will be displayed twice
-    return const SizedBox.shrink();
-  }
-
-  Widget _buildSearchWidget(
+  Widget _getLoadedContent(
     JobFilterOptions filterOptions,
     JobFilter selectedFilter,
+    List<JobItem> jobItems,
   ) =>
-      JobMarketSearchWidget(
-        filterOptions: filterOptions,
-        selectedFilter: selectedFilter,
+      Column(
+        children: <Widget>[
+          JobMarketSearchWidget(
+            filterOptions: filterOptions,
+            selectedFilter: selectedFilter,
+          ),
+          Expanded(
+            child: RefreshIndicator(
+              color: Theme.of(context).primaryColor,
+              onRefresh: _refresh,
+              child: (jobItems.isNotEmpty)
+                  ? ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: jobItems.length,
+                      itemBuilder: (context, index) => JobItemWidget(
+                        jobItem: jobItems[index],
+                        isFavorite: jobItems[index].isFavorite,
+                        showDeleteDialog: false,
+                      ),
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(
+                        _loc.job_market_filter_no_results,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+            ),
+          ),
+        ],
       );
 
   @override
@@ -230,20 +202,7 @@ class _JobMarketScreenState extends State<JobMarketScreen> {
                 AppBar().preferredSize.height -
                 MediaQuery.of(context).padding.top,
             width: MediaQuery.of(context).size.width,
-            child: Column(
-              children: <Widget>[
-                Container(
-                  child: _jobMarketSearchWidget(),
-                ),
-                Expanded(
-                  child: RefreshIndicator(
-                    color: Theme.of(context).primaryColor,
-                    onRefresh: _refresh,
-                    child: _jobItemsListView(),
-                  ),
-                ),
-              ],
-            ),
+            child: _jobMarketSearchAndItems(),
           ),
         ),
       ),
