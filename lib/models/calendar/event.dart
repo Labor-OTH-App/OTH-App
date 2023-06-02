@@ -14,49 +14,56 @@ class Event {
     this.description,
     this.isAllDay,
     this.isNotificationSet,
+    this.faculty,
     this.masterId = 'noMaster',
   });
 
-  Event.fromJson(Map<String, dynamic> data) {
-    eventId = data['eventId'];
-    eventType = data['eventType'];
-    // default category : 'Sonstiges'
-    categories = (List.from(data['categories']) == null ||
-            List.from(data['categories']).isEmpty)
-        ? ['Sonstiges']
-        : List.from(data['categories']);
-    name =
-        _checkNullOrEmpty(data['name']) ? 'kein Name festgelegt' : data['name'];
-    startTime = DateTime.parse(data['startTime']);
-    endTime = DateTime.parse(data['endTime']);
-    isAllDay = data['isAllDay'].toString().toLowerCase() == 'true';
-    location = _checkNullOrEmpty(data['location'])
-        ? 'keine Ortsangabe'
-        : data['location'];
-    organizer = data['organizer'] != null
-        ? Organizer.fromJson(data['organizer'])
-        : Organizer.fallback();
-    description = _checkNullOrEmpty(data['description'])
-        ? 'keine Beschreibung'
-        : data['description'];
-    masterId = data['masterId'] ?? 'noMaster';
+  factory Event.fromJson(Map<String, dynamic> json) {
+    // define function here because a factory cant access member functions
+    bool checkNullOrEmpty(String value) => value == null || value == '';
+
+    return Event(
+      eventId: json['eventId'],
+      eventType: json['eventType'],
+      // default category : 'Sonstiges'
+      categories: (json['categories'] == null ||
+              List.from(json['categories']).isEmpty)
+          ? ['Sonstiges']
+          : List.from(json['categories']),
+      name: checkNullOrEmpty(json['name'])
+          ? 'kein Name festgelegt'
+          : json['name'],
+      startTime: DateTime.parse(json['startTime']),
+      endTime: DateTime.parse(json['endTime']),
+      isAllDay: json['isAllDay'].toString().toLowerCase() == 'true',
+      location: checkNullOrEmpty(json['location'])
+          ? 'keine Ortsangabe'
+          : json['location'],
+      organizer: json['organizer'] != null
+          ? Organizer.fromJson(json['organizer'])
+          : Organizer.fallback(),
+      description: checkNullOrEmpty(json['description'])
+          ? 'keine Beschreibung'
+          : json['description'],
+      masterId: json['masterId'] ?? 'noMaster',
+    );
   }
 
-  String eventId;
-  String eventType;
-  List<String> categories;
-  String name;
-  DateTime startTime;
-  DateTime endTime;
-  bool isAllDay;
-  String location;
-  Organizer organizer;
-  String description;
-  String masterId;
+  final String eventId;
+  final String eventType;
+  final List<String> categories;
+  final String name;
+  final DateTime startTime;
+  final DateTime endTime;
+  final bool isAllDay;
+  final String location;
+  final Organizer organizer;
+  final String description;
+  final String masterId;
+
+  // changeable
   bool isNotificationSet;
   Faculty faculty;
-
-  bool _checkNullOrEmpty(String value) => value == null || value == '';
 
   String toJsonString() {
     final jsonCategoriesBuffer = StringBuffer();

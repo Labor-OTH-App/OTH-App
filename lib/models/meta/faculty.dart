@@ -14,34 +14,37 @@ class Faculty {
     this.professors,
   });
 
-  Faculty.fromJson(Map<String, dynamic> data) {
-    name = data['name'];
-    identifier = data['identifier'];
-    feeds = data['feeds'] != null
-        ? List<dynamic>.from(data['feeds'])
-            .map<Feed>((feed) => Feed.fromJson(feed))
-            .toList()
-        : null;
-    selectedInFeed = data['selectedInFeed'] ?? false;
-    color =
-        data['color'] != null ? Color(int.parse('0xff${data['color']}')) : null;
-    semesters = data['semesters'] != null
-        ? List<dynamic>.from(data['semesters'])
-            .map<Semester>((semester) => Semester.fromJson(semester))
-            .toList()
-        : null;
-    professors = data['lecturer'] != null
-        ? List<dynamic>.from(data['lecturer'])
-            .map<Professor>((professor) => Professor.fromJson(professor))
-            .toList()
-        : null;
-  }
+  factory Faculty.fromJson(Map<String, dynamic> data) => Faculty(
+        name: data['name'],
+        identifier: data['identifier'],
+        feeds: data['feeds'] != null
+            ? List<dynamic>.from(data['feeds'])
+                .map<Feed>((feed) => Feed.fromJson(feed))
+                .toList()
+            : null,
+        selectedInFeed: data['selectedInFeed'] ?? false,
+        color: data['color'] != null
+            ? Color(int.parse('0xff${data['color']}'))
+            : null,
+        semesters: data['semesters'] != null
+            ? List<dynamic>.from(data['semesters'])
+                .map<Semester>((semester) => Semester.fromJson(semester))
+                .toList()
+            : null,
+        professors: data['lecturer'] != null
+            ? List<dynamic>.from(data['lecturer'])
+                .map<Professor>((professor) => Professor.fromJson(professor))
+                .toList()
+            : null,
+      );
 
-  String name;
-  String identifier;
-  List<Feed> feeds;
+  final String name;
+  final String identifier;
+  final List<Feed> feeds;
+  final Color color;
+
+  // changeable
   bool selectedInFeed;
-  Color color;
   List<Semester> semesters;
   List<Professor> professors;
 

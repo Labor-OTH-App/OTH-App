@@ -1,5 +1,5 @@
 class JobItemDetails {
-  JobItemDetails(
+  JobItemDetails({
     this.id,
     this.title,
     this.text,
@@ -18,57 +18,57 @@ class JobItemDetails {
     this.contactForename,
     this.contactSurname,
     this.contactEmail,
-  );
+  });
 
-  JobItemDetails.fromJson(Map<String, dynamic> data) {
-    id = data['id'];
-    title = data['title'];
-    text = data['text'];
-    logo = data['logo'];
-    company = data['company'];
-    industries = List<int>.from(data['industries']);
-    url = data['url'];
-    websiteUrl = data['websiteUrl'];
-    creationDate = DateTime.parse(data['creationDate']);
-    expiryDate = DateTime.parse(data['expiryDate']);
-    faculties = List<String>.from(data['faculties']);
-    lat = data['lat'];
-    lng = data['lng'];
-    country = data['country'];
-    contactTitle = data['contactTitle'];
-    contactForename = data['contactForname'];
-    contactSurname = data['contactSurname'];
-    contactEmail = data['contactEmail'];
-  }
+  factory JobItemDetails.fromJson(Map<String, dynamic> data) => JobItemDetails(
+        id: data['id'],
+        title: data['title'],
+        text: data['text'],
+        logo: data['logo'],
+        company: data['company'],
+        industries: List<int>.from(data['industries']),
+        url: data['url'],
+        websiteUrl: data['websiteUrl'],
+        creationDate: DateTime.parse(data['creationDate']),
+        expiryDate: DateTime.parse(data['expiryDate']),
+        faculties: List<String>.from(data['faculties']),
+        lat: data['lat'],
+        lng: data['lng'],
+        country: data['country'],
+        contactTitle: data['contactTitle'],
+        contactForename: data['contactForname'],
+        contactSurname: data['contactSurname'],
+        contactEmail: data['contactEmail'],
+      );
 
   // General
-  int id;
-  String title;
-  String text;
-  String logo;
-  String company;
-  List<int> industries;
+  final int id;
+  final String title;
+  final String text;
+  final String logo;
+  final String company;
+  final List<int> industries;
 
   // Website
-  String url;
-  String websiteUrl;
+  final String url;
+  final String websiteUrl;
 
   // Dates
-  DateTime creationDate;
-  DateTime expiryDate;
+  final DateTime creationDate;
+  final DateTime expiryDate;
 
-  List<String> faculties;
+  final List<String> faculties;
 
   // Location
-  double lat;
-  double lng;
-  String country;
+  final double lat;
+  final double lng;
+  final String country;
 
   // Contact
-  String contactTitle;
-  String contactForename;
-  String contactSurname;
-  String contactEmail;
+  final String contactTitle;
+  final String contactForename;
+  final String contactSurname;
+  final String contactEmail;
 
   Map<String, dynamic> toMap() => {
         'id': id,

@@ -292,8 +292,10 @@ class _TimetableScreenState extends State<TimetableScreen> {
       Navigator.pushNamed(
         context,
         TimetableOccurrenceScreen.routeName,
-        arguments:
-            TimetableOccurrenceScreenArguments(subject, timetableOccurrence),
+        arguments: TimetableOccurrenceScreenArguments(
+          subject: subject,
+          timetableOccurrence: timetableOccurrence,
+        ),
       );
 
   List<double> _calculateHeights(

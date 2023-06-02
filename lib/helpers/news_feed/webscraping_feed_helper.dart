@@ -121,12 +121,12 @@ class WebscrapingFeedHelper {
 
         // Create feed item (internal structure)
         return FeedItem(
-          title.text,
-          description?.text ?? '',
-          detailPage,
-          dateTime,
-          '',
-          color,
+          title: title.text,
+          description: description?.text ?? '',
+          link: detailPage,
+          date: dateTime,
+          content: '',
+          color: color,
         );
       } else {
         throw Exception();

@@ -33,6 +33,7 @@ class JobFilter {
             json['faculty'] == null ? null : Faculty.fromJson(json['faculty']),
       );
 
+  // changeable
   String jobTitle;
   List<JobType> jobTypes;
   Faculty faculty;

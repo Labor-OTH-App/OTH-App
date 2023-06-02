@@ -1,15 +1,22 @@
 class Feed {
-  Feed({this.rssUrl, this.type, this.alias, this.selected});
+  Feed({
+    this.rssUrl,
+    this.type,
+    this.alias,
+    this.selected,
+  });
 
-  Feed.fromJson(Map<String, dynamic> data) {
-    rssUrl = data['rss'];
-    type = data['type'];
-    selected = data['selected'] ?? false;
-  }
+  factory Feed.fromJson(Map<String, dynamic> data) => Feed(
+        rssUrl: data['rss'],
+        type: data['type'],
+        selected: data['selected'] ?? false,
+      );
 
-  String rssUrl;
-  String type;
-  String alias;
+  final String rssUrl;
+  final String type;
+  final String alias;
+
+  // changeable
   bool selected;
 
   Map<String, dynamic> toMap() => {

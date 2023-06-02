@@ -49,7 +49,10 @@ Future<void> scheduleTimetableOccurrenceNotification(
     platformChannelSpecifics,
     androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     payload: jsonEncode(
-      TimetableOccurrenceScreenArguments(subject, ttOcc).toMap(),
+      TimetableOccurrenceScreenArguments(
+        subject: subject,
+        timetableOccurrence: ttOcc,
+      ).toMap(),
     ),
     uiLocalNotificationDateInterpretation:
         UILocalNotificationDateInterpretation.absoluteTime,
