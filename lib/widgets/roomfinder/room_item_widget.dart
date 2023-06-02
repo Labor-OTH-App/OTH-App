@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:oth_app/helpers/ur_walking_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/roomfinder/equipment.dart';
 import 'package:oth_app/models/roomfinder/room.dart';
 import 'package:oth_app/models/roomfinder/time.dart';
-import 'package:url_launcher/url_launcher_string.dart';
+import 'package:oth_app/models/urwalking_screen_arguments.dart';
+import 'package:oth_app/screens/urwalking_screen.dart';
 
 class RoomItemWidget extends StatefulWidget {
   const RoomItemWidget({Key key, this.room, this.equipments}) : super(key: key);
@@ -210,17 +210,14 @@ class _RoomItemWidgetState extends State<RoomItemWidget> {
                           ),
                           if (widget.room.urWalkingName != null)
                             GestureDetector(
-                              onTap: () async {
-                                final url = buildUrWalkingUrl(
-                                  _loc,
+                              onTap: () async => Navigator.pushNamed(
+                                context,
+                                UrWalkingScreen.routeName,
+                                arguments: UrWalkingScreenArguments(
                                   dest: widget.room.urWalkingName,
                                   destLabel: widget.room.name,
-                                );
-                                await launchUrlString(
-                                  url,
-                                  mode: LaunchMode.externalApplication,
-                                );
-                              },
+                                ),
+                              ),
                               child: const Icon(
                                 Icons.location_on,
                                 size: 25,
