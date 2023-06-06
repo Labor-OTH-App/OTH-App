@@ -41,7 +41,7 @@ class JsonFeedHelper {
         throw Exception();
       }
       return result;
-    } on DioError catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       AppLogger.e(
         'Error while fetching news',
         error,

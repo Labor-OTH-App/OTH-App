@@ -13,7 +13,7 @@ class ElectionService {
       final response = await _baseService.get(APIConfig.electionInfoApi);
       final info = ElectionInfo.fromJson(response.data);
       return info;
-    } on DioError catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       AppLogger.e('Error while fetching election info.', error, stacktrace);
 
       return Future.error(error);

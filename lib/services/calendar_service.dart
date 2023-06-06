@@ -83,7 +83,7 @@ class CalendarService {
       return parsedEvents;
     } on Exception catch (error, stacktrace) {
       AppLogger.e('Error while getting events.', error, stacktrace);
-      if (error is DioError) {
+      if (error is DioException) {
         if (error.response.statusCode == 400) {
           await CalendarStore.instance.deleteAll();
           return getEvents();
