@@ -7,8 +7,6 @@ import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:intl/intl.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
@@ -171,8 +169,8 @@ class _TimetableScreenState extends State<TimetableScreen> {
   }
 
   void _setHolidays() {
-    final state = BlocProvider.of<MetaDataBloc>(context).state;
-    if (state is MetaDataLoaded) {
+    final state = BlocProvider.of<TimetableBloc>(context).state;
+    if (state is TimetableLoaded) {
       for (final holiday in state.metaData.holidays) {
         if (state.metaData.holidays.any(
           (h) =>

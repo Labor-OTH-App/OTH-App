@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:oth_app/data/app_database.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
 import 'package:sembast/sembast.dart';
@@ -8,7 +9,7 @@ class NewsFeedStore {
 
   NewsFeedStore._();
 
-  static final instance = NewsFeedStore._();
+  static NewsFeedStore get instance => _singleton;
   static final _singleton = NewsFeedStore._();
 
   static const name = 'news_feed_store';

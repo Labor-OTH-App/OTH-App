@@ -34,7 +34,8 @@ class ProfessorRepository {
   }
 
   Future<List<Professor>> _parseLoadedProfessors(
-      Response<dynamic> response) async {
+    Response<dynamic> response,
+  ) async {
     final networkProfessors = List<dynamic>.of(response.data)
         .map((professor) => Professor.fromJson(professor))
         .toList();

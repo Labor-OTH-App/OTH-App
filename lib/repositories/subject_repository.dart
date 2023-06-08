@@ -17,7 +17,7 @@ class SubjectRepository {
 
   Future<List<Subject>> getAll() async {
     // TODO(maj36600): Await backend endpoints for URL
-    final response = await _baseService.get(APIConfig.professorsPath);
+    final response = await _baseService.get(APIConfig.subjectsPath);
 
     return _parseLoadedSubjects(response);
   }

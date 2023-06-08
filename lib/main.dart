@@ -21,7 +21,6 @@ import 'package:oth_app/blocs/election/election_bloc.dart';
 import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
@@ -188,8 +187,8 @@ class OthApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => LanguagesStore()),
         // Bloc
         BlocProvider<CalendarEventBloc>(
-            create: (context) => CalendarEventBloc()),
-        BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
+          create: (context) => CalendarEventBloc(),
+        ),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
         BlocProvider<NearestRoomFinderBloc>(

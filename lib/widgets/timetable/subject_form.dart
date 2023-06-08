@@ -9,7 +9,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
 import 'package:oth_app/blocs/faculty/faculty_state.dart';
-import 'package:oth_app/data/faculty_store.dart';
+import 'package:oth_app/data/professor_store.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/meta/professor.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
@@ -120,12 +120,12 @@ class _SubjectFormState extends State<SubjectForm> {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       final selectedFaculty =
           Provider.of<Config>(context, listen: false).selectedFaculty;
-      final faculties =
-          await FacultyStore.instance.getFacultyByIdentifier(selectedFaculty);
+      final professors =
+          await ProfessorStore.instance.getProfessorByFaculty(selectedFaculty);
 
       _professors
         ..clear()
-        ..addAll(faculties.professors ?? [])
+        ..addAll(professors ?? [])
         ..sort((a, b) => a.longName.compareTo(b.longName));
     });
   }
