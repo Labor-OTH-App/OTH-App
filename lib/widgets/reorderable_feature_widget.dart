@@ -13,7 +13,7 @@ import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
-import 'package:oth_app/helpers/ur_walking_helper.dart';
+import 'package:oth_app/models/urwalking_screen_arguments.dart';
 import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
@@ -22,8 +22,8 @@ import 'package:oth_app/screens/job_market/job_market_screen.dart';
 import 'package:oth_app/screens/news_feed/rss_feed_screen.dart';
 import 'package:oth_app/screens/roomfinder/roomfinder_overview_screen.dart';
 import 'package:oth_app/screens/timetable/timetable_screen.dart';
+import 'package:oth_app/screens/urwalking_screen.dart';
 import 'package:page_indicator/page_indicator.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class RearrangeableFeaturePageview extends StatefulWidget {
   const RearrangeableFeaturePageview({Key key, this.electionButton})
@@ -678,14 +678,14 @@ class _RearrangeableFeaturePageviewState
       () => _buildDraggableFeatureNavButton(
         'assets/icons/nav_menu/walking.png',
         _loc.reorderable_feature_nav_campus_navigation.toUpperCase(),
-        () async {
-          final url = buildUrWalkingUrl(
-            _loc,
+        () async => Navigator.pushNamed(
+          context,
+          UrWalkingScreen.routeName,
+          arguments: UrWalkingScreenArguments(
             start: '%5B58,1,othseybothstr%5D',
             startLabel: 'Infopoint%20(OTH%20Seybothstr.%20EG)',
-          );
-          await launchUrlString(url, mode: LaunchMode.externalApplication);
-        },
+          ),
+        ),
         Feature.ur_walking,
       ),
     );

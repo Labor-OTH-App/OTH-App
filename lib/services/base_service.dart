@@ -75,14 +75,14 @@ class BaseService {
   }
 
   dynamic _parseError(Exception error, stacktrace) {
-    if (error is DioError) {
-      if (error.type == DioErrorType.badResponse) {
+    if (error is DioException) {
+      if (error.type == DioExceptionType.badResponse) {
         return error;
-      } else if (error.type == DioErrorType.connectionTimeout ||
-          error.type == DioErrorType.sendTimeout ||
-          error.type == DioErrorType.receiveTimeout) {
+      } else if (error.type == DioExceptionType.connectionTimeout ||
+          error.type == DioExceptionType.sendTimeout ||
+          error.type == DioExceptionType.receiveTimeout) {
         return ResponseError.timeout;
-      } else if (error.type == DioErrorType.unknown) {
+      } else if (error.type == DioExceptionType.unknown) {
         if (error.error is SocketException) {
           final SocketException socketException = error.error;
           if (socketException.osError.errorCode == 7) {

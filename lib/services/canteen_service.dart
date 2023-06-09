@@ -35,7 +35,7 @@ class CanteenService {
       sortFoodInfo(semiStructuredData, foodItems);
 
       return foodItems;
-    } on DioError catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       AppLogger.e('Error while fetching food.', error, stacktrace);
 
       if (error.response.statusCode == 404) {

@@ -64,7 +64,7 @@ class WebscrapingFeedHelper {
         throw Exception();
       }
       return result;
-    } on DioError catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       AppLogger.e(
         'Error while fetching news from $url\nwith class $linkElementClass',
         error,
@@ -131,7 +131,7 @@ class WebscrapingFeedHelper {
       } else {
         throw Exception();
       }
-    } on DioError catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       AppLogger.e(
         'Error while fetching detail page ($detailPage).',
         error,
