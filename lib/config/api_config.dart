@@ -69,9 +69,9 @@ class APIConfig {
   static const String electionCandidatesApi = '/candidates';
   // Election SoSe 2022 (Change for upcoming elections)
   static const String electionGeneralInfoUrl =
-      'https://www.oth-regensburg.de/de/hochschule/organisation/hochschulwahl-2022.html';
+      'https://www.oth-regensburg.de/die-oth/organisation/hochschulwahl';
   static const String electionOrganisationInfoUrl =
-      'https://www.oth-regensburg.de/fileadmin/media/studium/campus-leben/studierendenvertretung/Hochschulwahl/infografik_studentische_mitbestimmung_neu.pdf';
+      'https://stuv.othr.de/wp-content/uploads/2021/09/Organigramm-StuV.pdf';
 
   ///
   /// URL for UR Walking

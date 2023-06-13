@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:oth_app/helpers/roomfinder/roomfinder_helper.dart';
 
 class FloorSelectionSlider extends StatefulWidget {
   const FloorSelectionSlider({
@@ -101,7 +102,7 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
           value: widget.currentFloor.toDouble(),
           // assert 1 as division factor if there is only one available floor
           divisions: widget.floors.length > 1 ? widget.floors.length - 1 : 1,
-          label: floorLabel(),
+          label: getFloorDescription(widget.currentFloor),
           onChanged: _sliderActive
               ? (value) {
                   setState(() {
@@ -113,31 +114,6 @@ class _FloorSelectionWidgetState extends State<FloorSelectionSlider> {
         ),
       ),
     );
-  }
-
-  String floorLabel() {
-    switch (widget.currentFloor) {
-      case -2:
-        return 'UG 2';
-        break;
-      case -1:
-        return 'UG 1';
-        break;
-      case 0:
-        return 'EG';
-        break;
-      case 1:
-        return 'OG 1';
-        break;
-      case 2:
-        return 'OG 2';
-        break;
-      case 3:
-        return 'OG 3';
-        break;
-      default:
-        return '';
-    }
   }
 
   // get the switch which controls the slider

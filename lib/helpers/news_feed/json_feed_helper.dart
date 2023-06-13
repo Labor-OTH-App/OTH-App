@@ -26,12 +26,13 @@ class JsonFeedHelper {
           final dateTime = DateTime.fromMillisecondsSinceEpoch(epoch * 1000);
 
           final item = FeedItem(
-            entry['title'],
-            entry['description'] ?? '',
-            'https://www.oth-regensburg.de/news/detailansicht/${entry['url']}',
-            dateTime,
-            '',
-            color,
+            title: entry['title'],
+            description: entry['description'] ?? '',
+            link:
+                'https://www.oth-regensburg.de/news/detailansicht/${entry['url']}',
+            date: dateTime,
+            content: '',
+            color: color,
           );
 
           result.add(item);
@@ -40,7 +41,7 @@ class JsonFeedHelper {
         throw Exception();
       }
       return result;
-    } on DioError catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       AppLogger.e(
         'Error while fetching news',
         error,

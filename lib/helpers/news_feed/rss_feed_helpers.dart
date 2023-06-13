@@ -88,6 +88,13 @@ class RssFeedHelpers {
     final date = dateFormat.parse('$year-$month-$day $hour:$minute:$second');
     final description = '<p>$descriptiontext</p>';
 
-    return FeedItem(title, description, link, date, content, color);
+    return FeedItem(
+      title: title,
+      description: description,
+      link: link,
+      date: date,
+      content: content,
+      color: color,
+    );
   }
 }

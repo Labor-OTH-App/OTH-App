@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 class Candidate {
-  Candidate(
+  Candidate({
     this.id,
     this.firstName,
     this.lastName,
@@ -9,33 +9,38 @@ class Candidate {
     this.term,
     this.offices,
     this.goals,
-    this.faculty, [
+    this.faculty,
+    this.image,
     this.motto,
-  ]);
+    this.isFavorite,
+  });
 
-  Candidate.fromJson(Map<String, dynamic> data) {
-    id = data['id'];
-    firstName = data['firstName'];
-    lastName = data['lastName'];
-    course = data['course'];
-    term = data['term'];
-    offices = List.from(data['offices']);
-    goals = List.from(data['goals']);
-    motto = data['motto'];
-    faculty = data['faculty'];
-    isFavorite = data['isFavorite'] ?? false;
-  }
+  factory Candidate.fromJson(Map<String, dynamic> data) => Candidate(
+        id: data['id'],
+        firstName: data['firstName'],
+        lastName: data['lastName'],
+        course: data['course'],
+        term: data['term'],
+        offices: List.from(data['offices']),
+        goals: List.from(data['goals']),
+        motto: data['motto'],
+        faculty: data['faculty'],
+        image: data['image'],
+        isFavorite: data['isFavorite'] ?? false,
+      );
 
-  int id;
-  String firstName;
-  String lastName;
-  String course;
-  int term;
-  List<String> offices;
-  List<String> goals;
-  String motto;
-  String faculty;
-  Image image;
+  final int id;
+  final String firstName;
+  final String lastName;
+  final String course;
+  final int term;
+  final List<String> offices;
+  final List<String> goals;
+  final String motto;
+  final String faculty;
+  final Image image;
+
+  // changeable
   bool isFavorite = false;
 
   Map<String, dynamic> toMap() => {

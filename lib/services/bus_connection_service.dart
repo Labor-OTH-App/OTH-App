@@ -108,7 +108,7 @@ class BusConnectionService {
         throw Exception();
       }
       return busLineInfoItems;
-    } on DioError catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       AppLogger.e('Error while fetching bus line info.', error, stacktrace);
 
       if (error.response.statusCode == 404) {
@@ -224,7 +224,7 @@ class BusConnectionService {
       }
 
       return busLineItems;
-    } on DioError catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       AppLogger.e('Error while loading bus connections.', error, stacktrace);
 
       if (error.response.statusCode == 404) {

@@ -1,31 +1,32 @@
 import 'package:flutter/material.dart';
 
 class FeedItem {
-  FeedItem(
+  FeedItem({
     this.title,
     this.description,
     this.link,
     this.date,
     this.content,
     this.color,
-  );
+  });
 
-  FeedItem.fromJson(Map<String, dynamic> data) {
-    title = data['title'];
-    description = data['description'];
-    link = data['link'];
-    date = data['date'] != null ? DateTime.parse(data['date']) : null;
-    content = data['content'];
-    color =
-        data['color'] != null ? Color(int.parse('0xff${data['color']}')) : null;
-  }
+  factory FeedItem.fromJson(Map<String, dynamic> data) => FeedItem(
+        title: data['title'],
+        description: data['description'],
+        link: data['link'],
+        date: data['date'] = null ? DateTime.parse(data['date']) : null,
+        content: data['content'],
+        color: data['color'] != null
+            ? Color(int.parse('0xff${data['color']}'))
+            : null,
+      );
 
-  String title;
-  String description;
-  String link;
-  DateTime date;
-  String content;
-  Color color;
+  final String title;
+  final String description;
+  final String link;
+  final DateTime date;
+  final String content;
+  final Color color;
 
   Map<String, dynamic> toMap() => {
         'title': title,

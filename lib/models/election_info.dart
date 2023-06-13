@@ -11,27 +11,27 @@ class ElectionInfo {
     this.whatToVoteFaculty,
   });
 
-  ElectionInfo.fromJson(Map<String, dynamic> data) {
-    electionStart = data['electionStart'];
-    electionEnd = data['electionEnd'];
-    startShowElectionInfo = data['startShowElectionInfo'];
-    endShowElectionInfo = data['endShowElectionInfo'];
-    howToVoteShort = data['howToVoteShort'];
-    howToVoteLong = data['howToVoteLong'];
-    whatToVoteSenat = data['whatToVoteSenat'];
-    whatToVoteKonvent = data['whatToVoteKonvent'];
-    whatToVoteFaculty = data['whatToVoteFaculty'];
-  }
+  factory ElectionInfo.fromJson(Map<String, dynamic> data) => ElectionInfo(
+        electionStart: data['electionStart'],
+        electionEnd: data['electionEnd'],
+        startShowElectionInfo: data['startShowElectionInfo'],
+        endShowElectionInfo: data['endShowElectionInfo'],
+        howToVoteShort: data['howToVoteShort'],
+        howToVoteLong: data['howToVoteLong'],
+        whatToVoteSenat: data['whatToVoteSenat'],
+        whatToVoteKonvent: data['whatToVoteKonvent'],
+        whatToVoteFaculty: data['whatToVoteFaculty'],
+      );
 
-  String electionStart;
-  String electionEnd;
-  String startShowElectionInfo;
-  String endShowElectionInfo;
-  String howToVoteShort;
-  String howToVoteLong;
-  String whatToVoteSenat;
-  String whatToVoteKonvent;
-  String whatToVoteFaculty;
+  final String electionStart;
+  final String electionEnd;
+  final String startShowElectionInfo;
+  final String endShowElectionInfo;
+  final String howToVoteShort;
+  final String howToVoteLong;
+  final String whatToVoteSenat;
+  final String whatToVoteKonvent;
+  final String whatToVoteFaculty;
 
   Map<String, dynamic> toMap() => {
         'electionStart': electionStart,

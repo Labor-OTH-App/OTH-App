@@ -1,24 +1,26 @@
 class Organizer {
-  Organizer(this.name, this.email, this.description);
+  Organizer({this.name, this.email, this.description});
 
-  Organizer.fromJson(Map<String, dynamic> data) {
-    name = data['name'] ?? 'kein Name angegeben';
-    email = data['email'] == null || data['email'] == ''
-        ? emailNullValue
-        : data['email'];
-    description = data['description'] ?? 'keine Beschreibung';
-  }
+  factory Organizer.fromJson(Map<String, dynamic> data) => Organizer(
+        name: data['name'] ?? 'kein Name angegeben',
+        email: data['email'] == null || data['email'] == ''
+            ? emailNullValue
+            : data['email'],
+        description: data['description'] ?? 'keine Beschreibung',
+      );
 
-  Organizer.fallback() {
-    name = 'kein Name angegeben';
-    email = emailNullValue;
-    description = 'keine Beschreibung verfügbar';
-  }
+  factory Organizer.fallback() => Organizer(
+        name: 'kein Name angegeben',
+        email: emailNullValue,
+        description: 'keine Beschreibung verfügbar',
+      );
 
   static const emailNullValue = 'keine Email-Adresse angegeben';
 
-  String name;
-  String email;
+  final String name;
+  final String email;
+
+  // changeable
   String description;
 
   String toJsonString() =>
