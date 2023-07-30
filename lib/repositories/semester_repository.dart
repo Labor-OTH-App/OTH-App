@@ -26,7 +26,8 @@ class SemesterRepository {
   }
 
   Future<List<Semester>> _parseLoadedSubjects(
-      Response<dynamic> response) async {
+    Response<dynamic> response,
+  ) async {
     final networkSubjects = List<dynamic>.of(response.data)
         .map((semester) => Semester.fromJson(semester))
         .toList();
