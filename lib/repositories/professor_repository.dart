@@ -15,18 +15,10 @@ class ProfessorRepository {
 
   ProfessorStore _professorStore;
 
-  Future<List<Professor>> getAll() async {
-    // TODO(maj36600): Await backend endpoints for URL
-    final response = await _baseService.get(APIConfig.professorsPath);
-
-    return _parseLoadedProfessors(response);
-  }
-
   Future<Professor> getProfessorById(String id) async =>
       _professorStore.getProfessorById(id);
 
   Future<List<Professor>> getProfessorsOfFaculty(String facultyId) async {
-    // TODO(maj36600): Await backend endpoints for URL
     final response = await _baseService
         .get('${APIConfig.facultyPath}/$facultyId${APIConfig.professorsPath}');
 

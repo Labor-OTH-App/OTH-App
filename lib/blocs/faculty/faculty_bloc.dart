@@ -9,7 +9,7 @@ import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/repositories/faculty_repository.dart';
 import 'package:oth_app/repositories/professor_repository.dart';
-import 'package:oth_app/repositories/subject_repository.dart';
+import 'package:oth_app/repositories/semester_repository.dart';
 import 'package:oth_app/services/lecture_service.dart';
 
 class FacultyBloc extends Bloc<FacultyEvent, FacultyState> {
@@ -20,7 +20,7 @@ class FacultyBloc extends Bloc<FacultyEvent, FacultyState> {
 
     _facultyRepository = FacultyRepository.instance;
     _professorRepository = ProfessorRepository.instance;
-    _subjectRepository = SubjectRepository.instance;
+    _semesterRepository = SemesterRepository.instance;
 
     on<FacultyEvent>(_mapLectureEventToState);
   }
@@ -31,7 +31,7 @@ class FacultyBloc extends Bloc<FacultyEvent, FacultyState> {
 
   FacultyRepository _facultyRepository;
   ProfessorRepository _professorRepository;
-  SubjectRepository _subjectRepository;
+  SemesterRepository _semesterRepository;
 
   Future<void> _mapLectureEventToState(
     FacultyEvent event,
@@ -55,19 +55,18 @@ class FacultyBloc extends Bloc<FacultyEvent, FacultyState> {
             faculty.identifier,
           );
 
-          // Load subjects
-          final subjects =
-              await _subjectRepository.getSubjectsOfFaculty(faculty.identifier);
+          // Load semesters
+          final semesters = await _semesterRepository
+              .getSemesterOfFaculty(faculty.identifier);
 
           // Load Lectures
-          // TODO(maj36600): Rework into repository
           final lectures = await _lectureService.getLecturesOfFaculty(
             faculty.identifier,
           );
 
           await _lectureStore.update(lectures);
 
-          emit(FacultyLoaded(faculties, professors, subjects, lectures));
+          emit(FacultyLoaded(faculties, professors, semesters, lectures));
         }
       } on Exception catch (error, stacktrace) {
         if (event is InitFaculty) {
