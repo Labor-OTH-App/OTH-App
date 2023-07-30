@@ -4,26 +4,27 @@ import 'dart:ui';
 import 'package:dio/dio.dart';
 import 'package:http/http.dart' as http;
 import 'package:oth_app/logger/logger.dart';
+import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/models/news_feed/feed_item.dart';
+import 'package:oth_app/models/news_feed/feed_result.dart';
 
-class JsonFeedHelper {
-  /// Gets a list of [FeedItem] from an news json endpoint
-  /// Supports page of news entries
-  Future<List<FeedItem>> getNewsList(String url, Color color) async {
-    final result = <FeedItem>[];
+/// Gets a list of [FeedItem] from an news json endpoint
+/// Supports page of news entries
+Future<FeedResult> getNewsList(Feed feed, Color color) async {
+  final result = <FeedItem>[];
 
-    try {
-      // Get news json
-      final response = await http.Client().get(Uri.parse(url));
+  try {
+    // Get news json
+    final response = await http.Client().get(Uri.parse(feed.rssUrl));
 
-      if (response.statusCode == 200) {
-        // Parse
-        final Map json = jsonDecode(response.body);
-        // We get a page back, so we need to read the item array
-        final List entries = json['items'];
-        for (final Map entry in entries) {
-          final int epoch = entry['date'];
-          final dateTime = DateTime.fromMillisecondsSinceEpoch(epoch * 1000);
+    if (response.statusCode == 200) {
+      // Parse
+      final Map json = jsonDecode(response.body);
+      // We get a page back, so we need to read the item array
+      final List entries = json['items'];
+      for (final Map entry in entries) {
+        final int epoch = entry['date'];
+        final dateTime = DateTime.fromMillisecondsSinceEpoch(epoch * 1000);
 
           final item = FeedItem(
             title: entry['title'],
@@ -35,31 +36,36 @@ class JsonFeedHelper {
             color: color,
           );
 
-          result.add(item);
-        }
-      } else {
-        throw Exception();
+        result.add(item);
       }
-      return result;
-    } on DioException catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while fetching news',
-        error,
-        stacktrace,
-      );
+    } else {
+      throw Exception();
+    }
+    return FeedResult(
+      status: {feed: FeedResultStatus.success},
+      items: result,
+    );
+  } on DioException catch (error, stacktrace) {
+    AppLogger.e(
+      'Error while fetching news',
+      error,
+      stacktrace,
+    );
 
-      if (error.response.statusCode == 404) {
-        return List<FeedItem>.empty();
-      } else {
-        return Future.error(error);
-      }
-    } on Exception catch (error, stacktrace) {
-      AppLogger.e(
-        'Error while fetching news',
-        error,
-        stacktrace,
+    if (error.response.statusCode == 404) {
+      return FeedResult(
+        status: {feed: FeedResultStatus.failure},
+        items: List<FeedItem>.empty(),
       );
+    } else {
       return Future.error(error);
     }
+  } on Exception catch (error, stacktrace) {
+    AppLogger.e(
+      'Error while fetching news',
+      error,
+      stacktrace,
+    );
+    return Future.error(error);
   }
 }

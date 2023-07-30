@@ -10,18 +10,19 @@ class Feed {
         rssUrl: data['rss'],
         type: data['type'],
         selected: data['selected'] ?? false,
+        alias: data['alias'] ?? '',
       );
 
-  final String rssUrl;
-  final String type;
-  final String alias;
-
   // changeable
-  bool selected;
+  String rssUrl;
+  String type;
+  String alias;
+  bool selected = false;
 
   Map<String, dynamic> toMap() => {
         'rss': rssUrl,
         'type': type,
         'selected': selected,
+        'alias': alias,
       };
 }
