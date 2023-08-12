@@ -10,6 +10,7 @@ class Subject {
     this.color,
     this.generalNote,
     this.occurrences,
+    this.faculty,
   });
 
   factory Subject.fromJson(Map<String, dynamic> data) => Subject(
@@ -22,6 +23,7 @@ class Subject {
         occurrences: List<dynamic>.from(data['occurrences'])
             .map<Occurrence>((occurrence) => Occurrence.fromJson(occurrence))
             .toList(),
+        faculty: data['faculty'],
       );
 
   // changeable
@@ -32,6 +34,7 @@ class Subject {
   Color color;
   String generalNote;
   List<Occurrence> occurrences;
+  String faculty;
 
   Map<String, dynamic> toMap() => {
         'id': id,
@@ -41,5 +44,6 @@ class Subject {
         'color': color.value,
         'generalNote': generalNote,
         'occurrences': occurrences.map((o) => o.toMap()).toList(),
+        'faculty': faculty,
       };
 }

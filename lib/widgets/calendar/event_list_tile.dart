@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
-import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_state.dart';
 import 'package:oth_app/helpers/calendar/date_helper.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:oth_app/models/calendar/event.dart';
@@ -65,10 +65,10 @@ class EventTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = BlocProvider.of<NewsFeedBloc>(context).state;
+    final state = BlocProvider.of<FacultyBloc>(context).state;
     Faculty faculty;
 
-    if (state is NewsFeedLoaded) {
+    if (state is FacultyLoaded) {
       for (final fac in state.faculties) {
         if (event.categories.contains('Fakultät ${fac.identifier}')) {
           faculty = fac;
