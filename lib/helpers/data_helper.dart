@@ -20,6 +20,8 @@ import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dar
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_event.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
 import 'package:oth_app/blocs/job_market/job_market_event.dart';
+import 'package:oth_app/blocs/news_feed/feed_selector_bloc.dart';
+import 'package:oth_app/blocs/news_feed/feed_selector_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
@@ -39,6 +41,7 @@ Future<void> initBlocs(BuildContext context) async =>
     resetStoresAfterNewVersion().then((_) {
       _initData(context);
       _initNewsFeed(context);
+      _initFeedSelector(context);
       _initCalendar(context);
       _initTimetable(context);
       _initRoomFinder(context);
@@ -62,6 +65,10 @@ void _initData(BuildContext context) {
 
 void _initNewsFeed(BuildContext context) {
   BlocProvider.of<NewsFeedBloc>(context).add(InitNewsFeed());
+}
+
+void _initFeedSelector(BuildContext context) {
+  BlocProvider.of<FeedSelectorBloc>(context).add(InitFeedSelector());
 }
 
 void _initCalendar(BuildContext context) {

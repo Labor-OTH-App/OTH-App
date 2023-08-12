@@ -302,6 +302,13 @@
     "rss_feed_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
     "rss_feed_no_items": "Zurzeit sind keine Neuigkeiten verfügbar.\nProbier's später nochmal.",
     "rss_feed_tooltip_refresh": "Aktualisieren",
+    "rss_feed_news_status": "Nicht alle Neuigkeiten konnten geladen werden",
+    "rss_feed_status_partial": "Teilweise",
+    "rss_feed_status_failure": "Fehler",
+
+    "rss_feed_general_news": "Allgemeine News",
+    "rss_feed_library_news": "Bibliothek",
+    "rss_feed_international_students_news": "Internationale Studierende",
 
     "reorderable_feature_notification_count": "Benachrichtigungsanzahl für",
     "reorderable_feature_nav_news": "Neuigkeiten",

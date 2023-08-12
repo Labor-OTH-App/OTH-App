@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:oth_app/data/calendar_category_store.dart';
 import 'package:oth_app/data/calendar_store.dart';
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/data/news_feed_store.dart';
 import 'package:oth_app/logger/logger.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,7 +14,6 @@ Future<void> clearData({
   bool calendarCategories = false,
   bool calendarEvents = false,
   bool faculties = false,
-  bool newsFeed = false,
   SharedPreferences prefs,
 }) async {
   if (calendarCategories) {
@@ -27,9 +25,6 @@ Future<void> clearData({
   }
   if (faculties) {
     await FacultyStore.instance.deleteAll();
-  }
-  if (newsFeed) {
-    await NewsFeedStore.instance.deleteAll();
   }
 }
 

@@ -302,6 +302,13 @@
     "rss_feed_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
     "rss_feed_no_items": "There are currently no news available.\nTry again later.",
     "rss_feed_tooltip_refresh": "Refresh",
+    "rss_feed_news_status": "Not all news could be loaded",
+    "rss_feed_status_partial": "Partial",
+    "rss_feed_status_failure": "Failure",
+
+    "rss_feed_general_news": "General News",
+    "rss_feed_library_news": "Library News",
+    "rss_feed_international_students_news": "International Students",
 
     "reorderable_feature_notification_count": "Notification count for",
     "reorderable_feature_nav_news": "News",
