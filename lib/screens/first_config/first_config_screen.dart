@@ -5,8 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
 import 'package:oth_app/blocs/faculty/faculty_event.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
+import 'package:oth_app/blocs/push_notification/push_notification_event.dart';
 import 'package:oth_app/helpers/data_helper.dart';
 import 'package:oth_app/main.dart';
+import 'package:oth_app/models/push_notification/push_notification_topic.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/widgets/faculty_selection.dart';
 import 'package:provider/provider.dart';
@@ -118,6 +121,17 @@ class _FirstConfigScreenState extends State<FirstConfigScreen> {
                           if (mounted) {
                             BlocProvider.of<FacultyBloc>(context)
                                 .add(UpdateFaculty());
+
+                            //Select the new faculty topic for
+                            //push notifications
+                            BlocProvider.of<PushNotificationBloc>(context).add(
+                              UpdateTopic(
+                                PushNotificationTopic.forKey(
+                                  _newFaculty,
+                                  subscribed: true,
+                                ),
+                              ),
+                            );
                             unawaited(loadSelectedFacultyDetails(context));
                             unawaited(
                               Navigator.of(context).pushNamedAndRemoveUntil(
