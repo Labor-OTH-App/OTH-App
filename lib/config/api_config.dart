@@ -81,6 +81,11 @@ class APIConfig {
   ///
   static const String urWalkingUrl =
       'https://urwalking.uni-regensburg.de/navi/';
+
+  ///
+  /// URL for useful links
+  ///
+  static const String usefulLinksContainerPath = '/usefulLinks';
 }
 
 enum ApiMode {

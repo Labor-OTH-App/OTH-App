@@ -140,17 +140,15 @@
     "info_btn_feedback": "Feedback",
     "info_app_version": "Version",
     "info_app_version_loading": "Loading ...",
-
     "help_title": "Help",
-
-    "color_change" : "Color selection",
-
+    "color_change": "Color selection",
     "useful_links_title": "Useful links",
     "useful_links_divider_common": "Commonly needed",
     "useful_links_divider_study_organization": "Study organization",
     "useful_links_divider_libraries": "Libraries and literature",
     "useful_links_divider_offers": "Student offers",
     "useful_links_divider_other": "Other helpful links",
+    "useful_links_divider_pinned": "Pinned",
     "useful_links_btn_international_office": "International office",
     "useful_links_btn_general_study_counseling": "General study counseling",
     "useful_links_btn_alumni": "Alumni",
@@ -181,7 +179,7 @@
     "useful_links_btn_studentbeans": "StudentBeans",
     "useful_links_btn_iamstudent": "iamstudent",
     "useful_links_btn_opening_hours": "Dates and opening hours",
-
+    "useful_links_loading_error": "Oops! Unfortunately, an error occurred while loading the data.\nAre you connected to the Internet?\nOtherwise, please try again later.",
     "acknowledgements_title": "Acknowledgements",
     "acknowledgements_text_1": "In the name of all students of the OTH Regensburg, the student council would like to thank all helpers, the university management and especially the developers themselves for their active support in the realization of the OTH app.",
     "acknowledgements_text_2": "The original, long overdue, idea of a campus app came from the student council a long time ago. In the winter semester of 18/19, this took its first concrete shape when students created the first click dummies as part of a study module in the IM faculty. Adrian Hammes and Simon Schwarzmann thus paved the way for the actual programming of an app to finally begin in the winter semester 19/20.",
