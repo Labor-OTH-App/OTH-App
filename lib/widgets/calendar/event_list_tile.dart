@@ -36,6 +36,9 @@ class EventTile extends StatelessWidget {
         return (Event.fromJson(jsonEvent['event']).eventId == event.eventId) &&
             Event.fromJson(jsonEvent['event']).startTime == event.startTime;
       }).toList();
+      if (request == null || request.isEmpty) {
+        return Container();
+      }
       final jsonFirstEvent =
           Map<String, dynamic>.from(jsonDecode(request.first.payload));
       if (request != null &&

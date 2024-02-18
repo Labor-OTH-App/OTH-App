@@ -269,11 +269,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         ),
       );
 
-  Future<void> _launchURL(String url) async {
+  Future<bool> _launchURL(String url) async {
     if (await canLaunchUrlString(url)) {
-      await launchUrlString(url, mode: LaunchMode.externalApplication);
+      return launchUrlString(url, mode: LaunchMode.externalApplication);
     } else {
-      throw Exception('Could not launch $url');
+      return false;
+      // throw Exception('Could not launch $url');
     }
   }
 
