@@ -17,30 +17,34 @@ class NotificationsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(loc.notifications_title.toUpperCase())),
-      body: BlocBuilder(
-        bloc: BlocProvider.of<PushNotificationBloc>(context),
-        builder: (context, state) => Column(
-          children: <Widget>[
-            Visibility(
-              maintainSize: true,
-              maintainAnimation: true,
-              maintainState: true,
-              visible: state is PushNotificationLoading,
-              child: const LinearProgressIndicator(
-                backgroundColor: Colors.grey,
+      body: SingleChildScrollView(
+        child: BlocBuilder(
+          bloc: BlocProvider.of<PushNotificationBloc>(context),
+          builder: (context, state) => Column(
+            children: <Widget>[
+              Visibility(
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainState: true,
+                visible: state is PushNotificationLoading,
+                child: const LinearProgressIndicator(
+                  backgroundColor: Colors.grey,
+                ),
               ),
-            ),
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.all(30),
-                child: state is PushNotificationLoadingError
-                    ? const _Error('Push notification failed')
-                    : _SelectTopicsWidget(
-                        (state as PushNotificationLoaded).topics,
-                      ),
-              ),
-            )
-          ],
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(30),
+                  child: state is PushNotificationLoadingError
+                      ? const _Error('Push notification failed')
+                      : state is PushNotificationLoaded
+                          ? _SelectTopicsWidget(
+                              state.topics,
+                            )
+                          : const CircularProgressIndicator(),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -65,7 +69,7 @@ class _SelectTopicsWidget extends StatelessWidget {
             ),
           ),
           value: topic.subscribed,
-          activeColor: Colors.grey,
+          activeColor: Colors.black,
           checkColor: Colors.white,
           onChanged: (value) {
             BlocProvider.of<PushNotificationBloc>(context).add(
