@@ -41,8 +41,7 @@ class EventTile extends StatelessWidget {
       }
       final jsonFirstEvent =
           Map<String, dynamic>.from(jsonDecode(request.first.payload));
-      if (request != null &&
-          Event.fromJson(jsonFirstEvent['event']).eventId == event.eventId &&
+      if (Event.fromJson(jsonFirstEvent['event']).eventId == event.eventId &&
           Event.fromJson(jsonFirstEvent['event']).startTime ==
               event.startTime) {
         return Container(
