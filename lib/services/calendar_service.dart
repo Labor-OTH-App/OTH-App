@@ -41,8 +41,10 @@ class CalendarService {
       final String newDeltaToken = responseData['deltaToken'];
 
       // save new delta token
-      final prefs = await SharedPreferences.getInstance();
-      unawaited(prefs.setString('deltaToken', newDeltaToken));
+      if (newDeltaToken != null) {
+        final prefs = await SharedPreferences.getInstance();
+        unawaited(prefs.setString('deltaToken', newDeltaToken));
+      }
 
       final parsedEvents = <Event>[];
 
@@ -104,7 +106,7 @@ class CalendarService {
       assert(data is List, 'The response data must be a list');
 
       final categories = <EventCategory>[];
-      for (final v in res.data) {
+      for (final v in data) {
         final category = EventCategory.fromJson(v);
         categories.add(category);
       }
