@@ -32,6 +32,8 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_event.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
+import 'package:oth_app/blocs/useful_links/useful_links_bloc.dart';
+import 'package:oth_app/blocs/useful_links/useful_links_event.dart';
 import 'package:oth_app/data/faculty_store.dart';
 import 'package:oth_app/helpers/clear_stores.dart';
 import 'package:oth_app/models/meta/faculty.dart';
@@ -54,6 +56,7 @@ Future<void> initBlocs(BuildContext context) async =>
       _initElection(context);
       _initFeatureButtonOrderBloc(context);
       _initPushNotificationBloc(context);
+      _initUsefulLinksBloc(context);
 
       //_initLocation(context);
       loadSelectedFacultyDetails(context);
@@ -119,6 +122,10 @@ void _initFeatureButtonOrderBloc(BuildContext context) {
 void _initPushNotificationBloc(BuildContext context) {
   BlocProvider.of<PushNotificationBloc>(context)
       .add(InitPushNotification(context));
+}
+
+void _initUsefulLinksBloc(BuildContext context) {
+  BlocProvider.of<UsefulLinksBloc>(context).add(InitLinks());
 }
 
 Future<void> loadSelectedFacultyDetails(BuildContext context) async {

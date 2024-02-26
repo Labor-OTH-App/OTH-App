@@ -43,6 +43,7 @@ dependencies:
   flutter_colorpicker: ^1.0.3
   flutter_datetime_picker_bdaya: ^2.0.0 # flutter_datetime_picker seems to be deprecated
   flutter_displaymode: ^0.6.0 # Temporary package until flutter removes the 60 Hz limit for android devices
+  flutter_icons_helper: ^0.0.5
   flutter_inappwebview: ^5.7.2+3
   flutter_launcher_icons: ^0.13.1
   flutter_local_notifications: ^14.0.0-dev.2

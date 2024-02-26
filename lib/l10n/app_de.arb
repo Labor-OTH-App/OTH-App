@@ -141,17 +141,15 @@
     "info_btn_feedback": "Feedback",
     "info_app_version": "Version",
     "info_app_version_loading": "Laden ...",
-
     "help_title": "Hilfe",
-
-    "color_change" : "Farbauswahl",
-
+    "color_change": "Farbauswahl",
     "useful_links_title": "Nützliche Links",
     "useful_links_divider_common": "Häufig gesucht",
     "useful_links_divider_study_organization": "Studienorganisation",
     "useful_links_divider_libraries": "Bibliotheken und Literatur",
     "useful_links_divider_offers": "Studierendenangebote",
     "useful_links_divider_other": "Weitere hilfreiche Links",
+    "useful_links_divider_pinned": "Angepinnt",
     "useful_links_btn_international_office": "Akademisches Auslandsamt",
     "useful_links_btn_general_study_counseling": "Allgemeine Studienberatung",
     "useful_links_btn_alumni": "Alumni",
@@ -182,7 +180,7 @@
     "useful_links_btn_studentbeans": "StudentBeans",
     "useful_links_btn_iamstudent": "iamstudent",
     "useful_links_btn_opening_hours": "Termine und Öffnungszeiten",
-
+    "useful_links_loading_error": "Ups! Beim Laden der Daten ist leider ein Fehler aufgetreten.\nBist du mit dem Internet verbunden?\nProbiere es ansonsten bitte später nochmal.",
     "acknowledgements_title": "Danksagung",
     "acknowledgements_text_1": "Im Namen aller Studierenden der OTH-Regensburg dankt die Studierendenvertretung allen Helfer:innen, der Hochschulleitung und vor allem den Entwickler:innen selbst für Ihre tatkräftige Unterstützung bei der Realisierung der OTH-App.",
     "acknowledgements_text_2": "Die ursprüngliche, lang überfällige, Idee einer Campus App entstammte der Studierendenvertretung bereits vor längerer Zeit. Im Wintersemester 18/19 nahm dies erste konkretere Züge an, als im Rahmen eines Studienmoduls in der Fakultät IM Studierende erste Klickdummies erstellten. Adrian Hammes und Simon Schwarzmann ebneten somit den Weg, dass im Wintersemester 19/20 endlich mit der konkreten Programmierung einer App gestartet werden konnte.",

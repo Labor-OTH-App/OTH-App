@@ -29,6 +29,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_building_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
+import 'package:oth_app/blocs/useful_links/useful_links_bloc.dart';
 import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/firebase_options.dart';
 import 'package:oth_app/helpers/data_helper.dart';
@@ -220,6 +221,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<PushNotificationBloc>(
           create: (_) => PushNotificationBloc(),
         ),
+        BlocProvider<UsefulLinksBloc>(create: (context) => UsefulLinksBloc()),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{

@@ -1,14 +1,35 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_icons_helper/flutter_icons_helper.dart';
+import 'package:oth_app/blocs/useful_links/useful_links_bloc.dart';
+import 'package:oth_app/blocs/useful_links/useful_links_event.dart';
+import 'package:oth_app/blocs/useful_links/useful_links_state.dart';
+import 'package:oth_app/models/useful_links/useful_link.dart';
+import 'package:oth_app/models/useful_links/useful_link_container.dart';
+import 'package:oth_app/models/useful_links/useful_link_group.dart';
 import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-class UsefulLinksScreen extends StatelessWidget {
+/// The useful links screen
+class UsefulLinksScreen extends StatefulWidget {
   const UsefulLinksScreen({Key key}) : super(key: key);
 
   static const routeName = '/useful-links-screen';
-  static const Map<String, String> linksToModuleHandBooks = {
+
+  @override
+  State<UsefulLinksScreen> createState() => _UsefulLinksScreenState();
+}
+
+/// The state for the useful links screen
+class _UsefulLinksScreenState extends State<UsefulLinksScreen> {
+  /// Mapping for the module handbook link
+  /// (to be replaced by a module handbook feature)
+  static const Map<String, String> _linksToModuleHandBooks = {
     'ANK': 'https://natur-kulturwissenschaften.oth-regensburg.de/studium#c7299',
     'ARC':
         'https://architektur.oth-regensburg.de/studium/studierende/katalog-der-modulhandbuecher',
@@ -22,33 +43,224 @@ class UsefulLinksScreen extends StatelessWidget {
     'EXT': ''
   };
 
-  Widget _buildDivider(String title, BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Text(
-          title,
-          style: TextStyle(
-            fontSize: Theme.of(context).textTheme.titleLarge.fontSize,
-            color: Theme.of(context).primaryColor,
+  AppLocalizations _loc;
+  Completer<void> _refreshCompleter;
+  IconHelper _iconHelper;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshCompleter = Completer<void>();
+    _iconHelper = IconHelper();
+  }
+
+  String _getLocalLinkName(UsefulLink link) {
+    if (_loc.localeName == 'de') {
+      return link.nameDe;
+    } else {
+      return link.nameEn;
+    }
+  }
+
+  String _getLocalGroupName(UsefulLinkGroup group) {
+    if (_loc.localeName == 'de') {
+      return group.nameDe;
+    } else {
+      return group.nameEn;
+    }
+  }
+
+  IconData _resolveIcon(String symbolId) {
+    if (symbolId == null) {
+      return null;
+    }
+    if (symbolId.contains('.')) {
+      return _iconHelper.getIconByName(symbolId);
+    }
+
+    return _iconHelper.getIconByName('MaterialIcons.$symbolId');
+  }
+
+  /// Refresh the useful links
+  Future<void> _refresh() async {
+    BlocProvider.of<UsefulLinksBloc>(context).add(UpdateLinks());
+    return _refreshCompleter.future;
+  }
+
+  /// Bloc listener -> buildUiOnState
+  Widget _usefulLinksListView() => BlocConsumer(
+        bloc: BlocProvider.of<UsefulLinksBloc>(context),
+        builder: buildUiOnState,
+        listener: buildUiOnState,
+      );
+
+  /// Handle state changes
+  Widget buildUiOnState(BuildContext context, UsefulLinksState state) {
+    if (state is UsefulLinksUninitialized) {
+      return _getLoadingContent();
+    } else if (state is UsefulLinksLoading) {
+      return _getLoadingContent();
+    } else if (state is UsefulLinksLoaded) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getLoadedContent(state.container);
+    } else if (state is UsefulLinksLoadingError) {
+      _refreshCompleter.complete();
+      _refreshCompleter = Completer();
+      return _getErrorContent();
+    }
+
+    // Treat all other cases as error
+    _refreshCompleter.complete();
+    _refreshCompleter = Completer();
+    return _getErrorContent();
+  }
+
+  /// Loading Indicator
+  Widget _getLoadingContent() => Center(
+        child: LoadingIndicator(context).get(),
+      );
+
+  /// Error text with refresh icon
+  Widget _getErrorContent() =>
+      _getRefreshableText(_loc.useful_links_loading_error);
+
+  /// Generalized Text with refresh icon
+  Widget _getRefreshableText(String text) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+              child: Center(
+                child: Text(
+                  text,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse('0xffcfd1d1')),
+              child: IconButton(
+                icon: const Icon(
+                  Icons.refresh_outlined,
+                  size: 30,
+                  color: Colors.black,
+                ),
+                tooltip: _loc.rss_feed_tooltip_refresh,
+                onPressed: _refresh,
+              ),
+            )
+          ],
+        ),
+      );
+
+  /// Build the UI from the [UsefulLinkContainer]
+  Widget _getLoadedContent(UsefulLinkContainer container) {
+    final ungrouped = container.ungrouped;
+    final groups = container.groups;
+    final list = <Widget>[];
+    final module = _buildListTileForModuleHandBooks();
+
+    // Make a group header for the ungrouped links if necessary
+    if (ungrouped != null || module != null) {
+      list.add(_buildDivider(_loc.useful_links_divider_pinned, Icons.push_pin));
+    }
+
+    // Build the ungrouped at the bottom
+    if (ungrouped != null) {
+      ungrouped.sort((a, b) => a.seqNr.compareTo(b.seqNr));
+      for (final link in ungrouped) {
+        list.add(
+          _buildListTile(
+            _getLocalLinkName(link),
+            link.url,
+            _resolveIcon(link.symbolId),
+          ),
+        );
+      }
+    }
+
+    // Append the module handbook at the end of the ungrouped list
+    if (module != null) {
+      list.add(module);
+    }
+
+    // Append all groups
+    if (groups != null) {
+      groups?.sort((a, b) => a.seqNr.compareTo(b.seqNr));
+
+      for (final group in groups) {
+        // Only display groups that contain links
+        if (group.links != null && group.links.isNotEmpty) {
+          // Create the head divider (symbolizing the group)
+          list.add(
+            _buildDivider(
+              _getLocalGroupName(group),
+              _resolveIcon(group.symbolId),
+            ),
+          );
+
+          // Append the links of the group
+          final links = group.links..sort((a, b) => a.seqNr.compareTo(b.seqNr));
+          for (final link in links) {
+            list.add(
+              _buildListTile(
+                _getLocalLinkName(link),
+                link.url,
+                _resolveIcon(link.symbolId),
+              ),
+            );
+          }
+        }
+      }
+    }
+
+    return ListView(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      children: ListTile.divideTiles(
+        context: context,
+        tiles: list,
+      ),
+    );
+  }
+
+  /// Build a (group) divider
+  Widget _buildDivider(String title, IconData icon) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: ListTile(
+          leading: Icon(icon, size: 35),
+          title: Text(
+            title,
+            style: TextStyle(
+              fontSize: Theme.of(context).textTheme.titleLarge.fontSize,
+              color: Theme.of(context).primaryColor,
+            ),
           ),
         ),
       );
 
-  Widget _buildListTile(String name, String link, IconData icon) => ListTile(
-        leading: Icon(icon, size: 35),
-        title: Text(name),
-        onTap: () async =>
-            launchUrlString(link, mode: LaunchMode.externalApplication),
+  /// Build a link entry
+  Widget _buildListTile(String name, String link, IconData icon) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: ListTile(
+          leading: Icon(icon, size: 35),
+          title: Text(name),
+          onTap: () async =>
+              launchUrlString(link, mode: LaunchMode.externalApplication),
+        ),
       );
 
-  Widget _buildListTileForModuleHandBooks(
-    AppLocalizations loc,
-    BuildContext context,
-  ) {
+  /// Build the module handbook entry
+  /// (to be replaced by a future module handbook feature)
+  Widget _buildListTileForModuleHandBooks() {
     var link = '';
     final selectedFaculty =
         Provider.of<Config>(context, listen: false).selectedFaculty;
 
-    linksToModuleHandBooks.forEach((key, value) {
+    _linksToModuleHandBooks.forEach((key, value) {
       if (key == selectedFaculty) {
         link = value;
       }
@@ -56,171 +268,28 @@ class UsefulLinksScreen extends StatelessWidget {
 
     if (link.isEmpty == false) {
       return _buildListTile(
-        '${loc.useful_links_btn_faculty_modules} ($selectedFaculty)',
+        '${_loc.useful_links_btn_faculty_modules} ($selectedFaculty)',
         link,
         Icons.view_module,
       );
     }
 
-    return const Text('');
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context);
+    _loc = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc.useful_links_title.toUpperCase()),
+        title: Text(_loc.useful_links_title.toUpperCase()),
+        centerTitle: true,
       ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        children: ListTile.divideTiles(
-          context: context,
-          tiles: <Widget>[
-            _buildDivider(loc.useful_links_divider_common, context),
-            _buildListTile(
-              loc.useful_links_btn_webmail,
-              'https://exchange.hs-regensburg.de/owa/',
-              Icons.email,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_timetable,
-              'https://kephiso.webuntis.com/WebUntis/?school=OTH-Regensburg#/basic/login',
-              Icons.schedule,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_elo,
-              'https://elearning.hs-regensburg.de/',
-              Icons.view_list,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_opening_hours,
-              'https://www.oth-regensburg.de/die-oth/termine-und-oeffnungszeiten/',
-              Icons.calendar_today,
-            ),
-            _buildListTileForModuleHandBooks(loc, context),
-            _buildDivider(loc.useful_links_divider_study_organization, context),
-            _buildListTile(
-              loc.useful_links_btn_hisinone,
-              'https://hisinone-studium.oth-regensburg.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?chco=y',
-              Icons.turned_in_outlined,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_examination_schedule,
-              'https://java.fh-regensburg.de/ptp/index.xhtml',
-              Icons.today_rounded,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_general_study_counseling,
-              'https://www.oth-regensburg.de/die-oth/einrichtungen/allgemeine-studienberatung',
-              Icons.question_answer_outlined,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_first_semester_guide,
-              'https://stuv.othr.de/dein-studienguide/',
-              Icons.info_outline,
-            ),
-            _buildDivider(loc.useful_links_divider_libraries, context),
-            _buildListTile(
-              loc.useful_links_btn_library,
-              'https://bibliothek.oth-regensburg.de/',
-              Icons.library_books,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_regensburg_library_catalog,
-              'https://www.regensburger-katalog.de/TouchPoint/start.do?Language=de&View=ubr&Branch=0',
-              Icons.menu_book,
-            ),
-            _buildDivider(loc.useful_links_divider_offers, context),
-            _buildListTile(
-              loc.useful_links_btn_unidays,
-              'https://www.myunidays.com/',
-              Icons.shopping_bag_outlined,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_studentbeans,
-              'https://www.studentbeans.com/',
-              Icons.shopping_bag_outlined,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_iamstudent,
-              'https://www.iamstudent.de/',
-              Icons.shopping_bag_outlined,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_software_for_students,
-              'https://www.oth-regensburg.de/die-oth/einrichtungen/rechenzentrum/software-und-lizenzen/software-fuer-studierende',
-              Icons.settings_system_daydream_sharp,
-            ),
-            _buildDivider(loc.useful_links_divider_other, context),
-            _buildListTile(
-              loc.useful_links_btn_international_office,
-              'https://www.oth-regensburg.de/studieren/international',
-              Icons.local_airport_sharp,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_alumni,
-              'https://alumni.oth-regensburg.de/',
-              Icons.school,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_sexual_harassment,
-              'https://www.oth-regensburg.de/die-oth/einrichtungen/gleichstellung-und-vielfalt/diskriminierung-und-sexuelle-belaestigung',
-              Icons.group_outlined,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_family_office,
-              'https://www.oth-regensburg.de/die-oth/einrichtungen/allgemeine-studienberatung/familienbuero',
-              Icons.family_restroom,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_healthy_university,
-              'https://www.oth-regensburg.de/die-oth/einrichtungen/gesunde-hochschule',
-              Icons.local_hospital,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_disability_guide,
-              'https://www.oth-regensburg.de/fileadmin/Bereiche/Abteilung_Studium/Im_Studium/ASB_und_ACS/Hochschulfuehrer-Studieren-mit-Behinderung_September_2022.pdf',
-              Icons.accessible,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_family_caregivers,
-              'https://www.oth-regensburg.de/die-oth/einrichtungen/allgemeine-studienberatung/familienbuero/pflegende-angehoerige',
-              Icons.medical_services,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_shop,
-              'https://oth-shop.de/',
-              Icons.shopping_cart_sharp,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_psychosocial_counseling,
-              'https://www.oth-regensburg.de/die-oth/einrichtungen/allgemeine-studienberatung/psychosoziale-beratung',
-              Icons.group_outlined,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_student_council,
-              'https://stuv.othr.de/',
-              Icons.group_rounded,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_urwalking,
-              'https://urwalking.ur.de/navi/?dest=%5B156,6,Zentralbibliothek%5D&destlabel=Auskunft-Information&v=ur',
-              Icons.directions_walk,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_societies,
-              'https://stuv.othr.de/dein-studienguide/studentische-vereine-und-hochschulgruppen/',
-              Icons.groups,
-            ),
-            _buildListTile(
-              loc.useful_links_btn_virtual_nanny,
-              'https://virtualnanny.de/home',
-              Icons.child_care,
-            ),
-          ],
-        ),
+      body: RefreshIndicator(
+        color: Theme.of(context).primaryColor,
+        onRefresh: _refresh,
+        child: _usefulLinksListView(),
       ),
     );
   }
