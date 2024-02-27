@@ -13,8 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class CalendarService {
   final BaseService _baseService = BaseService();
 
-  static const int _fetchMaxMonthBack = 1;
-  static const int _fetchMaxMonthForward = 4;
+  static const int _fetchMaxMonthBack = 12;
+  static const int _fetchMaxMonthForward = 12;
 
   Future<List<Event>> getEvents({
     String deltaToken = '',
