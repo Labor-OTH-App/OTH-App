@@ -21,6 +21,8 @@ class APIConfig {
   ///
   static const String facultyPath = '/faculty';
   static const String lecturesPath = '/lectures';
+  static const String professorsPath = '/lecturers';
+  static const String semestersPath = '/semesters';
 
   ///
   /// Paths for roomfinder endpoint
@@ -67,6 +69,7 @@ class APIConfig {
   ///
   static const String electionInfoApi = '/election';
   static const String electionCandidatesApi = '/candidates';
+
   // Election SoSe 2022 (Change for upcoming elections)
   static const String electionGeneralInfoUrl =
       'https://www.oth-regensburg.de/die-oth/organisation/hochschulwahl';
@@ -78,6 +81,11 @@ class APIConfig {
   ///
   static const String urWalkingUrl =
       'https://urwalking.uni-regensburg.de/navi/';
+
+  ///
+  /// URL for useful links
+  ///
+  static const String usefulLinksContainerPath = '/usefulLinks';
 }
 
 enum ApiMode {

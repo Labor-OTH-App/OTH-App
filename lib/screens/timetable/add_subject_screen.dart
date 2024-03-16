@@ -3,10 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_state.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_event.dart';
+import 'package:oth_app/blocs/timetable/timetable_state.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/helpers/notifications_helper.dart';
 import 'package:oth_app/helpers/timetable/timetable_timechange_helper.dart';
@@ -288,9 +287,9 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
   }
 
   Future<SemesterPeriod> getCurrentPeriod() async {
-    final state = BlocProvider.of<MetaDataBloc>(context).state;
+    final state = BlocProvider.of<TimetableBloc>(context).state;
     List<SemesterPeriod> periods;
-    if (state is MetaDataLoaded) {
+    if (state is TimetableLoaded) {
       periods = state.metaData.semesterPeriods;
     } else {
       final loading = LoadingIndicator(context);

@@ -52,12 +52,12 @@ class Building {
 
   // returns all rooms of a selected floor
   List<Room> getRoomsOfFloor(int floor) {
-    final rooms = <Room>[];
+    final r = <Room>[];
     for (final room in rooms) {
       if (floor == room.floor) {
-        rooms.add(room);
+        r.add(room);
       }
     }
-    return rooms;
+    return r;
   }
 }

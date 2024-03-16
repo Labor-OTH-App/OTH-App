@@ -7,14 +7,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
-import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_state.dart';
-import 'package:oth_app/data/faculty_store.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_state.dart';
 import 'package:oth_app/data/timetable_store.dart';
 import 'package:oth_app/models/meta/professor.dart';
 import 'package:oth_app/models/timetable/lecture.dart';
 import 'package:oth_app/models/timetable/subject.dart';
 import 'package:oth_app/providers/config.dart';
+import 'package:oth_app/repositories/professor_repository.dart';
 import 'package:provider/provider.dart';
 
 class SubjectForm extends StatefulWidget {
@@ -120,12 +120,12 @@ class _SubjectFormState extends State<SubjectForm> {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       final selectedFaculty =
           Provider.of<Config>(context, listen: false).selectedFaculty;
-      final faculties =
-          await FacultyStore.instance.getFacultyByIdentifier(selectedFaculty);
+      final professors = await ProfessorRepository.instance
+          .getProfessorsOfFaculty(selectedFaculty);
 
       _professors
         ..clear()
-        ..addAll(faculties.professors ?? [])
+        ..addAll(professors ?? [])
         ..sort((a, b) => a.longName.compareTo(b.longName));
     });
   }
@@ -268,12 +268,12 @@ class _SubjectFormState extends State<SubjectForm> {
         width: MediaQuery.of(context).size.width - 132,
         height: textFieldHeight,
         decoration: _getBoxDecoration(),
-        child: BlocBuilder<LectureBloc, LectureState>(
-          bloc: BlocProvider.of<LectureBloc>(context),
+        child: BlocBuilder<FacultyBloc, FacultyState>(
+          bloc: BlocProvider.of<FacultyBloc>(context),
           builder: (context, state) {
-            if (state is LectureLoading) {
+            if (state is FacultyLoading) {
               return _buildDefaultTextFormField();
-            } else if (state is LectureLoaded) {
+            } else if (state is FacultyLoaded) {
               _lectures = state.lectures;
               return _buildTypeAheadFormField();
             }

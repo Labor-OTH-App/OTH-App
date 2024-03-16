@@ -14,14 +14,14 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
+import 'package:oth_app/blocs/calendar_event/calendar_event_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
-import 'package:oth_app/blocs/data/data_bloc.dart';
 import 'package:oth_app/blocs/election/candidate_bloc.dart';
 import 'package:oth_app/blocs/election/election_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
 import 'package:oth_app/blocs/feature_button_order/feature_button_order_bloc_dart.dart';
 import 'package:oth_app/blocs/job_market/job_market_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
-import 'package:oth_app/blocs/meta/meta_bloc.dart';
+import 'package:oth_app/blocs/news_feed/feed_selector_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/push_notification/push_notification_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/nearestroomfinder_bloc.dart';
@@ -29,6 +29,7 @@ import 'package:oth_app/blocs/roomfinder/roomfinder_bloc.dart';
 import 'package:oth_app/blocs/roomfinder/roomfinder_building_bloc.dart';
 import 'package:oth_app/blocs/timetable/timetable_bloc.dart';
 import 'package:oth_app/blocs/university_room/room_bloc.dart';
+import 'package:oth_app/blocs/useful_links/useful_links_bloc.dart';
 import 'package:oth_app/config/debug_config.dart';
 import 'package:oth_app/firebase_options.dart';
 import 'package:oth_app/helpers/data_helper.dart';
@@ -187,8 +188,9 @@ class OthApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => Config()),
         ChangeNotifierProvider(create: (_) => LanguagesStore()),
         // Bloc
-        BlocProvider<DataBloc>(create: (context) => DataBloc()),
-        BlocProvider<MetaDataBloc>(create: (context) => MetaDataBloc()),
+        BlocProvider<CalendarEventBloc>(
+          create: (context) => CalendarEventBloc(),
+        ),
         BlocProvider<CalendarBloc>(create: (context) => CalendarBloc()),
         BlocProvider<RoomFinderBloc>(create: (context) => RoomFinderBloc()),
         BlocProvider<NearestRoomFinderBloc>(
@@ -200,13 +202,14 @@ class OthApp extends StatelessWidget {
         BlocProvider<JobMarketBloc>(create: (context) => JobMarketBloc()),
         BlocProvider<TimetableBloc>(create: (context) => TimetableBloc()),
         BlocProvider<NewsFeedBloc>(create: (context) => NewsFeedBloc()),
+        BlocProvider<FeedSelectorBloc>(create: (context) => FeedSelectorBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
         BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()),
         BlocProvider<BusConnectionPlanBloc>(
           create: (context) => BusConnectionPlanBloc(),
         ),
-        BlocProvider<LectureBloc>(
-          create: (context) => LectureBloc(
+        BlocProvider<FacultyBloc>(
+          create: (context) => FacultyBloc(
             Provider.of<Config>(context, listen: false),
           ),
         ),
@@ -218,6 +221,7 @@ class OthApp extends StatelessWidget {
         BlocProvider<PushNotificationBloc>(
           create: (_) => PushNotificationBloc(),
         ),
+        BlocProvider<UsefulLinksBloc>(create: (context) => UsefulLinksBloc()),
       ],
       child: Shortcuts(
         shortcuts: <LogicalKeySet, Intent>{

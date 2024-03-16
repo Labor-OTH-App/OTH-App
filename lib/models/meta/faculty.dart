@@ -51,7 +51,7 @@ class Faculty {
   Map<String, dynamic> toMap() => {
         'name': name,
         'identifier': identifier,
-        'feeds': feeds.map((feed) => feed.toMap()).toList(),
+        'feeds': feeds?.map((feed) => feed.toMap())?.toList(),
         'selectedInFeed': selectedInFeed,
         'color': color?.toString()?.substring(10, color.toString().length - 1),
         'semesters': semesters?.map((semester) => semester.toMap())?.toList(),

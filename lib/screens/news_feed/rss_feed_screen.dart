@@ -6,10 +6,11 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
-import 'package:oth_app/models/news_feed/feed_item.dart';
+import 'package:oth_app/models/news_feed/feed_result.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:oth_app/widgets/rss_feed/faculty_filter_dialog.dart';
 import 'package:oth_app/widgets/rss_feed/feed_item_widget.dart';
+import 'package:oth_app/widgets/rss_feed/feed_status_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class RssFeedScreen extends StatefulWidget {
@@ -17,6 +18,7 @@ class RssFeedScreen extends StatefulWidget {
 
   static const routeName = '/rss_feed_screen';
 
+  /// Get the last visitation date for new items indicator in home screen
   static Future<DateTime> getLastVisitedDate() async {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.containsKey('last_visited_news_feed')) {
@@ -49,11 +51,13 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     _refreshCompleter = Completer<void>();
   }
 
+  /// Refresh the newsfeed
   Future<void> _refresh() async {
     BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
     return _refreshCompleter.future;
   }
 
+  /// Generate the AppBar
   Widget _appBarView() => AppBar(
         title: Text(_loc.rss_feed_title.toUpperCase()),
         centerTitle: true,
@@ -69,12 +73,14 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
         ],
       );
 
+  /// Bloc listener -> buildUiOnState
   Widget _feedItemsListView() => BlocConsumer(
         bloc: BlocProvider.of<NewsFeedBloc>(context),
         builder: buildUiOnState,
         listener: buildUiOnState,
       );
 
+  /// Handle state changes
   Widget buildUiOnState(BuildContext context, NewsFeedState state) {
     if (state is NewsFeedUninitialized) {
       return _getLoadingContent();
@@ -83,7 +89,7 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     } else if (state is NewsFeedLoaded) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
-      return _getLoadedContent(state.feedItems);
+      return _getLoadedContent(state.feedResult);
     } else if (state is NewsFeedLoadingError) {
       _refreshCompleter.complete();
       _refreshCompleter = Completer();
@@ -94,59 +100,68 @@ class _RssFeedScreenState extends State<RssFeedScreen> {
     return _getErrorContent();
   }
 
+  /// Loading Indicator
   Widget _getLoadingContent() => Center(
         child: LoadingIndicator(context).get(),
       );
 
+  /// Error text with refresh icon
   Widget _getErrorContent() => _getRefreshableText(_loc.rss_feed_loading_error);
 
-  // Generalized Text with refresh icon
-  Widget _getRefreshableText(String text) => RefreshIndicator(
-        onRefresh: _refresh,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-                child: Center(
-                  child: Text(
-                    text,
-                    textAlign: TextAlign.center,
-                  ),
+  /// Generalized Text with refresh icon
+  Widget _getRefreshableText(String text) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+              child: Center(
+                child: Text(
+                  text,
+                  textAlign: TextAlign.center,
                 ),
               ),
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: Color(int.parse('0xffcfd1d1')),
-                child: IconButton(
-                  icon: const Icon(
-                    Icons.refresh_outlined,
-                    size: 30,
-                    color: Colors.black,
-                  ),
-                  tooltip: _loc.rss_feed_tooltip_refresh,
-                  onPressed: _refresh,
+            ),
+            CircleAvatar(
+              radius: 28,
+              backgroundColor: Color(int.parse('0xffcfd1d1')),
+              child: IconButton(
+                icon: const Icon(
+                  Icons.refresh_outlined,
+                  size: 30,
+                  color: Colors.black,
                 ),
-              )
-            ],
-          ),
+                tooltip: _loc.rss_feed_tooltip_refresh,
+                onPressed: _refresh,
+              ),
+            )
+          ],
         ),
       );
 
-  Widget _getLoadedContent(List<FeedItem> feedItems) {
-    if (feedItems.isEmpty) {
-      // Show notice if list is empty
-      return _getRefreshableText(_loc.rss_feed_no_items);
-    }
-
-    return ListView.builder(
-      itemCount: feedItems.length,
-      itemBuilder: (context, index) =>
-          FeedItemWidget(feedItem: feedItems[index]),
-    );
-  }
+  /// Build the UI from the [FeedResult]
+  Widget _getLoadedContent(FeedResult feedResult) => Column(
+        children: [
+          if (feedResult.resultStatus != FeedResultStatus.success &&
+              feedResult.resultStatus != FeedResultStatus.none)
+            // Show status if failures occured
+            FeedStatusWidget(feedResult: feedResult)
+          else
+            Container(),
+          if (feedResult.items.isEmpty)
+            // Show notice if list is empty
+            _getRefreshableText(_loc.rss_feed_no_items)
+          else
+            Expanded(
+              child: ListView.builder(
+                itemCount: feedResult.items.length,
+                itemBuilder: (context, index) =>
+                    FeedItemWidget(feedItem: feedResult.items[index]),
+              ),
+            ),
+        ],
+      );
 
   @override
   Widget build(BuildContext context) {

@@ -4,18 +4,21 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:oth_app/blocs/lecture/lecture_bloc.dart';
-import 'package:oth_app/blocs/lecture/lecture_event.dart';
+import 'package:oth_app/blocs/faculty/faculty_bloc.dart';
+import 'package:oth_app/blocs/faculty/faculty_event.dart';
+import 'package:oth_app/blocs/news_feed/feed_selector_bloc.dart';
+import 'package:oth_app/blocs/news_feed/feed_selector_state.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_event.dart';
-import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/data/faculty_store.dart';
-import 'package:oth_app/helpers/news_feed/rss_feed_helpers.dart';
+import 'package:oth_app/helpers/news_feed/general_feed_helper.dart'
+    as genfeedhelper;
 import 'package:oth_app/models/meta/faculty.dart';
 import 'package:oth_app/models/news_feed/feed.dart';
 import 'package:oth_app/widgets/loading_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Feed Selection Dialog (Faculties + Additional feeds)
 class FacultyFilterDialog extends StatefulWidget {
   const FacultyFilterDialog({Key key}) : super(key: key);
 
@@ -24,15 +27,17 @@ class FacultyFilterDialog extends StatefulWidget {
 }
 
 class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
-  final List<Faculty> _faculties = [];
+  List<Faculty> _faculties = [];
 
   AppLocalizations _loc;
   List<Feed> _additionalFeeds = [];
 
+  /// Loading indicator
   Widget _getLoadingContent() => Center(
         child: LoadingIndicator(context).get(),
       );
 
+  /// Persist selection changes in additional feeds
   Future<void> _updateAdditionalSelectedFeeds(
     List<Feed> additionalFeeds,
   ) async {
@@ -44,6 +49,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     unawaited(prefs.setStringList('selected_feeds', feeds));
   }
 
+  /// Get padded error text
   Widget _getErrorContent() => Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
@@ -59,42 +65,20 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
     return AlertDialog(
       title: Text(_loc.rss_feed_faculty_filter_dialog_title),
       content: BlocBuilder(
-        bloc: BlocProvider.of<NewsFeedBloc>(context),
+        bloc: BlocProvider.of<FeedSelectorBloc>(context),
         builder: (context, state) {
-          if (state is NewsFeedUninitialized) {
+          if (state is FeedSelectorUninitialized) {
             return _getLoadingContent();
-          } else if (state is NewsFeedLoading) {
+          } else if (state is FeedSelectorLoading) {
             return _getLoadingContent();
-          } else if (state is NewsFeedLoaded) {
-            for (final faculty in state.faculties) {
-              if (_faculties.singleWhere(
-                    (element) => element.identifier == faculty.identifier,
-                    orElse: () => null,
-                  ) ==
-                  null) {
-                _faculties.add(Faculty.fromJson(faculty.toMap()));
-              }
-            }
-            _additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
-            if (state.additionalFeeds != null) {
-              for (final feed in state.additionalFeeds) {
-                _additionalFeeds
-                    .singleWhere((element) => element.alias == feed.alias)
-                    .selected = true;
-              }
-            }
-            for (final feed in _additionalFeeds) {
-              if (feed.selected == null) {
-                _additionalFeeds
-                    .singleWhere((element) => element.alias == feed.alias)
-                    .selected = false;
-              }
-            }
+          } else if (state is FeedSelectorLoaded) {
+            _faculties = state.faculties;
+            _additionalFeeds = state.additionalFeeds;
             return FacultyList(
               faculties: _faculties,
               additionalFeeds: _additionalFeeds,
             );
-          } else if (state is NewsFeedLoadingError) {
+          } else if (state is FeedSelectorFailed) {
             return _getErrorContent();
           }
 
@@ -120,7 +104,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
                   .update(_faculties, saveFeedSelection: false);
               final feeds = <Feed>[];
               for (final feed in _additionalFeeds) {
-                if (feed.selected) {
+                if (feed.selected == true) {
                   feeds.add(feed);
                 }
               }
@@ -128,7 +112,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
 
               if (mounted) {
                 BlocProvider.of<NewsFeedBloc>(context).add(UpdateNewsFeed());
-                BlocProvider.of<LectureBloc>(context).add(UpdateLecture());
+                BlocProvider.of<FacultyBloc>(context).add(UpdateFaculty());
               }
             }
 
@@ -142,6 +126,7 @@ class _FacultyFilterDialogState extends State<FacultyFilterDialog> {
   }
 }
 
+/// Widget for the faculty list
 class FacultyList extends StatefulWidget {
   const FacultyList({Key key, @required this.faculties, this.additionalFeeds})
       : super(key: key);
@@ -173,32 +158,21 @@ class _FacultyListState extends State<FacultyList> {
     _additionalFeeds = widget.additionalFeeds;
   }
 
+  /// Update the selection when select all is applied
   void _handleAllSelected(bool allSelected) {
-    if (allSelected) {
+    setState(() {
       for (var i = 0; i < _faculties.length; i++) {
-        setState(() {
-          _faculties[i].selectedInFeed = true;
-          if (i < _additionalFeeds.length) {
-            _additionalFeeds[i].selected = true;
-          }
-        });
+        _faculties[i].selectedInFeed = allSelected;
       }
-    } else {
-      for (var i = 0; i < _faculties.length; i++) {
-        setState(() {
-          _faculties[i].selectedInFeed = false;
-          if (i < _additionalFeeds.length) {
-            _additionalFeeds[i].selected = false;
-          }
-        });
+      for (var i = 0; i < _additionalFeeds.length; i++) {
+        _additionalFeeds[i].selected = allSelected;
       }
-    }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     _loc = AppLocalizations.of(context);
-    final additionalFeeds = RssFeedHelpers().getAdditionalFeeds();
 
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.9,
@@ -213,15 +187,17 @@ class _FacultyListState extends State<FacultyList> {
             if (index == 0) {
               return CheckboxListTile(
                 activeColor: Theme.of(context).primaryColor,
-                value: _faculties
-                    .every((faculty) => faculty.selectedInFeed == true),
+                value: _faculties.every((faculty) => faculty.selectedInFeed) &&
+                    _additionalFeeds.every(_isFeedSelected),
                 onChanged: _handleAllSelected,
                 title: Text(_loc.rss_feed_faculty_filter_select_all),
               );
             } else if (index > _faculties.length) {
               return CheckboxListTile(
                 activeColor: Theme.of(context).primaryColor,
-                value: _additionalFeeds[index - _faculties.length - 1].selected,
+                value: _isFeedSelected(
+                  _additionalFeeds[index - _faculties.length - 1],
+                ),
                 onChanged: (changedValue) {
                   setState(() {
                     _additionalFeeds[index - _faculties.length - 1].selected =
@@ -229,7 +205,10 @@ class _FacultyListState extends State<FacultyList> {
                   });
                 },
                 title: Text(
-                  additionalFeeds[index - _faculties.length - 1].alias,
+                  genfeedhelper.getLocalizedFeedName(
+                    _additionalFeeds[index - _faculties.length - 1].alias,
+                    _loc,
+                  ),
                 ),
               );
             } else if (![''].contains(_faculties[index - 1].identifier)) {
@@ -242,19 +221,33 @@ class _FacultyListState extends State<FacultyList> {
                     _faculties[index - 1].selectedInFeed = changedValue;
                   });
                 },
-                title: Text(_faculties[index - 1].name),
+                title: Text(
+                  genfeedhelper.getLocalizedFeedName(
+                    _faculties[index - 1].identifier,
+                    _loc,
+                  ),
+                ),
               );
             } else {
               return CheckboxListTile(
                 onChanged: null,
                 activeColor: Theme.of(context).primaryColor,
                 value: _faculties[index - 1].selectedInFeed,
-                title: Text(_faculties[index - 1].name),
+                title: Text(
+                  genfeedhelper.getLocalizedFeedName(
+                    _faculties[index - 1].identifier,
+                    _loc,
+                  ),
+                ),
               );
             }
           },
         ),
       ),
     );
+  }
+
+  bool _isFeedSelected(Feed feed) {
+    return feed.selected != null && feed.selected;
   }
 }
