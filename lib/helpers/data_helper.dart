@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
-import 'package:oth_app/blocs/bus_connection/bus_connection_event.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_event.dart';
 import 'package:oth_app/blocs/calendar_event/calendar_event_bloc.dart';
@@ -51,7 +49,6 @@ Future<void> initBlocs(BuildContext context) async =>
       _initJobMarket(context);
       _initCanteenPlan(context);
       _initFacultyBloc(context);
-      _initBusConnectionPlan(context);
       _initCandidateBloc(context);
       _initElection(context);
       _initFeatureButtonOrderBloc(context);
@@ -100,10 +97,6 @@ void _initCanteenPlan(BuildContext context) {
 
 void _initFacultyBloc(BuildContext context) {
   BlocProvider.of<FacultyBloc>(context).add(InitFaculty());
-}
-
-void _initBusConnectionPlan(BuildContext context) {
-  BlocProvider.of<BusConnectionPlanBloc>(context).add(InitBusConnectionPlan());
 }
 
 void _initCandidateBloc(BuildContext context) {

@@ -14,7 +14,6 @@ import 'package:oth_app/blocs/job_market/job_market_state.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_bloc.dart';
 import 'package:oth_app/blocs/news_feed/news_feed_state.dart';
 import 'package:oth_app/models/urwalking_screen_arguments.dart';
-import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
 import 'package:oth_app/screens/info/useful_links_screen.dart';
@@ -39,7 +38,6 @@ class RearrangeableFeaturePageview extends StatefulWidget {
 // The names of the enum-values can not be changed because they are used
 // to build the feature buttons
 enum Feature {
-  busplans,
   calendar,
   canteen,
   // ignore: constant_identifier_names
@@ -652,18 +650,7 @@ class _RearrangeableFeaturePageviewState
         Feature.job_market,
       ),
     )
-    ..putIfAbsent(
-      Feature.busplans,
-      () => _buildDraggableFeatureNavButton(
-        'assets/icons/nav_menu/bus.png',
-        _loc.reorderable_feature_nav_bus_schedule.toUpperCase(),
-        () async => Navigator.pushNamed(
-          context,
-          BusConnectionOverviewScreen.routeName,
-        ),
-        Feature.busplans,
-      ),
-    )
+
     ..putIfAbsent(
       Feature.useful_links,
       () => _buildDraggableFeatureNavButton(
