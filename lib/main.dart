@@ -12,7 +12,6 @@ import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
-import 'package:oth_app/blocs/bus_connection/bus_connection_bloc.dart';
 import 'package:oth_app/blocs/calendar/calendar_bloc.dart';
 import 'package:oth_app/blocs/calendar_event/calendar_event_bloc.dart';
 import 'package:oth_app/blocs/canteen/canteen_bloc.dart';
@@ -42,7 +41,6 @@ import 'package:oth_app/models/election/election_info.dart';
 import 'package:oth_app/models/timetable/timetable_occurrence_screen_arguments.dart';
 import 'package:oth_app/providers/config.dart';
 import 'package:oth_app/repositories/election_repository.dart';
-import 'package:oth_app/screens/bus_connection/bus_connection_overview_screen.dart';
 import 'package:oth_app/screens/calendar/calendar_overview_screen.dart';
 import 'package:oth_app/screens/calendar/event_detail_screen.dart';
 import 'package:oth_app/screens/canteen/canteen_screen.dart';
@@ -205,9 +203,6 @@ class OthApp extends StatelessWidget {
         BlocProvider<FeedSelectorBloc>(create: (context) => FeedSelectorBloc()),
         BlocProvider<CanteenPlanBloc>(create: (context) => CanteenPlanBloc()),
         BlocProvider<CandidateBloc>(create: (context) => CandidateBloc()),
-        BlocProvider<BusConnectionPlanBloc>(
-          create: (context) => BusConnectionPlanBloc(),
-        ),
         BlocProvider<FacultyBloc>(
           create: (context) => FacultyBloc(
             Provider.of<Config>(context, listen: false),
@@ -260,8 +255,6 @@ class OthApp extends StatelessWidget {
               HomeScreen.routeName: (ctx) => const HomeScreen(),
               CalendarOverviewScreen.routeName: (ctx) =>
                   const CalendarOverviewScreen(),
-              BusConnectionOverviewScreen.routeName: (ctx) =>
-                  const BusConnectionOverviewScreen(),
               CanteenOverviewScreen.routeName: (ctx) =>
                   const CanteenOverviewScreen(),
               FirstConfigScreen.routeName: (ctx) => const FirstConfigScreen(),

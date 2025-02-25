@@ -57,14 +57,6 @@ class APIConfig {
       'https://www.stwno.de/infomax/daten-extern/html/speiseplan-render.php';
 
   ///
-  /// URL for bus connection plan
-  ///
-  static const String busConnectionApi =
-      'https://www.bayern-fahrplan.de/xhr_departures_monitor?limit=50&zope_command=dm_next&nameInfo_dm=';
-  static const String busConnectionLineApi =
-      'https://www.bayern-fahrplan.de/xhr_stopseq_leg?';
-
-  ///
   /// URL for election
   ///
   static const String electionInfoApi = '/election';
