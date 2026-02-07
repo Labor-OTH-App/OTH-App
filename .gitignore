@@ -4,6 +4,7 @@
 # expo
 /src/.gitignore
 /src/.expo/
+/src/expo-env.d.ts
 
 # generated native folders
 /src/android/
