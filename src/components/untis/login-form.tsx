@@ -1,5 +1,6 @@
 import { useAppTheme } from '@/contexts/theme-context';
-import React from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import React, { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -26,6 +27,7 @@ export function LoginForm({
 }: LoginFormProps) {
     const { colors } = useAppTheme();
     const styles = createStyles(colors);
+    const [showPassword, setShowPassword] = useState(false);
 
     return (
         <SafeAreaView style={styles.container}>
@@ -39,14 +41,23 @@ export function LoginForm({
                     autoCapitalize="none"
                     placeholderTextColor={colors.textSecondary}
                 />
-                <TextInput
-                    style={styles.input}
-                    placeholder="Password"
-                    value={password}
-                    onChangeText={onPasswordChange}
-                    secureTextEntry
-                    placeholderTextColor={colors.textSecondary}
-                />
+                <View style={styles.passwordContainer}>
+                    <TextInput
+                        style={[styles.input, styles.passwordInput]}
+                        placeholder="Password"
+                        value={password}
+                        onChangeText={onPasswordChange}
+                        secureTextEntry={!showPassword}
+                        placeholderTextColor={colors.textSecondary}
+                    />
+                    <Pressable
+                        style={styles.toggleButton}
+                        onPress={() => setShowPassword((s) => !s)}
+                        accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                        <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={20} color={colors.primary} />
+                    </Pressable>
+                </View>
                 <Pressable
                     style={styles.checkboxContainer}
                     onPress={() => onSaveCredentialsChange(!saveCredentials)}
@@ -141,6 +152,26 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
         primaryButtonText: {
             color: '#fff',
             fontSize: 16,
+            fontWeight: '600',
+        },
+        passwordContainer: {
+            position: 'relative',
+            marginBottom: 12,
+        },
+        passwordInput: {
+            paddingRight: 80,
+        },
+        toggleButton: {
+            position: 'absolute',
+            right: 10,
+            top: 14,
+            height: 20,
+            justifyContent: 'center',
+            alignItems: 'center',
+            paddingHorizontal: 8,
+        },
+        toggleText: {
+            color: colors.primary,
             fontWeight: '600',
         },
     });
