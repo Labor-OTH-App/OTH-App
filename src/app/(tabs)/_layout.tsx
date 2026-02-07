@@ -1,0 +1,71 @@
+import { useAppTheme } from '@/contexts/theme-context';
+import { Ionicons } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
+import React from 'react';
+import { Image } from 'react-native';
+
+import { HapticTab } from '@/components/haptic-tab';
+
+export default function TabLayout() {
+  const { colors } = useAppTheme();
+
+  return (
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarStyle: {
+          backgroundColor: colors.background,
+          borderTopColor: colors.border,
+        },
+        headerShown: false,
+        tabBarButton: HapticTab,
+      }}>
+      <Tabs.Screen
+        name="mensa"
+        options={{
+          title: 'Mensa',
+          tabBarIcon: ({ color }) => (
+            <Image
+              source={require('../../assets/icons/nav_menu/mensa.png')}
+              style={{ width: 28, height: 28, tintColor: color }}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="untis"
+        options={{
+          title: 'WebUntis',
+          tabBarIcon: ({ color }) => (
+            <Image
+              source={require('../../assets/icons/nav_menu/calendar.png')}
+              style={{ width: 28, height: 28, tintColor: color }}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="news"
+        options={{
+          title: 'News',
+          tabBarIcon: ({ color }) => (
+            <Image
+              source={require('../../assets/icons/nav_menu/news.png')}
+              style={{ width: 28, height: 28, tintColor: color }}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'Settings',
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="settings-outline" size={26} color={color} />
+          ),
+        }}
+      />
+    </Tabs>
+  );
+}

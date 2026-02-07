@@ -1,0 +1,10 @@
+# dependencies
+/src/node_modules/
+
+# expo
+/src/.gitignore
+/src/.expo/
+
+# generated native folders
+/src/android/
+/src/ios/
