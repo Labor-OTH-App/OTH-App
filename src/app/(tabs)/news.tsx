@@ -1,40 +1,39 @@
-import { FACULTY_LABELS, FACULTIES as FACULTY_ORDER, NEWS_FEEDS } from '@/config/faculties';
-import { useAppTheme } from '@/contexts/theme-context';
-import React, { useEffect, useRef, useState } from 'react';
 import {
-    ActivityIndicator,
-    BackHandler,
-    GestureResponderEvent,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { WebView } from 'react-native-webview';
+  FACULTY_LABELS,
+  FACULTIES as FACULTY_ORDER,
+  NEWS_FEEDS,
+} from "@/config/faculties";
+import { useAppTheme } from "@/contexts/theme-context";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  BackHandler,
+  GestureResponderEvent,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { WebView } from "react-native-webview";
 
 export default function NewsScreen() {
-  const [selectedFaculty, setSelectedFaculty] = useState<string>('All');
+  const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
 
   const handleSelectFaculty = (faculty: string) => {
     setSelectedFaculty(faculty);
   };
 
   const handleBack = () => {
-    setSelectedFaculty('All');
+    setSelectedFaculty("All");
   };
 
-  if (selectedFaculty === 'All') {
+  if (selectedFaculty === "All") {
     return <FacultyList onSelect={handleSelectFaculty} />;
   }
 
-  return (
-    <FacultyNewsWebView
-      faculty={selectedFaculty}
-      onBack={handleBack}
-    />
-  );
+  return <FacultyNewsWebView faculty={selectedFaculty} onBack={handleBack} />;
 }
 
 function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
@@ -67,7 +66,13 @@ function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
   );
 }
 
-function FacultyNewsWebView({ faculty, onBack }: { faculty: string; onBack: () => void }) {
+function FacultyNewsWebView({
+  faculty,
+  onBack,
+}: {
+  faculty: string;
+  onBack: () => void;
+}) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const url = NEWS_FEEDS[faculty];
@@ -86,11 +91,12 @@ function FacultyNewsWebView({ faculty, onBack }: { faculty: string; onBack: () =
       onBack();
       return true;
     };
-    const sub = BackHandler.addEventListener('hardwareBackPress', onHardwareBack);
+    const sub = BackHandler.addEventListener(
+      "hardwareBackPress",
+      onHardwareBack,
+    );
     return () => sub.remove();
   }, [canGoBack, onBack]);
-
-
 
   // Swipe gesture handlers
   const onTouchStart = (e: GestureResponderEvent) => {
@@ -129,7 +135,7 @@ function FacultyNewsWebView({ faculty, onBack }: { faculty: string; onBack: () =
             <ActivityIndicator size="large" color={colors.primary} />
           </View>
         )}
-        
+
         {/* Swipe Gesture Area Overlay */}
         <View
           style={styles.gestureArea}
@@ -141,18 +147,18 @@ function FacultyNewsWebView({ faculty, onBack }: { faculty: string; onBack: () =
         <WebView
           ref={webviewRef}
           source={{ uri: url }}
-          onNavigationStateChange={(navState) => setCanGoBack(navState.canGoBack)}
+          onNavigationStateChange={(navState) =>
+            setCanGoBack(navState.canGoBack)
+          }
           onLoadStart={() => setLoading(true)}
           onLoadEnd={() => setLoading(false)}
         />
       </View>
-
-
     </SafeAreaView>
   );
 }
 
-const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
+const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     container: {
       flex: 1,
@@ -160,7 +166,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
     },
     pageTitle: {
       fontSize: 32,
-      fontWeight: 'bold',
+      fontWeight: "bold",
       color: colors.text,
       paddingHorizontal: 16,
       paddingTop: 8,
@@ -171,23 +177,23 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
     },
     flex1: {
       flex: 1,
-      position: 'relative',
+      position: "relative",
     },
     centerContainer: {
       flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
     },
     loadingOverlay: {
       ...StyleSheet.absoluteFillObject,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
       backgroundColor: colors.background,
       opacity: 0.9,
       zIndex: 10,
     },
     gestureArea: {
-      position: 'absolute',
+      position: "absolute",
       left: 0,
       top: 0,
       bottom: 0,
@@ -204,7 +210,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
     },
     title: {
       fontSize: 16,
-      fontWeight: '600',
+      fontWeight: "600",
       marginBottom: 6,
       color: colors.text,
     },
@@ -220,7 +226,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
       backgroundColor: colors.primary,
     },
     backButtonText: {
-      color: '#fff',
-      fontWeight: '600',
+      color: "#fff",
+      fontWeight: "600",
     },
   });

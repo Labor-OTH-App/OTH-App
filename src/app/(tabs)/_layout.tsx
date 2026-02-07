@@ -1,10 +1,10 @@
-import { useAppTheme } from '@/contexts/theme-context';
-import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Image } from 'react-native';
+import { useAppTheme } from "@/contexts/theme-context";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+import React from "react";
+import { Image } from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
+import { HapticTab } from "@/components/haptic-tab";
 
 export default function TabLayout() {
   const { colors } = useAppTheme();
@@ -20,14 +20,15 @@ export default function TabLayout() {
         },
         headerShown: false,
         tabBarButton: HapticTab,
-      }}>
+      }}
+    >
       <Tabs.Screen
         name="mensa"
         options={{
-          title: 'Mensa',
+          title: "Mensa",
           tabBarIcon: ({ color }) => (
             <Image
-              source={require('../../assets/icons/nav_menu/mensa.png')}
+              source={require("../../assets/icons/nav_menu/mensa.png")}
               style={{ width: 28, height: 28, tintColor: color }}
             />
           ),
@@ -36,10 +37,10 @@ export default function TabLayout() {
       <Tabs.Screen
         name="untis"
         options={{
-          title: 'WebUntis',
+          title: "WebUntis",
           tabBarIcon: ({ color }) => (
             <Image
-              source={require('../../assets/icons/nav_menu/calendar.png')}
+              source={require("../../assets/icons/nav_menu/calendar.png")}
               style={{ width: 28, height: 28, tintColor: color }}
             />
           ),
@@ -48,10 +49,10 @@ export default function TabLayout() {
       <Tabs.Screen
         name="news"
         options={{
-          title: 'News',
+          title: "News",
           tabBarIcon: ({ color }) => (
             <Image
-              source={require('../../assets/icons/nav_menu/news.png')}
+              source={require("../../assets/icons/nav_menu/news.png")}
               style={{ width: 28, height: 28, tintColor: color }}
             />
           ),
@@ -60,7 +61,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: 'Settings',
+          title: "Settings",
           tabBarIcon: ({ color }) => (
             <Ionicons name="settings-outline" size={26} color={color} />
           ),

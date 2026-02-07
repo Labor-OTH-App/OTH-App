@@ -1,25 +1,25 @@
-import { MENSA } from '@/config/mensa';
-import { useAppTheme } from '@/contexts/theme-context';
-import React, { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { WebView } from 'react-native-webview';
+import { MENSA } from "@/config/mensa";
+import { useAppTheme } from "@/contexts/theme-context";
+import React, { useState } from "react";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { WebView } from "react-native-webview";
 
 export const options = {
-  title: 'Mensa',
+  title: "Mensa",
   tabBarIcon: ({ color }: { color: string }) => (
     <Image
-      source={require('../../assets/icons/nav_menu/mensa.png')}
+      source={require("../../assets/icons/nav_menu/mensa.png")}
       style={{ width: 28, height: 28, tintColor: color }}
     />
   ),
 };
 
 export default function MensaScreen() {
-  const [location, setLocation] = useState<'seyboth' | 'pruefening'>('seyboth');
+  const [location, setLocation] = useState<"seyboth" | "pruefening">("seyboth");
   const { colors } = useAppTheme();
 
-  const uri = location === 'seyboth' ? MENSA.SEYBOTH : MENSA.PRUEFENING;
+  const uri = location === "seyboth" ? MENSA.SEYBOTH : MENSA.PRUEFENING;
 
   const styles = createStyles(colors);
 
@@ -27,24 +27,36 @@ export default function MensaScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.switchRow}>
         <Pressable
-          onPress={() => setLocation('seyboth')}
+          onPress={() => setLocation("seyboth")}
           style={({ pressed }) => [
             styles.switchButton,
-            location === 'seyboth' && styles.switchButtonActive,
+            location === "seyboth" && styles.switchButtonActive,
             pressed && styles.switchButtonPressed,
-          ]}>
-          <Text style={[styles.switchText, location === 'seyboth' && styles.switchTextActive]}>
+          ]}
+        >
+          <Text
+            style={[
+              styles.switchText,
+              location === "seyboth" && styles.switchTextActive,
+            ]}
+          >
             Seybothstraße
           </Text>
         </Pressable>
         <Pressable
-          onPress={() => setLocation('pruefening')}
+          onPress={() => setLocation("pruefening")}
           style={({ pressed }) => [
             styles.switchButton,
-            location === 'pruefening' && styles.switchButtonActive,
+            location === "pruefening" && styles.switchButtonActive,
             pressed && styles.switchButtonPressed,
-          ]}>
-          <Text style={[styles.switchText, location === 'pruefening' && styles.switchTextActive]}>
+          ]}
+        >
+          <Text
+            style={[
+              styles.switchText,
+              location === "pruefening" && styles.switchTextActive,
+            ]}
+          >
             Prüfening
           </Text>
         </Pressable>
@@ -76,14 +88,14 @@ export default function MensaScreen() {
   );
 }
 
-const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
+const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
-    container: { 
+    container: {
       flex: 1,
       backgroundColor: colors.background,
     },
     switchRow: {
-      flexDirection: 'row',
+      flexDirection: "row",
       padding: 8,
       backgroundColor: colors.headerBackground,
     },
@@ -93,8 +105,8 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
       marginHorizontal: 6,
       borderRadius: 8,
       backgroundColor: colors.surface,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
     },
     switchButtonActive: {
       backgroundColor: colors.primary,
@@ -104,9 +116,9 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
     },
     switchText: {
       color: colors.text,
-      fontWeight: '600',
+      fontWeight: "600",
     },
     switchTextActive: {
-      color: '#fff',
+      color: "#fff",
     },
   });
