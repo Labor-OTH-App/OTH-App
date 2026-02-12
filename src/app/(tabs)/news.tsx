@@ -19,6 +19,17 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
+const FACULTY_COLORS: Record<string, string> = {
+  ANK: "#d5d2c2",
+  A: "#ffed00",
+  B: "#EF7D00",
+  BM: "#C22E0C",
+  EI: "#831F82",
+  IM: "#164194",
+  MB: "#009BAC",
+  SG: "#008C49",
+};
+
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
   const { t } = useTranslation();
@@ -57,10 +68,16 @@ function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
               onPress={() => onSelect(f)}
               activeOpacity={0.7}
             >
-              <Text style={styles.title}>{label}</Text>
-              <Text style={styles.description} numberOfLines={2}>
-                {url}
-              </Text>
+              <View
+                style={[
+                  styles.colorBar,
+                  { backgroundColor: FACULTY_COLORS[f] ?? colors.primary },
+                ]}
+              />
+
+              <View style={styles.itemTextContainer}>
+                <Text style={styles.title}>{label}</Text>
+              </View>
             </TouchableOpacity>
           );
         })}
@@ -204,17 +221,18 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       zIndex: 20,
     },
     item: {
-      padding: 16,
+      flexDirection: "row",
       marginBottom: 8,
       borderRadius: 12,
       backgroundColor: colors.cardBackground,
       borderWidth: 1,
       borderColor: colors.border,
+      overflow: "hidden",
     },
     title: {
       fontSize: 16,
       fontWeight: "600",
-      marginBottom: 6,
+      marginBottom: 0,
       color: colors.text,
     },
     description: {
@@ -231,5 +249,17 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     backButtonText: {
       color: "#fff",
       fontWeight: "600",
+    },
+    colorBar: {
+      width: 8,
+      borderRadius: 0,
+      marginRight: 6,
+      alignSelf: "stretch",
+    },
+
+    itemTextContainer: {
+      flex: 1,
+      justifyContent: "center",
+      padding: 16,
     },
   });
