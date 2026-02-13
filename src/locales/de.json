@@ -1,0 +1,122 @@
+{
+  "welcome": "Willkommen",
+  "settings": {
+    "title": "Einstellungen",
+    "language": {
+      "title": "Sprache",
+      "current": "Aktuelle Sprache: {{lang}}",
+      "english": "Englisch",
+      "german": "Deutsch"
+    }
+  }
+
+  ,
+  "tabs": {
+    "mensa": "Mensa",
+    "webuntis": "WebUntis",
+    "news": "News",
+    "settings": "Einstellungen"
+  },
+  "appearance": {
+    "title": "Darstellung",
+    "description": "Hell- oder Dunkelmodus wählen",
+    "options": {
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    }
+  },
+  "primaryColor": {
+    "title": "Primärfarbe",
+    "description": "Wähle eine Primärfarbe für die App"
+  },
+  "webuntis": {
+    "title": "WebUntis Daten",
+    "saved": "Anmeldedaten sind gespeichert{{username, prepend: ' für Benutzer '}}",
+    "no_data": "Keine gespeicherten Anmeldedaten. Melde dich im WebUntis-Tab an, um die Daten zu speichern.",
+    "delete_button": "WebUntis Anmeldedaten löschen",
+    "delete_confirm_title": "WebUntis Daten löschen",
+    "delete_confirm_message": "Dies löscht deine gespeicherten Login-Daten und Kurse. Du musst dich danach erneut anmelden.",
+    "delete_success_title": "Erfolg",
+    "delete_success_message": "WebUntis-Daten wurden gelöscht. Bitte melde dich im WebUntis-Tab erneut an.",
+    "delete_error_title": "Fehler",
+    "delete_error_message": "Löschen der WebUntis-Daten fehlgeschlagen."
+  },
+  "about": {
+    "title": "Über",
+    "description": "OTH App - Dein Begleiter fürs Studium",
+    "version": "Version {{version}}",
+    "imprint": "Impressum",
+    "privacy": "Datenschutzerklärung",
+    "imprint_text": "Informationen gemäß § 5 Telemediengesetz und § 55 Rundfunkstaatsvertrag\n\nHerausgeber\nOstbayerische Technische Hochschule Regensburg\nPrüfeninger Str. 58\n93049 Regensburg\nTelefon +49 (0) 941 943 02\nTelefax +49 (0) 941 943 – 1422\nE-Mail: praesident@oth-regensburg.de\nInternet: www.oth-regensburg.de\nUSt-ID-Nr.: DE 250211285\n\nDesign und Programmierung\nFakultät Informatik und Mathematik\nOstbayerische Technische Hochschule Regensburg\n\nRechtsform\nDie Ostbayerische Technische Hochschule Regensburg ist eine Körperschaft des öffentlichen Rechts gemäß Art. 11 Abs. 1 Satz 1 Bayerisches Hochschulgesetz.\n\n... (vollständiger Text im ursprünglichen Impressum)",
+    "privacy_text": "Datenschutzerklärung (Platzhalter)"
+  },
+  "mensa": {
+    "locations": {
+      "seyboth": "Seybothstraße",
+      "pruefening": "Prüfening"
+    }
+  },
+  "news": {
+    "title": "News",
+    "no_website": "Keine Webseite verfügbar",
+    "back": "Zurück"
+  },
+  "untis": {
+    "login": {
+      "title": "WebUntis Login",
+      "username_placeholder": "Benutzername",
+      "password_placeholder": "Passwort",
+      "save_credentials": "Anmeldedaten speichern",
+      "login_button": "Anmelden",
+      "show_password": "Passwort zeigen",
+      "hide_password": "Passwort verbergen"
+    },
+    "courseSelection": {
+      "title": "Kurs wählen",
+      "search_placeholder": "Kurse suchen...",
+      "favorites": "Favoriten",
+      "all_courses": "Alle Kurse",
+      "no_courses": "Keine Kurse gefunden",
+      "select_course": "Kurs auswählen"
+    },
+    "roomSearch": {
+      "title": "Freie Räume suchen",
+      "date": "Datum",
+      "from": "Von (Uhrzeit)",
+      "to": "Bis (Uhrzeit)",
+      "building": "Gebäude",
+      "select_building": "Gebäude auswählen",
+      "cancel": "Abbrechen",
+      "search_button": "Freie Räume suchen",
+      "searching": "Suche läuft...",
+      "results_count": "{{count}} freie Räume gefunden",
+      "no_rooms": "Keine freien Räume in diesem Zeitraum gefunden."
+    },
+    "view": {
+      "stundenplan": "Stundenplan",
+      "raumsuche": "Raumsuche"
+    }
+  },
+  "buildings": {
+    "ALL": "Alle Gebäude",
+    "ABC": "Maschinenbau-Gebäude (A / B / C)",
+    "DE": "Hörsalgebäude am Forum (D / E)",
+    "GHIJ": "Haus der Technik (G / H / I / J)",
+    "K": "Informatik / Mathematik (K)",
+    "L": "Architektur (L)",
+    "P": "Prüfeninger Straße (P)",
+    "STRQ": "Seybothstraße (S / T / R / Q)",
+    "U": "Sammelgebäude (U)",
+    "W": "Haus für Innovation und Transfer (W)",
+    "Y": "Studierendenhaus (Y)",
+    "BL": "Building Lab (BL)",
+    "TB": "TechBase (TB)"
+  }
+  ,
+  "errors": {
+    "failed_to_load_courses": "Laden der Kurse fehlgeschlagen",
+    "fetch_failed": "Abruf fehlgeschlagen",
+    "search_failed": "Suche fehlgeschlagen"
+  }
+}

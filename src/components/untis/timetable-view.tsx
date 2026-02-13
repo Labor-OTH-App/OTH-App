@@ -6,6 +6,7 @@ import {
   OnEventResponse,
 } from "@howljs/calendar-kit";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Alert,
@@ -49,6 +50,7 @@ export function TimetableView({
 }: TimetableViewProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
+  const { t } = useTranslation();
 
   const handlePressEvent = (event: OnEventResponse) => {
     const calEvent = event as unknown as CalendarEvent;
@@ -81,9 +83,7 @@ export function TimetableView({
     <>
       <View style={styles.header}>
         <Pressable onPress={onChangeCourse} style={styles.courseButton}>
-          <Text style={styles.courseHeaderText}>
-            {courseName || "Select Course"}
-          </Text>
+          <Text style={styles.courseHeaderText}>{courseName || t('untis.courseSelection.select_course')}</Text>
         </Pressable>
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>

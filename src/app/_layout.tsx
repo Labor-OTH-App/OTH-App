@@ -13,14 +13,30 @@ import {
   ReanimatedLogLevel,
 } from "react-native-reanimated";
 
+import "@/i18n";
+
 // Suppress Reanimated warnings from @howljs/calendar-kit
 configureReanimatedLogger({
   level: ReanimatedLogLevel.warn,
   strict: false,
 });
 
-// Ignore inline style warnings from calendar-kit's internal Reanimated usage
-LogBox.ignoreLogs(["It looks like you might be using shared value"]);
+// Warnings emitted by third-party libraries (calendar-kit, navigation) that we cannot fix
+const SUPPRESSED_WARNINGS = [
+  "It looks like you might be using shared value",
+  "[react-native-gesture-handler] None of the callbacks in the gesture are worklets",
+];
+
+// Suppress in LogBox (yellow box)
+LogBox.ignoreLogs(SUPPRESSED_WARNINGS);
+
+// Also suppress in the Metro terminal console
+const originalWarn = console.warn;
+console.warn = (...args: unknown[]) => {
+  const msg = typeof args[0] === "string" ? args[0] : "";
+  if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) return;
+  originalWarn(...args);
+};
 
 export const unstable_settings = {
   anchor: "(tabs)",

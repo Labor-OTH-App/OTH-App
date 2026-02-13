@@ -1,5 +1,6 @@
 import { useAppTheme } from "@/contexts/theme-context";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export type ActiveView = "stundenplan" | "raumsuche";
@@ -12,6 +13,7 @@ interface ViewSwitchProps {
 export function ViewSwitch({ activeView, onViewChange }: ViewSwitchProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
+  const { t } = useTranslation();
 
   return (
     <View style={styles.switchRow}>
@@ -29,7 +31,7 @@ export function ViewSwitch({ activeView, onViewChange }: ViewSwitchProps) {
             activeView === "stundenplan" && styles.switchTextActive,
           ]}
         >
-          Stundenplan
+          {t('untis.view.stundenplan')}
         </Text>
       </Pressable>
       <Pressable
@@ -46,7 +48,7 @@ export function ViewSwitch({ activeView, onViewChange }: ViewSwitchProps) {
             activeView === "raumsuche" && styles.switchTextActive,
           ]}
         >
-          Raumsuche
+          {t('untis.view.raumsuche')}
         </Text>
       </Pressable>
     </View>

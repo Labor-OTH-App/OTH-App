@@ -1,5 +1,6 @@
 import { useAppTheme } from "@/contexts/theme-context";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Pressable,
@@ -38,6 +39,7 @@ export function CourseSelection({
 }: CourseSelectionProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
+  const { t } = useTranslation();
 
   const filteredCourses = courses.filter(
     (course) =>
@@ -77,10 +79,10 @@ export function CourseSelection({
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.pageTitle}>Select Your Course</Text>
+        <Text style={styles.pageTitle}>{t('untis.courseSelection.title')}</Text>
         <TextInput
           style={styles.searchInput}
-          placeholder="Search courses..."
+          placeholder={t('untis.courseSelection.search_placeholder')}
           value={searchQuery}
           onChangeText={onSearchChange}
           autoCapitalize="none"
@@ -96,20 +98,20 @@ export function CourseSelection({
           <ScrollView>
             {starredCourses.length > 0 && (
               <>
-                <Text style={styles.sectionHeader}>Favorites</Text>
+                <Text style={styles.sectionHeader}>{t('untis.courseSelection.favorites')}</Text>
                 {starredCourses.map((course) => renderCourseItem(course, true))}
               </>
             )}
 
             {otherCourses.length > 0 && (
               <>
-                <Text style={styles.sectionHeader}>All Courses</Text>
+                <Text style={styles.sectionHeader}>{t('untis.courseSelection.all_courses')}</Text>
                 {otherCourses.map((course) => renderCourseItem(course, false))}
               </>
             )}
 
             {starredCourses.length === 0 && otherCourses.length === 0 && (
-              <Text style={styles.emptyText}>No courses found</Text>
+              <Text style={styles.emptyText}>{t('untis.courseSelection.no_courses')}</Text>
             )}
           </ScrollView>
         )}

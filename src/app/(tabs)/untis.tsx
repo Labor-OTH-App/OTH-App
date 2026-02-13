@@ -29,6 +29,7 @@ import {
   saveStarredCourses,
 } from "@/utils/untis-storage";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -163,6 +164,7 @@ export default function UntisScreen() {
   useEffect(() => {
     loadSavedData();
   }, [loadSavedData]);
+  const { t } = useTranslation();
 
   // Handle logout from settings
   useEffect(() => {
@@ -184,7 +186,7 @@ export default function UntisScreen() {
 
   const handleLogin = async () => {
     if (!username || !password) {
-      Alert.alert("Error", "Please enter username and password");
+      Alert.alert(t('errors.fetch_failed') , t('untis.login.enter_credentials'));
       return;
     }
 
@@ -206,7 +208,7 @@ export default function UntisScreen() {
         fetchAvailableCourses();
       }
     } catch (e: any) {
-      Alert.alert("Login Failed", e.message);
+      Alert.alert(t('untis.login.login_failed_title'), e.message);
     } finally {
       setLoading(false);
     }
@@ -225,7 +227,7 @@ export default function UntisScreen() {
       setAvailableCourses(courses);
       setShowCourseSelection(true);
     } catch (e: any) {
-      Alert.alert("Failed to load courses", e.message);
+      Alert.alert(t('errors.failed_to_load_courses'), e.message);
     } finally {
       setLoading(false);
     }
@@ -323,7 +325,7 @@ export default function UntisScreen() {
         });
       } catch (e: any) {
         if (!isBackground) {
-          Alert.alert("Fetch Failed", e.message);
+          Alert.alert(t('errors.fetch_failed'), e.message);
         } else {
           console.error("Background fetch failed:", e.message);
         }
@@ -416,7 +418,7 @@ export default function UntisScreen() {
       rooms.sort((a, b) => a.name.localeCompare(b.name));
       setFreeRooms(rooms);
     } catch (e: any) {
-      Alert.alert("Search Failed", e.message);
+      Alert.alert(t('errors.search_failed'), e.message);
     } finally {
       setRoomSearchLoading(false);
     }

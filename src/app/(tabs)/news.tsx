@@ -5,6 +5,7 @@ import {
 } from "@/config/faculties";
 import { useAppTheme } from "@/contexts/theme-context";
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   BackHandler,
@@ -20,6 +21,7 @@ import { WebView } from "react-native-webview";
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
+  const { t } = useTranslation();
 
   const handleSelectFaculty = (faculty: string) => {
     setSelectedFaculty(faculty);
@@ -39,10 +41,11 @@ export default function NewsScreen() {
 function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
+  const { t } = useTranslation();
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.pageTitle}>News</Text>
+      <Text style={styles.pageTitle}>{t('news.title')}</Text>
       <ScrollView contentContainerStyle={styles.listContent}>
         {FACULTY_ORDER.map((f) => {
           const url = NEWS_FEEDS[f];

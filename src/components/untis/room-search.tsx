@@ -1,49 +1,37 @@
 import { useAppTheme } from "@/contexts/theme-context";
 import {
-  formatDateForDisplay,
-  formatTimeForDisplay,
+    formatDateForDisplay,
+    formatTimeForDisplay,
 } from "@/utils/untis-helpers";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
-  ActivityIndicator,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    ActivityIndicator,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 
-// Known buildings at OTH Regensburg
+// Known buildings at OTH Regensburg (labels are i18n keys)
 export const BUILDINGS = [
-  { code: "", label: "Alle Gebäude", codes: [] },
-  {
-    code: "ABC",
-    label: "Maschinenbau-Gebäude (A / B / C)",
-    codes: ["A", "B", "C"],
-  },
-  { code: "DE", label: "Hörsalgebäude am Forum (D / E)", codes: ["D", "E"] },
-  {
-    code: "GHIJ",
-    label: "Haus der Technik (G / H / I / J)",
-    codes: ["G", "H", "I", "J"],
-  },
-  { code: "K", label: "Informatik / Mathematik (K)", codes: ["K"] },
-  { code: "L", label: "Architektur (L)", codes: ["L"] },
-  { code: "P", label: "Prüfeninger Straße (P)", codes: ["P"] },
-  {
-    code: "STRQ",
-    label: "Seybothstraße (S / T / R / Q)",
-    codes: ["S", "T", "R", "Q"],
-  },
-  { code: "U", label: "Sammelgebäude (U)", codes: ["U"] },
-  { code: "W", label: "Haus für Innovation und Transfer (W)", codes: ["W"] },
-  { code: "Y", label: "Studierendenhaus (Y)", codes: ["Y"] },
-  { code: "BL", label: "Building Lab (BL)", codes: ["BL"] },
-  { code: "TB", label: "TechBase (TB)", codes: ["TB"] },
+  { code: "", label: "buildings.ALL", codes: [] },
+  { code: "ABC", label: "buildings.ABC", codes: ["A", "B", "C"] },
+  { code: "DE", label: "buildings.DE", codes: ["D", "E"] },
+  { code: "GHIJ", label: "buildings.GHIJ", codes: ["G", "H", "I", "J"] },
+  { code: "K", label: "buildings.K", codes: ["K"] },
+  { code: "L", label: "buildings.L", codes: ["L"] },
+  { code: "P", label: "buildings.P", codes: ["P"] },
+  { code: "STRQ", label: "buildings.STRQ", codes: ["S", "T", "R", "Q"] },
+  { code: "U", label: "buildings.U", codes: ["U"] },
+  { code: "W", label: "buildings.W", codes: ["W"] },
+  { code: "Y", label: "buildings.Y", codes: ["Y"] },
+  { code: "BL", label: "buildings.BL", codes: ["BL"] },
+  { code: "TB", label: "buildings.TB", codes: ["TB"] },
 ];
-
 export interface RoomInfo {
   id: number;
   name: string;
@@ -94,9 +82,10 @@ export function RoomSearch({
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const [showBuildingPicker, setShowBuildingPicker] = React.useState(false);
+      const { t } = useTranslation();
 
   const selectedBuildingLabel =
-    BUILDINGS.find((b) => b.code === selectedBuilding)?.label || "Alle Gebäude";
+        t(BUILDINGS.find((b) => b.code === selectedBuilding)?.label || 'buildings.ALL');
 
   const handleDateConfirm = (selectedDate: Date) => {
     onShowDatePicker(false);

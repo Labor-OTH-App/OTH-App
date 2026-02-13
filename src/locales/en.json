@@ -1,0 +1,123 @@
+{
+  "welcome": "Welcome",
+  "settings": {
+    "title": "Settings",
+    "language": {
+      "title": "Language",
+      "current": "Current language: {{lang}}",
+      "english": "English",
+      "german": "German"
+    }
+  }
+  ,
+  "tabs": {
+    "mensa": "Mensa",
+    "webuntis": "WebUntis",
+    "news": "News",
+    "settings": "Settings"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Choose light or dark mode",
+    "options": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "primaryColor": {
+    "title": "Primary Color",
+    "description": "Choose a primary color for the app"
+  },
+  "webuntis": {
+    "title": "WebUntis Data",
+    "saved": "Login credentials are saved{{username, prepend: ' for user '}}",
+    "no_data": "No saved login data. Login in the WebUntis tab to save your credentials.",
+    "delete_button": "Delete WebUntis Login Data",
+    "delete_confirm_title": "Delete WebUntis Data",
+    "delete_confirm_message": "This will delete your saved login credentials and course selection. You will need to login again.",
+    "delete_success_title": "Success",
+    "delete_success_message": "WebUntis data has been deleted. Please login again in the WebUntis tab.",
+    "delete_error_title": "Error",
+    "delete_error_message": "Failed to delete WebUntis data."
+  },
+  "about": {
+    "title": "About",
+    "description": "OTH App - Your companion for university life",
+    "version": "Version {{version}}",
+    "imprint": "Imprint",
+    "privacy": "Privacy Policy",
+    "imprint_text": "Imprint information (German original available in German locale).",
+    "privacy_text": "Privacy policy placeholder."
+  },
+  "mensa": {
+    "locations": {
+      "seyboth": "Seybothstraße",
+      "pruefening": "Prüfening"
+    }
+  },
+  "news": {
+    "title": "News",
+    "no_website": "No website available",
+    "back": "Back"
+  },
+  "untis": {
+    "login": {
+      "title": "WebUntis Login",
+      "username_placeholder": "Username",
+      "password_placeholder": "Password",
+      "save_credentials": "Save credentials",
+      "login_button": "Login",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "enter_credentials": "Please enter username and password",
+      "login_failed_title": "Login Failed"
+    },
+    "courseSelection": {
+      "title": "Select Your Course",
+      "search_placeholder": "Search courses...",
+      "favorites": "Favorites",
+      "all_courses": "All Courses",
+      "no_courses": "No courses found",
+      "select_course": "Select Course"
+    },
+    "roomSearch": {
+      "title": "Search free rooms",
+      "date": "Date",
+      "from": "From (time)",
+      "to": "To (time)",
+      "building": "Building",
+      "select_building": "Select building",
+      "cancel": "Cancel",
+      "search_button": "Search free rooms",
+      "searching": "Searching...",
+      "results_count": "{{count}} free rooms found",
+      "no_rooms": "No free rooms found in this time."
+    },
+    "view": {
+      "stundenplan": "Timetable",
+      "raumsuche": "Room search"
+    }
+  },
+  "buildings": {
+    "ALL": "All buildings",
+    "ABC": "Mechanical engineering (A / B / C)",
+    "DE": "Forum lecture halls (D / E)",
+    "GHIJ": "House of Technology (G / H / I / J)",
+    "K": "Computer Science / Mathematics (K)",
+    "L": "Architecture (L)",
+    "P": "Prüfeninger Straße (P)",
+    "STRQ": "Seybothstraße (S / T / R / Q)",
+    "U": "Collective building (U)",
+    "W": "House for Innovation and Transfer (W)",
+    "Y": "Student House (Y)",
+    "BL": "Building Lab (BL)",
+    "TB": "TechBase (TB)"
+  },
+  "errors": {
+      "failed_to_load_courses": "Failed to load courses",
+      "fetch_failed": "Fetch Failed",
+      "search_failed": "Search Failed"
+    }
+}
+

@@ -4,7 +4,9 @@ import {
   PRIMARY_COLORS,
   useAppTheme,
 } from "@/contexts/theme-context";
+import i18n, { setAppLanguage } from "@/i18n";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Alert,
   Pressable,
@@ -16,10 +18,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import appConfig from "../../app.json";
 
-const APPEARANCE_OPTIONS: { label: string; value: ColorSchemePreference }[] = [
-  { label: "System", value: "system" },
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
+const APPEARANCE_OPTIONS: { key: string; value: ColorSchemePreference }[] = [
+  { key: 'appearance.options.system', value: 'system' },
+  { key: 'appearance.options.light', value: 'light' },
+  { key: 'appearance.options.dark', value: 'dark' },
 ];
 
 export default function SettingsScreen() {
@@ -47,24 +49,21 @@ export default function SettingsScreen() {
 
   const handleDeleteWebUntisData = () => {
     Alert.alert(
-      "Delete WebUntis Data",
-      "This will delete your saved login credentials and course selection. You will need to login again.",
+      t('webuntis.delete_confirm_title'),
+      t('webuntis.delete_confirm_message'),
       [
-        { text: "Cancel", style: "cancel" },
+        { text: t('untis.roomSearch.cancel'), style: 'cancel' },
         {
-          text: "Delete",
-          style: "destructive",
+          text: t('webuntis.delete_button'),
+          style: 'destructive',
           onPress: async () => {
             try {
               await deleteAllData();
               setHasWebUntisData(false);
               setUsername(null);
-              Alert.alert(
-                "Success",
-                "WebUntis data has been deleted. Please login again in the WebUntis tab.",
-              );
+              Alert.alert(t('webuntis.delete_success_title'), t('webuntis.delete_success_message'));
             } catch {
-              Alert.alert("Error", "Failed to delete WebUntis data.");
+              Alert.alert(t('webuntis.delete_error_title'), t('webuntis.delete_error_message'));
             }
           },
         },
@@ -74,18 +73,17 @@ export default function SettingsScreen() {
 
   const styles = createStyles(colors, colorScheme);
   const appVersion = appConfig?.expo?.version ?? "1.0.0";
+  const { t } = useTranslation();
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.pageTitle}>Settings</Text>
+        <Text style={styles.pageTitle}>{t('settings.title')}</Text>
 
         {/* Appearance Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Appearance</Text>
-          <Text style={styles.sectionDescription}>
-            Choose light or dark mode
-          </Text>
+          <Text style={styles.sectionTitle}>{t('appearance.title')}</Text>
+          <Text style={styles.sectionDescription}>{t('appearance.description')}</Text>
           <View style={styles.appearanceRow}>
             {APPEARANCE_OPTIONS.map((option) => (
               <Pressable
@@ -106,7 +104,7 @@ export default function SettingsScreen() {
                       styles.appearanceOptionTextSelected,
                   ]}
                 >
-                  {option.label}
+                  {useTranslation().t(option.key)}
                 </Text>
               </Pressable>
             ))}
@@ -115,10 +113,8 @@ export default function SettingsScreen() {
 
         {/* Primary Color Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Primary Color</Text>
-          <Text style={styles.sectionDescription}>
-            Choose a primary color for the app
-          </Text>
+          <Text style={styles.sectionTitle}>{t('primaryColor.title')}</Text>
+          <Text style={styles.sectionDescription}>{t('primaryColor.description')}</Text>
           <View style={styles.colorGrid}>
             {PRIMARY_COLORS.map((color) => (
               <Pressable
@@ -140,7 +136,7 @@ export default function SettingsScreen() {
 
         {/* WebUntis Data Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>WebUntis Data</Text>
+          <Text style={styles.sectionTitle}>{t('webuntis.title')}</Text>
           {hasWebUntisData ? (
             <>
               <Text style={styles.sectionDescription}>
@@ -166,69 +162,71 @@ export default function SettingsScreen() {
           )}
         </View>
 
+        {/* Language Section */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>{t('settings.language.title')}</Text>
+          <Text style={styles.sectionDescription}>{t('settings.language.current', { lang: i18n.language })}</Text>
+          <View style={{ flexDirection: 'row', gap: 12 }}>
+            <Pressable
+              style={[
+                styles.appearanceOption,
+                i18n.language === 'en' && {
+                  backgroundColor: colors.primary,
+                  borderColor: colors.primary,
+                },
+              ]}
+              onPress={() => setAppLanguage('en')}
+            >
+              <Text style={[
+                styles.appearanceOptionText,
+                i18n.language === 'en' && styles.appearanceOptionTextSelected,
+              ]}>{t('settings.language.english')}</Text>
+            </Pressable>
+
+            <Pressable
+              style={[
+                styles.appearanceOption,
+                i18n.language === 'de' && {
+                  backgroundColor: colors.primary,
+                  borderColor: colors.primary,
+                },
+              ]}
+              onPress={() => setAppLanguage('de')}
+            >
+              <Text style={[
+                styles.appearanceOptionText,
+                i18n.language === 'de' && styles.appearanceOptionTextSelected,
+              ]}>{t('settings.language.german')}</Text>
+            </Pressable>
+          </View>
+        </View>
+
         {/* About Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>About</Text>
-          <Text style={styles.sectionDescription}>
-            OTH App - Your companion for university life
-          </Text>
-          <Text style={styles.versionText}>Version {appVersion}</Text>
+          <Text style={styles.sectionTitle}>{t('about.title')}</Text>
+          <Text style={styles.sectionDescription}>{t('about.description')}</Text>
+          <Text style={styles.versionText}>{t('about.version', { version: appVersion })}</Text>
 
           <View style={styles.legalLinksContainer}>
             <Pressable
               style={styles.legalLink}
               onPress={() => {
-                Alert.alert(
-                  "Impressum",
-                  "Informationen gemäß § 5 Telemediengesetz und § 55 Rundfunkstaatsvertrag\n\n" +
-                    "Herausgeber\n" +
-                    "Ostbayerische Technische Hochschule Regensburg\n" +
-                    "Prüfeninger Str. 58\n" +
-                    "93049 Regensburg\n" +
-                    "Telefon +49 (0) 941 943 02\n" +
-                    "Telefax +49 (0) 941 943 – 1422\n" +
-                    "E-Mail: praesident@oth-regensburg.de\n" +
-                    "Internet: www.oth-regensburg.de\n" +
-                    "USt-ID-Nr.: DE 250211285\n\n" +
-                    "Design und Programmierung\n" +
-                    "Fakultät Informatik und Mathematik\n" +
-                    "Ostbayerische Technische Hochschule Regensburg\n\n" +
-                    "Rechtsform\n" +
-                    "Die Ostbayerische Technische Hochschule Regensburg ist eine Körperschaft des öffentlichen Rechts gemäß Art. 11 Abs. 1 Satz 1 Bayerisches Hochschulgesetz.\n" +
-                    "Sie nimmt eigene Angelegenheiten als Körperschaft (Körperschaftsangelegenheiten), staatliche Angelegenheitenals staatliche Einrichtung wahr – Art. 12 Abs. 1 Bayerisches Hochschulgesetz.\n\n" +
-                    "Vertretungsberechtigte Person\n" +
-                    "Die Ostbayerische Technische Hochschule Regensburg wird vom Vorsitzenden der Hochschulleitung, Herrn Präsident Prof. Dr. Ralph Schneider, gesetzlich vertreten.\n\n" +
-                    "Aufsichtsbehörde\n" +
-                    "Bayerisches Staatsministerium für Wissenschaft und Kunst\n" +
-                    "Salvatorstraße 2\n" +
-                    "80333 München\n" +
-                    "Internet: https://www.stmwk.bayern.de/\n" +
-                    "Die Aufsichtsbefugnisse des Staatsministeriums ergeben sich aus den Einzelbestimmungen des BayHSchG.\n\n" +
-                    "Verantwortlicher im Sinne des § 55 Abs. 2 Rundfunkstaatsvertrag\n" +
-                    "Verantwortlicher im Sinne des § 55 Abs. 2 Rundfunkstaatsvertrag ist der Präsident, Herr Prof. Dr. Ralph Schneider. Für namentliche oder mit einem gesonderten Impressum gekennzeichnete Beiträge/Seiten liegt die Verantwortung gem. § 55 Abs.2 Rundfunkstaatsvertrag bei den jeweiligen Autorinnen und Autoren. In jedem Fall lautet die Anschrift Ostbayerische Technische Hochschule Regensburg, Prüfeninger Str. 58, 93049 Regensburg\n\n" +
-                    "Haftungsausschluss\n" +
-                    "Die Ostbayerische Technische Hochschule hat alle in ihrem Bereich bereitgestellten Informationen nach bestem Wissen und Gewissen erarbeitet und geprüft. Es wird jedoch keine Gewähr für die Aktualität, Richtigkeit, Vollständigkeit oder Qualität und jederzeitige Verfügbarkeit der bereit gestellten Informationen übernommen. Unbeschadet der Regelungen des § 675 Absatz 2 BGB gilt für das bereitgestellte Informationsangebot Folgendes:\n" +
-                    "Es wird nicht gehaftet für Schäden, die durch die Nutzung oder Nichtnutzung der in der App angebotenen Informationen der Ostbayerischen Technischen Hochschule Regensburg entstehen. Der Haftungsausschluss gilt nicht, soweit die Vorschriften des § 839 BGB (Haftung bei Amtspflichtverletzung) einschlägig sind. Für etwaige Schäden, die beim Aufrufen oder Herunterladen von Daten durch Computerviren oder der Installation oder Nutzung von Software verursacht werden, wird nicht gehaftet. Namentlich gekennzeichnete Internetseiten geben die Auffassungen und Erkenntnisse der abfassenden Personen wieder. Die Ostbayerische Technische Hochschule behält es sich ausdrücklich vor, einzelne Webseiten oder das gesamte Angebot ohne gesonderte Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung zeitweise oder endgültig einzustellen.\n\n" +
-                    "Urheberrecht\n" +
-                    "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.\n" +
-                    "Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. BeiBekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.",
-                  [{ text: "OK" }],
-                );
+                Alert.alert(t('about.imprint'), t('about.imprint_text'), [{ text: t('untis.roomSearch.cancel') }]);
               }}
             >
               <Text style={[styles.legalLinkText, { color: colors.primary }]}>
-                Impressum
+                {t('about.imprint')}
               </Text>
             </Pressable>
 
             <Pressable
               style={styles.legalLink}
               onPress={() => {
-                Alert.alert("Datenschutzerklärung", "todo", [{ text: "OK" }]);
+                Alert.alert(t('about.privacy'), t('about.privacy_text'), [{ text: t('untis.roomSearch.cancel') }]);
               }}
             >
               <Text style={[styles.legalLinkText, { color: colors.primary }]}>
-                Datenschutzerklärung
+                {t('about.privacy')}
               </Text>
             </Pressable>
           </View>

@@ -1,12 +1,14 @@
 import { MENSA } from "@/config/mensa";
 import { useAppTheme } from "@/contexts/theme-context";
+import i18n from "@/i18n";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
 export const options = {
-  title: "Mensa",
+  title: i18n.t('tabs.mensa'),
   tabBarIcon: ({ color }: { color: string }) => (
     <Image
       source={require("../../assets/icons/nav_menu/mensa.png")}
@@ -16,6 +18,7 @@ export const options = {
 };
 
 export default function MensaScreen() {
+  const { t } = useTranslation();
   const [location, setLocation] = useState<"seyboth" | "pruefening">("seyboth");
   const { colors } = useAppTheme();
 
@@ -34,13 +37,13 @@ export default function MensaScreen() {
             pressed && styles.switchButtonPressed,
           ]}
         >
-          <Text
+            <Text
             style={[
               styles.switchText,
               location === "seyboth" && styles.switchTextActive,
             ]}
           >
-            Seybothstraße
+            {t('mensa.locations.seyboth')}
           </Text>
         </Pressable>
         <Pressable
@@ -51,13 +54,13 @@ export default function MensaScreen() {
             pressed && styles.switchButtonPressed,
           ]}
         >
-          <Text
+            <Text
             style={[
               styles.switchText,
               location === "pruefening" && styles.switchTextActive,
             ]}
           >
-            Prüfening
+            {t('mensa.locations.pruefening')}
           </Text>
         </Pressable>
       </View>
