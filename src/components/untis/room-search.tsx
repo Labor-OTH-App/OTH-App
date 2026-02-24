@@ -82,7 +82,8 @@ export function RoomSearch({
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const [showBuildingPicker, setShowBuildingPicker] = React.useState(false);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const dateLocale = i18n.language === 'de' ? 'de-DE' : 'en-US';
 
   const selectedBuildingLabel = t(
     BUILDINGS.find((b) => b.code === selectedBuilding)?.label ||
@@ -110,16 +111,16 @@ export function RoomSearch({
 
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>Freie Räume suchen</Text>
+      <Text style={styles.title}>{t("untis.roomSearch.title")}</Text>
 
       <View style={styles.form}>
-        <Text style={styles.label}>Datum</Text>
+        <Text style={styles.label}>{t("untis.roomSearch.date")}</Text>
         <Pressable
           style={styles.pickerButton}
           onPress={() => onShowDatePicker(true)}
         >
           <Text style={styles.pickerButtonText}>
-            {formatDateForDisplay(date)}
+            {formatDateForDisplay(date, dateLocale)}
           </Text>
         </Pressable>
         <DateTimePickerModal
@@ -130,7 +131,7 @@ export function RoomSearch({
           onCancel={() => onShowDatePicker(false)}
         />
 
-        <Text style={styles.label}>Von (Uhrzeit)</Text>
+        <Text style={styles.label}>{t("untis.roomSearch.from")}</Text>
         <Pressable
           style={styles.pickerButton}
           onPress={() => onShowStartTimePicker(true)}
@@ -148,7 +149,7 @@ export function RoomSearch({
           minuteInterval={15}
         />
 
-        <Text style={styles.label}>Bis (Uhrzeit)</Text>
+        <Text style={styles.label}>{t("untis.roomSearch.to")}</Text>
         <Pressable
           style={styles.pickerButton}
           onPress={() => onShowEndTimePicker(true)}
@@ -166,7 +167,7 @@ export function RoomSearch({
           minuteInterval={15}
         />
 
-        <Text style={styles.label}>Gebäude</Text>
+        <Text style={styles.label}>{t("untis.roomSearch.building")}</Text>
         <Pressable
           style={styles.pickerButton}
           onPress={() => setShowBuildingPicker(true)}
@@ -185,7 +186,7 @@ export function RoomSearch({
             onPress={() => setShowBuildingPicker(false)}
           >
             <View style={styles.modalContent}>
-              <Text style={styles.modalTitle}>Gebäude auswählen</Text>
+              <Text style={styles.modalTitle}>{t("untis.roomSearch.select_building")}</Text>
               <ScrollView style={styles.buildingList}>
                 {BUILDINGS.map((building) => (
                   <Pressable
@@ -207,7 +208,7 @@ export function RoomSearch({
                           styles.buildingItemTextSelected,
                       ]}
                     >
-                      {building.label}
+                      {t(building.label)}
                     </Text>
                   </Pressable>
                 ))}
@@ -216,7 +217,7 @@ export function RoomSearch({
                 style={styles.modalCloseButton}
                 onPress={() => setShowBuildingPicker(false)}
               >
-                <Text style={styles.modalCloseButtonText}>Abbrechen</Text>
+                <Text style={styles.modalCloseButtonText}>{t("untis.roomSearch.cancel")}</Text>
               </Pressable>
             </View>
           </Pressable>
@@ -231,7 +232,7 @@ export function RoomSearch({
           disabled={loading}
         >
           <Text style={styles.primaryButtonText}>
-            {loading ? "Suche läuft..." : "Freie Räume suchen"}
+            {loading ? t("untis.roomSearch.searching") : t("untis.roomSearch.search_button")}
           </Text>
         </Pressable>
       </View>
@@ -247,10 +248,10 @@ export function RoomSearch({
       {searchPerformed && !loading && (
         <View style={styles.results}>
           <Text style={styles.resultsTitle}>
-            {freeRooms.length} freie Räume gefunden
+            {t("untis.roomSearch.results_count", { count: freeRooms.length })}
           </Text>
           <Text style={styles.resultsSubtitle}>
-            {formatDateForDisplay(date)},{" "}
+            {formatDateForDisplay(date, dateLocale)},{" "}
             {formatTimeForDisplay(startTime.getHours(), startTime.getMinutes())}{" "}
             - {formatTimeForDisplay(endTime.getHours(), endTime.getMinutes())}
           </Text>
@@ -266,7 +267,7 @@ export function RoomSearch({
 
           {freeRooms.length === 0 && (
             <Text style={styles.noRoomsText}>
-              Keine freien Räume in diesem Zeitraum gefunden.
+              {t("untis.roomSearch.no_rooms")}
             </Text>
           )}
         </View>

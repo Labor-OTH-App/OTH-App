@@ -107,6 +107,12 @@ export class WebUntisClient {
     
     if (result.error) {
       logWarn(`API error: ${method} - ${result.error.message} (${duration}ms)`);
+      // Handle session expiry (error code -8520)
+      if (result.error.code === -8520) {
+        log('Session expired, clearing session ID');
+        this.sessionId = null;
+        throw new Error('Session expired. Please login again.');
+      }
     } else {
       const resultSize = Array.isArray(result.result) ? result.result.length : 1;
       log(`API success: ${method} - ${resultSize} items (${duration}ms)`);

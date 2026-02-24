@@ -69,7 +69,9 @@
       "save_credentials": "Anmeldedaten speichern",
       "login_button": "Anmelden",
       "show_password": "Passwort zeigen",
-      "hide_password": "Passwort verbergen"
+      "hide_password": "Passwort verbergen",
+      "enter_credentials": "Bitte Benutzername und Passwort eingeben",
+      "login_failed_title": "Anmeldung fehlgeschlagen"
     },
     "courseSelection": {
       "title": "Kurs wählen",

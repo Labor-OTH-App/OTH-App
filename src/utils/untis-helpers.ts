@@ -30,8 +30,9 @@ export function formatTimeToUntis(hours: number, minutes: number): number {
     return hours * 100 + minutes;
 }
 
-export function formatDateForDisplay(d: Date): string {
-    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+export function formatDateForDisplay(d: Date, locale?: string): string {
+    const effectiveLocale = locale || 'de-DE';
+    return d.toLocaleDateString(effectiveLocale, { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
 export function formatTimeForDisplay(hours: number, minutes: number): string {

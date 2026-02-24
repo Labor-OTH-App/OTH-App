@@ -49,26 +49,6 @@ const COURSE_COLORS = [
   "#F06292", // Pink
 ];
 
-// Map to store subject ID -> color assignments
-const subjectColorMap = new Map<number, string>();
-let colorIndex = 0;
-
-function getColorForSubject(subjectId: number): string {
-  if (!subjectColorMap.has(subjectId)) {
-    subjectColorMap.set(
-      subjectId,
-      COURSE_COLORS[colorIndex % COURSE_COLORS.length],
-    );
-    colorIndex++;
-  }
-  return subjectColorMap.get(subjectId)!;
-}
-
-function resetSubjectColors(): void {
-  subjectColorMap.clear();
-  colorIndex = 0;
-}
-
 export default function UntisScreen() {
   const { colors } = useAppTheme();
   const { logoutTrigger } = useWebUntisAuth();
@@ -104,6 +84,24 @@ export default function UntisScreen() {
   const calendarRef = useRef<any>(null);
   const [loadedWeeks, setLoadedWeeks] = useState<Set<string>>(new Set());
 
+  // Subject color tracking (per component instance)
+  const subjectColorMapRef = useRef(new Map<number, string>());
+  const colorIndexRef = useRef(0);
+
+  const getColorForSubject = useCallback((subjectId: number): string => {
+    const map = subjectColorMapRef.current;
+    if (!map.has(subjectId)) {
+      map.set(subjectId, COURSE_COLORS[colorIndexRef.current % COURSE_COLORS.length]);
+      colorIndexRef.current++;
+    }
+    return map.get(subjectId)!;
+  }, []);
+
+  const resetSubjectColors = useCallback((): void => {
+    subjectColorMapRef.current.clear();
+    colorIndexRef.current = 0;
+  }, []);
+
   // Room search state
   const [roomSearchDate, setRoomSearchDate] = useState(new Date());
   const [roomStartTime, setRoomStartTime] = useState(() => {
@@ -124,6 +122,94 @@ export default function UntisScreen() {
   const [showStartTimePicker, setShowStartTimePicker] = useState(false);
   const [showEndTimePicker, setShowEndTimePicker] = useState(false);
 
+  const { t } = useTranslation();
+
+  const fetchTimetableForClass = useCallback(
+    async (courseId: string, forDate?: Date, isBackground = false) => {
+      if (!isBackground) setLoading(true);
+
+      try {
+        const dateToUse = forDate || currentDate;
+        const monday = getMonday(dateToUse);
+        const endDate = new Date(monday);
+        endDate.setDate(monday.getDate() + 6);
+
+        const start = formatDateToUntis(monday);
+        const end = formatDateToUntis(endDate);
+
+        const weekKey = monday.toISOString().split("T")[0];
+        setLoadedWeeks((prev) => new Set([...prev, weekKey]));
+
+        const lessons = await client.getTimetable(
+          parseInt(courseId),
+          start,
+          end,
+        );
+
+        const newEvents = lessons.map((lesson: any, index: number) => {
+          const sTime = parseUntisDateTime(lesson.date, lesson.startTime);
+          const eTime = parseUntisDateTime(lesson.date, lesson.endTime);
+
+          let title = "Unknown";
+          let fullTitle = "Unknown";
+          let subjectId = 0;
+          if (lesson.su?.length > 0) {
+            const su = lesson.su[0];
+            title = su.name || "Subject";
+            fullTitle = su.longname || su.name || "Subject";
+            subjectId = su.id || 0;
+          }
+
+          let location = "";
+          if (lesson.ro?.length > 0) {
+            location = lesson.ro
+              .map((r: any) => r.name || "")
+              .filter(Boolean)
+              .join(", ");
+          }
+
+          const activityType = lesson.activityType || "";
+
+          const eventId = lesson.id
+            ? `lesson-${lesson.id}`
+            : `${lesson.date}-${lesson.startTime}-${lesson.endTime}-${lesson.su?.[0]?.id || "x"}-${lesson.ro?.[0]?.id || "x"}-${index}`;
+
+          const eventColor = subjectId
+            ? getColorForSubject(subjectId)
+            : colors.primary;
+
+          return {
+            id: eventId,
+            title,
+            fullTitle,
+            start: { dateTime: sTime.toISOString() },
+            end: { dateTime: eTime.toISOString() },
+            location,
+            activityType,
+            color: eventColor,
+          };
+        });
+
+        setEvents((prev) => {
+          const existingIds = new Set(prev.map((e) => e.id));
+          const uniqueNewEvents = newEvents.filter(
+            (e) => !existingIds.has(e.id),
+          );
+          return [...prev, ...uniqueNewEvents];
+        });
+      } catch (e: any) {
+        if (!isBackground) {
+          Alert.alert(t("errors.fetch_failed"), e.message);
+        } else {
+          console.error("Background fetch failed:", e.message);
+        }
+      } finally {
+        if (!isBackground) setLoading(false);
+      }
+    },
+    [client, currentDate, colors.primary, t, getColorForSubject],
+  );
+
   const loadSavedData = useCallback(async () => {
     try {
       const creds = await loadCredentials();
@@ -142,12 +228,11 @@ export default function UntisScreen() {
           if (coursePrefs) {
             setClassId(coursePrefs.classId);
             setSelectedCourseName(coursePrefs.courseName);
-            // Fetch timetable after a short delay to ensure state is set
-            setTimeout(() => fetchTimetableForClass(coursePrefs.classId), 100);
+            // Directly call fetch — no setTimeout needed since we pass the ID directly
+            fetchTimetableForClass(coursePrefs.classId);
           }
         } catch (loginError) {
           console.error("Auto-login failed:", loginError);
-          // Credentials might be invalid, let user re-enter
         }
       }
 
@@ -164,7 +249,6 @@ export default function UntisScreen() {
   useEffect(() => {
     loadSavedData();
   }, [loadSavedData]);
-  const { t } = useTranslation();
 
   // Handle logout from settings
   useEffect(() => {
@@ -185,7 +269,7 @@ export default function UntisScreen() {
   };
 
   const handleLogin = async () => {
-    if (!username || !password) {
+    if (!username.trim() || !password.trim()) {
       Alert.alert(t("errors.fetch_failed"), t("untis.login.enter_credentials"));
       return;
     }
@@ -239,102 +323,11 @@ export default function UntisScreen() {
     setShowCourseSelection(false);
     setEvents([]);
     setLoadedWeeks(new Set());
-    resetSubjectColors(); // Reset colors for new course
+    resetSubjectColors();
 
     await saveCoursePrefs(course.id.toString(), course.name);
-    setTimeout(() => fetchTimetableForClass(course.id.toString()), 100);
+    fetchTimetableForClass(course.id.toString());
   };
-
-  const fetchTimetableForClass = useCallback(
-    async (courseId: string, forDate?: Date, isBackground = false) => {
-      if (!isBackground) setLoading(true);
-
-      try {
-        const dateToUse = forDate || currentDate;
-        const monday = getMonday(dateToUse);
-        const endDate = new Date(monday);
-        endDate.setDate(monday.getDate() + 6); // Just load 1 week (Mon-Sun)
-
-        const start = formatDateToUntis(monday);
-        const end = formatDateToUntis(endDate);
-
-        // Track this week as loaded
-        const weekKey = monday.toISOString().split("T")[0];
-        setLoadedWeeks((prev) => new Set([...prev, weekKey]));
-
-        const lessons = await client.getTimetable(
-          parseInt(courseId),
-          start,
-          end,
-        );
-
-        const newEvents = lessons.map((lesson: any, index: number) => {
-          const sTime = parseUntisDateTime(lesson.date, lesson.startTime);
-          const eTime = parseUntisDateTime(lesson.date, lesson.endTime);
-
-          // Use data directly from extended API response (includes names)
-          let title = "Unknown";
-          let fullTitle = "Unknown";
-          let subjectId = 0;
-          if (lesson.su?.length > 0) {
-            const su = lesson.su[0];
-            title = su.name || "Subject";
-            fullTitle = su.longname || su.name || "Subject";
-            subjectId = su.id || 0;
-          }
-
-          let location = "";
-          if (lesson.ro?.length > 0) {
-            // Join all room names if multiple rooms
-            location = lesson.ro
-              .map((r: any) => r.name || "")
-              .filter(Boolean)
-              .join(", ");
-          }
-
-          // Activity type (Vorlesung, Praktikum, etc.)
-          const activityType = lesson.activityType || "";
-
-          const eventId = lesson.id
-            ? `lesson-${lesson.id}`
-            : `${lesson.date}-${lesson.startTime}-${lesson.endTime}-${lesson.su?.[0]?.id || "x"}-${lesson.ro?.[0]?.id || "x"}-${index}`;
-
-          // Get consistent color based on subject ID
-          const eventColor = subjectId
-            ? getColorForSubject(subjectId)
-            : colors.primary;
-
-          return {
-            id: eventId,
-            title,
-            fullTitle,
-            start: { dateTime: sTime.toISOString() },
-            end: { dateTime: eTime.toISOString() },
-            location,
-            activityType,
-            color: eventColor,
-          };
-        });
-
-        setEvents((prev) => {
-          const existingIds = new Set(prev.map((e) => e.id));
-          const uniqueNewEvents = newEvents.filter(
-            (e) => !existingIds.has(e.id),
-          );
-          return [...prev, ...uniqueNewEvents];
-        });
-      } catch (e: any) {
-        if (!isBackground) {
-          Alert.alert(t("errors.fetch_failed"), e.message);
-        } else {
-          console.error("Background fetch failed:", e.message);
-        }
-      } finally {
-        if (!isBackground) setLoading(false);
-      }
-    },
-    [client, currentDate, colors.primary, t],
-  );
 
   const handleDateChanged = useCallback(
     (date: string) => {

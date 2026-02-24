@@ -86,6 +86,8 @@ function FacultyNewsWebView({
   const url = NEWS_FEEDS[faculty];
   const [loading, setLoading] = useState(false);
   const [canGoBack, setCanGoBack] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [webViewKey, setWebViewKey] = useState(0);
   const webviewRef = useRef<WebView>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -138,29 +140,57 @@ function FacultyNewsWebView({
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.flex1}>
-        {loading && (
-          <View style={styles.loadingOverlay}>
-            <ActivityIndicator size="large" color={colors.primary} />
+        {hasError ? (
+          <View style={styles.errorContainer}>
+            <Text style={[styles.title, { marginBottom: 8 }]}>
+              Failed to load page. Check your connection.
+            </Text>
+            <TouchableOpacity
+              style={styles.backButton}
+              onPress={() => {
+                setHasError(false);
+                setWebViewKey((k) => k + 1);
+              }}
+            >
+              <Text style={styles.backButtonText}>Retry</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.backButton, { marginTop: 8, backgroundColor: colors.textSecondary }]}
+              onPress={onBack}
+            >
+              <Text style={styles.backButtonText}>Back</Text>
+            </TouchableOpacity>
           </View>
+        ) : (
+          <>
+            {loading && (
+              <View style={styles.loadingOverlay}>
+                <ActivityIndicator size="large" color={colors.primary} />
+              </View>
+            )}
+
+            {/* Swipe Gesture Area Overlay */}
+            <View
+              style={styles.gestureArea}
+              onStartShouldSetResponder={() => true}
+              onResponderGrant={onTouchStart}
+              onResponderRelease={onTouchEnd}
+            />
+
+            <WebView
+              key={webViewKey}
+              ref={webviewRef}
+              source={{ uri: url }}
+              onNavigationStateChange={(navState) =>
+                setCanGoBack(navState.canGoBack)
+              }
+              onLoadStart={() => setLoading(true)}
+              onLoadEnd={() => setLoading(false)}
+              onError={() => setHasError(true)}
+              onHttpError={() => setHasError(true)}
+            />
+          </>
         )}
-
-        {/* Swipe Gesture Area Overlay */}
-        <View
-          style={styles.gestureArea}
-          onStartShouldSetResponder={() => true}
-          onResponderGrant={onTouchStart}
-          onResponderRelease={onTouchEnd}
-        />
-
-        <WebView
-          ref={webviewRef}
-          source={{ uri: url }}
-          onNavigationStateChange={(navState) =>
-            setCanGoBack(navState.canGoBack)
-          }
-          onLoadStart={() => setLoading(true)}
-          onLoadEnd={() => setLoading(false)}
-        />
       </View>
     </SafeAreaView>
   );
@@ -191,6 +221,12 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       flex: 1,
       alignItems: "center",
       justifyContent: "center",
+    },
+    errorContainer: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 20,
     },
     loadingOverlay: {
       ...StyleSheet.absoluteFillObject,

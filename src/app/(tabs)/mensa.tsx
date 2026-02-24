@@ -21,6 +21,8 @@ export default function MensaScreen() {
   const { t } = useTranslation();
   const [location, setLocation] = useState<"seyboth" | "pruefening">("seyboth");
   const { colors } = useAppTheme();
+  const [hasError, setHasError] = useState(false);
+  const [webViewKey, setWebViewKey] = useState(0);
 
   const uri = location === "seyboth" ? MENSA.SEYBOTH : MENSA.PRUEFENING;
 
@@ -30,7 +32,10 @@ export default function MensaScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.switchRow}>
         <Pressable
-          onPress={() => setLocation("seyboth")}
+          onPress={() => {
+            setLocation("seyboth");
+            setHasError(false);
+          }}
           style={({ pressed }) => [
             styles.switchButton,
             location === "seyboth" && styles.switchButtonActive,
@@ -47,7 +52,10 @@ export default function MensaScreen() {
           </Text>
         </Pressable>
         <Pressable
-          onPress={() => setLocation("pruefening")}
+          onPress={() => {
+            setLocation("pruefening");
+            setHasError(false);
+          }}
           style={({ pressed }) => [
             styles.switchButton,
             location === "pruefening" && styles.switchButtonActive,
@@ -65,26 +73,46 @@ export default function MensaScreen() {
         </Pressable>
       </View>
 
-      <WebView
-        source={{ uri }}
-        startInLoadingState
-        javaScriptEnabled
-        domStorageEnabled
-        injectedJavaScript={`
-          var meta = document.querySelector('meta[name="viewport"]');
-          if (!meta) {
-            meta = document.createElement('meta');
-            meta.setAttribute('name', 'viewport');
-            document.getElementsByTagName('head')[0].appendChild(meta);
-          }
-          meta.setAttribute('content', 'width=762, shrink-to-fit=yes, user-scalable=yes');
+      {hasError ? (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>
+            Failed to load page. Check your connection.
+          </Text>
+          <Pressable
+            style={styles.retryButton}
+            onPress={() => {
+              setHasError(false);
+              setWebViewKey((k) => k + 1);
+            }}
+          >
+            <Text style={styles.retryText}>Retry</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <WebView
+          key={webViewKey}
+          source={{ uri }}
+          startInLoadingState
+          javaScriptEnabled
+          domStorageEnabled
+          onError={() => setHasError(true)}
+          onHttpError={() => setHasError(true)}
+          injectedJavaScript={`
+            var meta = document.querySelector('meta[name="viewport"]');
+            if (!meta) {
+              meta = document.createElement('meta');
+              meta.setAttribute('name', 'viewport');
+              document.getElementsByTagName('head')[0].appendChild(meta);
+            }
+            meta.setAttribute('content', 'width=762, shrink-to-fit=yes, user-scalable=yes');
 
-          var style = document.createElement('style');
-          style.innerHTML = 'body { margin: 0 !important; padding: 0 !important; }';
-          document.getElementsByTagName('head')[0].appendChild(style);
-          true;
-        `}
-      />
+            var style = document.createElement('style');
+            style.innerHTML = 'body { margin: 0 !important; padding: 0 !important; }';
+            document.getElementsByTagName('head')[0].appendChild(style);
+            true;
+          `}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -121,5 +149,28 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     },
     switchTextActive: {
       color: "#fff",
+    },
+    errorContainer: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 20,
+    },
+    errorText: {
+      fontSize: 16,
+      textAlign: "center",
+      marginBottom: 16,
+      color: colors.text,
+    },
+    retryButton: {
+      paddingHorizontal: 24,
+      paddingVertical: 12,
+      borderRadius: 8,
+      backgroundColor: colors.primary,
+    },
+    retryText: {
+      color: "#fff",
+      fontWeight: "600",
+      fontSize: 16,
     },
   });

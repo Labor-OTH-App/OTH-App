@@ -15,8 +15,7 @@
       "icon": "./assets/icons/app_icon.png",
       "package": "com.oth.othapp",
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.othapp"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",

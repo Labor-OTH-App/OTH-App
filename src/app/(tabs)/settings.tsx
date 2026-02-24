@@ -154,8 +154,7 @@ export default function SettingsScreen() {
           {hasWebUntisData ? (
             <>
               <Text style={styles.sectionDescription}>
-                Login credentials are saved
-                {username ? ` for user ${username}` : ""}
+                {t("webuntis.saved", { username: username || "" })}
               </Text>
               <Pressable
                 style={[styles.dangerButton, { borderColor: colors.error }]}
@@ -164,14 +163,13 @@ export default function SettingsScreen() {
                 <Text
                   style={[styles.dangerButtonText, { color: colors.error }]}
                 >
-                  Delete WebUntis Login Data
+                  {t("webuntis.delete_button")}
                 </Text>
               </Pressable>
             </>
           ) : (
             <Text style={styles.sectionDescription}>
-              No saved login data. Login in the WebUntis tab to save your
-              credentials.
+              {t("webuntis.no_data")}
             </Text>
           )}
         </View>

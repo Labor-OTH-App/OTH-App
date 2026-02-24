@@ -30,13 +30,15 @@ const SUPPRESSED_WARNINGS = [
 // Suppress in LogBox (yellow box)
 LogBox.ignoreLogs(SUPPRESSED_WARNINGS);
 
-// Also suppress in the Metro terminal console
-const originalWarn = console.warn;
-console.warn = (...args: unknown[]) => {
-  const msg = typeof args[0] === "string" ? args[0] : "";
-  if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) return;
-  originalWarn(...args);
-};
+// Also suppress in the Metro terminal console (development only)
+if (__DEV__) {
+  const originalWarn = console.warn;
+  console.warn = (...args: unknown[]) => {
+    const msg = typeof args[0] === "string" ? args[0] : "";
+    if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) return;
+    originalWarn(...args);
+  };
+}
 
 export const unstable_settings = {
   anchor: "(tabs)",
