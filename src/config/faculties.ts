@@ -13,6 +13,18 @@ export const FACULTY_LABELS: Record<string, string> = {
 // Ordered list of faculty keys
 export const FACULTIES = ['ANK', 'A', 'B', 'BM', 'EI', 'IM', 'MB', 'SG'] as const;
 
+// Faculty colors
+export const FACULTY_COLORS: Record<string, string> = {
+  ANK: '#d5d2c2',
+  A: '#ffed00',
+  B: '#EF7D00',
+  BM: '#C22E0C',
+  EI: '#831F82',
+  IM: '#164194',
+  MB: '#009BAC',
+  SG: '#008C49',
+};
+
 // Faculty news feed URLs
 export const NEWS_FEEDS: Record<string, string> = {
   ANK: 'https://natur-kulturwissenschaften.oth-regensburg.de/news',

@@ -1,4 +1,5 @@
 import {
+  FACULTY_COLORS,
   FACULTY_LABELS,
   FACULTIES as FACULTY_ORDER,
   NEWS_FEEDS,
@@ -18,17 +19,6 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-
-const FACULTY_COLORS: Record<string, string> = {
-  ANK: "#d5d2c2",
-  A: "#ffed00",
-  B: "#EF7D00",
-  BM: "#C22E0C",
-  EI: "#831F82",
-  IM: "#164194",
-  MB: "#009BAC",
-  SG: "#008C49",
-};
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
