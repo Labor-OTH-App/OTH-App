@@ -9,13 +9,16 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
+  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { WebView } from "react-native-webview";
 import appConfig from "../../app.json";
 
 const APPEARANCE_OPTIONS: { key: string; value: ColorSchemePreference }[] = [
@@ -36,6 +39,7 @@ export default function SettingsScreen() {
   const { deleteAllData } = useWebUntisAuth();
   const [hasWebUntisData, setHasWebUntisData] = useState(false);
   const [username, setUsername] = useState<string | null>(null);
+  const [webViewUrl, setWebViewUrl] = useState<string | null>(null);
 
   useEffect(() => {
     checkWebUntisData();
@@ -211,7 +215,10 @@ export default function SettingsScreen() {
             <Pressable
               style={styles.legalLink}
               onPress={() => {
-                Alert.alert(t('about.imprint'), t('about.imprint_text'), [{ text: t('untis.roomSearch.cancel') }]);
+                const url = i18n.language === 'en' 
+                  ? 'https://www.oth-regensburg.de/en/imprint'
+                  : 'https://www.oth-regensburg.de/impressum';
+                setWebViewUrl(url);
               }}
             >
               <Text style={[styles.legalLinkText, { color: colors.primary }]}>
@@ -232,6 +239,31 @@ export default function SettingsScreen() {
           </View>
         </View>
       </ScrollView>
+
+      <Modal
+        visible={webViewUrl !== null}
+        animationType="slide"
+        onRequestClose={() => setWebViewUrl(null)}
+      >
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+          <View style={styles.modalHeader}>
+            <TouchableOpacity
+              onPress={() => setWebViewUrl(null)}
+              style={styles.closeButton}
+            >
+              <Text style={[styles.closeButtonText, { color: colors.primary }]}>✕</Text>
+            </TouchableOpacity>
+          </View>
+          {webViewUrl && (
+            <WebView
+              source={{ uri: webViewUrl }}
+              startInLoadingState
+              javaScriptEnabled
+              domStorageEnabled
+            />
+          )}
+        </SafeAreaView>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -345,5 +377,19 @@ const createStyles = (
       fontSize: 14,
       fontWeight: "500",
       textDecorationLine: "underline",
+    },
+    modalHeader: {
+      flexDirection: "row",
+      justifyContent: "flex-end",
+      padding: 16,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+    },
+    closeButton: {
+      padding: 8,
+    },
+    closeButtonText: {
+      fontSize: 24,
+      fontWeight: "bold",
     },
   });
