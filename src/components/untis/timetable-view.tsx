@@ -83,7 +83,9 @@ export function TimetableView({
     <>
       <View style={styles.header}>
         <Pressable onPress={onChangeCourse} style={styles.courseButton}>
-          <Text style={styles.courseHeaderText}>{courseName || t('untis.courseSelection.select_course')}</Text>
+          <Text style={styles.courseHeaderText}>
+            {courseName || t("untis.courseSelection.select_course")}
+          </Text>
         </Pressable>
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>

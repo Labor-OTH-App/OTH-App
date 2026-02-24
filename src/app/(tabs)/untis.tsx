@@ -186,7 +186,7 @@ export default function UntisScreen() {
 
   const handleLogin = async () => {
     if (!username || !password) {
-      Alert.alert(t('errors.fetch_failed') , t('untis.login.enter_credentials'));
+      Alert.alert(t("errors.fetch_failed"), t("untis.login.enter_credentials"));
       return;
     }
 
@@ -208,7 +208,7 @@ export default function UntisScreen() {
         fetchAvailableCourses();
       }
     } catch (e: any) {
-      Alert.alert(t('untis.login.login_failed_title'), e.message);
+      Alert.alert(t("untis.login.login_failed_title"), e.message);
     } finally {
       setLoading(false);
     }
@@ -227,7 +227,7 @@ export default function UntisScreen() {
       setAvailableCourses(courses);
       setShowCourseSelection(true);
     } catch (e: any) {
-      Alert.alert(t('errors.failed_to_load_courses'), e.message);
+      Alert.alert(t("errors.failed_to_load_courses"), e.message);
     } finally {
       setLoading(false);
     }
@@ -325,7 +325,7 @@ export default function UntisScreen() {
         });
       } catch (e: any) {
         if (!isBackground) {
-          Alert.alert(t('errors.fetch_failed'), e.message);
+          Alert.alert(t("errors.fetch_failed"), e.message);
         } else {
           console.error("Background fetch failed:", e.message);
         }
@@ -333,7 +333,7 @@ export default function UntisScreen() {
         if (!isBackground) setLoading(false);
       }
     },
-    [client, currentDate, colors.primary],
+    [client, currentDate, colors.primary, t],
   );
 
   const handleDateChanged = useCallback(
@@ -418,7 +418,7 @@ export default function UntisScreen() {
       rooms.sort((a, b) => a.name.localeCompare(b.name));
       setFreeRooms(rooms);
     } catch (e: any) {
-      Alert.alert(t('errors.search_failed'), e.message);
+      Alert.alert(t("errors.search_failed"), e.message);
     } finally {
       setRoomSearchLoading(false);
     }

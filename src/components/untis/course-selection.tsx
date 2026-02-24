@@ -79,10 +79,10 @@ export function CourseSelection({
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.pageTitle}>{t('untis.courseSelection.title')}</Text>
+        <Text style={styles.pageTitle}>{t("untis.courseSelection.title")}</Text>
         <TextInput
           style={styles.searchInput}
-          placeholder={t('untis.courseSelection.search_placeholder')}
+          placeholder={t("untis.courseSelection.search_placeholder")}
           value={searchQuery}
           onChangeText={onSearchChange}
           autoCapitalize="none"
@@ -98,20 +98,26 @@ export function CourseSelection({
           <ScrollView>
             {starredCourses.length > 0 && (
               <>
-                <Text style={styles.sectionHeader}>{t('untis.courseSelection.favorites')}</Text>
+                <Text style={styles.sectionHeader}>
+                  {t("untis.courseSelection.favorites")}
+                </Text>
                 {starredCourses.map((course) => renderCourseItem(course, true))}
               </>
             )}
 
             {otherCourses.length > 0 && (
               <>
-                <Text style={styles.sectionHeader}>{t('untis.courseSelection.all_courses')}</Text>
+                <Text style={styles.sectionHeader}>
+                  {t("untis.courseSelection.all_courses")}
+                </Text>
                 {otherCourses.map((course) => renderCourseItem(course, false))}
               </>
             )}
 
             {starredCourses.length === 0 && otherCourses.length === 0 && (
-              <Text style={styles.emptyText}>{t('untis.courseSelection.no_courses')}</Text>
+              <Text style={styles.emptyText}>
+                {t("untis.courseSelection.no_courses")}
+              </Text>
             )}
           </ScrollView>
         )}

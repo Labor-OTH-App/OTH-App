@@ -3,12 +3,12 @@ import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-    ActivityIndicator,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -41,10 +41,10 @@ export function LoginForm({
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.loginContainer}>
-        <Text style={styles.pageTitle}>{t('untis.login.title')}</Text>
+        <Text style={styles.pageTitle}>{t("untis.login.title")}</Text>
         <TextInput
           style={styles.input}
-          placeholder={t('untis.login.username_placeholder')}
+          placeholder={t("untis.login.username_placeholder")}
           value={username}
           onChangeText={onUsernameChange}
           autoCapitalize="none"
@@ -53,7 +53,7 @@ export function LoginForm({
         <View style={styles.passwordContainer}>
           <TextInput
             style={[styles.input, styles.passwordInput]}
-            placeholder={t('untis.login.password_placeholder')}
+            placeholder={t("untis.login.password_placeholder")}
             value={password}
             onChangeText={onPasswordChange}
             secureTextEntry={!showPassword}
@@ -62,7 +62,11 @@ export function LoginForm({
           <Pressable
             style={styles.toggleButton}
             onPress={() => setShowPassword((s) => !s)}
-            accessibilityLabel={showPassword ? t('untis.login.hide_password') : t('untis.login.show_password')}
+            accessibilityLabel={
+              showPassword
+                ? t("untis.login.hide_password")
+                : t("untis.login.show_password")
+            }
           >
             <Ionicons
               name={showPassword ? "eye-off" : "eye"}
@@ -80,7 +84,9 @@ export function LoginForm({
           >
             {saveCredentials && <Text style={styles.checkmark}>✓</Text>}
           </View>
-          <Text style={styles.checkboxLabel}>{t('untis.login.save_credentials')}</Text>
+          <Text style={styles.checkboxLabel}>
+            {t("untis.login.save_credentials")}
+          </Text>
         </Pressable>
         <Pressable
           style={[
@@ -93,7 +99,9 @@ export function LoginForm({
           {loading ? (
             <ActivityIndicator color="#fff" />
           ) : (
-                  <Text style={styles.primaryButtonText}>{t('untis.login.login_button')}</Text>
+            <Text style={styles.primaryButtonText}>
+              {t("untis.login.login_button")}
+            </Text>
           )}
         </Pressable>
       </View>

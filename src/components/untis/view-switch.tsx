@@ -31,7 +31,7 @@ export function ViewSwitch({ activeView, onViewChange }: ViewSwitchProps) {
             activeView === "stundenplan" && styles.switchTextActive,
           ]}
         >
-          {t('untis.view.stundenplan')}
+          {t("untis.view.stundenplan")}
         </Text>
       </Pressable>
       <Pressable
@@ -48,7 +48,7 @@ export function ViewSwitch({ activeView, onViewChange }: ViewSwitchProps) {
             activeView === "raumsuche" && styles.switchTextActive,
           ]}
         >
-          {t('untis.view.raumsuche')}
+          {t("untis.view.raumsuche")}
         </Text>
       </Pressable>
     </View>

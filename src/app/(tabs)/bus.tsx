@@ -13,11 +13,12 @@ export default function BusScreen() {
   const { colors } = useAppTheme();
   const { i18n } = useTranslation();
 
-  const uri =
-    `https://efa.rvv.de/rvv/departureMonitor?formik=origin%3Dde%253A09362%253A14030&lng=${i18n.language}`;
+  const uri = `https://efa.rvv.de/rvv/departureMonitor?formik=origin%3Dde%253A09362%253A14030&lng=${i18n.language}`;
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
       <WebView
         source={{ uri }}
         startInLoadingState

@@ -22,9 +22,9 @@ import { WebView } from "react-native-webview";
 import appConfig from "../../app.json";
 
 const APPEARANCE_OPTIONS: { key: string; value: ColorSchemePreference }[] = [
-  { key: 'appearance.options.system', value: 'system' },
-  { key: 'appearance.options.light', value: 'light' },
-  { key: 'appearance.options.dark', value: 'dark' },
+  { key: "appearance.options.system", value: "system" },
+  { key: "appearance.options.light", value: "light" },
+  { key: "appearance.options.dark", value: "dark" },
 ];
 
 export default function SettingsScreen() {
@@ -53,21 +53,27 @@ export default function SettingsScreen() {
 
   const handleDeleteWebUntisData = () => {
     Alert.alert(
-      t('webuntis.delete_confirm_title'),
-      t('webuntis.delete_confirm_message'),
+      t("webuntis.delete_confirm_title"),
+      t("webuntis.delete_confirm_message"),
       [
-        { text: t('untis.roomSearch.cancel'), style: 'cancel' },
+        { text: t("untis.roomSearch.cancel"), style: "cancel" },
         {
-          text: t('webuntis.delete_button'),
-          style: 'destructive',
+          text: t("webuntis.delete_button"),
+          style: "destructive",
           onPress: async () => {
             try {
               await deleteAllData();
               setHasWebUntisData(false);
               setUsername(null);
-              Alert.alert(t('webuntis.delete_success_title'), t('webuntis.delete_success_message'));
+              Alert.alert(
+                t("webuntis.delete_success_title"),
+                t("webuntis.delete_success_message"),
+              );
             } catch {
-              Alert.alert(t('webuntis.delete_error_title'), t('webuntis.delete_error_message'));
+              Alert.alert(
+                t("webuntis.delete_error_title"),
+                t("webuntis.delete_error_message"),
+              );
             }
           },
         },
@@ -82,12 +88,14 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.pageTitle}>{t('settings.title')}</Text>
+        <Text style={styles.pageTitle}>{t("settings.title")}</Text>
 
         {/* Appearance Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('appearance.title')}</Text>
-          <Text style={styles.sectionDescription}>{t('appearance.description')}</Text>
+          <Text style={styles.sectionTitle}>{t("appearance.title")}</Text>
+          <Text style={styles.sectionDescription}>
+            {t("appearance.description")}
+          </Text>
           <View style={styles.appearanceRow}>
             {APPEARANCE_OPTIONS.map((option) => (
               <Pressable
@@ -108,7 +116,7 @@ export default function SettingsScreen() {
                       styles.appearanceOptionTextSelected,
                   ]}
                 >
-                  {useTranslation().t(option.key)}
+                  {t(option.key)}
                 </Text>
               </Pressable>
             ))}
@@ -117,8 +125,10 @@ export default function SettingsScreen() {
 
         {/* Primary Color Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('primaryColor.title')}</Text>
-          <Text style={styles.sectionDescription}>{t('primaryColor.description')}</Text>
+          <Text style={styles.sectionTitle}>{t("primaryColor.title")}</Text>
+          <Text style={styles.sectionDescription}>
+            {t("primaryColor.description")}
+          </Text>
           <View style={styles.colorGrid}>
             {PRIMARY_COLORS.map((color) => (
               <Pressable
@@ -140,7 +150,7 @@ export default function SettingsScreen() {
 
         {/* WebUntis Data Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('webuntis.title')}</Text>
+          <Text style={styles.sectionTitle}>{t("webuntis.title")}</Text>
           {hasWebUntisData ? (
             <>
               <Text style={styles.sectionDescription}>
@@ -168,72 +178,91 @@ export default function SettingsScreen() {
 
         {/* Language Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('settings.language.title')}</Text>
-          <Text style={styles.sectionDescription}>{t('settings.language.current', { lang: i18n.language })}</Text>
-          <View style={{ flexDirection: 'row', gap: 12 }}>
+          <Text style={styles.sectionTitle}>
+            {t("settings.language.title")}
+          </Text>
+          <Text style={styles.sectionDescription}>
+            {t("settings.language.current", { lang: i18n.language })}
+          </Text>
+          <View style={{ flexDirection: "row", gap: 12 }}>
             <Pressable
               style={[
                 styles.appearanceOption,
-                i18n.language === 'en' && {
+                i18n.language === "en" && {
                   backgroundColor: colors.primary,
                   borderColor: colors.primary,
                 },
               ]}
-              onPress={() => setAppLanguage('en')}
+              onPress={() => setAppLanguage("en")}
             >
-              <Text style={[
-                styles.appearanceOptionText,
-                i18n.language === 'en' && styles.appearanceOptionTextSelected,
-              ]}>{t('settings.language.english')}</Text>
+              <Text
+                style={[
+                  styles.appearanceOptionText,
+                  i18n.language === "en" && styles.appearanceOptionTextSelected,
+                ]}
+              >
+                {t("settings.language.english")}
+              </Text>
             </Pressable>
 
             <Pressable
               style={[
                 styles.appearanceOption,
-                i18n.language === 'de' && {
+                i18n.language === "de" && {
                   backgroundColor: colors.primary,
                   borderColor: colors.primary,
                 },
               ]}
-              onPress={() => setAppLanguage('de')}
+              onPress={() => setAppLanguage("de")}
             >
-              <Text style={[
-                styles.appearanceOptionText,
-                i18n.language === 'de' && styles.appearanceOptionTextSelected,
-              ]}>{t('settings.language.german')}</Text>
+              <Text
+                style={[
+                  styles.appearanceOptionText,
+                  i18n.language === "de" && styles.appearanceOptionTextSelected,
+                ]}
+              >
+                {t("settings.language.german")}
+              </Text>
             </Pressable>
           </View>
         </View>
 
         {/* About Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('about.title')}</Text>
-          <Text style={styles.sectionDescription}>{t('about.description')}</Text>
-          <Text style={styles.versionText}>{t('about.version', { version: appVersion })}</Text>
+          <Text style={styles.sectionTitle}>{t("about.title")}</Text>
+          <Text style={styles.sectionDescription}>
+            {t("about.description")}
+          </Text>
+          <Text style={styles.versionText}>
+            {t("about.version", { version: appVersion })}
+          </Text>
 
           <View style={styles.legalLinksContainer}>
             <Pressable
               style={styles.legalLink}
               onPress={() => {
-                const url = i18n.language === 'en' 
-                  ? 'https://www.oth-regensburg.de/en/imprint'
-                  : 'https://www.oth-regensburg.de/impressum';
+                const url =
+                  i18n.language === "en"
+                    ? "https://www.oth-regensburg.de/en/imprint"
+                    : "https://www.oth-regensburg.de/impressum";
                 setWebViewUrl(url);
               }}
             >
               <Text style={[styles.legalLinkText, { color: colors.primary }]}>
-                {t('about.imprint')}
+                {t("about.imprint")}
               </Text>
             </Pressable>
 
             <Pressable
               style={styles.legalLink}
               onPress={() => {
-                Alert.alert(t('about.privacy'), t('about.privacy_text'), [{ text: t('untis.roomSearch.cancel') }]);
+                Alert.alert(t("about.privacy"), t("about.privacy_text"), [
+                  { text: t("untis.roomSearch.cancel") },
+                ]);
               }}
             >
               <Text style={[styles.legalLinkText, { color: colors.primary }]}>
-                {t('about.privacy')}
+                {t("about.privacy")}
               </Text>
             </Pressable>
           </View>
@@ -251,7 +280,9 @@ export default function SettingsScreen() {
               onPress={() => setWebViewUrl(null)}
               style={styles.closeButton}
             >
-              <Text style={[styles.closeButtonText, { color: colors.primary }]}>✕</Text>
+              <Text style={[styles.closeButtonText, { color: colors.primary }]}>
+                ✕
+              </Text>
             </TouchableOpacity>
           </View>
           {webViewUrl && (

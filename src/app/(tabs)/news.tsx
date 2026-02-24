@@ -22,7 +22,6 @@ import { WebView } from "react-native-webview";
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
-  const { t } = useTranslation();
 
   const handleSelectFaculty = (faculty: string) => {
     setSelectedFaculty(faculty);
@@ -46,10 +45,9 @@ function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.pageTitle}>{t('news.title')}</Text>
+      <Text style={styles.pageTitle}>{t("news.title")}</Text>
       <ScrollView contentContainerStyle={styles.listContent}>
         {FACULTY_ORDER.map((f) => {
-          const url = NEWS_FEEDS[f];
           const label = FACULTY_LABELS[f] || f;
           return (
             <TouchableOpacity

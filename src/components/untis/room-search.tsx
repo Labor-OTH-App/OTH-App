@@ -1,18 +1,18 @@
 import { useAppTheme } from "@/contexts/theme-context";
 import {
-    formatDateForDisplay,
-    formatTimeForDisplay,
+  formatDateForDisplay,
+  formatTimeForDisplay,
 } from "@/utils/untis-helpers";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
-    ActivityIndicator,
-    Modal,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 
@@ -82,10 +82,12 @@ export function RoomSearch({
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const [showBuildingPicker, setShowBuildingPicker] = React.useState(false);
-      const { t } = useTranslation();
+  const { t } = useTranslation();
 
-  const selectedBuildingLabel =
-        t(BUILDINGS.find((b) => b.code === selectedBuilding)?.label || 'buildings.ALL');
+  const selectedBuildingLabel = t(
+    BUILDINGS.find((b) => b.code === selectedBuilding)?.label ||
+      "buildings.ALL",
+  );
 
   const handleDateConfirm = (selectedDate: Date) => {
     onShowDatePicker(false);

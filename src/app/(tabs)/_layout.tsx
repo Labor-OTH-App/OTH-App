@@ -12,7 +12,7 @@ export default function TabLayout() {
   const { t } = useTranslation();
 
   return (
-      <Tabs
+    <Tabs
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textSecondary,
@@ -23,11 +23,11 @@ export default function TabLayout() {
         headerShown: false,
         tabBarButton: HapticTab,
       }}
-      >
+    >
       <Tabs.Screen
         name="mensa"
         options={{
-          title: t('tabs.mensa'),
+          title: t("tabs.mensa"),
           tabBarIcon: ({ color }) => (
             <Image
               source={require("../../assets/icons/nav_menu/mensa.png")}
@@ -39,7 +39,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="untis"
         options={{
-          title: t('tabs.webuntis'),
+          title: t("tabs.webuntis"),
           tabBarIcon: ({ color }) => (
             <Image
               source={require("../../assets/icons/nav_menu/calendar.png")}
@@ -51,7 +51,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="news"
         options={{
-          title: t('tabs.news'),
+          title: t("tabs.news"),
           tabBarIcon: ({ color }) => (
             <Image
               source={require("../../assets/icons/nav_menu/news.png")}
@@ -72,7 +72,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: t('tabs.settings'),
+          title: t("tabs.settings"),
           tabBarIcon: ({ color }) => (
             <Ionicons name="settings-outline" size={26} color={color} />
           ),

@@ -8,7 +8,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
 export const options = {
-  title: i18n.t('tabs.mensa'),
+  title: i18n.t("tabs.mensa"),
   tabBarIcon: ({ color }: { color: string }) => (
     <Image
       source={require("../../assets/icons/nav_menu/mensa.png")}
@@ -37,13 +37,13 @@ export default function MensaScreen() {
             pressed && styles.switchButtonPressed,
           ]}
         >
-            <Text
+          <Text
             style={[
               styles.switchText,
               location === "seyboth" && styles.switchTextActive,
             ]}
           >
-            {t('mensa.locations.seyboth')}
+            {t("mensa.locations.seyboth")}
           </Text>
         </Pressable>
         <Pressable
@@ -54,13 +54,13 @@ export default function MensaScreen() {
             pressed && styles.switchButtonPressed,
           ]}
         >
-            <Text
+          <Text
             style={[
               styles.switchText,
               location === "pruefening" && styles.switchTextActive,
             ]}
           >
-            {t('mensa.locations.pruefening')}
+            {t("mensa.locations.pruefening")}
           </Text>
         </Pressable>
       </View>
