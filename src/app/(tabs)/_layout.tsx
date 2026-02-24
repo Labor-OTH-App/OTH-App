@@ -61,6 +61,15 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="bus"
+        options={{
+          title: "Bus",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="bus-outline" size={26} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{
           title: t('tabs.settings'),
