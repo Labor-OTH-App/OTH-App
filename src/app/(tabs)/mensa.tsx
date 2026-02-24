@@ -71,19 +71,17 @@ export default function MensaScreen() {
         javaScriptEnabled
         domStorageEnabled
         injectedJavaScript={`
-          const meta = document.createElement('meta');
-          meta.setAttribute('name', 'viewport');
-          let contentWidth = document.body.scrollWidth;
-          const tables = document.getElementsByTagName('table');
-          if (tables.length > 0) {
-             let maxW = 0;
-             for(let i=0; i<tables.length; i++) {
-                maxW = Math.max(maxW, tables[i].offsetWidth);
-             }
-             if (maxW > 300) contentWidth = maxW;
+          var meta = document.querySelector('meta[name="viewport"]');
+          if (!meta) {
+            meta = document.createElement('meta');
+            meta.setAttribute('name', 'viewport');
+            document.getElementsByTagName('head')[0].appendChild(meta);
           }
-          meta.setAttribute('content', 'width=' + contentWidth + ', user-scalable=yes');
-          document.getElementsByTagName('head')[0].appendChild(meta);
+          meta.setAttribute('content', 'width=762, shrink-to-fit=yes, user-scalable=yes');
+
+          var style = document.createElement('style');
+          style.innerHTML = 'body { margin: 0 !important; padding: 0 !important; }';
+          document.getElementsByTagName('head')[0].appendChild(style);
           true;
         `}
       />
