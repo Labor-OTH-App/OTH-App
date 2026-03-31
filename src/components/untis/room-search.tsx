@@ -83,7 +83,7 @@ export function RoomSearch({
   const styles = createStyles(colors);
   const [showBuildingPicker, setShowBuildingPicker] = React.useState(false);
   const { t, i18n } = useTranslation();
-  const dateLocale = i18n.language === 'de' ? 'de-DE' : 'en-US';
+  const dateLocale = i18n.language === "de" ? "de-DE" : "en-US";
 
   const selectedBuildingLabel = t(
     BUILDINGS.find((b) => b.code === selectedBuilding)?.label ||
@@ -186,7 +186,9 @@ export function RoomSearch({
             onPress={() => setShowBuildingPicker(false)}
           >
             <View style={styles.modalContent}>
-              <Text style={styles.modalTitle}>{t("untis.roomSearch.select_building")}</Text>
+              <Text style={styles.modalTitle}>
+                {t("untis.roomSearch.select_building")}
+              </Text>
               <ScrollView style={styles.buildingList}>
                 {BUILDINGS.map((building) => (
                   <Pressable
@@ -217,7 +219,9 @@ export function RoomSearch({
                 style={styles.modalCloseButton}
                 onPress={() => setShowBuildingPicker(false)}
               >
-                <Text style={styles.modalCloseButtonText}>{t("untis.roomSearch.cancel")}</Text>
+                <Text style={styles.modalCloseButtonText}>
+                  {t("untis.roomSearch.cancel")}
+                </Text>
               </Pressable>
             </View>
           </Pressable>
@@ -232,7 +236,9 @@ export function RoomSearch({
           disabled={loading}
         >
           <Text style={styles.primaryButtonText}>
-            {loading ? t("untis.roomSearch.searching") : t("untis.roomSearch.search_button")}
+            {loading
+              ? t("untis.roomSearch.searching")
+              : t("untis.roomSearch.search_button")}
           </Text>
         </Pressable>
       </View>

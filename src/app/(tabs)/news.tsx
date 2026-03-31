@@ -155,7 +155,10 @@ function FacultyNewsWebView({
               <Text style={styles.backButtonText}>Retry</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.backButton, { marginTop: 8, backgroundColor: colors.textSecondary }]}
+              style={[
+                styles.backButton,
+                { marginTop: 8, backgroundColor: colors.textSecondary },
+              ]}
               onPress={onBack}
             >
               <Text style={styles.backButtonText}>Back</Text>

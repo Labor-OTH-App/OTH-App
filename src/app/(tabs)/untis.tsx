@@ -91,7 +91,10 @@ export default function UntisScreen() {
   const getColorForSubject = useCallback((subjectId: number): string => {
     const map = subjectColorMapRef.current;
     if (!map.has(subjectId)) {
-      map.set(subjectId, COURSE_COLORS[colorIndexRef.current % COURSE_COLORS.length]);
+      map.set(
+        subjectId,
+        COURSE_COLORS[colorIndexRef.current % COURSE_COLORS.length],
+      );
       colorIndexRef.current++;
     }
     return map.get(subjectId)!;

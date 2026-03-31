@@ -72,10 +72,6 @@ export function TimetableView({
       parts.push(`📍 ${calEvent.location}`);
     }
 
-    if (calEvent.activityType) {
-      parts.push(`📚 ${calEvent.activityType}`);
-    }
-
     Alert.alert(calEvent.fullTitle || calEvent.title, parts.join("\n"));
   };
 
