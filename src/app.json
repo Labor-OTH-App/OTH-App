@@ -9,11 +9,12 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.othapp"
     },
     "android": {
       "icon": "./assets/icons/app_icon.png",
-      "package": "com.oth.othapp",
+      "package": "oth.oth_app",
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
