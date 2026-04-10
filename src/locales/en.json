@@ -1,0 +1,122 @@
+{
+  "welcome": "Welcome",
+  "settings": {
+    "title": "Settings",
+    "language": {
+      "title": "Language",
+      "current": "Current language: {{lang}}",
+      "english": "English",
+      "german": "German"
+    }
+  }
+  ,
+  "tabs": {
+    "mensa": "Mensa",
+    "webuntis": "WebUntis",
+    "news": "News",
+    "settings": "Settings"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Choose light or dark mode",
+    "options": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "primaryColor": {
+    "title": "Primary Color",
+    "description": "Choose a primary color for the app"
+  },
+  "webuntis": {
+    "title": "WebUntis Data",
+    "saved": "Login credentials are saved{{username, prepend: ' for user '}}",
+    "no_data": "No saved login data. Login in the WebUntis tab to save your credentials.",
+    "delete_button": "Delete WebUntis Login Data",
+    "delete_confirm_title": "Delete WebUntis Data",
+    "delete_confirm_message": "This will delete your saved login credentials and course selection. You will need to login again.",
+    "delete_success_title": "Success",
+    "delete_success_message": "WebUntis data has been deleted. Please login again in the WebUntis tab.",
+    "delete_error_title": "Error",
+    "delete_error_message": "Failed to delete WebUntis data."
+  },
+  "about": {
+    "title": "About",
+    "description": "OTH App - Your companion for university life",
+    "version": "Version {{version}}",
+    "imprint": "Imprint",
+    "privacy": "Privacy Policy",
+    "privacy_text": "Privacy Policy\n\nPersonal data (usually referred to just as 'data' below) will only be processed by us to the extent necessary and for the purpose of providing a functional and user-friendly mobile application, including its contents, and the services offered there.\n\nPer Art. 4 No. 1 of Regulation (EU) 2016/679, i.e. the General Data Protection Regulation (hereinafter referred to as the 'GDPR'), 'processing' refers to any operation or set of operations such as collection, recording, organization, structuring, storage, adaptation, alteration, retrieval, consultation, use, disclosure by transmission, dissemination, or otherwise making available, alignment, or combination, restriction, erasure, or destruction performed on personal data, whether by automated means or not.\n\nThe following privacy policy is intended to inform you in particular about the type, scope, purpose, duration, and legal basis for the processing of such data either under our own control or in conjunction with others. We also inform you below about the third-party components we use to optimize our mobile application and improve the user experience which may result in said third parties also processing data they collect and control.\n\nOur privacy policy is structured as follows:\n\nI. Information about us as controllers of your data\nII. The rights of users and data subjects\nIII. Information about the data processing\n\nI. Information about us as controllers of your data\n\nThe party responsible for this application (the 'controller') for purposes of data protection law is:\n\nOstbayerische Technische Hochschule Regensburg\nPrüfeninger Str. 58\n93049 Regensburg\nPhone +49 (0) 941 943 02\nE-mail: präsident@oth-regensburg.de\n\nThe Ostbayerische Technische Hochschule Regensburg is a public law body under Article 11(1) sentence 1 of the Bavarian Higher Education Act.\nThe Ostbayerische Technische Hochschule Regensburg is legally represented by the Chair of the University Board, Prof. Dr. Ralph Schneider, President.\nYou will find further details/supervisory authority in the Legal Notice.\n\nContact information:\n\nOstbayerische Technische Hochschule Regensburg\nPrüfeningerstr. 58\n93049 Regensburg\nPhone: 0941 / 943-02\nE-mail: datenschutz@oth-regensburg.de\n\nAny data subject can contact our data protection officer directly at any time with any questions and suggestions for data protection.\n\nII. The rights of users and data subjects\n\nWith regard to the data processing to be described in more detail below, users and data subjects have the right\n\n- to confirmation of whether data concerning them is being processed, information about the data being processed, further information about the nature of the data processing, and copies of the data (cf. also Art. 15 GDPR);\n- to correct or complete incorrect or incomplete data (cf. also Art. 16 GDPR);\n- to the immediate deletion of data concerning them (cf. also Art. 17 DSGVO), or, alternatively, if further processing is necessary as stipulated in Art. 17 Para. 3 GDPR, to restrict said processing per Art. 18 GDPR;\n- to receive copies of the data concerning them and/or provided by them and to have the same transmitted to other providers/controllers (cf. also Art. 20 GDPR);\n- to file complaints with the supervisory authority if they believe that data concerning them is being processed by the controller in breach of data protection provisions (see also Art. 77 GDPR).\n\nIn addition, the controller is obliged to inform all recipients to whom it discloses data of any such corrections, deletions, or restrictions placed on processing the same per Art. 16, 17 Para. 1, 18 GDPR. However, this obligation does not apply if such notification is impossible or involves a disproportionate effort. Nevertheless, users have a right to information about these recipients.\n\nLikewise, under Art. 21 GDPR, users and data subjects have the right to object to the controller's future processing of their data pursuant to Art. 6 Para. 1 lit. f) GDPR. In particular, an objection to data processing for the purpose of direct advertising is permissible.\n\nIII. Information about the data processing\n\nYour data processed when using our application will be deleted or blocked as soon as the purpose for its storage ceases to apply, provided the deletion of the same is not in breach of any statutory storage obligations or unless otherwise stipulated below."
+  },
+  "mensa": {
+    "locations": {
+      "seyboth": "Seybothstraße",
+      "pruefening": "Prüfening"
+    }
+  },
+  "news": {
+    "title": "News",
+    "no_website": "No website available",
+    "back": "Back"
+  },
+  "untis": {
+    "login": {
+      "title": "WebUntis Login",
+      "username_placeholder": "Username",
+      "password_placeholder": "Password",
+      "save_credentials": "Save credentials",
+      "login_button": "Login",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "enter_credentials": "Please enter username and password",
+      "login_failed_title": "Login Failed"
+    },
+    "courseSelection": {
+      "title": "Select Your Course",
+      "search_placeholder": "Search courses...",
+      "favorites": "Favorites",
+      "all_courses": "All Courses",
+      "no_courses": "No courses found",
+      "select_course": "Select Course"
+    },
+    "roomSearch": {
+      "title": "Search free rooms",
+      "date": "Date",
+      "from": "From (time)",
+      "to": "To (time)",
+      "building": "Building",
+      "select_building": "Select building",
+      "cancel": "Cancel",
+      "search_button": "Search free rooms",
+      "searching": "Searching...",
+      "results_count": "{{count}} free rooms found",
+      "no_rooms": "No free rooms found in this time."
+    },
+    "view": {
+      "stundenplan": "Timetable",
+      "raumsuche": "Room search"
+    }
+  },
+  "buildings": {
+    "ALL": "All buildings",
+    "ABC": "Mechanical engineering (A / B / C)",
+    "DE": "Forum lecture halls (D / E)",
+    "GHIJ": "House of Technology (G / H / I / J)",
+    "K": "Computer Science / Mathematics (K)",
+    "L": "Architecture (L)",
+    "P": "Prüfeninger Straße (P)",
+    "STRQ": "Seybothstraße (S / T / R / Q)",
+    "U": "Collective building (U)",
+    "W": "House for Innovation and Transfer (W)",
+    "Y": "Student House (Y)",
+    "BL": "Building Lab (BL)",
+    "TB": "TechBase (TB)"
+  },
+  "errors": {
+      "failed_to_load_courses": "Failed to load courses",
+      "fetch_failed": "Fetch Failed",
+      "search_failed": "Search Failed"
+    }
+}
+

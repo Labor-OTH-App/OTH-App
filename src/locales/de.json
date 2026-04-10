@@ -1,0 +1,123 @@
+{
+  "welcome": "Willkommen",
+  "settings": {
+    "title": "Einstellungen",
+    "language": {
+      "title": "Sprache",
+      "current": "Aktuelle Sprache: {{lang}}",
+      "english": "Englisch",
+      "german": "Deutsch"
+    }
+  }
+
+  ,
+  "tabs": {
+    "mensa": "Mensa",
+    "webuntis": "WebUntis",
+    "news": "News",
+    "settings": "Einstellungen"
+  },
+  "appearance": {
+    "title": "Darstellung",
+    "description": "Hell- oder Dunkelmodus wählen",
+    "options": {
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    }
+  },
+  "primaryColor": {
+    "title": "Primärfarbe",
+    "description": "Wähle eine Primärfarbe für die App"
+  },
+  "webuntis": {
+    "title": "WebUntis Daten",
+    "saved": "Anmeldedaten sind gespeichert{{username, prepend: ' für Benutzer '}}",
+    "no_data": "Keine gespeicherten Anmeldedaten. Melde dich im WebUntis-Tab an, um die Daten zu speichern.",
+    "delete_button": "WebUntis Anmeldedaten löschen",
+    "delete_confirm_title": "WebUntis Daten löschen",
+    "delete_confirm_message": "Dies löscht deine gespeicherten Login-Daten und Kurse. Du musst dich danach erneut anmelden.",
+    "delete_success_title": "Erfolg",
+    "delete_success_message": "WebUntis-Daten wurden gelöscht. Bitte melde dich im WebUntis-Tab erneut an.",
+    "delete_error_title": "Fehler",
+    "delete_error_message": "Löschen der WebUntis-Daten fehlgeschlagen."
+  },
+  "about": {
+    "title": "Über",
+    "description": "OTH App - Dein Begleiter fürs Studium",
+    "version": "Version {{version}}",
+    "imprint": "Impressum",
+    "privacy": "Datenschutzerklärung",
+    "privacy_text": "Datenschutzerklärung\n\nPersonenbezogene Daten (nachfolgend zumeist nur \"Daten\" genannt) werden von uns nur im Rahmen der Erforderlichkeit sowie zum Zwecke der Bereitstellung einer funktionsfähigen und nutzerfreundlichen Applikation für mobile Endgeräte, inklusive ihrer Inhalte und der dort angebotenen Leistungen, verarbeitet.\n\nGemäß Art. 4 Ziffer 1. der Verordnung (EU) 2016/679, also der Datenschutz-Grundverordnung (nachfolgend nur \"DSGVO\" genannt), gilt als \"Verarbeitung\" jeder mit oder ohne Hilfe automatisierter Verfahren ausgeführter Vorgang oder jede solche Vorgangsreihe im Zusammenhang mit personenbezogenen Daten, wie das Erheben, das Erfassen, die Organisation, das Ordnen, die Speicherung, die Anpassung oder Veränderung, das Auslesen, das Abfragen, die Verwendung, die Offenlegung durch Übermittlung, Verbreitung oder eine andere Form der Bereitstellung, den Abgleich oder die Verknüpfung, die Einschränkung, das Löschen oder die Vernichtung.\n\nMit der nachfolgenden Datenschutzerklärung informieren wir Sie insbesondere über Art, Umfang, Zweck, Dauer und Rechtsgrundlage der Verarbeitung personenbezogener Daten, soweit wir entweder allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung entscheiden. Zudem informieren wir Sie nachfolgend über die von uns zu Optimierungszwecken sowie zur Steigerung der Nutzungsqualität eingesetzten Fremdkomponenten, soweit hierdurch Dritte Daten in wiederum eigener Verantwortung verarbeiten.\n\nUnsere Datenschutzerklärung ist wie folgt gegliedert:\n\nI. Informationen über uns als Verantwortliche\nII. Rechte der Nutzer und Betroffenen\nIII. Informationen zur Datenverarbeitung\n\nI. Informationen über uns als Verantwortliche\n\nVerantwortlicher Anbieter dieser Applikation im datenschutzrechtlichen Sinne ist:\n\nOstbayerische Technische Hochschule Regensburg\nPrüfeninger Str. 58\n93049 Regensburg\nTelefon +49 (0) 941 943 02\nE-Mail: präsident@oth-regensburg.de\n\nDie Ostbayerische Technische Hochschule Regensburg ist eine Körperschaft des öffentlichen Rechts gemäß Art. 11 Abs. 1 Satz 1 Bayerisches Hochschulgesetz.\nDie Ostbayerische Technische Hochschule Regensburg wird vom Vorsitzenden der Hochschulleitung, Herrn Präsident Prof. Dr. Ralph Schneider, gesetzlich vertreten.\nWeitere Angaben/Aufsichtsbehörde finden Sie im Impressum.\n\nKontaktdaten:\n\nOstbayerische Technische Hochschule Regensburg\nPrüfeningerstr. 58\n93049 Regensburg\nTel.: 0941 / 943-02\nE-Mail: datenschutz@oth-regensburg.de\n\nJede betroffene Person kann sich jederzeit bei allen Fragen und Anregungen zum Datenschutz direkt an unseren Datenschutzbeauftragten wenden.\n\nII. Rechte der Nutzer und Betroffenen\n\nMit Blick auf die nachfolgend noch näher beschriebene Datenverarbeitung haben die Nutzer und Betroffenen das Recht\n\n- auf Bestätigung, ob sie betreffende Daten verarbeitet werden, auf Auskunft über die verarbeiteten Daten, auf weitere Informationen über die Datenverarbeitung sowie auf Kopien der Daten (vgl. auch Art. 15 DSGVO);\n- auf Berichtigung oder Vervollständigung unrichtiger bzw. unvollständiger Daten (vgl. auch Art. 16 DSGVO);\n- auf unverzügliche Löschung der sie betreffenden Daten (vgl. auch Art. 17 DSGVO), oder, alternativ, soweit eine weitere Verarbeitung gemäß Art. 17 Abs. 3 DSGVO erforderlich ist, auf Einschränkung der Verarbeitung nach Maßgabe von Art. 18 DSGVO;\n- auf Erhalt der sie betreffenden und von ihnen bereitgestellten Daten und auf Übermittlung dieser Daten an andere Anbieter/Verantwortliche (vgl. auch Art. 20 DSGVO);\n- auf Beschwerde gegenüber der Aufsichtsbehörde, sofern sie der Ansicht sind, dass die sie betreffenden Daten durch den Anbieter unter Verstoß gegen datenschutzrechtliche Bestimmungen verarbeitet werden (vgl. auch Art. 77 DSGVO).\n\nDarüber hinaus ist der Anbieter dazu verpflichtet, alle Empfänger, denen gegenüber Daten durch den Anbieter offengelegt worden sind, über jedwede Berichtigung oder Löschung von Daten oder die Einschränkung der Verarbeitung, die aufgrund der Artikel 16, 17 Abs. 1, 18 DSGVO erfolgt, zu unterrichten. Diese Verpflichtung besteht jedoch nicht, soweit diese Mitteilung unmöglich oder mit einem unverhältnismäßigen Aufwand verbunden ist. Unbeschadet dessen hat der Nutzer ein Recht auf Auskunft über diese Empfänger.\n\nEbenfalls haben die Nutzer und Betroffenen nach Art. 21 DSGVO das Recht auf Widerspruch gegen die künftige Verarbeitung der sie betreffenden Daten, sofern die Daten durch den Anbieter nach Maßgabe von Art. 6 Abs. 1 lit. f) DSGVO verarbeitet werden. Insbesondere ist ein Widerspruch gegen die Datenverarbeitung zum Zwecke der Direktwerbung statthaft.\n\nIII. Informationen zur Datenverarbeitung\n\nIhre bei Nutzung unserer Applikation verarbeiteten Daten werden gelöscht oder gesperrt, sobald der Zweck der Speicherung entfällt, der Löschung der Daten keine gesetzlichen Aufbewahrungspflichten entgegenstehen und nachfolgend keine anderslautenden Angaben zu einzelnen Verarbeitungsverfahren gemacht werden."
+  },
+  "mensa": {
+    "locations": {
+      "seyboth": "Seybothstraße",
+      "pruefening": "Prüfening"
+    }
+  },
+  "news": {
+    "title": "News",
+    "no_website": "Keine Webseite verfügbar",
+    "back": "Zurück"
+  },
+  "untis": {
+    "login": {
+      "title": "WebUntis Login",
+      "username_placeholder": "Benutzername",
+      "password_placeholder": "Passwort",
+      "save_credentials": "Anmeldedaten speichern",
+      "login_button": "Anmelden",
+      "show_password": "Passwort zeigen",
+      "hide_password": "Passwort verbergen",
+      "enter_credentials": "Bitte Benutzername und Passwort eingeben",
+      "login_failed_title": "Anmeldung fehlgeschlagen"
+    },
+    "courseSelection": {
+      "title": "Kurs wählen",
+      "search_placeholder": "Kurse suchen...",
+      "favorites": "Favoriten",
+      "all_courses": "Alle Kurse",
+      "no_courses": "Keine Kurse gefunden",
+      "select_course": "Kurs auswählen"
+    },
+    "roomSearch": {
+      "title": "Freie Räume suchen",
+      "date": "Datum",
+      "from": "Von (Uhrzeit)",
+      "to": "Bis (Uhrzeit)",
+      "building": "Gebäude",
+      "select_building": "Gebäude auswählen",
+      "cancel": "Abbrechen",
+      "search_button": "Freie Räume suchen",
+      "searching": "Suche läuft...",
+      "results_count": "{{count}} freie Räume gefunden",
+      "no_rooms": "Keine freien Räume in diesem Zeitraum gefunden."
+    },
+    "view": {
+      "stundenplan": "Stundenplan",
+      "raumsuche": "Raumsuche"
+    }
+  },
+  "buildings": {
+    "ALL": "Alle Gebäude",
+    "ABC": "Maschinenbau-Gebäude (A / B / C)",
+    "DE": "Hörsalgebäude am Forum (D / E)",
+    "GHIJ": "Haus der Technik (G / H / I / J)",
+    "K": "Informatik / Mathematik (K)",
+    "L": "Architektur (L)",
+    "P": "Prüfeninger Straße (P)",
+    "STRQ": "Seybothstraße (S / T / R / Q)",
+    "U": "Sammelgebäude (U)",
+    "W": "Haus für Innovation und Transfer (W)",
+    "Y": "Studierendenhaus (Y)",
+    "BL": "Building Lab (BL)",
+    "TB": "TechBase (TB)"
+  }
+  ,
+  "errors": {
+    "failed_to_load_courses": "Laden der Kurse fehlgeschlagen",
+    "fetch_failed": "Abruf fehlgeschlagen",
+    "search_failed": "Suche fehlgeschlagen"
+  }
+}
