@@ -60,6 +60,14 @@
     "no_website": "No website available",
     "back": "Back"
   },
+  "cookies": {
+    "title": "Cookie Preferences",
+    "essential": "Essential cookies",
+    "analytics": "Analytics cookies",
+    "externalContent": "External content",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
   "untis": {
     "login": {
       "title": "WebUntis Login",

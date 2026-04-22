@@ -225,6 +225,11 @@ export default function SettingsScreen() {
             </Pressable>
           </View>
         </View>
+        
+        {/* Cookie Preferences Section */}
+        <View style={styles.section}>
+          <CookieConsent />
+        </View>
 
         {/* About Section */}
         <View style={styles.section}>
@@ -265,11 +270,6 @@ export default function SettingsScreen() {
               </Text>
             </Pressable>
           </View>
-        </View>
-
-        {/* Cookie Preferences Section */}
-        <View style={styles.section}>
-          <CookieConsent />
         </View>
       </ScrollView>
 

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Switch } from "react-native";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "@/contexts/theme-context";
@@ -26,7 +26,6 @@ function CookieConsentSelection({ initialSelection }: { initialSelection: Cookie
   const styles = createStyles(colors);
   const { t } = useTranslation();
   const [selection, setSelection] = useState<CookieSelection>(() => new CookieSelection(initialSelection));
-  const [accepted, setAccepted] = useState(initialSelection.size > 0);
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: async (sel: CookieSelection) => {
@@ -35,7 +34,6 @@ function CookieConsentSelection({ initialSelection }: { initialSelection: Cookie
     },
     onSuccess: (sel) => {
       queryClient.setQueryData(["cookieSelection"], sel);
-      setAccepted(sel.size > 0);
     },
     onError: (err) => console.warn("saveCookieSelection failed:", err),
   });
@@ -45,60 +43,29 @@ function CookieConsentSelection({ initialSelection }: { initialSelection: Cookie
       const next = new CookieSelection(prev);
       if (next.has(entry)) next.delete(entry);
       else next.add(entry);
+      mutation.mutate(next);
       return next;
     });
-  };
-
-  const handleToggleAccept = () => {
-    if (accepted) {
-      const toSave = CookieSelection.fromOptions({
-        essential: false,
-        analytics: false,
-        externalContent: false,
-      });
-      setSelection(new CookieSelection(toSave));
-      setAccepted(false);
-      mutation.mutate(toSave);
-    } else {
-      // user accepts current selection
-      const toSave = CookieSelection.fromOptions({
-        essential: true,
-        analytics: selection.has("analytics"),
-        externalContent: selection.has("externalContent"),
-      });
-      setSelection(new CookieSelection(toSave));
-      setAccepted(true);
-      mutation.mutate(toSave);
-    }
   };
 
   return <View style={styles.container}>
     <Text style={styles.title}>{t("cookies.title", "Cookie Preferences")}</Text>
 
+
     <View style={styles.row}>
       <Text style={styles.label}>{t("cookies.essential", "Essential")}</Text>
-      <Text style={styles.small}>✓</Text>
+      <Switch trackColor={{ true: colors.primary }} value={selection.has("essential")} onValueChange={() => toggleEntry("essential")} />
     </View>
 
-    <TouchableOpacity style={styles.row} onPress={() => toggleEntry("analytics")} activeOpacity={0.7}>
+    <View style={styles.row}>
       <Text style={styles.label}>{t("cookies.analytics", "Analytics")}</Text>
-      <Text style={styles.small}>{selection.has("analytics") ? "✓" : ""}</Text>
-    </TouchableOpacity>
+      <Switch trackColor={{ true: colors.primary }} value={selection.has("analytics")} onValueChange={() => toggleEntry("analytics")} />
+    </View>
 
-    <TouchableOpacity style={styles.row} onPress={() => toggleEntry("externalContent")} activeOpacity={0.7}>
+    <View style={styles.row}>
       <Text style={styles.label}>{t("cookies.externalContent", "External Content")}</Text>
-      <Text style={styles.small}>{selection.has("externalContent") ? "✓" : ""}</Text>
-    </TouchableOpacity>
-
-    <TouchableOpacity
-      onPress={() => handleToggleAccept()}
-      style={[styles.acceptRow, { borderColor: colors.border, backgroundColor: accepted ? colors.cardBackground : undefined }]}
-      activeOpacity={0.7}
-    >
-      <Text style={[styles.label, styles.acceptLabel]}>
-        {accepted ? "☑" : "☐"} {t("cookies.accept", "Accept")}
-      </Text>
-    </TouchableOpacity>
+      <Switch trackColor={{ true: colors.primary }} value={selection.has("externalContent")} onValueChange={() => toggleEntry("externalContent")} />
+    </View>
   </View>
 }
 
@@ -146,6 +113,22 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     },
     acceptLabel: {
       fontWeight: "600",
+    },
+    acceptLabelText: {
+      fontWeight: "600",
+      color: colors.text,
+    },
+    acceptedLabelText: {
+      color: "#fff",
+    },
+    acceptedButton: {
+      backgroundColor: colors.primary,
+      borderWidth: 1,
+    },
+    unacceptedButton: {
+      backgroundColor: "transparent",
+      borderWidth: 1,
+      borderColor: colors.border,
     },
     pressed: {
       opacity: 0.7,

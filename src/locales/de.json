@@ -61,6 +61,14 @@
     "no_website": "Keine Webseite verfügbar",
     "back": "Zurück"
   },
+  "cookies": {
+    "title": "Cookie-Einstellungen",
+    "essential": "Notwendige Cookies",
+    "analytics": "Analyse-Cookies",
+    "externalContent": "Externe Inhalte",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen"
+  },
   "untis": {
     "login": {
       "title": "WebUntis Login",
