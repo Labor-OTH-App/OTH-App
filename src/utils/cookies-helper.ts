@@ -3,7 +3,7 @@ import CookieManager from '@preeternal/react-native-cookie-manager';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type CookieSelectionEntry = "essential" | "analytics" | "externalContent";
-export type CreateCookieSelectionOptions = { essential: boolean, analytics: boolean, externalContent: boolean };
+export type CreateCookieSelectionOptions = {[E in CookieSelectionEntry]: boolean};
 
 const COOKIES_KEY = "cookie_selection" as const;
 const COOKIE_HEADER_NAME = "in2cookiemodal-selection" as const;
