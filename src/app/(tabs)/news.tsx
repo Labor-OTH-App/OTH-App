@@ -18,6 +18,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import CookieAwareWebView from "@/components/cookie-aware-webview";
 import { WebView } from "react-native-webview";
 
 export default function NewsScreen() {
@@ -180,7 +181,7 @@ function FacultyNewsWebView({
               onResponderRelease={onTouchEnd}
             />
 
-            <WebView
+            <CookieAwareWebView
               key={webViewKey}
               ref={webviewRef}
               source={{ uri: url }}

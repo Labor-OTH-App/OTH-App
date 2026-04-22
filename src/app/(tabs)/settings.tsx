@@ -20,6 +20,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import appConfig from "../../app.json";
+import CookieConsent from "@/components/cookie-consent";
 
 const APPEARANCE_OPTIONS: { key: string; value: ColorSchemePreference }[] = [
   { key: "appearance.options.system", value: "system" },
@@ -264,6 +265,11 @@ export default function SettingsScreen() {
               </Text>
             </Pressable>
           </View>
+        </View>
+
+        {/* Cookie Preferences Section */}
+        <View style={styles.section}>
+          <CookieConsent />
         </View>
       </ScrollView>
 
