@@ -41,8 +41,22 @@ function CookieConsentSelection({ initialSelection }: { initialSelection: Cookie
   const toggleEntry = (entry: CookieSelectionEntry) => {
     setSelection((prev) => {
       const next = new CookieSelection(prev);
-      if (next.has(entry)) next.delete(entry);
-      else next.add(entry);
+      if (next.has(entry)) {
+        // turning off
+        next.delete(entry);
+        if (entry === "essential") {
+          // if essentials turned off, turn off all others
+          next.delete("analytics");
+          next.delete("externalContent");
+        }
+      } else {
+        // turning on
+        next.add(entry);
+        if (entry !== "essential") {
+          // turning any non-essential on must enable essential
+          next.add("essential");
+        }
+      }
       mutation.mutate(next);
       return next;
     });
