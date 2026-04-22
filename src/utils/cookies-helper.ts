@@ -36,7 +36,7 @@ async function saveCookieSelectionToStorage(cookieSelection: CookieSelection) {
     await AsyncStorage.setItem(COOKIES_KEY, cookieSelection.serialize());
 }
 
-async function loadCookieSelectionFromStorage(): Promise<CookieSelection> {
+export async function loadCookieSelection(): Promise<CookieSelection> {
     const saved = await AsyncStorage.getItem(COOKIES_KEY);
     if(!saved) return new CookieSelection();
     return CookieSelection.deserialize(saved);
@@ -61,14 +61,8 @@ export async function saveCookieSelection(cookieSelection: CookieSelection) {
     await Promise.all([saveCookieSelectionToStorage(cookieSelection), saveCookieSelectionToCookieManager(cookieSelection)]);
 }
 
-// Load selection from AsyncStorage (returns empty selection when none stored)
-export async function loadCookieSelection(): Promise<CookieSelection> {
-    return loadCookieSelectionFromStorage();
-}
-
-// Apply stored selection to CookieManager (useful on app start or before opening webviews)
 export async function applyStoredCookieSelection() {
-    const selection = await loadCookieSelectionFromStorage();
+    const selection = await loadCookieSelection();
     await saveCookieSelectionToCookieManager(selection);
     return true;
 }

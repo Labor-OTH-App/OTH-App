@@ -18,8 +18,8 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import CookieAwareWebView from "@/components/cookie-aware-webview";
 import { WebView } from "react-native-webview";
+import CookiesReadyGate from "@/components/cookies-ready-gate";
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
@@ -91,6 +91,7 @@ function FacultyNewsWebView({
   const [webViewKey, setWebViewKey] = useState(0);
   const webviewRef = useRef<WebView>(null);
   const touchStartX = useRef<number | null>(null);
+ 
 
   // Handle Android hardware back
   useEffect(() => {
@@ -172,6 +173,7 @@ function FacultyNewsWebView({
                 <ActivityIndicator size="large" color={colors.primary} />
               </View>
             )}
+            {/* CookiesReadyGate loads cookies once and renders its children when ready */}
 
             {/* Swipe Gesture Area Overlay */}
             <View
@@ -180,19 +182,21 @@ function FacultyNewsWebView({
               onResponderGrant={onTouchStart}
               onResponderRelease={onTouchEnd}
             />
-
-            <CookieAwareWebView
-              key={webViewKey}
-              ref={webviewRef}
-              source={{ uri: url }}
-              onNavigationStateChange={(navState) =>
-                setCanGoBack(navState.canGoBack)
-              }
-              onLoadStart={() => setLoading(true)}
-              onLoadEnd={() => setLoading(false)}
-              onError={() => setHasError(true)}
-              onHttpError={() => setHasError(true)}
-            />
+            <CookiesReadyGate>
+              <WebView
+                key={webViewKey}
+                ref={webviewRef}
+                source={{ uri: url }}
+                sharedCookiesEnabled={true}
+                onNavigationStateChange={(navState) =>
+                  setCanGoBack(navState.canGoBack)
+                }
+                onLoadStart={() => setLoading(true)}
+                onLoadEnd={() => setLoading(false)}
+                onError={() => setHasError(true)}
+                onHttpError={() => setHasError(true)}
+              />
+            </CookiesReadyGate>
           </>
         )}
       </View>
