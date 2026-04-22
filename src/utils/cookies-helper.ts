@@ -2,24 +2,44 @@ import { FACULTIES, NEWS_FEEDS } from "@/config/faculties";
 import CookieManager from '@preeternal/react-native-cookie-manager';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-type CookieSelectionEntry ="essential" | "analytics" | "externalContent";
-type CookieSelection = Array<CookieSelectionEntry>;
+export type CookieSelectionEntry = "essential" | "analytics" | "externalContent";
+export type CreateCookieSelectionOptions = { essential: boolean, analytics: boolean, externalContent: boolean };
 
 const COOKIES_KEY = "cookie_selection" as const;
 const COOKIE_HEADER_NAME = "in2cookiemodal-selection" as const;
 
+export class CookieSelection extends Set<CookieSelectionEntry> {
+    static fromOptions({ essential, analytics, externalContent }: CreateCookieSelectionOptions) {
+        const selection = new CookieSelection();
+        if(essential) selection.add("essential");
+        if(analytics) selection.add("analytics");
+        if(externalContent) selection.add("externalContent");
+        return selection;
+    }
+
+    static deserialize(serialized: string) {
+        return new CookieSelection(JSON.parse(serialized));
+    }
+
+    serialize() {
+        return JSON.stringify([ ...this]);
+    }
+}
+
+
 function encodeCookieSelection(cookieSelection: CookieSelection): string {
-    const json = JSON.stringify(cookieSelection).slice(1, -1);
+    const json = cookieSelection.serialize().slice(1, -1);
     return `[${encodeURIComponent(json)}]`;
 }
 
 async function saveCookieSelectionToStorage(cookieSelection: CookieSelection) {
-    await AsyncStorage.setItem(COOKIES_KEY, JSON.stringify(cookieSelection));
+    await AsyncStorage.setItem(COOKIES_KEY, cookieSelection.serialize());
 }
 
 async function loadCookieSelectionFromStorage(): Promise<CookieSelection> {
     const saved = await AsyncStorage.getItem(COOKIES_KEY);
-    return saved ? JSON.parse(saved) : [];
+    if(!saved) return new CookieSelection();
+    return CookieSelection.deserialize(saved);
 }
 
 async function saveCookieSelectionToCookieManager(cookieSelection: CookieSelection) {
@@ -38,6 +58,5 @@ async function saveCookieSelectionToCookieManager(cookieSelection: CookieSelecti
 }
 
 export async function saveCookieSelection(cookieSelection: CookieSelection) {
-    await saveCookieSelectionToStorage(cookieSelection);
-    await saveCookieSelectionToCookieManager(cookieSelection);
+    await Promise.all([saveCookieSelectionToStorage(cookieSelection), saveCookieSelectionToCookieManager(cookieSelection)]);
 }
