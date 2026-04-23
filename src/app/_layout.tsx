@@ -52,18 +52,18 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-    <AppThemeProvider>
-      <WebUntisAuthProvider>
-        <ThemeProvider
-          value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-        >
-          <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          </Stack>
-          <StatusBar style="auto" />
-        </ThemeProvider>
-      </WebUntisAuthProvider>
-    </AppThemeProvider>
+      <AppThemeProvider>
+        <WebUntisAuthProvider>
+          <ThemeProvider
+            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+          >
+            <Stack>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            </Stack>
+            <StatusBar style="auto" />
+          </ThemeProvider>
+        </WebUntisAuthProvider>
+      </AppThemeProvider>
     </QueryClientProvider>
   );
 }

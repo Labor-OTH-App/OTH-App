@@ -1,9 +1,20 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Switch } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  ActivityIndicator,
+  Switch,
+} from "react-native";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "@/contexts/theme-context";
-import { CookieSelection, saveCookieSelection, loadCookieSelection, CookieSelectionEntry } from "@/utils/cookies-helper";
+import {
+  CookieSelection,
+  saveCookieSelection,
+  loadCookieSelection,
+  CookieSelectionEntry,
+} from "@/utils/cookies-helper";
 
 export default function CookieConsent() {
   const { isLoading, data } = useQuery({
@@ -15,17 +26,26 @@ export default function CookieConsent() {
     initialData: new CookieSelection(),
   });
 
-  if (isLoading) return (<View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-    <ActivityIndicator size="large" />
-  </View>);
+  if (isLoading)
+    return (
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
   return <CookieConsentSelection initialSelection={data} />;
 }
 
-function CookieConsentSelection({ initialSelection }: { initialSelection: CookieSelection }) {
+function CookieConsentSelection({
+  initialSelection,
+}: {
+  initialSelection: CookieSelection;
+}) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const { t } = useTranslation();
-  const [selection, setSelection] = useState<CookieSelection>(() => new CookieSelection(initialSelection));
+  const [selection, setSelection] = useState<CookieSelection>(
+    () => new CookieSelection(initialSelection),
+  );
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: async (sel: CookieSelection) => {
@@ -62,25 +82,42 @@ function CookieConsentSelection({ initialSelection }: { initialSelection: Cookie
     });
   };
 
-  return <View style={styles.container}>
-    <Text style={styles.title}>{t("cookies.title", "Cookie Preferences")}</Text>
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>
+        {t("cookies.title", "Cookie Preferences")}
+      </Text>
 
+      <View style={styles.row}>
+        <Text style={styles.label}>{t("cookies.essential", "Essential")}</Text>
+        <Switch
+          trackColor={{ true: colors.primary }}
+          value={selection.has("essential")}
+          onValueChange={() => toggleEntry("essential")}
+        />
+      </View>
 
-    <View style={styles.row}>
-      <Text style={styles.label}>{t("cookies.essential", "Essential")}</Text>
-      <Switch trackColor={{ true: colors.primary }} value={selection.has("essential")} onValueChange={() => toggleEntry("essential")} />
+      <View style={styles.row}>
+        <Text style={styles.label}>{t("cookies.analytics", "Analytics")}</Text>
+        <Switch
+          trackColor={{ true: colors.primary }}
+          value={selection.has("analytics")}
+          onValueChange={() => toggleEntry("analytics")}
+        />
+      </View>
+
+      <View style={styles.row}>
+        <Text style={styles.label}>
+          {t("cookies.externalContent", "External Content")}
+        </Text>
+        <Switch
+          trackColor={{ true: colors.primary }}
+          value={selection.has("externalContent")}
+          onValueChange={() => toggleEntry("externalContent")}
+        />
+      </View>
     </View>
-
-    <View style={styles.row}>
-      <Text style={styles.label}>{t("cookies.analytics", "Analytics")}</Text>
-      <Switch trackColor={{ true: colors.primary }} value={selection.has("analytics")} onValueChange={() => toggleEntry("analytics")} />
-    </View>
-
-    <View style={styles.row}>
-      <Text style={styles.label}>{t("cookies.externalContent", "External Content")}</Text>
-      <Switch trackColor={{ true: colors.primary }} value={selection.has("externalContent")} onValueChange={() => toggleEntry("externalContent")} />
-    </View>
-  </View>
+  );
 }
 
 const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>

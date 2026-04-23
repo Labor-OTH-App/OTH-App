@@ -91,7 +91,6 @@ function FacultyNewsWebView({
   const [webViewKey, setWebViewKey] = useState(0);
   const webviewRef = useRef<WebView>(null);
   const touchStartX = useRef<number | null>(null);
- 
 
   // Handle Android hardware back
   useEffect(() => {
