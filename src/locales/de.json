@@ -97,6 +97,52 @@
     "view": {
       "stundenplan": "Stundenplan",
       "raumsuche": "Raumsuche"
+    },
+    "customize": {
+      "title": "Kalender anpassen",
+      "back": "Zurück",
+      "calendar_name": "Kalendername",
+      "calendar_name_placeholder": "z.B. Mein Semester 4",
+      "save_name": "Namen speichern",
+      "subjects": "Fächer im Stundenplan",
+      "no_subjects": "Noch keine Fächer — Stundenplan zuerst laden.",
+      "hide": "Ausblenden",
+      "show": "Einblenden",
+      "rename": "Umbenennen",
+      "original_name": "Original: {{name}}",
+      "rename_prompt_title": "Fach umbenennen",
+      "rename_prompt_message": "Neuen Namen eingeben (leer lassen, um Original wiederherzustellen).",
+      "custom_courses": "Eigene Kurse",
+      "no_custom_courses": "Noch keine eigenen Kurse.",
+      "remove": "Entfernen",
+      "add_course": "Eigenen Kurs hinzufügen",
+      "add": "Kurs hinzufügen",
+      "form": {
+        "title": "Kurstitel (z.B. Yoga)",
+        "day": "Tag (1=Mo ... 7=So)",
+        "start": "Start (HH:MM)",
+        "end": "Ende (HH:MM)",
+        "location": "Ort (optional)"
+      },
+      "invalid_title_title": "Titel fehlt",
+      "invalid_title_message": "Bitte einen Titel für den Kurs eingeben.",
+      "invalid_day_title": "Ungültiger Tag",
+      "invalid_day_message": "Bitte eine Zahl von 1 (Mo) bis 7 (So) eingeben.",
+      "invalid_time_title": "Ungültige Uhrzeit",
+      "invalid_time_message": "Format HH:MM verwenden, z.B. 08:00.",
+      "reset": "Alle Anpassungen zurücksetzen",
+      "reset_title": "Anpassungen zurücksetzen",
+      "reset_message": "Dies stellt den WebUntis-Standardplan wieder her und entfernt alle ausgeblendeten Fächer, Umbenennungen und eigenen Kurse.",
+      "cancel": "Abbrechen",
+      "days": {
+        "mon": "Mo",
+        "tue": "Di",
+        "wed": "Mi",
+        "thu": "Do",
+        "fri": "Fr",
+        "sat": "Sa",
+        "sun": "So"
+      }
     }
   },
   "buildings": {

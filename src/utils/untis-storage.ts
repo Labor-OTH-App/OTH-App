@@ -80,3 +80,70 @@ export async function saveStarredCourses(starredIds: Set<number>): Promise<void>
         console.error('Failed to save starred courses:', e);
     }
 }
+
+// --- Calendar customization (added for the "Customize WebUntis Schedule" feature) ---
+
+const CUSTOMIZATION_KEY = 'webuntis_customization';
+
+export interface CustomCourse {
+    id: string;
+    title: string;
+    location?: string;
+    dayOfWeek: number; // 1 = Monday ... 7 = Sunday
+    startTime: string; // "HH:MM"
+    endTime: string;   // "HH:MM"
+    color?: string;
+}
+
+export interface Customization {
+    customName: string | null;
+    hiddenSubjectIds: number[];
+    renamedSubjects: { [subjectId: number]: string };
+    customCourses: CustomCourse[];
+}
+
+// Returns the default (empty) customization object.
+export function defaultCustomization(): Customization {
+    return {
+        customName: null,
+        hiddenSubjectIds: [],
+        renamedSubjects: {},
+        customCourses: [],
+    };
+}
+
+// Loads the saved customization, or returns a fresh default if nothing is stored.
+export async function loadCustomization(): Promise<Customization> {
+    try {
+        const saved = await AsyncStorage.getItem(CUSTOMIZATION_KEY);
+        if (!saved) return defaultCustomization();
+        const parsed = JSON.parse(saved) as Partial<Customization>;
+        return {
+            customName: parsed.customName ?? null,
+            hiddenSubjectIds: parsed.hiddenSubjectIds ?? [],
+            renamedSubjects: parsed.renamedSubjects ?? {},
+            customCourses: parsed.customCourses ?? [],
+        };
+    } catch (e) {
+        console.error('Failed to load customization:', e);
+        return defaultCustomization();
+    }
+}
+
+// Persists the full customization object.
+export async function saveCustomization(c: Customization): Promise<void> {
+    try {
+        await AsyncStorage.setItem(CUSTOMIZATION_KEY, JSON.stringify(c));
+    } catch (e) {
+        console.error('Failed to save customization:', e);
+    }
+}
+
+// Removes all customizations (used by the Reset action).
+export async function clearCustomization(): Promise<void> {
+    try {
+        await AsyncStorage.removeItem(CUSTOMIZATION_KEY);
+    } catch (e) {
+        console.error('Failed to clear customization:', e);
+    }
+}

@@ -2,6 +2,10 @@ import {
   CourseInfo,
   CourseSelection,
 } from "@/components/untis/course-selection";
+import {
+  CustomizationScreen,
+  SubjectEntry,
+} from "@/components/untis/customization";
 import { LoginForm } from "@/components/untis/login-form";
 import {
   BUILDINGS,
@@ -21,14 +25,20 @@ import {
 } from "@/utils/untis-helpers";
 import {
   clearCredentials,
+  clearCustomization,
+  CustomCourse,
+  Customization,
+  defaultCustomization,
   loadCoursePrefs,
   loadCredentials,
+  loadCustomization,
   loadStarredCourses,
   saveCoursePrefs,
   saveCredentials,
+  saveCustomization,
   saveStarredCourses,
 } from "@/utils/untis-storage";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -76,6 +86,12 @@ export default function UntisScreen() {
 
   // View state
   const [activeView, setActiveView] = useState<ActiveView>("stundenplan");
+
+  // Customization state (hide/rename subjects, custom courses, custom name)
+  const [customization, setCustomization] = useState<Customization>(
+    defaultCustomization(),
+  );
+  const [showCustomization, setShowCustomization] = useState(false);
 
   // Timetable state
   const [events, setEvents] = useState<any[]>([]);
@@ -190,6 +206,8 @@ export default function UntisScreen() {
             location,
             activityType,
             color: eventColor,
+            subjectId,
+            rawName: title,
           };
         });
 
@@ -241,6 +259,9 @@ export default function UntisScreen() {
 
       const starred = await loadStarredCourses();
       setStarredCourseIds(starred);
+
+      const cust = await loadCustomization();
+      setCustomization(cust);
     } catch (e) {
       console.error("Failed to load saved data:", e);
     } finally {
@@ -269,6 +290,7 @@ export default function UntisScreen() {
     setClassId(null);
     setSelectedCourseName("");
     setShowCourseSelection(false);
+    setShowCustomization(false);
   };
 
   const handleLogin = async () => {
@@ -428,6 +450,55 @@ export default function UntisScreen() {
     }
   };
 
+  // Unique list of subjects currently in the timetable (for the Customize screen).
+  const subjectList = useMemo<SubjectEntry[]>(() => {
+    const map = new Map<number, SubjectEntry>();
+    for (const ev of events) {
+      const sid = ev.subjectId as number | undefined;
+      if (!sid || map.has(sid)) continue;
+      const rawName = (ev.rawName as string) || ev.title;
+      map.set(sid, {
+        id: sid,
+        name: rawName,
+        displayName: customization.renamedSubjects[sid] ?? rawName,
+      });
+    }
+    return [...map.values()].sort((a, b) =>
+      a.displayName.localeCompare(b.displayName),
+    );
+  }, [events, customization.renamedSubjects]);
+
+  // Events passed to the calendar: filtered, renamed, merged with custom courses.
+  const visibleEvents = useMemo(() => {
+    const hidden = new Set(customization.hiddenSubjectIds);
+    const renamed = customization.renamedSubjects;
+    const filtered = events
+      .filter((e) => !e.subjectId || !hidden.has(e.subjectId))
+      .map((e) => {
+        const override = e.subjectId ? renamed[e.subjectId] : undefined;
+        if (!override) return e;
+        return { ...e, title: override, fullTitle: override };
+      });
+    const custom = generateCustomEvents(
+      customization.customCourses,
+      loadedWeeks,
+      colors.primary,
+    );
+    return [...filtered, ...custom];
+  }, [events, customization, loadedWeeks, colors.primary]);
+
+  // Persists a customization change and updates local state.
+  const handleCustomizationChange = async (next: Customization) => {
+    setCustomization(next);
+    await saveCustomization(next);
+  };
+
+  // Clears all customizations and returns to the default view.
+  const handleCustomizationReset = async () => {
+    await clearCustomization();
+    setCustomization(defaultCustomization());
+  };
+
   const styles = createStyles(colors);
 
   // Loading state
@@ -472,6 +543,19 @@ export default function UntisScreen() {
     );
   }
 
+  // Customize screen
+  if (showCustomization) {
+    return (
+      <CustomizationScreen
+        customization={customization}
+        subjects={subjectList}
+        onChange={handleCustomizationChange}
+        onReset={handleCustomizationReset}
+        onClose={() => setShowCustomization(false)}
+      />
+    );
+  }
+
   // Main screen
   return (
     <SafeAreaView style={styles.container}>
@@ -479,14 +563,15 @@ export default function UntisScreen() {
 
       {activeView === "stundenplan" && (
         <TimetableView
-          courseName={selectedCourseName}
-          events={events}
+          courseName={customization.customName || selectedCourseName}
+          events={visibleEvents}
           loading={loading}
           pivotDate={pivotDate}
           calendarRef={calendarRef}
           onDateChanged={handleDateChanged}
           onChangeCourse={handleChangeCourse}
           onRefresh={handleRefresh}
+          onCustomize={() => setShowCustomization(true)}
         />
       )}
 
@@ -528,3 +613,38 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       alignItems: "center",
     },
   });
+
+// Builds weekly recurring calendar events from the user's custom courses.
+function generateCustomEvents(
+  customCourses: CustomCourse[],
+  loadedWeeks: Set<string>,
+  defaultColor: string,
+): any[] {
+  const out: any[] = [];
+  for (const weekKey of loadedWeeks) {
+    const monday = new Date(weekKey);
+    if (isNaN(monday.getTime())) continue;
+    for (const c of customCourses) {
+      const date = new Date(monday);
+      date.setDate(monday.getDate() + (c.dayOfWeek - 1));
+      const [sh, sm] = c.startTime.split(":").map((n) => parseInt(n, 10));
+      const [eh, em] = c.endTime.split(":").map((n) => parseInt(n, 10));
+      if ([sh, sm, eh, em].some((v) => isNaN(v))) continue;
+      const start = new Date(date);
+      start.setHours(sh, sm, 0, 0);
+      const end = new Date(date);
+      end.setHours(eh, em, 0, 0);
+      out.push({
+        id: `custom-${c.id}-${weekKey}`,
+        title: c.title,
+        fullTitle: c.title,
+        start: { dateTime: start.toISOString() },
+        end: { dateTime: end.toISOString() },
+        location: c.location ?? "",
+        activityType: "custom",
+        color: c.color ?? defaultColor,
+      });
+    }
+  }
+  return out;
+}

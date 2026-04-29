@@ -36,6 +36,7 @@ interface TimetableViewProps {
   onDateChanged: (date: string) => void;
   onChangeCourse: () => void;
   onRefresh: () => void;
+  onCustomize?: () => void;
 }
 
 export function TimetableView({
@@ -47,6 +48,7 @@ export function TimetableView({
   onDateChanged,
   onChangeCourse,
   onRefresh,
+  onCustomize,
 }: TimetableViewProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
@@ -86,6 +88,11 @@ export function TimetableView({
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>
         </Pressable>
+        {onCustomize && (
+          <Pressable style={styles.navButton} onPress={onCustomize}>
+            <Text style={styles.navButtonText}>⚙</Text>
+          </Pressable>
+        )}
       </View>
 
       {loading ? (
