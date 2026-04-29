@@ -15,6 +15,7 @@ export default function CookiesReadyGate({ children, fallback }: Props) {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     retry: false,
+    networkMode: "always",
   });
 
   if (isLoading) {

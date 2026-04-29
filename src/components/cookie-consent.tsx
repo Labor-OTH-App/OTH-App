@@ -24,6 +24,7 @@ export default function CookieConsent() {
     refetchOnWindowFocus: false,
     retry: false,
     initialData: new CookieSelection(),
+    networkMode: "always",
   });
 
   if (isLoading)
@@ -56,6 +57,7 @@ function CookieConsentSelection({
       queryClient.setQueryData(["cookieSelection"], sel);
     },
     onError: (err) => console.warn("saveCookieSelection failed:", err),
+    networkMode: "always",
   });
 
   const toggleEntry = (entry: CookieSelectionEntry) => {
