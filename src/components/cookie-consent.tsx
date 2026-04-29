@@ -23,11 +23,11 @@ export default function CookieConsent() {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     retry: false,
-    initialData: new CookieSelection(),
+    placeholderData: new CookieSelection(),
     networkMode: "always",
   });
 
-  if (isLoading)
+  if (isLoading || !data)
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <ActivityIndicator size="large" />
