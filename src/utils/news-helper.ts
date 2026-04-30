@@ -14,7 +14,8 @@ export function useAskForCookieConsent() {
 
     const { data: existing } = useQuery({
         queryKey: ["cookieConsent"], queryFn: loadCookieConsent,
-        staleTime: Infinity
+        staleTime: Infinity,
+        networkMode: "always",
     });
 
     //Notice of cookie functionality should not really change
