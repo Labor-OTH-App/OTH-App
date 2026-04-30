@@ -17,9 +17,10 @@ export function useAskForCookieConsent() {
         staleTime: Infinity
     });
 
-    return async function askForCookieConsent(): Promise<CookieConsent> {
-        if (existing) return existing;
+    //Notice of cookie functionality should not really change
+    if (existing) return () => Promise.resolve(existing);
 
+    return async function askForCookieConsent(): Promise<CookieConsent> {
         return new Promise<CookieConsent>((resolve) => {
             Alert.alert(
                 t("cookieConsent.title"),
