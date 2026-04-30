@@ -130,5 +130,13 @@ export function useBusData() {
     return () => { mountedRef.current = false; };
   }, [refresh]);
 
+  // Re-fetch every 60 s so countdown values stay current
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (mountedRef.current) refresh();
+    }, 60_000);
+    return () => clearInterval(id);
+  }, [refresh]);
+
   return { data, loading, refresh };
 }

@@ -3,7 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Image, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { HapticTab } from "@/components/haptic-tab";
 import { TabBar } from "@/constants/design";
@@ -15,7 +15,7 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.text,
+        tabBarActiveTintColor: primaryColor,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {
           backgroundColor: colors.tabBarBackground,
@@ -48,10 +48,7 @@ export default function TabLayout() {
           title: t("tabs.mensa"),
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Image
-                source={require("../../assets/icons/nav_menu/mensa.png")}
-                style={{ width: TabBar.iconSize, height: TabBar.iconSize, tintColor: color }}
-              />
+              <Ionicons name={focused ? "restaurant" : "restaurant-outline"} size={TabBar.iconSize} color={color} />
             </TabIcon>
           ),
         }}
@@ -62,10 +59,7 @@ export default function TabLayout() {
           title: t("tabs.webuntis"),
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Image
-                source={require("../../assets/icons/nav_menu/calendar.png")}
-                style={{ width: TabBar.iconSize, height: TabBar.iconSize, tintColor: color }}
-              />
+              <Ionicons name={focused ? "calendar" : "calendar-outline"} size={TabBar.iconSize} color={color} />
             </TabIcon>
           ),
         }}
@@ -76,10 +70,7 @@ export default function TabLayout() {
           title: t("tabs.news"),
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Image
-                source={require("../../assets/icons/nav_menu/news.png")}
-                style={{ width: TabBar.iconSize, height: TabBar.iconSize, tintColor: color }}
-              />
+              <Ionicons name={focused ? "newspaper" : "newspaper-outline"} size={TabBar.iconSize} color={color} />
             </TabIcon>
           ),
         }}
@@ -116,33 +107,18 @@ export default function TabLayout() {
 }
 
 function TabIcon({
-  focused,
-  primaryColor,
   children,
 }: {
   focused: boolean;
   primaryColor: string;
   children: React.ReactNode;
 }) {
-  return (
-    <View style={tabIconStyles.wrap}>
-      {children}
-      {focused && (
-        <View style={[tabIconStyles.dot, { backgroundColor: primaryColor }]} />
-      )}
-    </View>
-  );
+  return <View style={tabIconStyles.wrap}>{children}</View>;
 }
 
 const tabIconStyles = StyleSheet.create({
   wrap: {
     alignItems: "center",
     justifyContent: "center",
-    gap: 2,
-  },
-  dot: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
   },
 });

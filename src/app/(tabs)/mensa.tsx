@@ -29,7 +29,7 @@ export default function MensaScreen() {
   const styles = createStyles(colors);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.switchRow}>
         <Pressable
           onPress={() => {

@@ -1,12 +1,12 @@
 import {
-  CourseInfo,
-  CourseSelection,
+    CourseInfo,
+    CourseSelection,
 } from "@/components/untis/course-selection";
 import { LoginForm } from "@/components/untis/login-form";
 import {
-  BUILDINGS,
-  RoomInfo,
-  RoomSearch,
+    BUILDINGS,
+    RoomInfo,
+    RoomSearch,
 } from "@/components/untis/room-search";
 import { TimetableView } from "@/components/untis/timetable-view";
 import { ActiveView, ViewSwitch } from "@/components/untis/view-switch";
@@ -14,19 +14,19 @@ import { useWebUntisAuth } from "@/contexts/auth-context";
 import { useAppTheme } from "@/contexts/theme-context";
 import { WebUntisClient } from "@/services/webuntis-client";
 import {
-  formatDateToUntis,
-  formatTimeToUntis,
-  getMonday,
-  parseUntisDateTime,
+    formatDateToUntis,
+    formatTimeToUntis,
+    getMonday,
+    parseUntisDateTime,
 } from "@/utils/untis-helpers";
 import {
-  clearCredentials,
-  loadCoursePrefs,
-  loadCredentials,
-  loadStarredCourses,
-  saveCoursePrefs,
-  saveCredentials,
-  saveStarredCourses,
+    clearCredentials,
+    loadCoursePrefs,
+    loadCredentials,
+    loadStarredCourses,
+    saveCoursePrefs,
+    saveCredentials,
+    saveStarredCourses,
 } from "@/utils/untis-storage";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -433,7 +433,7 @@ export default function UntisScreen() {
   // Loading state
   if (initialLoading) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={colors.primary} />
         </View>
@@ -474,7 +474,7 @@ export default function UntisScreen() {
 
   // Main screen
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <ViewSwitch activeView={activeView} onViewChange={handleViewChange} />
 
       {activeView === "stundenplan" && (

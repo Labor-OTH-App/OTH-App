@@ -1,21 +1,21 @@
 import { hasStoredCredentials, useWebUntisAuth } from "@/contexts/auth-context";
 import {
-  ColorSchemePreference,
-  PRIMARY_COLORS,
-  useAppTheme,
+    ColorSchemePreference,
+    PRIMARY_COLORS,
+    useAppTheme,
 } from "@/contexts/theme-context";
 import i18n, { setAppLanguage } from "@/i18n";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Alert,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
+    Alert,
+    Modal,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
@@ -86,7 +86,7 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.pageTitle}>{t("settings.title")}</Text>
 

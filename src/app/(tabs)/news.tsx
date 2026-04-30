@@ -44,7 +44,7 @@ function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
   const { t } = useTranslation();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <Text style={styles.pageTitle}>{t("news.title")}</Text>
       <ScrollView contentContainerStyle={styles.listContent}>
         {FACULTY_ORDER.map((f) => {
@@ -126,7 +126,7 @@ function FacultyNewsWebView({
 
   if (!url) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container} edges={['top']}>
         <View style={styles.centerContainer}>
           <Text style={styles.title}>No website available</Text>
           <TouchableOpacity style={styles.backButton} onPress={onBack}>
@@ -138,7 +138,7 @@ function FacultyNewsWebView({
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.flex1}>
         {hasError ? (
           <View style={styles.errorContainer}>
