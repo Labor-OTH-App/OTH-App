@@ -27,7 +27,7 @@ export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
   const askForCookieConsent = useAskForCookieConsent();
   const cookieMutation = useMutation({
-    mutationFn: askForCookieConsent
+    mutationFn: askForCookieConsent,
   });
 
   const handleSelectFaculty = (faculty: string) => {
@@ -39,7 +39,7 @@ export default function NewsScreen() {
     setSelectedFaculty("All");
   };
 
-  if (selectedFaculty === "All") {
+  if (selectedFaculty === "All" || cookieMutation.isPending) {
     return <FacultyList onSelect={handleSelectFaculty} />;
   }
 
