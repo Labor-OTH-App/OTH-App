@@ -68,6 +68,12 @@
     "accept": "Accept",
     "decline": "Decline"
   },
+  "cookieConsent": {
+    "title": "Cookie consent",
+    "message": "This app uses cookies to improve functionality. Do you accept cookies?",
+    "accept": "Accept",
+    "reject": "Reject"
+  },
   "untis": {
     "login": {
       "title": "WebUntis Login",

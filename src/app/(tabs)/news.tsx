@@ -20,11 +20,18 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import CookiesReadyGate from "@/components/cookies-ready-gate";
+import { useAskForCookieConsent } from "@/utils/news-helper";
+import { useMutation } from "@tanstack/react-query";
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
+  const askForCookieConsent = useAskForCookieConsent();
+  const cookieMutation = useMutation({
+    mutationFn: askForCookieConsent
+  });
 
   const handleSelectFaculty = (faculty: string) => {
+    cookieMutation.mutate();
     setSelectedFaculty(faculty);
   };
 

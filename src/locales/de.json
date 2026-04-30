@@ -69,6 +69,12 @@
     "accept": "Akzeptieren",
     "decline": "Ablehnen"
   },
+  "cookieConsent": {
+    "title": "Cookie-Zustimmung",
+    "message": "Diese App verwendet Cookies, um die Funktionalität zu verbessern. Akzeptieren Sie Cookies?",
+    "accept": "Akzeptieren",
+    "reject": "Ablehnen"
+  },
   "untis": {
     "login": {
       "title": "WebUntis Login",
