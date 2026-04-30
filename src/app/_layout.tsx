@@ -1,5 +1,6 @@
 import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
+import { WidgetsProvider } from "@/contexts/widgets-context";
 import {
   DarkTheme,
   DefaultTheme,
@@ -50,14 +51,14 @@ export default function RootLayout() {
   return (
     <AppThemeProvider>
       <WebUntisAuthProvider>
-        <ThemeProvider
-          value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-        >
-          <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          </Stack>
-          <StatusBar style="auto" />
-        </ThemeProvider>
+        <WidgetsProvider>
+          <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+            <Stack>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            </Stack>
+            <StatusBar style="auto" />
+          </ThemeProvider>
+        </WidgetsProvider>
       </WebUntisAuthProvider>
     </AppThemeProvider>
   );

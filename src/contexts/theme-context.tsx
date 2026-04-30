@@ -25,12 +25,18 @@ export interface ThemeColors {
   primary: string;
   background: string;
   surface: string;
+  surfaceSecondary: string;
   text: string;
   textSecondary: string;
+  textTertiary: string;
   border: string;
+  borderLight: string;
   headerBackground: string;
   cardBackground: string;
   error: string;
+  success: string;
+  tabBarBackground: string;
+  tabBarBorder: string;
 }
 
 interface ThemeContextType {
@@ -96,25 +102,37 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
   const colors: ThemeColors = colorScheme === 'dark'
     ? {
         primary: primaryColor,
-        background: '#151718',
-        surface: '#1E2022',
-        text: '#ECEDEE',
-        textSecondary: '#9BA1A6',
-        border: '#2C2F30',
-        headerBackground: '#1E2022',
-        cardBackground: '#252829',
+        background: '#000000',
+        surface: '#111111',
+        surfaceSecondary: '#1A1A1A',
+        text: '#FFFFFF',
+        textSecondary: '#8E8E93',
+        textTertiary: '#48484A',
+        border: '#2C2C2E',
+        borderLight: '#1C1C1E',
+        headerBackground: '#000000',
+        cardBackground: '#111111',
         error: '#FF453A',
+        success: '#30D158',
+        tabBarBackground: '#000000',
+        tabBarBorder: '#2C2C2E',
       }
     : {
         primary: primaryColor,
         background: '#FFFFFF',
-        surface: '#F5F5F5',
-        text: '#11181C',
-        textSecondary: '#687076',
+        surface: '#F2F2F7',
+        surfaceSecondary: '#E5E5EA',
+        text: '#000000',
+        textSecondary: '#6C6C70',
+        textTertiary: '#AEAEB2',
         border: '#E5E5EA',
-        headerBackground: '#F5F5F5',
+        borderLight: '#F2F2F7',
+        headerBackground: '#FFFFFF',
         cardBackground: '#FFFFFF',
         error: '#FF3B30',
+        success: '#34C759',
+        tabBarBackground: '#FFFFFF',
+        tabBarBorder: '#E5E5EA',
       };
 
   return (
