@@ -1,4 +1,49 @@
 {
+  "home": {
+    "greeting": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend"
+    },
+    "edit": {
+      "visible": "Aktive Widgets",
+      "hidden": "Ausgeblendete Widgets",
+      "quicklinks": "Schnellzugriff",
+      "manage_widgets": "Widgets verwalten"
+    }
+  },
+  "widgets": {
+    "open_full": "Vollansicht öffnen",
+    "mensa": {
+      "closed": "Mensa heute geschlossen",
+      "more": "weitere Gerichte"
+    },
+    "bus": {
+      "now": "Jetzt"
+    },
+    "untis": {
+      "now": "Jetzt",
+      "no_more_today": "Keine weiteren Veranstaltungen heute"
+    },
+    "quicklinks": {
+      "title": "Schnellzugriff"
+    }
+  },
+  "quicklinks": {
+    "rooms": "Räume",
+    "library": "Bibliothek",
+    "exams": "Prüfungen",
+    "contacts": "Kontakte",
+    "elearning": "E-Learning"
+  },
+  "more": {
+    "title": "Mehr",
+    "feedback": {
+      "title": "Feedback",
+      "send": "Feedback senden",
+      "report_bug": "Fehler melden"
+    }
+  },
   "welcome": "Willkommen",
   "settings": {
     "title": "Einstellungen",
@@ -12,10 +57,12 @@
 
   ,
   "tabs": {
+    "home": "Home",
     "mensa": "Mensa",
     "webuntis": "WebUntis",
     "news": "News",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "more": "Mehr"
   },
   "appearance": {
     "title": "Darstellung",

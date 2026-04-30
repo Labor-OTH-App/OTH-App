@@ -1,4 +1,49 @@
 {
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "edit": {
+      "visible": "Active Widgets",
+      "hidden": "Hidden Widgets",
+      "quicklinks": "Quick Links",
+      "manage_widgets": "Manage Widgets"
+    }
+  },
+  "widgets": {
+    "open_full": "Open full view",
+    "mensa": {
+      "closed": "Mensa closed today",
+      "more": "more dishes"
+    },
+    "bus": {
+      "now": "Now"
+    },
+    "untis": {
+      "now": "Now",
+      "no_more_today": "No more classes today"
+    },
+    "quicklinks": {
+      "title": "Quick Links"
+    }
+  },
+  "quicklinks": {
+    "rooms": "Rooms",
+    "library": "Library",
+    "exams": "Exams",
+    "contacts": "Contacts",
+    "elearning": "E-Learning"
+  },
+  "more": {
+    "title": "More",
+    "feedback": {
+      "title": "Feedback",
+      "send": "Send Feedback",
+      "report_bug": "Report a Bug"
+    }
+  },
   "welcome": "Welcome",
   "settings": {
     "title": "Settings",
@@ -11,10 +56,12 @@
   }
   ,
   "tabs": {
+    "home": "Home",
     "mensa": "Mensa",
     "webuntis": "WebUntis",
     "news": "News",
-    "settings": "Settings"
+    "settings": "Settings",
+    "more": "More"
   },
   "appearance": {
     "title": "Appearance",
