@@ -30,11 +30,12 @@
     }
   },
   "quicklinks": {
-    "rooms": "Räume",
-    "library": "Bibliothek",
-    "exams": "Prüfungen",
-    "contacts": "Kontakte",
-    "elearning": "E-Learning"
+    "elearning": "E-Learning",
+    "hisinone": "HISinOne",
+    "ptp": "Prüfungsanmeldung",
+    "email": "E-Mail",
+    "openinghours": "Öffnungszeiten",
+    "semestercalendar": "Semesterkalender"
   },
   "more": {
     "title": "Mehr",

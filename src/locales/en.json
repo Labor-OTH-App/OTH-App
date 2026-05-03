@@ -30,11 +30,12 @@
     }
   },
   "quicklinks": {
-    "rooms": "Rooms",
-    "library": "Library",
-    "exams": "Exams",
-    "contacts": "Contacts",
-    "elearning": "E-Learning"
+    "elearning": "E-Learning",
+    "hisinone": "HISinOne",
+    "ptp": "Exam Registration",
+    "email": "Email",
+    "openinghours": "Opening Hours",
+    "semestercalendar": "Semester Calendar"
   },
   "more": {
     "title": "More",

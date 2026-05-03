@@ -7,12 +7,12 @@ import { useTranslation } from 'react-i18next';
 import {
   Modal,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
 interface QuickLinksSectionProps {
@@ -68,10 +68,10 @@ export function QuickLinksSection({ editMode, dragHandle }: QuickLinksSectionPro
       <Modal
         visible={openUrl !== null}
         animationType="slide"
-        presentationStyle="pageSheet"
+        presentationStyle="formSheet"
         onRequestClose={() => setOpenUrl(null)}
       >
-        <SafeAreaView style={[s.modal, { backgroundColor: colors.background }]}>
+        <SafeAreaView style={[s.modal, { backgroundColor: colors.background}]}>
           <View style={s.modalHeader}>
             <Text style={s.modalTitle} numberOfLines={1}>{openTitle}</Text>
             <Pressable onPress={() => setOpenUrl(null)} hitSlop={12}>
