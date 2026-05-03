@@ -16,11 +16,23 @@ interface MensaWidgetProps {
 
 export function MensaWidget({ location = 'seyboth', editMode, dragHandle }: MensaWidgetProps) {
   const { colors } = useAppTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data, loading } = useMensaData(location);
 
   const isError = !loading && (!data || data.type === 'error');
   const isClosed = !loading && data?.type === 'closed';
+
+  const todayISO = new Date().toISOString().split('T')[0];
+  const isFutureDay = data?.type === 'meals' && data.date !== todayISO;
+  const futureDateLabel = isFutureDay
+    ? t('widgets.mensa.next_day', {
+        date: new Date(data!.date + 'T12:00:00').toLocaleDateString(i18n.language, {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+        }),
+      })
+    : null;
 
   const s = styles(colors);
 
@@ -43,6 +55,9 @@ export function MensaWidget({ location = 'seyboth', editMode, dragHandle }: Mens
         </View>
       ) : data?.type === 'meals' ? (
         <>
+          {futureDateLabel && (
+            <Text style={s.nextDayLabel}>{futureDateLabel}</Text>
+          )}
           {data.meals.slice(0, 3).map((meal) => (
             <View key={meal.id} style={s.row}>
               <View style={s.rowLeft}>
@@ -116,5 +131,11 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
       color: colors.textSecondary,
       textAlign: 'center',
       paddingTop: Spacing.sm,
+    },
+    nextDayLabel: {
+      fontSize: FontSize.xs,
+      color: colors.primary,
+      fontWeight: FontWeight.medium,
+      marginBottom: Spacing.sm,
     },
   });

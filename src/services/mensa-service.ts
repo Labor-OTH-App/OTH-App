@@ -40,28 +40,28 @@ function todayISO(): string {
   return new Date().toISOString().split('T')[0];
 }
 
-async function fetchMeals(
+function addDays(dateISO: string, days: number): string {
+  const d = new Date(dateISO);
+  d.setDate(d.getDate() + days);
+  return d.toISOString().split('T')[0];
+}
+
+async function fetchMealsForDate(
   canteenId: number,
   date: string,
-): Promise<Exclude<MensaResult, { type: 'error' }>> {
-  log(`Fetching meals: canteen ${canteenId} for ${date}`);
-  const start = Date.now();
-
-  // First check if the canteen is open
+): Promise<{ type: 'meals'; meals: MensaMeal[]; date: string } | { type: 'closed'; date: string }> {
   const dayRes = await fetch(`${BASE}/canteens/${canteenId}/days/${date}`);
   if (dayRes.ok) {
     const day = await dayRes.json();
     if (day.closed) {
-      log(`Canteen ${canteenId} is closed on ${date}`);
+      log(`Canteen ${canteenId} closed on ${date}`);
       return { type: 'closed', date };
     }
   }
 
-  const mealRes = await fetch(
-    `${BASE}/canteens/${canteenId}/days/${date}/meals`,
-  );
+  const mealRes = await fetch(`${BASE}/canteens/${canteenId}/days/${date}/meals`);
   if (!mealRes.ok) {
-    throw new Error(`HTTP ${mealRes.status}`);
+    return { type: 'closed', date };
   }
   const raw: Array<{
     id: number;
@@ -71,6 +71,10 @@ async function fetchMeals(
     notes: string[];
   }> = await mealRes.json();
 
+  if (!Array.isArray(raw) || raw.length === 0) {
+    return { type: 'closed', date };
+  }
+
   const meals: MensaMeal[] = raw.map((m) => ({
     id: m.id,
     name: m.name,
@@ -78,9 +82,28 @@ async function fetchMeals(
     prices: m.prices,
     notes: m.notes ?? [],
   }));
-
-  log(`Fetched ${meals.length} meals for canteen ${canteenId} (${Date.now() - start}ms)`);
   return { type: 'meals', meals, date };
+}
+
+async function fetchMeals(
+  canteenId: number,
+  date: string,
+): Promise<Exclude<MensaResult, { type: 'error' }>> {
+  log(`Fetching meals: canteen ${canteenId} from ${date}`);
+  const start = Date.now();
+
+  for (let i = 0; i < 7; i++) {
+    const d = i === 0 ? date : addDays(date, i);
+    const result = await fetchMealsForDate(canteenId, d);
+    if (result.type === 'meals') {
+      log(`Found meals on ${d} (+${i}d, ${Date.now() - start}ms)`);
+      return result;
+    }
+    log(`No meals on ${d}, trying next day...`);
+  }
+
+  log(`No meals found within 7 days of ${date}`);
+  return { type: 'closed', date };
 }
 
 export function useMensaData(location: MensaLocation = 'seyboth') {

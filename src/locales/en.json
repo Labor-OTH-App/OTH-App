@@ -16,7 +16,8 @@
     "open_full": "Open full view",
     "mensa": {
       "closed": "Mensa closed today",
-      "more": "more dishes"
+      "more": "more dishes",
+      "next_day": "Next day: {{date}}"
     },
     "bus": {
       "now": "Now"
