@@ -1,8 +1,7 @@
 // OTH News via official RSS 2.0 feed
 // Feed: https://www.oth-regensburg.de/news.rss
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 export const NEWS_RSS_URL = 'https://www.oth-regensburg.de/news.rss';
 
@@ -19,15 +18,12 @@ export type NewsResult =
   | { type: 'items'; items: NewsItem[] }
   | { type: 'error' };
 
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
-const STORAGE_KEY = 'news_last_known';
+const STALE_TIME_MS = 10 * 60 * 1000; // 10 minutes
 
 const LOG_PREFIX = '[News]';
 const DEBUG = __DEV__;
 function log(...args: unknown[]) { if (DEBUG) console.log(LOG_PREFIX, ...args); }
 function logError(...args: unknown[]) { console.error(LOG_PREFIX, ...args); }
-
-let cache: { data: NewsResult; ts: number } | null = null;
 
 function extractTag(xml: string, tag: string): string {
   // Handles both plain and CDATA content
@@ -72,62 +68,34 @@ function parseRssItems(xml: string): NewsItem[] {
   return items;
 }
 
-async function fetchNews(): Promise<NewsResult> {
-  if (cache && Date.now() - cache.ts < CACHE_TTL_MS) {
-    log('Cache hit');
-    return cache.data;
-  }
-
+async function fetchNews(): Promise<Exclude<NewsResult, { type: 'error' }>> {
   log(`Fetching RSS feed: ${NEWS_RSS_URL}`);
   const start = Date.now();
 
-  try {
-    const res = await fetch(NEWS_RSS_URL, {
-      headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const xml = await res.text();
-    const items = parseRssItems(xml);
-    if (items.length === 0) throw new Error('No items parsed');
+  const res = await fetch(NEWS_RSS_URL, {
+    headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const xml = await res.text();
+  const items = parseRssItems(xml);
+  if (items.length === 0) throw new Error('No items parsed');
 
-    const result: NewsResult = { type: 'items', items };
-    cache = { data: result, ts: Date.now() };
-    log(`Fetched ${items.length} news items (${Date.now() - start}ms)`);
-    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(result));
-    return result;
-  } catch (e) {
-    logError('Fetch failed:', e);
-    try {
-      const stored = await AsyncStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        log('Using cached AsyncStorage fallback');
-        return JSON.parse(stored) as NewsResult;
-      }
-    } catch {}
-    return { type: 'error' };
-  }
+  log(`Fetched ${items.length} news items (${Date.now() - start}ms)`);
+  return { type: 'items', items };
 }
 
 export function useNewsData() {
-  const [data, setData] = useState<NewsResult | null>(null);
-  const [loading, setLoading] = useState(true);
-  const mountedRef = useRef(true);
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: ['news'],
+    queryFn: fetchNews,
+    staleTime: STALE_TIME_MS,
+  });
 
-  const refresh = useCallback(async () => {
-    if (!mountedRef.current) return;
-    setLoading(true);
-    const result = await fetchNews();
-    if (mountedRef.current) {
-      setData(result);
-      setLoading(false);
-    }
-  }, []);
+  if (isError) logError('Query error');
 
-  useEffect(() => {
-    mountedRef.current = true;
-    refresh();
-    return () => { mountedRef.current = false; };
-  }, [refresh]);
-
-  return { data, loading, refresh };
+  return {
+    data: isError ? ({ type: 'error' } as NewsResult) : (data ?? null),
+    loading: isLoading,
+    refresh: refetch,
+  };
 }

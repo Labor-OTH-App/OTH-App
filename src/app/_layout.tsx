@@ -1,6 +1,10 @@
 import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
 import { WidgetsProvider } from "@/contexts/widgets-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import { QueryClient } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import {
   DarkTheme,
   DefaultTheme,
@@ -13,6 +17,20 @@ import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
 } from "react-native-reanimated";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      gcTime: 24 * 60 * 60 * 1000, // keep in memory/persist for 24h
+      retry: 1,
+    },
+  },
+});
+
+const persister = createAsyncStoragePersister({
+  storage: AsyncStorage,
+  key: "oth_query_cache",
+});
 
 import "@/i18n";
 
@@ -49,17 +67,19 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
-    <AppThemeProvider>
-      <WebUntisAuthProvider>
-        <WidgetsProvider>
-          <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-            <Stack>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            </Stack>
-            <StatusBar style="auto" />
-          </ThemeProvider>
-        </WidgetsProvider>
-      </WebUntisAuthProvider>
-    </AppThemeProvider>
+    <PersistQueryClientProvider client={queryClient} persistOptions={{ persister }}>
+      <AppThemeProvider>
+        <WebUntisAuthProvider>
+          <WidgetsProvider>
+            <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+              <Stack>
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              </Stack>
+              <StatusBar style="auto" />
+            </ThemeProvider>
+          </WidgetsProvider>
+        </WebUntisAuthProvider>
+      </AppThemeProvider>
+    </PersistQueryClientProvider>
   );
 }
