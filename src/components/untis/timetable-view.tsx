@@ -108,21 +108,19 @@ export function TimetableView({
             {courseName || t("untis.courseSelection.select_course")}
           </Text>
         </Pressable>
-        <Pressable style={styles.navButton} onPress={onRefresh}>
-          <Text style={styles.navButtonText}>↻</Text>
-        </Pressable>
         {onDeletePC && (
           <Pressable style={styles.navDangerButton} onPress={onDeletePC}>
-            <Text style={styles.navButtonText}>🗑</Text>
+            <Text style={styles.navButtonText}>✕</Text>
           </Pressable>
         )}
         {onResetPC && (
           <Pressable style={styles.navResetButton} onPress={onResetPC}>
-            <Text style={styles.navResetText}>
-              {t("untis.personalize.reset")}
-            </Text>
+            <Text style={styles.navButtonText}>↶</Text>
           </Pressable>
         )}
+        <Pressable style={styles.navButton} onPress={onRefresh}>
+          <Text style={styles.navButtonText}>↻</Text>
+        </Pressable>
       </View>
 
       {loading ? (
@@ -132,6 +130,10 @@ export function TimetableView({
           style={{ marginTop: 20 }}
         />
       ) : (
+        <Pressable
+          style={styles.calendarTapWrapper}
+          onPress={() => onPressEmpty?.(new Date())}
+        >
         <CalendarContainer
           ref={calendarRef}
           numberOfDays={7}
@@ -160,6 +162,7 @@ export function TimetableView({
           <CalendarHeader />
           <CalendarBody />
         </CalendarContainer>
+        </Pressable>
       )}
     </>
   );
@@ -174,6 +177,9 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       padding: 12,
       backgroundColor: colors.surface,
       gap: 8,
+    },
+    calendarTapWrapper: {
+      flex: 1,
     },
     courseButton: {
       flex: 1,
@@ -202,17 +208,12 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       justifyContent: "center",
     },
     navResetButton: {
+      width: 36,
       height: 36,
-      paddingHorizontal: 12,
       borderRadius: 8,
       backgroundColor: "#F0A030",
       alignItems: "center",
       justifyContent: "center",
-    },
-    navResetText: {
-      color: "#fff",
-      fontSize: 14,
-      fontWeight: "700",
     },
     navButtonText: {
       color: "#fff",
