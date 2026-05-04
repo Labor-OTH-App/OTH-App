@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/contexts/theme-context";
+import { FontAwesome6 } from "@expo/vector-icons";
 import {
   CalendarBody,
   CalendarContainer,
@@ -115,7 +116,7 @@ export function TimetableView({
         )}
         {onResetPC && (
           <Pressable style={styles.navResetButton} onPress={onResetPC}>
-            <Text style={styles.navButtonText}>↶</Text>
+            <FontAwesome6 name="repeat" size={18} color="#fff" />
           </Pressable>
         )}
         <Pressable style={styles.navButton} onPress={onRefresh}>
