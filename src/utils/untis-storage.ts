@@ -81,11 +81,12 @@ export async function saveStarredCourses(starredIds: Set<number>): Promise<void>
     }
 }
 
-// --- Personalized calendar (one per user, scoped to its own base class) ---
+// --- Personalized calendars (multiple, each tied to a base class) ---
 
-const PERSONALIZED_KEY = 'webuntis_personalized_calendar';
+const PERSONALIZED_LIST_KEY = 'webuntis_personalized_calendars';
+const LEGACY_PERSONALIZED_KEY = 'webuntis_personalized_calendar';
 
-// One custom subject the user typed in (recurs weekly inside the PC only).
+// One custom subject the user typed in (recurs weekly inside its parent PC only).
 export interface CustomCourse {
     id: string;
     title: string;
@@ -96,14 +97,20 @@ export interface CustomCourse {
     color?: string;
 }
 
-// The user's single personalized calendar — null if they haven't created one.
+// One personalized calendar — many can coexist; each is a separate entry.
 export interface PersonalizedCalendar {
+    id: string;                 // stable unique id
     name: string;
     baseClassId: string;        // the regular course it's based on
     baseClassName: string;      // remembered for the picker label
     hiddenSubjectIds: number[];
     renames: { [subjectId: number]: string };
     customCourses: CustomCourse[];
+}
+
+// Generates a stable unique id for a personalized calendar entry.
+function makePcId(): string {
+    return `pc-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
 }
 
 // Builds an empty personalized calendar with the given name and base class.
@@ -113,6 +120,7 @@ export function makePersonalized(
     baseClassName: string,
 ): PersonalizedCalendar {
     return {
+        id: makePcId(),
         name,
         baseClassId,
         baseClassName,
@@ -122,55 +130,60 @@ export function makePersonalized(
     };
 }
 
-// Loads the saved personalized calendar, or null if none exists.
-export async function loadPersonalized(): Promise<PersonalizedCalendar | null> {
-    try {
-        const saved = await AsyncStorage.getItem(PERSONALIZED_KEY);
-        if (!saved) return null;
-        const parsed = JSON.parse(saved) as Partial<PersonalizedCalendar>;
-        if (!parsed.name || !parsed.baseClassId) return null;
-        return {
-            name: parsed.name,
-            baseClassId: parsed.baseClassId,
-            baseClassName: parsed.baseClassName ?? "",
-            hiddenSubjectIds: parsed.hiddenSubjectIds ?? [],
-            renames: parsed.renames ?? {},
-            customCourses: parsed.customCourses ?? [],
-        };
-    } catch (e) {
-        console.error('Failed to load personalized calendar:', e);
-        return null;
-    }
-}
-
-// Persists the personalized calendar (creates or updates).
-export async function savePersonalized(pc: PersonalizedCalendar): Promise<void> {
-    try {
-        await AsyncStorage.setItem(PERSONALIZED_KEY, JSON.stringify(pc));
-    } catch (e) {
-        console.error('Failed to save personalized calendar:', e);
-    }
-}
-
-// Wipes hides, renames and custom courses but keeps the calendar's name and base class.
-export async function resetPersonalized(): Promise<PersonalizedCalendar | null> {
-    const current = await loadPersonalized();
-    if (!current) return null;
-    const fresh: PersonalizedCalendar = {
-        ...current,
-        hiddenSubjectIds: [],
-        renames: {},
-        customCourses: [],
+// Normalises one parsed PC entry from storage (fills missing fields with safe defaults).
+function normalizePc(parsed: Partial<PersonalizedCalendar>): PersonalizedCalendar | null {
+    if (!parsed.name || !parsed.baseClassId) return null;
+    return {
+        id: parsed.id ?? makePcId(),
+        name: parsed.name,
+        baseClassId: parsed.baseClassId,
+        baseClassName: parsed.baseClassName ?? "",
+        hiddenSubjectIds: parsed.hiddenSubjectIds ?? [],
+        renames: parsed.renames ?? {},
+        customCourses: parsed.customCourses ?? [],
     };
-    await savePersonalized(fresh);
-    return fresh;
 }
 
-// Removes the personalized calendar entirely.
-export async function deletePersonalized(): Promise<void> {
+// One-time migration: if the legacy single-PC entry exists, convert it into the list format.
+async function migrateLegacyPersonalized(): Promise<void> {
     try {
-        await AsyncStorage.removeItem(PERSONALIZED_KEY);
+        const legacy = await AsyncStorage.getItem(LEGACY_PERSONALIZED_KEY);
+        if (!legacy) return;
+        const parsed = normalizePc(JSON.parse(legacy));
+        if (parsed) {
+            await AsyncStorage.setItem(
+                PERSONALIZED_LIST_KEY,
+                JSON.stringify([parsed]),
+            );
+        }
+        await AsyncStorage.removeItem(LEGACY_PERSONALIZED_KEY);
     } catch (e) {
-        console.error('Failed to delete personalized calendar:', e);
+        console.error('Failed to migrate legacy personalized calendar:', e);
+    }
+}
+
+// Loads all personalized calendars (running the legacy migration on first load).
+export async function loadPersonalizedList(): Promise<PersonalizedCalendar[]> {
+    try {
+        await migrateLegacyPersonalized();
+        const saved = await AsyncStorage.getItem(PERSONALIZED_LIST_KEY);
+        if (!saved) return [];
+        const arr = JSON.parse(saved);
+        if (!Array.isArray(arr)) return [];
+        return arr
+            .map((p) => normalizePc(p))
+            .filter((p): p is PersonalizedCalendar => p !== null);
+    } catch (e) {
+        console.error('Failed to load personalized calendars:', e);
+        return [];
+    }
+}
+
+// Persists the full list of personalized calendars.
+export async function savePersonalizedList(list: PersonalizedCalendar[]): Promise<void> {
+    try {
+        await AsyncStorage.setItem(PERSONALIZED_LIST_KEY, JSON.stringify(list));
+    } catch (e) {
+        console.error('Failed to save personalized calendars:', e);
     }
 }

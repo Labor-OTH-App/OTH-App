@@ -27,17 +27,15 @@ import {
 import {
   clearCredentials,
   CustomCourse,
-  deletePersonalized,
   loadCoursePrefs,
   loadCredentials,
-  loadPersonalized,
+  loadPersonalizedList,
   loadStarredCourses,
   makePersonalized,
   PersonalizedCalendar,
-  resetPersonalized,
   saveCoursePrefs,
   saveCredentials,
-  savePersonalized,
+  savePersonalizedList,
   saveStarredCourses,
 } from "@/utils/untis-storage";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -89,11 +87,11 @@ export default function UntisScreen() {
   // View state
   const [activeView, setActiveView] = useState<ActiveView>("stundenplan");
 
-  // Personalized calendar state — null until the user creates one.
-  const [personalized, setPersonalized] = useState<PersonalizedCalendar | null>(
-    null,
+  // Personalized calendars — many can coexist; viewingPCId points to the active one.
+  const [personalizedList, setPersonalizedList] = useState<PersonalizedCalendar[]>(
+    [],
   );
-  const [viewingPC, setViewingPC] = useState(false);
+  const [viewingPCId, setViewingPCId] = useState<string | null>(null);
 
   // Modal state for the personalized prompts (name, rename, add).
   const [pcNameModal, setPcNameModal] = useState(false);
@@ -285,8 +283,8 @@ export default function UntisScreen() {
       const starred = await loadStarredCourses();
       setStarredCourseIds(starred);
 
-      const pc = await loadPersonalized();
-      setPersonalized(pc);
+      const list = await loadPersonalizedList();
+      setPersonalizedList(list);
     } catch (e) {
       console.error("Failed to load saved data:", e);
     } finally {
@@ -315,8 +313,8 @@ export default function UntisScreen() {
     setClassId(null);
     setSelectedCourseName("");
     setShowCourseSelection(false);
-    setViewingPC(false);
-    setPersonalized(null);
+    setViewingPCId(null);
+    setPersonalizedList([]);
   };
 
   const handleLogin = async () => {
@@ -372,7 +370,7 @@ export default function UntisScreen() {
     setClassId(course.id.toString());
     setSelectedCourseName(course.name);
     setShowCourseSelection(false);
-    setViewingPC(false);
+    setViewingPCId(null);
     setEvents([]);
     setLoadedWeeks(new Set());
     resetSubjectColors();
@@ -477,40 +475,56 @@ export default function UntisScreen() {
     }
   };
 
+  // The PC currently being viewed (or null when the user is on a regular course).
+  const personalized = useMemo(
+    () =>
+      viewingPCId
+        ? personalizedList.find((p) => p.id === viewingPCId) ?? null
+        : null,
+    [viewingPCId, personalizedList],
+  );
+
   // Events passed to the calendar — overrides apply ONLY in the personalized view.
   const visibleEvents = useMemo(() => {
-    if (!viewingPC || !personalized) return events;
+    if (!personalized) return events;
     return buildPersonalizedEvents(
       events,
       personalized,
       loadedWeeks,
       colors.primary,
     );
-  }, [events, viewingPC, personalized, loadedWeeks, colors.primary]);
+  }, [events, personalized, loadedWeeks, colors.primary]);
 
-  // True when the user is allowed to add/hide/rename in the current view.
-  const canEdit = viewingPC || !personalized;
+  // Header label: PC name when viewing one, otherwise the regular course name.
+  const displayName = personalized ? personalized.name : selectedCourseName;
 
-  // Header label: PC name when viewing the PC, otherwise the regular course name.
-  const displayName =
-    viewingPC && personalized ? personalized.name : selectedCourseName;
-
-  // Switches the timetable into the personalized-calendar view (refetches if base differs).
-  const handleEnterPC = () => {
-    if (!personalized) return;
-    if (classId !== personalized.baseClassId) {
-      setClassId(personalized.baseClassId);
-      setSelectedCourseName(personalized.baseClassName);
+  // Switches the timetable into a personalized calendar (refetches if base differs).
+  const handleEnterPC = (pcId: string) => {
+    const target = personalizedList.find((p) => p.id === pcId);
+    if (!target) return;
+    if (classId !== target.baseClassId) {
+      setClassId(target.baseClassId);
+      setSelectedCourseName(target.baseClassName);
       setEvents([]);
       setLoadedWeeks(new Set());
       resetSubjectColors();
-      fetchTimetableForClass(personalized.baseClassId);
+      fetchTimetableForClass(target.baseClassId);
     }
-    setViewingPC(true);
+    setViewingPCId(target.id);
   };
 
-  // Wipes hides/renames/custom courses, keeping the PC and its name.
+  // Replaces a PC in the list (in-memory) and persists the whole list.
+  const upsertPc = (next: PersonalizedCalendar) => {
+    const list = personalizedList.some((p) => p.id === next.id)
+      ? personalizedList.map((p) => (p.id === next.id ? next : p))
+      : [...personalizedList, next];
+    setPersonalizedList(list);
+    savePersonalizedList(list);
+  };
+
+  // Wipes hides/renames/custom courses for the active PC, keeping its name.
   const handleResetPC = () => {
+    if (!personalized) return;
     Alert.alert(
       t("untis.personalize.reset_title"),
       t("untis.personalize.reset_message"),
@@ -519,17 +533,23 @@ export default function UntisScreen() {
         {
           text: t("untis.personalize.reset"),
           style: "destructive",
-          onPress: async () => {
-            const fresh = await resetPersonalized();
-            setPersonalized(fresh);
+          onPress: () => {
+            const fresh: PersonalizedCalendar = {
+              ...personalized,
+              hiddenSubjectIds: [],
+              renames: {},
+              customCourses: [],
+            };
+            upsertPc(fresh);
           },
         },
       ],
     );
   };
 
-  // Deletes the personalized calendar entirely and returns to the base course view.
+  // Deletes the active PC entirely and falls back to the underlying base course view.
   const handleDeletePC = () => {
+    if (!personalized) return;
     Alert.alert(
       t("untis.personalize.delete_title"),
       t("untis.personalize.delete_message"),
@@ -538,17 +558,18 @@ export default function UntisScreen() {
         {
           text: t("untis.personalize.delete"),
           style: "destructive",
-          onPress: async () => {
-            await deletePersonalized();
-            setPersonalized(null);
-            setViewingPC(false);
+          onPress: () => {
+            const list = personalizedList.filter((p) => p.id !== personalized.id);
+            setPersonalizedList(list);
+            savePersonalizedList(list);
+            setViewingPCId(null);
           },
         },
       ],
     );
   };
 
-  // Either runs the queued action immediately, or asks for a PC name first.
+  // Runs the queued action immediately when in a PC, otherwise asks for a name first.
   const dispatchAction = (action: PendingAction) => {
     if (!classId) return;
     if (!personalized) {
@@ -568,8 +589,7 @@ export default function UntisScreen() {
           new Set([...pc.hiddenSubjectIds, action.subjectId]),
         ),
       };
-      setPersonalized(next);
-      savePersonalized(next);
+      upsertPc(next);
     } else if (action.type === "rename") {
       setRenameModal({
         visible: true,
@@ -586,7 +606,7 @@ export default function UntisScreen() {
     }
   };
 
-  // Saves the new PC under the user-supplied name, then runs the queued action.
+  // Creates a brand-new PC under the user-supplied name, then runs the queued action.
   const handlePCNameSubmit = async (rawName: string) => {
     const name = rawName.trim() || t("untis.personalize.default_name");
     if (!classId) {
@@ -594,10 +614,11 @@ export default function UntisScreen() {
       return;
     }
     const created = makePersonalized(name, classId, selectedCourseName);
-    setPersonalized(created);
-    await savePersonalized(created);
+    const list = [...personalizedList, created];
+    setPersonalizedList(list);
+    await savePersonalizedList(list);
     setPcNameModal(false);
-    setViewingPC(true);
+    setViewingPCId(created.id);
     if (pendingAction) {
       runAction(pendingAction, created);
       setPendingAction(null);
@@ -610,7 +631,7 @@ export default function UntisScreen() {
     setPendingAction(null);
   };
 
-  // Persists the rename for a subject inside the PC.
+  // Persists the rename for a subject inside the active PC.
   const handleRenameSubmit = (rawValue: string) => {
     const trimmed = rawValue.trim();
     if (!personalized) {
@@ -623,13 +644,11 @@ export default function UntisScreen() {
     } else {
       renames[renameModal.subjectId] = trimmed;
     }
-    const next: PersonalizedCalendar = { ...personalized, renames };
-    setPersonalized(next);
-    savePersonalized(next);
+    upsertPc({ ...personalized, renames });
     setRenameModal({ visible: false, subjectId: 0, current: "" });
   };
 
-  // Adds the user-typed subject to the PC's custom courses.
+  // Adds the user-typed subject to the active PC's custom courses.
   const handleAddSubmit = (payload: AddSubjectPayload) => {
     if (!personalized) {
       setAddModal({ ...addModal, visible: false });
@@ -643,16 +662,14 @@ export default function UntisScreen() {
       startTime: payload.startTime,
       endTime: payload.endTime,
     };
-    const next: PersonalizedCalendar = {
+    upsertPc({
       ...personalized,
       customCourses: [...personalized.customCourses, course],
-    };
-    setPersonalized(next);
-    savePersonalized(next);
+    });
     setAddModal({ ...addModal, visible: false });
   };
 
-  // Shows the subject popup; in editable views it offers Hide and Rename.
+  // Shows the subject popup with Hide / Rename actions (or Remove for a custom subject).
   const handlePressEvent = (event: any) => {
     const startDate = new Date(event.start.dateTime);
     const endDate = new Date(event.end.dateTime);
@@ -671,7 +688,7 @@ export default function UntisScreen() {
     const isCustom = event.activityType === "custom";
     const subjectId = event.subjectId as number | undefined;
 
-    if (isCustom && viewingPC && personalized) {
+    if (isCustom && personalized) {
       Alert.alert(title, lines.join("\n"), [
         { text: t("untis.personalize.close"), style: "cancel" },
         {
@@ -683,7 +700,7 @@ export default function UntisScreen() {
       return;
     }
 
-    if (canEdit && subjectId) {
+    if (subjectId) {
       const abbreviation = (event.rawName as string) || event.title || "";
       const currentName =
         personalized?.renames?.[subjectId] ?? abbreviation;
@@ -709,32 +726,21 @@ export default function UntisScreen() {
     Alert.alert(title, lines.join("\n"));
   };
 
-  // Removes a custom course (id like "custom-<ccId>-<weekKey>") from the PC.
+  // Removes a custom course (id like "custom-<ccId>-<weekKey>") from the active PC.
   const removeCustomCourse = (eventId: string) => {
     if (!personalized) return;
     const match = /^custom-(cc-\d+-\d+)-/.exec(eventId);
     const ccId = match ? match[1] : null;
     if (!ccId) return;
-    const next: PersonalizedCalendar = {
+    upsertPc({
       ...personalized,
       customCourses: personalized.customCourses.filter((c) => c.id !== ccId),
-    };
-    setPersonalized(next);
-    savePersonalized(next);
+    });
   };
 
   // Opens the Add modal pre-filled from the empty slot the user tapped (1.5h default).
   const handlePressEmpty = (date: Date) => {
-    if (!canEdit) return;
     dispatchAction({ type: "add", ...slotFromDate(date) });
-  };
-
-  // Header "+" button — opens the Add modal with sensible defaults (today + current hour).
-  const handleAddPC = () => {
-    if (!canEdit) return;
-    const now = new Date();
-    now.setMinutes(0, 0, 0);
-    dispatchAction({ type: "add", ...slotFromDate(now) });
   };
 
   const styles = createStyles(colors);
@@ -777,15 +783,15 @@ export default function UntisScreen() {
         onSearchChange={setCourseSearchQuery}
         onSelectCourse={selectCourse}
         onToggleStar={handleToggleStar}
-        personalizedName={personalized?.name}
-        onSelectPersonalized={
-          personalized
-            ? () => {
-                setShowCourseSelection(false);
-                handleEnterPC();
-              }
-            : undefined
-        }
+        personalizedList={personalizedList.map((p) => ({
+          id: p.id,
+          name: p.name,
+          baseClassName: p.baseClassName,
+        }))}
+        onSelectPersonalized={(pcId) => {
+          setShowCourseSelection(false);
+          handleEnterPC(pcId);
+        }}
       />
     );
   }
@@ -807,9 +813,8 @@ export default function UntisScreen() {
           onRefresh={handleRefresh}
           onPressEvent={handlePressEvent}
           onPressEmpty={handlePressEmpty}
-          onAddPC={canEdit ? handleAddPC : undefined}
-          onResetPC={viewingPC ? handleResetPC : undefined}
-          onDeletePC={viewingPC ? handleDeletePC : undefined}
+          onResetPC={personalized ? handleResetPC : undefined}
+          onDeletePC={personalized ? handleDeletePC : undefined}
         />
       )}
 

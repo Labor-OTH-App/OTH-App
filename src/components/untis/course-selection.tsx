@@ -18,6 +18,12 @@ export interface CourseInfo {
   longName: string;
 }
 
+interface PersonalizedListEntry {
+  id: string;
+  name: string;
+  baseClassName: string;
+}
+
 interface CourseSelectionProps {
   courses: CourseInfo[];
   starredIds: Set<number>;
@@ -26,8 +32,8 @@ interface CourseSelectionProps {
   onSearchChange: (query: string) => void;
   onSelectCourse: (course: CourseInfo) => void;
   onToggleStar: (courseId: number) => void;
-  personalizedName?: string;
-  onSelectPersonalized?: () => void;
+  personalizedList?: PersonalizedListEntry[];
+  onSelectPersonalized?: (id: string) => void;
 }
 
 export function CourseSelection({
@@ -38,7 +44,7 @@ export function CourseSelection({
   onSearchChange,
   onSelectCourse,
   onToggleStar,
-  personalizedName,
+  personalizedList,
   onSelectPersonalized,
 }: CourseSelectionProps) {
   const { colors } = useAppTheme();
@@ -100,23 +106,27 @@ export function CourseSelection({
           />
         ) : (
           <ScrollView>
-            {!!personalizedName && !!onSelectPersonalized && (
+            {!!personalizedList?.length && !!onSelectPersonalized && (
               <>
                 <Text style={styles.sectionHeader}>
                   {t("untis.courseSelection.personalized")}
                 </Text>
-                <View style={styles.courseItemRow}>
-                  <Pressable
-                    style={styles.courseItem}
-                    onPress={onSelectPersonalized}
-                  >
-                    <Text style={styles.courseName}>{`★ ${personalizedName}`}</Text>
-                    <Text style={styles.courseLongName}>
-                      {t("untis.courseSelection.personalized_subtitle")}
-                    </Text>
-                  </Pressable>
-                </View>
-                <View style={styles.separator} />
+                {personalizedList.map((pc) => (
+                  <View key={pc.id}>
+                    <View style={styles.courseItemRow}>
+                      <Pressable
+                        style={styles.courseItem}
+                        onPress={() => onSelectPersonalized(pc.id)}
+                      >
+                        <Text style={styles.courseName}>{`★ ${pc.name}`}</Text>
+                        <Text style={styles.courseLongName}>
+                          {pc.baseClassName}
+                        </Text>
+                      </Pressable>
+                    </View>
+                    <View style={styles.separator} />
+                  </View>
+                ))}
               </>
             )}
 

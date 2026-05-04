@@ -38,7 +38,6 @@ interface TimetableViewProps {
   onRefresh: () => void;
   onPressEvent?: (event: any) => void;
   onPressEmpty?: (date: Date) => void;
-  onAddPC?: () => void;
   onResetPC?: () => void;
   onDeletePC?: () => void;
 }
@@ -54,7 +53,6 @@ export function TimetableView({
   onRefresh,
   onPressEvent,
   onPressEmpty,
-  onAddPC,
   onResetPC,
   onDeletePC,
 }: TimetableViewProps) {
@@ -113,19 +111,16 @@ export function TimetableView({
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>
         </Pressable>
-        {onAddPC && (
-          <Pressable style={styles.navButton} onPress={onAddPC}>
-            <Text style={styles.navButtonText}>＋</Text>
-          </Pressable>
-        )}
-        {onResetPC && (
-          <Pressable style={styles.navButton} onPress={onResetPC}>
-            <Text style={styles.navButtonText}>⟲</Text>
-          </Pressable>
-        )}
         {onDeletePC && (
           <Pressable style={styles.navDangerButton} onPress={onDeletePC}>
             <Text style={styles.navButtonText}>🗑</Text>
+          </Pressable>
+        )}
+        {onResetPC && (
+          <Pressable style={styles.navResetButton} onPress={onResetPC}>
+            <Text style={styles.navResetText}>
+              {t("untis.personalize.reset")}
+            </Text>
           </Pressable>
         )}
       </View>
@@ -205,6 +200,19 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       backgroundColor: "#E57373",
       alignItems: "center",
       justifyContent: "center",
+    },
+    navResetButton: {
+      height: 36,
+      paddingHorizontal: 12,
+      borderRadius: 8,
+      backgroundColor: "#F0A030",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    navResetText: {
+      color: "#fff",
+      fontSize: 14,
+      fontWeight: "700",
     },
     navButtonText: {
       color: "#fff",
