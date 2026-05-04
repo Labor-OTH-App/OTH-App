@@ -26,6 +26,8 @@ interface CourseSelectionProps {
   onSearchChange: (query: string) => void;
   onSelectCourse: (course: CourseInfo) => void;
   onToggleStar: (courseId: number) => void;
+  personalizedName?: string;
+  onSelectPersonalized?: () => void;
 }
 
 export function CourseSelection({
@@ -36,6 +38,8 @@ export function CourseSelection({
   onSearchChange,
   onSelectCourse,
   onToggleStar,
+  personalizedName,
+  onSelectPersonalized,
 }: CourseSelectionProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
@@ -96,6 +100,26 @@ export function CourseSelection({
           />
         ) : (
           <ScrollView>
+            {!!personalizedName && !!onSelectPersonalized && (
+              <>
+                <Text style={styles.sectionHeader}>
+                  {t("untis.courseSelection.personalized")}
+                </Text>
+                <View style={styles.courseItemRow}>
+                  <Pressable
+                    style={styles.courseItem}
+                    onPress={onSelectPersonalized}
+                  >
+                    <Text style={styles.courseName}>{`★ ${personalizedName}`}</Text>
+                    <Text style={styles.courseLongName}>
+                      {t("untis.courseSelection.personalized_subtitle")}
+                    </Text>
+                  </Pressable>
+                </View>
+                <View style={styles.separator} />
+              </>
+            )}
+
             {starredCourses.length > 0 && (
               <>
                 <Text style={styles.sectionHeader}>

@@ -42,7 +42,7 @@ import {
 } from "@/utils/untis-storage";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // Color palette for different courses/subjects
@@ -509,11 +509,6 @@ export default function UntisScreen() {
     setViewingPC(true);
   };
 
-  // Leaves the PC view and returns to the underlying base course (raw, no overrides).
-  const handleLeavePC = () => {
-    setViewingPC(false);
-  };
-
   // Wipes hides/renames/custom courses, keeping the PC and its name.
   const handleResetPC = () => {
     Alert.alert(
@@ -689,7 +684,9 @@ export default function UntisScreen() {
     }
 
     if (canEdit && subjectId) {
-      const currentName = personalized?.renames?.[subjectId] ?? title;
+      const abbreviation = (event.rawName as string) || event.title || "";
+      const currentName =
+        personalized?.renames?.[subjectId] ?? abbreviation;
       Alert.alert(title, lines.join("\n"), [
         { text: t("untis.personalize.close"), style: "cancel" },
         {
@@ -729,16 +726,15 @@ export default function UntisScreen() {
   // Opens the Add modal pre-filled from the empty slot the user tapped (1.5h default).
   const handlePressEmpty = (date: Date) => {
     if (!canEdit) return;
-    const jsDay = date.getDay(); // 0 = Sunday, 1 = Monday...
-    const day = jsDay === 0 ? 7 : jsDay; // map to 1..7 with Monday = 1
-    const sh = date.getHours();
-    const sm = date.getMinutes();
-    const startStr = `${String(sh).padStart(2, "0")}:${String(sm).padStart(2, "0")}`;
-    const endDate = new Date(date.getTime() + 90 * 60 * 1000);
-    const eh = endDate.getHours();
-    const em = endDate.getMinutes();
-    const endStr = `${String(eh).padStart(2, "0")}:${String(em).padStart(2, "0")}`;
-    dispatchAction({ type: "add", day, start: startStr, end: endStr });
+    dispatchAction({ type: "add", ...slotFromDate(date) });
+  };
+
+  // Header "+" button — opens the Add modal with sensible defaults (today + current hour).
+  const handleAddPC = () => {
+    if (!canEdit) return;
+    const now = new Date();
+    now.setMinutes(0, 0, 0);
+    dispatchAction({ type: "add", ...slotFromDate(now) });
   };
 
   const styles = createStyles(colors);
@@ -781,6 +777,15 @@ export default function UntisScreen() {
         onSearchChange={setCourseSearchQuery}
         onSelectCourse={selectCourse}
         onToggleStar={handleToggleStar}
+        personalizedName={personalized?.name}
+        onSelectPersonalized={
+          personalized
+            ? () => {
+                setShowCourseSelection(false);
+                handleEnterPC();
+              }
+            : undefined
+        }
       />
     );
   }
@@ -789,36 +794,6 @@ export default function UntisScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ViewSwitch activeView={activeView} onViewChange={handleViewChange} />
-
-      {activeView === "stundenplan" && (viewingPC || !!personalized) && (
-        <View style={styles.pcBar}>
-          {viewingPC ? (
-            <>
-              <Pressable style={styles.pcSecondary} onPress={handleResetPC}>
-                <Text style={styles.pcSecondaryText}>
-                  {t("untis.personalize.reset")}
-                </Text>
-              </Pressable>
-              <Pressable style={styles.pcDanger} onPress={handleDeletePC}>
-                <Text style={styles.pcDangerText}>
-                  {t("untis.personalize.delete")}
-                </Text>
-              </Pressable>
-              <Pressable style={styles.pcSecondary} onPress={handleLeavePC}>
-                <Text style={styles.pcSecondaryText}>
-                  {t("untis.personalize.leave")}
-                </Text>
-              </Pressable>
-            </>
-          ) : (
-            <Pressable style={styles.pcPrimary} onPress={handleEnterPC}>
-              <Text style={styles.pcPrimaryText} numberOfLines={1}>
-                {`★ ${personalized!.name}`}
-              </Text>
-            </Pressable>
-          )}
-        </View>
-      )}
 
       {activeView === "stundenplan" && (
         <TimetableView
@@ -832,6 +807,9 @@ export default function UntisScreen() {
           onRefresh={handleRefresh}
           onPressEvent={handlePressEvent}
           onPressEmpty={handlePressEmpty}
+          onAddPC={canEdit ? handleAddPC : undefined}
+          onResetPC={viewingPC ? handleResetPC : undefined}
+          onDeletePC={viewingPC ? handleDeletePC : undefined}
         />
       )}
 
@@ -906,51 +884,6 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       justifyContent: "center",
       alignItems: "center",
     },
-    pcBar: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 8,
-      paddingHorizontal: 12,
-      paddingTop: 6,
-      paddingBottom: 2,
-    },
-    pcPrimary: {
-      flex: 1,
-      backgroundColor: colors.primary,
-      borderRadius: 8,
-      paddingVertical: 8,
-      alignItems: "center",
-    },
-    pcPrimaryText: {
-      color: "#fff",
-      fontWeight: "700",
-      fontSize: 14,
-    },
-    pcSecondary: {
-      paddingHorizontal: 10,
-      paddingVertical: 8,
-      borderRadius: 8,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.surface,
-    },
-    pcSecondaryText: {
-      color: colors.text,
-      fontWeight: "600",
-      fontSize: 13,
-    },
-    pcDanger: {
-      paddingHorizontal: 10,
-      paddingVertical: 8,
-      borderRadius: 8,
-      backgroundColor: "#E57373",
-    },
-    pcDangerText: {
-      color: "#fff",
-      fontWeight: "700",
-      fontSize: 13,
-    },
   });
 
 // Applies the PC overrides (hides + renames) and merges in the user's custom courses.
@@ -1005,4 +938,15 @@ function generateCustomEvents(
     }
   }
   return out;
+}
+
+// Extracts day-of-week (1..7, Mon=1) and HH:MM start/end (+1.5h) from a date.
+function slotFromDate(date: Date): { day: number; start: string; end: string } {
+  const jsDay = date.getDay(); // 0 = Sunday
+  const day = jsDay === 0 ? 7 : jsDay;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const start = `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  const endDate = new Date(date.getTime() + 90 * 60 * 1000);
+  const end = `${pad(endDate.getHours())}:${pad(endDate.getMinutes())}`;
+  return { day, start, end };
 }

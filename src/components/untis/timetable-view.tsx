@@ -38,6 +38,9 @@ interface TimetableViewProps {
   onRefresh: () => void;
   onPressEvent?: (event: any) => void;
   onPressEmpty?: (date: Date) => void;
+  onAddPC?: () => void;
+  onResetPC?: () => void;
+  onDeletePC?: () => void;
 }
 
 export function TimetableView({
@@ -51,6 +54,9 @@ export function TimetableView({
   onRefresh,
   onPressEvent,
   onPressEmpty,
+  onAddPC,
+  onResetPC,
+  onDeletePC,
 }: TimetableViewProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
@@ -85,9 +91,12 @@ export function TimetableView({
   };
 
   // Forwards a tap on an empty calendar slot to the parent (used to add a subject).
-  const handlePressBackground = (date: any) => {
+  // calendar-kit v2 passes { date: string } here; some versions pass the string itself.
+  const handlePressBackground = (arg: any) => {
     if (!onPressEmpty) return;
-    const parsed = typeof date === "string" ? new Date(date) : date;
+    const raw =
+      arg && typeof arg === "object" && "date" in arg ? arg.date : arg;
+    const parsed = raw instanceof Date ? raw : new Date(raw);
     if (parsed instanceof Date && !isNaN(parsed.getTime())) {
       onPressEmpty(parsed);
     }
@@ -104,6 +113,21 @@ export function TimetableView({
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>
         </Pressable>
+        {onAddPC && (
+          <Pressable style={styles.navButton} onPress={onAddPC}>
+            <Text style={styles.navButtonText}>＋</Text>
+          </Pressable>
+        )}
+        {onResetPC && (
+          <Pressable style={styles.navButton} onPress={onResetPC}>
+            <Text style={styles.navButtonText}>⟲</Text>
+          </Pressable>
+        )}
+        {onDeletePC && (
+          <Pressable style={styles.navDangerButton} onPress={onDeletePC}>
+            <Text style={styles.navButtonText}>🗑</Text>
+          </Pressable>
+        )}
       </View>
 
       {loading ? (
@@ -125,6 +149,7 @@ export function TimetableView({
           onDateChanged={onDateChanged}
           onPressEvent={handlePressEvent}
           onPressBackground={handlePressBackground}
+          onLongPressBackground={handlePressBackground}
           theme={{
             colors: {
               primary: colors.primary,
@@ -170,6 +195,14 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       height: 36,
       borderRadius: 8,
       backgroundColor: colors.primary,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    navDangerButton: {
+      width: 36,
+      height: 36,
+      borderRadius: 8,
+      backgroundColor: "#E57373",
       alignItems: "center",
       justifyContent: "center",
     },

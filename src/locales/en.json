@@ -78,7 +78,9 @@
       "favorites": "Favorites",
       "all_courses": "All Courses",
       "no_courses": "No courses found",
-      "select_course": "Select Course"
+      "select_course": "Select Course",
+      "personalized": "My Personalized Calendar",
+      "personalized_subtitle": "Your saved hides, renames and added subjects"
     },
     "roomSearch": {
       "title": "Search free rooms",
@@ -99,8 +101,8 @@
     },
     "personalize": {
       "default_name": "My calendar",
-      "name_title": "Name your personalized calendar",
-      "name_message": "Your changes will be saved here. The original course stays untouched.",
+      "name_title": "Save a personalized calendar",
+      "name_message": "Save a personalized calendar so you can add, remove and rename subjects. The original course stays untouched.",
       "name_placeholder": "e.g. My Semester 4",
       "rename_title": "Rename subject",
       "rename_message": "Enter a new name (leave empty to restore original).",
@@ -117,7 +119,6 @@
       "hide": "Hide",
       "rename": "Rename",
       "remove_custom": "Remove",
-      "leave": "Show course",
       "reset": "Reset",
       "reset_title": "Reset personalized calendar",
       "reset_message": "This removes all hides, renames and added subjects. The calendar keeps its name.",

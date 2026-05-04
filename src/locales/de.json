@@ -79,7 +79,9 @@
       "favorites": "Favoriten",
       "all_courses": "Alle Kurse",
       "no_courses": "Keine Kurse gefunden",
-      "select_course": "Kurs auswählen"
+      "select_course": "Kurs auswählen",
+      "personalized": "Mein personalisierter Kalender",
+      "personalized_subtitle": "Deine gespeicherten Ausblendungen, Umbenennungen und Fächer"
     },
     "roomSearch": {
       "title": "Freie Räume suchen",
@@ -100,8 +102,8 @@
     },
     "personalize": {
       "default_name": "Mein Kalender",
-      "name_title": "Personalisierten Kalender benennen",
-      "name_message": "Änderungen werden hier gespeichert. Der Originalkurs bleibt unverändert.",
+      "name_title": "Personalisierten Kalender speichern",
+      "name_message": "Speichere einen personalisierten Kalender, um Fächer hinzuzufügen, zu entfernen oder umzubenennen. Der Originalkurs bleibt unverändert.",
       "name_placeholder": "z.B. Mein Semester 4",
       "rename_title": "Fach umbenennen",
       "rename_message": "Neuen Namen eingeben (leer lassen, um Original wiederherzustellen).",
@@ -118,7 +120,6 @@
       "hide": "Ausblenden",
       "rename": "Umbenennen",
       "remove_custom": "Entfernen",
-      "leave": "Kurs anzeigen",
       "reset": "Zurücksetzen",
       "reset_title": "Personalisierten Kalender zurücksetzen",
       "reset_message": "Entfernt alle Ausblendungen, Umbenennungen und hinzugefügten Fächer. Der Name bleibt erhalten.",
