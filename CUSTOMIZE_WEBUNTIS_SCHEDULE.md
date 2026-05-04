@@ -1,41 +1,47 @@
-# Customize WebUntis Schedule (Add, Remove, Rename, Reset)
+# Personalized WebUntis Calendar (v2)
 
 Feature branch: `500-customize-webuntis-schedule`
 
+## What changed vs. v1
+
+The first version stored hides/renames/custom courses on the **course itself**,
+which meant a custom subject added in one course showed up in **every** course
+view (the bug). The Customize page was also a separate screen, which made the
+flow heavier than it needed to be.
+
+The new model keeps the original course untouched and saves all customizations
+into a single, separate **personalized calendar (PC)**. There is at most one PC
+at a time. Browsing other courses still works as before — the PC just sits
+alongside them and is selectable from a button above the timetable.
+
 ## Goal
 
-Let each user personalize the WebUntis timetable instead of being limited to
-the default Studiengang-sorted class view:
-
-1. **Hide** unwanted subjects so they no longer appear in the calendar.
-2. **Rename** subjects to a label of the user's choice.
-3. **Add** missing courses by typing them manually (title, day, time,
-   optional location) — they show up as weekly recurring events.
-4. **Rename the calendar itself** (custom name shown in the header instead
-   of the Studiengang name).
-5. **Reset** everything back to the untouched default WebUntis plan.
-
-The user types custom courses directly; we do **not** merge in lessons from
-other Studiengänge. This keeps the feature simple and avoids extra network
-calls.
+1. Tap a subject → popup with **Hide** / **Rename**.
+2. Tap an empty slot in the calendar → **Add a subject** (day + start time
+   pre-filled from the tap, default duration **1.5 h**).
+3. The first hide/rename/add asks for a **name** for the PC. From then on, all
+   edits go into that PC, and the original course is left untouched.
+4. A small bar above the calendar shows the PC entry, plus **Reset** (wipe
+   overrides, keep the name) and **Delete** (remove the PC entirely).
 
 ## Storage model
 
-All customizations are stored in `AsyncStorage` under one key,
-`webuntis_customization`, as a single JSON object:
+`AsyncStorage` key `webuntis_personalized_calendar`, single object (or `null`):
 
 ```ts
 {
-  customName: string | null,
+  name: string,
+  baseClassId: string,
+  baseClassName: string,
   hiddenSubjectIds: number[],
-  renamedSubjects: { [subjectId: number]: string },
+  renames: { [subjectId: number]: string },
   customCourses: Array<{
     id: string,
     title: string,
     location?: string,
-    dayOfWeek: number, // 1 = Mon ... 7 = Sun
-    startTime: string, // "HH:MM"
-    endTime: string,   // "HH:MM"
+    dayOfWeek: number,  // 1 = Mon ... 7 = Sun
+    startTime: string,  // "HH:MM"
+    endTime: string,
     color?: string,
   }>
 }
@@ -43,50 +49,58 @@ All customizations are stored in `AsyncStorage` under one key,
 
 ## Render flow
 
-1. `fetchTimetableForClass` pulls lessons from WebUntis (unchanged) and now
-   tags each event with its `subjectId` and original `rawName`.
-2. A `useMemo` builds `visibleEvents`:
-   - drops events whose `subjectId` is in `hiddenSubjectIds`,
-   - rewrites `title` / `fullTitle` if a rename override exists,
-   - appends weekly-recurring events for each custom course across all
-     `loadedWeeks`.
-3. `TimetableView` receives `visibleEvents` and the header uses
-   `customization.customName` if set, otherwise the default class name.
+`fetchTimetableForClass` is unchanged — it returns events tagged with
+`subjectId` and `rawName`.
 
-## Entry point
+`visibleEvents` is computed conditionally:
 
-A gear button (⚙) next to the refresh (↻) button in the timetable header
-opens the new **Customize** screen. The screen has four sections:
+- Not viewing the PC → return raw events. **No overrides leak in.** This is
+  the bug fix.
+- Viewing the PC → `buildPersonalizedEvents` removes hidden subjects, rewrites
+  titles for renamed subjects, and appends the user's custom courses across
+  every loaded week.
 
-- calendar name (text input + save),
-- subjects currently in the timetable (hide toggle + rename prompt),
-- custom courses list + a small form to add new ones,
-- reset button (with confirmation alert).
+## Where edit actions are allowed
 
-## Files touched
+- Inside the **PC** view → always.
+- Inside a **regular** course view → only when **no PC exists yet**. The first
+  edit prompts for a name and creates the PC based on the current course.
+- Inside a regular course while a PC already exists → no edit buttons (single
+  PC at a time, no conflicts).
+
+This is captured by `canEdit = viewingPC || !personalized`.
+
+## Top bar (above the calendar)
+
+| State | What's shown |
+|---|---|
+| No PC, regular course | (bar hidden) |
+| PC exists, regular course | `★ <PC name>` button — tap to switch to the PC |
+| Viewing the PC | `Reset` · `Delete` · `Show course` (back to base course raw view) |
+
+## Files
 
 | File | Change |
 |---|---|
-| `src/utils/untis-storage.ts` | Appended `Customization` / `CustomCourse` types and `loadCustomization` / `saveCustomization` / `clearCustomization` / `defaultCustomization` helpers. |
-| `src/components/untis/customization.tsx` | **New** — the Customize screen. |
-| `src/components/untis/index.ts` | Appended export for the new component + type. |
-| `src/components/untis/timetable-view.tsx` | Added optional `onCustomize` prop and a ⚙ button in the header. |
-| `src/app/(tabs)/untis.tsx` | Loads customization on mount; tags events with `subjectId` + `rawName`; computes `visibleEvents` via `useMemo`; renders the Customize screen; uses custom calendar name; `generateCustomEvents` helper appended at the end. |
-| `src/locales/en.json`, `src/locales/de.json` | Appended the `untis.customize.*` strings in both languages. |
+| `src/utils/untis-storage.ts` | Removed the v1 `Customization` block. Appended new types `PersonalizedCalendar`/`CustomCourse` and helpers `loadPersonalized`, `savePersonalized`, `resetPersonalized`, `deletePersonalized`, `makePersonalized`. |
+| `src/components/untis/personalized-modals.tsx` | **New** — cross-platform modals: `TextPromptModal` (used for naming the PC and renaming a subject) and `AddSubjectModal` (form with day picker and time inputs). Replaces the iOS-only `Alert.prompt`. |
+| `src/components/untis/timetable-view.tsx` | Dropped the ⚙ button (no separate screen anymore). Added two pass-through props: `onPressEvent` (so the parent can show a custom popup with Hide/Rename) and `onPressEmpty` (parent decides what to do with empty-slot taps). |
+| `src/components/untis/customization.tsx` | **Deleted** — replaced by inline interactions. |
+| `src/components/untis/index.ts` | Dropped `CustomizationScreen`/`SubjectEntry`; added the modal exports. |
+| `src/app/(tabs)/untis.tsx` | Replaced the v1 customization state with PC state + modal state + `pendingAction`. Subject popup, empty-slot tap, Reset and Delete handlers were appended **at the bottom of the component**. The render-flow helper at the end of the file now exposes `buildPersonalizedEvents` (overrides + custom events in one place); `generateCustomEvents` is kept as a small helper underneath. |
+| `src/locales/en.json`, `src/locales/de.json` | Replaced the `untis.customize.*` block with `untis.personalize.*` (full set of strings for the new modals, popup buttons and confirms). |
 
-## Acceptance criteria mapping
+## Code style
 
-- **Add/Remove** — subjects get a hide/show toggle (remove from the view);
-  users can add their own courses via a form.
-- **Custom Calendar Naming** — `customName` field shown in the header when
-  set.
-- **Reset** — `clearCustomization()` wipes the stored object and reverts to
-  the default plan.
+- One-line comment before each function explaining its purpose.
+- New helpers appended at the end of files. Inline edits kept tight (a few
+  lines each, mostly to remove the v1 hooks).
+- Cross-platform modals — Android works.
 
 ## Known simplifications
 
-- Rename uses `Alert.prompt`, which is iOS-only. On Android the prompt is a
-  no-op; we can later replace it with a small custom modal if needed.
-- Custom courses recur weekly forever (no start/end date range).
-- Day-of-week is typed as a number (1–7). A picker UI could replace this
-  later.
+- The Add modal uses two text inputs for start/end time (HH:MM). A native time
+  picker could replace these later if desired.
+- Custom courses still recur weekly forever (no end-date for the recurrence).
+- Renaming the PC itself is done by deleting and recreating it on first edit.
+  A dedicated "rename calendar" action can be added later if it's missed.

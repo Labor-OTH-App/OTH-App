@@ -81,10 +81,11 @@ export async function saveStarredCourses(starredIds: Set<number>): Promise<void>
     }
 }
 
-// --- Calendar customization (added for the "Customize WebUntis Schedule" feature) ---
+// --- Personalized calendar (one per user, scoped to its own base class) ---
 
-const CUSTOMIZATION_KEY = 'webuntis_customization';
+const PERSONALIZED_KEY = 'webuntis_personalized_calendar';
 
+// One custom subject the user typed in (recurs weekly inside the PC only).
 export interface CustomCourse {
     id: string;
     title: string;
@@ -95,55 +96,81 @@ export interface CustomCourse {
     color?: string;
 }
 
-export interface Customization {
-    customName: string | null;
+// The user's single personalized calendar — null if they haven't created one.
+export interface PersonalizedCalendar {
+    name: string;
+    baseClassId: string;        // the regular course it's based on
+    baseClassName: string;      // remembered for the picker label
     hiddenSubjectIds: number[];
-    renamedSubjects: { [subjectId: number]: string };
+    renames: { [subjectId: number]: string };
     customCourses: CustomCourse[];
 }
 
-// Returns the default (empty) customization object.
-export function defaultCustomization(): Customization {
+// Builds an empty personalized calendar with the given name and base class.
+export function makePersonalized(
+    name: string,
+    baseClassId: string,
+    baseClassName: string,
+): PersonalizedCalendar {
     return {
-        customName: null,
+        name,
+        baseClassId,
+        baseClassName,
         hiddenSubjectIds: [],
-        renamedSubjects: {},
+        renames: {},
         customCourses: [],
     };
 }
 
-// Loads the saved customization, or returns a fresh default if nothing is stored.
-export async function loadCustomization(): Promise<Customization> {
+// Loads the saved personalized calendar, or null if none exists.
+export async function loadPersonalized(): Promise<PersonalizedCalendar | null> {
     try {
-        const saved = await AsyncStorage.getItem(CUSTOMIZATION_KEY);
-        if (!saved) return defaultCustomization();
-        const parsed = JSON.parse(saved) as Partial<Customization>;
+        const saved = await AsyncStorage.getItem(PERSONALIZED_KEY);
+        if (!saved) return null;
+        const parsed = JSON.parse(saved) as Partial<PersonalizedCalendar>;
+        if (!parsed.name || !parsed.baseClassId) return null;
         return {
-            customName: parsed.customName ?? null,
+            name: parsed.name,
+            baseClassId: parsed.baseClassId,
+            baseClassName: parsed.baseClassName ?? "",
             hiddenSubjectIds: parsed.hiddenSubjectIds ?? [],
-            renamedSubjects: parsed.renamedSubjects ?? {},
+            renames: parsed.renames ?? {},
             customCourses: parsed.customCourses ?? [],
         };
     } catch (e) {
-        console.error('Failed to load customization:', e);
-        return defaultCustomization();
+        console.error('Failed to load personalized calendar:', e);
+        return null;
     }
 }
 
-// Persists the full customization object.
-export async function saveCustomization(c: Customization): Promise<void> {
+// Persists the personalized calendar (creates or updates).
+export async function savePersonalized(pc: PersonalizedCalendar): Promise<void> {
     try {
-        await AsyncStorage.setItem(CUSTOMIZATION_KEY, JSON.stringify(c));
+        await AsyncStorage.setItem(PERSONALIZED_KEY, JSON.stringify(pc));
     } catch (e) {
-        console.error('Failed to save customization:', e);
+        console.error('Failed to save personalized calendar:', e);
     }
 }
 
-// Removes all customizations (used by the Reset action).
-export async function clearCustomization(): Promise<void> {
+// Wipes hides, renames and custom courses but keeps the calendar's name and base class.
+export async function resetPersonalized(): Promise<PersonalizedCalendar | null> {
+    const current = await loadPersonalized();
+    if (!current) return null;
+    const fresh: PersonalizedCalendar = {
+        ...current,
+        hiddenSubjectIds: [],
+        renames: {},
+        customCourses: [],
+    };
+    await savePersonalized(fresh);
+    return fresh;
+}
+
+// Removes the personalized calendar entirely.
+export async function deletePersonalized(): Promise<void> {
     try {
-        await AsyncStorage.removeItem(CUSTOMIZATION_KEY);
+        await AsyncStorage.removeItem(PERSONALIZED_KEY);
     } catch (e) {
-        console.error('Failed to clear customization:', e);
+        console.error('Failed to delete personalized calendar:', e);
     }
 }

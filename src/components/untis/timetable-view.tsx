@@ -36,7 +36,8 @@ interface TimetableViewProps {
   onDateChanged: (date: string) => void;
   onChangeCourse: () => void;
   onRefresh: () => void;
-  onCustomize?: () => void;
+  onPressEvent?: (event: any) => void;
+  onPressEmpty?: (date: Date) => void;
 }
 
 export function TimetableView({
@@ -48,13 +49,19 @@ export function TimetableView({
   onDateChanged,
   onChangeCourse,
   onRefresh,
-  onCustomize,
+  onPressEvent,
+  onPressEmpty,
 }: TimetableViewProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const { t } = useTranslation();
 
+  // Default popup when the parent doesn't override it: just shows time and location.
   const handlePressEvent = (event: OnEventResponse) => {
+    if (onPressEvent) {
+      onPressEvent(event);
+      return;
+    }
     const calEvent = event as unknown as CalendarEvent;
     const startDate = new Date(calEvent.start.dateTime);
     const endDate = new Date(calEvent.end.dateTime);
@@ -77,6 +84,15 @@ export function TimetableView({
     Alert.alert(calEvent.fullTitle || calEvent.title, parts.join("\n"));
   };
 
+  // Forwards a tap on an empty calendar slot to the parent (used to add a subject).
+  const handlePressBackground = (date: any) => {
+    if (!onPressEmpty) return;
+    const parsed = typeof date === "string" ? new Date(date) : date;
+    if (parsed instanceof Date && !isNaN(parsed.getTime())) {
+      onPressEmpty(parsed);
+    }
+  };
+
   return (
     <>
       <View style={styles.header}>
@@ -88,11 +104,6 @@ export function TimetableView({
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>
         </Pressable>
-        {onCustomize && (
-          <Pressable style={styles.navButton} onPress={onCustomize}>
-            <Text style={styles.navButtonText}>⚙</Text>
-          </Pressable>
-        )}
       </View>
 
       {loading ? (
@@ -113,6 +124,7 @@ export function TimetableView({
           events={events}
           onDateChanged={onDateChanged}
           onPressEvent={handlePressEvent}
+          onPressBackground={handlePressBackground}
           theme={{
             colors: {
               primary: colors.primary,
