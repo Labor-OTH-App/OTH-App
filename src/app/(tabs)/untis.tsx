@@ -112,6 +112,10 @@ export default function UntisScreen() {
     current: string;
   }>({ visible: false, pcId: "", current: "" });
 
+  // Tracks the last time an event tap was handled, used to suppress the
+  // outer Tap gesture from also firing the Add modal on subject taps.
+  const lastEventPressRef = useRef<number>(0);
+
   // Action queued while we ask the user to name their personalized calendar.
   type PendingAction =
     | { type: "hide"; subjectId: number }
@@ -676,6 +680,7 @@ export default function UntisScreen() {
 
   // Shows the subject popup with Hide / Rename actions (or Remove for a custom subject).
   const handlePressEvent = (event: any) => {
+    lastEventPressRef.current = Date.now();
     const startDate = new Date(event.start.dateTime);
     const endDate = new Date(event.end.dateTime);
     const start = startDate.toLocaleTimeString([], {
@@ -744,7 +749,9 @@ export default function UntisScreen() {
   };
 
   // Opens the Add modal pre-filled from the empty slot the user tapped (1.5h default).
+  // Suppressed for ~250ms after a subject tap so the Hide/Rename popup isn't doubled.
   const handlePressEmpty = (date: Date) => {
+    if (Date.now() - lastEventPressRef.current < 250) return;
     dispatchAction({ type: "add", ...slotFromDate(date) });
   };
 
@@ -796,28 +803,42 @@ export default function UntisScreen() {
     );
   }
 
-  // Course selection screen
+  // Course selection screen — also rendered alongside the rename-PC modal so
+  // the user can rename a calendar directly from the list.
   if (showCourseSelection) {
     return (
-      <CourseSelection
-        courses={availableCourses}
-        starredIds={starredCourseIds}
-        searchQuery={courseSearchQuery}
-        loading={loading}
-        onSearchChange={setCourseSearchQuery}
-        onSelectCourse={selectCourse}
-        onToggleStar={handleToggleStar}
-        personalizedList={personalizedList.map((p) => ({
-          id: p.id,
-          name: p.name,
-          baseClassName: p.baseClassName,
-        }))}
-        onSelectPersonalized={(pcId) => {
-          setShowCourseSelection(false);
-          handleEnterPC(pcId);
-        }}
-        onRenamePersonalized={handleStartRenamePc}
-      />
+      <>
+        <CourseSelection
+          courses={availableCourses}
+          starredIds={starredCourseIds}
+          searchQuery={courseSearchQuery}
+          loading={loading}
+          onSearchChange={setCourseSearchQuery}
+          onSelectCourse={selectCourse}
+          onToggleStar={handleToggleStar}
+          personalizedList={personalizedList.map((p) => ({
+            id: p.id,
+            name: p.name,
+            baseClassName: p.baseClassName,
+          }))}
+          onSelectPersonalized={(pcId) => {
+            setShowCourseSelection(false);
+            handleEnterPC(pcId);
+          }}
+          onRenamePersonalized={handleStartRenamePc}
+        />
+        <TextPromptModal
+          visible={renamePcModal.visible}
+          title={t("untis.personalize.rename_pc_title")}
+          initialValue={renamePcModal.current}
+          placeholder={t("untis.personalize.rename_pc_placeholder")}
+          submitLabel={t("untis.personalize.save")}
+          onCancel={() =>
+            setRenamePcModal({ visible: false, pcId: "", current: "" })
+          }
+          onSubmit={handleRenamePcSubmit}
+        />
+      </>
     );
   }
 

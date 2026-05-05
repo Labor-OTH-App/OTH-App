@@ -6,7 +6,7 @@ import {
   CalendarHeader,
   OnEventResponse,
 } from "@howljs/calendar-kit";
-import React from "react";
+import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
@@ -101,6 +101,37 @@ export function TimetableView({
     }
   };
 
+  // Raw native touch tracking — bypasses RNGH/reanimated entirely so empty-slot
+  // taps still fire the Add modal even when calendar-kit's gestures are broken.
+  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(
+    null,
+  );
+
+  // Records where a touch begins so we can tell taps apart from scrolls.
+  const handleTouchStart = (e: any) => {
+    const t = e.nativeEvent.touches?.[0] ?? e.nativeEvent;
+    touchStartRef.current = {
+      x: t.pageX,
+      y: t.pageY,
+      time: Date.now(),
+    };
+  };
+
+  // On release, if the touch barely moved and was quick, treat it as a tap.
+  const handleTouchEnd = (e: any) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || !onPressEmpty) return;
+    const t =
+      e.nativeEvent.changedTouches?.[0] ?? e.nativeEvent.touches?.[0] ?? e.nativeEvent;
+    const dx = Math.abs(t.pageX - start.x);
+    const dy = Math.abs(t.pageY - start.y);
+    const dt = Date.now() - start.time;
+    if (dx < 10 && dy < 10 && dt < 300) {
+      onPressEmpty(new Date());
+    }
+  };
+
   return (
     <>
       <View style={styles.header}>
@@ -131,9 +162,10 @@ export function TimetableView({
           style={{ marginTop: 20 }}
         />
       ) : (
-        <Pressable
+        <View
           style={styles.calendarTapWrapper}
-          onPress={() => onPressEmpty?.(new Date())}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
         >
         <CalendarContainer
           ref={calendarRef}
@@ -163,7 +195,7 @@ export function TimetableView({
           <CalendarHeader />
           <CalendarBody />
         </CalendarContainer>
-        </Pressable>
+        </View>
       )}
     </>
   );
