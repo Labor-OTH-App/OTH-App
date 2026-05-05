@@ -19,11 +19,19 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
+import CookiesReadyGate from "@/components/cookies-ready-gate";
+import { useAskForCookieConsent } from "@/utils/news-helper";
+import { useMutation } from "@tanstack/react-query";
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
+  const askForCookieConsent = useAskForCookieConsent();
+  const cookieMutation = useMutation({
+    mutationFn: askForCookieConsent,
+  });
 
   const handleSelectFaculty = (faculty: string) => {
+    cookieMutation.mutate();
     setSelectedFaculty(faculty);
   };
 
@@ -31,7 +39,7 @@ export default function NewsScreen() {
     setSelectedFaculty("All");
   };
 
-  if (selectedFaculty === "All") {
+  if (selectedFaculty === "All" || cookieMutation.isPending) {
     return <FacultyList onSelect={handleSelectFaculty} />;
   }
 
@@ -171,6 +179,7 @@ function FacultyNewsWebView({
                 <ActivityIndicator size="large" color={colors.primary} />
               </View>
             )}
+            {/* CookiesReadyGate loads cookies once and renders its children when ready */}
 
             {/* Swipe Gesture Area Overlay */}
             <View
@@ -179,19 +188,21 @@ function FacultyNewsWebView({
               onResponderGrant={onTouchStart}
               onResponderRelease={onTouchEnd}
             />
-
-            <WebView
-              key={webViewKey}
-              ref={webviewRef}
-              source={{ uri: url }}
-              onNavigationStateChange={(navState) =>
-                setCanGoBack(navState.canGoBack)
-              }
-              onLoadStart={() => setLoading(true)}
-              onLoadEnd={() => setLoading(false)}
-              onError={() => setHasError(true)}
-              onHttpError={() => setHasError(true)}
-            />
+            <CookiesReadyGate>
+              <WebView
+                key={webViewKey}
+                ref={webviewRef}
+                source={{ uri: url }}
+                sharedCookiesEnabled={true}
+                onNavigationStateChange={(navState) =>
+                  setCanGoBack(navState.canGoBack)
+                }
+                onLoadStart={() => setLoading(true)}
+                onLoadEnd={() => setLoading(false)}
+                onError={() => setHasError(true)}
+                onHttpError={() => setHasError(true)}
+              />
+            </CookiesReadyGate>
           </>
         )}
       </View>
