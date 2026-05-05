@@ -107,6 +107,8 @@
       "rename_title": "Rename subject",
       "rename_message": "Enter a new name (leave empty to restore original).",
       "rename_placeholder": "New name",
+      "rename_pc_title": "Rename calendar",
+      "rename_pc_placeholder": "Calendar name",
       "add_title": "Add a subject",
       "add_subject_placeholder": "Subject (e.g. Yoga)",
       "add_location_placeholder": "Location (optional)",

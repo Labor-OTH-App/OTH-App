@@ -106,6 +106,11 @@ export default function UntisScreen() {
     start: string;
     end: string;
   }>({ visible: false, day: 1, start: "08:00", end: "09:30" });
+  const [renamePcModal, setRenamePcModal] = useState<{
+    visible: boolean;
+    pcId: string;
+    current: string;
+  }>({ visible: false, pcId: "", current: "" });
 
   // Action queued while we ask the user to name their personalized calendar.
   type PendingAction =
@@ -743,6 +748,25 @@ export default function UntisScreen() {
     dispatchAction({ type: "add", ...slotFromDate(date) });
   };
 
+  // Opens the rename-PC modal for the entry the user tapped in the list.
+  const handleStartRenamePc = (pcId: string) => {
+    const target = personalizedList.find((p) => p.id === pcId);
+    if (!target) return;
+    setRenamePcModal({ visible: true, pcId, current: target.name });
+  };
+
+  // Persists the new name for the selected PC.
+  const handleRenamePcSubmit = (rawValue: string) => {
+    const trimmed = rawValue.trim();
+    const target = personalizedList.find((p) => p.id === renamePcModal.pcId);
+    if (!target || trimmed === "") {
+      setRenamePcModal({ visible: false, pcId: "", current: "" });
+      return;
+    }
+    upsertPc({ ...target, name: trimmed });
+    setRenamePcModal({ visible: false, pcId: "", current: "" });
+  };
+
   const styles = createStyles(colors);
 
   // Loading state
@@ -792,6 +816,7 @@ export default function UntisScreen() {
           setShowCourseSelection(false);
           handleEnterPC(pcId);
         }}
+        onRenamePersonalized={handleStartRenamePc}
       />
     );
   }
@@ -873,6 +898,18 @@ export default function UntisScreen() {
           setAddModal({ ...addModal, visible: false })
         }
         onSubmit={handleAddSubmit}
+      />
+
+      <TextPromptModal
+        visible={renamePcModal.visible}
+        title={t("untis.personalize.rename_pc_title")}
+        initialValue={renamePcModal.current}
+        placeholder={t("untis.personalize.rename_pc_placeholder")}
+        submitLabel={t("untis.personalize.save")}
+        onCancel={() =>
+          setRenamePcModal({ visible: false, pcId: "", current: "" })
+        }
+        onSubmit={handleRenamePcSubmit}
       />
     </SafeAreaView>
   );
