@@ -70,7 +70,7 @@
   },
   "cookieConsent": {
     "title": "Cookie consent",
-    "message": "This app uses cookies to improve functionality. Do you accept cookies?",
+    "message": "This app uses cookies to improve functionality.\nDo you accept cookies?\n(You can change this at any time in the settings.)",
     "accept": "Accept",
     "reject": "Reject"
   },

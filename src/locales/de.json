@@ -71,7 +71,7 @@
   },
   "cookieConsent": {
     "title": "Cookie-Zustimmung",
-    "message": "Diese App verwendet Cookies, um die Funktionalität zu verbessern. Akzeptieren Sie Cookies?",
+    "message": "Diese App verwendet Cookies, um die Funktionalität zu verbessern.\nAkzeptieren Sie Cookies?\n (Diese Entscheidung kann jederzeit in den Einstellungen geändert werden.)",
     "accept": "Akzeptieren",
     "reject": "Ablehnen"
   },
