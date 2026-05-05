@@ -1,12 +1,13 @@
 import { useAppTheme } from "@/contexts/theme-context";
 import { FontAwesome6 } from "@expo/vector-icons";
+import { getMonday } from "@/utils/untis-helpers";
 import {
   CalendarBody,
   CalendarContainer,
   CalendarHeader,
   OnEventResponse,
 } from "@howljs/calendar-kit";
-import React, { useRef } from "react";
+import React, { useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
@@ -41,6 +42,7 @@ interface TimetableViewProps {
   onPressEmpty?: (date: Date) => void;
   onResetPC?: () => void;
   onDeletePC?: () => void;
+  onInfo?: () => void;
 }
 
 export function TimetableView({
@@ -56,6 +58,7 @@ export function TimetableView({
   onPressEmpty,
   onResetPC,
   onDeletePC,
+  onInfo,
 }: TimetableViewProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
@@ -106,6 +109,25 @@ export function TimetableView({
   const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(
     null,
   );
+  // Wrapper bounds in screen coords, used to translate pageX/Y into a calendar slot.
+  const wrapperRef = useRef<View | null>(null);
+  const boundsRef = useRef<{ pageX: number; pageY: number; w: number; h: number } | null>(
+    null,
+  );
+  // Monday of the currently visible week (kept in sync with onDateChanged).
+  const visibleMondayRef = useRef<Date>(getMonday(pivotDate));
+
+  // Approximate calendar-kit layout — these are the defaults; small drift is OK.
+  const TIME_AXIS_W = 60;
+  const HEADER_H = 60;
+  const HOURS_VISIBLE = 21 - 8; // start 08:00, end 21:00
+
+  // Updates the wrapper's screen-relative bounds (called on layout/measure).
+  const measureBounds = useCallback(() => {
+    wrapperRef.current?.measureInWindow((pageX, pageY, w, h) => {
+      boundsRef.current = { pageX, pageY, w, h };
+    });
+  }, []);
 
   // Records where a touch begins so we can tell taps apart from scrolls.
   const handleTouchStart = (e: any) => {
@@ -117,7 +139,28 @@ export function TimetableView({
     };
   };
 
-  // On release, if the touch barely moved and was quick, treat it as a tap.
+  // Builds a Date for the slot the user tapped (floored to the hour).
+  const dateFromTouch = (pageX: number, pageY: number): Date | null => {
+    const b = boundsRef.current;
+    if (!b) return null;
+    const localX = pageX - b.pageX - TIME_AXIS_W;
+    const localY = pageY - b.pageY - HEADER_H;
+    if (localX < 0 || localY < 0) return null;
+    const dayWidth = (b.w - TIME_AXIS_W) / 7;
+    const hourHeight = (b.h - HEADER_H) / HOURS_VISIBLE;
+    if (dayWidth <= 0 || hourHeight <= 0) return null;
+    const dayIndex = Math.max(0, Math.min(6, Math.floor(localX / dayWidth)));
+    const hourOffset = Math.max(
+      0,
+      Math.min(HOURS_VISIBLE - 1, Math.floor(localY / hourHeight)),
+    );
+    const out = new Date(visibleMondayRef.current);
+    out.setDate(out.getDate() + dayIndex);
+    out.setHours(8 + hourOffset, 0, 0, 0);
+    return out;
+  };
+
+  // On release, if the touch barely moved, treat it as a tap (short OR long press).
   const handleTouchEnd = (e: any) => {
     const start = touchStartRef.current;
     touchStartRef.current = null;
@@ -126,10 +169,17 @@ export function TimetableView({
       e.nativeEvent.changedTouches?.[0] ?? e.nativeEvent.touches?.[0] ?? e.nativeEvent;
     const dx = Math.abs(t.pageX - start.x);
     const dy = Math.abs(t.pageY - start.y);
-    const dt = Date.now() - start.time;
-    if (dx < 10 && dy < 10 && dt < 300) {
-      onPressEmpty(new Date());
+    if (dx < 10 && dy < 10) {
+      const tapped = dateFromTouch(t.pageX, t.pageY) ?? new Date();
+      onPressEmpty(tapped);
     }
+  };
+
+  // Forwards date changes to the parent and tracks the visible week locally.
+  const handleDateChangedInternal = (dateStr: string) => {
+    const d = new Date(dateStr);
+    if (!isNaN(d.getTime())) visibleMondayRef.current = getMonday(d);
+    onDateChanged(dateStr);
   };
 
   return (
@@ -150,6 +200,11 @@ export function TimetableView({
             <FontAwesome6 name="repeat" size={18} color="#fff" />
           </Pressable>
         )}
+        {onInfo && (
+          <Pressable style={styles.navButton} onPress={onInfo}>
+            <Text style={styles.navButtonText}>ⓘ</Text>
+          </Pressable>
+        )}
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>
         </Pressable>
@@ -163,7 +218,9 @@ export function TimetableView({
         />
       ) : (
         <View
+          ref={wrapperRef}
           style={styles.calendarTapWrapper}
+          onLayout={measureBounds}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -176,7 +233,7 @@ export function TimetableView({
           start={8 * 60}
           end={21 * 60}
           events={events}
-          onDateChanged={onDateChanged}
+          onDateChanged={handleDateChangedInternal}
           onPressEvent={handlePressEvent}
           onPressBackground={handlePressBackground}
           onLongPressBackground={handlePressBackground}

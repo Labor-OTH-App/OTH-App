@@ -755,6 +755,14 @@ export default function UntisScreen() {
     dispatchAction({ type: "add", ...slotFromDate(date) });
   };
 
+  // Shows a short explainer alert from the info button (regular course view only).
+  const handleShowInfo = () => {
+    Alert.alert(
+      t("untis.personalize.info_title"),
+      t("untis.personalize.info_message"),
+    );
+  };
+
   // Opens the rename-PC modal for the entry the user tapped in the list.
   const handleStartRenamePc = (pcId: string) => {
     const target = personalizedList.find((p) => p.id === pcId);
@@ -861,6 +869,7 @@ export default function UntisScreen() {
           onPressEmpty={handlePressEmpty}
           onResetPC={personalized ? handleResetPC : undefined}
           onDeletePC={personalized ? handleDeletePC : undefined}
+          onInfo={!personalized ? handleShowInfo : undefined}
         />
       )}
 
