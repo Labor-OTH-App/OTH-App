@@ -60,6 +60,20 @@
     "no_website": "No website available",
     "back": "Back"
   },
+  "cookies": {
+    "title": "Cookie Preferences",
+    "essential": "Essential cookies",
+    "analytics": "Analytics cookies",
+    "externalContent": "External content",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "cookieConsent": {
+    "title": "Cookie consent",
+    "message": "This app uses cookies to improve functionality.\nDo you accept cookies?\n(You can change this at any time in the settings.)",
+    "accept": "Accept",
+    "reject": "Reject"
+  },
   "untis": {
     "login": {
       "title": "WebUntis Login",
