@@ -1,20 +1,20 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  ActivityIndicator,
-  Switch,
-} from "react-native";
-import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
 import { useAppTheme } from "@/contexts/theme-context";
 import {
   CookieSelection,
-  saveCookieSelection,
-  loadCookieSelection,
   CookieSelectionEntry,
+  loadCookieSelection,
+  saveCookieSelection,
 } from "@/utils/cookies-helper";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from "react-native";
 
 export default function CookieConsent() {
   const { isLoading, data } = useQuery({
@@ -86,10 +86,6 @@ function CookieConsentSelection({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
-        {t("cookies.title", "Cookie Preferences")}
-      </Text>
-
       <View style={styles.row}>
         <Text style={styles.label}>{t("cookies.essential", "Essential")}</Text>
         <Switch

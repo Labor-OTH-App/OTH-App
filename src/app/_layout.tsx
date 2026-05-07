@@ -2,18 +2,17 @@ import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
 import { WidgetsProvider } from "@/contexts/widgets-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
-import { QueryClient } from "@tanstack/react-query";
-import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import {
   DarkTheme,
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import { QueryClient } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { LogBox, useColorScheme } from "react-native";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
@@ -59,8 +58,6 @@ if (__DEV__) {
     originalWarn(...args);
   };
 }
-
-const queryClient = new QueryClient();
 
 export const unstable_settings = {
   anchor: "(tabs)",

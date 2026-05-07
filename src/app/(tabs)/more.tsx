@@ -24,6 +24,7 @@ import { WebView } from "react-native-webview";
 import appConfig from "../../app.json";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import CookieConsent from "@/components/cookie-consent";
 
 const APPEARANCE_OPTIONS: { key: string; value: ColorSchemePreference; icon: string }[] = [
   { key: "appearance.options.system", value: "system", icon: "phone-portrait-outline" },
@@ -349,6 +350,12 @@ export default function MoreScreen() {
               </Pressable>
             ))}
           </View>
+        </SettingsCard>
+
+        {/* ── Cookies ── */}
+        <SectionHeader label={t("cookies.title")} />
+        <SettingsCard>
+          <CookieConsent />
         </SettingsCard>
 
         {/* ── WebUntis ── */}
