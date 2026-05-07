@@ -65,17 +65,6 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="news"
-        options={{
-          title: t("tabs.news"),
-          tabBarIcon: ({ color, focused }) => (
-            <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Ionicons name={focused ? "newspaper" : "newspaper-outline"} size={TabBar.iconSize} color={color} />
-            </TabIcon>
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="bus"
         options={{
           title: "Bus",
@@ -97,9 +86,9 @@ export default function TabLayout() {
           ),
         }}
       />
-      {/* Hide old settings route */}
+      {/* Hide news route */}
       <Tabs.Screen
-        name="settings"
+        name="news"
         options={{ href: null }}
       />
     </Tabs>

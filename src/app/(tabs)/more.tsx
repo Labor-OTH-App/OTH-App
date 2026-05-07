@@ -236,6 +236,17 @@ export default function MoreScreen() {
       >
         <Text style={[s.pageTitle, { color: colors.text }]}>{t("more.title")}</Text>
 
+        {/* ── Features ── */}
+        <SectionHeader label={t("more.features.title")} />
+        <SettingsCard>
+          <RowItem
+            icon="newspaper-outline"
+            label={t("news.title")}
+            onPress={() => router.push("/news")}
+            hideDivider
+          />
+        </SettingsCard>
+
         {/* ── Appearance ── */}
         <SectionHeader label={t("appearance.title")} />
         <SettingsCard>

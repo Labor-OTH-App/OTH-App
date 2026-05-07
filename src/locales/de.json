@@ -40,6 +40,9 @@
   },
   "more": {
     "title": "Mehr",
+    "features": {
+      "title": "Funktionen"
+    },
     "feedback": {
       "title": "Feedback",
       "send": "Feedback senden",
