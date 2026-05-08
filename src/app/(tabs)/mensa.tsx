@@ -19,7 +19,9 @@ export const options = {
 
 export default function MensaScreen() {
   const { t } = useTranslation();
-  const [location, setLocation] = useState<"seyboth" | "seyboth_evening" | "pruefening">("seyboth");
+  const [location, setLocation] = useState<
+    "seyboth" | "seyboth_evening" | "pruefening"
+  >("seyboth");
   const { colors } = useAppTheme();
   const [hasError, setHasError] = useState(false);
   const [webViewKey, setWebViewKey] = useState(0);
@@ -27,7 +29,7 @@ export default function MensaScreen() {
   const map = {
     seyboth: MENSA.SEYBOTH,
     seyboth_evening: MENSA.SEYBOTH_EVENING,
-    pruefening: MENSA.PRUEFENING
+    pruefening: MENSA.PRUEFENING,
   };
 
   const uri = `${map[location] || MENSA.SEYBOTH}&lang=${i18n.language}`;
