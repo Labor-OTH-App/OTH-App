@@ -51,8 +51,8 @@
   },
   "mensa": {
     "locations": {
-      "seyboth": "Seybothstraße\n-mittags",
-      "seyboth_evening": "Seybothstraße\n-abends",
+      "seyboth": "Seybothstraße - mittags",
+      "seyboth_evening": "Seybothstraße - abends",
       "pruefening": "Prüfening"
     }
   },

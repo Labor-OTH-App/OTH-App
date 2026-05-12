@@ -17,89 +17,80 @@ export const options = {
   ),
 };
 
+const locations = {
+  seyboth: MENSA.SEYBOTH,
+  seyboth_evening: MENSA.SEYBOTH_EVENING,
+  pruefening: MENSA.PRUEFENING,
+} as const;
+
+type LocationKey = keyof typeof locations;
+
 export default function MensaScreen() {
   const { t } = useTranslation();
-  const [location, setLocation] = useState<
-    "seyboth" | "seyboth_evening" | "pruefening"
-  >("seyboth");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const { colors } = useAppTheme();
   const [hasError, setHasError] = useState(false);
   const [webViewKey, setWebViewKey] = useState(0);
 
-  const map = {
-    seyboth: MENSA.SEYBOTH,
-    seyboth_evening: MENSA.SEYBOTH_EVENING,
-    pruefening: MENSA.PRUEFENING,
-  };
-
-  const uri = `${map[location] || MENSA.SEYBOTH}&lang=${i18n.language}`;
+  const [location, setLocation] = useState<LocationKey>("seyboth");
+  const uri = `${locations[location]}&lang=${i18n.language}`;
 
   const styles = createStyles(colors);
 
+  const handleSelect = (key: LocationKey) => {
+    setLocation(key);
+    setHasError(false);
+    setDropdownOpen(false);
+  };
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.switchRow}>
+      <View style={styles.dropdownRow}>
         <Pressable
           onPress={() => {
-            setLocation("seyboth");
-            setHasError(false);
+              setDropdownOpen((o) => !o)
           }}
           style={({ pressed }) => [
-            styles.switchButton,
-            location === "seyboth" && styles.switchButtonActive,
-            pressed && styles.switchButtonPressed,
+            styles.dropdownButton,
+            pressed && styles.dropdownItemPressed,
           ]}
+          accessibilityRole="combobox"
+          accessibilityState={{ expanded: dropdownOpen }}
         >
-          <Text
-            style={[
-              styles.switchText,
-              location === "seyboth" && styles.switchTextActive,
-            ]}
-          >
-            {t("mensa.locations.seyboth")}
+          <Text style={styles.dropdownLabel}>
+            {t(`mensa.locations.${location}`)}
           </Text>
-        </Pressable>
-        <Pressable
-          onPress={() => {
-            setLocation("seyboth_evening");
-            setHasError(false);
-          }}
-          style={({ pressed }) => [
-            styles.switchButton,
-            location === "seyboth_evening" && styles.switchButtonActive,
-            pressed && styles.switchButtonPressed,
-          ]}
-        >
-          <Text
-            style={[
-              styles.switchText,
-              location === "seyboth_evening" && styles.switchTextActive,
-            ]}
-          >
-            {t("mensa.locations.seyboth_evening")}
-          </Text>
-        </Pressable>
-        <Pressable
-          onPress={() => {
-            setLocation("pruefening");
-            setHasError(false);
-          }}
-          style={({ pressed }) => [
-            styles.switchButton,
-            location === "pruefening" && styles.switchButtonActive,
-            pressed && styles.switchButtonPressed,
-          ]}
-        >
-          <Text
-            style={[
-              styles.switchText,
-              location === "pruefening" && styles.switchTextActive,
-            ]}
-          >
-            {t("mensa.locations.pruefening")}
-          </Text>
+          <Text style={styles.chevron}>▾</Text>
         </Pressable>
       </View>
+
+      {dropdownOpen && (
+        <View style={styles.dropdownList}>
+          {(Object.keys(locations) as LocationKey[]).map((key) => (
+            <Pressable
+              key={key}
+              onPress={() => handleSelect(key)}
+              style={({ pressed }) => [
+                styles.dropdownItem,
+                key === location && styles.dropdownItemActive,
+                pressed && styles.dropdownItemPressed,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.dropdownItemText,
+                  key === location && styles.dropdownItemTextActive,
+                ]}
+              >
+                {t(`mensa.locations.${key}`)}
+              </Text>
+              {key === location && (
+                <Text style={styles.checkmark}>✓</Text>
+              )}
+            </Pressable>
+          ))}
+        </View>
+      )}
 
       {hasError ? (
         <View style={styles.errorContainer}>
@@ -156,32 +147,67 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       flex: 1,
       backgroundColor: colors.background,
     },
-    switchRow: {
-      flexDirection: "row",
+    dropdownRow: {
       padding: 8,
-      backgroundColor: colors.headerBackground,
+      backgroundColor: colors.headerBackground
     },
-    switchButton: {
-      flex: 1,
-      paddingVertical: 10,
-      marginHorizontal: 6,
-      borderRadius: 8,
-      backgroundColor: colors.surface,
+    dropdownButton: {
+      flexDirection: "row",
       alignItems: "center",
-      justifyContent: "center",
-    },
-    switchButtonActive: {
+      justifyContent: "space-between",
+      paddingVertical: 10,
+      paddingHorizontal: 14,
+      borderRadius: 8,
       backgroundColor: colors.primary,
     },
-    switchButtonPressed: {
+    dropdownItemPressed: {
       opacity: 0.9,
     },
-    switchText: {
+    dropdownLabel: {
+      color: "#fff",
+      fontWeight: "600",
+      fontSize: 15,
+    },
+    chevron: {
+      color: "#fff",
+      fontSize: 24,
+    },
+    dropdownList: {
+      position: "absolute",
+      top: 56,
+      left: 8,
+      right: 8,
+      zIndex: 100,
+      backgroundColor: colors.surface,
+      borderRadius: 8,
+      overflow: "hidden",
+      shadowColor: "#000",
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.12,
+      shadowRadius: 4,
+      elevation: 10,
+    },
+    dropdownItem: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      paddingVertical: 12,
+      paddingHorizontal: 16,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.background,
+    },
+    dropdownItemActive: {
+      backgroundColor: colors.primary + "22",
+    },
+    dropdownItemText: {
       color: colors.text,
       fontWeight: "600",
     },
-    switchTextActive: {
-      color: "#fff",
+    dropdownItemTextActive: {
+      color: colors.primary,
+    },
+    checkmark: {
+      color: colors.primary,
     },
     errorContainer: {
       flex: 1,
