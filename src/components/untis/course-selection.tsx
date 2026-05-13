@@ -34,7 +34,6 @@ interface CourseSelectionProps {
   onToggleStar: (courseId: number) => void;
   personalizedList?: PersonalizedListEntry[];
   onSelectPersonalized?: (id: string) => void;
-  onRenamePersonalized?: (id: string) => void;
 }
 
 export function CourseSelection({
@@ -47,7 +46,6 @@ export function CourseSelection({
   onToggleStar,
   personalizedList,
   onSelectPersonalized,
-  onRenamePersonalized,
 }: CourseSelectionProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
@@ -125,14 +123,6 @@ export function CourseSelection({
                           {pc.baseClassName}
                         </Text>
                       </Pressable>
-                      {onRenamePersonalized && (
-                        <Pressable
-                          style={styles.starButton}
-                          onPress={() => onRenamePersonalized(pc.id)}
-                        >
-                          <Text style={styles.renameIcon}>✎</Text>
-                        </Pressable>
-                      )}
                     </View>
                     <View style={styles.separator} />
                   </View>
@@ -235,10 +225,6 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     },
     starIcon: {
       fontSize: 28,
-      color: colors.primary,
-    },
-    renameIcon: {
-      fontSize: 22,
       color: colors.primary,
     },
     separator: {

@@ -4,6 +4,7 @@ import {
 } from "@/components/untis/course-selection";
 import { LoginForm } from "@/components/untis/login-form";
 import {
+  ActionSheetModal,
   AddSubjectModal,
   AddSubjectPayload,
   TextPromptModal,
@@ -120,6 +121,7 @@ export default function UntisScreen() {
     pcId: string;
     current: string;
   }>({ visible: false, pcId: "", current: "" });
+  const [moreMenuVisible, setMoreMenuVisible] = useState(false);
 
   // Tracks the last time an event tap was handled, used to suppress the
   // outer Tap gesture from also firing the Add modal on subject taps.
@@ -786,18 +788,10 @@ export default function UntisScreen() {
     });
   };
 
-  // Bundles Reset + Delete behind a single action sheet so the header stays compact.
+  // Opens the action-sheet modal with calendar-level actions (rename / reset / delete).
   const handleShowMore = () => {
     if (!personalized) return;
-    Alert.alert(personalized.name, undefined, [
-      { text: t("untis.personalize.cancel"), style: "cancel" },
-      { text: t("untis.personalize.reset"), onPress: handleResetPC },
-      {
-        text: t("untis.personalize.delete"),
-        style: "destructive",
-        onPress: handleDeletePC,
-      },
-    ]);
+    setMoreMenuVisible(true);
   };
 
   // Toggles edit mode; on entering, shows a short explainer so the user knows
@@ -862,42 +856,27 @@ export default function UntisScreen() {
     );
   }
 
-  // Course selection screen — also rendered alongside the rename-PC modal so
-  // the user can rename a calendar directly from the list.
+  // Course selection screen — pure list now; rename happens via the More menu.
   if (showCourseSelection) {
     return (
-      <>
-        <CourseSelection
-          courses={availableCourses}
-          starredIds={starredCourseIds}
-          searchQuery={courseSearchQuery}
-          loading={loading}
-          onSearchChange={setCourseSearchQuery}
-          onSelectCourse={selectCourse}
-          onToggleStar={handleToggleStar}
-          personalizedList={personalizedList.map((p) => ({
-            id: p.id,
-            name: p.name,
-            baseClassName: p.baseClassName,
-          }))}
-          onSelectPersonalized={(pcId) => {
-            setShowCourseSelection(false);
-            handleEnterPC(pcId);
-          }}
-          onRenamePersonalized={handleStartRenamePc}
-        />
-        <TextPromptModal
-          visible={renamePcModal.visible}
-          title={t("untis.personalize.rename_pc_title")}
-          initialValue={renamePcModal.current}
-          placeholder={t("untis.personalize.rename_pc_placeholder")}
-          submitLabel={t("untis.personalize.save")}
-          onCancel={() =>
-            setRenamePcModal({ visible: false, pcId: "", current: "" })
-          }
-          onSubmit={handleRenamePcSubmit}
-        />
-      </>
+      <CourseSelection
+        courses={availableCourses}
+        starredIds={starredCourseIds}
+        searchQuery={courseSearchQuery}
+        loading={loading}
+        onSearchChange={setCourseSearchQuery}
+        onSelectCourse={selectCourse}
+        onToggleStar={handleToggleStar}
+        personalizedList={personalizedList.map((p) => ({
+          id: p.id,
+          name: p.name,
+          baseClassName: p.baseClassName,
+        }))}
+        onSelectPersonalized={(pcId) => {
+          setShowCourseSelection(false);
+          handleEnterPC(pcId);
+        }}
+      />
     );
   }
 
@@ -991,6 +970,32 @@ export default function UntisScreen() {
           setRenamePcModal({ visible: false, pcId: "", current: "" })
         }
         onSubmit={handleRenamePcSubmit}
+      />
+
+      <ActionSheetModal
+        visible={moreMenuVisible}
+        title={personalized?.name}
+        cancelLabel={t("untis.personalize.cancel")}
+        onCancel={() => setMoreMenuVisible(false)}
+        actions={
+          personalized
+            ? [
+                {
+                  label: t("untis.personalize.rename"),
+                  onPress: () => handleStartRenamePc(personalized.id),
+                },
+                {
+                  label: t("untis.personalize.reset"),
+                  onPress: handleResetPC,
+                },
+                {
+                  label: t("untis.personalize.delete"),
+                  destructive: true,
+                  onPress: handleDeletePC,
+                },
+              ]
+            : []
+        }
       />
     </SafeAreaView>
   );

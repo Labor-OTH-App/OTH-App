@@ -86,6 +86,74 @@ export function TextPromptModal({
   );
 }
 
+// One option in the More menu (e.g., Rename, Reset, Delete).
+export interface ActionSheetItem {
+  label: string;
+  onPress: () => void;
+  destructive?: boolean;
+}
+
+interface ActionSheetModalProps {
+  visible: boolean;
+  title?: string;
+  actions: ActionSheetItem[];
+  cancelLabel: string;
+  onCancel: () => void;
+}
+
+// Custom action-sheet modal — replaces Alert.alert when we need >3 buttons on Android.
+export function ActionSheetModal({
+  visible,
+  title,
+  actions,
+  cancelLabel,
+  onCancel,
+}: ActionSheetModalProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+  return (
+    <Modal
+      transparent
+      animationType="fade"
+      visible={visible}
+      onRequestClose={onCancel}
+    >
+      <View style={styles.backdrop}>
+        <View style={styles.card}>
+          {!!title && <Text style={styles.title}>{title}</Text>}
+          {actions.map((a, i) => (
+            <Pressable
+              key={`${a.label}-${i}`}
+              style={styles.sheetButton}
+              onPress={() => {
+                onCancel();
+                a.onPress();
+              }}
+            >
+              <Text
+                style={[
+                  styles.sheetButtonText,
+                  a.destructive && styles.sheetButtonTextDestructive,
+                ]}
+              >
+                {a.label}
+              </Text>
+            </Pressable>
+          ))}
+          <Pressable
+            style={[styles.sheetButton, styles.sheetCancelButton]}
+            onPress={onCancel}
+          >
+            <Text style={[styles.sheetButtonText, styles.sheetCancelText]}>
+              {cancelLabel}
+            </Text>
+          </Pressable>
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
 // Submitted payload for the "Add subject" modal.
 export interface AddSubjectPayload {
   title: string;
@@ -400,5 +468,26 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       backgroundColor: colors.background,
       fontSize: 15,
       textAlign: "center",
+    },
+    sheetButton: {
+      paddingVertical: 14,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+      alignItems: "center",
+    },
+    sheetButtonText: {
+      fontSize: 16,
+      fontWeight: "600",
+      color: colors.primary,
+    },
+    sheetButtonTextDestructive: {
+      color: "#E57373",
+    },
+    sheetCancelButton: {
+      marginTop: 4,
+    },
+    sheetCancelText: {
+      color: colors.textSecondary,
+      fontWeight: "500",
     },
   });

@@ -3,5 +3,12 @@ export { LoginForm } from "./login-form";
 export { RoomInfo, RoomSearch } from "./room-search";
 export { TimetableView } from "./timetable-view";
 export { ActiveView, ViewSwitch } from "./view-switch";
-export { AddSubjectModal, TextPromptModal } from "./personalized-modals";
-export type { AddSubjectPayload } from "./personalized-modals";
+export {
+  ActionSheetModal,
+  AddSubjectModal,
+  TextPromptModal,
+} from "./personalized-modals";
+export type {
+  ActionSheetItem,
+  AddSubjectPayload,
+} from "./personalized-modals";
