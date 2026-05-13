@@ -8,7 +8,4 @@ export {
   AddSubjectModal,
   TextPromptModal,
 } from "./personalized-modals";
-export type {
-  ActionSheetItem,
-  AddSubjectPayload,
-} from "./personalized-modals";
+export type { ActionSheetItem, AddSubjectPayload } from "./personalized-modals";

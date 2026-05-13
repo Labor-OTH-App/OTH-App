@@ -8,9 +8,8 @@
       "english": "Englisch",
       "german": "Deutsch"
     }
-  }
+  },
 
-  ,
   "tabs": {
     "mensa": "Mensa",
     "webuntis": "WebUntis",
@@ -157,8 +156,7 @@
     "Y": "Studierendenhaus (Y)",
     "BL": "Building Lab (BL)",
     "TB": "TechBase (TB)"
-  }
-  ,
+  },
   "errors": {
     "failed_to_load_courses": "Laden der Kurse fehlgeschlagen",
     "fetch_failed": "Abruf fehlgeschlagen",

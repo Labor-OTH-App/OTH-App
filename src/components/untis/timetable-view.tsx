@@ -110,9 +110,12 @@ export function TimetableView({
   );
   // Wrapper bounds in screen coords, used to translate pageX/Y into a calendar slot.
   const wrapperRef = useRef<View | null>(null);
-  const boundsRef = useRef<{ pageX: number; pageY: number; w: number; h: number } | null>(
-    null,
-  );
+  const boundsRef = useRef<{
+    pageX: number;
+    pageY: number;
+    w: number;
+    h: number;
+  } | null>(null);
   // Monday of the currently visible week (kept in sync with onDateChanged).
   const visibleMondayRef = useRef<Date>(getMonday(pivotDate));
 
@@ -165,7 +168,9 @@ export function TimetableView({
     touchStartRef.current = null;
     if (!start || !onPressEmpty) return;
     const t =
-      e.nativeEvent.changedTouches?.[0] ?? e.nativeEvent.touches?.[0] ?? e.nativeEvent;
+      e.nativeEvent.changedTouches?.[0] ??
+      e.nativeEvent.touches?.[0] ??
+      e.nativeEvent;
     const dx = Math.abs(t.pageX - start.x);
     const dy = Math.abs(t.pageY - start.y);
     if (dx < 10 && dy < 10) {
@@ -221,34 +226,34 @@ export function TimetableView({
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-        <CalendarContainer
-          ref={calendarRef}
-          numberOfDays={7}
-          firstDay={1}
-          scrollByDay={false}
-          initialDate={pivotDate.toISOString().split("T")[0]}
-          start={8 * 60}
-          end={21 * 60}
-          events={events}
-          onDateChanged={handleDateChangedInternal}
-          onPressEvent={handlePressEvent}
-          onPressBackground={handlePressBackground}
-          onLongPressBackground={handlePressBackground}
-          theme={{
-            colors: {
-              primary: colors.primary,
-              onPrimary: "#fff",
-              background: colors.background,
-              onBackground: colors.text,
-              border: colors.border,
-              text: colors.text,
-              surface: colors.surface,
-            },
-          }}
-        >
-          <CalendarHeader />
-          <CalendarBody />
-        </CalendarContainer>
+          <CalendarContainer
+            ref={calendarRef}
+            numberOfDays={7}
+            firstDay={1}
+            scrollByDay={false}
+            initialDate={pivotDate.toISOString().split("T")[0]}
+            start={8 * 60}
+            end={21 * 60}
+            events={events}
+            onDateChanged={handleDateChangedInternal}
+            onPressEvent={handlePressEvent}
+            onPressBackground={handlePressBackground}
+            onLongPressBackground={handlePressBackground}
+            theme={{
+              colors: {
+                primary: colors.primary,
+                onPrimary: "#fff",
+                background: colors.background,
+                onBackground: colors.text,
+                border: colors.border,
+                text: colors.text,
+                surface: colors.surface,
+              },
+            }}
+          >
+            <CalendarHeader />
+            <CalendarBody />
+          </CalendarContainer>
         </View>
       )}
     </>

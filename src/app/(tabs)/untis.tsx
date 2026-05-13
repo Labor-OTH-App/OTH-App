@@ -39,7 +39,13 @@ import {
   savePersonalizedList,
   saveStarredCourses,
 } from "@/utils/untis-storage";
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -89,9 +95,9 @@ export default function UntisScreen() {
   const [activeView, setActiveView] = useState<ActiveView>("stundenplan");
 
   // Personalized calendars — many can coexist; viewingPCId points to the active one.
-  const [personalizedList, setPersonalizedList] = useState<PersonalizedCalendar[]>(
-    [],
-  );
+  const [personalizedList, setPersonalizedList] = useState<
+    PersonalizedCalendar[]
+  >([]);
   const [viewingPCId, setViewingPCId] = useState<string | null>(null);
   // True while the user is in edit mode (hide/rename/add are allowed).
   const [editMode, setEditMode] = useState(false);
@@ -506,7 +512,7 @@ export default function UntisScreen() {
   const personalized = useMemo(
     () =>
       viewingPCId
-        ? personalizedList.find((p) => p.id === viewingPCId) ?? null
+        ? (personalizedList.find((p) => p.id === viewingPCId) ?? null)
         : null,
     [viewingPCId, personalizedList],
   );
@@ -582,7 +588,9 @@ export default function UntisScreen() {
           text: t("untis.personalize.delete"),
           style: "destructive",
           onPress: () => {
-            const list = personalizedList.filter((p) => p.id !== personalized.id);
+            const list = personalizedList.filter(
+              (p) => p.id !== personalized.id,
+            );
             setPersonalizedList(list);
             savePersonalizedList(list);
             setViewingPCId(null);
@@ -679,7 +687,10 @@ export default function UntisScreen() {
       return;
     }
     // Anchor the recurrence to the Monday of the first occurrence's week.
-    const firstOccurrence = mondayPlusDay(addModal.firstMonday, payload.dayOfWeek);
+    const firstOccurrence = mondayPlusDay(
+      addModal.firstMonday,
+      payload.dayOfWeek,
+    );
     const course: CustomCourse = {
       id: `cc-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
       title: payload.title,
@@ -738,8 +749,7 @@ export default function UntisScreen() {
 
     if (subjectId) {
       const abbreviation = (event.rawName as string) || event.title || "";
-      const currentName =
-        personalized?.renames?.[subjectId] ?? abbreviation;
+      const currentName = personalized?.renames?.[subjectId] ?? abbreviation;
       Alert.alert(title, lines.join("\n"), [
         { text: t("untis.personalize.close"), style: "cancel" },
         {
@@ -954,9 +964,7 @@ export default function UntisScreen() {
         initialDay={addModal.day}
         initialStart={addModal.start}
         initialEnd={addModal.end}
-        onCancel={() =>
-          setAddModal({ ...addModal, visible: false })
-        }
+        onCancel={() => setAddModal({ ...addModal, visible: false })}
         onSubmit={handleAddSubmit}
       />
 
@@ -1052,7 +1060,9 @@ function weekMatchesRecurrence(weekMonday: Date, c: CustomCourse): boolean {
   firstMonday.setDate(first.getDate() - dayShift);
   firstMonday.setHours(0, 0, 0, 0);
   const msPerWeek = 7 * 24 * 60 * 60 * 1000;
-  const diffWeeks = Math.round((weekMonday.getTime() - firstMonday.getTime()) / msPerWeek);
+  const diffWeeks = Math.round(
+    (weekMonday.getTime() - firstMonday.getTime()) / msPerWeek,
+  );
   return diffWeeks >= 0 && diffWeeks % interval === 0;
 }
 

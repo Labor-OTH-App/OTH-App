@@ -126,7 +126,9 @@ export function ActionSheetModal({
             {actions.map((a, i) => (
               <Pressable
                 key={`${a.label}-${i}`}
-                style={a.destructive ? styles.dangerButton : styles.primaryButton}
+                style={
+                  a.destructive ? styles.dangerButton : styles.primaryButton
+                }
                 onPress={() => {
                   onCancel();
                   a.onPress();
@@ -213,7 +215,9 @@ export function AddSubjectModal({
     }
     const parsedInterval = parseInt(intervalText, 10);
     const weekInterval =
-      Number.isFinite(parsedInterval) && parsedInterval > 0 ? parsedInterval : 1;
+      Number.isFinite(parsedInterval) && parsedInterval > 0
+        ? parsedInterval
+        : 1;
     onSubmit({
       title: title.trim(),
       location: location.trim() || undefined,
