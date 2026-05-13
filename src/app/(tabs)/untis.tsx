@@ -512,13 +512,8 @@ export default function UntisScreen() {
   // Events passed to the calendar — overrides apply ONLY in the personalized view.
   const visibleEvents = useMemo(() => {
     if (!personalized) return events;
-    return buildPersonalizedEvents(
-      events,
-      personalized,
-      loadedWeeks,
-      colors.primary,
-    );
-  }, [events, personalized, loadedWeeks, colors.primary]);
+    return buildPersonalizedEvents(events, personalized, colors.primary);
+  }, [events, personalized, colors.primary]);
 
   // Header label: PC name when viewing one, otherwise the regular course name.
   const displayName = personalized ? personalized.name : selectedCourseName;
@@ -791,6 +786,20 @@ export default function UntisScreen() {
     });
   };
 
+  // Bundles Reset + Delete behind a single action sheet so the header stays compact.
+  const handleShowMore = () => {
+    if (!personalized) return;
+    Alert.alert(personalized.name, undefined, [
+      { text: t("untis.personalize.cancel"), style: "cancel" },
+      { text: t("untis.personalize.reset"), onPress: handleResetPC },
+      {
+        text: t("untis.personalize.delete"),
+        style: "destructive",
+        onPress: handleDeletePC,
+      },
+    ]);
+  };
+
   // Toggles edit mode; on entering, shows a short explainer so the user knows
   // they can now rename, delete or add subjects.
   const handleToggleEdit = () => {
@@ -909,8 +918,7 @@ export default function UntisScreen() {
           onRefresh={handleRefresh}
           onPressEvent={handlePressEvent}
           onPressEmpty={handlePressEmpty}
-          onResetPC={personalized ? handleResetPC : undefined}
-          onDeletePC={personalized ? handleDeletePC : undefined}
+          onMorePC={personalized ? handleShowMore : undefined}
           onToggleEdit={handleToggleEdit}
           editing={editMode}
         />
@@ -1005,7 +1013,6 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
 function buildPersonalizedEvents(
   rawEvents: any[],
   pc: PersonalizedCalendar,
-  loadedWeeks: Set<string>,
   defaultColor: string,
 ): any[] {
   const hidden = new Set(pc.hiddenSubjectIds);
@@ -1016,7 +1023,7 @@ function buildPersonalizedEvents(
       if (!override) return e;
       return { ...e, title: override, fullTitle: override };
     });
-  const custom = generateCustomEvents(pc.customCourses, loadedWeeks, defaultColor);
+  const custom = generateCustomEvents(pc.customCourses, defaultColor);
   return [...filtered, ...custom];
 }
 
@@ -1044,16 +1051,25 @@ function weekMatchesRecurrence(weekMonday: Date, c: CustomCourse): boolean {
   return diffWeeks >= 0 && diffWeeks % interval === 0;
 }
 
-// Builds recurring calendar events from the PC's custom courses (respects weekInterval).
+// Builds recurring calendar events for a wide window around today (decoupled from
+// WebUntis fetches, so custom subjects appear in every visible week).
 function generateCustomEvents(
   customCourses: CustomCourse[],
-  loadedWeeks: Set<string>,
   defaultColor: string,
 ): any[] {
+  if (customCourses.length === 0) return [];
+  const WEEKS_BACK = 8;
+  const WEEKS_FORWARD = 40;
+  const today = new Date();
+  const centerMonday = new Date(today);
+  centerMonday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  centerMonday.setHours(0, 0, 0, 0);
+
   const out: any[] = [];
-  for (const weekKey of loadedWeeks) {
-    const monday = new Date(weekKey);
-    if (isNaN(monday.getTime())) continue;
+  for (let w = -WEEKS_BACK; w <= WEEKS_FORWARD; w++) {
+    const monday = new Date(centerMonday);
+    monday.setDate(centerMonday.getDate() + w * 7);
+    const weekKey = monday.toISOString().split("T")[0];
     for (const c of customCourses) {
       if (!weekMatchesRecurrence(monday, c)) continue;
       const date = new Date(monday);

@@ -1,5 +1,4 @@
 import { useAppTheme } from "@/contexts/theme-context";
-import { FontAwesome6 } from "@expo/vector-icons";
 import { getMonday } from "@/utils/untis-helpers";
 import {
   CalendarBody,
@@ -40,8 +39,7 @@ interface TimetableViewProps {
   onRefresh: () => void;
   onPressEvent?: (event: any) => void;
   onPressEmpty?: (date: Date) => void;
-  onResetPC?: () => void;
-  onDeletePC?: () => void;
+  onMorePC?: () => void;
   onToggleEdit?: () => void;
   editing?: boolean;
 }
@@ -57,8 +55,7 @@ export function TimetableView({
   onRefresh,
   onPressEvent,
   onPressEmpty,
-  onResetPC,
-  onDeletePC,
+  onMorePC,
   onToggleEdit,
   editing,
 }: TimetableViewProps) {
@@ -192,22 +189,17 @@ export function TimetableView({
             {courseName || t("untis.courseSelection.select_course")}
           </Text>
         </Pressable>
-        {onDeletePC && (
-          <Pressable style={styles.navDangerButton} onPress={onDeletePC}>
-            <Text style={styles.navButtonText}>✕</Text>
-          </Pressable>
-        )}
-        {onResetPC && (
-          <Pressable style={styles.navResetButton} onPress={onResetPC}>
-            <FontAwesome6 name="repeat" size={18} color="#fff" />
-          </Pressable>
-        )}
         {onToggleEdit && (
           <Pressable
             style={editing ? styles.navEditActiveButton : styles.navButton}
             onPress={onToggleEdit}
           >
             <Text style={styles.navButtonText}>{editing ? "✓" : "✎"}</Text>
+          </Pressable>
+        )}
+        {onMorePC && (
+          <Pressable style={styles.navButton} onPress={onMorePC}>
+            <Text style={styles.navButtonText}>⋯</Text>
           </Pressable>
         )}
         <Pressable style={styles.navButton} onPress={onRefresh}>
@@ -291,22 +283,6 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       height: 36,
       borderRadius: 8,
       backgroundColor: colors.primary,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    navDangerButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 8,
-      backgroundColor: "#E57373",
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    navResetButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 8,
-      backgroundColor: "#F0A030",
       alignItems: "center",
       justifyContent: "center",
     },

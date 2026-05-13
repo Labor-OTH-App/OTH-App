@@ -123,7 +123,7 @@ export function AddSubjectModal({
   const [day, setDay] = useState(initialDay);
   const [start, setStart] = useState(initialStart);
   const [end, setEnd] = useState(initialEnd);
-  const [weekInterval, setWeekInterval] = useState<number>(1);
+  const [intervalText, setIntervalText] = useState("1");
   const [error, setError] = useState<string | null>(null);
 
   // Pre-fill the form fresh every time the modal opens.
@@ -134,7 +134,7 @@ export function AddSubjectModal({
       setDay(initialDay);
       setStart(initialStart);
       setEnd(initialEnd);
-      setWeekInterval(1);
+      setIntervalText("1");
       setError(null);
     }
   }, [visible, initialDay, initialStart, initialEnd]);
@@ -152,6 +152,9 @@ export function AddSubjectModal({
       setError(t("untis.personalize.error_time_format"));
       return;
     }
+    const parsedInterval = parseInt(intervalText, 10);
+    const weekInterval =
+      Number.isFinite(parsedInterval) && parsedInterval > 0 ? parsedInterval : 1;
     onSubmit({
       title: title.trim(),
       location: location.trim() || undefined,
@@ -231,33 +234,21 @@ export function AddSubjectModal({
               placeholderTextColor={colors.textSecondary}
             />
           </View>
-          <Text style={styles.recurrenceLabel}>
-            {t("untis.personalize.recurrence_label")}
-          </Text>
-          <View style={styles.dayRow}>
-            {[
-              { value: 1, key: "recurrence_weekly" },
-              { value: 2, key: "recurrence_biweekly" },
-              { value: 3, key: "recurrence_triweekly" },
-            ].map((opt) => {
-              const active = weekInterval === opt.value;
-              return (
-                <Pressable
-                  key={opt.value}
-                  style={[styles.dayButton, active && styles.dayButtonActive]}
-                  onPress={() => setWeekInterval(opt.value)}
-                >
-                  <Text
-                    style={[
-                      styles.dayButtonText,
-                      active && styles.dayButtonTextActive,
-                    ]}
-                  >
-                    {t(`untis.personalize.${opt.key}`)}
-                  </Text>
-                </Pressable>
-              );
-            })}
+          <View style={styles.recurrenceInlineRow}>
+            <Text style={styles.recurrenceText}>
+              {t("untis.personalize.repeat_every")}
+            </Text>
+            <TextInput
+              style={styles.recurrenceInput}
+              keyboardType="number-pad"
+              value={intervalText}
+              onChangeText={setIntervalText}
+              placeholder="1"
+              placeholderTextColor={colors.textSecondary}
+            />
+            <Text style={styles.recurrenceText}>
+              {t("untis.personalize.weeks_suffix")}
+            </Text>
           </View>
           {!!error && <Text style={styles.error}>{error}</Text>}
           <View style={styles.row}>
@@ -387,11 +378,27 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       fontSize: 13,
       marginBottom: 6,
     },
-    recurrenceLabel: {
-      color: colors.textSecondary,
-      fontSize: 13,
-      fontWeight: "600",
-      marginTop: 4,
-      marginBottom: 6,
+    recurrenceInlineRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      marginTop: 2,
+      marginBottom: 8,
+    },
+    recurrenceText: {
+      color: colors.text,
+      fontSize: 15,
+    },
+    recurrenceInput: {
+      minWidth: 56,
+      height: 40,
+      borderColor: colors.border,
+      borderWidth: 1,
+      borderRadius: 8,
+      paddingHorizontal: 10,
+      color: colors.text,
+      backgroundColor: colors.background,
+      fontSize: 15,
+      textAlign: "center",
     },
   });
