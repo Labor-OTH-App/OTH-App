@@ -189,17 +189,17 @@ export function TimetableView({
             {courseName || t("untis.courseSelection.select_course")}
           </Text>
         </Pressable>
+        {onMorePC && (
+          <Pressable style={styles.navButton} onPress={onMorePC}>
+            <Text style={styles.navButtonText}>⋯</Text>
+          </Pressable>
+        )}
         {onToggleEdit && (
           <Pressable
             style={editing ? styles.navEditActiveButton : styles.navButton}
             onPress={onToggleEdit}
           >
             <Text style={styles.navButtonText}>{editing ? "✓" : "✎"}</Text>
-          </Pressable>
-        )}
-        {onMorePC && (
-          <Pressable style={styles.navButton} onPress={onMorePC}>
-            <Text style={styles.navButtonText}>⋯</Text>
           </Pressable>
         )}
         <Pressable style={styles.navButton} onPress={onRefresh}>

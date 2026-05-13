@@ -101,7 +101,8 @@ interface ActionSheetModalProps {
   onCancel: () => void;
 }
 
-// Custom action-sheet modal — replaces Alert.alert when we need >3 buttons on Android.
+// Custom action-sheet modal — styled like the other prompt modals (centered
+// card with rounded pill buttons), avoids Android's 3-button Alert.alert limit.
 export function ActionSheetModal({
   visible,
   title,
@@ -121,33 +122,23 @@ export function ActionSheetModal({
       <View style={styles.backdrop}>
         <View style={styles.card}>
           {!!title && <Text style={styles.title}>{title}</Text>}
-          {actions.map((a, i) => (
-            <Pressable
-              key={`${a.label}-${i}`}
-              style={styles.sheetButton}
-              onPress={() => {
-                onCancel();
-                a.onPress();
-              }}
-            >
-              <Text
-                style={[
-                  styles.sheetButtonText,
-                  a.destructive && styles.sheetButtonTextDestructive,
-                ]}
+          <View style={styles.actionStack}>
+            {actions.map((a, i) => (
+              <Pressable
+                key={`${a.label}-${i}`}
+                style={a.destructive ? styles.dangerButton : styles.primaryButton}
+                onPress={() => {
+                  onCancel();
+                  a.onPress();
+                }}
               >
-                {a.label}
-              </Text>
+                <Text style={styles.primaryButtonText}>{a.label}</Text>
+              </Pressable>
+            ))}
+            <Pressable style={styles.secondaryButton} onPress={onCancel}>
+              <Text style={styles.secondaryButtonText}>{cancelLabel}</Text>
             </Pressable>
-          ))}
-          <Pressable
-            style={[styles.sheetButton, styles.sheetCancelButton]}
-            onPress={onCancel}
-          >
-            <Text style={[styles.sheetButtonText, styles.sheetCancelText]}>
-              {cancelLabel}
-            </Text>
-          </Pressable>
+          </View>
         </View>
       </View>
     </Modal>
@@ -383,6 +374,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       paddingHorizontal: 16,
       paddingVertical: 10,
       borderRadius: 8,
+      alignItems: "center",
     },
     primaryButtonText: {
       color: "#fff",
@@ -396,6 +388,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       borderWidth: 1,
       borderColor: colors.border,
       backgroundColor: colors.background,
+      alignItems: "center",
     },
     secondaryButtonText: {
       color: colors.text,
@@ -469,25 +462,15 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       fontSize: 15,
       textAlign: "center",
     },
-    sheetButton: {
-      paddingVertical: 14,
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: colors.border,
-      alignItems: "center",
-    },
-    sheetButtonText: {
-      fontSize: 16,
-      fontWeight: "600",
-      color: colors.primary,
-    },
-    sheetButtonTextDestructive: {
-      color: "#E57373",
-    },
-    sheetCancelButton: {
+    actionStack: {
+      gap: 10,
       marginTop: 4,
     },
-    sheetCancelText: {
-      color: colors.textSecondary,
-      fontWeight: "500",
+    dangerButton: {
+      backgroundColor: "#E57373",
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      borderRadius: 8,
+      alignItems: "center",
     },
   });
