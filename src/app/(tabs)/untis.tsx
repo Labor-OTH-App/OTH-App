@@ -92,6 +92,8 @@ export default function UntisScreen() {
     [],
   );
   const [viewingPCId, setViewingPCId] = useState<string | null>(null);
+  // True while the user is in edit mode (hide/rename/add are allowed).
+  const [editMode, setEditMode] = useState(false);
 
   // Modal state for the personalized prompts (name, rename, add).
   const [pcNameModal, setPcNameModal] = useState(false);
@@ -105,7 +107,14 @@ export default function UntisScreen() {
     day: number;
     start: string;
     end: string;
-  }>({ visible: false, day: 1, start: "08:00", end: "09:30" });
+    firstMonday: Date; // Monday of the visible week when the modal opened
+  }>({
+    visible: false,
+    day: 1,
+    start: "08:00",
+    end: "09:30",
+    firstMonday: getMonday(new Date()),
+  });
   const [renamePcModal, setRenamePcModal] = useState<{
     visible: boolean;
     pcId: string;
@@ -120,7 +129,13 @@ export default function UntisScreen() {
   type PendingAction =
     | { type: "hide"; subjectId: number }
     | { type: "rename"; subjectId: number; currentName: string }
-    | { type: "add"; day: number; start: string; end: string };
+    | {
+        type: "add";
+        day: number;
+        start: string;
+        end: string;
+        firstMonday: Date;
+      };
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(
     null,
   );
@@ -380,6 +395,7 @@ export default function UntisScreen() {
     setSelectedCourseName(course.name);
     setShowCourseSelection(false);
     setViewingPCId(null);
+    setEditMode(false);
     setEvents([]);
     setLoadedWeeks(new Set());
     resetSubjectColors();
@@ -520,6 +536,7 @@ export default function UntisScreen() {
       fetchTimetableForClass(target.baseClassId);
     }
     setViewingPCId(target.id);
+    setEditMode(false);
   };
 
   // Replaces a PC in the list (in-memory) and persists the whole list.
@@ -611,6 +628,7 @@ export default function UntisScreen() {
         day: action.day,
         start: action.start,
         end: action.end,
+        firstMonday: action.firstMonday,
       });
     }
   };
@@ -663,6 +681,8 @@ export default function UntisScreen() {
       setAddModal({ ...addModal, visible: false });
       return;
     }
+    // Anchor the recurrence to the Monday of the first occurrence's week.
+    const firstOccurrence = mondayPlusDay(addModal.firstMonday, payload.dayOfWeek);
     const course: CustomCourse = {
       id: `cc-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
       title: payload.title,
@@ -670,6 +690,8 @@ export default function UntisScreen() {
       dayOfWeek: payload.dayOfWeek,
       startTime: payload.startTime,
       endTime: payload.endTime,
+      weekInterval: payload.weekInterval,
+      firstDate: firstOccurrence.toISOString(),
     };
     upsertPc({
       ...personalized,
@@ -678,7 +700,8 @@ export default function UntisScreen() {
     setAddModal({ ...addModal, visible: false });
   };
 
-  // Shows the subject popup with Hide / Rename actions (or Remove for a custom subject).
+  // Shows the subject popup. In edit mode it offers Delete/Rename (or Remove
+  // for a custom subject); otherwise it's a read-only details view.
   const handlePressEvent = (event: any) => {
     lastEventPressRef.current = Date.now();
     const startDate = new Date(event.start.dateTime);
@@ -697,6 +720,12 @@ export default function UntisScreen() {
 
     const isCustom = event.activityType === "custom";
     const subjectId = event.subjectId as number | undefined;
+
+    // Read-only view when not in edit mode — just info + close.
+    if (!editMode) {
+      Alert.alert(title, lines.join("\n"));
+      return;
+    }
 
     if (isCustom && personalized) {
       Alert.alert(title, lines.join("\n"), [
@@ -718,6 +747,7 @@ export default function UntisScreen() {
         { text: t("untis.personalize.close"), style: "cancel" },
         {
           text: t("untis.personalize.hide"),
+          style: "destructive",
           onPress: () => dispatchAction({ type: "hide", subjectId }),
         },
         {
@@ -749,17 +779,29 @@ export default function UntisScreen() {
   };
 
   // Opens the Add modal pre-filled from the empty slot the user tapped (1.5h default).
-  // Suppressed for ~250ms after a subject tap so the Hide/Rename popup isn't doubled.
+  // Only fires in edit mode; suppressed for ~250ms after a subject tap.
   const handlePressEmpty = (date: Date) => {
+    if (!editMode) return;
     if (Date.now() - lastEventPressRef.current < 250) return;
-    dispatchAction({ type: "add", ...slotFromDate(date) });
+    const slot = slotFromDate(date);
+    dispatchAction({
+      type: "add",
+      ...slot,
+      firstMonday: getMonday(date),
+    });
   };
 
-  // Shows a short explainer alert from the info button (regular course view only).
-  const handleShowInfo = () => {
+  // Toggles edit mode; on entering, shows a short explainer so the user knows
+  // they can now rename, delete or add subjects.
+  const handleToggleEdit = () => {
+    if (editMode) {
+      setEditMode(false);
+      return;
+    }
     Alert.alert(
-      t("untis.personalize.info_title"),
-      t("untis.personalize.info_message"),
+      t("untis.personalize.edit_alert_title"),
+      t("untis.personalize.edit_alert_message"),
+      [{ text: "OK", onPress: () => setEditMode(true) }],
     );
   };
 
@@ -869,7 +911,8 @@ export default function UntisScreen() {
           onPressEmpty={handlePressEmpty}
           onResetPC={personalized ? handleResetPC : undefined}
           onDeletePC={personalized ? handleDeletePC : undefined}
-          onInfo={!personalized ? handleShowInfo : undefined}
+          onToggleEdit={handleToggleEdit}
+          editing={editMode}
         />
       )}
 
@@ -977,7 +1020,31 @@ function buildPersonalizedEvents(
   return [...filtered, ...custom];
 }
 
-// Builds weekly-recurring calendar events from the PC's custom courses.
+// Returns a date at the given day-of-week (1..7) within the given Monday's week.
+function mondayPlusDay(monday: Date, dayOfWeek: number): Date {
+  const d = new Date(monday);
+  d.setDate(monday.getDate() + (dayOfWeek - 1));
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+// True when the given week's Monday is on the recurrence cycle of the course.
+function weekMatchesRecurrence(weekMonday: Date, c: CustomCourse): boolean {
+  const interval = c.weekInterval && c.weekInterval > 0 ? c.weekInterval : 1;
+  if (interval === 1) return true;
+  if (!c.firstDate) return true;
+  const first = new Date(c.firstDate);
+  if (isNaN(first.getTime())) return true;
+  const firstMonday = new Date(first);
+  const dayShift = (first.getDay() + 6) % 7; // 0 = Monday
+  firstMonday.setDate(first.getDate() - dayShift);
+  firstMonday.setHours(0, 0, 0, 0);
+  const msPerWeek = 7 * 24 * 60 * 60 * 1000;
+  const diffWeeks = Math.round((weekMonday.getTime() - firstMonday.getTime()) / msPerWeek);
+  return diffWeeks >= 0 && diffWeeks % interval === 0;
+}
+
+// Builds recurring calendar events from the PC's custom courses (respects weekInterval).
 function generateCustomEvents(
   customCourses: CustomCourse[],
   loadedWeeks: Set<string>,
@@ -988,6 +1055,7 @@ function generateCustomEvents(
     const monday = new Date(weekKey);
     if (isNaN(monday.getTime())) continue;
     for (const c of customCourses) {
+      if (!weekMatchesRecurrence(monday, c)) continue;
       const date = new Date(monday);
       date.setDate(monday.getDate() + (c.dayOfWeek - 1));
       const [sh, sm] = c.startTime.split(":").map((n) => parseInt(n, 10));

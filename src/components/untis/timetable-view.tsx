@@ -42,7 +42,8 @@ interface TimetableViewProps {
   onPressEmpty?: (date: Date) => void;
   onResetPC?: () => void;
   onDeletePC?: () => void;
-  onInfo?: () => void;
+  onToggleEdit?: () => void;
+  editing?: boolean;
 }
 
 export function TimetableView({
@@ -58,7 +59,8 @@ export function TimetableView({
   onPressEmpty,
   onResetPC,
   onDeletePC,
-  onInfo,
+  onToggleEdit,
+  editing,
 }: TimetableViewProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
@@ -200,9 +202,12 @@ export function TimetableView({
             <FontAwesome6 name="repeat" size={18} color="#fff" />
           </Pressable>
         )}
-        {onInfo && (
-          <Pressable style={styles.navButton} onPress={onInfo}>
-            <Text style={styles.navButtonText}>ⓘ</Text>
+        {onToggleEdit && (
+          <Pressable
+            style={editing ? styles.navEditActiveButton : styles.navButton}
+            onPress={onToggleEdit}
+          >
+            <Text style={styles.navButtonText}>{editing ? "✓" : "✎"}</Text>
           </Pressable>
         )}
         <Pressable style={styles.navButton} onPress={onRefresh}>
@@ -302,6 +307,14 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       height: 36,
       borderRadius: 8,
       backgroundColor: "#F0A030",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    navEditActiveButton: {
+      width: 36,
+      height: 36,
+      borderRadius: 8,
+      backgroundColor: "#3FAE6A",
       alignItems: "center",
       justifyContent: "center",
     },

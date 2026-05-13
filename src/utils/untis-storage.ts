@@ -86,15 +86,17 @@ export async function saveStarredCourses(starredIds: Set<number>): Promise<void>
 const PERSONALIZED_LIST_KEY = 'webuntis_personalized_calendars';
 const LEGACY_PERSONALIZED_KEY = 'webuntis_personalized_calendar';
 
-// One custom subject the user typed in (recurs weekly inside its parent PC only).
+// One custom subject the user typed in (recurs inside its parent PC only).
 export interface CustomCourse {
     id: string;
     title: string;
     location?: string;
-    dayOfWeek: number; // 1 = Monday ... 7 = Sunday
-    startTime: string; // "HH:MM"
-    endTime: string;   // "HH:MM"
+    dayOfWeek: number;   // 1 = Monday ... 7 = Sunday
+    startTime: string;   // "HH:MM"
+    endTime: string;     // "HH:MM"
     color?: string;
+    weekInterval?: number; // 1 = weekly, 2 = biweekly, 3 = every 3 weeks
+    firstDate?: string;    // ISO date of the first occurrence (used to phase the recurrence)
 }
 
 // One personalized calendar — many can coexist; each is a separate entry.

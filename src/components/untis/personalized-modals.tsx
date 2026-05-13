@@ -93,6 +93,7 @@ export interface AddSubjectPayload {
   dayOfWeek: number;
   startTime: string;
   endTime: string;
+  weekInterval: number; // 1 = weekly, 2 = biweekly, 3 = every 3 weeks
 }
 
 interface AddSubjectProps {
@@ -122,6 +123,7 @@ export function AddSubjectModal({
   const [day, setDay] = useState(initialDay);
   const [start, setStart] = useState(initialStart);
   const [end, setEnd] = useState(initialEnd);
+  const [weekInterval, setWeekInterval] = useState<number>(1);
   const [error, setError] = useState<string | null>(null);
 
   // Pre-fill the form fresh every time the modal opens.
@@ -132,6 +134,7 @@ export function AddSubjectModal({
       setDay(initialDay);
       setStart(initialStart);
       setEnd(initialEnd);
+      setWeekInterval(1);
       setError(null);
     }
   }, [visible, initialDay, initialStart, initialEnd]);
@@ -155,6 +158,7 @@ export function AddSubjectModal({
       dayOfWeek: day,
       startTime: start.trim(),
       endTime: end.trim(),
+      weekInterval,
     });
   };
 
@@ -226,6 +230,34 @@ export function AddSubjectModal({
               placeholder="09:30"
               placeholderTextColor={colors.textSecondary}
             />
+          </View>
+          <Text style={styles.recurrenceLabel}>
+            {t("untis.personalize.recurrence_label")}
+          </Text>
+          <View style={styles.dayRow}>
+            {[
+              { value: 1, key: "recurrence_weekly" },
+              { value: 2, key: "recurrence_biweekly" },
+              { value: 3, key: "recurrence_triweekly" },
+            ].map((opt) => {
+              const active = weekInterval === opt.value;
+              return (
+                <Pressable
+                  key={opt.value}
+                  style={[styles.dayButton, active && styles.dayButtonActive]}
+                  onPress={() => setWeekInterval(opt.value)}
+                >
+                  <Text
+                    style={[
+                      styles.dayButtonText,
+                      active && styles.dayButtonTextActive,
+                    ]}
+                  >
+                    {t(`untis.personalize.${opt.key}`)}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </View>
           {!!error && <Text style={styles.error}>{error}</Text>}
           <View style={styles.row}>
@@ -353,6 +385,13 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     error: {
       color: "#E57373",
       fontSize: 13,
+      marginBottom: 6,
+    },
+    recurrenceLabel: {
+      color: colors.textSecondary,
+      fontSize: 13,
+      fontWeight: "600",
+      marginTop: 4,
       marginBottom: 6,
     },
   });
