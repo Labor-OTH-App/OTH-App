@@ -9,3 +9,7 @@
 # generated native folders
 /src/android/
 /src/ios/
+
+# editor / tooling
+/.claude
+/.github
