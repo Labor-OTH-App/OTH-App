@@ -33,7 +33,10 @@ type CourseSelectionProps = {
   onSelectCourse: (course: CourseInfo) => void;
   onToggleStar: (courseId: number) => void;
 } & (
-  | { personalizedList: PersonalizedListEntry[]; onSelectPersonalized: (id: string) => void }
+  | {
+      personalizedList: PersonalizedListEntry[];
+      onSelectPersonalized: (id: string) => void;
+    }
   | { personalizedList?: never; onSelectPersonalized?: never }
 );
 
@@ -107,29 +110,33 @@ export function CourseSelection({
           />
         ) : (
           <ScrollView>
-            {personalizedList != undefined && personalizedList.length > 0 && onSelectPersonalized != undefined && (
-              <>
-                <Text style={styles.sectionHeader}>
-                  {t("untis.courseSelection.personalized")}
-                </Text>
-                {personalizedList.map((pc) => (
-                  <View key={pc.id}>
-                    <View style={styles.courseItemRow}>
-                      <Pressable
-                        style={styles.courseItem}
-                        onPress={() => onSelectPersonalized(pc.id)}
-                      >
-                        <Text style={styles.courseName}>{`★ ${pc.name}`}</Text>
-                        <Text style={styles.courseLongName}>
-                          {pc.baseClassName}
-                        </Text>
-                      </Pressable>
+            {personalizedList &&
+              personalizedList.length > 0 &&
+              onSelectPersonalized && (
+                <>
+                  <Text style={styles.sectionHeader}>
+                    {t("untis.courseSelection.personalized")}
+                  </Text>
+                  {personalizedList.map((pc) => (
+                    <View key={pc.id}>
+                      <View style={styles.courseItemRow}>
+                        <Pressable
+                          style={styles.courseItem}
+                          onPress={() => onSelectPersonalized(pc.id)}
+                        >
+                          <Text
+                            style={styles.courseName}
+                          >{`★ ${pc.name}`}</Text>
+                          <Text style={styles.courseLongName}>
+                            {pc.baseClassName}
+                          </Text>
+                        </Pressable>
+                      </View>
+                      <View style={styles.separator} />
                     </View>
-                    <View style={styles.separator} />
-                  </View>
-                ))}
-              </>
-            )}
+                  ))}
+                </>
+              )}
 
             {starredCourses.length > 0 && (
               <>

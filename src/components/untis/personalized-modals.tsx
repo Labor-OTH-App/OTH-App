@@ -189,7 +189,9 @@ export function AddSubjectModal({
   const [end, setEnd] = useState(initialEnd);
   const [intervalText, setIntervalText] = useState("1");
   const [error, setError] = useState<string | null>(null);
-  const [pickerTarget, setPickerTarget] = useState<"start" | "end" | null>(null);
+  const [pickerTarget, setPickerTarget] = useState<"start" | "end" | null>(
+    null,
+  );
 
   // Pre-fill the form fresh every time the modal opens.
   useEffect(() => {
@@ -207,7 +209,11 @@ export function AddSubjectModal({
 
   // Formats a Date to "HH:MM" for display and storage.
   const toTimeString = (date: Date): string =>
-    date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+    date.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
 
   // Parses a "HH:MM" string into a Date (today's date, time set accordingly).
   const parseTimeString = (s: string): Date => {

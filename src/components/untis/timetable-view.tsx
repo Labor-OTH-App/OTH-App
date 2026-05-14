@@ -14,7 +14,7 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  View
+  View,
 } from "react-native";
 
 interface CalendarEvent {
@@ -176,11 +176,11 @@ export function TimetableView({
           </Pressable>
         )}
         <Pressable
-            style={editing ? styles.navEditActiveButton : styles.navButton}
-            onPress={onToggleEdit}
-          >
-            <Text style={styles.navButtonText}>{editing ? "✓" : "✎"}</Text>
-          </Pressable>
+          style={editing ? styles.navEditActiveButton : styles.navButton}
+          onPress={onToggleEdit}
+        >
+          <Text style={styles.navButtonText}>{editing ? "✓" : "✎"}</Text>
+        </Pressable>
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>
         </Pressable>
