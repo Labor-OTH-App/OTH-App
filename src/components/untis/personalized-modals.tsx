@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/contexts/theme-context";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   KeyboardAvoidingView,
@@ -11,6 +11,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import DateTimePickerModal from "react-native-modal-datetime-picker";
 
 // Props shared by the simple text-prompt modals (name PC, rename subject).
 interface TextPromptProps {
@@ -157,6 +158,8 @@ export interface AddSubjectPayload {
   weekInterval: number; // 1 = weekly, 2 = biweekly, 3 = every 3 weeks
 }
 
+const DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
+
 interface AddSubjectProps {
   visible: boolean;
   initialDay: number;
@@ -186,6 +189,7 @@ export function AddSubjectModal({
   const [end, setEnd] = useState(initialEnd);
   const [intervalText, setIntervalText] = useState("1");
   const [error, setError] = useState<string | null>(null);
+  const [pickerTarget, setPickerTarget] = useState<"start" | "end" | null>(null);
 
   // Pre-fill the form fresh every time the modal opens.
   useEffect(() => {
@@ -197,20 +201,26 @@ export function AddSubjectModal({
       setEnd(initialEnd);
       setIntervalText("1");
       setError(null);
+      setPickerTarget(null);
     }
   }, [visible, initialDay, initialStart, initialEnd]);
 
-  // Quick HH:MM regex used to reject clearly invalid time strings.
-  const isValidTime = (s: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(s.trim());
+  // Formats a Date to "HH:MM" for display and storage.
+  const toTimeString = (date: Date): string =>
+    date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+
+  // Parses a "HH:MM" string into a Date (today's date, time set accordingly).
+  const parseTimeString = (s: string): Date => {
+    const [h, m] = s.split(":").map(Number);
+    const d = new Date();
+    d.setHours(h, m, 0, 0);
+    return d;
+  };
 
   // Validates the form, then forwards a clean payload to the parent.
   const submit = () => {
     if (!title.trim()) {
       setError(t("untis.personalize.error_title_required"));
-      return;
-    }
-    if (!isValidTime(start) || !isValidTime(end)) {
-      setError(t("untis.personalize.error_time_format"));
       return;
     }
     const parsedInterval = parseInt(intervalText, 10);
@@ -227,8 +237,6 @@ export function AddSubjectModal({
       weekInterval,
     });
   };
-
-  const dayKeys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
   return (
     <Modal
@@ -259,7 +267,7 @@ export function AddSubjectModal({
             placeholderTextColor={colors.textSecondary}
           />
           <View style={styles.dayRow}>
-            {dayKeys.map((key, i) => {
+            {DAY_KEYS.map((key, i) => {
               const idx = i + 1;
               const active = day === idx;
               return (
@@ -281,22 +289,33 @@ export function AddSubjectModal({
             })}
           </View>
           <View style={styles.timeRow}>
-            <TextInput
-              style={[styles.input, styles.timeInput]}
-              value={start}
-              onChangeText={setStart}
-              placeholder="08:00"
-              placeholderTextColor={colors.textSecondary}
-            />
+            <Pressable
+              style={[styles.input, styles.timeInput, styles.timeButton]}
+              onPress={() => setPickerTarget("start")}
+            >
+              <Text style={styles.timeButtonText}>{start}</Text>
+            </Pressable>
             <Text style={styles.timeSeparator}>–</Text>
-            <TextInput
-              style={[styles.input, styles.timeInput]}
-              value={end}
-              onChangeText={setEnd}
-              placeholder="09:30"
-              placeholderTextColor={colors.textSecondary}
-            />
+            <Pressable
+              style={[styles.input, styles.timeInput, styles.timeButton]}
+              onPress={() => setPickerTarget("end")}
+            >
+              <Text style={styles.timeButtonText}>{end}</Text>
+            </Pressable>
           </View>
+          <DateTimePickerModal
+            isVisible={pickerTarget !== null}
+            mode="time"
+            date={parseTimeString(pickerTarget === "end" ? end : start)}
+            is24Hour
+            onConfirm={(date) => {
+              const value = toTimeString(date);
+              if (pickerTarget === "start") setStart(value);
+              else setEnd(value);
+              setPickerTarget(null);
+            }}
+            onCancel={() => setPickerTarget(null)}
+          />
           <View style={styles.recurrenceInlineRow}>
             <Text style={styles.recurrenceText}>
               {t("untis.personalize.repeat_every")}
@@ -306,7 +325,7 @@ export function AddSubjectModal({
               keyboardType="number-pad"
               value={intervalText}
               onChangeText={setIntervalText}
-              placeholder="1"
+              placeholder={t("untis.personalize.add_interval_placeholder")}
               placeholderTextColor={colors.textSecondary}
             />
             <Text style={styles.recurrenceText}>
@@ -432,6 +451,14 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     },
     timeInput: {
       flex: 1,
+    },
+    timeButton: {
+      justifyContent: "center",
+      marginBottom: 10,
+    },
+    timeButtonText: {
+      color: colors.text,
+      fontSize: 15,
     },
     timeSeparator: {
       color: colors.text,

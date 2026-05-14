@@ -24,7 +24,7 @@ interface PersonalizedListEntry {
   baseClassName: string;
 }
 
-interface CourseSelectionProps {
+type CourseSelectionProps = {
   courses: CourseInfo[];
   starredIds: Set<number>;
   searchQuery: string;
@@ -32,9 +32,10 @@ interface CourseSelectionProps {
   onSearchChange: (query: string) => void;
   onSelectCourse: (course: CourseInfo) => void;
   onToggleStar: (courseId: number) => void;
-  personalizedList?: PersonalizedListEntry[];
-  onSelectPersonalized?: (id: string) => void;
-}
+} & (
+  | { personalizedList: PersonalizedListEntry[]; onSelectPersonalized: (id: string) => void }
+  | { personalizedList?: never; onSelectPersonalized?: never }
+);
 
 export function CourseSelection({
   courses,
@@ -106,7 +107,7 @@ export function CourseSelection({
           />
         ) : (
           <ScrollView>
-            {!!personalizedList?.length && !!onSelectPersonalized && (
+            {personalizedList != undefined && personalizedList.length > 0 && onSelectPersonalized != undefined && (
               <>
                 <Text style={styles.sectionHeader}>
                   {t("untis.courseSelection.personalized")}

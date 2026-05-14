@@ -101,18 +101,22 @@ export async function saveStarredCourses(
 // --- Personalized calendars (multiple, each tied to a base class) ---
 
 const PERSONALIZED_LIST_KEY = "webuntis_personalized_calendars";
-const LEGACY_PERSONALIZED_KEY = "webuntis_personalized_calendar";
+
+type Digit = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+type HH = `${0 | 1}${Digit}` | `2${0 | 1 | 2 | 3}`;
+type MM = `${0 | 1 | 2 | 3 | 4 | 5}${Digit}`;
+type TimeString = `${HH}:${MM}`;
 
 // One custom subject the user typed in (recurs inside its parent PC only).
 export interface CustomCourse {
   id: string;
   title: string;
   location?: string;
-  dayOfWeek: number; // 1 = Monday ... 7 = Sunday
-  startTime: string; // "HH:MM"
-  endTime: string; // "HH:MM"
+  dayOfWeek: 1 | 2 | 3 | 4 | 5 | 6 | 7; // 1 = Monday ... 7 = Sunday
+  startTime: TimeString; // "HH:MM"
+  endTime: TimeString; // "HH:MM"
   color?: string;
-  weekInterval?: number; // 1 = weekly, 2 = biweekly, 3 = every 3 weeks
+  weekInterval?: number; // every N weeks, must be >= 1 (default 1 = every week)
   firstDate?: string; // ISO date of the first occurrence (used to phase the recurrence)
 }
 

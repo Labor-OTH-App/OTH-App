@@ -10,11 +10,11 @@ import React, { useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
-  Alert,
+  GestureResponderEvent,
   Pressable,
   StyleSheet,
   Text,
-  View,
+  View
 } from "react-native";
 
 interface CalendarEvent {
@@ -37,11 +37,11 @@ interface TimetableViewProps {
   onDateChanged: (date: string) => void;
   onChangeCourse: () => void;
   onRefresh: () => void;
-  onPressEvent?: (event: any) => void;
-  onPressEmpty?: (date: Date) => void;
+  onPressEvent: (event: OnEventResponse) => void;
+  onPressEmpty: (date: Date) => void;
   onMorePC?: () => void;
-  onToggleEdit?: () => void;
-  editing?: boolean;
+  onToggleEdit: () => void;
+  editing: boolean;
 }
 
 export function TimetableView({
@@ -63,38 +63,14 @@ export function TimetableView({
   const styles = createStyles(colors);
   const { t } = useTranslation();
 
-  // Default popup when the parent doesn't override it: just shows time and location.
+  // Forwards the event press to the parent.
   const handlePressEvent = (event: OnEventResponse) => {
-    if (onPressEvent) {
-      onPressEvent(event);
-      return;
-    }
-    const calEvent = event as unknown as CalendarEvent;
-    const startDate = new Date(calEvent.start.dateTime);
-    const endDate = new Date(calEvent.end.dateTime);
-    const start = startDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const end = endDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-
-    const parts: string[] = [];
-    parts.push(`🕐 ${start} - ${end}`);
-
-    if (calEvent.location) {
-      parts.push(`📍 ${calEvent.location}`);
-    }
-
-    Alert.alert(calEvent.fullTitle || calEvent.title, parts.join("\n"));
+    onPressEvent(event);
   };
 
   // Forwards a tap on an empty calendar slot to the parent (used to add a subject).
   // calendar-kit v2 passes { date: string } here; some versions pass the string itself.
   const handlePressBackground = (arg: any) => {
-    if (!onPressEmpty) return;
     const raw =
       arg && typeof arg === "object" && "date" in arg ? arg.date : arg;
     const parsed = raw instanceof Date ? raw : new Date(raw);
@@ -132,7 +108,7 @@ export function TimetableView({
   }, []);
 
   // Records where a touch begins so we can tell taps apart from scrolls.
-  const handleTouchStart = (e: any) => {
+  const handleTouchStart = (e: GestureResponderEvent) => {
     const t = e.nativeEvent.touches?.[0] ?? e.nativeEvent;
     touchStartRef.current = {
       x: t.pageX,
@@ -163,10 +139,10 @@ export function TimetableView({
   };
 
   // On release, if the touch barely moved, treat it as a tap (short OR long press).
-  const handleTouchEnd = (e: any) => {
+  const handleTouchEnd = (e: GestureResponderEvent) => {
     const start = touchStartRef.current;
     touchStartRef.current = null;
-    if (!start || !onPressEmpty) return;
+    if (!start) return;
     const t =
       e.nativeEvent.changedTouches?.[0] ??
       e.nativeEvent.touches?.[0] ??
@@ -199,14 +175,12 @@ export function TimetableView({
             <Text style={styles.navButtonText}>⋯</Text>
           </Pressable>
         )}
-        {onToggleEdit && (
-          <Pressable
+        <Pressable
             style={editing ? styles.navEditActiveButton : styles.navButton}
             onPress={onToggleEdit}
           >
             <Text style={styles.navButtonText}>{editing ? "✓" : "✎"}</Text>
           </Pressable>
-        )}
         <Pressable style={styles.navButton} onPress={onRefresh}>
           <Text style={styles.navButtonText}>↻</Text>
         </Pressable>
