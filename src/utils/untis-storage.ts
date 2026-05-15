@@ -169,28 +169,9 @@ function normalizePc(
   };
 }
 
-// One-time migration: if the legacy single-PC entry exists, convert it into the list format.
-async function migrateLegacyPersonalized(): Promise<void> {
-  try {
-    const legacy = await AsyncStorage.getItem(LEGACY_PERSONALIZED_KEY);
-    if (!legacy) return;
-    const parsed = normalizePc(JSON.parse(legacy));
-    if (parsed) {
-      await AsyncStorage.setItem(
-        PERSONALIZED_LIST_KEY,
-        JSON.stringify([parsed]),
-      );
-    }
-    await AsyncStorage.removeItem(LEGACY_PERSONALIZED_KEY);
-  } catch (e) {
-    console.error("Failed to migrate legacy personalized calendar:", e);
-  }
-}
-
-// Loads all personalized calendars (running the legacy migration on first load).
+// Loads all personalized calendars.
 export async function loadPersonalizedList(): Promise<PersonalizedCalendar[]> {
   try {
-    await migrateLegacyPersonalized();
     const saved = await AsyncStorage.getItem(PERSONALIZED_LIST_KEY);
     if (!saved) return [];
     const arr = JSON.parse(saved);
