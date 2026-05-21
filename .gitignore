@@ -12,6 +12,10 @@
 /src/android/
 /src/ios/
 
+# editor / tooling
+/.claude
+/.github
+
 # environment variables
 .env
 .env.local

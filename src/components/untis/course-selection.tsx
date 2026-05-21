@@ -18,7 +18,13 @@ export interface CourseInfo {
   longName: string;
 }
 
-interface CourseSelectionProps {
+interface PersonalizedListEntry {
+  id: string;
+  name: string;
+  baseClassName: string;
+}
+
+type CourseSelectionProps = {
   courses: CourseInfo[];
   starredIds: Set<number>;
   searchQuery: string;
@@ -26,7 +32,13 @@ interface CourseSelectionProps {
   onSearchChange: (query: string) => void;
   onSelectCourse: (course: CourseInfo) => void;
   onToggleStar: (courseId: number) => void;
-}
+} & (
+  | {
+      personalizedList: PersonalizedListEntry[];
+      onSelectPersonalized: (id: string) => void;
+    }
+  | { personalizedList?: never; onSelectPersonalized?: never }
+);
 
 export function CourseSelection({
   courses,
@@ -36,6 +48,8 @@ export function CourseSelection({
   onSearchChange,
   onSelectCourse,
   onToggleStar,
+  personalizedList,
+  onSelectPersonalized,
 }: CourseSelectionProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
@@ -96,6 +110,34 @@ export function CourseSelection({
           />
         ) : (
           <ScrollView>
+            {personalizedList &&
+              personalizedList.length > 0 &&
+              onSelectPersonalized && (
+                <>
+                  <Text style={styles.sectionHeader}>
+                    {t("untis.courseSelection.personalized")}
+                  </Text>
+                  {personalizedList.map((pc) => (
+                    <View key={pc.id}>
+                      <View style={styles.courseItemRow}>
+                        <Pressable
+                          style={styles.courseItem}
+                          onPress={() => onSelectPersonalized(pc.id)}
+                        >
+                          <Text
+                            style={styles.courseName}
+                          >{`★ ${pc.name}`}</Text>
+                          <Text style={styles.courseLongName}>
+                            {pc.baseClassName}
+                          </Text>
+                        </Pressable>
+                      </View>
+                      <View style={styles.separator} />
+                    </View>
+                  ))}
+                </>
+              )}
+
             {starredCourses.length > 0 && (
               <>
                 <Text style={styles.sectionHeader}>

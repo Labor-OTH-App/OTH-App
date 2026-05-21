@@ -58,9 +58,8 @@
       "english": "Englisch",
       "german": "Deutsch"
     }
-  }
+  },
 
-  ,
   "tabs": {
     "home": "Home",
     "mensa": "Mensa",
@@ -104,7 +103,8 @@
   },
   "mensa": {
     "locations": {
-      "seyboth": "Seybothstraße",
+      "seyboth": "Seybothstraße\n-mittags",
+      "seyboth_evening": "Seybothstraße\n-abends",
       "pruefening": "Prüfening"
     }
   },
@@ -145,7 +145,9 @@
       "favorites": "Favoriten",
       "all_courses": "Alle Kurse",
       "no_courses": "Keine Kurse gefunden",
-      "select_course": "Kurs auswählen"
+      "select_course": "Kurs auswählen",
+      "personalized": "Meine personalisierten Kalender",
+      "personalized_subtitle": "Deine gespeicherten Ausblendungen, Umbenennungen und Fächer"
     },
     "roomSearch": {
       "title": "Freie Räume suchen",
@@ -163,6 +165,48 @@
     "view": {
       "stundenplan": "Stundenplan",
       "raumsuche": "Raumsuche"
+    },
+    "personalize": {
+      "default_name": "Mein Kalender",
+      "name_title": "Kalender benennen",
+      "name_message": "Gib deinen Änderungen einen Namen, damit wir sie speichern können. Der Originalkurs bleibt unverändert.",
+      "name_placeholder": "z.B. Mein Semester 4",
+      "rename_title": "Fach umbenennen",
+      "rename_message": "Neuen Namen eingeben. Leer lassen, um den Originalnamen wiederherzustellen.",
+      "rename_placeholder": "Neuer Name",
+      "rename_pc_title": "Kalender umbenennen",
+      "rename_pc_placeholder": "Kalendername",
+      "edit_alert_title": "Bearbeitungsmodus",
+      "edit_alert_message": "Du kannst jetzt Fächer umbenennen, entfernen oder hinzufügen. Tippe auf ✓, wenn du fertig bist.",
+      "add_title": "Neues Fach",
+      "add_subject_placeholder": "Fach (z.B. Mathe)",
+      "add_location_placeholder": "Ort (optional)",
+      "add_interval_placeholder": "1",
+      "add_submit": "Hinzufügen",
+      "repeat_every": "Alle",
+      "weeks_suffix": "Woche(n)",
+      "error_title_required": "Bitte einen Fachnamen eingeben.",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "close": "Schließen",
+      "hide": "Entfernen",
+      "rename": "Umbenennen",
+      "remove_custom": "Entfernen",
+      "reset": "Zurücksetzen",
+      "reset_title": "Kalender zurücksetzen?",
+      "reset_message": "Alle Änderungen werden entfernt. Der Name des Kalenders bleibt erhalten.",
+      "delete": "Löschen",
+      "delete_title": "Kalender löschen?",
+      "delete_message": "Dein personalisierter Kalender wird entfernt. Der Originalkurs bleibt unverändert.",
+      "days": {
+        "mon": "Mo",
+        "tue": "Di",
+        "wed": "Mi",
+        "thu": "Do",
+        "fri": "Fr",
+        "sat": "Sa",
+        "sun": "So"
+      }
     }
   },
   "buildings": {
@@ -179,8 +223,7 @@
     "Y": "Studierendenhaus (Y)",
     "BL": "Building Lab (BL)",
     "TB": "TechBase (TB)"
-  }
-  ,
+  },
   "errors": {
     "failed_to_load_courses": "Laden der Kurse fehlgeschlagen",
     "fetch_failed": "Abruf fehlgeschlagen",
