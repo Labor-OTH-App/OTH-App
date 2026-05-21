@@ -8,8 +8,7 @@
       "english": "English",
       "german": "German"
     }
-  }
-  ,
+  },
   "tabs": {
     "mensa": "Mensa",
     "webuntis": "WebUntis",
@@ -51,7 +50,8 @@
   },
   "mensa": {
     "locations": {
-      "seyboth": "Seybothstraße",
+      "seyboth": "Seybothstraße\n-lunch",
+      "seyboth_evening": "Seybothstraße\n-evening",
       "pruefening": "Prüfening"
     }
   },
@@ -92,7 +92,9 @@
       "favorites": "Favorites",
       "all_courses": "All Courses",
       "no_courses": "No courses found",
-      "select_course": "Select Course"
+      "select_course": "Select Course",
+      "personalized": "My Personalized Calendars",
+      "personalized_subtitle": "Your saved hides, renames and added subjects"
     },
     "roomSearch": {
       "title": "Search free rooms",
@@ -110,6 +112,48 @@
     "view": {
       "stundenplan": "Timetable",
       "raumsuche": "Room search"
+    },
+    "personalize": {
+      "default_name": "My calendar",
+      "name_title": "Name your calendar",
+      "name_message": "Give your changes a name so we can save them. The original course stays untouched.",
+      "name_placeholder": "e.g. My Semester 4",
+      "rename_title": "Rename subject",
+      "rename_message": "Type a new name. Leave it empty to restore the original.",
+      "rename_placeholder": "New name",
+      "rename_pc_title": "Rename calendar",
+      "rename_pc_placeholder": "Calendar name",
+      "edit_alert_title": "Edit mode",
+      "edit_alert_message": "You can now rename, delete or add subjects. Tap ✓ when you're done.",
+      "add_title": "New subject",
+      "add_subject_placeholder": "Subject (e.g. Mathe)",
+      "add_location_placeholder": "Location (optional)",
+      "add_interval_placeholder": "1",
+      "add_submit": "Add",
+      "repeat_every": "Repeat every",
+      "weeks_suffix": "week(s)",
+      "error_title_required": "Please enter a subject name.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close",
+      "hide": "Delete",
+      "rename": "Rename",
+      "remove_custom": "Remove",
+      "reset": "Reset",
+      "reset_title": "Reset this calendar?",
+      "reset_message": "All your changes will be cleared. The calendar name stays.",
+      "delete": "Delete",
+      "delete_title": "Delete this calendar?",
+      "delete_message": "Your personalized calendar will be removed. The original course stays untouched.",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      }
     }
   },
   "buildings": {
@@ -128,9 +172,8 @@
     "TB": "TechBase (TB)"
   },
   "errors": {
-      "failed_to_load_courses": "Failed to load courses",
-      "fetch_failed": "Fetch Failed",
-      "search_failed": "Search Failed"
-    }
+    "failed_to_load_courses": "Failed to load courses",
+    "fetch_failed": "Fetch Failed",
+    "search_failed": "Search Failed"
+  }
 }
-
