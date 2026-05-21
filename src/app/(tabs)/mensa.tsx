@@ -23,16 +23,47 @@ type DropdownItem =
 
 const LOCATIONS = [
   { type: "header", label: i18n.t("mensa.groups.mensa") },
-  { type: "option", key: "seyboth",                   label: i18n.t("mensa.locations.seyboth"),                  url: MENSA.SEYBOTH },
-  { type: "option", key: "seyboth_evening",           label: i18n.t("mensa.locations.seyboth_evening"),          url: MENSA.SEYBOTH_EVENING },
+  {
+    type: "option",
+    key: "seyboth",
+    label: i18n.t("mensa.locations.seyboth"),
+    url: MENSA.SEYBOTH,
+  },
+  {
+    type: "option",
+    key: "seyboth_evening",
+    label: i18n.t("mensa.locations.seyboth_evening"),
+    url: MENSA.SEYBOTH_EVENING,
+  },
   { type: "header", label: i18n.t("mensa.groups.cafeteria") },
-  { type: "option", key: "cafeteria_pruefening",      label: i18n.t("mensa.locations.cafeteria_pruefening"),     url: MENSA.PRUEFENING },
-  { type: "option", key: "cafeteria_maschinenbau",    label: i18n.t("mensa.locations.cafeteria_maschinenbau"),   url: MENSA.MASCHINENBAU },
-  { type: "option", key: "cafeteria_seyboth",         label: i18n.t("mensa.locations.cafeteria_seyboth")},
-  { type: "option", key: "cafeteria_architektur",     label: i18n.t("mensa.locations.cafeteria_architektur")},
+  {
+    type: "option",
+    key: "cafeteria_pruefening",
+    label: i18n.t("mensa.locations.cafeteria_pruefening"),
+    url: MENSA.PRUEFENING,
+  },
+  {
+    type: "option",
+    key: "cafeteria_maschinenbau",
+    label: i18n.t("mensa.locations.cafeteria_maschinenbau"),
+    url: MENSA.MASCHINENBAU,
+  },
+  {
+    type: "option",
+    key: "cafeteria_seyboth",
+    label: i18n.t("mensa.locations.cafeteria_seyboth"),
+  },
+  {
+    type: "option",
+    key: "cafeteria_architektur",
+    label: i18n.t("mensa.locations.cafeteria_architektur"),
+  },
 ] as const satisfies DropdownItem[];
 
-type LocationKey = Extract<typeof LOCATIONS[number], { type: "option" }>["key"];
+type LocationKey = Extract<
+  (typeof LOCATIONS)[number],
+  { type: "option" }
+>["key"];
 
 export default function MensaScreen() {
   const { t } = useTranslation();
@@ -43,11 +74,15 @@ export default function MensaScreen() {
 
   const [location, setLocation] = useState<LocationKey>("seyboth");
 
-  const currentLabel = LOCATIONS
-    .filter((i): i is Extract<DropdownItem, { type: "option" }> => i.type === "option")
-    .find((i) => i.key === location)?.label ?? "";
+  const currentLabel =
+    LOCATIONS.filter(
+      (i): i is Extract<DropdownItem, { type: "option" }> =>
+        i.type === "option",
+    ).find((i) => i.key === location)?.label ?? "";
 
-  const currentUrl = LOCATIONS.find((i) => i.type === "option" && i.key === location)?.url;
+  const currentUrl = LOCATIONS.find(
+    (i) => i.type === "option" && i.key === location,
+  )?.url;
   const uri = currentUrl ? `${currentUrl}&lang=${i18n.language}` : null;
 
   const styles = createStyles(colors);
@@ -69,7 +104,9 @@ export default function MensaScreen() {
           ]}
         >
           <Text style={styles.dropdownLabel}>{currentLabel}</Text>
-          <Text style={[styles.chevron, dropdownOpen && styles.chevronUp]}>▾</Text>
+          <Text style={[styles.chevron, dropdownOpen && styles.chevronUp]}>
+            ▾
+          </Text>
         </Pressable>
 
         {dropdownOpen && (
@@ -112,9 +149,7 @@ export default function MensaScreen() {
 
       {hasError ? (
         <View style={styles.errorContainer}>
-          <Text style={styles.errorText}>
-            {t("mensa.error_loading")}
-          </Text>
+          <Text style={styles.errorText}>{t("mensa.error_loading")}</Text>
           <Pressable
             style={styles.retryButton}
             onPress={() => {
@@ -124,26 +159,27 @@ export default function MensaScreen() {
           >
             <Text style={styles.retryText}> {t("mensa.error_retry")} </Text>
           </Pressable>
+        </View>
+      ) : uri === null ? (
+        location === "cafeteria_architektur" ? (
+          <View style={styles.cafeteContainer}>
+            <Text style={styles.cafeteText}>{t("mensa.architektur_menu")}</Text>
           </View>
-        ) : uri === null ? (
-          location === "cafeteria_architektur" ? (
-            <View style={styles.cafeteContainer}>
-              <Text style={styles.cafeteText}>{t("mensa.architektur_menu")}</Text>
-            </View>
-          ) : (
-            <View style={styles.cafeteContainer}>
-              <Text style={styles.cafeteText}>{t("mensa.no_menu")}</Text>
-            </View>
-          )) : (
-          <WebView
-            key={webViewKey}
-            source={{ uri }}
-            startInLoadingState
-            javaScriptEnabled
-            domStorageEnabled
-            onError={() => setHasError(true)}
-            onHttpError={() => setHasError(true)}
-            injectedJavaScript={`
+        ) : (
+          <View style={styles.cafeteContainer}>
+            <Text style={styles.cafeteText}>{t("mensa.no_menu")}</Text>
+          </View>
+        )
+      ) : (
+        <WebView
+          key={webViewKey}
+          source={{ uri }}
+          startInLoadingState
+          javaScriptEnabled
+          domStorageEnabled
+          onError={() => setHasError(true)}
+          onHttpError={() => setHasError(true)}
+          injectedJavaScript={`
               var meta = document.querySelector('meta[name="viewport"]');
               if (!meta) {
                 meta = document.createElement('meta');
@@ -162,8 +198,8 @@ export default function MensaScreen() {
               document.getElementsByTagName('head')[0].appendChild(style);
               true;
             `}
-          />
-        )}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -176,7 +212,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     },
     dropdownRow: {
       padding: 8,
-      backgroundColor: colors.headerBackground
+      backgroundColor: colors.headerBackground,
     },
     dropdownButton: {
       flexDirection: "row",
