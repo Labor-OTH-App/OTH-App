@@ -1,4 +1,4 @@
-import { Radius, Shadow, Spacing, FontSize, FontWeight } from '@/constants/design';
+import { FontSize, FontWeight, Radius, Shadow, Spacing } from '@/constants/design';
 import { useAppTheme } from '@/contexts/theme-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -12,8 +12,9 @@ interface WidgetShellProps {
   children: React.ReactNode;
   editMode?: boolean;
   dragHandle?: React.ReactNode;
-  isQuickLink?: boolean; // shows only the "tap to open" fallback
+  isQuickLink?: boolean;
   quickLinkLabel?: string;
+  disableContentPress?: boolean;
 }
 
 export function WidgetShell({
@@ -25,6 +26,7 @@ export function WidgetShell({
   dragHandle,
   isQuickLink = false,
   quickLinkLabel,
+  disableContentPress = false,
 }: WidgetShellProps) {
   const { colors, colorScheme } = useAppTheme();
   const router = useRouter();
@@ -44,45 +46,48 @@ export function WidgetShell({
   return (
     <Animated.View style={[s.card, { transform: [{ scale }] }]}>
       {/* Header row */}
-      <View style={s.header}>
-        <View style={s.headerLeft}>
-          {editMode && dragHandle}
-          <View style={s.iconWrap}>{icon}</View>
-          <Text style={s.title}>{title}</Text>
-        </View>
-        <Pressable
-          onPressIn={handlePressIn}
-          onPressOut={handlePressOut}
-          onPress={() => !editMode && router.push(targetRoute as never)}
-          hitSlop={12}
-          style={s.arrowBtn}
-        >
-          <Ionicons
-            name="chevron-forward"
-            size={16}
-            color={colors.textSecondary}
-          />
-        </Pressable>
-      </View>
-
-      {/* Content */}
       <Pressable
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={() => !editMode && router.push(targetRoute as never)}
         disabled={editMode}
+        style={s.header}
       >
-        {isQuickLink ? (
-          <View style={s.quickLinkBody}>
-            <Ionicons name="open-outline" size={22} color={colors.textSecondary} />
-            <Text style={s.quickLinkText}>
-              {quickLinkLabel ?? 'Öffnen'}
-            </Text>
-          </View>
-        ) : (
-          <View style={s.body}>{children}</View>
-        )}
+        <View style={s.headerLeft}>
+          {editMode && dragHandle}
+          <View style={s.iconWrap}>{icon}</View>
+          <Text style={s.title}>{title}</Text>
+        </View>
+        <Ionicons
+          name="chevron-forward"
+          size={16}
+          color={colors.textSecondary}
+          style={s.arrowBtn}
+        />
       </Pressable>
+
+      {/* Content */}
+      {disableContentPress ? (
+        <View style={s.body}>{children}</View>
+      ) : (
+        <Pressable
+          onPressIn={handlePressIn}
+          onPressOut={handlePressOut}
+          onPress={() => !editMode && router.push(targetRoute as never)}
+          disabled={editMode}
+        >
+          {isQuickLink ? (
+            <View style={s.quickLinkBody}>
+              <Ionicons name="open-outline" size={22} color={colors.textSecondary} />
+              <Text style={s.quickLinkText}>
+                {quickLinkLabel ?? 'Öffnen'}
+              </Text>
+            </View>
+          ) : (
+            <View style={s.body}>{children}</View>
+          )}
+        </Pressable>
+      )}
     </Animated.View>
   );
 }

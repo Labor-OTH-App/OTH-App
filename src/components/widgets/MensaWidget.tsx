@@ -58,22 +58,29 @@ export function MensaWidget({ location = 'seyboth', editMode, dragHandle }: Mens
           {futureDateLabel && (
             <Text style={s.nextDayLabel}>{futureDateLabel}</Text>
           )}
-          {data.meals.slice(0, 3).map((meal) => (
-            <View key={meal.id} style={s.row}>
-              <View style={s.rowLeft}>
-                <Text style={s.category} numberOfLines={1}>{meal.category}</Text>
-                <Text style={s.mealName} numberOfLines={2}>{meal.name}</Text>
-              </View>
-              {meal.prices.students != null && (
-                <Text style={s.price}>
-                  {meal.prices.students.toFixed(2).replace('.', ',')} €
-                </Text>
-              )}
-            </View>
-          ))}
-          {data.meals.length > 3 && (
-            <Text style={s.more}>+{data.meals.length - 3} {t('widgets.mensa.more')}</Text>
-          )}
+          {(() => {
+            const hauptgerichte = data.meals.filter((meal) => meal.category.toLowerCase() === 'hauptgerichte');
+            return (
+              <>
+                {hauptgerichte.map((meal) => (
+                  <View key={meal.id} style={s.row}>
+                    <View style={s.rowLeft}>
+                      <Text style={s.category} numberOfLines={1}>{meal.category}</Text>
+                      <Text style={s.mealName} numberOfLines={2}>{meal.name}</Text>
+                    </View>
+                    {meal.prices.students != null && (
+                      <Text style={s.price}>
+                        {meal.prices.students.toFixed(2).replace('.', ',')} €
+                      </Text>
+                    )}
+                  </View>
+                ))}
+                {data.meals.length > 3 && (
+                  <Text style={s.more}>+{data.meals.length - 3} {t('widgets.mensa.more')}</Text>
+                )}
+              </>
+            );
+          })()}
         </>
       ) : null}
     </WidgetShell>
