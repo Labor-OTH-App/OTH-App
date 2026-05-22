@@ -21,49 +21,13 @@ type DropdownItem =
   | { type: "header"; label: string }
   | { type: "option"; key: LocationKey; label: string };
 
-const LOCATIONS = [
-  { type: "header", label: i18n.t("mensa.groups.mensa") },
-  {
-    type: "option",
-    key: "seyboth",
-    label: i18n.t("mensa.locations.seyboth"),
-    url: MENSA.SEYBOTH,
-  },
-  {
-    type: "option",
-    key: "seyboth_evening",
-    label: i18n.t("mensa.locations.seyboth_evening"),
-    url: MENSA.SEYBOTH_EVENING,
-  },
-  { type: "header", label: i18n.t("mensa.groups.cafeteria") },
-  {
-    type: "option",
-    key: "cafeteria_pruefening",
-    label: i18n.t("mensa.locations.cafeteria_pruefening"),
-    url: MENSA.PRUEFENING,
-  },
-  {
-    type: "option",
-    key: "cafeteria_maschinenbau",
-    label: i18n.t("mensa.locations.cafeteria_maschinenbau"),
-    url: MENSA.MASCHINENBAU,
-  },
-  {
-    type: "option",
-    key: "cafeteria_seyboth",
-    label: i18n.t("mensa.locations.cafeteria_seyboth"),
-  },
-  {
-    type: "option",
-    key: "cafeteria_architektur",
-    label: i18n.t("mensa.locations.cafeteria_architektur"),
-  },
-] as const satisfies DropdownItem[];
-
-type LocationKey = Extract<
-  (typeof LOCATIONS)[number],
-  { type: "option" }
->["key"];
+type LocationKey =
+  | "seyboth"
+  | "seyboth_evening"
+  | "cafeteria_pruefening"
+  | "cafeteria_maschinenbau"
+  | "cafeteria_seyboth"
+  | "cafeteria_architektur";
 
 export default function MensaScreen() {
   const { t } = useTranslation();
@@ -73,6 +37,45 @@ export default function MensaScreen() {
   const [webViewKey, setWebViewKey] = useState(0);
 
   const [location, setLocation] = useState<LocationKey>("seyboth");
+
+  const LOCATIONS = [
+    { type: "header", label: t("mensa.groups.mensa") },
+    {
+      type: "option",
+      key: "seyboth",
+      label: t("mensa.locations.seyboth"),
+      url: MENSA.SEYBOTH,
+    },
+    {
+      type: "option",
+      key: "seyboth_evening",
+      label: t("mensa.locations.seyboth_evening"),
+      url: MENSA.SEYBOTH_EVENING,
+    },
+    { type: "header", label: t("mensa.groups.cafeteria") },
+    {
+      type: "option",
+      key: "cafeteria_pruefening",
+      label: t("mensa.locations.cafeteria_pruefening"),
+      url: MENSA.PRUEFENING,
+    },
+    {
+      type: "option",
+      key: "cafeteria_maschinenbau",
+      label: t("mensa.locations.cafeteria_maschinenbau"),
+      url: MENSA.MASCHINENBAU,
+    },
+    {
+      type: "option",
+      key: "cafeteria_seyboth",
+      label: t("mensa.locations.cafeteria_seyboth"),
+    },
+    {
+      type: "option",
+      key: "cafeteria_architektur",
+      label: t("mensa.locations.cafeteria_architektur"),
+    },
+  ] as const satisfies DropdownItem[];
 
   const currentLabel =
     LOCATIONS.filter(
