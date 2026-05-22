@@ -1,14 +1,18 @@
+import { WhatsNewModal } from "@/components/whats-new-modal";
 import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   DarkTheme,
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import Constants from "expo-constants";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
 import { LogBox, useColorScheme } from "react-native";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
@@ -49,6 +53,33 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
+
+  useEffect(() => {
+    async function checkFirstBoot() {
+      try {
+        const lastSeenVersion = await AsyncStorage.getItem("lastSeenVersion");
+        const currentVersion = Constants.expoConfig?.version || "1.0.0";
+
+        if (lastSeenVersion !== currentVersion) {
+          setShowWhatsNew(true);
+        }
+      } catch (e) {
+        console.error("Failed to load last seen version", e);
+      }
+    }
+    checkFirstBoot();
+  }, []);
+
+  const handleCloseWhatsNew = async () => {
+    try {
+      const currentVersion = Constants.expoConfig?.version || "1.0.0";
+      await AsyncStorage.setItem("lastSeenVersion", currentVersion);
+    } catch (e) {
+      console.error("Failed to save last seen version", e);
+    }
+    setShowWhatsNew(false);
+  };
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -60,6 +91,10 @@ export default function RootLayout() {
             <Stack>
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             </Stack>
+            <WhatsNewModal
+              visible={showWhatsNew}
+              onClose={handleCloseWhatsNew}
+            />
             <StatusBar style="auto" />
           </ThemeProvider>
         </WebUntisAuthProvider>

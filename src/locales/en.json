@@ -186,5 +186,11 @@
     "failed_to_load_courses": "Failed to load courses",
     "fetch_failed": "Fetch Failed",
     "search_failed": "Search Failed"
+  },
+  "whatsNew": {
+    "title": "What's New",
+    "historyTitle": "Changelog",
+    "message": "Welcome to the latest version of OTH App! Enjoy the new features and improvements.",
+    "close": "Got it!"
   }
 }

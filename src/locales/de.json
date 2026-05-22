@@ -187,5 +187,11 @@
     "failed_to_load_courses": "Laden der Kurse fehlgeschlagen",
     "fetch_failed": "Abruf fehlgeschlagen",
     "search_failed": "Suche fehlgeschlagen"
+  },
+  "whatsNew": {
+    "title": "Neuerungen",
+    "historyTitle": "Änderungsprotokoll",
+    "message": "Willkommen bei der neuesten Version der OTH App! Viel Spaß mit den neuen Funktionen und Verbesserungen.",
+    "close": "Verstanden!"
   }
 }

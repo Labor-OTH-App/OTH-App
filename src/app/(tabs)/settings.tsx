@@ -1,3 +1,5 @@
+import CookieConsent from "@/components/cookie-consent";
+import { WhatsNewModal } from "@/components/whats-new-modal";
 import { hasStoredCredentials, useWebUntisAuth } from "@/contexts/auth-context";
 import {
   ColorSchemePreference,
@@ -20,7 +22,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import appConfig from "../../app.json";
-import CookieConsent from "@/components/cookie-consent";
 
 const APPEARANCE_OPTIONS: { key: string; value: ColorSchemePreference }[] = [
   { key: "appearance.options.system", value: "system" },
@@ -41,6 +42,7 @@ export default function SettingsScreen() {
   const [hasWebUntisData, setHasWebUntisData] = useState(false);
   const [username, setUsername] = useState<string | null>(null);
   const [webViewUrl, setWebViewUrl] = useState<string | null>(null);
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
 
   useEffect(() => {
     checkWebUntisData();
@@ -244,6 +246,15 @@ export default function SettingsScreen() {
           <View style={styles.legalLinksContainer}>
             <Pressable
               style={styles.legalLink}
+              onPress={() => setShowWhatsNew(true)}
+            >
+              <Text style={[styles.legalLinkText, { color: colors.primary }]}>
+                {t("whatsNew.title")}
+              </Text>
+            </Pressable>
+
+            <Pressable
+              style={styles.legalLink}
               onPress={() => {
                 const url =
                   i18n.language === "en"
@@ -299,6 +310,11 @@ export default function SettingsScreen() {
           )}
         </SafeAreaView>
       </Modal>
+      <WhatsNewModal
+        visible={showWhatsNew}
+        showFullHistory={true}
+        onClose={() => setShowWhatsNew(false)}
+      />
     </SafeAreaView>
   );
 }
