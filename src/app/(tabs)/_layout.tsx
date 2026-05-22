@@ -70,6 +70,15 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="navigator"
+        options={{
+          title: "Navigator",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="walk-outline" size={26} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{
           title: t("tabs.settings"),
