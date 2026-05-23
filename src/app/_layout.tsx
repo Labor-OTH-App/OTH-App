@@ -7,7 +7,11 @@ import {
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
 import Constants from "expo-constants";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -55,21 +59,29 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [showWhatsNew, setShowWhatsNew] = useState(false);
 
-  useEffect(() => {
-    async function checkFirstBoot() {
-      try {
-        const lastSeenVersion = await AsyncStorage.getItem("lastSeenVersion");
-        const currentVersion = Constants.expoConfig?.version || "1.0.0";
-
-        if (lastSeenVersion !== currentVersion) {
-          setShowWhatsNew(true);
+  const { data: lastSeenVersion, isSuccess } = useQuery(
+    {
+      queryKey: ["lastSeenVersion"],
+      queryFn: async () => {
+        try {
+          return (await AsyncStorage.getItem("lastSeenVersion")) || null;
+        } catch (e) {
+          console.error("Failed to load last seen version", e);
+          return null;
         }
-      } catch (e) {
-        console.error("Failed to load last seen version", e);
+      },
+    },
+    queryClient,
+  );
+
+  useEffect(() => {
+    if (isSuccess) {
+      const currentVersion = Constants.expoConfig?.version || "1.0.0";
+      if (lastSeenVersion !== currentVersion) {
+        setShowWhatsNew(true);
       }
     }
-    checkFirstBoot();
-  }, []);
+  }, [lastSeenVersion, isSuccess]);
 
   const handleCloseWhatsNew = async () => {
     try {

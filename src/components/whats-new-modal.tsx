@@ -1,6 +1,7 @@
 import { APP_CHANGELOG, ChangelogEntry } from "@/config/changelog";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTheme } from "@react-navigation/native";
+import { useQuery } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -29,40 +30,44 @@ export function WhatsNewModal({
     [],
   );
 
+  const { data: lastSeen } = useQuery({
+    queryKey: ["lastSeenVersion"],
+    queryFn: async () => {
+      try {
+        return await AsyncStorage.getItem("lastSeenVersion");
+      } catch {
+        return null;
+      }
+    },
+    enabled: visible && !showFullHistory,
+  });
+
   useEffect(() => {
-    async function loadVersions() {
-      if (showFullHistory) {
-        setVersionsToDisplay(APP_CHANGELOG);
+    if (showFullHistory) {
+      setVersionsToDisplay(APP_CHANGELOG);
+      return;
+    }
+
+    if (visible && lastSeen !== undefined) {
+      if (!lastSeen) {
+        // Fresh install: just show the latest release features
+        setVersionsToDisplay([APP_CHANGELOG[0]]);
         return;
       }
 
-      try {
-        const lastSeen = await AsyncStorage.getItem("lastSeenVersion");
-        if (!lastSeen) {
-          // Fresh install: just show the latest release features
-          setVersionsToDisplay([APP_CHANGELOG[0]]);
-          return;
-        }
+      const index = APP_CHANGELOG.findIndex(
+        (entry) => entry.version === lastSeen,
+      );
 
-        const index = APP_CHANGELOG.findIndex(
-          (entry) => entry.version === lastSeen,
-        );
-        if (index > 0) {
-          // Opened after an update: Show skipped versions
-          setVersionsToDisplay(APP_CHANGELOG.slice(0, index));
-        } else {
-          // Opened from Settings (index 0) or version unknown (index -1): Show all
-          setVersionsToDisplay(APP_CHANGELOG);
-        }
-      } catch (e) {
+      if (index > 0) {
+        // Opened after an update: Show skipped versions
+        setVersionsToDisplay(APP_CHANGELOG.slice(0, index));
+      } else {
+        // Opened from Settings (index 0) or version unknown (index -1): Show all
         setVersionsToDisplay(APP_CHANGELOG);
       }
     }
-
-    if (visible) {
-      loadVersions();
-    }
-  }, [visible]);
+  }, [visible, lastSeen, showFullHistory]);
 
   const currentLang = i18n.language === "de" ? "de" : "en";
 
