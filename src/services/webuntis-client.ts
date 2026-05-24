@@ -1,3 +1,9 @@
+import { 
+  DEMO_SESSION_ID, 
+  handleDemoRpc as demoRpcHandler, 
+  isDemoLogin 
+} from './webuntis-demo';
+
 const BASE_URL = 'https://othr.webuntis.com';
 const SCHOOL = 'othr';
 const CLIENT = 'OTH-APP';
@@ -66,7 +72,19 @@ export class WebUntisClient {
   // Remember which API method/params worked for each element type
   private workingMethods: Map<string, MethodCache> = new Map();
 
+  private isDemoMode(): boolean {
+    return this.sessionId === DEMO_SESSION_ID;
+  }
+
+  private handleDemoRpc(method: string, params: Record<string, unknown>): any {
+    log(`Demo RPC: ${method}`);
+    return demoRpcHandler(method, params);
+  }
+
   private async rpcCall(method: string, params: Record<string, unknown> = {}, skipParamLog = false): Promise<any> {
+    if (this.isDemoMode()) {
+      return this.handleDemoRpc(method, params);
+    }
     const url = `${BASE_URL}/WebUntis/jsonrpc.do?school=${SCHOOL}`;
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -124,6 +142,17 @@ export class WebUntisClient {
   async login(user: string, pass: string): Promise<string> {
     log(`Login attempt for user: ${user}`);
     this.username = user;
+
+    // Demo mode for app reviewers (Google Play / App Store)
+    if (isDemoLogin(user, pass)) {
+      log('Demo mode activated');
+      this.sessionId = DEMO_SESSION_ID;
+      this.elementCache.clear();
+      this.lessonStore.clear();
+      this.pendingLoads.clear();
+      return this.sessionId;
+    }
+
     const result = await this.rpcCall('authenticate', {
       user: user,
       password: pass,
