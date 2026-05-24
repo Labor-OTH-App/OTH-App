@@ -76,15 +76,6 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="navigator"
-        options={{
-          title: "Navigator",
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="walk-outline" size={26} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="more"
         options={{
           title: t("tabs.more"),
@@ -95,9 +86,13 @@ export default function TabLayout() {
           ),
         }}
       />
-      {/* Hide news route */}
+      {/* Hide routes that appear on the More screen  */}
       <Tabs.Screen
         name="news"
+        options={{ href: null }}
+      />
+      <Tabs.Screen
+        name="navigator"
         options={{ href: null }}
       />
     </Tabs>
