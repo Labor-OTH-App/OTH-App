@@ -14,7 +14,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import appConfig from "../../../app.json";
+import appConfig from "../../app.json";
 import { RowItem, SectionHeader, SettingsCard } from "./shared";
 
 export function AboutSection() {

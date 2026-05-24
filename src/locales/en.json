@@ -46,7 +46,8 @@
     "feedback": {
       "title": "Feedback",
       "send": "Send Feedback",
-      "report_bug": "Report a Bug"
+      "rate_app": "Rate the App",
+      "no_mail_client": "No mail app found. Please send us an email at oth-app@oth-regensburg.de."
     }
   },
   "welcome": "Welcome",
