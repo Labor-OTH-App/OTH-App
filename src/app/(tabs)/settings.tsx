@@ -1,3 +1,5 @@
+import CookieConsent from "@/components/cookie-consent";
+import { WhatsNewModal } from "@/components/whats-new-modal";
 import { hasStoredCredentials, useWebUntisAuth } from "@/contexts/auth-context";
 import {
   ColorSchemePreference,
@@ -40,6 +42,7 @@ export default function SettingsScreen() {
   const [hasWebUntisData, setHasWebUntisData] = useState(false);
   const [username, setUsername] = useState<string | null>(null);
   const [webViewUrl, setWebViewUrl] = useState<string | null>(null);
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
 
   useEffect(() => {
     checkWebUntisData();
@@ -225,6 +228,11 @@ export default function SettingsScreen() {
           </View>
         </View>
 
+        {/* Cookie Preferences Section */}
+        <View style={styles.section}>
+          <CookieConsent />
+        </View>
+
         {/* About Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t("about.title")}</Text>
@@ -236,6 +244,15 @@ export default function SettingsScreen() {
           </Text>
 
           <View style={styles.legalLinksContainer}>
+            <Pressable
+              style={styles.legalLink}
+              onPress={() => setShowWhatsNew(true)}
+            >
+              <Text style={[styles.legalLinkText, { color: colors.primary }]}>
+                {t("whatsNew.title")}
+              </Text>
+            </Pressable>
+
             <Pressable
               style={styles.legalLink}
               onPress={() => {
@@ -293,6 +310,11 @@ export default function SettingsScreen() {
           )}
         </SafeAreaView>
       </Modal>
+      <WhatsNewModal
+        visible={showWhatsNew}
+        showFullHistory={true}
+        onClose={() => setShowWhatsNew(false)}
+      />
     </SafeAreaView>
   );
 }

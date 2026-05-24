@@ -1,12 +1,21 @@
+import { WhatsNewModal } from "@/components/whats-new-modal";
 import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   DarkTheme,
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
+import Constants from "expo-constants";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
 import { LogBox, useColorScheme } from "react-native";
 import {
   configureReanimatedLogger,
@@ -40,25 +49,68 @@ if (__DEV__) {
   };
 }
 
+const queryClient = new QueryClient();
+
 export const unstable_settings = {
   anchor: "(tabs)",
 };
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
+
+  const { data: lastSeenVersion, isSuccess } = useQuery(
+    {
+      queryKey: ["lastSeenVersion"],
+      queryFn: async () => {
+        try {
+          return (await AsyncStorage.getItem("lastSeenVersion")) || null;
+        } catch (e) {
+          console.error("Failed to load last seen version", e);
+          return null;
+        }
+      },
+    },
+    queryClient,
+  );
+
+  useEffect(() => {
+    if (isSuccess) {
+      const currentVersion = Constants.expoConfig?.version || "1.0.0";
+      if (lastSeenVersion !== currentVersion) {
+        setShowWhatsNew(true);
+      }
+    }
+  }, [lastSeenVersion, isSuccess]);
+
+  const handleCloseWhatsNew = async () => {
+    try {
+      const currentVersion = Constants.expoConfig?.version || "1.0.0";
+      await AsyncStorage.setItem("lastSeenVersion", currentVersion);
+    } catch (e) {
+      console.error("Failed to save last seen version", e);
+    }
+    setShowWhatsNew(false);
+  };
 
   return (
-    <AppThemeProvider>
-      <WebUntisAuthProvider>
-        <ThemeProvider
-          value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-        >
-          <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          </Stack>
-          <StatusBar style="auto" />
-        </ThemeProvider>
-      </WebUntisAuthProvider>
-    </AppThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <AppThemeProvider>
+        <WebUntisAuthProvider>
+          <ThemeProvider
+            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+          >
+            <Stack>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            </Stack>
+            <WhatsNewModal
+              visible={showWhatsNew}
+              onClose={handleCloseWhatsNew}
+            />
+            <StatusBar style="auto" />
+          </ThemeProvider>
+        </WebUntisAuthProvider>
+      </AppThemeProvider>
+    </QueryClientProvider>
   );
 }

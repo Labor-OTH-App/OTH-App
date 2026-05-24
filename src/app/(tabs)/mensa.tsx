@@ -1,4 +1,4 @@
-import { MENSA } from "@/config/mensa";
+import { MENSA, getMensaInfoUrl } from "@/config/mensa";
 import { useAppTheme } from "@/contexts/theme-context";
 import i18n from "@/i18n";
 import React, { useState } from "react";
@@ -17,67 +17,163 @@ export const options = {
   ),
 };
 
+type DropdownItem =
+  | { type: "header"; label: string }
+  | { type: "option"; key: LocationKey; label: string; infoUrl: string };
+
+type LocationKey =
+  | "seyboth"
+  | "seyboth_evening"
+  | "cafeteria_pruefening"
+  | "cafeteria_maschinenbau"
+  | "cafeteria_seyboth"
+  | "cafeteria_architektur";
+
 export default function MensaScreen() {
   const { t } = useTranslation();
-  const [location, setLocation] = useState<"seyboth" | "pruefening">("seyboth");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const { colors } = useAppTheme();
   const [hasError, setHasError] = useState(false);
   const [webViewKey, setWebViewKey] = useState(0);
 
-  const uri = location === "seyboth" ? MENSA.SEYBOTH : MENSA.PRUEFENING;
+  const [location, setLocation] = useState<LocationKey>("seyboth");
+  const [showHours, setShowHours] = useState(false);
+
+  const LOCATIONS = [
+    { type: "header", label: t("mensa.groups.mensa") },
+    {
+      type: "option",
+      key: "seyboth",
+      label: t("mensa.locations.seyboth"),
+      url: MENSA.SEYBOTH,
+      infoUrl: "SEYBOTH_MENSA",
+    },
+    {
+      type: "option",
+      key: "seyboth_evening",
+      label: t("mensa.locations.seyboth_evening"),
+      url: MENSA.SEYBOTH_EVENING,
+      infoUrl: "SEYBOTH_MENSA",
+    },
+    { type: "header", label: t("mensa.groups.cafeteria") },
+    {
+      type: "option",
+      key: "cafeteria_pruefening",
+      label: t("mensa.locations.cafeteria_pruefening"),
+      url: MENSA.PRUEFENING,
+      infoUrl: "PRUEFENING",
+    },
+    {
+      type: "option",
+      key: "cafeteria_maschinenbau",
+      label: t("mensa.locations.cafeteria_maschinenbau"),
+      url: MENSA.MASCHINENBAU,
+      infoUrl: "MASCHINENBAU",
+    },
+    {
+      type: "option",
+      key: "cafeteria_seyboth",
+      label: t("mensa.locations.cafeteria_seyboth"),
+      infoUrl: "SEYBOTH_CAFETE",
+    },
+    {
+      type: "option",
+      key: "cafeteria_architektur",
+      label: t("mensa.locations.cafeteria_architektur"),
+      infoUrl: "ARCHITEKTUR",
+    },
+  ] as const satisfies DropdownItem[];
+
+  const currentLabel =
+    LOCATIONS.filter(
+      (i): i is Extract<DropdownItem, { type: "option" }> =>
+        i.type === "option",
+    ).find((i) => i.key === location)?.label ?? "";
+
+  const currentUrl = LOCATIONS.find(
+    (i) => i.type === "option" && i.key === location,
+  )?.url;
+  const uri = currentUrl ? `${currentUrl}&lang=${i18n.language}` : null;
+
+  const infoUri = getMensaInfoUrl(
+    LOCATIONS.find((i) => i.type === "option" && i.key === location)
+      ?.infoUrl as string,
+  );
 
   const styles = createStyles(colors);
 
+  const handleSelect = (key: LocationKey) => {
+    setLocation(key);
+    setHasError(false);
+    setDropdownOpen(false);
+  };
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.switchRow}>
+      <View style={styles.dropdownRow}>
         <Pressable
-          onPress={() => {
-            setLocation("seyboth");
-            setHasError(false);
-          }}
+          onPress={() => setDropdownOpen((o) => !o)}
           style={({ pressed }) => [
-            styles.switchButton,
-            location === "seyboth" && styles.switchButtonActive,
-            pressed && styles.switchButtonPressed,
+            styles.dropdownButton,
+            pressed && styles.dropdownItemPressed,
           ]}
         >
-          <Text
-            style={[
-              styles.switchText,
-              location === "seyboth" && styles.switchTextActive,
-            ]}
-          >
-            {t("mensa.locations.seyboth")}
+          <Text style={styles.dropdownLabel}>{currentLabel}</Text>
+          <Text style={[styles.chevron, dropdownOpen && styles.chevronUp]}>
+            ▾
           </Text>
         </Pressable>
         <Pressable
-          onPress={() => {
-            setLocation("pruefening");
-            setHasError(false);
-          }}
+          onPress={() => setShowHours((v) => !v)}
           style={({ pressed }) => [
-            styles.switchButton,
-            location === "pruefening" && styles.switchButtonActive,
-            pressed && styles.switchButtonPressed,
+            styles.infoButton,
+            pressed && styles.dropdownItemPressed,
           ]}
         >
-          <Text
-            style={[
-              styles.switchText,
-              location === "pruefening" && styles.switchTextActive,
-            ]}
-          >
-            {t("mensa.locations.pruefening")}
-          </Text>
+          <Text style={styles.infoButtonText}>{showHours ? "✕" : "🕒"}</Text>
         </Pressable>
+
+        {dropdownOpen && (
+          <View style={styles.dropdownList}>
+            {LOCATIONS.map((item, index) => {
+              if (item.type === "header") {
+                return (
+                  <View key={`header-${index}`} style={styles.sectionHeader}>
+                    <Text style={styles.sectionHeaderText}>{item.label}</Text>
+                  </View>
+                );
+              }
+              return (
+                <Pressable
+                  key={item.key}
+                  onPress={() => handleSelect(item.key)}
+                  style={({ pressed }) => [
+                    styles.dropdownItem,
+                    item.key === location && styles.dropdownItemActive,
+                    pressed && styles.dropdownItemPressed,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.dropdownItemText,
+                      item.key === location && styles.dropdownItemTextActive,
+                    ]}
+                  >
+                    {item.label}
+                  </Text>
+                  {item.key === location && (
+                    <Text style={styles.checkmark}>✓</Text>
+                  )}
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
       </View>
 
       {hasError ? (
         <View style={styles.errorContainer}>
-          <Text style={styles.errorText}>
-            Failed to load page. Check your connection.
-          </Text>
+          <Text style={styles.errorText}>{t("mensa.error_loading")}</Text>
           <Pressable
             style={styles.retryButton}
             onPress={() => {
@@ -85,13 +181,13 @@ export default function MensaScreen() {
               setWebViewKey((k) => k + 1);
             }}
           >
-            <Text style={styles.retryText}>Retry</Text>
+            <Text style={styles.retryText}>{t("mensa.error_retry")}</Text>
           </Pressable>
         </View>
-      ) : (
+      ) : showHours ? (
         <WebView
           key={webViewKey}
-          source={{ uri }}
+          source={{ uri: infoUri }}
           startInLoadingState
           javaScriptEnabled
           domStorageEnabled
@@ -104,13 +200,55 @@ export default function MensaScreen() {
               meta.setAttribute('name', 'viewport');
               document.getElementsByTagName('head')[0].appendChild(meta);
             }
-            meta.setAttribute('content', 'width=762, shrink-to-fit=yes, user-scalable=yes');
 
             var style = document.createElement('style');
-            style.innerHTML = 'body { margin: 0 !important; padding: 0 !important; }';
+            style.innerHTML = \`
+              .sketchwrap_top { display: none !important; }
+              .content_main_left {display: none !important;}
+              .top_menu {display: none !important;}
+              main .content_main { padding-top:18px;}\`;
             document.getElementsByTagName('head')[0].appendChild(style);
             true;
           `}
+        />
+      ) : uri === null && !showHours ? (
+        location === "cafeteria_architektur" ? (
+          <View style={styles.cafeteContainer}>
+            <Text style={styles.cafeteText}>{t("mensa.architektur_menu")}</Text>
+          </View>
+        ) : (
+          <View style={styles.cafeteContainer}>
+            <Text style={styles.cafeteText}>{t("mensa.no_menu")}</Text>
+          </View>
+        )
+      ) : (
+        <WebView
+          key={webViewKey}
+          source={{ uri }}
+          startInLoadingState
+          javaScriptEnabled
+          domStorageEnabled
+          onError={() => setHasError(true)}
+          onHttpError={() => setHasError(true)}
+          injectedJavaScript={`
+              var meta = document.querySelector('meta[name="viewport"]');
+              if (!meta) {
+                meta = document.createElement('meta');
+                meta.setAttribute('name', 'viewport');
+                document.getElementsByTagName('head')[0].appendChild(meta);
+              }
+              meta.setAttribute('content', 'width=762, shrink-to-fit=yes, user-scalable=yes');
+
+              var style = document.createElement('style');
+              style.innerHTML = \`body { margin: 0 !important; padding: 0 !important; font-size:clamp(16px, 1.3em, 22px); }
+                .panel { display: grid !important; grid-template-columns: repeat(3, 1fr); padding: 20px 0 80px 0; }
+                .paItCo-width-5, .paItCo-width-6 { width: auto !important; }
+                .panel_item { height: auto !important; padding: 20px 0px 20px 0px; border: 1px solid #ccc; }
+                td.ph { font-size:clamp(16px, 1.3em, 22px) }
+                table.legende td, td.icontext { font-size:clamp(16px, 1.3em, 22px); }\`;
+              document.getElementsByTagName('head')[0].appendChild(style);
+              true;
+            `}
         />
       )}
     </SafeAreaView>
@@ -123,32 +261,86 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       flex: 1,
       backgroundColor: colors.background,
     },
-    switchRow: {
+    dropdownRow: {
       flexDirection: "row",
+      alignItems: "stretch",
       padding: 8,
+      gap: 8,
       backgroundColor: colors.headerBackground,
     },
-    switchButton: {
+    dropdownButton: {
       flex: 1,
-      paddingVertical: 10,
-      marginHorizontal: 6,
-      borderRadius: 8,
-      backgroundColor: colors.surface,
+      flexDirection: "row",
       alignItems: "center",
-      justifyContent: "center",
-    },
-    switchButtonActive: {
+      justifyContent: "space-between",
+      paddingVertical: 10,
+      paddingHorizontal: 14,
+      borderRadius: 8,
       backgroundColor: colors.primary,
     },
-    switchButtonPressed: {
+    dropdownItemPressed: {
       opacity: 0.9,
     },
-    switchText: {
+    dropdownLabel: {
+      color: "#fff",
+      fontWeight: "600",
+      fontSize: 15,
+    },
+    chevron: {
+      color: "#fff",
+      fontSize: 24,
+    },
+    chevronUp: {
+      transform: [{ rotate: "180deg" }],
+    },
+    dropdownList: {
+      position: "absolute",
+      top: 56,
+      left: 8,
+      right: 8,
+      zIndex: 100,
+      backgroundColor: colors.surface,
+      borderRadius: 8,
+      overflow: "hidden",
+      shadowColor: "#000",
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.12,
+      shadowRadius: 4,
+      elevation: 10,
+    },
+    dropdownItem: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      paddingVertical: 12,
+      paddingHorizontal: 16,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.background,
+    },
+    dropdownItemActive: {
+      backgroundColor: colors.primary + "22",
+    },
+    dropdownItemText: {
       color: colors.text,
       fontWeight: "600",
     },
-    switchTextActive: {
-      color: "#fff",
+    dropdownItemTextActive: {
+      color: colors.primary,
+    },
+    cafeteContainer: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 20,
+    },
+    cafeteText: {
+      fontSize: 16,
+      textAlign: "center",
+      marginBottom: 16,
+      color: colors.text,
+    },
+    checkmark: {
+      color: colors.primary,
     },
     errorContainer: {
       flex: 1,
@@ -171,6 +363,31 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     retryText: {
       color: "#fff",
       fontWeight: "600",
+      fontSize: 16,
+    },
+    sectionHeader: {
+      paddingVertical: 6,
+      paddingHorizontal: 16,
+      backgroundColor: colors.background,
+    },
+    sectionHeaderText: {
+      fontSize: 11,
+      fontWeight: "700",
+      letterSpacing: 0.8,
+      textTransform: "uppercase",
+      color: colors.primary,
+    },
+    infoButton: {
+      alignSelf: "stretch",
+      justifyContent: "center",
+      alignItems: "center",
+      paddingHorizontal: 12,
+      backgroundColor: colors.primary,
+      borderRadius: 8,
+      width: 48,
+    },
+    infoButtonText: {
+      color: "#fff",
       fontSize: 16,
     },
   });
