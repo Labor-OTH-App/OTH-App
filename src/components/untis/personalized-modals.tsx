@@ -14,7 +14,7 @@ import {
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 
 // Props shared by the simple text-prompt modals (name PC, rename subject).
-interface TextPromptProps {
+type TextPromptProps = {
   visible: boolean;
   title: string;
   message?: string;
@@ -23,7 +23,7 @@ interface TextPromptProps {
   submitLabel: string;
   onSubmit: (value: string) => void;
   onCancel: () => void;
-}
+};
 
 // Generic single-input prompt — replaces Alert.prompt so Android works too.
 export function TextPromptModal({
@@ -43,7 +43,9 @@ export function TextPromptModal({
 
   // Reset the input each time the modal opens so it starts clean / pre-filled.
   useEffect(() => {
-    if (visible) setValue(initialValue ?? "");
+    if (visible) {
+      setValue(initialValue ?? "");
+    }
   }, [visible, initialValue]);
 
   return (
@@ -88,19 +90,19 @@ export function TextPromptModal({
 }
 
 // One option in the More menu (e.g., Rename, Reset, Delete).
-export interface ActionSheetItem {
+export type ActionSheetItem = {
   label: string;
   onPress: () => void;
   destructive?: boolean;
-}
+};
 
-interface ActionSheetModalProps {
+type ActionSheetModalProps = {
   visible: boolean;
   title?: string;
   actions: ActionSheetItem[];
   cancelLabel: string;
   onCancel: () => void;
-}
+};
 
 // Custom action-sheet modal — styled like the other prompt modals (centered
 // card with rounded pill buttons), avoids Android's 3-button Alert.alert limit.
@@ -149,25 +151,25 @@ export function ActionSheetModal({
 }
 
 // Submitted payload for the "Add subject" modal.
-export interface AddSubjectPayload {
+export type AddSubjectPayload = {
   title: string;
   location?: string;
   dayOfWeek: number;
   startTime: string;
   endTime: string;
   weekInterval: number; // 1 = weekly, 2 = biweekly, 3 = every 3 weeks
-}
+};
 
 const DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
-interface AddSubjectProps {
+type AddSubjectProps = {
   visible: boolean;
   initialDay: number;
   initialStart: string;
   initialEnd: string;
   onSubmit: (payload: AddSubjectPayload) => void;
   onCancel: () => void;
-}
+};
 
 // Small form used when the user taps an empty slot — day/time are pre-filled.
 export function AddSubjectModal({
@@ -316,8 +318,11 @@ export function AddSubjectModal({
             is24Hour
             onConfirm={(date) => {
               const value = toTimeString(date);
-              if (pickerTarget === "start") setStart(value);
-              else setEnd(value);
+              if (pickerTarget === "start") {
+                setStart(value);
+              } else {
+                setEnd(value);
+              }
               setPickerTarget(null);
             }}
             onCancel={() => setPickerTarget(null)}

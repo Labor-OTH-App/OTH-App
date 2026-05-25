@@ -6,7 +6,7 @@ export type ChangelogEntry = {
   };
 };
 
-export const APP_CHANGELOG: ChangelogEntry[] = [
+export const APP_CHANGELOG = [
   {
     version: "3.0.1",
     changes: {
@@ -39,4 +39,4 @@ export const APP_CHANGELOG: ChangelogEntry[] = [
       ],
     },
   },
-];
+] as const satisfies ChangelogEntry[];

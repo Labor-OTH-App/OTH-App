@@ -9,11 +9,11 @@ import {
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useAppTheme } from "@/contexts/theme-context";
+import type { CookieSelectionEntry } from "@/utils/cookies-helper";
 import {
   CookieSelection,
   saveCookieSelection,
   loadCookieSelection,
-  CookieSelectionEntry,
 } from "@/utils/cookies-helper";
 
 export default function CookieConsent() {
@@ -27,12 +27,13 @@ export default function CookieConsent() {
     networkMode: "always",
   });
 
-  if (isLoading || !data)
+  if (isLoading || !data) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <ActivityIndicator size="large" />
       </View>
     );
+  }
   return <CookieConsentSelection initialSelection={data} />;
 }
 

@@ -1,4 +1,5 @@
-import { APP_CHANGELOG, ChangelogEntry } from "@/config/changelog";
+import type { ChangelogEntry } from "@/config/changelog";
+import { APP_CHANGELOG } from "@/config/changelog";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTheme } from "@react-navigation/native";
 import { useQuery } from "@tanstack/react-query";
@@ -13,11 +14,11 @@ import {
   View,
 } from "react-native";
 
-interface WhatsNewModalProps {
+type WhatsNewModalProps = {
   visible: boolean;
   onClose: () => void;
   showFullHistory?: boolean;
-}
+};
 
 export function WhatsNewModal({
   visible,

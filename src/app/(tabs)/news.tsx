@@ -7,10 +7,10 @@ import {
 import { useAppTheme } from "@/contexts/theme-context";
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { GestureResponderEvent } from "react-native";
 import {
   ActivityIndicator,
   BackHandler,
-  GestureResponderEvent,
   ScrollView,
   StyleSheet,
   Text,
@@ -123,7 +123,7 @@ function FacultyNewsWebView({
 
   const onTouchEnd = (e: GestureResponderEvent) => {
     const endX = e.nativeEvent.pageX;
-    const startX = touchStartX.current || 0;
+    const startX = touchStartX.current ?? 0;
     const delta = endX - startX;
     // Right swipe starting from left edge (approx 60px)
     if (startX < 60 && delta > 60) {

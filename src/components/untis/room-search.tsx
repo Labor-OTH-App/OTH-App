@@ -32,13 +32,13 @@ export const BUILDINGS = [
   { code: "BL", label: "buildings.BL", codes: ["BL"] },
   { code: "TB", label: "buildings.TB", codes: ["TB"] },
 ];
-export interface RoomInfo {
+export type RoomInfo = {
   id: number;
   name: string;
   longName: string;
-}
+};
 
-interface RoomSearchProps {
+type RoomSearchProps = {
   date: Date;
   startTime: Date;
   endTime: Date;
@@ -57,7 +57,7 @@ interface RoomSearchProps {
   onShowDatePicker: (show: boolean) => void;
   onShowStartTimePicker: (show: boolean) => void;
   onShowEndTimePicker: (show: boolean) => void;
-}
+};
 
 export function RoomSearch({
   date,
