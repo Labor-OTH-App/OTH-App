@@ -42,14 +42,13 @@ export default function SettingsScreen() {
   const [showWhatsNew, setShowWhatsNew] = useState(false);
 
   useEffect(() => {
+    const checkWebUntisData = async () => {
+      const { hasCredentials, username: name } = await hasStoredCredentials();
+      setHasWebUntisData(hasCredentials);
+      setUsername(name);
+    };
     void checkWebUntisData();
   }, []);
-
-  const checkWebUntisData = async () => {
-    const { hasCredentials, username: name } = await hasStoredCredentials();
-    setHasWebUntisData(hasCredentials);
-    setUsername(name);
-  };
 
   const onAlertPress = async () => {
     try {

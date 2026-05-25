@@ -1,9 +1,8 @@
-import type { ChangelogEntry } from "@/config/changelog";
 import { APP_CHANGELOG } from "@/config/changelog";
-import { useTheme } from "@expo-router/react-navigation";
+import { useAppTheme } from "@/contexts/theme-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Modal,
@@ -26,10 +25,7 @@ export function WhatsNewModal({
   showFullHistory,
 }: WhatsNewModalProps) {
   const { t, i18n } = useTranslation();
-  const { colors } = useTheme();
-  const [versionsToDisplay, setVersionsToDisplay] = useState<ChangelogEntry[]>(
-    [],
-  );
+  const { colors } = useAppTheme();
 
   const { data: lastSeen } = useQuery({
     queryKey: ["lastSeenVersion"],
@@ -43,17 +39,15 @@ export function WhatsNewModal({
     enabled: visible && !showFullHistory,
   });
 
-  useEffect(() => {
+  const versionsToDisplay = useMemo(() => {
     if (showFullHistory) {
-      setVersionsToDisplay(APP_CHANGELOG);
-      return;
+      return APP_CHANGELOG;
     }
 
     if (visible && lastSeen !== undefined) {
       if (!lastSeen) {
         // Fresh install: just show the latest release features
-        setVersionsToDisplay([APP_CHANGELOG[0]]);
-        return;
+        return [APP_CHANGELOG[0]];
       }
 
       const index = APP_CHANGELOG.findIndex(
@@ -62,12 +56,13 @@ export function WhatsNewModal({
 
       if (index > 0) {
         // Opened after an update: Show skipped versions
-        setVersionsToDisplay(APP_CHANGELOG.slice(0, index));
+        return APP_CHANGELOG.slice(0, index);
       } else {
         // Opened from Settings (index 0) or version unknown (index -1): Show all
-        setVersionsToDisplay(APP_CHANGELOG);
+        return APP_CHANGELOG;
       }
     }
+    return [];
   }, [visible, lastSeen, showFullHistory]);
 
   const currentLang = i18n.language === "de" ? "de" : "en";
@@ -80,7 +75,9 @@ export function WhatsNewModal({
       onRequestClose={onClose}
     >
       <View style={styles.centeredView}>
-        <View style={[styles.modalView, { backgroundColor: colors.card }]}>
+        <View
+          style={[styles.modalView, { backgroundColor: colors.cardBackground }]}
+        >
           <Text style={[styles.modalText, { color: colors.text }]}>
             {t("whatsNew.title")}
           </Text>
