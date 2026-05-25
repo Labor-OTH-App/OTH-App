@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/contexts/theme-context";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   KeyboardAvoidingView,
@@ -40,13 +40,14 @@ export function TextPromptModal({
   const styles = createStyles(colors);
   const { t } = useTranslation();
   const [value, setValue] = useState(initialValue ?? "");
+  const [prevVisible, setPrevVisible] = useState(visible);
 
-  // Reset the input each time the modal opens so it starts clean / pre-filled.
-  useEffect(() => {
+  if (visible !== prevVisible) {
+    setPrevVisible(visible);
     if (visible) {
       setValue(initialValue ?? "");
     }
-  }, [visible, initialValue]);
+  }
 
   return (
     <Modal
@@ -194,9 +195,10 @@ export function AddSubjectModal({
   const [pickerTarget, setPickerTarget] = useState<"start" | "end" | null>(
     null,
   );
+  const [prevVisible, setPrevVisible] = useState(visible);
 
-  // Pre-fill the form fresh every time the modal opens.
-  useEffect(() => {
+  if (visible !== prevVisible) {
+    setPrevVisible(visible);
     if (visible) {
       setTitle("");
       setLocation("");
@@ -207,7 +209,7 @@ export function AddSubjectModal({
       setError(null);
       setPickerTarget(null);
     }
-  }, [visible, initialDay, initialStart, initialEnd]);
+  }
 
   // Formats a Date to "HH:MM" for display and storage.
   const toTimeString = (date: Date): string =>
