@@ -247,7 +247,10 @@ export default function UntisScreen() {
                 .join(", ");
             }
 
-            const activityType = lesson.activityType || "";
+            const activityType =
+              typeof lesson.activityType === "string"
+                ? lesson.activityType
+                : "";
 
             const eventId = lesson.id
               ? `lesson-${lesson.id}`
@@ -720,9 +723,9 @@ export default function UntisScreen() {
       id: `cc-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
       title: payload.title,
       location: payload.location,
-      dayOfWeek: payload.dayOfWeek,
-      startTime: payload.startTime,
-      endTime: payload.endTime,
+      dayOfWeek: payload.dayOfWeek as CustomCourse["dayOfWeek"],
+      startTime: payload.startTime as CustomCourse["startTime"],
+      endTime: payload.endTime as CustomCourse["endTime"],
       weekInterval: payload.weekInterval,
       firstDate: firstOccurrence.toISOString(),
     };

@@ -8,10 +8,10 @@ import {
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
-import { QueryClient, useQuery } from "@tanstack/react-query";
-import Constants from "expo-constants";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import { QueryClient, useQuery } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
+import Constants from "expo-constants";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";

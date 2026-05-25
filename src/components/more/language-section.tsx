@@ -1,6 +1,6 @@
 import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
-import i18n, { setAppLanguage } from "@/i18n";
+import { setAppLanguage } from "@/i18n";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -13,7 +13,7 @@ const LANGUAGES = [
 
 export function LanguageSection() {
   const { colors } = useAppTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <>
