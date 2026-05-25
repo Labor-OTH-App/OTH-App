@@ -6,15 +6,15 @@ const CREDENTIALS_KEY = "webuntis_credentials";
 const COURSE_PREFS_KEY = "webuntis_course_prefs";
 const STARRED_COURSES_KEY = "webuntis_starred_courses";
 
-export interface StoredCredentials {
+export type StoredCredentials = {
   username: string;
   password: string;
-}
+};
 
-export interface StoredCoursePrefs {
+export type StoredCoursePrefs = {
   classId: string;
   courseName: string;
-}
+};
 
 // Credentials (secure storage)
 export async function loadCredentials(): Promise<StoredCredentials | null> {
@@ -108,7 +108,7 @@ type MM = `${0 | 1 | 2 | 3 | 4 | 5}${Digit}`;
 type TimeString = `${HH}:${MM}`;
 
 // One custom subject the user typed in (recurs inside its parent PC only).
-export interface CustomCourse {
+export type CustomCourse = {
   id: string;
   title: string;
   location?: string;
@@ -118,18 +118,18 @@ export interface CustomCourse {
   color?: string;
   weekInterval?: number; // every N weeks, must be >= 1 (default 1 = every week)
   firstDate?: string; // ISO date of the first occurrence (used to phase the recurrence)
-}
+};
 
 // One personalized calendar — many can coexist; each is a separate entry.
-export interface PersonalizedCalendar {
+export type PersonalizedCalendar = {
   id: string; // stable unique id
   name: string;
   baseClassId: string; // the regular course it's based on
   baseClassName: string; // remembered for the picker label
   hiddenSubjectIds: number[];
-  renames: { [subjectId: number]: string };
+  renames: Record<number, string>;
   customCourses: CustomCourse[];
-}
+};
 
 // Generates a stable unique id for a personalized calendar entry.
 function makePcId(): string {
@@ -157,7 +157,9 @@ export function makePersonalized(
 function normalizePc(
   parsed: Partial<PersonalizedCalendar>,
 ): PersonalizedCalendar | null {
-  if (!parsed.name || !parsed.baseClassId) return null;
+  if (!parsed.name || !parsed.baseClassId) {
+    return null;
+  }
   return {
     id: parsed.id ?? makePcId(),
     name: parsed.name,
@@ -173,9 +175,13 @@ function normalizePc(
 export async function loadPersonalizedList(): Promise<PersonalizedCalendar[]> {
   try {
     const saved = await AsyncStorage.getItem(PERSONALIZED_LIST_KEY);
-    if (!saved) return [];
+    if (!saved) {
+      return [];
+    }
     const arr = JSON.parse(saved);
-    if (!Array.isArray(arr)) return [];
+    if (!Array.isArray(arr)) {
+      return [];
+    }
     return arr
       .map((p) => normalizePc(p))
       .filter((p): p is PersonalizedCalendar => p !== null);

@@ -44,7 +44,9 @@ if (__DEV__) {
   const originalWarn = console.warn;
   console.warn = (...args: unknown[]) => {
     const msg = typeof args[0] === "string" ? args[0] : "";
-    if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) return;
+    if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) {
+      return;
+    }
     originalWarn(...args);
   };
 }

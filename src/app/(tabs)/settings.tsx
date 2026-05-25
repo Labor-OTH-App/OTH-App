@@ -1,11 +1,8 @@
 import CookieConsent from "@/components/cookie-consent";
 import { WhatsNewModal } from "@/components/whats-new-modal";
 import { hasStoredCredentials, useWebUntisAuth } from "@/contexts/auth-context";
-import {
-  ColorSchemePreference,
-  PRIMARY_COLORS,
-  useAppTheme,
-} from "@/contexts/theme-context";
+import type { ColorSchemePreference } from "@/contexts/theme-context";
+import { PRIMARY_COLORS, useAppTheme } from "@/contexts/theme-context";
 import i18n, { setAppLanguage } from "@/i18n";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -45,13 +42,30 @@ export default function SettingsScreen() {
   const [showWhatsNew, setShowWhatsNew] = useState(false);
 
   useEffect(() => {
-    checkWebUntisData();
+    void checkWebUntisData();
   }, []);
 
   const checkWebUntisData = async () => {
     const { hasCredentials, username: name } = await hasStoredCredentials();
     setHasWebUntisData(hasCredentials);
     setUsername(name);
+  };
+
+  const onAlertPress = async () => {
+    try {
+      await deleteAllData();
+      setHasWebUntisData(false);
+      setUsername(null);
+      Alert.alert(
+        t("webuntis.delete_success_title"),
+        t("webuntis.delete_success_message"),
+      );
+    } catch {
+      Alert.alert(
+        t("webuntis.delete_error_title"),
+        t("webuntis.delete_error_message"),
+      );
+    }
   };
 
   const handleDeleteWebUntisData = () => {
@@ -63,29 +77,14 @@ export default function SettingsScreen() {
         {
           text: t("webuntis.delete_button"),
           style: "destructive",
-          onPress: async () => {
-            try {
-              await deleteAllData();
-              setHasWebUntisData(false);
-              setUsername(null);
-              Alert.alert(
-                t("webuntis.delete_success_title"),
-                t("webuntis.delete_success_message"),
-              );
-            } catch {
-              Alert.alert(
-                t("webuntis.delete_error_title"),
-                t("webuntis.delete_error_message"),
-              );
-            }
-          },
+          onPress: () => void onAlertPress(),
         },
       ],
     );
   };
 
   const styles = createStyles(colors, colorScheme);
-  const appVersion = appConfig?.expo?.version ?? "1.0.0";
+  const appVersion = appConfig.expo.version;
   const { t } = useTranslation();
 
   return (

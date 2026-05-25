@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-interface LoginFormProps {
+type LoginFormProps = {
   username: string;
   password: string;
   saveCredentials: boolean;
@@ -21,7 +21,7 @@ interface LoginFormProps {
   onPasswordChange: (value: string) => void;
   onSaveCredentialsChange: (value: boolean) => void;
   onLogin: () => void;
-}
+};
 
 export function LoginForm({
   username,
