@@ -1,9 +1,9 @@
 import { useAppTheme } from "@/contexts/theme-context";
+import type { CookieSelectionEntry } from "@/utils/cookies-helper";
 import {
   CookieSelection,
-  CookieSelectionEntry,
-  loadCookieSelection,
   saveCookieSelection,
+  loadCookieSelection,
 } from "@/utils/cookies-helper";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useState } from "react";
@@ -27,12 +27,13 @@ export default function CookieConsent() {
     networkMode: "always",
   });
 
-  if (isLoading || !data)
+  if (isLoading || !data) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <ActivityIndicator size="large" />
       </View>
     );
+  }
   return <CookieConsentSelection initialSelection={data} />;
 }
 

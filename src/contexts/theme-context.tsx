@@ -1,27 +1,27 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { useColorScheme } from 'react-native';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { useColorScheme } from "react-native";
 
-const THEME_STORAGE_KEY = 'app_primary_color';
-const COLOR_SCHEME_STORAGE_KEY = 'app_color_scheme';
+const THEME_STORAGE_KEY = "app_primary_color";
+const COLOR_SCHEME_STORAGE_KEY = "app_color_scheme";
 
-export type ColorSchemePreference = 'light' | 'dark' | 'system';
+export type ColorSchemePreference = "light" | "dark" | "system";
 
 // Available primary colors for user selection
 export const PRIMARY_COLORS = [
-  { name: 'Blue', value: '#007AFF' },
-  { name: 'Green', value: '#34C759' },
-  { name: 'Orange', value: '#FF9500' },
-  { name: 'Purple', value: '#AF52DE' },
-  { name: 'Red', value: '#FF3B30' },
-  { name: 'Teal', value: '#5AC8FA' },
-  { name: 'Pink', value: '#FF2D55' },
-  { name: 'Indigo', value: '#5856D6' },
+  { name: "Blue", value: "#007AFF" },
+  { name: "Green", value: "#34C759" },
+  { name: "Orange", value: "#FF9500" },
+  { name: "Purple", value: "#AF52DE" },
+  { name: "Red", value: "#FF3B30" },
+  { name: "Teal", value: "#5AC8FA" },
+  { name: "Pink", value: "#FF2D55" },
+  { name: "Indigo", value: "#5856D6" },
 ] as const;
 
-export type PrimaryColorValue = typeof PRIMARY_COLORS[number]['value'];
+export type PrimaryColorValue = (typeof PRIMARY_COLORS)[number]["value"];
 
-export interface ThemeColors {
+export type ThemeColors = {
   primary: string;
   background: string;
   surface: string;
@@ -39,26 +39,27 @@ export interface ThemeColors {
   tabBarBorder: string;
 }
 
-interface ThemeContextType {
+type ThemeContextType = {
   primaryColor: string;
   setPrimaryColor: (color: string) => void;
-  colorScheme: 'light' | 'dark';
+  colorScheme: "light" | "dark";
   colorSchemePreference: ColorSchemePreference;
   setColorSchemePreference: (preference: ColorSchemePreference) => void;
   colors: ThemeColors;
-}
+};
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function AppThemeProvider({ children }: { children: React.ReactNode }) {
   const systemColorScheme = useColorScheme();
-  const [colorSchemePreference, setColorSchemePreferenceState] = useState<ColorSchemePreference>('system');
-  const [primaryColor, setPrimaryColorState] = useState<string>('#007AFF');
+  const [colorSchemePreference, setColorSchemePreferenceState] =
+    useState<ColorSchemePreference>("system");
+  const [primaryColor, setPrimaryColorState] = useState<string>("#007AFF");
 
   // Determine effective color scheme based on preference
-  const colorScheme: 'light' | 'dark' = 
-    colorSchemePreference === 'system' 
-      ? (systemColorScheme ?? 'light') 
+  const colorScheme: "light" | "dark" =
+    colorSchemePreference === "system"
+      ? (systemColorScheme ?? "light")
       : colorSchemePreference;
 
   useEffect(() => {
@@ -71,14 +72,14 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
         if (savedColor) {
           setPrimaryColorState(savedColor);
         }
-        if (savedScheme && ['light', 'dark', 'system'].includes(savedScheme)) {
+        if (savedScheme && ["light", "dark", "system"].includes(savedScheme)) {
           setColorSchemePreferenceState(savedScheme as ColorSchemePreference);
         }
       } catch (e) {
-        console.error('Failed to load theme settings:', e);
+        console.error("Failed to load theme settings:", e);
       }
     };
-    loadSettings();
+    void loadSettings();
   }, []);
 
   const setPrimaryColor = async (color: string) => {
@@ -86,16 +87,18 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
       await AsyncStorage.setItem(THEME_STORAGE_KEY, color);
       setPrimaryColorState(color);
     } catch (e) {
-      console.error('Failed to save primary color:', e);
+      console.error("Failed to save primary color:", e);
     }
   };
 
-  const setColorSchemePreference = async (preference: ColorSchemePreference) => {
+  const setColorSchemePreference = async (
+    preference: ColorSchemePreference,
+  ) => {
     try {
       await AsyncStorage.setItem(COLOR_SCHEME_STORAGE_KEY, preference);
       setColorSchemePreferenceState(preference);
     } catch (e) {
-      console.error('Failed to save color scheme:', e);
+      console.error("Failed to save color scheme:", e);
     }
   };
 
@@ -136,7 +139,16 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
       };
 
   return (
-    <ThemeContext.Provider value={{ primaryColor, setPrimaryColor, colorScheme, colorSchemePreference, setColorSchemePreference, colors }}>
+    <ThemeContext.Provider
+      value={{
+        primaryColor,
+        setPrimaryColor,
+        colorScheme,
+        colorSchemePreference,
+        setColorSchemePreference,
+        colors,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );
@@ -145,7 +157,7 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
 export function useAppTheme() {
   const context = useContext(ThemeContext);
   if (context === undefined) {
-    throw new Error('useAppTheme must be used within an AppThemeProvider');
+    throw new Error("useAppTheme must be used within an AppThemeProvider");
   }
   return context;
 }

@@ -1,44 +1,43 @@
-import {
-    CourseInfo,
-    CourseSelection,
-} from "@/components/untis/course-selection";
+import type { CourseInfo } from "@/components/untis/course-selection";
+import { CourseSelection } from "@/components/untis/course-selection";
 import { LoginForm } from "@/components/untis/login-form";
+import type { AddSubjectPayload } from "@/components/untis/personalized-modals";
 import {
   ActionSheetModal,
   AddSubjectModal,
-  AddSubjectPayload,
   TextPromptModal,
 } from "@/components/untis/personalized-modals";
+import type { RoomInfo } from "@/components/untis/room-search";
+import { BUILDINGS, RoomSearch } from "@/components/untis/room-search";
 import {
-  BUILDINGS,
-  RoomInfo,
-  RoomSearch,
-} from "@/components/untis/room-search";
-import { TimetableView } from "@/components/untis/timetable-view";
-import { ActiveView, ViewSwitch } from "@/components/untis/view-switch";
+  TimetableView,
+  type CalendarEvent,
+} from "@/components/untis/timetable-view";
+import type { ActiveView } from "@/components/untis/view-switch";
+import { ViewSwitch } from "@/components/untis/view-switch";
 import { useWebUntisAuth } from "@/contexts/auth-context";
 import { useAppTheme } from "@/contexts/theme-context";
-import { WebUntisClient } from "@/services/webuntis-client";
+import { WebUntisClient, type UntisLesson } from "@/services/webuntis-client";
 import {
     formatDateToUntis,
     formatTimeToUntis,
     getMonday,
     parseUntisDateTime,
 } from "@/utils/untis-helpers";
+import type { CustomCourse, PersonalizedCalendar } from "@/utils/untis-storage";
 import {
   clearCredentials,
-  CustomCourse,
   loadCoursePrefs,
   loadCredentials,
   loadPersonalizedList,
   loadStarredCourses,
   makePersonalized,
-  PersonalizedCalendar,
   saveCoursePrefs,
   saveCredentials,
   savePersonalizedList,
   saveStarredCourses,
 } from "@/utils/untis-storage";
+import type { CalendarKitHandle, OnEventResponse } from "@howljs/calendar-kit";
 import React, {
   useCallback,
   useEffect,
@@ -64,7 +63,7 @@ const COURSE_COLORS = [
   "#A1887F", // Brown
   "#90A4AE", // Blue grey
   "#F06292", // Pink
-];
+] as const;
 
 export default function UntisScreen() {
   const { colors } = useAppTheme();
@@ -149,10 +148,12 @@ export default function UntisScreen() {
   );
 
   // Timetable state
-  const [events, setEvents] = useState<any[]>([]);
+  const [events, setEvents] = useState<
+    (CalendarEvent & Record<string, unknown>)[]
+  >([]);
   const [currentDate] = useState(new Date());
   const pivotDate = getMonday(currentDate);
-  const calendarRef = useRef<any>(null);
+  const calendarRef = useRef<CalendarKitHandle>(null);
   const [loadedWeeks, setLoadedWeeks] = useState<Set<string>>(new Set());
 
   // Subject color tracking (per component instance)
@@ -164,11 +165,12 @@ export default function UntisScreen() {
     if (!map.has(subjectId)) {
       map.set(
         subjectId,
-        COURSE_COLORS[colorIndexRef.current % COURSE_COLORS.length],
+        COURSE_COLORS[colorIndexRef.current % COURSE_COLORS.length] ??
+          COURSE_COLORS[0],
       );
       colorIndexRef.current++;
     }
-    return map.get(subjectId)!;
+    return map.get(subjectId) ?? COURSE_COLORS[0];
   }, []);
 
   const resetSubjectColors = useCallback((): void => {
@@ -200,10 +202,12 @@ export default function UntisScreen() {
 
   const fetchTimetableForClass = useCallback(
     async (courseId: string, forDate?: Date, isBackground = false) => {
-      if (!isBackground) setLoading(true);
+      if (!isBackground) {
+        setLoading(true);
+      }
 
       try {
-        const dateToUse = forDate || currentDate;
+        const dateToUse = forDate ?? currentDate;
         const monday = getMonday(dateToUse);
         const endDate = new Date(monday);
         endDate.setDate(monday.getDate() + 6);
@@ -211,7 +215,7 @@ export default function UntisScreen() {
         const start = formatDateToUntis(monday);
         const end = formatDateToUntis(endDate);
 
-        const weekKey = monday.toISOString().split("T")[0];
+        const weekKey = monday.toISOString().split("T")[0] ?? "";
         setLoadedWeeks((prev) => new Set([...prev, weekKey]));
 
         const lessons = await client.getTimetable(
@@ -220,51 +224,53 @@ export default function UntisScreen() {
           end,
         );
 
-        const newEvents = lessons.map((lesson: any, index: number) => {
-          const sTime = parseUntisDateTime(lesson.date, lesson.startTime);
-          const eTime = parseUntisDateTime(lesson.date, lesson.endTime);
+        const newEvents = lessons.map(
+          (lesson: UntisLesson & Record<string, unknown>, index) => {
+            const sTime = parseUntisDateTime(lesson.date, lesson.startTime);
+            const eTime = parseUntisDateTime(lesson.date, lesson.endTime);
 
-          let title = "Unknown";
-          let fullTitle = "Unknown";
-          let subjectId = 0;
-          if (lesson.su?.length > 0) {
-            const su = lesson.su[0];
-            title = su.name || "Subject";
-            fullTitle = su.longname || su.name || "Subject";
-            subjectId = su.id || 0;
-          }
+            let title = "Unknown";
+            let fullTitle = "Unknown";
+            let subjectId = 0;
+            if (lesson.su.length > 0) {
+              const su = lesson.su[0];
+              title = su?.name || "Subject";
+              fullTitle = su?.longName || su?.name || "Subject";
+              subjectId = su?.id ?? 0;
+            }
 
-          let location = "";
-          if (lesson.ro?.length > 0) {
-            location = lesson.ro
-              .map((r: any) => r.name || "")
-              .filter(Boolean)
-              .join(", ");
-          }
+            let location = "";
+            if (lesson.ro.length > 0) {
+              location = lesson.ro
+                .map((r) => r.name || "")
+                .filter(Boolean)
+                .join(", ");
+            }
 
-          const activityType = lesson.activityType || "";
+            const activityType = lesson.activityType || "";
 
-          const eventId = lesson.id
-            ? `lesson-${lesson.id}`
-            : `${lesson.date}-${lesson.startTime}-${lesson.endTime}-${lesson.su?.[0]?.id || "x"}-${lesson.ro?.[0]?.id || "x"}-${index}`;
+            const eventId = lesson.id
+              ? `lesson-${lesson.id}`
+              : `${lesson.date}-${lesson.startTime}-${lesson.endTime}-${lesson.su[0]?.id ?? "x"}-${lesson.ro[0]?.id ?? "x"}-${index}`;
 
-          const eventColor = subjectId
-            ? getColorForSubject(subjectId)
-            : colors.primary;
+            const eventColor = subjectId
+              ? getColorForSubject(subjectId)
+              : colors.primary;
 
-          return {
-            id: eventId,
-            title,
-            fullTitle,
-            start: { dateTime: sTime.toISOString() },
-            end: { dateTime: eTime.toISOString() },
-            location,
-            activityType,
-            color: eventColor,
-            subjectId,
-            rawName: title,
-          };
-        });
+            return {
+              id: eventId,
+              title,
+              fullTitle,
+              start: { dateTime: sTime.toISOString() },
+              end: { dateTime: eTime.toISOString() },
+              location,
+              activityType,
+              color: eventColor,
+              subjectId,
+              rawName: title,
+            };
+          },
+        );
 
         setEvents((prev) => {
           const existingIds = new Set(prev.map((e) => e.id));
@@ -273,14 +279,16 @@ export default function UntisScreen() {
           );
           return [...prev, ...uniqueNewEvents];
         });
-      } catch (e: any) {
+      } catch (e: unknown) {
         if (!isBackground) {
-          Alert.alert(t("errors.fetch_failed"), e.message);
+          Alert.alert(t("errors.fetch_failed"), (e as Error).message);
         } else {
-          console.error("Background fetch failed:", e.message);
+          console.error("Background fetch failed:", (e as Error).message);
         }
       } finally {
-        if (!isBackground) setLoading(false);
+        if (!isBackground) {
+          setLoading(false);
+        }
       }
     },
     [client, currentDate, colors.primary, t, getColorForSubject],
@@ -305,7 +313,7 @@ export default function UntisScreen() {
             setClassId(coursePrefs.classId);
             setSelectedCourseName(coursePrefs.courseName);
             // Directly call fetch — no setTimeout needed since we pass the ID directly
-            fetchTimetableForClass(coursePrefs.classId);
+            void fetchTimetableForClass(coursePrefs.classId);
           }
         } catch (loginError) {
           console.error("Auto-login failed:", loginError);
@@ -326,7 +334,7 @@ export default function UntisScreen() {
 
   // Load saved data on mount
   useEffect(() => {
-    loadSavedData();
+    void loadSavedData();
   }, [loadSavedData]);
 
   // Handle logout from settings
@@ -368,12 +376,12 @@ export default function UntisScreen() {
       setIsLoggedIn(true);
 
       if (classId) {
-        fetchTimetableForClass(classId);
+        void fetchTimetableForClass(classId);
       } else {
-        fetchAvailableCourses();
+        void fetchAvailableCourses();
       }
-    } catch (e: any) {
-      Alert.alert(t("untis.login.login_failed_title"), e.message);
+    } catch (e: unknown) {
+      Alert.alert(t("untis.login.login_failed_title"), (e as Error).message);
     } finally {
       setLoading(false);
     }
@@ -383,7 +391,7 @@ export default function UntisScreen() {
     setLoading(true);
     try {
       const classes = await client.getClasses();
-      const courses: CourseInfo[] = classes.map((c: any) => ({
+      const courses: CourseInfo[] = classes.map((c) => ({
         id: c.id,
         name: c.name,
         longName: c.longName || c.name,
@@ -391,8 +399,8 @@ export default function UntisScreen() {
       courses.sort((a, b) => a.name.localeCompare(b.name));
       setAvailableCourses(courses);
       setShowCourseSelection(true);
-    } catch (e: any) {
-      Alert.alert(t("errors.failed_to_load_courses"), e.message);
+    } catch (e: unknown) {
+      Alert.alert(t("errors.failed_to_load_courses"), (e as Error).message);
     } finally {
       setLoading(false);
     }
@@ -408,8 +416,10 @@ export default function UntisScreen() {
     setLoadedWeeks(new Set());
     resetSubjectColors();
 
-    await saveCoursePrefs(course.id.toString(), course.name);
-    fetchTimetableForClass(course.id.toString());
+    await Promise.all([
+      saveCoursePrefs(course.id.toString(), course.name),
+      fetchTimetableForClass(course.id.toString()),
+    ]);
   };
 
   const handleDateChanged = useCallback(
@@ -418,9 +428,9 @@ export default function UntisScreen() {
       const monday = getMonday(newDate);
       const weekKey = monday.toISOString().split("T")[0];
 
-      if (!loadedWeeks.has(weekKey) && classId && isLoggedIn) {
+      if (weekKey && !loadedWeeks.has(weekKey) && classId && isLoggedIn) {
         setLoadedWeeks((prev) => new Set([...prev, weekKey]));
-        fetchTimetableForClass(classId, monday, true);
+        void fetchTimetableForClass(classId, monday, true);
       }
     },
     [loadedWeeks, classId, isLoggedIn, fetchTimetableForClass],
@@ -429,12 +439,14 @@ export default function UntisScreen() {
   const handleRefresh = () => {
     setLoadedWeeks(new Set());
     setEvents([]);
-    if (classId) fetchTimetableForClass(classId);
+    if (classId) {
+      void fetchTimetableForClass(classId);
+    }
   };
 
   const handleChangeCourse = () => {
     setShowCourseSelection(true);
-    fetchAvailableCourses();
+    void fetchAvailableCourses();
   };
 
   const handleToggleStar = async (courseId: number) => {
@@ -493,8 +505,11 @@ export default function UntisScreen() {
 
       rooms.sort((a, b) => a.name.localeCompare(b.name));
       setFreeRooms(rooms);
-    } catch (e: any) {
-      Alert.alert(t("errors.search_failed"), e.message);
+    } catch (e: unknown) {
+      Alert.alert(
+        t("errors.search_failed"),
+        e instanceof Error ? e.message : String(e),
+      );
     } finally {
       setRoomSearchLoading(false);
     }
@@ -519,7 +534,9 @@ export default function UntisScreen() {
 
   // Events passed to the calendar — overrides apply ONLY in the personalized view.
   const visibleEvents = useMemo(() => {
-    if (!personalized) return events;
+    if (!personalized) {
+      return events as CalendarEvent[]; // No overrides when not in a PC
+    }
     return buildPersonalizedEvents(events, personalized, colors.primary);
   }, [events, personalized, colors.primary]);
 
@@ -529,14 +546,16 @@ export default function UntisScreen() {
   // Switches the timetable into a personalized calendar (refetches if base differs).
   const handleEnterPC = (pcId: string) => {
     const target = personalizedList.find((p) => p.id === pcId);
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     if (classId !== target.baseClassId) {
       setClassId(target.baseClassId);
       setSelectedCourseName(target.baseClassName);
       setEvents([]);
       setLoadedWeeks(new Set());
       resetSubjectColors();
-      fetchTimetableForClass(target.baseClassId);
+      void fetchTimetableForClass(target.baseClassId);
     }
     setViewingPCId(target.id);
     setEditMode(false);
@@ -548,12 +567,14 @@ export default function UntisScreen() {
       ? personalizedList.map((p) => (p.id === next.id ? next : p))
       : [...personalizedList, next];
     setPersonalizedList(list);
-    savePersonalizedList(list);
+    void savePersonalizedList(list);
   };
 
   // Wipes hides/renames/custom courses for the active PC, keeping its name.
   const handleResetPC = () => {
-    if (!personalized) return;
+    if (!personalized) {
+      return;
+    }
     Alert.alert(
       t("untis.personalize.reset_title"),
       t("untis.personalize.reset_message"),
@@ -578,7 +599,9 @@ export default function UntisScreen() {
 
   // Deletes the active PC entirely and falls back to the underlying base course view.
   const handleDeletePC = () => {
-    if (!personalized) return;
+    if (!personalized) {
+      return;
+    }
     Alert.alert(
       t("untis.personalize.delete_title"),
       t("untis.personalize.delete_message"),
@@ -592,7 +615,7 @@ export default function UntisScreen() {
               (p) => p.id !== personalized.id,
             );
             setPersonalizedList(list);
-            savePersonalizedList(list);
+            void savePersonalizedList(list);
             setViewingPCId(null);
           },
         },
@@ -602,7 +625,9 @@ export default function UntisScreen() {
 
   // Runs the queued action immediately when in a PC, otherwise asks for a name first.
   const dispatchAction = (action: PendingAction) => {
-    if (!classId) return;
+    if (!classId) {
+      return;
+    }
     if (!personalized) {
       setPendingAction(action);
       setPcNameModal(true);
@@ -627,7 +652,7 @@ export default function UntisScreen() {
         subjectId: action.subjectId,
         current: action.currentName,
       });
-    } else if (action.type === "add") {
+    } else {
       setAddModal({
         visible: true,
         day: action.day,
@@ -710,10 +735,10 @@ export default function UntisScreen() {
 
   // Shows the subject popup. In edit mode it offers Delete/Rename (or Remove
   // for a custom subject); otherwise it's a read-only details view.
-  const handlePressEvent = (event: any) => {
+  const handlePressEvent = (event: OnEventResponse) => {
     lastEventPressRef.current = Date.now();
-    const startDate = new Date(event.start.dateTime);
-    const endDate = new Date(event.end.dateTime);
+    const startDate = new Date(event.start.dateTime ?? "");
+    const endDate = new Date(event.end.dateTime ?? "");
     const start = startDate.toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
@@ -723,7 +748,9 @@ export default function UntisScreen() {
       minute: "2-digit",
     });
     const lines: string[] = [`🕐 ${start} - ${end}`];
-    if (event.location) lines.push(`📍 ${event.location}`);
+    if (event.location) {
+      lines.push(`📍 ${event.location}`);
+    }
     const title = event.fullTitle || event.title || "";
 
     const isCustom = event.activityType === "custom";
@@ -749,7 +776,7 @@ export default function UntisScreen() {
 
     if (subjectId) {
       const abbreviation = (event.rawName as string) || event.title || "";
-      const currentName = personalized?.renames?.[subjectId] ?? abbreviation;
+      const currentName = personalized?.renames[subjectId] ?? abbreviation;
       Alert.alert(title, lines.join("\n"), [
         { text: t("untis.personalize.close"), style: "cancel" },
         {
@@ -775,10 +802,14 @@ export default function UntisScreen() {
 
   // Removes a custom course (id like "custom-<ccId>-<weekKey>") from the active PC.
   const removeCustomCourse = (eventId: string) => {
-    if (!personalized) return;
+    if (!personalized) {
+      return;
+    }
     const match = /^custom-(cc-\d+-\d+)-/.exec(eventId);
     const ccId = match ? match[1] : null;
-    if (!ccId) return;
+    if (!ccId) {
+      return;
+    }
     upsertPc({
       ...personalized,
       customCourses: personalized.customCourses.filter((c) => c.id !== ccId),
@@ -788,8 +819,12 @@ export default function UntisScreen() {
   // Opens the Add modal pre-filled from the empty slot the user tapped (1.5h default).
   // Only fires in edit mode; suppressed for ~250ms after a subject tap.
   const handlePressEmpty = (date: Date) => {
-    if (!editMode) return;
-    if (Date.now() - lastEventPressRef.current < 250) return;
+    if (!editMode) {
+      return;
+    }
+    if (Date.now() - lastEventPressRef.current < 250) {
+      return;
+    }
     const slot = slotFromDate(date);
     dispatchAction({
       type: "add",
@@ -800,7 +835,9 @@ export default function UntisScreen() {
 
   // Opens the action-sheet modal with calendar-level actions (rename / reset / delete).
   const handleShowMore = () => {
-    if (!personalized) return;
+    if (!personalized) {
+      return;
+    }
     setMoreMenuVisible(true);
   };
 
@@ -821,7 +858,9 @@ export default function UntisScreen() {
   // Opens the rename-PC modal for the entry the user tapped in the list.
   const handleStartRenamePc = (pcId: string) => {
     const target = personalizedList.find((p) => p.id === pcId);
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     setRenamePcModal({ visible: true, pcId, current: target.name });
   };
 
@@ -901,7 +940,7 @@ export default function UntisScreen() {
           events={visibleEvents}
           loading={loading}
           pivotDate={pivotDate}
-          calendarRef={calendarRef}
+          calendarRef={calendarRef as React.RefObject<CalendarKitHandle>}
           onDateChanged={handleDateChanged}
           onChangeCourse={handleChangeCourse}
           onRefresh={handleRefresh}
@@ -1024,16 +1063,19 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
 
 // Applies the PC overrides (hides + renames) and merges in the user's custom courses.
 function buildPersonalizedEvents(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   rawEvents: any[],
   pc: PersonalizedCalendar,
   defaultColor: string,
-): any[] {
+): CalendarEvent[] {
   const hidden = new Set(pc.hiddenSubjectIds);
   const filtered = rawEvents
     .filter((e) => !e.subjectId || !hidden.has(e.subjectId))
     .map((e) => {
       const override = e.subjectId ? pc.renames[e.subjectId] : undefined;
-      if (!override) return e;
+      if (!override) {
+        return e;
+      }
       return { ...e, title: override, fullTitle: override };
     });
   const custom = generateCustomEvents(pc.customCourses, defaultColor);
@@ -1051,10 +1093,16 @@ function mondayPlusDay(monday: Date, dayOfWeek: number): Date {
 // True when the given week's Monday is on the recurrence cycle of the course.
 function weekMatchesRecurrence(weekMonday: Date, c: CustomCourse): boolean {
   const interval = c.weekInterval && c.weekInterval > 0 ? c.weekInterval : 1;
-  if (interval === 1) return true;
-  if (!c.firstDate) return true;
+  if (interval === 1) {
+    return true;
+  }
+  if (!c.firstDate) {
+    return true;
+  }
   const first = new Date(c.firstDate);
-  if (isNaN(first.getTime())) return true;
+  if (isNaN(first.getTime())) {
+    return true;
+  }
   const firstMonday = new Date(first);
   const dayShift = (first.getDay() + 6) % 7; // 0 = Monday
   firstMonday.setDate(first.getDate() - dayShift);
@@ -1071,8 +1119,10 @@ function weekMatchesRecurrence(weekMonday: Date, c: CustomCourse): boolean {
 function generateCustomEvents(
   customCourses: CustomCourse[],
   defaultColor: string,
-): any[] {
-  if (customCourses.length === 0) return [];
+): CalendarEvent[] {
+  if (customCourses.length === 0) {
+    return [];
+  }
   const WEEKS_BACK = 8;
   const WEEKS_FORWARD = 40;
   const today = new Date();
@@ -1080,22 +1130,26 @@ function generateCustomEvents(
   centerMonday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
   centerMonday.setHours(0, 0, 0, 0);
 
-  const out: any[] = [];
+  const out: CalendarEvent[] = [];
   for (let w = -WEEKS_BACK; w <= WEEKS_FORWARD; w++) {
     const monday = new Date(centerMonday);
     monday.setDate(centerMonday.getDate() + w * 7);
     const weekKey = monday.toISOString().split("T")[0];
     for (const c of customCourses) {
-      if (!weekMatchesRecurrence(monday, c)) continue;
+      if (!weekMatchesRecurrence(monday, c)) {
+        continue;
+      }
       const date = new Date(monday);
       date.setDate(monday.getDate() + (c.dayOfWeek - 1));
       const [sh, sm] = c.startTime.split(":").map((n) => parseInt(n, 10));
       const [eh, em] = c.endTime.split(":").map((n) => parseInt(n, 10));
-      if ([sh, sm, eh, em].some((v) => isNaN(v))) continue;
+      if ([sh, sm, eh, em].some((v) => v !== undefined && isNaN(v))) {
+        continue;
+      }
       const start = new Date(date);
-      start.setHours(sh, sm, 0, 0);
+      start.setHours(sh ?? 0, sm ?? 0, 0, 0);
       const end = new Date(date);
-      end.setHours(eh, em, 0, 0);
+      end.setHours(eh ?? 0, em ?? 0, 0, 0);
       out.push({
         id: `custom-${c.id}-${weekKey}`,
         title: c.title,

@@ -12,17 +12,17 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export interface CourseInfo {
+export type CourseInfo = {
   id: number;
   name: string;
   longName: string;
-}
+};
 
-interface PersonalizedListEntry {
+type PersonalizedListEntry = {
   id: string;
   name: string;
   baseClassName: string;
-}
+};
 
 type CourseSelectionProps = {
   courses: CourseInfo[];
@@ -110,33 +110,29 @@ export function CourseSelection({
           />
         ) : (
           <ScrollView>
-            {personalizedList &&
-              personalizedList.length > 0 &&
-              onSelectPersonalized && (
-                <>
-                  <Text style={styles.sectionHeader}>
-                    {t("untis.courseSelection.personalized")}
-                  </Text>
-                  {personalizedList.map((pc) => (
-                    <View key={pc.id}>
-                      <View style={styles.courseItemRow}>
-                        <Pressable
-                          style={styles.courseItem}
-                          onPress={() => onSelectPersonalized(pc.id)}
-                        >
-                          <Text
-                            style={styles.courseName}
-                          >{`★ ${pc.name}`}</Text>
-                          <Text style={styles.courseLongName}>
-                            {pc.baseClassName}
-                          </Text>
-                        </Pressable>
-                      </View>
-                      <View style={styles.separator} />
+            {personalizedList && personalizedList.length > 0 && (
+              <>
+                <Text style={styles.sectionHeader}>
+                  {t("untis.courseSelection.personalized")}
+                </Text>
+                {personalizedList.map((pc) => (
+                  <View key={pc.id}>
+                    <View style={styles.courseItemRow}>
+                      <Pressable
+                        style={styles.courseItem}
+                        onPress={() => onSelectPersonalized(pc.id)}
+                      >
+                        <Text style={styles.courseName}>{`★ ${pc.name}`}</Text>
+                        <Text style={styles.courseLongName}>
+                          {pc.baseClassName}
+                        </Text>
+                      </Pressable>
                     </View>
-                  ))}
-                </>
-              )}
+                    <View style={styles.separator} />
+                  </View>
+                ))}
+              </>
+            )}
 
             {starredCourses.length > 0 && (
               <>

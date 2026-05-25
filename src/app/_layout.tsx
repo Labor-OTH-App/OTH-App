@@ -1,3 +1,4 @@
+import { WhatsNewModal } from "@/components/whats-new-modal";
 import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
 import { WidgetsProvider } from "@/contexts/widgets-context";
@@ -7,11 +8,17 @@ import {
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
+import Constants from "expo-constants";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
-import { QueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
 import { LogBox, useColorScheme } from "react-native";
 import {
   configureReanimatedLogger,
@@ -54,7 +61,9 @@ if (__DEV__) {
   const originalWarn = console.warn;
   console.warn = (...args: unknown[]) => {
     const msg = typeof args[0] === "string" ? args[0] : "";
-    if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) return;
+    if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) {
+      return;
+    }
     originalWarn(...args);
   };
 }
@@ -65,6 +74,41 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
+
+  const { data: lastSeenVersion, isSuccess } = useQuery(
+    {
+      queryKey: ["lastSeenVersion"],
+      queryFn: async () => {
+        try {
+          return (await AsyncStorage.getItem("lastSeenVersion")) || null;
+        } catch (e) {
+          console.error("Failed to load last seen version", e);
+          return null;
+        }
+      },
+    },
+    queryClient,
+  );
+
+  useEffect(() => {
+    if (isSuccess) {
+      const currentVersion = Constants.expoConfig?.version || "1.0.0";
+      if (lastSeenVersion !== currentVersion) {
+        setShowWhatsNew(true);
+      }
+    }
+  }, [lastSeenVersion, isSuccess]);
+
+  const handleCloseWhatsNew = async () => {
+    try {
+      const currentVersion = Constants.expoConfig?.version || "1.0.0";
+      await AsyncStorage.setItem("lastSeenVersion", currentVersion);
+    } catch (e) {
+      console.error("Failed to save last seen version", e);
+    }
+    setShowWhatsNew(false);
+  };
 
   return (
     <PersistQueryClientProvider client={queryClient} persistOptions={{ persister }}>
@@ -75,6 +119,10 @@ export default function RootLayout() {
               <Stack>
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               </Stack>
+			  <WhatsNewModal
+              visible={showWhatsNew}
+              onClose={handleCloseWhatsNew}
+            />
               <StatusBar style="auto" />
             </ThemeProvider>
           </WidgetsProvider>

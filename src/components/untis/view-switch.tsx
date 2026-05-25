@@ -5,10 +5,10 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export type ActiveView = "stundenplan" | "raumsuche";
 
-interface ViewSwitchProps {
+type ViewSwitchProps = {
   activeView: ActiveView;
   onViewChange: (view: ActiveView) => void;
-}
+};
 
 export function ViewSwitch({ activeView, onViewChange }: ViewSwitchProps) {
   const { colors } = useAppTheme();
