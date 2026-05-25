@@ -28,9 +28,13 @@ export function LanguageSection() {
                 s.chip,
                 {
                   backgroundColor:
-                    i18n.language === lang.code ? colors.primary : colors.surface,
+                    i18n.language === lang.code
+                      ? colors.primary
+                      : colors.surface,
                   borderColor:
-                    i18n.language === lang.code ? colors.primary : colors.border,
+                    i18n.language === lang.code
+                      ? colors.primary
+                      : colors.border,
                 },
                 idx === 0 && s.chipEdge,
                 idx === LANGUAGES.length - 1 && s.chipEdge,

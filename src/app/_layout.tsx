@@ -8,11 +8,7 @@ import {
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
-import {
-  QueryClient,
-  QueryClientProvider,
-  useQuery,
-} from "@tanstack/react-query";
+import { QueryClient, useQuery } from "@tanstack/react-query";
 import Constants from "expo-constants";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
@@ -24,6 +20,8 @@ import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
 } from "react-native-reanimated";
+
+import "@/i18n";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -38,8 +36,6 @@ const persister = createAsyncStoragePersister({
   storage: AsyncStorage,
   key: "oth_query_cache",
 });
-
-import "@/i18n";
 
 // Suppress Reanimated warnings from @howljs/calendar-kit
 configureReanimatedLogger({
@@ -111,18 +107,23 @@ export default function RootLayout() {
   };
 
   return (
-    <PersistQueryClientProvider client={queryClient} persistOptions={{ persister }}>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{ persister }}
+    >
       <AppThemeProvider>
         <WebUntisAuthProvider>
           <WidgetsProvider>
-            <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+            <ThemeProvider
+              value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+            >
               <Stack>
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               </Stack>
-			  <WhatsNewModal
-              visible={showWhatsNew}
-              onClose={handleCloseWhatsNew}
-            />
+              <WhatsNewModal
+                visible={showWhatsNew}
+                onClose={handleCloseWhatsNew}
+              />
               <StatusBar style="auto" />
             </ThemeProvider>
           </WidgetsProvider>

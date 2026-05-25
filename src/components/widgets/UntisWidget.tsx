@@ -1,49 +1,52 @@
-import { FontSize, FontWeight, Radius, Spacing } from '@/constants/design';
-import { useAppTheme } from '@/contexts/theme-context';
-import { WebUntisClient } from '@/services/webuntis-client';
-import { formatDateToUntis, formatTimeForDisplay, getMonday } from '@/utils/untis-helpers';
-import { loadCoursePrefs, loadCredentials } from '@/utils/untis-storage';
-import { Ionicons } from '@expo/vector-icons';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
-import { SkeletonBlock } from './SkeletonRow';
-import { WidgetShell } from './WidgetShell';
+import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
+import { useAppTheme } from "@/contexts/theme-context";
+import { WebUntisClient } from "@/services/webuntis-client";
+import {
+  formatDateToUntis,
+  formatTimeForDisplay,
+  getMonday,
+} from "@/utils/untis-helpers";
+import { loadCoursePrefs, loadCredentials } from "@/utils/untis-storage";
+import { Ionicons } from "@expo/vector-icons";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { StyleSheet, Text, View } from "react-native";
+import { SkeletonBlock } from "./SkeletonRow";
+import { WidgetShell } from "./WidgetShell";
 
-interface NextLesson {
+type NextLesson = {
   subject: string;
   room: string;
   startTime: string;
   endTime: string;
   isNow: boolean;
-}
+};
 
 type UntisResult =
-  | { type: 'lesson'; lesson: NextLesson }
-  | { type: 'free'; message: string }
-  | { type: 'no_credentials' }
-  | { type: 'error' };
+  | { type: "lesson"; lesson: NextLesson }
+  | { type: "free"; message: string }
+  | { type: "no_credentials" }
+  | { type: "error" };
 
-interface UntisWidgetProps {
+type UntisWidgetProps = {
   editMode?: boolean;
   dragHandle?: React.ReactNode;
-}
+};
 
 export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
   const [result, setResult] = useState<UntisResult | null>(null);
   const [loading, setLoading] = useState(true);
-  const mountedRef = useRef(true);
+  const mountedRef = useRef<boolean>(true);
 
   const load = useCallback(async () => {
-    if (!mountedRef.current) return;
     setLoading(true);
     try {
       const creds = await loadCredentials();
       if (!creds) {
         if (mountedRef.current) {
-          setResult({ type: 'no_credentials' });
+          setResult({ type: "no_credentials" });
           setLoading(false);
         }
         return;
@@ -52,7 +55,7 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
       const prefs = await loadCoursePrefs();
       if (!prefs) {
         if (mountedRef.current) {
-          setResult({ type: 'error' });
+          setResult({ type: "error" });
           setLoading(false);
         }
         return;
@@ -68,14 +71,18 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
       friday.setDate(monday.getDate() + 4);
       const endDate = formatDateToUntis(friday);
 
-      const lessons = await client.getTimetable(parseInt(prefs.classId), startDate, endDate);
+      const lessons = await client.getTimetable(
+        parseInt(prefs.classId),
+        startDate,
+        endDate,
+      );
 
       const currentTime = now.getHours() * 100 + now.getMinutes();
       const todayInt = formatDateToUntis(now);
 
       // Find next or current lesson
       const todayLessons = lessons
-        .filter((l) => l.date === todayInt && l.type !== 'CANCELLED')
+        .filter((l) => l.date === todayInt && l.type !== "CANCELLED")
         .sort((a, b) => a.startTime - b.startTime);
 
       const current = todayLessons.find(
@@ -86,14 +93,17 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
 
       if (!target) {
         if (mountedRef.current) {
-          setResult({ type: 'free', message: t('widgets.untis.no_more_today') });
+          setResult({
+            type: "free",
+            message: t("widgets.untis.no_more_today"),
+          });
           setLoading(false);
         }
         return;
       }
 
-      const subjectName = target.su[0]?.name ?? target.su[0]?.longName ?? '?';
-      const roomName = target.ro[0]?.name ?? '';
+      const subjectName = target.su[0]?.name ?? target.su[0]?.longName ?? "?";
+      const roomName = target.ro[0]?.name ?? "";
       const startH = Math.floor(target.startTime / 100);
       const startM = target.startTime % 100;
       const endH = Math.floor(target.endTime / 100);
@@ -101,7 +111,7 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
 
       if (mountedRef.current) {
         setResult({
-          type: 'lesson',
+          type: "lesson",
           lesson: {
             subject: subjectName,
             room: roomName,
@@ -114,7 +124,7 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
       }
     } catch {
       if (mountedRef.current) {
-        setResult({ type: 'error' });
+        setResult({ type: "error" });
         setLoading(false);
       }
     }
@@ -122,40 +132,54 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
 
   useEffect(() => {
     mountedRef.current = true;
-    load();
-    return () => { mountedRef.current = false; };
+    void load();
+    return () => {
+      mountedRef.current = false;
+    };
   }, [load]);
 
   // Hidden when no credentials
-  if (!loading && result?.type === 'no_credentials') return null;
+  if (!loading && result?.type === "no_credentials") {
+    return null;
+  }
 
-  const isError = !loading && result?.type === 'error';
+  const isError = !loading && result?.type === "error";
   const s = styles(colors);
 
   return (
     <WidgetShell
-      title={t('tabs.webuntis')}
-      icon={<Ionicons name="calendar-outline" size={18} color={colors.textSecondary} />}
+      title={t("tabs.webuntis")}
+      icon={
+        <Ionicons
+          name="calendar-outline"
+          size={18}
+          color={colors.textSecondary}
+        />
+      }
       targetRoute="/untis"
       editMode={editMode}
       dragHandle={dragHandle}
       isQuickLink={isError}
-      quickLinkLabel={t('widgets.open_full')}
+      quickLinkLabel={t("widgets.open_full")}
     >
       {loading ? (
         <SkeletonBlock />
-      ) : result?.type === 'lesson' ? (
+      ) : result?.type === "lesson" ? (
         <View style={s.lessonRow}>
           {result.lesson.isNow && (
             <View style={[s.nowBadge, { backgroundColor: colors.primary }]}>
-              <Text style={s.nowText}>{t('widgets.untis.now')}</Text>
+              <Text style={s.nowText}>{t("widgets.untis.now")}</Text>
             </View>
           )}
           <View style={s.lessonInfo}>
             <Text style={s.subject}>{result.lesson.subject}</Text>
             {result.lesson.room.length > 0 && (
               <View style={s.metaRow}>
-                <Ionicons name="location-outline" size={12} color={colors.textSecondary} />
+                <Ionicons
+                  name="location-outline"
+                  size={12}
+                  color={colors.textSecondary}
+                />
                 <Text style={s.meta}>{result.lesson.room}</Text>
               </View>
             )}
@@ -164,9 +188,13 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
             {result.lesson.startTime} – {result.lesson.endTime}
           </Text>
         </View>
-      ) : result?.type === 'free' ? (
+      ) : result?.type === "free" ? (
         <View style={s.freeRow}>
-          <Ionicons name="checkmark-circle-outline" size={18} color={colors.success} />
+          <Ionicons
+            name="checkmark-circle-outline"
+            size={18}
+            color={colors.success}
+          />
           <Text style={s.freeText}>{result.message}</Text>
         </View>
       ) : null}
@@ -174,11 +202,11 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
   );
 }
 
-const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
+const styles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     lessonRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       paddingVertical: Spacing.md,
       gap: Spacing.sm,
     },
@@ -190,7 +218,7 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
     nowText: {
       fontSize: FontSize.xs,
       fontWeight: FontWeight.bold,
-      color: '#fff',
+      color: "#fff",
     },
     lessonInfo: {
       flex: 1,
@@ -201,8 +229,8 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
       color: colors.text,
     },
     metaRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: 3,
       marginTop: 2,
     },
@@ -216,9 +244,9 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
       fontWeight: FontWeight.medium,
     },
     freeRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
       gap: Spacing.sm,
       paddingVertical: Spacing.lg,
     },

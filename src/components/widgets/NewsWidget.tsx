@@ -1,46 +1,52 @@
-import { FontSize, FontWeight, Spacing } from '@/constants/design';
-import { useAppTheme } from '@/contexts/theme-context';
-import { useNewsData } from '@/services/news-service';
-import { Ionicons } from '@expo/vector-icons';
-import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { WebView } from 'react-native-webview';
-import { SkeletonBlock } from './SkeletonRow';
-import { WidgetShell } from './WidgetShell';
+import { FontSize, FontWeight, Spacing } from "@/constants/design";
+import { useAppTheme } from "@/contexts/theme-context";
+import { useNewsData } from "@/services/news-service";
+import { Ionicons } from "@expo/vector-icons";
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { WebView } from "react-native-webview";
+import { SkeletonBlock } from "./SkeletonRow";
+import { WidgetShell } from "./WidgetShell";
 
-interface NewsWidgetProps {
+type NewsWidgetProps = {
   editMode?: boolean;
   dragHandle?: React.ReactNode;
-}
+};
 
 export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
   const { data, loading } = useNewsData();
   const [openUrl, setOpenUrl] = useState<string | null>(null);
-  const [openTitle, setOpenTitle] = useState<string>('');
+  const [openTitle, setOpenTitle] = useState<string>("");
 
-  const isError = !loading && (!data || data.type === 'error');
+  const isError = !loading && (!data || data.type === "error");
 
   const s = styles(colors);
 
   return (
     <>
       <WidgetShell
-        title={t('tabs.news')}
-        icon={<Ionicons name="newspaper-outline" size={18} color={colors.textSecondary} />}
+        title={t("tabs.news")}
+        icon={
+          <Ionicons
+            name="newspaper-outline"
+            size={18}
+            color={colors.textSecondary}
+          />
+        }
         targetRoute="/news"
         editMode={editMode}
         dragHandle={dragHandle}
         isQuickLink={isError}
-        quickLinkLabel={t('widgets.open_full')}
+        quickLinkLabel={t("widgets.open_full")}
         disableContentPress={!isError && !loading}
       >
         {loading ? (
           <SkeletonBlock />
-        ) : data?.type === 'items' ? (
+        ) : data?.type === "items" ? (
           <>
             {data.items.slice(0, 3).map((item) => (
               <Pressable
@@ -55,9 +61,13 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
                 disabled={editMode}
               >
                 <View style={s.rowContent}>
-                  <Text style={s.headline} numberOfLines={2}>{item.title}</Text>
+                  <Text style={s.headline} numberOfLines={2}>
+                    {item.title}
+                  </Text>
                   {item.description.length > 0 && (
-                    <Text style={s.desc} numberOfLines={1}>{item.description}</Text>
+                    <Text style={s.desc} numberOfLines={1}>
+                      {item.description}
+                    </Text>
                   )}
                 </View>
                 <Text style={s.date}>{item.pubDateFormatted}</Text>
@@ -75,7 +85,9 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
       >
         <SafeAreaView style={[s.modal, { backgroundColor: colors.background }]}>
           <View style={s.modalHeader}>
-            <Text style={s.modalTitle} numberOfLines={1}>{openTitle}</Text>
+            <Text style={s.modalTitle} numberOfLines={1}>
+              {openTitle}
+            </Text>
             <Pressable onPress={() => setOpenUrl(null)} hitSlop={12}>
               <Ionicons name="close" size={24} color={colors.text} />
             </Pressable>
@@ -94,11 +106,11 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
   );
 }
 
-const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
+const styles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     row: {
-      flexDirection: 'row',
-      alignItems: 'flex-start',
+      flexDirection: "row",
+      alignItems: "flex-start",
       paddingVertical: Spacing.sm,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
@@ -125,16 +137,16 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
       fontSize: FontSize.xs,
       color: colors.textTertiary,
       minWidth: 56,
-      textAlign: 'right',
+      textAlign: "right",
       marginTop: 2,
     },
     modal: {
       flex: 1,
     },
     modalHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       paddingHorizontal: Spacing.base,
       paddingVertical: Spacing.sm,
       borderBottomWidth: StyleSheet.hairlineWidth,

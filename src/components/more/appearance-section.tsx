@@ -1,8 +1,6 @@
 import { Radius, Spacing, FontSize, FontWeight } from "@/constants/design";
-import {
-  ColorSchemePreference,
-  useAppTheme,
-} from "@/contexts/theme-context";
+import type { ColorSchemePreference } from "@/contexts/theme-context";
+import { useAppTheme } from "@/contexts/theme-context";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -14,13 +12,18 @@ const APPEARANCE_OPTIONS: {
   value: ColorSchemePreference;
   icon: string;
 }[] = [
-  { key: "appearance.options.system", value: "system", icon: "phone-portrait-outline" },
-  { key: "appearance.options.light",  value: "light",  icon: "sunny-outline" },
-  { key: "appearance.options.dark",   value: "dark",   icon: "moon-outline" },
+  {
+    key: "appearance.options.system",
+    value: "system",
+    icon: "phone-portrait-outline",
+  },
+  { key: "appearance.options.light", value: "light", icon: "sunny-outline" },
+  { key: "appearance.options.dark", value: "dark", icon: "moon-outline" },
 ];
 
 export function AppearanceSection() {
-  const { colors, colorSchemePreference, setColorSchemePreference } = useAppTheme();
+  const { colors, colorSchemePreference, setColorSchemePreference } =
+    useAppTheme();
   const { t } = useTranslation();
 
   return (
@@ -51,14 +54,18 @@ export function AppearanceSection() {
               <Ionicons
                 name={opt.icon as never}
                 size={16}
-                color={colorSchemePreference === opt.value ? "#fff" : colors.text}
+                color={
+                  colorSchemePreference === opt.value ? "#fff" : colors.text
+                }
               />
               <Text
                 style={[
                   s.chipText,
                   {
                     color:
-                      colorSchemePreference === opt.value ? "#fff" : colors.text,
+                      colorSchemePreference === opt.value
+                        ? "#fff"
+                        : colors.text,
                   },
                 ]}
               >

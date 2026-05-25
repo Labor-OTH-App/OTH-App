@@ -9,7 +9,8 @@ const STORE_URL = Platform.select({
   default: "https://play.google.com/store/apps/details?id=oth.oth_app",
 });
 
-const MAIL_URL = "mailto:oth-app@oth-regensburg.de?subject=OTH%20App%20Feedback";
+const MAIL_URL =
+  "mailto:oth-app@oth-regensburg.de?subject=OTH%20App%20Feedback";
 
 async function openMailto(noClientMsg: string) {
   const supported = await Linking.canOpenURL(MAIL_URL);
@@ -36,7 +37,7 @@ export function FeedbackSection() {
         <RowItem
           icon="star-outline"
           label={t("more.feedback.rate_app")}
-          onPress={() => Linking.openURL(STORE_URL!)}
+          onPress={() => Linking.openURL(STORE_URL)}
           hideDivider
         />
       </SettingsCard>

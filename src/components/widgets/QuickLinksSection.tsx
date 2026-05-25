@@ -1,9 +1,9 @@
-import { FontSize, FontWeight, Radius, Spacing } from '@/constants/design';
-import { useAppTheme } from '@/contexts/theme-context';
-import { useWidgets } from '@/contexts/widgets-context';
-import { Ionicons } from '@expo/vector-icons';
-import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
+import { useAppTheme } from "@/contexts/theme-context";
+import { useWidgets } from "@/contexts/widgets-context";
+import { Ionicons } from "@expo/vector-icons";
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Modal,
   Pressable,
@@ -11,21 +11,24 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { WebView } from 'react-native-webview';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { WebView } from "react-native-webview";
 
-interface QuickLinksSectionProps {
+type QuickLinksSectionProps = {
   editMode?: boolean;
   dragHandle?: React.ReactNode;
-}
+};
 
-export function QuickLinksSection({ editMode, dragHandle }: QuickLinksSectionProps) {
+export function QuickLinksSection({
+  editMode,
+  dragHandle,
+}: QuickLinksSectionProps) {
   const { colors, colorScheme } = useAppTheme();
   const { t } = useTranslation();
   const { visibleQuickLinks } = useWidgets();
   const [openUrl, setOpenUrl] = useState<string | null>(null);
-  const [openTitle, setOpenTitle] = useState<string>('');
+  const [openTitle, setOpenTitle] = useState<string>("");
 
   const s = styles(colors, colorScheme);
 
@@ -35,11 +38,11 @@ export function QuickLinksSection({ editMode, dragHandle }: QuickLinksSectionPro
         {editMode && (
           <View style={s.editHeader}>
             {dragHandle}
-            <Text style={s.sectionLabel}>{t('widgets.quicklinks.title')}</Text>
+            <Text style={s.sectionLabel}>{t("widgets.quicklinks.title")}</Text>
           </View>
         )}
         {!editMode && (
-          <Text style={s.sectionLabel}>{t('widgets.quicklinks.title')}</Text>
+          <Text style={s.sectionLabel}>{t("widgets.quicklinks.title")}</Text>
         )}
         <ScrollView
           horizontal
@@ -57,7 +60,11 @@ export function QuickLinksSection({ editMode, dragHandle }: QuickLinksSectionPro
                 }
               }}
             >
-              <Ionicons name={link.icon as never} size={16} color={colors.text} />
+              <Ionicons
+                name={link.icon as never}
+                size={16}
+                color={colors.text}
+              />
               <Text style={s.pillText}>{t(link.labelKey)}</Text>
             </Pressable>
           ))}
@@ -71,9 +78,11 @@ export function QuickLinksSection({ editMode, dragHandle }: QuickLinksSectionPro
         presentationStyle="formSheet"
         onRequestClose={() => setOpenUrl(null)}
       >
-        <SafeAreaView style={[s.modal, { backgroundColor: colors.background}]}>
+        <SafeAreaView style={[s.modal, { backgroundColor: colors.background }]}>
           <View style={s.modalHeader}>
-            <Text style={s.modalTitle} numberOfLines={1}>{openTitle}</Text>
+            <Text style={s.modalTitle} numberOfLines={1}>
+              {openTitle}
+            </Text>
             <Pressable onPress={() => setOpenUrl(null)} hitSlop={12}>
               <Ionicons name="close" size={24} color={colors.text} />
             </Pressable>
@@ -92,7 +101,10 @@ export function QuickLinksSection({ editMode, dragHandle }: QuickLinksSectionPro
   );
 }
 
-const styles = (colors: ReturnType<typeof useAppTheme>['colors'], _scheme: string) =>
+const styles = (
+  colors: ReturnType<typeof useAppTheme>["colors"],
+  _scheme: string,
+) =>
   StyleSheet.create({
     section: {
       marginHorizontal: Spacing.base,
@@ -102,14 +114,14 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors'], _scheme: strin
       fontSize: FontSize.xs,
       fontWeight: FontWeight.semibold,
       color: colors.textSecondary,
-      textTransform: 'uppercase',
+      textTransform: "uppercase",
       letterSpacing: 0.5,
       marginBottom: Spacing.sm,
       marginLeft: 2,
     },
     editHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: Spacing.sm,
       marginBottom: Spacing.sm,
     },
@@ -118,8 +130,8 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors'], _scheme: strin
       paddingBottom: 2,
     },
     pill: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: Spacing.xs + 2,
       paddingHorizontal: Spacing.md,
       paddingVertical: Spacing.sm,
@@ -140,9 +152,9 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors'], _scheme: strin
       flex: 1,
     },
     modalHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       paddingHorizontal: Spacing.base,
       paddingVertical: Spacing.md,
       borderBottomWidth: StyleSheet.hairlineWidth,

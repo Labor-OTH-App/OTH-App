@@ -1,11 +1,17 @@
-import { FontSize, FontWeight, Radius, Shadow, Spacing } from '@/constants/design';
-import { useAppTheme } from '@/contexts/theme-context';
-import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import React, { useRef } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  FontSize,
+  FontWeight,
+  Radius,
+  Shadow,
+  Spacing,
+} from "@/constants/design";
+import { useAppTheme } from "@/contexts/theme-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import React, { useRef } from "react";
+import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 
-interface WidgetShellProps {
+type WidgetShellProps = {
   title: string;
   icon: React.ReactNode;
   targetRoute: string;
@@ -15,7 +21,7 @@ interface WidgetShellProps {
   isQuickLink?: boolean;
   quickLinkLabel?: string;
   disableContentPress?: boolean;
-}
+};
 
 export function WidgetShell({
   title,
@@ -34,11 +40,19 @@ export function WidgetShell({
 
   const handlePressIn = () => {
     if (!editMode) {
-      Animated.spring(scale, { toValue: 0.98, useNativeDriver: true, speed: 50 }).start();
+      Animated.spring(scale, {
+        toValue: 0.98,
+        useNativeDriver: true,
+        speed: 50,
+      }).start();
     }
   };
   const handlePressOut = () => {
-    Animated.spring(scale, { toValue: 1, useNativeDriver: true, speed: 20 }).start();
+    Animated.spring(scale, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 20,
+    }).start();
   };
 
   const s = styles(colors, colorScheme);
@@ -78,10 +92,12 @@ export function WidgetShell({
         >
           {isQuickLink ? (
             <View style={s.quickLinkBody}>
-              <Ionicons name="open-outline" size={22} color={colors.textSecondary} />
-              <Text style={s.quickLinkText}>
-                {quickLinkLabel ?? 'Öffnen'}
-              </Text>
+              <Ionicons
+                name="open-outline"
+                size={22}
+                color={colors.textSecondary}
+              />
+              <Text style={s.quickLinkText}>{quickLinkLabel ?? "Öffnen"}</Text>
             </View>
           ) : (
             <View style={s.body}>{children}</View>
@@ -93,7 +109,7 @@ export function WidgetShell({
 }
 
 const styles = (
-  colors: ReturnType<typeof useAppTheme>['colors'],
+  colors: ReturnType<typeof useAppTheme>["colors"],
   _scheme: string,
 ) =>
   StyleSheet.create({
@@ -104,34 +120,34 @@ const styles = (
       marginBottom: Spacing.md,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.border,
-      overflow: 'hidden',
+      overflow: "hidden",
       ...Shadow.card,
     },
     header: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       paddingHorizontal: Spacing.base,
       paddingVertical: Spacing.sm + 2,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
     headerLeft: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: Spacing.sm,
     },
     iconWrap: {
       width: 28,
       height: 28,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
     },
     title: {
       fontSize: FontSize.sm,
       fontWeight: FontWeight.semibold,
       color: colors.textSecondary,
-      textTransform: 'uppercase',
+      textTransform: "uppercase",
       letterSpacing: 0.5,
     },
     arrowBtn: {
@@ -142,9 +158,9 @@ const styles = (
       paddingVertical: Spacing.sm,
     },
     quickLinkBody: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
       gap: Spacing.sm,
       paddingVertical: Spacing.lg,
     },

@@ -23,7 +23,9 @@ export default function MoreScreen() {
         contentContainerStyle={s.content}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={[s.pageTitle, { color: colors.text }]}>{t("more.title")}</Text>
+        <Text style={[s.pageTitle, { color: colors.text }]}>
+          {t("more.title")}
+        </Text>
 
         <FeaturesSection />
         <AppearanceSection />

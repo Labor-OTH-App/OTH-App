@@ -7,7 +7,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { SectionHeader, SettingsCard } from "./shared";
 
 export function ColorSection() {
-  const { colors, colorScheme, primaryColor, setPrimaryColor } = useAppTheme();
+  const { colorScheme, primaryColor, setPrimaryColor } = useAppTheme();
   const { t } = useTranslation();
 
   return (

@@ -13,7 +13,7 @@ export function WebUntisSection() {
   const router = useRouter();
 
   useEffect(() => {
-    checkData();
+    void checkData();
   }, []);
 
   const checkData = async () => {

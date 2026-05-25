@@ -19,10 +19,10 @@ import { useWebUntisAuth } from "@/contexts/auth-context";
 import { useAppTheme } from "@/contexts/theme-context";
 import { WebUntisClient, type UntisLesson } from "@/services/webuntis-client";
 import {
-    formatDateToUntis,
-    formatTimeToUntis,
-    getMonday,
-    parseUntisDateTime,
+  formatDateToUntis,
+  formatTimeToUntis,
+  getMonday,
+  parseUntisDateTime,
 } from "@/utils/untis-helpers";
 import type { CustomCourse, PersonalizedCalendar } from "@/utils/untis-storage";
 import {
@@ -881,7 +881,7 @@ export default function UntisScreen() {
   // Loading state
   if (initialLoading) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView style={styles.container} edges={["top"]}>
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={colors.primary} />
         </View>
@@ -931,7 +931,7 @@ export default function UntisScreen() {
 
   // Main screen
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView style={styles.container} edges={["top"]}>
       <ViewSwitch activeView={activeView} onViewChange={handleViewChange} />
 
       {activeView === "stundenplan" && (

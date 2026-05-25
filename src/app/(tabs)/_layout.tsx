@@ -37,7 +37,11 @@ export default function TabLayout() {
           title: t("tabs.home"),
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Ionicons name={focused ? "home" : "home-outline"} size={TabBar.iconSize} color={color} />
+              <Ionicons
+                name={focused ? "home" : "home-outline"}
+                size={TabBar.iconSize}
+                color={color}
+              />
             </TabIcon>
           ),
         }}
@@ -48,7 +52,11 @@ export default function TabLayout() {
           title: t("tabs.mensa"),
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Ionicons name={focused ? "restaurant" : "restaurant-outline"} size={TabBar.iconSize} color={color} />
+              <Ionicons
+                name={focused ? "restaurant" : "restaurant-outline"}
+                size={TabBar.iconSize}
+                color={color}
+              />
             </TabIcon>
           ),
         }}
@@ -59,7 +67,11 @@ export default function TabLayout() {
           title: t("tabs.webuntis"),
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Ionicons name={focused ? "calendar" : "calendar-outline"} size={TabBar.iconSize} color={color} />
+              <Ionicons
+                name={focused ? "calendar" : "calendar-outline"}
+                size={TabBar.iconSize}
+                color={color}
+              />
             </TabIcon>
           ),
         }}
@@ -70,7 +82,11 @@ export default function TabLayout() {
           title: "Bus",
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Ionicons name={focused ? "bus" : "bus-outline"} size={TabBar.iconSize} color={color} />
+              <Ionicons
+                name={focused ? "bus" : "bus-outline"}
+                size={TabBar.iconSize}
+                color={color}
+              />
             </TabIcon>
           ),
         }}
@@ -81,20 +97,22 @@ export default function TabLayout() {
           title: t("tabs.more"),
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
-              <Ionicons name={focused ? "ellipsis-horizontal-circle" : "ellipsis-horizontal-circle-outline"} size={TabBar.iconSize} color={color} />
+              <Ionicons
+                name={
+                  focused
+                    ? "ellipsis-horizontal-circle"
+                    : "ellipsis-horizontal-circle-outline"
+                }
+                size={TabBar.iconSize}
+                color={color}
+              />
             </TabIcon>
           ),
         }}
       />
       {/* Hide routes that appear on the More screen  */}
-      <Tabs.Screen
-        name="news"
-        options={{ href: null }}
-      />
-      <Tabs.Screen
-        name="navigator"
-        options={{ href: null }}
-      />
+      <Tabs.Screen name="news" options={{ href: null }} />
+      <Tabs.Screen name="navigator" options={{ href: null }} />
     </Tabs>
   );
 }

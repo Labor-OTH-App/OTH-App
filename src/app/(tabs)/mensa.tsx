@@ -126,7 +126,7 @@ export default function MensaScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView style={styles.container} edges={["top"]}>
       <View style={styles.dropdownRow}>
         <Pressable
           onPress={() => setDropdownOpen((o) => !o)}

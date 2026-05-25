@@ -1,4 +1,10 @@
-import { FontSize, FontWeight, Radius, Shadow, Spacing } from "@/constants/design";
+import {
+  FontSize,
+  FontWeight,
+  Radius,
+  Shadow,
+  Spacing,
+} from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
@@ -96,10 +102,7 @@ export function RowItem({
         />
       )}
       <Text
-        style={[
-          rowStyle.label,
-          { color: danger ? colors.error : colors.text },
-        ]}
+        style={[rowStyle.label, { color: danger ? colors.error : colors.text }]}
       >
         {label}
       </Text>
@@ -111,7 +114,11 @@ export function RowItem({
         )}
         {children}
         {onPress && !children && (
-          <Ionicons name="chevron-forward" size={16} color={colors.textTertiary} />
+          <Ionicons
+            name="chevron-forward"
+            size={16}
+            color={colors.textTertiary}
+          />
         )}
       </View>
     </Pressable>

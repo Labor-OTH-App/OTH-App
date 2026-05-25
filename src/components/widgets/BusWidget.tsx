@@ -1,40 +1,42 @@
-import { FontSize, FontWeight, Radius, Spacing } from '@/constants/design';
-import { useAppTheme } from '@/contexts/theme-context';
-import { useBusData } from '@/services/bus-service';
-import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { useTranslation } from 'react-i18next';
-import { SkeletonBlock } from './SkeletonRow';
-import { WidgetShell } from './WidgetShell';
+import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
+import { useAppTheme } from "@/contexts/theme-context";
+import { useBusData } from "@/services/bus-service";
+import { Ionicons } from "@expo/vector-icons";
+import React from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
+import { SkeletonBlock } from "./SkeletonRow";
+import { WidgetShell } from "./WidgetShell";
 
-interface BusWidgetProps {
+type BusWidgetProps = {
   editMode?: boolean;
   dragHandle?: React.ReactNode;
-}
+};
 
 export function BusWidget({ editMode, dragHandle }: BusWidgetProps) {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
   const { data, loading } = useBusData();
 
-  const isError = !loading && (!data || data.type === 'error');
+  const isError = !loading && (!data || data.type === "error");
 
   const s = styles(colors);
 
   return (
     <WidgetShell
       title="Bus"
-      icon={<Ionicons name="bus-outline" size={18} color={colors.textSecondary} />}
+      icon={
+        <Ionicons name="bus-outline" size={18} color={colors.textSecondary} />
+      }
       targetRoute="/bus"
       editMode={editMode}
       dragHandle={dragHandle}
       isQuickLink={isError}
-      quickLinkLabel={t('widgets.open_full')}
+      quickLinkLabel={t("widgets.open_full")}
     >
       {loading ? (
         <SkeletonBlock />
-      ) : data?.type === 'departures' ? (
+      ) : data?.type === "departures" ? (
         <>
           {data.departures.slice(0, 4).map((dep, idx) => (
             <View key={idx} style={s.row}>
@@ -46,12 +48,19 @@ export function BusWidget({ editMode, dragHandle }: BusWidgetProps) {
               </Text>
               <View style={s.timeCol}>
                 {dep.delay !== 0 && (
-                  <Text style={[s.delay, { color: dep.delay > 0 ? colors.error : colors.success }]}>
+                  <Text
+                    style={[
+                      s.delay,
+                      { color: dep.delay > 0 ? colors.error : colors.success },
+                    ]}
+                  >
                     {dep.delay > 0 ? `+${dep.delay}` : dep.delay} min
                   </Text>
                 )}
                 <Text style={s.countdown}>
-                  {dep.countdown === 0 ? t('widgets.bus.now') : `${dep.countdown} min`}
+                  {dep.countdown === 0
+                    ? t("widgets.bus.now")
+                    : `${dep.countdown} min`}
                 </Text>
               </View>
             </View>
@@ -62,11 +71,11 @@ export function BusWidget({ editMode, dragHandle }: BusWidgetProps) {
   );
 }
 
-const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
+const styles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     row: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       paddingVertical: Spacing.sm,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
@@ -78,12 +87,12 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
       paddingVertical: 3,
       borderRadius: Radius.sm,
       backgroundColor: colors.primary,
-      alignItems: 'center',
+      alignItems: "center",
     },
     lineText: {
       fontSize: FontSize.sm,
       fontWeight: FontWeight.bold,
-      color: '#fff',
+      color: "#fff",
     },
     direction: {
       flex: 1,
@@ -91,7 +100,7 @@ const styles = (colors: ReturnType<typeof useAppTheme>['colors']) =>
       color: colors.text,
     },
     timeCol: {
-      alignItems: 'flex-end',
+      alignItems: "flex-end",
     },
     countdown: {
       fontSize: FontSize.sm,

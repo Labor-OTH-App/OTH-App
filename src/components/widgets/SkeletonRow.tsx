@@ -1,15 +1,23 @@
-import { Radius, Skeleton as SkeletonConfig, Spacing } from '@/constants/design';
-import { useAppTheme } from '@/contexts/theme-context';
-import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
+import {
+  Radius,
+  Skeleton as SkeletonConfig,
+  Spacing,
+} from "@/constants/design";
+import { useAppTheme } from "@/contexts/theme-context";
+import React, { useEffect, useRef } from "react";
+import { Animated, StyleSheet, View } from "react-native";
 
-interface SkeletonRowProps {
+type SkeletonRowProps = {
   width?: `${number}%` | number;
   height?: number;
   style?: object;
-}
+};
 
-export function SkeletonRow({ width = '100%', height = 16, style }: SkeletonRowProps) {
+export function SkeletonRow({
+  width = "100%",
+  height = 16,
+  style,
+}: SkeletonRowProps) {
   const { colorScheme } = useAppTheme();
   const opacity = useRef(new Animated.Value(1)).current;
 
@@ -33,7 +41,7 @@ export function SkeletonRow({ width = '100%', height = 16, style }: SkeletonRowP
   }, [opacity]);
 
   const bgColor =
-    colorScheme === 'dark'
+    colorScheme === "dark"
       ? SkeletonConfig.baseColor.dark
       : SkeletonConfig.baseColor.light;
 
@@ -52,10 +60,26 @@ export function SkeletonRow({ width = '100%', height = 16, style }: SkeletonRowP
 export function SkeletonBlock() {
   return (
     <View style={styles.block}>
-      <SkeletonRow width="60%" height={14} style={{ marginBottom: Spacing.xs }} />
-      <SkeletonRow width="90%" height={18} style={{ marginBottom: Spacing.sm }} />
-      <SkeletonRow width="75%" height={14} style={{ marginBottom: Spacing.xs }} />
-      <SkeletonRow width="85%" height={18} style={{ marginBottom: Spacing.sm }} />
+      <SkeletonRow
+        width="60%"
+        height={14}
+        style={{ marginBottom: Spacing.xs }}
+      />
+      <SkeletonRow
+        width="90%"
+        height={18}
+        style={{ marginBottom: Spacing.sm }}
+      />
+      <SkeletonRow
+        width="75%"
+        height={14}
+        style={{ marginBottom: Spacing.xs }}
+      />
+      <SkeletonRow
+        width="85%"
+        height={18}
+        style={{ marginBottom: Spacing.sm }}
+      />
       <SkeletonRow width="50%" height={14} />
     </View>
   );

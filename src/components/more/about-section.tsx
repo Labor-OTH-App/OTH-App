@@ -1,3 +1,4 @@
+import { WhatsNewModal } from "@/components/whats-new-modal";
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import i18n from "@/i18n";
@@ -23,7 +24,8 @@ export function AboutSection() {
   const [webViewUrl, setWebViewUrl] = useState<string | null>(null);
   const [webViewTitle, setWebViewTitle] = useState<string>("");
 
-  const appVersion = appConfig?.expo?.version ?? "1.0.0";
+  const appVersion = appConfig.expo.version;
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
 
   const openLink = (url: string, title: string) => {
     setWebViewTitle(title);
@@ -37,6 +39,12 @@ export function AboutSection() {
         <RowItem
           icon="information-circle-outline"
           label={t("about.version", { version: appVersion })}
+          hideDivider={false}
+        />
+        <RowItem
+          icon="sparkles-outline"
+          label={t("whatsNew.title")}
+          onPress={() => setShowWhatsNew(true)}
           hideDivider={false}
         />
         <RowItem
@@ -63,6 +71,12 @@ export function AboutSection() {
           hideDivider
         />
       </SettingsCard>
+
+      <WhatsNewModal
+        visible={showWhatsNew}
+        showFullHistory={true}
+        onClose={() => setShowWhatsNew(false)}
+      />
 
       <Modal
         visible={webViewUrl !== null}
