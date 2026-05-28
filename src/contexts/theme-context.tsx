@@ -59,7 +59,7 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
   // Determine effective color scheme based on preference
   const colorScheme: "light" | "dark" =
     colorSchemePreference === "system"
-      ? (systemColorScheme ?? "light")
+      ? (systemColorScheme === "dark" ? "dark" : "light")
       : colorSchemePreference;
 
   useEffect(() => {

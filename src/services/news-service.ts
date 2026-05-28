@@ -29,7 +29,7 @@ function extractTag(xml: string, tag: string): string {
   // Handles both plain and CDATA content
   const re = new RegExp(`<${tag}[^>]*>(?:<!\\[CDATA\\[)?(.*?)(?:\\]\\]>)?</${tag}>`, 'si');
   const m = xml.match(re);
-  return m ? m[1].trim() : '';
+  return m ? m[1]!.trim() : '';
 }
 
 function parseRssItems(xml: string): NewsItem[] {
@@ -38,7 +38,7 @@ function parseRssItems(xml: string): NewsItem[] {
   let match: RegExpExecArray | null;
 
   while ((match = itemRegex.exec(xml)) !== null) {
-    const block = match[1];
+    const block = match[1]!;
     const title = extractTag(block, 'title');
     const link = extractTag(block, 'link');
     const description = extractTag(block, 'description');

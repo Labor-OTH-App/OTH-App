@@ -61,7 +61,7 @@ async function saveCookieSelectionToCookieManager(selection: CookieSelection) {
   const value = encodeCookieSelection(selection);
 
   const promises = FACULTIES.map((faculty) => NEWS_FEEDS[faculty])
-    .filter(Boolean)
+    .filter((feed): feed is string => Boolean(feed))
     .map((feed) =>
       CookieManager.set(feed, {
         name: COOKIE_HEADER_NAME,

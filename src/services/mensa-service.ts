@@ -37,13 +37,13 @@ function log(...args: unknown[]) { if (DEBUG) console.log(LOG_PREFIX, ...args); 
 function logError(...args: unknown[]) { console.error(LOG_PREFIX, ...args); }
 
 function todayISO(): string {
-  return new Date().toISOString().split('T')[0];
+  return new Date().toISOString().split('T')[0]!;
 }
 
 function addDays(dateISO: string, days: number): string {
   const d = new Date(dateISO);
   d.setDate(d.getDate() + days);
-  return d.toISOString().split('T')[0];
+  return d.toISOString().split('T')[0]!;
 }
 
 async function fetchMealsForDate(

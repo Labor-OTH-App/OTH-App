@@ -2,14 +2,14 @@ import { useAppTheme } from "@/contexts/theme-context";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
+    KeyboardAvoidingView,
+    Modal,
+    Platform,
+    Pressable,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
 } from "react-native";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 
@@ -223,7 +223,7 @@ export function AddSubjectModal({
   const parseTimeString = (s: string): Date => {
     const [h, m] = s.split(":").map(Number);
     const d = new Date();
-    d.setHours(h, m, 0, 0);
+    d.setHours(h ?? 0, m ?? 0, 0, 0);
     return d;
   };
 

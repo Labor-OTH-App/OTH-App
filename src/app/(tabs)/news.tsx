@@ -1,3 +1,4 @@
+import CookiesReadyGate from "@/components/cookies-ready-gate";
 import {
   FACULTY_COLORS,
   FACULTY_LABELS,
@@ -5,7 +6,9 @@ import {
   NEWS_FEEDS,
 } from "@/config/faculties";
 import { useAppTheme } from "@/contexts/theme-context";
-import React, { useEffect, useRef, useState } from "react";
+import { useAskForCookieConsent } from "@/utils/news-helper";
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { GestureResponderEvent } from "react-native";
 import {
@@ -19,9 +22,6 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import CookiesReadyGate from "@/components/cookies-ready-gate";
-import { useAskForCookieConsent } from "@/utils/news-helper";
-import { useMutation } from "@tanstack/react-query";
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
@@ -243,7 +243,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       padding: 20,
     },
     loadingOverlay: {
-      ...StyleSheet.absoluteFillObject,
+      ...StyleSheet.absoluteFill,
       alignItems: "center",
       justifyContent: "center",
       backgroundColor: colors.background,
