@@ -11,10 +11,45 @@ export type StoredCredentials = {
   password: string;
 };
 
-export type StoredCoursePrefs = {
-  classId: string;
-  courseName: string;
-};
+export type StoredCoursePrefs =
+  | {
+      classId: string;
+      courseName: string;
+    }
+  | { pcid: string };
+
+export async function deleteAllUntisData() {
+  try {
+    await Promise.all([
+      SecureStore.deleteItemAsync(CREDENTIALS_KEY),
+      AsyncStorage.removeItem(COURSE_PREFS_KEY),
+    ]);
+  } catch (e) {
+    console.error("Failed to delete WebUntis data:", e);
+    throw e;
+  }
+}
+
+// Helper to check if credentials exist (used by settings)
+export async function hasStoredCredentials(): Promise<{
+  hasCredentials: boolean;
+  username: string | null;
+}> {
+  try {
+    const credentials = await SecureStore.getItemAsync(CREDENTIALS_KEY);
+
+    let username = null;
+    if (credentials) {
+      const parsed = JSON.parse(credentials);
+      username = parsed.username || null;
+    }
+
+    return { hasCredentials: !!credentials, username };
+  } catch (e) {
+    console.error("Failed to check credentials:", e);
+    return { hasCredentials: false, username: null };
+  }
+}
 
 // Credentials (secure storage)
 export async function loadCredentials(): Promise<StoredCredentials | null> {
@@ -49,6 +84,8 @@ export async function clearCredentials(): Promise<void> {
   }
 }
 
+export const COURSE_PREFS_QUERY_KEY = "coursePrefs" as const;
+
 // Course preferences (regular storage)
 export async function loadCoursePrefs(): Promise<StoredCoursePrefs | null> {
   try {
@@ -60,15 +97,9 @@ export async function loadCoursePrefs(): Promise<StoredCoursePrefs | null> {
   }
 }
 
-export async function saveCoursePrefs(
-  classId: string,
-  courseName: string,
-): Promise<void> {
+export async function saveCoursePrefs(prefs: StoredCoursePrefs): Promise<void> {
   try {
-    await AsyncStorage.setItem(
-      COURSE_PREFS_KEY,
-      JSON.stringify({ classId, courseName }),
-    );
+    await AsyncStorage.setItem(COURSE_PREFS_KEY, JSON.stringify(prefs));
   } catch (e) {
     console.error("Failed to save course preferences:", e);
   }

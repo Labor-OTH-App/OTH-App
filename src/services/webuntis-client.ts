@@ -1,16 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { 
-  DEMO_SESSION_ID, 
-  handleDemoRpc as demoRpcHandler, 
-  isDemoLogin 
-} from './webuntis-demo';
+import {
+  DEMO_SESSION_ID,
+  handleDemoRpc as demoRpcHandler,
+  isDemoLogin,
+} from "./webuntis-demo";
 
 const BASE_URL = "https://othr.webuntis.com";
 const SCHOOL = "othr";
 const CLIENT = "OTH-APP";
 
-// Cache expiration time (30 minutes)
-const CACHE_TTL_MS = 30 * 60 * 1000;
+// Client is now mostly pure; caching is handled by react-query.
 
 // Logging configuration
 const LOG_PREFIX = "[WebUntis]";
@@ -32,50 +31,34 @@ function logError(...args: unknown[]) {
   console.error(LOG_PREFIX, ...args);
 }
 
-export type UntisLesson = {
-  id: number;
-  date: number;
-  startTime: number;
-  endTime: number;
-  kl: { id: number; name?: string; longName?: string }[];
-  su: { id: number; name?: string; longName?: string }[];
-  ro: { id: number; name?: string; longName?: string }[];
-  te: { id: number; name?: string; longName?: string }[];
-  lsnumber?: number;
-  type?: string;
-};
-
 export type UntisElement = {
   id: number;
   name: string;
   longName: string;
 };
 
-type CacheEntry<T> = {
-  data: T;
-  timestamp: number;
+export type UntisElementPartial = Partial<UntisElement> & {
+  id: UntisElement["id"];
 };
 
-type MethodCache = {
-  method: string;
-  params: Record<string, unknown>;
+export type UntisLesson = {
+  id: number;
+  date: number;
+  startTime: number;
+  endTime: number;
+  kl: UntisElementPartial[];
+  su: UntisElementPartial[];
+  ro: UntisElementPartial[];
+  te: UntisElementPartial[];
+  lsnumber?: number;
+  type?: string;
 };
 
 export class WebUntisClient {
   private sessionId: string | null = null;
   private username: string = "";
 
-  // Cache for metadata (classes, rooms)
-  private elementCache: Map<string, CacheEntry<UntisElement[]>> = new Map();
-
-  // Unified lesson store: all lessons indexed by date (YYYYMMDD)
-  private lessonStore: Map<number, CacheEntry<UntisLesson[]>> = new Map();
-
-  // Track in-flight requests to prevent duplicate fetches
-  private pendingLoads: Map<number, Promise<void>> = new Map();
-
-  // Remember which API method/params worked for each element type
-  private workingMethods: Map<string, MethodCache> = new Map();
+  constructor(private onUnautenticated?: () => void) {}
 
   private isDemoMode(): boolean {
     return this.sessionId === DEMO_SESSION_ID;
@@ -140,6 +123,9 @@ export class WebUntisClient {
       if (result.error.code === -8520) {
         log("Session expired, clearing session ID");
         this.sessionId = null;
+        if (this.onUnautenticated) {
+          this.onUnautenticated();
+        }
         throw new Error("Session expired. Please login again.");
       }
     } else {
@@ -158,11 +144,8 @@ export class WebUntisClient {
 
     // Demo mode for app reviewers (Google Play / App Store)
     if (isDemoLogin(user, pass)) {
-      log('Demo mode activated');
+      log("Demo mode activated");
       this.sessionId = DEMO_SESSION_ID;
-      this.elementCache.clear();
-      this.lessonStore.clear();
-      this.pendingLoads.clear();
       return this.sessionId;
     }
 
@@ -184,29 +167,9 @@ export class WebUntisClient {
     if (result.result?.sessionId) {
       this.sessionId = result.result.sessionId;
       log(`Login successful, session established`);
-      // Clear all caches on new login
-      this.elementCache.clear();
-      this.lessonStore.clear();
-      this.pendingLoads.clear();
       return this.sessionId as string;
     }
     throw new Error("No session ID returned");
-  }
-
-  private isElementCacheValid(cacheKey: string): boolean {
-    const entry = this.elementCache.get(cacheKey);
-    if (!entry) {
-      return false;
-    }
-    return Date.now() - entry.timestamp < CACHE_TTL_MS;
-  }
-
-  private isLessonCacheValid(date: number): boolean {
-    const entry = this.lessonStore.get(date);
-    if (!entry) {
-      return false;
-    }
-    return Date.now() - entry.timestamp < CACHE_TTL_MS;
   }
 
   private parseResponse(data: any): any[] {
@@ -248,41 +211,9 @@ export class WebUntisClient {
   }
 
   async getElements(
-    cacheKey: string,
     methods: string[],
     typeId: number,
   ): Promise<UntisElement[]> {
-    // Check cache first
-    if (this.isElementCacheValid(cacheKey)) {
-      const cached = this.elementCache.get(cacheKey)?.data ?? [];
-      log(`Cache hit: ${cacheKey} (${cached.length} items)`);
-      return cached;
-    }
-    log(`Cache miss: ${cacheKey}, fetching...`);
-
-    // If we know a working method, try it first
-    const knownMethod = this.workingMethods.get(cacheKey);
-    if (knownMethod) {
-      try {
-        const res = await this.rpcCall(knownMethod.method, knownMethod.params);
-        if (res?.result) {
-          const items = this.parseResponse(res.result);
-          const results = this.extractElements(items);
-          if (results.length > 0) {
-            this.elementCache.set(cacheKey, {
-              data: results,
-              timestamp: Date.now(),
-            });
-            return results;
-          }
-        }
-      } catch {
-        // Known method failed, clear it and try others
-        this.workingMethods.delete(cacheKey);
-      }
-    }
-
-    // Try methods in order of likelihood (most specific first)
     const paramsList = [{}, { elementType: typeId }];
 
     for (const method of methods) {
@@ -292,21 +223,13 @@ export class WebUntisClient {
           if (!res?.result) {
             continue;
           }
-
           const items = this.parseResponse(res.result);
           const results = this.extractElements(items);
-
           if (results.length > 0) {
-            // Remember this working method for future calls
-            this.workingMethods.set(cacheKey, { method, params });
-            this.elementCache.set(cacheKey, {
-              data: results,
-              timestamp: Date.now(),
-            });
             return results;
           }
         } catch {
-          // ignore error and try next
+          // ignore and try next
         }
       }
     }
@@ -314,42 +237,14 @@ export class WebUntisClient {
   }
 
   async getClasses(): Promise<UntisElement[]> {
-    return this.getElements("classes", ["getKlassen", "getClasses"], 1);
+    return this.getElements(["getKlassen", "getClasses"], 1);
   }
 
   async getRooms(): Promise<UntisElement[]> {
-    return this.getElements("rooms", ["getRooms", "getLocations"], 4);
+    return this.getElements(["getRooms", "getLocations"], 4);
   }
 
-  // Load all lessons for a specific date into the store (fetches all class timetables)
-  async loadLessonsForDate(date: number): Promise<void> {
-    // Already cached and valid
-    if (this.isLessonCacheValid(date)) {
-      const cached = this.lessonStore.get(date)?.data ?? [];
-      log(`Lesson cache hit: ${date} (${cached.length} lessons)`);
-      return;
-    }
-
-    // Check if there's already a pending request for this date
-    const pending = this.pendingLoads.get(date);
-    if (pending) {
-      log(`Lesson load already pending for ${date}, waiting...`);
-      return pending;
-    }
-
-    log(`Lesson cache miss: ${date}, fetching all class timetables...`);
-    // Start the fetch and track it
-    const loadPromise = this.fetchAllLessonsForDate(date);
-    this.pendingLoads.set(date, loadPromise);
-
-    try {
-      await loadPromise;
-    } finally {
-      this.pendingLoads.delete(date);
-    }
-  }
-
-  private async fetchAllLessonsForDate(date: number): Promise<void> {
+  private async fetchAllLessonsForDate(date: number): Promise<UntisLesson[]> {
     const startTime = Date.now();
     const classes = await this.getClasses();
     const allLessons: UntisLesson[] = [];
@@ -384,7 +279,6 @@ export class WebUntisClient {
         }),
       );
 
-      // Deduplicate lessons by ID and add to store
       for (const lessons of results) {
         for (const lesson of lessons) {
           if (lesson.id && !seenIds.has(lesson.id)) {
@@ -397,18 +291,16 @@ export class WebUntisClient {
 
     const duration = Date.now() - startTime;
     log(
-      `Loaded ${allLessons.length} lessons for ${date} (${apiCalls} API calls, ${duration}ms)`,
+      `Fetched ${allLessons.length} lessons for ${date} (${apiCalls} API calls, ${duration}ms)`,
     );
-    this.lessonStore.set(date, { data: allLessons, timestamp: Date.now() });
+    return allLessons;
   }
 
-  // Get lessons for a specific class from the store (loads if needed)
   async getLessonsForClass(
     classId: number,
     date: number,
   ): Promise<UntisLesson[]> {
-    await this.loadLessonsForDate(date);
-    const allLessons = this.lessonStore.get(date)?.data ?? [];
+    const allLessons = await this.fetchAllLessonsForDate(date);
     return allLessons.filter((lesson) =>
       lesson.kl.some((kl) => kl.id === classId),
     );
@@ -420,12 +312,7 @@ export class WebUntisClient {
     startDate: number,
     endDate: number,
   ): Promise<UntisLesson[]> {
-    // For single-day requests, use the lesson store
-    if (startDate === endDate) {
-      return this.getLessonsForClass(classId, startDate);
-    }
-
-    // For multi-day requests, fetch directly with extended options
+    // Fetch with extended options first
     try {
       const res = await this.rpcCall("getTimetable", {
         options: {
@@ -472,13 +359,11 @@ export class WebUntisClient {
   async getOccupiedRooms(
     date: number,
   ): Promise<Map<number, { startTime: number; endTime: number }[]>> {
-    await this.loadLessonsForDate(date);
-
     const occupiedRooms = new Map<
       number,
       { startTime: number; endTime: number }[]
     >();
-    const allLessons = this.lessonStore.get(date)?.data ?? [];
+    const allLessons = await this.fetchAllLessonsForDate(date);
 
     for (const lesson of allLessons) {
       const rooms = lesson.ro;
@@ -501,7 +386,6 @@ export class WebUntisClient {
     return occupiedRooms;
   }
 
-  // Find free rooms for a given time slot (uses lesson store)
   async findFreeRooms(
     date: number,
     startTime: number,
@@ -509,7 +393,6 @@ export class WebUntisClient {
   ): Promise<UntisElement[]> {
     log(`Finding free rooms for ${date} ${startTime}-${endTime}`);
     const fetchStart = Date.now();
-
     const [allRooms, occupiedRooms] = await Promise.all([
       this.getRooms(),
       this.getOccupiedRooms(date),
@@ -528,14 +411,5 @@ export class WebUntisClient {
       `Found ${freeRooms.length}/${allRooms.length} free rooms (${duration}ms)`,
     );
     return freeRooms;
-  }
-
-  // Get cache statistics for debugging
-  getCacheStats(): { elements: number; lessons: number; pending: number } {
-    return {
-      elements: this.elementCache.size,
-      lessons: this.lessonStore.size,
-      pending: this.pendingLoads.size,
-    };
   }
 }

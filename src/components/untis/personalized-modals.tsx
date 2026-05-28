@@ -40,14 +40,6 @@ export function TextPromptModal({
   const styles = createStyles(colors);
   const { t } = useTranslation();
   const [value, setValue] = useState(initialValue ?? "");
-  const [prevVisible, setPrevVisible] = useState(visible);
-
-  if (visible !== prevVisible) {
-    setPrevVisible(visible);
-    if (visible) {
-      setValue(initialValue ?? "");
-    }
-  }
 
   return (
     <Modal
@@ -223,7 +215,7 @@ export function AddSubjectModal({
   const parseTimeString = (s: string): Date => {
     const [h, m] = s.split(":").map(Number);
     const d = new Date();
-    d.setHours(h, m, 0, 0);
+    d.setHours(h ?? 0, m ?? 0, 0, 0);
     return d;
   };
 

@@ -1,16 +1,16 @@
 import { useAppTheme } from "@/contexts/theme-context";
-import React from "react";
+import { applyCourseQuery } from "@/utils/untis-courses";
+import React, { useDeferredValue, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Pressable,
-  ScrollView,
+  SectionList,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 export type CourseInfo = {
   id: number;
@@ -27,24 +27,38 @@ type PersonalizedListEntry = {
 type CourseSelectionProps = {
   courses: CourseInfo[];
   starredIds: Set<number>;
-  searchQuery: string;
   loading: boolean;
-  onSearchChange: (query: string) => void;
+  searchQuery?: string;
+  onSearchChange?: (query: string) => void;
   onSelectCourse: (course: CourseInfo) => void;
   onToggleStar: (courseId: number) => void;
-} & (
+  personalizedList?: PersonalizedListEntry[];
+  onSelectPersonalized?: (id: string) => void;
+};
+
+type SearchResultItem =
   | {
-      personalizedList: PersonalizedListEntry[];
-      onSelectPersonalized: (id: string) => void;
+      key: string;
+      type: "course";
+      course: CourseInfo;
+      isStarred: boolean;
     }
-  | { personalizedList?: never; onSelectPersonalized?: never }
-);
+  | {
+      key: string;
+      type: "personalized";
+      personalized: PersonalizedListEntry;
+    };
+
+type SearchResultSection = {
+  title: string;
+  data: SearchResultItem[];
+};
 
 export function CourseSelection({
   courses,
   starredIds,
-  searchQuery,
   loading,
+  searchQuery,
   onSearchChange,
   onSelectCourse,
   onToggleStar,
@@ -53,114 +67,236 @@ export function CourseSelection({
 }: CourseSelectionProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
-  const { t } = useTranslation();
+  const [internalSearchQuery, setInternalSearchQuery] = useState("");
+  const activeSearchQuery = searchQuery ?? internalSearchQuery;
+  const handleSearchChange = onSearchChange ?? setInternalSearchQuery;
+  const deferredSearchQuery = useDeferredValue(activeSearchQuery);
 
-  const filteredCourses = courses.filter(
-    (course) =>
-      course.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      course.longName.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
-
-  const starredCourses = filteredCourses
-    .filter((course) => starredIds.has(course.id))
-    .sort((a, b) => a.name.localeCompare(b.name));
-
-  const otherCourses = filteredCourses
-    .filter((course) => !starredIds.has(course.id))
-    .sort((a, b) => a.name.localeCompare(b.name));
-
-  const renderCourseItem = (course: CourseInfo, isStarred: boolean) => (
-    <View key={course.id}>
-      <View style={styles.courseItemRow}>
-        <Pressable
-          style={styles.courseItem}
-          onPress={() => onSelectCourse(course)}
-        >
-          <Text style={styles.courseName}>{course.name}</Text>
-          <Text style={styles.courseLongName}>{course.longName}</Text>
-        </Pressable>
-        <Pressable
-          style={styles.starButton}
-          onPress={() => onToggleStar(course.id)}
-        >
-          <Text style={styles.starIcon}>{isStarred ? "★" : "☆"}</Text>
-        </Pressable>
-      </View>
-      <View style={styles.separator} />
+  return (
+    <View style={styles.content}>
+      <QueryInput
+        searchQuery={activeSearchQuery}
+        onSearchChange={handleSearchChange}
+      />
+      <CoursesSearchResultDisplay
+        searchQuery={deferredSearchQuery}
+        courses={courses}
+        starredIds={starredIds}
+        loading={loading}
+        onSelectCourse={onSelectCourse}
+        onToggleStar={onToggleStar}
+        personalizedList={personalizedList}
+        onSelectPersonalized={onSelectPersonalized}
+      />
     </View>
+  );
+}
+
+type QueryInputProps = {
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
+};
+function QueryInput({ searchQuery, onSearchChange }: QueryInputProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+  const { t } = useTranslation();
+  return (
+    <View>
+      <Text style={styles.pageTitle}>{t("untis.courseSelection.title")}</Text>
+      <TextInput
+        style={styles.searchInput}
+        placeholder={t("untis.courseSelection.search_placeholder")}
+        value={searchQuery}
+        onChangeText={onSearchChange}
+        autoCapitalize="none"
+        placeholderTextColor={colors.textSecondary}
+      />
+    </View>
+  );
+}
+
+function createSections(
+  { starredCourses, otherCourses }: ReturnType<typeof applyCourseQuery>,
+  personalizedList?: PersonalizedListEntry[],
+  onSelectPersonalized?: (id: string) => void,
+) {
+  const sections: SearchResultSection[] = [];
+
+  if (personalizedList?.length && onSelectPersonalized) {
+    sections.push({
+      title: "untis.courseSelection.personalized",
+      data: personalizedList.map((personalized) => ({
+        key: `personalized-${personalized.id}`,
+        type: "personalized" as const,
+        personalized,
+      })),
+    });
+  }
+
+  if (starredCourses.length > 0) {
+    sections.push({
+      title: "untis.courseSelection.favorites",
+      data: starredCourses.map((course) => ({
+        key: `starred-${course.id}`,
+        type: "course" as const,
+        course,
+        isStarred: true,
+      })),
+    });
+  }
+
+  if (otherCourses.length > 0) {
+    sections.push({
+      title: "untis.courseSelection.all_courses",
+      data: otherCourses.map((course) => ({
+        key: `course-${course.id}`,
+        type: "course" as const,
+        course,
+        isStarred: false,
+      })),
+    });
+  }
+
+  return sections;
+}
+
+type CoursesSearchResultDisplayProps = {
+  courses: CourseSelectionProps["courses"];
+  starredIds: CourseSelectionProps["starredIds"];
+  searchQuery: string;
+  loading: CourseSelectionProps["loading"];
+  onSelectCourse: CourseSelectionProps["onSelectCourse"];
+  onToggleStar: CourseSelectionProps["onToggleStar"];
+  personalizedList?: PersonalizedListEntry[];
+  onSelectPersonalized?: (id: string) => void;
+};
+function CoursesSearchResultDisplay({
+  loading,
+  courses,
+  starredIds,
+  searchQuery,
+  onSelectCourse,
+  onToggleStar,
+  personalizedList,
+  onSelectPersonalized,
+}: CoursesSearchResultDisplayProps) {
+  const { t } = useTranslation();
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+
+  if (loading) {
+    return (
+      <ActivityIndicator
+        size="large"
+        color={colors.primary}
+        style={{ marginTop: 20 }}
+      />
+    );
+  }
+
+  const searchResult = applyCourseQuery(searchQuery, starredIds, courses);
+
+  const sections = createSections(
+    searchResult,
+    personalizedList,
+    onSelectPersonalized,
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.pageTitle}>{t("untis.courseSelection.title")}</Text>
-        <TextInput
-          style={styles.searchInput}
-          placeholder={t("untis.courseSelection.search_placeholder")}
-          value={searchQuery}
-          onChangeText={onSearchChange}
-          autoCapitalize="none"
-          placeholderTextColor={colors.textSecondary}
-        />
-        {loading ? (
-          <ActivityIndicator
-            size="large"
-            color={colors.primary}
-            style={{ marginTop: 20 }}
+    <SectionList
+      sections={sections}
+      keyExtractor={(item) => item.key}
+      renderItem={({ item }) => {
+        if (item.type === "personalized") {
+          if (!onSelectPersonalized) {
+            return null;
+          }
+          return (
+            <PersonalizedItem
+              personalized={item.personalized}
+              onSelectPersonalized={onSelectPersonalized}
+            />
+          );
+        }
+
+        return (
+          <CourseItem
+            course={item.course}
+            isStarred={item.isStarred}
+            onSelectCourse={onSelectCourse}
+            onToggleStar={onToggleStar}
           />
-        ) : (
-          <ScrollView>
-            {personalizedList && personalizedList.length > 0 && (
-              <>
-                <Text style={styles.sectionHeader}>
-                  {t("untis.courseSelection.personalized")}
-                </Text>
-                {personalizedList.map((pc) => (
-                  <View key={pc.id}>
-                    <View style={styles.courseItemRow}>
-                      <Pressable
-                        style={styles.courseItem}
-                        onPress={() => onSelectPersonalized(pc.id)}
-                      >
-                        <Text style={styles.courseName}>{`★ ${pc.name}`}</Text>
-                        <Text style={styles.courseLongName}>
-                          {pc.baseClassName}
-                        </Text>
-                      </Pressable>
-                    </View>
-                    <View style={styles.separator} />
-                  </View>
-                ))}
-              </>
-            )}
+        );
+      }}
+      renderSectionHeader={({ section: { title } }) => (
+        <Text style={styles.sectionHeader}>{t(title)}</Text>
+      )}
+      ListEmptyComponent={
+        <Text style={styles.emptyText}>
+          {t("untis.courseSelection.no_courses")}
+        </Text>
+      }
+      stickySectionHeadersEnabled={false}
+    />
+  );
+}
 
-            {starredCourses.length > 0 && (
-              <>
-                <Text style={styles.sectionHeader}>
-                  {t("untis.courseSelection.favorites")}
-                </Text>
-                {starredCourses.map((course) => renderCourseItem(course, true))}
-              </>
-            )}
+function PersonalizedItem({
+  personalized: { id, name, baseClassName },
+  onSelectPersonalized,
+}: {
+  personalized: PersonalizedListEntry;
+  onSelectPersonalized: (id: string) => void;
+}) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
 
-            {otherCourses.length > 0 && (
-              <>
-                <Text style={styles.sectionHeader}>
-                  {t("untis.courseSelection.all_courses")}
-                </Text>
-                {otherCourses.map((course) => renderCourseItem(course, false))}
-              </>
-            )}
-
-            {starredCourses.length === 0 && otherCourses.length === 0 && (
-              <Text style={styles.emptyText}>
-                {t("untis.courseSelection.no_courses")}
-              </Text>
-            )}
-          </ScrollView>
-        )}
+  return (
+    <View style={styles.courseItemRow}>
+      <Pressable
+        style={styles.courseItem}
+        onPress={() => onSelectPersonalized(id)}
+      >
+        <Text style={styles.courseName}>{name}</Text>
+        <Text style={styles.courseLongName}>{baseClassName}</Text>
+      </Pressable>
+      <View style={styles.starButton}>
+        <Text style={styles.starIcon}>›</Text>
       </View>
-    </SafeAreaView>
+    </View>
+  );
+}
+type CourseItemProps = {
+  course: CourseInfo;
+  isStarred: boolean;
+  onSelectCourse: CourseSelectionProps["onSelectCourse"];
+  onToggleStar: CourseSelectionProps["onToggleStar"];
+};
+
+function CourseItem({
+  course,
+  isStarred,
+  onSelectCourse,
+  onToggleStar,
+}: CourseItemProps) {
+  const { colors } = useAppTheme();
+  const styles = createStyles(colors);
+  return (
+    <View key={course.id} style={styles.courseItemRow}>
+      <Pressable
+        style={styles.courseItem}
+        onPress={() => onSelectCourse(course)}
+      >
+        <Text style={styles.courseName}>{course.name}</Text>
+        <Text style={styles.courseLongName}>{course.longName}</Text>
+      </Pressable>
+      <Pressable
+        style={styles.starButton}
+        onPress={() => onToggleStar(course.id)}
+      >
+        <Text style={styles.starIcon}>{isStarred ? "★" : "☆"}</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -200,11 +336,14 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       marginTop: 8,
       textTransform: "uppercase",
       letterSpacing: 0.5,
+      backgroundColor: colors.background,
     },
     courseItemRow: {
       flexDirection: "row",
       alignItems: "center",
       backgroundColor: colors.cardBackground,
+      borderBottomColor: colors.border,
+      borderBottomWidth: 1,
     },
     courseItem: {
       flex: 1,
@@ -230,10 +369,6 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     starIcon: {
       fontSize: 28,
       color: colors.primary,
-    },
-    separator: {
-      height: 1,
-      backgroundColor: colors.border,
     },
     emptyText: {
       textAlign: "center",

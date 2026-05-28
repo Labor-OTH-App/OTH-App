@@ -1,5 +1,4 @@
 import { WhatsNewModal } from "@/components/whats-new-modal";
-import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
@@ -23,6 +22,7 @@ import {
 } from "react-native-reanimated";
 
 import "@/i18n";
+import { UntisContextProvider } from "@/contexts/untis-client-context";
 
 // Suppress Reanimated warnings from @howljs/calendar-kit
 configureReanimatedLogger({
@@ -98,10 +98,10 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <AppThemeProvider>
-        <WebUntisAuthProvider>
-          <ThemeProvider
-            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-          >
+        <ThemeProvider
+          value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+        >
+          <UntisContextProvider>
             <Stack>
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             </Stack>
@@ -110,8 +110,8 @@ export default function RootLayout() {
               onClose={handleCloseWhatsNew}
             />
             <StatusBar style="auto" />
-          </ThemeProvider>
-        </WebUntisAuthProvider>
+          </UntisContextProvider>
+        </ThemeProvider>
       </AppThemeProvider>
     </QueryClientProvider>
   );

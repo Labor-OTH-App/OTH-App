@@ -1,6 +1,7 @@
-import CookieConsent from "@/components/cookie-consent";
-import { WhatsNewModal } from "@/components/whats-new-modal";
-import { hasStoredCredentials, useWebUntisAuth } from "@/contexts/auth-context";
+import {
+  deleteAllUntisData,
+  hasStoredCredentials,
+} from "@/utils/untis-storage";
 import type { ColorSchemePreference } from "@/contexts/theme-context";
 import { PRIMARY_COLORS, useAppTheme } from "@/contexts/theme-context";
 import i18n, { setAppLanguage } from "@/i18n";
@@ -19,6 +20,9 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import appConfig from "../../app.json";
+import CookieConsent from "@/components/cookie-consent";
+import { useUntisContext } from "@/contexts/untis-client-context";
+import { WhatsNewModal } from "@/components/whats-new-modal";
 
 const APPEARANCE_OPTIONS: { key: string; value: ColorSchemePreference }[] = [
   { key: "appearance.options.system", value: "system" },
@@ -35,7 +39,7 @@ export default function SettingsScreen() {
     colorSchemePreference,
     setColorSchemePreference,
   } = useAppTheme();
-  const { deleteAllData } = useWebUntisAuth();
+  const { logout } = useUntisContext();
   const [hasWebUntisData, setHasWebUntisData] = useState(false);
   const [username, setUsername] = useState<string | null>(null);
   const [webViewUrl, setWebViewUrl] = useState<string | null>(null);
@@ -50,23 +54,6 @@ export default function SettingsScreen() {
     void checkWebUntisData();
   }, []);
 
-  const onAlertPress = async () => {
-    try {
-      await deleteAllData();
-      setHasWebUntisData(false);
-      setUsername(null);
-      Alert.alert(
-        t("webuntis.delete_success_title"),
-        t("webuntis.delete_success_message"),
-      );
-    } catch {
-      Alert.alert(
-        t("webuntis.delete_error_title"),
-        t("webuntis.delete_error_message"),
-      );
-    }
-  };
-
   const handleDeleteWebUntisData = () => {
     Alert.alert(
       t("webuntis.delete_confirm_title"),
@@ -76,7 +63,22 @@ export default function SettingsScreen() {
         {
           text: t("webuntis.delete_button"),
           style: "destructive",
-          onPress: () => void onAlertPress(),
+          onPress: async () => {
+            try {
+              await Promise.all([deleteAllUntisData(), logout()]);
+              setHasWebUntisData(false);
+              setUsername(null);
+              Alert.alert(
+                t("webuntis.delete_success_title"),
+                t("webuntis.delete_success_message"),
+              );
+            } catch {
+              Alert.alert(
+                t("webuntis.delete_error_title"),
+                t("webuntis.delete_error_message"),
+              );
+            }
+          },
         },
       ],
     );
