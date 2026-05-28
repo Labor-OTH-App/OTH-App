@@ -1,3 +1,30 @@
+// Color palette for different courses/subjects
+export const COURSE_COLORS = [
+  "#4A90A4", // Teal blue
+  "#7B68EE", // Medium slate blue
+  "#E57373", // Light red
+  "#81C784", // Light green
+  "#FFB74D", // Orange
+  "#64B5F6", // Light blue
+  "#BA68C8", // Light purple
+  "#4DB6AC", // Teal
+  "#FF8A65", // Deep orange
+  "#A1887F", // Brown
+  "#90A4AE", // Blue grey
+  "#F06292", // Pink
+] as const;
+
+export type CourseColorIndex = Exclude<
+  keyof typeof COURSE_COLORS,
+  keyof (readonly unknown[])
+>;
+
+export const getColorForSubject = (subjectId: number) => {
+  const index = Math.abs(subjectId) % COURSE_COLORS.length;
+  //this is safe since % will always return a number between 0 and COURSE_COLORS.length - 1
+  return COURSE_COLORS[index as unknown as CourseColorIndex];
+};
+
 // Helper to convert untis date/time to Date object
 export function parseUntisDateTime(date: number, time: number): Date {
   const dStr = date.toString(); // 20260112
@@ -41,4 +68,12 @@ export function formatDateForDisplay(d: Date, locale?: string): string {
 
 export function formatTimeForDisplay(hours: number, minutes: number): string {
   return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
+}
+
+export function toIsoDate(d: Date): string {
+  const iso = d.toISOString().split("T")[0];
+  if (!iso) {
+    throw new Error("Failed to convert date to ISO format");
+  }
+  return iso;
 }

@@ -40,14 +40,6 @@ export function TextPromptModal({
   const styles = createStyles(colors);
   const { t } = useTranslation();
   const [value, setValue] = useState(initialValue ?? "");
-  const [prevVisible, setPrevVisible] = useState(visible);
-
-  if (visible !== prevVisible) {
-    setPrevVisible(visible);
-    if (visible) {
-      setValue(initialValue ?? "");
-    }
-  }
 
   return (
     <Modal

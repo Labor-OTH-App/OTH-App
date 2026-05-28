@@ -172,7 +172,17 @@
       "search_button": "Freie Räume suchen",
       "searching": "Suche läuft...",
       "results_count": "{{count}} freie Räume gefunden",
-      "no_rooms": "Keine freien Räume in diesem Zeitraum gefunden."
+      "no_rooms": "Keine freien Räume in diesem Zeitraum gefunden.",
+      "error_title": "Suche fehlgeschlagen",
+      "error_message": "Beim Laden der Raumdaten ist ein Fehler aufgetreten.",
+      "retry_button": "Erneut versuchen",
+	  "info_alert": {
+		"title": "Info",
+		"message" : "Wenn du einen Raum siehst, der nicht öffentlich sein sollte, oder wenn dir ein öffentlicher Raum fehlt, schreib uns bitte an {{email}}.",
+		"subject": "Rückmeldung zur Raumsuche",
+		"email_button": "E-Mail schreiben",
+		"close_button": "Schließen"
+	  }
     },
     "view": {
       "stundenplan": "Stundenplan",

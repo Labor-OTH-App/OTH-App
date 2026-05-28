@@ -1,5 +1,4 @@
 import { WhatsNewModal } from "@/components/whats-new-modal";
-import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
 import { WidgetsProvider } from "@/contexts/widgets-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -23,6 +22,7 @@ import {
 } from "react-native-reanimated";
 
 import "@/i18n";
+import { UntisContextProvider } from "@/contexts/untis-client-context";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -113,22 +113,22 @@ export default function RootLayout() {
       persistOptions={{ persister }}
     >
       <AppThemeProvider>
-        <WebUntisAuthProvider>
           <WidgetsProvider>
             <ThemeProvider
               value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
             >
-              <Stack>
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              </Stack>
-              <WhatsNewModal
-                visible={showWhatsNew}
-                onClose={handleCloseWhatsNew}
-              />
-              <StatusBar style="auto" />
+              <UntisContextProvider>
+            <Stack>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            </Stack>
+            <WhatsNewModal
+              visible={showWhatsNew}
+              onClose={handleCloseWhatsNew}
+            />
+            <StatusBar style="auto" />
+          </UntisContextProvider>
             </ThemeProvider>
           </WidgetsProvider>
-        </WebUntisAuthProvider>
       </AppThemeProvider>
     </PersistQueryClientProvider>
   );

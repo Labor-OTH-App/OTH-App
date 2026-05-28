@@ -171,7 +171,17 @@
       "search_button": "Search free rooms",
       "searching": "Searching...",
       "results_count": "{{count}} free rooms found",
-      "no_rooms": "No free rooms found in this time."
+      "no_rooms": "No free rooms found in this time.",
+      "error_title": "Search failed",
+      "error_message": "We could not load the room timetable.",
+      "retry_button": "Retry",
+	  "info_alert": {
+		"title": "Info",
+		"message" : "If you see a room that should not be public, or if a public room is missing, please email us at {{email}}.",
+		"subject": "Room search feedback",
+		"email_button": "Email",
+		"close_button": "Close"
+	  }
     },
     "view": {
       "stundenplan": "Timetable",

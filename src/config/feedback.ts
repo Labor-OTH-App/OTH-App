@@ -1,0 +1,1 @@
+export const FEEDBACK_EMAIL = "oth-app@oth-regensburg.de" as const;
