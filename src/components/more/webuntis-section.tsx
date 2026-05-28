@@ -1,6 +1,6 @@
 import { hasStoredCredentials, useWebUntisAuth } from "@/contexts/auth-context";
 import { useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
 import { RowItem, SectionHeader, SettingsCard } from "./shared";
@@ -13,14 +13,17 @@ export function WebUntisSection() {
   const router = useRouter();
 
   useEffect(() => {
-    void checkData();
+    let cancelled = false;
+    void hasStoredCredentials().then(({ hasCredentials, username: name }) => {
+      if (!cancelled) {
+        setHasWebUntisData(hasCredentials);
+        setUsername(name);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  const checkData = async () => {
-    const { hasCredentials, username: name } = await hasStoredCredentials();
-    setHasWebUntisData(hasCredentials);
-    setUsername(name);
-  };
 
   const handleDelete = () => {
     Alert.alert(

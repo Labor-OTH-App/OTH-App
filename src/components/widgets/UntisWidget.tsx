@@ -8,7 +8,7 @@ import {
 } from "@/utils/untis-helpers";
 import { loadCoursePrefs, loadCredentials } from "@/utils/untis-storage";
 import { Ionicons } from "@expo/vector-icons";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, View } from "react-native";
 import { SkeletonBlock } from "./SkeletonRow";
@@ -37,113 +37,98 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
   const [result, setResult] = useState<UntisResult | null>(null);
-  const [loading, setLoading] = useState(true);
-  const mountedRef = useRef<boolean>(true);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const creds = await loadCredentials();
-      if (!creds) {
-        if (mountedRef.current) {
-          setResult({ type: "no_credentials" });
-          setLoading(false);
-        }
-        return;
-      }
+  // Derived: null result means still loading
+  const loading = result === null;
 
-      const prefs = await loadCoursePrefs();
-      if (!prefs) {
-        if (mountedRef.current) {
-          setResult({ type: "error" });
-          setLoading(false);
-        }
-        return;
-      }
-
-      const client = new WebUntisClient();
-      await client.login(creds.username, creds.password);
-
-      const now = new Date();
-      const monday = getMonday(now);
-      const startDate = formatDateToUntis(monday);
-      const friday = new Date(monday);
-      friday.setDate(monday.getDate() + 4);
-      const endDate = formatDateToUntis(friday);
-
-      const lessons = await client.getTimetable(
-        parseInt(prefs.classId),
-        startDate,
-        endDate,
-      );
-
-      const currentTime = now.getHours() * 100 + now.getMinutes();
-      const todayInt = formatDateToUntis(now);
-
-      // Find next or current lesson
-      const todayLessons = lessons
-        .filter((l) => l.date === todayInt && l.type !== "CANCELLED")
-        .sort((a, b) => a.startTime - b.startTime);
-
-      const current = todayLessons.find(
-        (l) => l.startTime <= currentTime && l.endTime >= currentTime,
-      );
-      const next = todayLessons.find((l) => l.startTime > currentTime);
-      const target = current ?? next;
-
-      if (!target) {
-        if (mountedRef.current) {
-          setResult({
-            type: "free",
-            message: t("widgets.untis.no_more_today"),
-          });
-          setLoading(false);
-        }
-        return;
-      }
-
-      const subjectName = target.su[0]?.name ?? target.su[0]?.longName ?? "?";
-      const roomName = target.ro[0]?.name ?? "";
-      const startH = Math.floor(target.startTime / 100);
-      const startM = target.startTime % 100;
-      const endH = Math.floor(target.endTime / 100);
-      const endM = target.endTime % 100;
-
-      if (mountedRef.current) {
-        setResult({
-          type: "lesson",
-          lesson: {
-            subject: subjectName,
-            room: roomName,
-            startTime: formatTimeForDisplay(startH, startM),
-            endTime: formatTimeForDisplay(endH, endM),
-            isNow: !!current,
-          },
-        });
-        setLoading(false);
-      }
-    } catch {
-      if (mountedRef.current) {
-        setResult({ type: "error" });
-        setLoading(false);
-      }
+  const fetchData = useCallback(async (): Promise<UntisResult> => {
+    const creds = await loadCredentials();
+    if (!creds) {
+      return { type: "no_credentials" };
     }
+
+    const prefs = await loadCoursePrefs();
+    if (!prefs) {
+      return { type: "error" };
+    }
+
+    const client = new WebUntisClient();
+    await client.login(creds.username, creds.password);
+
+    const now = new Date();
+    const monday = getMonday(now);
+    const startDate = formatDateToUntis(monday);
+    const friday = new Date(monday);
+    friday.setDate(monday.getDate() + 4);
+    const endDate = formatDateToUntis(friday);
+
+    const lessons = await client.getTimetable(
+      parseInt(prefs.classId),
+      startDate,
+      endDate,
+    );
+
+    const currentTime = now.getHours() * 100 + now.getMinutes();
+    const todayInt = formatDateToUntis(now);
+
+    // Find next or current lesson
+    const todayLessons = lessons
+      .filter((l) => l.date === todayInt && l.type !== "CANCELLED")
+      .sort((a, b) => a.startTime - b.startTime);
+
+    const current = todayLessons.find(
+      (l) => l.startTime <= currentTime && l.endTime >= currentTime,
+    );
+    const next = todayLessons.find((l) => l.startTime > currentTime);
+    const target = current ?? next;
+
+    if (!target) {
+      return { type: "free", message: t("widgets.untis.no_more_today") };
+    }
+
+    const subjectName = target.su[0]?.name ?? target.su[0]?.longName ?? "?";
+    const roomName = target.ro[0]?.name ?? "";
+    const startH = Math.floor(target.startTime / 100);
+    const startM = target.startTime % 100;
+    const endH = Math.floor(target.endTime / 100);
+    const endM = target.endTime % 100;
+
+    return {
+      type: "lesson",
+      lesson: {
+        subject: subjectName,
+        room: roomName,
+        startTime: formatTimeForDisplay(startH, startM),
+        endTime: formatTimeForDisplay(endH, endM),
+        isNow: !!current,
+      },
+    };
   }, [t]);
 
   useEffect(() => {
-    mountedRef.current = true;
-    void load();
+    let cancelled = false;
+    fetchData()
+      .then((res) => {
+        if (!cancelled) {
+          setResult(res);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setResult({ type: "error" });
+        }
+      });
     return () => {
-      mountedRef.current = false;
+      cancelled = true;
     };
-  }, [load]);
+  }, [fetchData]);
 
   // Hidden when no credentials
-  if (!loading && result?.type === "no_credentials") {
+  if (!loading && result.type === "no_credentials") {
     return null;
   }
 
-  const isError = !loading && result?.type === "error";
+  const isError = !loading && result.type === "error";
   const s = styles(colors);
 
   return (
@@ -164,7 +149,7 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
     >
       {loading ? (
         <SkeletonBlock />
-      ) : result?.type === "lesson" ? (
+      ) : result.type === "lesson" ? (
         <View style={s.lessonRow}>
           {result.lesson.isNow && (
             <View style={[s.nowBadge, { backgroundColor: colors.primary }]}>
@@ -188,7 +173,7 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
             {result.lesson.startTime} – {result.lesson.endTime}
           </Text>
         </View>
-      ) : result?.type === "free" ? (
+      ) : result.type === "free" ? (
         <View style={s.freeRow}>
           <Ionicons
             name="checkmark-circle-outline"

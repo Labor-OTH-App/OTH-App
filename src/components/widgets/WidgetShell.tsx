@@ -8,7 +8,7 @@ import {
 import { useAppTheme } from "@/contexts/theme-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import React, { useRef } from "react";
+import React, { useState } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 
 type WidgetShellProps = {
@@ -36,7 +36,7 @@ export function WidgetShell({
 }: WidgetShellProps) {
   const { colors, colorScheme } = useAppTheme();
   const router = useRouter();
-  const scale = useRef(new Animated.Value(1)).current;
+  const [scale] = useState(() => new Animated.Value(1));
 
   const handlePressIn = () => {
     if (!editMode) {

@@ -4,7 +4,7 @@ import {
   Spacing,
 } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
 type SkeletonRowProps = {
@@ -19,7 +19,7 @@ export function SkeletonRow({
   style,
 }: SkeletonRowProps) {
   const { colorScheme } = useAppTheme();
-  const opacity = useRef(new Animated.Value(1)).current;
+  const [opacity] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
     const anim = Animated.loop(
