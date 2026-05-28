@@ -337,17 +337,13 @@ export default function UntisScreen() {
 
   // Load saved data on mount
   useEffect(() => {
-    void loadSavedData();
+    const timeout = setTimeout(() => {
+      void loadSavedData();
+    }, 0);
+    return () => clearTimeout(timeout);
   }, [loadSavedData]);
 
-  // Handle logout from settings
-  useEffect(() => {
-    if (logoutTrigger > 0) {
-      resetState();
-    }
-  }, [logoutTrigger]);
-
-  const resetState = () => {
+  const resetState = useCallback(() => {
     setUsername("");
     setPassword("");
     setSaveCredentialsEnabled(false);
@@ -358,7 +354,17 @@ export default function UntisScreen() {
     setShowCourseSelection(false);
     setViewingPCId(null);
     setPersonalizedList([]);
-  };
+  }, []);
+
+  // Handle logout from settings
+  useEffect(() => {
+    if (logoutTrigger > 0) {
+      const timeout = setTimeout(() => {
+        resetState();
+      }, 0);
+      return () => clearTimeout(timeout);
+    }
+  }, [logoutTrigger, resetState]);
 
   const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
@@ -565,13 +571,16 @@ export default function UntisScreen() {
   };
 
   // Replaces a PC in the list (in-memory) and persists the whole list.
-  const upsertPc = (next: PersonalizedCalendar) => {
-    const list = personalizedList.some((p) => p.id === next.id)
-      ? personalizedList.map((p) => (p.id === next.id ? next : p))
-      : [...personalizedList, next];
-    setPersonalizedList(list);
-    void savePersonalizedList(list);
-  };
+  const upsertPc = useCallback(
+    (next: PersonalizedCalendar) => {
+      const list = personalizedList.some((p) => p.id === next.id)
+        ? personalizedList.map((p) => (p.id === next.id ? next : p))
+        : [...personalizedList, next];
+      setPersonalizedList(list);
+      void savePersonalizedList(list);
+    },
+    [personalizedList],
+  );
 
   // Wipes hides/renames/custom courses for the active PC, keeping its name.
   const handleResetPC = () => {
@@ -626,45 +635,51 @@ export default function UntisScreen() {
     );
   };
 
-  // Runs the queued action immediately when in a PC, otherwise asks for a name first.
-  const dispatchAction = (action: PendingAction) => {
-    if (!classId) {
-      return;
-    }
-    if (!personalized) {
-      setPendingAction(action);
-      setPcNameModal(true);
-      return;
-    }
-    runAction(action, personalized);
-  };
-
   // Applies a hide/rename/add action against the given PC (in-memory + persisted).
-  const runAction = (action: PendingAction, pc: PersonalizedCalendar) => {
-    if (action.type === "hide") {
-      const next: PersonalizedCalendar = {
-        ...pc,
-        hiddenSubjectIds: Array.from(
-          new Set([...pc.hiddenSubjectIds, action.subjectId]),
-        ),
-      };
-      upsertPc(next);
-    } else if (action.type === "rename") {
-      setRenameModal({
-        visible: true,
-        subjectId: action.subjectId,
-        current: action.currentName,
-      });
-    } else {
-      setAddModal({
-        visible: true,
-        day: action.day,
-        start: action.start,
-        end: action.end,
-        firstMonday: action.firstMonday,
-      });
-    }
-  };
+  const runAction = useCallback(
+    (action: PendingAction, pc: PersonalizedCalendar) => {
+      if (action.type === "hide") {
+        const next: PersonalizedCalendar = {
+          ...pc,
+          hiddenSubjectIds: Array.from(
+            new Set([...pc.hiddenSubjectIds, action.subjectId]),
+          ),
+        };
+        upsertPc(next);
+      } else if (action.type === "rename") {
+        setRenameModal({
+          visible: true,
+          subjectId: action.subjectId,
+          current: action.currentName,
+        });
+      } else {
+        setAddModal({
+          visible: true,
+          day: action.day,
+          start: action.start,
+          end: action.end,
+          firstMonday: action.firstMonday,
+        });
+      }
+    },
+    [upsertPc],
+  );
+
+  // Runs the queued action immediately when in a PC, otherwise asks for a name first.
+  const dispatchAction = useCallback(
+    (action: PendingAction) => {
+      if (!classId) {
+        return;
+      }
+      if (!personalized) {
+        setPendingAction(action);
+        setPcNameModal(true);
+        return;
+      }
+      runAction(action, personalized);
+    },
+    [classId, personalized, runAction],
+  );
 
   // Creates a brand-new PC under the user-supplied name, then runs the queued action.
   const handlePCNameSubmit = async (rawName: string) => {
@@ -736,88 +751,94 @@ export default function UntisScreen() {
     setAddModal({ ...addModal, visible: false });
   };
 
+  // Removes a custom course (id like "custom-<ccId>-<weekKey>") from the active PC.
+  const removeCustomCourse = useCallback(
+    (eventId: string) => {
+      if (!personalized) {
+        return;
+      }
+      const match = /^custom-(cc-\d+-\d+)-/.exec(eventId);
+      const ccId = match ? match[1] : null;
+      if (!ccId) {
+        return;
+      }
+      upsertPc({
+        ...personalized,
+        customCourses: personalized.customCourses.filter((c) => c.id !== ccId),
+      });
+    },
+    [personalized, upsertPc],
+  );
+
   // Shows the subject popup. In edit mode it offers Delete/Rename (or Remove
   // for a custom subject); otherwise it's a read-only details view.
-  const handlePressEvent = (event: OnEventResponse) => {
-    lastEventPressRef.current = Date.now();
-    const startDate = new Date(event.start.dateTime ?? "");
-    const endDate = new Date(event.end.dateTime ?? "");
-    const start = startDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const end = endDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const lines: string[] = [`🕐 ${start} - ${end}`];
-    if (event.location) {
-      lines.push(`📍 ${event.location}`);
-    }
-    const title = event.fullTitle || event.title || "";
+  const handlePressEvent = useCallback(
+    (event: OnEventResponse) => {
+      lastEventPressRef.current = Date.now();
+      const startDate = new Date(event.start.dateTime ?? "");
+      const endDate = new Date(event.end.dateTime ?? "");
+      const start = startDate.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const end = endDate.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const lines: string[] = [`🕐 ${start} - ${end}`];
+      if (event.location) {
+        lines.push(`📍 ${event.location}`);
+      }
+      const title = event.fullTitle || event.title || "";
 
-    const isCustom = event.activityType === "custom";
-    const subjectId = event.subjectId as number | undefined;
+      const isCustom = event.activityType === "custom";
+      const subjectId = event.subjectId as number | undefined;
 
-    // Read-only view when not in edit mode — just info + close.
-    if (!editMode) {
+      // Read-only view when not in edit mode — just info + close.
+      if (!editMode) {
+        Alert.alert(title, lines.join("\n"));
+        return;
+      }
+
+      if (isCustom && personalized) {
+        Alert.alert(title, lines.join("\n"), [
+          { text: t("untis.personalize.close"), style: "cancel" },
+          {
+            text: t("untis.personalize.remove_custom"),
+            style: "destructive",
+            onPress: () => removeCustomCourse(event.id),
+          },
+        ]);
+        return;
+      }
+
+      if (subjectId) {
+        const abbreviation = (event.rawName as string) || event.title || "";
+        const currentName = personalized?.renames[subjectId] ?? abbreviation;
+        Alert.alert(title, lines.join("\n"), [
+          { text: t("untis.personalize.close"), style: "cancel" },
+          {
+            text: t("untis.personalize.hide"),
+            style: "destructive",
+            onPress: () => dispatchAction({ type: "hide", subjectId }),
+          },
+          {
+            text: t("untis.personalize.rename"),
+            onPress: () =>
+              dispatchAction({
+                type: "rename",
+                subjectId,
+                currentName,
+              }),
+          },
+        ]);
+        return;
+      }
+
       Alert.alert(title, lines.join("\n"));
-      return;
-    }
-
-    if (isCustom && personalized) {
-      Alert.alert(title, lines.join("\n"), [
-        { text: t("untis.personalize.close"), style: "cancel" },
-        {
-          text: t("untis.personalize.remove_custom"),
-          style: "destructive",
-          onPress: () => removeCustomCourse(event.id),
-        },
-      ]);
-      return;
-    }
-
-    if (subjectId) {
-      const abbreviation = (event.rawName as string) || event.title || "";
-      const currentName = personalized?.renames[subjectId] ?? abbreviation;
-      Alert.alert(title, lines.join("\n"), [
-        { text: t("untis.personalize.close"), style: "cancel" },
-        {
-          text: t("untis.personalize.hide"),
-          style: "destructive",
-          onPress: () => dispatchAction({ type: "hide", subjectId }),
-        },
-        {
-          text: t("untis.personalize.rename"),
-          onPress: () =>
-            dispatchAction({
-              type: "rename",
-              subjectId,
-              currentName,
-            }),
-        },
-      ]);
-      return;
-    }
-
-    Alert.alert(title, lines.join("\n"));
-  };
-
-  // Removes a custom course (id like "custom-<ccId>-<weekKey>") from the active PC.
-  const removeCustomCourse = (eventId: string) => {
-    if (!personalized) {
-      return;
-    }
-    const match = /^custom-(cc-\d+-\d+)-/.exec(eventId);
-    const ccId = match ? match[1] : null;
-    if (!ccId) {
-      return;
-    }
-    upsertPc({
-      ...personalized,
-      customCourses: personalized.customCourses.filter((c) => c.id !== ccId),
-    });
-  };
+    },
+    [editMode, personalized, t, removeCustomCourse, dispatchAction],
+  );
 
   // Opens the Add modal pre-filled from the empty slot the user tapped (1.5h default).
   // Only fires in edit mode; suppressed for ~250ms after a subject tap.

@@ -3,18 +3,19 @@ import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
 import { WidgetsProvider } from "@/contexts/widgets-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
+
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
 import { QueryClient, useQuery } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import Constants from "expo-constants";
 import { Stack } from "expo-router";
+import {
+  DarkTheme,
+  DefaultTheme,
+  ThemeProvider,
+} from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LogBox, useColorScheme } from "react-native";
 import {
   configureReanimatedLogger,
@@ -71,6 +72,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [showWhatsNew, setShowWhatsNew] = useState(false);
+  const [didCheckVersion, setDidCheckVersion] = useState(false);
 
   const { data: lastSeenVersion, isSuccess } = useQuery(
     {
@@ -87,14 +89,13 @@ export default function RootLayout() {
     queryClient,
   );
 
-  useEffect(() => {
-    if (isSuccess) {
-      const currentVersion = Constants.expoConfig?.version || "1.0.0";
-      if (lastSeenVersion !== currentVersion) {
-        setShowWhatsNew(true);
-      }
+  if (isSuccess && !didCheckVersion) {
+    setDidCheckVersion(true);
+    const currentVersion = Constants.expoConfig?.version || "1.0.0";
+    if (lastSeenVersion && lastSeenVersion !== currentVersion) {
+      setShowWhatsNew(true);
     }
-  }, [lastSeenVersion, isSuccess]);
+  }
 
   const handleCloseWhatsNew = async () => {
     try {
