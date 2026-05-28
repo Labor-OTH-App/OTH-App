@@ -1,4 +1,9 @@
-import { hasStoredCredentials, useWebUntisAuth } from "@/contexts/auth-context";
+import {
+  deleteAllUntisData,
+  hasStoredCredentials,
+} from "@/utils/untis-storage";
+
+import { useUntisContext } from "@/contexts/untis-client-context";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,7 +11,7 @@ import { Alert } from "react-native";
 import { RowItem, SectionHeader, SettingsCard } from "./shared";
 
 export function WebUntisSection() {
-  const { deleteAllData } = useWebUntisAuth();
+  const { logout } = useUntisContext();
   const [hasWebUntisData, setHasWebUntisData] = useState(false);
   const [username, setUsername] = useState<string | null>(null);
   const { t } = useTranslation();
@@ -36,7 +41,7 @@ export function WebUntisSection() {
           style: "destructive",
           onPress: async () => {
             try {
-              await deleteAllData();
+              await Promise.all([deleteAllUntisData(), logout()]);
               setHasWebUntisData(false);
               setUsername(null);
               Alert.alert(

@@ -6,7 +6,11 @@ import {
   formatTimeForDisplay,
   getMonday,
 } from "@/utils/untis-helpers";
-import { loadCoursePrefs, loadCredentials } from "@/utils/untis-storage";
+import {
+  loadCoursePrefs,
+  loadCredentials,
+  loadPersonalizedList,
+} from "@/utils/untis-storage";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -52,6 +56,18 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
       return { type: "error" };
     }
 
+    let rawClassId: string;
+    if ("pcid" in prefs) {
+      const list = await loadPersonalizedList();
+      const pc = list.find((p) => p.id === prefs.pcid);
+      if (!pc) {
+        return { type: "error" };
+      }
+      rawClassId = pc.baseClassId;
+    } else {
+      rawClassId = prefs.classId;
+    }
+
     const client = new WebUntisClient();
     await client.login(creds.username, creds.password);
 
@@ -63,7 +79,7 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
     const endDate = formatDateToUntis(friday);
 
     const lessons = await client.getTimetable(
-      parseInt(prefs.classId),
+      parseInt(rawClassId),
       startDate,
       endDate,
     );

@@ -113,22 +113,22 @@ export default function RootLayout() {
       persistOptions={{ persister }}
     >
       <AppThemeProvider>
-          <WidgetsProvider>
-            <ThemeProvider
-              value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-            >
-              <UntisContextProvider>
-            <Stack>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            </Stack>
-            <WhatsNewModal
-              visible={showWhatsNew}
-              onClose={handleCloseWhatsNew}
-            />
-            <StatusBar style="auto" />
-          </UntisContextProvider>
-            </ThemeProvider>
-          </WidgetsProvider>
+        <WidgetsProvider>
+          <ThemeProvider
+            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+          >
+            <UntisContextProvider>
+              <Stack>
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              </Stack>
+              <WhatsNewModal
+                visible={showWhatsNew}
+                onClose={handleCloseWhatsNew}
+              />
+              <StatusBar style="auto" />
+            </UntisContextProvider>
+          </ThemeProvider>
+        </WidgetsProvider>
       </AppThemeProvider>
     </PersistQueryClientProvider>
   );
