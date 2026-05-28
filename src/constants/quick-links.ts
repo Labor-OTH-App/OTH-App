@@ -27,7 +27,7 @@ export const DEFAULT_QUICK_LINKS: QuickLink[] = [
   {
     id: 'ql_email',
     labelKey: 'quicklinks.email',
-    url: 'https://www.outlook.office.com',
+    url: 'https://outlook.office.com',
     icon: 'mail-outline',
   },
   {

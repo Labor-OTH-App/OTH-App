@@ -78,7 +78,7 @@ export function QuickLinksSection({
         presentationStyle="formSheet"
         onRequestClose={() => setOpenUrl(null)}
       >
-        <SafeAreaView style={[s.modal, { backgroundColor: colors.background }]}>
+        <SafeAreaView edges={["top", "left", "right"]} style={[s.modal, { backgroundColor: colors.background }]}>
           <View style={s.modalHeader}>
             <Text style={s.modalTitle} numberOfLines={1}>
               {openTitle}
