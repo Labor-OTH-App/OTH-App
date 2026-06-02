@@ -83,7 +83,7 @@
   },
   "webuntis": {
     "title": "WebUntis Data",
-    "saved": "Login credentials are saved{{username, prepend: ' for user '}}",
+    "saved": "Login credentials are saved",
     "no_data": "No saved login data. Login in the WebUntis tab to save your credentials.",
     "delete_button": "Delete WebUntis Login Data",
     "delete_confirm_title": "Delete WebUntis Data",

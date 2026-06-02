@@ -68,7 +68,7 @@ export function WebUntisSection() {
           <>
             <RowItem
               icon="person-outline"
-              label={t("webuntis.saved", { username: username ?? "" })}
+              label={t("webuntis.saved")}
               value={username ?? ""}
               hideDivider={false}
             />
