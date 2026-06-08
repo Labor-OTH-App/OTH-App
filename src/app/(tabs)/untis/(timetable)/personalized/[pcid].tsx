@@ -156,7 +156,13 @@ export default function PersonalTimetablePage() {
     queryClient.setQueryData([COURSE_PREFS_QUERY_KEY], null);
     setMoreMenuVisible(false);
     router.replace("/untis");
-  }, [personalized, personalizedList, queryClient, router, updatePersonalizedList]);
+  }, [
+    personalized,
+    personalizedList,
+    queryClient,
+    router,
+    updatePersonalizedList,
+  ]);
 
   const handleShowMore = useCallback(() => {
     if (!personalized) {
@@ -368,7 +374,7 @@ export default function PersonalTimetablePage() {
   // 2. Safe early return AFTER loading is complete
   if (!classId || !personalized) {
     // Calendar was deleted or not found — go back to course selection
-    return <Redirect href="/untis" />;  
+    return <Redirect href="/untis" />;
   }
 
   return (
