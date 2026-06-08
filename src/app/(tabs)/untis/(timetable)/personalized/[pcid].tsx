@@ -10,13 +10,15 @@ import { getMonday } from "@/utils/untis-helpers";
 import {
   loadPersonalizedList,
   savePersonalizedList,
+  saveCoursePrefs,
+  COURSE_PREFS_QUERY_KEY,
   type CustomCourse,
   type PersonalizedCalendar,
 } from "@/utils/untis-storage";
 import { PERSONALIZED_LIST_QUERY_KEY } from "@/utils/untis-courses";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { OnEventResponse } from "@howljs/calendar-kit";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter, Redirect } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
@@ -149,12 +151,12 @@ export default function PersonalTimetablePage() {
     }
     const list = personalizedList.filter((p) => p.id !== personalized.id);
     updatePersonalizedList(list);
+    // Clear the course pref so we don't redirect back to the deleted calendar
+    void saveCoursePrefs(null as never);
+    queryClient.setQueryData([COURSE_PREFS_QUERY_KEY], null);
     setMoreMenuVisible(false);
-    router.replace({
-      pathname: "/untis/[timetable]",
-      params: { timetable: classId },
-    });
-  }, [classId, personalized, personalizedList, router, updatePersonalizedList]);
+    router.replace("/untis");
+  }, [personalized, personalizedList, queryClient, router, updatePersonalizedList]);
 
   const handleShowMore = useCallback(() => {
     if (!personalized) {
@@ -365,7 +367,8 @@ export default function PersonalTimetablePage() {
 
   // 2. Safe early return AFTER loading is complete
   if (!classId || !personalized) {
-    return null;
+    // Calendar was deleted or not found — go back to course selection
+    return <Redirect href="/untis" />;  
   }
 
   return (

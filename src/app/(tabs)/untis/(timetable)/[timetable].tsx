@@ -43,6 +43,7 @@ function CoursePrefsTimetable() {
     queryKey: [COURSE_PREFS_QUERY_KEY],
     queryFn: async () => loadCoursePrefs(),
     staleTime: Infinity,
+    networkMode: "always",
   });
 
   if (isLoading) {

@@ -2,9 +2,9 @@ import type { CourseInfo } from "@/components/untis";
 import { useUntisContext } from "@/contexts/untis-client-context";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-    loadPersonalizedList,
-    loadStarredCourses,
-    saveStarredCourses,
+  loadPersonalizedList,
+  loadStarredCourses,
+  saveStarredCourses,
 } from "./untis-storage";
 
 export type SearchCourseData = {
@@ -105,6 +105,8 @@ export function useAvailableCourses() {
       return courses;
     },
     staleTime: 60_000 * 60,
+    gcTime: 0,
+    networkMode: "always",
   });
 }
 
