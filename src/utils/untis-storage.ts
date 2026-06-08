@@ -106,13 +106,13 @@ export async function saveCoursePrefs(prefs: StoredCoursePrefs): Promise<void> {
 }
 
 // Starred courses
-export async function loadStarredCourses(): Promise<Set<number>> {
+export async function loadStarredCourses(): Promise<number[]> {
   try {
     const saved = await AsyncStorage.getItem(STARRED_COURSES_KEY);
-    return saved ? new Set(JSON.parse(saved)) : new Set();
+    return saved ? JSON.parse(saved) : [];
   } catch (e) {
     console.error("Failed to load starred courses:", e);
-    return new Set();
+    return [];
   }
 }
 

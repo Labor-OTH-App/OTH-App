@@ -1,6 +1,6 @@
 import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
-import { useCurrentLesson } from "@/utils/untis-timetable";
+import { useCurrentLesson, useUntisTargetRoute } from "@/utils/untis-timetable";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -17,6 +17,7 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
   const result = useCurrentLesson();
+  const targetRoute = useUntisTargetRoute();
 
   const loading = result === null;
 
@@ -38,7 +39,7 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
           color={colors.textSecondary}
         />
       }
-      targetRoute="/untis"
+      targetRoute={targetRoute}
       editMode={editMode}
       dragHandle={dragHandle}
       isQuickLink={isError}

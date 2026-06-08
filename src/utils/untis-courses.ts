@@ -2,9 +2,9 @@ import type { CourseInfo } from "@/components/untis";
 import { useUntisContext } from "@/contexts/untis-client-context";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  loadPersonalizedList,
-  loadStarredCourses,
-  saveStarredCourses,
+    loadPersonalizedList,
+    loadStarredCourses,
+    saveStarredCourses,
 } from "./untis-storage";
 
 export type SearchCourseData = {
@@ -56,6 +56,9 @@ export function useStarredCourses() {
     queryFn: loadStarredCourses,
     networkMode: "always",
     staleTime: Infinity,
+    // Cache stores number[] (JSON-serializable). Convert to Set for consumers.
+    select: (data): Set<number> =>
+      new Set<number>(Array.isArray(data) ? data : []),
   });
 }
 
@@ -80,7 +83,8 @@ export function useStarredCourseMutation() {
       return newStarred;
     },
     onSuccess: (newStarred) => {
-      queryClient.setQueryData(STARRED_COURSES_QUERY_KEY, newStarred);
+      // Store as array so PersistQueryClientProvider can serialize it correctly.
+      queryClient.setQueryData(STARRED_COURSES_QUERY_KEY, [...newStarred]);
     },
     networkMode: "always",
   });
