@@ -1,22 +1,13 @@
-import React from "react";
+import { FEEDBACK_EMAIL, STORE_URL } from "@/config/feedback";
 import { useTranslation } from "react-i18next";
-import { Alert, Linking, Platform } from "react-native";
-import { RowItem, SectionHeader, SettingsCard } from "./shared";
-import { FEEDBACK_EMAIL } from "@/config/feedback";
+import { Alert, Linking } from "react-native";
 import { RowItem, SectionHeader, SettingsCard } from "./shared";
 
-const STORE_URL = Platform.select({
-  ios: "https://apps.apple.com/app/idXXXXXXXXX", // TODO: Add App Store URL
-  android: "https://play.google.com/store/apps/details?id=oth.oth_app",
-  default: "https://play.google.com/store/apps/details?id=oth.oth_app",
-});
-
-const MAIL_URL = `mailto:${FEEDBACK_EMAIL}?subject=OTH%20App%20Feedback`;
-
-async function openMailto(title: string, noClientMsg: string) {
-  const supported = await Linking.canOpenURL(MAIL_URL);
+async function openMailto(title: string, noClientMsg: string, subject: string) {
+  const mailUrl = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}`;
+  const supported = await Linking.canOpenURL(mailUrl);
   if (supported) {
-    await Linking.openURL(MAIL_URL);
+    await Linking.openURL(mailUrl);
   } else {
     Alert.alert(title, noClientMsg);
   }
@@ -36,6 +27,7 @@ export function FeedbackSection() {
             openMailto(
               t("more.feedback.title"),
               t("more.feedback.no_mail_client", { email: FEEDBACK_EMAIL }),
+              "OTH App Feedback",
             )
           }
           hideDivider={false}
