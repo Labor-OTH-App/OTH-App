@@ -1,6 +1,11 @@
 import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import { useWidgets } from "@/contexts/widgets-context";
+import {
+  openUrlWithSystemBrowser,
+  shouldAllowWebViewNavigation,
+  shouldOpenInSystemBrowser,
+} from "@/utils/url-opening";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -53,8 +58,13 @@ export function QuickLinksSection({
             <Pressable
               key={link.id}
               style={({ pressed }) => [s.pill, pressed && s.pillPressed]}
-              onPress={() => {
+              onPress={async () => {
                 if (!editMode) {
+                  if (shouldOpenInSystemBrowser(link.url)) {
+                    await openUrlWithSystemBrowser(link.url);
+                    return;
+                  }
+
                   setOpenTitle(t(link.labelKey));
                   setOpenUrl(link.url);
                 }
@@ -95,6 +105,9 @@ export function QuickLinksSection({
               source={{ uri: openUrl }}
               startInLoadingState
               javaScriptEnabled
+              onShouldStartLoadWithRequest={(request) =>
+                shouldAllowWebViewNavigation(request.url, openUrl)
+              }
               style={{ flex: 1 }}
             />
           )}

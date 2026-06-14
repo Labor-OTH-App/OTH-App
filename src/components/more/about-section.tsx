@@ -2,8 +2,13 @@ import { WhatsNewModal } from "@/components/whats-new-modal";
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import i18n from "@/i18n";
+import {
+  openUrlWithSystemBrowser,
+  shouldAllowWebViewNavigation,
+  shouldOpenInSystemBrowser,
+} from "@/utils/url-opening";
 import { Ionicons } from "@expo/vector-icons";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
@@ -27,7 +32,12 @@ export function AboutSection() {
   const appVersion = appConfig.expo.version;
   const [showWhatsNew, setShowWhatsNew] = useState(false);
 
-  const openLink = (url: string, title: string) => {
+  const openLink = async (url: string, title: string) => {
+    if (shouldOpenInSystemBrowser(url)) {
+      await openUrlWithSystemBrowser(url);
+      return;
+    }
+
     setWebViewTitle(title);
     setWebViewUrl(url);
   };
@@ -105,6 +115,9 @@ export function AboutSection() {
               startInLoadingState
               javaScriptEnabled
               domStorageEnabled
+              onShouldStartLoadWithRequest={(request) =>
+                shouldAllowWebViewNavigation(request.url, webViewUrl)
+              }
             />
           )}
         </SafeAreaView>

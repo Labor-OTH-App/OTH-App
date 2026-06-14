@@ -1,6 +1,11 @@
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import { useNewsData } from "@/services/news-service";
+import {
+  openUrlWithSystemBrowser,
+  shouldAllowWebViewNavigation,
+  shouldOpenInSystemBrowser,
+} from "@/utils/url-opening";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -52,8 +57,13 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
               <Pressable
                 key={item.guid}
                 style={({ pressed }) => [s.row, pressed && s.rowPressed]}
-                onPress={() => {
+                onPress={async () => {
                   if (!editMode) {
+                    if (shouldOpenInSystemBrowser(item.link)) {
+                      await openUrlWithSystemBrowser(item.link);
+                      return;
+                    }
+
                     setOpenTitle(item.title);
                     setOpenUrl(item.link);
                   }
@@ -97,6 +107,9 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
               source={{ uri: openUrl }}
               startInLoadingState
               javaScriptEnabled
+              onShouldStartLoadWithRequest={(request) =>
+                shouldAllowWebViewNavigation(request.url, openUrl)
+              }
               style={{ flex: 1 }}
             />
           )}
