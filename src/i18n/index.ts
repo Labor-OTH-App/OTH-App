@@ -18,28 +18,19 @@ async function getInitialLanguage() {
     }
   } catch {}
   try {
-    // expo-localization provides `.locale` or `.locales` depending on platform/version
+    // expo-localization >= 15 exposes getLocales() instead of .locale/.locales
     let localeStr: string | undefined = undefined;
-    if (typeof Localization?.locale === "string") {
-      localeStr = Localization.locale;
-    }
-    // newer expo-localization may expose an array of locales
-    if (
-      !localeStr &&
-      Array.isArray(Localization?.locales) &&
-      Localization.locales.length > 0
-    ) {
-      // locales items may have `languageTag` or `locale` fields
-      const first = Localization.locales[0] as any;
-      localeStr = first?.languageTag || first?.locale || first?.value;
+    const locales = Localization.getLocales();
+    if (locales.length > 0) {
+      localeStr = locales[0]?.languageTag;
     }
     // Fallback to Intl if expo-localization is unavailable
     if (!localeStr && typeof Intl !== "undefined" && Intl.DateTimeFormat) {
       const resolved = Intl.DateTimeFormat().resolvedOptions();
-      localeStr = resolved?.locale || resolved?.localeMatcher;
+      localeStr = resolved?.locale;
     }
 
-    const device = (localeStr || "en").toString().split(/[-_]/)[0];
+    const device = (localeStr || "en").toString().split(/[-_]/)[0] ?? "en";
     return ["de", "en"].includes(device) ? device : "en";
   } catch (e) {
     return "en";
@@ -50,7 +41,7 @@ void i18n.use(initReactI18next).init({
   resources,
   lng: "en",
   fallbackLng: "en",
-  compatibilityJSON: "v3",
+  compatibilityJSON: "v4",
   interpolation: { escapeValue: false },
   react: { useSuspense: false },
 });

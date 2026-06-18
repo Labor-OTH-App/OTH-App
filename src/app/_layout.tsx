@@ -1,11 +1,11 @@
 import { WhatsNewModal } from "@/components/whats-new-modal";
 import { AppThemeProvider } from "@/contexts/theme-context";
+import { WidgetsProvider } from "@/contexts/widgets-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  QueryClient,
-  QueryClientProvider,
-  useQuery,
-} from "@tanstack/react-query";
+
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import { QueryClient, useQuery } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import Constants from "expo-constants";
 import { Stack } from "expo-router";
 import {
@@ -23,6 +23,20 @@ import {
 
 import "@/i18n";
 import { UntisContextProvider } from "@/contexts/untis-client-context";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      gcTime: 24 * 60 * 60 * 1000, // keep in memory/persist for 24h
+      retry: 1,
+    },
+  },
+});
+
+const persister = createAsyncStoragePersister({
+  storage: AsyncStorage,
+  key: "oth_query_cache",
+});
 
 // Suppress Reanimated warnings from @howljs/calendar-kit
 configureReanimatedLogger({
@@ -50,8 +64,6 @@ if (__DEV__) {
     originalWarn(...args);
   };
 }
-
-const queryClient = new QueryClient();
 
 export const unstable_settings = {
   anchor: "(tabs)",
@@ -96,23 +108,28 @@ export default function RootLayout() {
   };
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{ persister }}
+    >
       <AppThemeProvider>
-        <ThemeProvider
-          value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-        >
-          <UntisContextProvider>
-            <Stack>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            </Stack>
-            <WhatsNewModal
-              visible={showWhatsNew}
-              onClose={handleCloseWhatsNew}
-            />
-            <StatusBar style="auto" />
-          </UntisContextProvider>
-        </ThemeProvider>
+        <WidgetsProvider>
+          <ThemeProvider
+            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+          >
+            <UntisContextProvider>
+              <Stack>
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              </Stack>
+              <WhatsNewModal
+                visible={showWhatsNew}
+                onClose={handleCloseWhatsNew}
+              />
+              <StatusBar style="auto" />
+            </UntisContextProvider>
+          </ThemeProvider>
+        </WidgetsProvider>
       </AppThemeProvider>
-    </QueryClientProvider>
+    </PersistQueryClientProvider>
   );
 }

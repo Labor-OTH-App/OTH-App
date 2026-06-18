@@ -1,8 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CookieSelection, saveCookieSelection } from "./cookies-helper";
+import type { CookieSelection } from "./cookies-helper";
+import { saveCookieSelection } from "./cookies-helper";
 
 const COOKIE_CONSENT_KEY = "webview_cookie_consent";
 
@@ -42,7 +43,7 @@ export function useAskForCookieConsent() {
           {
             text: t("cookieConsent.accept"),
             onPress: async () => {
-              const sel = new CookieSelection(["essential", "externalContent"]);
+              const sel: CookieSelection = { essential: true, analytics: false, externalContent: true };
               await Promise.all([
                 await saveCookieConsent("accept"),
                 await saveCookieSelection(sel),

@@ -43,6 +43,7 @@ export default function NavigatorScreen() {
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background }]}
+      edges={["top"]}
     >
       <WebView
         key={webViewKey}

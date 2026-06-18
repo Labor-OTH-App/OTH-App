@@ -6,66 +6,62 @@ export type CookieSelectionEntry =
   | "essential"
   | "analytics"
   | "externalContent";
-export type CreateCookieSelectionOptions = Record<
-  CookieSelectionEntry,
-  boolean
->;
+
+export type CookieSelection = Readonly<Record<CookieSelectionEntry, boolean>>;
+
+export const DEFAULT_COOKIE_SELECTION: CookieSelection = {
+  essential: false,
+  analytics: false,
+  externalContent: false,
+};
 
 const COOKIES_KEY = "cookie_selection" as const;
 const COOKIE_HEADER_NAME = "in2cookiemodal-selection" as const;
 
-export class CookieSelection extends Set<CookieSelectionEntry> {
-  static fromOptions({
-    essential,
-    analytics,
-    externalContent,
-  }: CreateCookieSelectionOptions) {
-    const selection = new CookieSelection();
-    if (essential) {
-      selection.add("essential");
-    }
-    if (analytics) {
-      selection.add("analytics");
-    }
-    if (externalContent) {
-      selection.add("externalContent");
-    }
-    return selection;
-  }
-
-  static deserialize(serialized: string) {
-    return new CookieSelection(JSON.parse(serialized));
-  }
-
-  serialize() {
-    return JSON.stringify([...this]);
-  }
+function serializeCookieSelection(selection: CookieSelection): string {
+  // Stored as an array of enabled entries for backward compatibility.
+  const enabled = (Object.keys(selection) as CookieSelectionEntry[]).filter(
+    (k) => selection[k],
+  );
+  return JSON.stringify(enabled);
 }
 
-function encodeCookieSelection(cookieSelection: CookieSelection): string {
-  const json = cookieSelection.serialize().slice(1, -1);
+function deserializeCookieSelection(serialized: string): CookieSelection {
+  const entries = JSON.parse(serialized) as CookieSelectionEntry[];
+  const result: Record<CookieSelectionEntry, boolean> = {
+    ...DEFAULT_COOKIE_SELECTION,
+  };
+  for (const entry of entries) {
+    result[entry] = true;
+  }
+  return result;
+}
+
+function encodeCookieSelection(selection: CookieSelection): string {
+  const enabled = (Object.keys(selection) as CookieSelectionEntry[]).filter(
+    (k) => selection[k],
+  );
+  const json = JSON.stringify(enabled).slice(1, -1);
   return `[${encodeURIComponent(json)}]`;
 }
 
-async function saveCookieSelectionToStorage(cookieSelection: CookieSelection) {
-  await AsyncStorage.setItem(COOKIES_KEY, cookieSelection.serialize());
+async function saveCookieSelectionToStorage(selection: CookieSelection) {
+  await AsyncStorage.setItem(COOKIES_KEY, serializeCookieSelection(selection));
 }
 
 export async function loadCookieSelection(): Promise<CookieSelection> {
   const saved = await AsyncStorage.getItem(COOKIES_KEY);
   if (!saved) {
-    return new CookieSelection();
+    return DEFAULT_COOKIE_SELECTION;
   }
-  return CookieSelection.deserialize(saved);
+  return deserializeCookieSelection(saved);
 }
 
-async function saveCookieSelectionToCookieManager(
-  cookieSelection: CookieSelection,
-) {
-  const value = encodeCookieSelection(cookieSelection);
+async function saveCookieSelectionToCookieManager(selection: CookieSelection) {
+  const value = encodeCookieSelection(selection);
 
   const promises = FACULTIES.map((faculty) => NEWS_FEEDS[faculty])
-    .filter(Boolean)
+    .filter((feed): feed is string => Boolean(feed))
     .map((feed) =>
       CookieManager.set(feed, {
         name: COOKIE_HEADER_NAME,
@@ -77,10 +73,10 @@ async function saveCookieSelectionToCookieManager(
   await Promise.all(promises);
 }
 
-export async function saveCookieSelection(cookieSelection: CookieSelection) {
+export async function saveCookieSelection(selection: CookieSelection) {
   await Promise.all([
-    saveCookieSelectionToStorage(cookieSelection),
-    saveCookieSelectionToCookieManager(cookieSelection),
+    saveCookieSelectionToStorage(selection),
+    saveCookieSelectionToCookieManager(selection),
   ]);
 }
 

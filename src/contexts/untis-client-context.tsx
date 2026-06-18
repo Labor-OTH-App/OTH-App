@@ -24,6 +24,7 @@ export function UntisContextProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     void queryClient.resetQueries({ queryKey: ["untis", "autologin"] });
+    void queryClient.removeQueries({ queryKey: ["courses"] });
     setIsLoggedIn(false);
     return Promise.resolve();
   }, [queryClient]);
@@ -34,6 +35,7 @@ export function UntisContextProvider({ children }: { children: ReactNode }) {
     try {
       await client.login(username, password);
       setIsLoggedIn(true);
+      void queryClient.invalidateQueries({ queryKey: ["courses"] });
     } catch (error) {
       console.error("Auto login failed:", error);
     }
