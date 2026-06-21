@@ -20,9 +20,16 @@ import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
 } from "react-native-reanimated";
+import { registerBackgroundHandlers } from "@/services/notification-service";
+import { NotificationPrimerModal } from "@/components/notification-primer-modal";
+import { useNotificationPrimer } from "@/hooks/useNotificationPrimer";
+import { useNotificationInit } from "@/hooks/useNotificationInit";
 
 import "@/i18n";
 import { UntisContextProvider } from "@/contexts/untis-client-context";
+
+// Register background handlers early, outside of React lifecycle
+registerBackgroundHandlers();
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -73,6 +80,9 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [showWhatsNew, setShowWhatsNew] = useState(false);
   const [didCheckVersion, setDidCheckVersion] = useState(false);
+  const { showPrimer, handleAcceptPrimer, handleDeclinePrimer } =
+    useNotificationPrimer();
+  useNotificationInit();
 
   const { data: lastSeenVersion, isSuccess } = useQuery(
     {
@@ -124,6 +134,11 @@ export default function RootLayout() {
               <WhatsNewModal
                 visible={showWhatsNew}
                 onClose={handleCloseWhatsNew}
+              />
+              <NotificationPrimerModal
+                visible={showPrimer}
+                onAccept={handleAcceptPrimer}
+                onDecline={handleDeclinePrimer}
               />
               <StatusBar style="auto" />
             </UntisContextProvider>
