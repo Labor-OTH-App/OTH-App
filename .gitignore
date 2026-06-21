@@ -1,5 +1,5 @@
 # dependencies
-/src/node_modules/
+*/**/node_modules/
 
 # expo
 /src/.gitignore
