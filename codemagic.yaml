@@ -66,6 +66,17 @@ workflows:
       - name: Install Dependencies
         script: npm install
 
+      - name: Configure Production Entitlements
+        script: |
+          node -e "
+            const fs = require('fs');
+            const app = JSON.parse(fs.readFileSync('app.json'));
+            app.expo.ios = app.expo.ios || {};
+            app.expo.ios.entitlements = app.expo.ios.entitlements || {};
+            app.expo.ios.entitlements['aps-environment'] = 'production';
+            fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
+          "
+
       - name: Prebuild native projects (Expo)
         script: |
           npx expo prebuild --clean
