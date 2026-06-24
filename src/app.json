@@ -24,6 +24,7 @@
       "favicon": "./assets/icons/app_icon.png"
     },
     "plugins": [
+      "expo-location",
       "expo-router",
       [
         "expo-splash-screen",

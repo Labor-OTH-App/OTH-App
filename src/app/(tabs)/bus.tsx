@@ -47,6 +47,7 @@ export default function BusScreen() {
       <WebView
         key={webViewKey}
         source={{ uri }}
+        geolocationEnabled={true}
         startInLoadingState
         javaScriptEnabled
         domStorageEnabled
