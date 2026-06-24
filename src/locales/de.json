@@ -1,4 +1,55 @@
 {
+  "home": {
+    "greeting": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend"
+    },
+    "edit": {
+      "visible": "Aktive Widgets",
+      "hidden": "Ausgeblendete Widgets",
+      "quicklinks": "Schnellzugriff",
+      "manage_widgets": "Widgets verwalten"
+    }
+  },
+  "widgets": {
+    "open_full": "Vollansicht öffnen",
+    "mensa": {
+      "closed": "Mensa heute geschlossen",
+      "more": "weitere Gerichte",
+      "next_day": "N\u00e4chster Tag: {{date}}"
+    },
+    "bus": {
+      "now": "Jetzt"
+    },
+    "untis": {
+      "now": "Jetzt",
+      "no_more_today": "Keine weiteren Veranstaltungen heute"
+    },
+    "quicklinks": {
+      "title": "Schnellzugriff"
+    }
+  },
+  "quicklinks": {
+    "elearning": "E-Learning",
+    "hisinone": "HISinOne",
+    "ptp": "Prüfungstermine",
+    "email": "E-Mail",
+    "openinghours": "Öffnungszeiten",
+    "semestercalendar": "Semesterkalender"
+  },
+  "more": {
+    "title": "Mehr",
+    "features": {
+      "title": "Funktionen"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "send": "Feedback senden",
+      "rate_app": "App bewerten",
+      "no_mail_client": "Keine Mail-App gefunden. Bitte sende uns eine E-Mail an {{email}}."
+    }
+  },
   "welcome": "Willkommen",
   "settings": {
     "title": "Einstellungen",
@@ -11,10 +62,12 @@
   },
 
   "tabs": {
+    "home": "Home",
     "mensa": "Mensa",
     "webuntis": "WebUntis",
     "news": "News",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "more": "Mehr"
   },
   "appearance": {
     "title": "Darstellung",
@@ -31,7 +84,7 @@
   },
   "webuntis": {
     "title": "WebUntis Daten",
-    "saved": "Anmeldedaten sind gespeichert{{username, prepend: ' für Benutzer '}}",
+    "saved": "Anmeldedaten sind gespeichert",
     "no_data": "Keine gespeicherten Anmeldedaten. Melde dich im WebUntis-Tab an, um die Daten zu speichern.",
     "delete_button": "WebUntis Anmeldedaten löschen",
     "delete_confirm_title": "WebUntis Daten löschen",
@@ -119,7 +172,17 @@
       "search_button": "Freie Räume suchen",
       "searching": "Suche läuft...",
       "results_count": "{{count}} freie Räume gefunden",
-      "no_rooms": "Keine freien Räume in diesem Zeitraum gefunden."
+      "no_rooms": "Keine freien Räume in diesem Zeitraum gefunden.",
+      "error_title": "Suche fehlgeschlagen",
+      "error_message": "Beim Laden der Raumdaten ist ein Fehler aufgetreten.",
+      "retry_button": "Erneut versuchen",
+	  "info_alert": {
+		"title": "Info",
+		"message" : "Wenn du einen Raum siehst, der nicht öffentlich sein sollte, oder wenn dir ein öffentlicher Raum fehlt, schreib uns bitte an {{email}}.",
+		"subject": "Rückmeldung zur Raumsuche",
+		"email_button": "E-Mail schreiben",
+		"close_button": "Schließen"
+	  }
     },
     "view": {
       "stundenplan": "Stundenplan",

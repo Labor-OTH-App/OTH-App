@@ -21,6 +21,7 @@ export default function BusScreen() {
     return (
       <SafeAreaView
         style={[styles.container, { backgroundColor: colors.background }]}
+        edges={["top"]}
       >
         <View style={styles.errorContainer}>
           <Text style={[styles.errorText, { color: colors.text }]}>
@@ -43,6 +44,7 @@ export default function BusScreen() {
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background }]}
+      edges={["top"]}
     >
       <WebView
         key={webViewKey}

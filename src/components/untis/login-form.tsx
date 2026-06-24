@@ -10,9 +10,8 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
-interface LoginFormProps {
+type LoginFormProps = {
   username: string;
   password: string;
   saveCredentials: boolean;
@@ -21,7 +20,7 @@ interface LoginFormProps {
   onPasswordChange: (value: string) => void;
   onSaveCredentialsChange: (value: boolean) => void;
   onLogin: () => void;
-}
+};
 
 export function LoginForm({
   username,
@@ -39,73 +38,68 @@ export function LoginForm({
   const { t } = useTranslation();
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.loginContainer}>
-        <Text style={styles.pageTitle}>{t("untis.login.title")}</Text>
+    <View style={styles.loginContainer}>
+      <Text style={styles.pageTitle}>{t("untis.login.title")}</Text>
+      <TextInput
+        style={styles.input}
+        placeholder={t("untis.login.username_placeholder")}
+        value={username}
+        onChangeText={onUsernameChange}
+        autoCapitalize="none"
+        placeholderTextColor={colors.textSecondary}
+      />
+      <View style={styles.passwordContainer}>
         <TextInput
-          style={styles.input}
-          placeholder={t("untis.login.username_placeholder")}
-          value={username}
-          onChangeText={onUsernameChange}
-          autoCapitalize="none"
+          style={[styles.input, styles.passwordInput]}
+          placeholder={t("untis.login.password_placeholder")}
+          value={password}
+          onChangeText={onPasswordChange}
+          secureTextEntry={!showPassword}
           placeholderTextColor={colors.textSecondary}
         />
-        <View style={styles.passwordContainer}>
-          <TextInput
-            style={[styles.input, styles.passwordInput]}
-            placeholder={t("untis.login.password_placeholder")}
-            value={password}
-            onChangeText={onPasswordChange}
-            secureTextEntry={!showPassword}
-            placeholderTextColor={colors.textSecondary}
+        <Pressable
+          style={styles.toggleButton}
+          onPress={() => setShowPassword((s) => !s)}
+          accessibilityLabel={
+            showPassword
+              ? t("untis.login.hide_password")
+              : t("untis.login.show_password")
+          }
+        >
+          <Ionicons
+            name={showPassword ? "eye-off" : "eye"}
+            size={20}
+            color={colors.primary}
           />
-          <Pressable
-            style={styles.toggleButton}
-            onPress={() => setShowPassword((s) => !s)}
-            accessibilityLabel={
-              showPassword
-                ? t("untis.login.hide_password")
-                : t("untis.login.show_password")
-            }
-          >
-            <Ionicons
-              name={showPassword ? "eye-off" : "eye"}
-              size={20}
-              color={colors.primary}
-            />
-          </Pressable>
-        </View>
-        <Pressable
-          style={styles.checkboxContainer}
-          onPress={() => onSaveCredentialsChange(!saveCredentials)}
-        >
-          <View
-            style={[styles.checkbox, saveCredentials && styles.checkboxChecked]}
-          >
-            {saveCredentials && <Text style={styles.checkmark}>✓</Text>}
-          </View>
-          <Text style={styles.checkboxLabel}>
-            {t("untis.login.save_credentials")}
-          </Text>
-        </Pressable>
-        <Pressable
-          style={[
-            styles.primaryButton,
-            loading && styles.primaryButtonDisabled,
-          ]}
-          onPress={onLogin}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color="#fff" />
-          ) : (
-            <Text style={styles.primaryButtonText}>
-              {t("untis.login.login_button")}
-            </Text>
-          )}
         </Pressable>
       </View>
-    </SafeAreaView>
+      <Pressable
+        style={styles.checkboxContainer}
+        onPress={() => onSaveCredentialsChange(!saveCredentials)}
+      >
+        <View
+          style={[styles.checkbox, saveCredentials && styles.checkboxChecked]}
+        >
+          {saveCredentials && <Text style={styles.checkmark}>✓</Text>}
+        </View>
+        <Text style={styles.checkboxLabel}>
+          {t("untis.login.save_credentials")}
+        </Text>
+      </Pressable>
+      <Pressable
+        style={[styles.primaryButton, loading && styles.primaryButtonDisabled]}
+        onPress={onLogin}
+        disabled={loading}
+      >
+        {loading ? (
+          <ActivityIndicator color="#fff" />
+        ) : (
+          <Text style={styles.primaryButtonText}>
+            {t("untis.login.login_button")}
+          </Text>
+        )}
+      </Pressable>
+    </View>
   );
 }
 

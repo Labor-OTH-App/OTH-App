@@ -1,20 +1,23 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  ActivityIndicator,
-  Switch,
-} from "react-native";
-import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
 import { useAppTheme } from "@/contexts/theme-context";
-import {
+import type {
   CookieSelection,
-  saveCookieSelection,
-  loadCookieSelection,
   CookieSelectionEntry,
 } from "@/utils/cookies-helper";
+import {
+  DEFAULT_COOKIE_SELECTION,
+  saveCookieSelection,
+  loadCookieSelection,
+} from "@/utils/cookies-helper";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from "react-native";
 
 export default function CookieConsent() {
   const { isLoading, data } = useQuery({
@@ -23,16 +26,17 @@ export default function CookieConsent() {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     retry: false,
-    placeholderData: new CookieSelection(),
+    placeholderData: DEFAULT_COOKIE_SELECTION,
     networkMode: "always",
   });
 
-  if (isLoading || !data)
+  if (isLoading || !data) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         <ActivityIndicator size="large" />
       </View>
     );
+  }
   return <CookieConsentSelection initialSelection={data} />;
 }
 
@@ -44,9 +48,9 @@ function CookieConsentSelection({
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const { t } = useTranslation();
-  const [selection, setSelection] = useState<CookieSelection>(
-    () => new CookieSelection(initialSelection),
-  );
+  const [selection, setSelection] = useState<CookieSelection>(() => ({
+    ...initialSelection,
+  }));
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: async (sel: CookieSelection) => {
@@ -62,21 +66,21 @@ function CookieConsentSelection({
 
   const toggleEntry = (entry: CookieSelectionEntry) => {
     setSelection((prev) => {
-      const next = new CookieSelection(prev);
-      if (next.has(entry)) {
+      let next: Record<CookieSelectionEntry, boolean>;
+      if (prev[entry]) {
         // turning off
-        next.delete(entry);
+        next = { ...prev, [entry]: false };
         if (entry === "essential") {
           // if essentials turned off, turn off all others
-          next.delete("analytics");
-          next.delete("externalContent");
+          next.analytics = false;
+          next.externalContent = false;
         }
       } else {
         // turning on
-        next.add(entry);
+        next = { ...prev, [entry]: true };
         if (entry !== "essential") {
           // turning any non-essential on must enable essential
-          next.add("essential");
+          next.essential = true;
         }
       }
       mutation.mutate(next);
@@ -86,15 +90,11 @@ function CookieConsentSelection({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
-        {t("cookies.title", "Cookie Preferences")}
-      </Text>
-
       <View style={styles.row}>
         <Text style={styles.label}>{t("cookies.essential", "Essential")}</Text>
         <Switch
           trackColor={{ true: colors.primary }}
-          value={selection.has("essential")}
+          value={selection.essential}
           onValueChange={() => toggleEntry("essential")}
         />
       </View>
@@ -103,7 +103,7 @@ function CookieConsentSelection({
         <Text style={styles.label}>{t("cookies.analytics", "Analytics")}</Text>
         <Switch
           trackColor={{ true: colors.primary }}
-          value={selection.has("analytics")}
+          value={selection.analytics}
           onValueChange={() => toggleEntry("analytics")}
         />
       </View>
@@ -114,7 +114,7 @@ function CookieConsentSelection({
         </Text>
         <Switch
           trackColor={{ true: colors.primary }}
-          value={selection.has("externalContent")}
+          value={selection.externalContent}
           onValueChange={() => toggleEntry("externalContent")}
         />
       </View>

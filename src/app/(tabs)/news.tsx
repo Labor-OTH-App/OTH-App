@@ -1,3 +1,4 @@
+import CookiesReadyGate from "@/components/cookies-ready-gate";
 import {
   FACULTY_COLORS,
   FACULTY_LABELS,
@@ -5,12 +6,14 @@ import {
   NEWS_FEEDS,
 } from "@/config/faculties";
 import { useAppTheme } from "@/contexts/theme-context";
-import React, { useEffect, useRef, useState } from "react";
+import { useAskForCookieConsent } from "@/utils/news-helper";
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { GestureResponderEvent } from "react-native";
 import {
   ActivityIndicator,
   BackHandler,
-  GestureResponderEvent,
   ScrollView,
   StyleSheet,
   Text,
@@ -19,9 +22,6 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import CookiesReadyGate from "@/components/cookies-ready-gate";
-import { useAskForCookieConsent } from "@/utils/news-helper";
-import { useMutation } from "@tanstack/react-query";
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
@@ -52,7 +52,7 @@ function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
   const { t } = useTranslation();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={["top"]}>
       <Text style={styles.pageTitle}>{t("news.title")}</Text>
       <ScrollView contentContainerStyle={styles.listContent}>
         {FACULTY_ORDER.map((f) => {
@@ -123,7 +123,7 @@ function FacultyNewsWebView({
 
   const onTouchEnd = (e: GestureResponderEvent) => {
     const endX = e.nativeEvent.pageX;
-    const startX = touchStartX.current || 0;
+    const startX = touchStartX.current ?? 0;
     const delta = endX - startX;
     // Right swipe starting from left edge (approx 60px)
     if (startX < 60 && delta > 60) {
@@ -134,7 +134,7 @@ function FacultyNewsWebView({
 
   if (!url) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container} edges={["top"]}>
         <View style={styles.centerContainer}>
           <Text style={styles.title}>No website available</Text>
           <TouchableOpacity style={styles.backButton} onPress={onBack}>
@@ -146,7 +146,7 @@ function FacultyNewsWebView({
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={["top"]}>
       <View style={styles.flex1}>
         {hasError ? (
           <View style={styles.errorContainer}>
@@ -243,7 +243,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       padding: 20,
     },
     loadingOverlay: {
-      ...StyleSheet.absoluteFillObject,
+      ...StyleSheet.absoluteFill,
       alignItems: "center",
       justifyContent: "center",
       backgroundColor: colors.background,

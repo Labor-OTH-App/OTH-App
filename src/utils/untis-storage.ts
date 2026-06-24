@@ -6,14 +6,49 @@ const CREDENTIALS_KEY = "webuntis_credentials";
 const COURSE_PREFS_KEY = "webuntis_course_prefs";
 const STARRED_COURSES_KEY = "webuntis_starred_courses";
 
-export interface StoredCredentials {
+export type StoredCredentials = {
   username: string;
   password: string;
+};
+
+export type StoredCoursePrefs =
+  | {
+      classId: string;
+      courseName: string;
+    }
+  | { pcid: string };
+
+export async function deleteAllUntisData() {
+  try {
+    await Promise.all([
+      SecureStore.deleteItemAsync(CREDENTIALS_KEY),
+      AsyncStorage.removeItem(COURSE_PREFS_KEY),
+    ]);
+  } catch (e) {
+    console.error("Failed to delete WebUntis data:", e);
+    throw e;
+  }
 }
 
-export interface StoredCoursePrefs {
-  classId: string;
-  courseName: string;
+// Helper to check if credentials exist (used by settings)
+export async function hasStoredCredentials(): Promise<{
+  hasCredentials: boolean;
+  username: string | null;
+}> {
+  try {
+    const credentials = await SecureStore.getItemAsync(CREDENTIALS_KEY);
+
+    let username = null;
+    if (credentials) {
+      const parsed = JSON.parse(credentials);
+      username = parsed.username || null;
+    }
+
+    return { hasCredentials: !!credentials, username };
+  } catch (e) {
+    console.error("Failed to check credentials:", e);
+    return { hasCredentials: false, username: null };
+  }
 }
 
 // Credentials (secure storage)
@@ -49,6 +84,8 @@ export async function clearCredentials(): Promise<void> {
   }
 }
 
+export const COURSE_PREFS_QUERY_KEY = "coursePrefs" as const;
+
 // Course preferences (regular storage)
 export async function loadCoursePrefs(): Promise<StoredCoursePrefs | null> {
   try {
@@ -60,28 +97,22 @@ export async function loadCoursePrefs(): Promise<StoredCoursePrefs | null> {
   }
 }
 
-export async function saveCoursePrefs(
-  classId: string,
-  courseName: string,
-): Promise<void> {
+export async function saveCoursePrefs(prefs: StoredCoursePrefs): Promise<void> {
   try {
-    await AsyncStorage.setItem(
-      COURSE_PREFS_KEY,
-      JSON.stringify({ classId, courseName }),
-    );
+    await AsyncStorage.setItem(COURSE_PREFS_KEY, JSON.stringify(prefs));
   } catch (e) {
     console.error("Failed to save course preferences:", e);
   }
 }
 
 // Starred courses
-export async function loadStarredCourses(): Promise<Set<number>> {
+export async function loadStarredCourses(): Promise<number[]> {
   try {
     const saved = await AsyncStorage.getItem(STARRED_COURSES_KEY);
-    return saved ? new Set(JSON.parse(saved)) : new Set();
+    return saved ? JSON.parse(saved) : [];
   } catch (e) {
     console.error("Failed to load starred courses:", e);
-    return new Set();
+    return [];
   }
 }
 
@@ -108,7 +139,7 @@ type MM = `${0 | 1 | 2 | 3 | 4 | 5}${Digit}`;
 type TimeString = `${HH}:${MM}`;
 
 // One custom subject the user typed in (recurs inside its parent PC only).
-export interface CustomCourse {
+export type CustomCourse = {
   id: string;
   title: string;
   location?: string;
@@ -118,18 +149,18 @@ export interface CustomCourse {
   color?: string;
   weekInterval?: number; // every N weeks, must be >= 1 (default 1 = every week)
   firstDate?: string; // ISO date of the first occurrence (used to phase the recurrence)
-}
+};
 
 // One personalized calendar — many can coexist; each is a separate entry.
-export interface PersonalizedCalendar {
+export type PersonalizedCalendar = {
   id: string; // stable unique id
   name: string;
   baseClassId: string; // the regular course it's based on
   baseClassName: string; // remembered for the picker label
   hiddenSubjectIds: number[];
-  renames: { [subjectId: number]: string };
+  renames: Record<number, string>;
   customCourses: CustomCourse[];
-}
+};
 
 // Generates a stable unique id for a personalized calendar entry.
 function makePcId(): string {
@@ -157,7 +188,9 @@ export function makePersonalized(
 function normalizePc(
   parsed: Partial<PersonalizedCalendar>,
 ): PersonalizedCalendar | null {
-  if (!parsed.name || !parsed.baseClassId) return null;
+  if (!parsed.name || !parsed.baseClassId) {
+    return null;
+  }
   return {
     id: parsed.id ?? makePcId(),
     name: parsed.name,
@@ -173,9 +206,13 @@ function normalizePc(
 export async function loadPersonalizedList(): Promise<PersonalizedCalendar[]> {
   try {
     const saved = await AsyncStorage.getItem(PERSONALIZED_LIST_KEY);
-    if (!saved) return [];
+    if (!saved) {
+      return [];
+    }
     const arr = JSON.parse(saved);
-    if (!Array.isArray(arr)) return [];
+    if (!Array.isArray(arr)) {
+      return [];
+    }
     return arr
       .map((p) => normalizePc(p))
       .filter((p): p is PersonalizedCalendar => p !== null);
