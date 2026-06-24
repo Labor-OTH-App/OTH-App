@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import NativeGeoBridge from "@/services/NativeGeoBridge";
+import NativeGeoBridge from "@/utils/NativeGeoBridge";
 
 export const options = {
   title: "Navigator",

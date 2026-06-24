@@ -13,6 +13,8 @@ export default class NativeGeoBridge {
       console.log("Location permission denied");
       return;
     }
+
+    console.log("Location permission granted");
   }
 
   async getCurrentPosition() {
