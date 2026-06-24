@@ -10,21 +10,14 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.othapp",
-      "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "Diese App benötigt deinen Standort für Navigation."
-      }
+      "bundleIdentifier": "com.anonymous.othapp"
     },
     "android": {
       "icon": "./assets/icons/app_icon.png",
       "package": "oth.oth_app",
       "versionCode": 1,
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
-      "permissions": [
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION"
-      ]
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
@@ -44,13 +37,7 @@
           }
         }
       ],
-      "expo-secure-store",
-      [
-        "expo-location",
-        {
-          "locationWhenInUsePermission": "GPS erlauben."
-        }
-      ]
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
