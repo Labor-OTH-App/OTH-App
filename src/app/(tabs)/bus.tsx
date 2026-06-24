@@ -1,9 +1,10 @@
 import { useAppTheme } from "@/contexts/theme-context";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
+import NativeGeoBridge from "@/services/NativeGeoBridge";
 
 export const options = {
   title: "Bus",
@@ -14,8 +15,26 @@ export default function BusScreen() {
   const { i18n } = useTranslation();
   const [hasError, setHasError] = useState(false);
   const [webViewKey, setWebViewKey] = useState(0);
+  const geoBridge = useRef(null);
+  const webRef = useRef(null);
 
   const uri = `https://efa.rvv.de/rvv/departureMonitor?formik=origin%3Dde%253A09362%253A14030&lng=${i18n.language}`;
+
+
+  //GPS enable
+  useEffect(() => {
+    geoBridge.current = new NativeGeoBridge(webRef);
+
+    geoBridge.current.init().then(() => {
+      geoBridge.current.sendOnce();
+      geoBridge.current.startWatch(5000); //live updates
+    });
+
+    return () => {
+      geoBridge.current?.stopWatch();
+    };
+  }, []);
+
 
   if (hasError) {
     return (
