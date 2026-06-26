@@ -50,6 +50,15 @@
       "no_mail_client": "Keine Mail-App gefunden. Bitte sende uns eine E-Mail an {{email}}."
     }
   },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "topics": {
+      "news": "Allgemeine News",
+      "mensa": "Mensa Updates",
+      "hochschulwahl": "Hochschulwahl",
+      "events": "Veranstaltungen"
+    }
+  },
   "welcome": "Willkommen",
   "settings": {
     "title": "Einstellungen",

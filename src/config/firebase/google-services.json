@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "86406972121",
+    "project_id": "oth-app",
+    "storage_bucket": "oth-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:86406972121:android:fdd56063ae69872eaa74c8",
+        "android_client_info": {
+          "package_name": "oth.oth_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqVY6yUTFyu4PWgK_GY3-XMqgOmHUy71M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

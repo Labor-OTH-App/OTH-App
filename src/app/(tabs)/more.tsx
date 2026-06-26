@@ -5,6 +5,7 @@ import { CookiesSection } from "@/components/more/cookies-section";
 import { FeaturesSection } from "@/components/more/features-section";
 import { FeedbackSection } from "@/components/more/feedback-section";
 import { LanguageSection } from "@/components/more/language-section";
+import { NotificationsSection } from "@/components/more/notifications-section";
 import { WebUntisSection } from "@/components/more/webuntis-section";
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
@@ -28,6 +29,7 @@ export default function MoreScreen() {
         </Text>
 
         <FeaturesSection />
+        <NotificationsSection />
         <AppearanceSection />
         <ColorSection />
         <LanguageSection />
