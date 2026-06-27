@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/contexts/theme-context";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   KeyboardAvoidingView,
@@ -14,7 +14,7 @@ import {
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 
 // Props shared by the simple text-prompt modals (name PC, rename subject).
-interface TextPromptProps {
+type TextPromptProps = {
   visible: boolean;
   title: string;
   message?: string;
@@ -23,7 +23,7 @@ interface TextPromptProps {
   submitLabel: string;
   onSubmit: (value: string) => void;
   onCancel: () => void;
-}
+};
 
 // Generic single-input prompt — replaces Alert.prompt so Android works too.
 export function TextPromptModal({
@@ -40,11 +40,6 @@ export function TextPromptModal({
   const styles = createStyles(colors);
   const { t } = useTranslation();
   const [value, setValue] = useState(initialValue ?? "");
-
-  // Reset the input each time the modal opens so it starts clean / pre-filled.
-  useEffect(() => {
-    if (visible) setValue(initialValue ?? "");
-  }, [visible, initialValue]);
 
   return (
     <Modal
@@ -88,19 +83,19 @@ export function TextPromptModal({
 }
 
 // One option in the More menu (e.g., Rename, Reset, Delete).
-export interface ActionSheetItem {
+export type ActionSheetItem = {
   label: string;
   onPress: () => void;
   destructive?: boolean;
-}
+};
 
-interface ActionSheetModalProps {
+type ActionSheetModalProps = {
   visible: boolean;
   title?: string;
   actions: ActionSheetItem[];
   cancelLabel: string;
   onCancel: () => void;
-}
+};
 
 // Custom action-sheet modal — styled like the other prompt modals (centered
 // card with rounded pill buttons), avoids Android's 3-button Alert.alert limit.
@@ -149,25 +144,25 @@ export function ActionSheetModal({
 }
 
 // Submitted payload for the "Add subject" modal.
-export interface AddSubjectPayload {
+export type AddSubjectPayload = {
   title: string;
   location?: string;
   dayOfWeek: number;
   startTime: string;
   endTime: string;
   weekInterval: number; // 1 = weekly, 2 = biweekly, 3 = every 3 weeks
-}
+};
 
 const DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
-interface AddSubjectProps {
+type AddSubjectProps = {
   visible: boolean;
   initialDay: number;
   initialStart: string;
   initialEnd: string;
   onSubmit: (payload: AddSubjectPayload) => void;
   onCancel: () => void;
-}
+};
 
 // Small form used when the user taps an empty slot — day/time are pre-filled.
 export function AddSubjectModal({
@@ -192,9 +187,10 @@ export function AddSubjectModal({
   const [pickerTarget, setPickerTarget] = useState<"start" | "end" | null>(
     null,
   );
+  const [prevVisible, setPrevVisible] = useState(visible);
 
-  // Pre-fill the form fresh every time the modal opens.
-  useEffect(() => {
+  if (visible !== prevVisible) {
+    setPrevVisible(visible);
     if (visible) {
       setTitle("");
       setLocation("");
@@ -205,7 +201,7 @@ export function AddSubjectModal({
       setError(null);
       setPickerTarget(null);
     }
-  }, [visible, initialDay, initialStart, initialEnd]);
+  }
 
   // Formats a Date to "HH:MM" for display and storage.
   const toTimeString = (date: Date): string =>
@@ -219,7 +215,7 @@ export function AddSubjectModal({
   const parseTimeString = (s: string): Date => {
     const [h, m] = s.split(":").map(Number);
     const d = new Date();
-    d.setHours(h, m, 0, 0);
+    d.setHours(h ?? 0, m ?? 0, 0, 0);
     return d;
   };
 
@@ -316,8 +312,11 @@ export function AddSubjectModal({
             is24Hour
             onConfirm={(date) => {
               const value = toTimeString(date);
-              if (pickerTarget === "start") setStart(value);
-              else setEnd(value);
+              if (pickerTarget === "start") {
+                setStart(value);
+              } else {
+                setEnd(value);
+              }
               setPickerTarget(null);
             }}
             onCancel={() => setPickerTarget(null)}

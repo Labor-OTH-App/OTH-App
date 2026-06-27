@@ -1,4 +1,64 @@
 {
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "edit": {
+      "visible": "Active Widgets",
+      "hidden": "Hidden Widgets",
+      "quicklinks": "Quick Links",
+      "manage_widgets": "Manage Widgets"
+    }
+  },
+  "widgets": {
+    "open_full": "Open full view",
+    "mensa": {
+      "closed": "Mensa closed today",
+      "more": "more dishes",
+      "next_day": "Next day: {{date}}"
+    },
+    "bus": {
+      "now": "Now"
+    },
+    "untis": {
+      "now": "Now",
+      "no_more_today": "No more classes today"
+    },
+    "quicklinks": {
+      "title": "Quick Links"
+    }
+  },
+  "quicklinks": {
+    "elearning": "E-Learning",
+    "hisinone": "HISinOne",
+    "ptp": "Exam schedule",
+    "email": "Email",
+    "openinghours": "Opening Hours",
+    "semestercalendar": "Semester Calendar"
+  },
+  "more": {
+    "title": "More",
+    "features": {
+      "title": "Features"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "send": "Send Feedback",
+      "rate_app": "Rate the App",
+      "no_mail_client": "No mail app found. Please send us an email at {{email}}."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "topics": {
+      "news": "General News",
+      "mensa": "Mensa Updates",
+      "hochschulwahl": "Student Council Elections",
+      "events": "Events"
+    }
+  },
   "welcome": "Welcome",
   "settings": {
     "title": "Settings",
@@ -10,10 +70,12 @@
     }
   },
   "tabs": {
+    "home": "Home",
     "mensa": "Mensa",
     "webuntis": "WebUntis",
     "news": "News",
-    "settings": "Settings"
+    "settings": "Settings",
+    "more": "More"
   },
   "appearance": {
     "title": "Appearance",
@@ -30,7 +92,7 @@
   },
   "webuntis": {
     "title": "WebUntis Data",
-    "saved": "Login credentials are saved{{username, prepend: ' for user '}}",
+    "saved": "Login credentials are saved",
     "no_data": "No saved login data. Login in the WebUntis tab to save your credentials.",
     "delete_button": "Delete WebUntis Login Data",
     "delete_confirm_title": "Delete WebUntis Data",
@@ -118,7 +180,17 @@
       "search_button": "Search free rooms",
       "searching": "Searching...",
       "results_count": "{{count}} free rooms found",
-      "no_rooms": "No free rooms found in this time."
+      "no_rooms": "No free rooms found in this time.",
+      "error_title": "Search failed",
+      "error_message": "We could not load the room timetable.",
+      "retry_button": "Retry",
+	  "info_alert": {
+		"title": "Info",
+		"message" : "If you see a room that should not be public, or if a public room is missing, please email us at {{email}}.",
+		"subject": "Room search feedback",
+		"email_button": "Email",
+		"close_button": "Close"
+	  }
     },
     "view": {
       "stundenplan": "Timetable",

@@ -1,28 +1,49 @@
 import { WhatsNewModal } from "@/components/whats-new-modal";
-import { WebUntisAuthProvider } from "@/contexts/auth-context";
 import { AppThemeProvider } from "@/contexts/theme-context";
+import { WidgetsProvider } from "@/contexts/widgets-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import { QueryClient, useQuery } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
+import Constants from "expo-constants";
+import { Stack } from "expo-router";
 import {
   DarkTheme,
   DefaultTheme,
   ThemeProvider,
-} from "@react-navigation/native";
-import {
-  QueryClient,
-  QueryClientProvider,
-  useQuery,
-} from "@tanstack/react-query";
-import Constants from "expo-constants";
-import { Stack } from "expo-router";
+} from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LogBox, useColorScheme } from "react-native";
 import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
 } from "react-native-reanimated";
+import { registerBackgroundHandlers } from "@/services/notification-service";
+import { NotificationPrimerModal } from "@/components/notification-primer-modal";
+import { useNotificationPrimer } from "@/hooks/useNotificationPrimer";
+import { useNotificationInit } from "@/hooks/useNotificationInit";
 
 import "@/i18n";
+import { UntisContextProvider } from "@/contexts/untis-client-context";
+
+// Register background handlers early, outside of React lifecycle
+registerBackgroundHandlers();
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      gcTime: 24 * 60 * 60 * 1000, // keep in memory/persist for 24h
+      retry: 1,
+    },
+  },
+});
+
+const persister = createAsyncStoragePersister({
+  storage: AsyncStorage,
+  key: "oth_query_cache",
+});
 
 // Suppress Reanimated warnings from @howljs/calendar-kit
 configureReanimatedLogger({
@@ -44,12 +65,12 @@ if (__DEV__) {
   const originalWarn = console.warn;
   console.warn = (...args: unknown[]) => {
     const msg = typeof args[0] === "string" ? args[0] : "";
-    if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) return;
+    if (SUPPRESSED_WARNINGS.some((w) => msg.includes(w))) {
+      return;
+    }
     originalWarn(...args);
   };
 }
-
-const queryClient = new QueryClient();
 
 export const unstable_settings = {
   anchor: "(tabs)",
@@ -58,6 +79,10 @@ export const unstable_settings = {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [showWhatsNew, setShowWhatsNew] = useState(false);
+  const [didCheckVersion, setDidCheckVersion] = useState(false);
+  const { showPrimer, handleAcceptPrimer, handleDeclinePrimer } =
+    useNotificationPrimer();
+  useNotificationInit();
 
   const { data: lastSeenVersion, isSuccess } = useQuery(
     {
@@ -74,14 +99,13 @@ export default function RootLayout() {
     queryClient,
   );
 
-  useEffect(() => {
-    if (isSuccess) {
-      const currentVersion = Constants.expoConfig?.version || "1.0.0";
-      if (lastSeenVersion !== currentVersion) {
-        setShowWhatsNew(true);
-      }
+  if (isSuccess && !didCheckVersion) {
+    setDidCheckVersion(true);
+    const currentVersion = Constants.expoConfig?.version || "1.0.0";
+    if (lastSeenVersion && lastSeenVersion !== currentVersion) {
+      setShowWhatsNew(true);
     }
-  }, [lastSeenVersion, isSuccess]);
+  }
 
   const handleCloseWhatsNew = async () => {
     try {
@@ -94,23 +118,33 @@ export default function RootLayout() {
   };
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{ persister }}
+    >
       <AppThemeProvider>
-        <WebUntisAuthProvider>
+        <WidgetsProvider>
           <ThemeProvider
             value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
           >
-            <Stack>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            </Stack>
-            <WhatsNewModal
-              visible={showWhatsNew}
-              onClose={handleCloseWhatsNew}
-            />
-            <StatusBar style="auto" />
+            <UntisContextProvider>
+              <Stack>
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              </Stack>
+              <WhatsNewModal
+                visible={showWhatsNew}
+                onClose={handleCloseWhatsNew}
+              />
+              <NotificationPrimerModal
+                visible={showPrimer}
+                onAccept={handleAcceptPrimer}
+                onDecline={handleDeclinePrimer}
+              />
+              <StatusBar style="auto" />
+            </UntisContextProvider>
           </ThemeProvider>
-        </WebUntisAuthProvider>
+        </WidgetsProvider>
       </AppThemeProvider>
-    </QueryClientProvider>
+    </PersistQueryClientProvider>
   );
 }

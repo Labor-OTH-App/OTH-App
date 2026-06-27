@@ -39,6 +39,5 @@ export const MENSA_INFO_EN = {
 
 type MensaKey = keyof typeof MENSA_INFO_DE;
 
-export const getMensaInfoUrl = (key: MensaKey) => {
-  return i18n.language === "de" ? MENSA_INFO_DE[key] : MENSA_INFO_EN[key];
-};
+export const getMensaInfoUrl = (key: MensaKey) =>
+  i18n.language === "de" ? MENSA_INFO_DE[key] : MENSA_INFO_EN[key];

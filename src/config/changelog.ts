@@ -6,7 +6,22 @@ export type ChangelogEntry = {
   };
 };
 
-export const APP_CHANGELOG: ChangelogEntry[] = [
+export const APP_CHANGELOG = [
+  {
+    version: "3.0.2",
+    changes: {
+      en: [
+        "Added push notifications for important updates.",
+        "New customizable Home screen with widgets for Bus, Mensa, News, Untis, and Quick Links.",
+        "Various improvements including better timetable integration, PDF handling, and smoother loading.",
+      ],
+      de: [
+        "Push-Benachrichtigungen für wichtige Updates hinzugefügt.",
+        "Neuer anpassbarer Startbildschirm mit Widgets für Bus, Mensa, News, Untis und Quick Links.",
+        "Zahlreiche Verbesserungen wie optimierte Stundenplan-Integration, PDF-Darstellung und flüssigere Ladezeiten.",
+      ],
+    },
+  },
   {
     version: "3.0.1",
     changes: {
@@ -39,4 +54,4 @@ export const APP_CHANGELOG: ChangelogEntry[] = [
       ],
     },
   },
-];
+] as const satisfies ChangelogEntry[];
