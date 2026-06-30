@@ -16,7 +16,7 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { NavigationBar } from "expo-navigation-bar";
 import { useState } from "react";
-import { LogBox, useColorScheme } from "react-native";
+import { LogBox, Platform, useColorScheme } from "react-native";
 import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
@@ -150,7 +150,7 @@ export default function RootLayout() {
                 </RootSafeAreaView>
               </SafeAreaProvider>
               <StatusBar style="auto" />
-              <NavigationBar style="auto" />
+              {Platform.OS === "android" && <NavigationBar style="auto" />}
             </UntisContextProvider>
           </ThemeProvider>
         </WidgetsProvider>
