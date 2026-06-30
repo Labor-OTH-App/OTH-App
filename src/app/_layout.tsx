@@ -14,6 +14,7 @@ import {
   ThemeProvider,
 } from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";
+import { NavigationBar } from "expo-navigation-bar";
 import { useState } from "react";
 import { LogBox, useColorScheme } from "react-native";
 import {
@@ -149,6 +150,7 @@ export default function RootLayout() {
                 </SafeAreaView>
               </SafeAreaProvider>
               <StatusBar style="auto" />
+              <NavigationBar style="auto" />
             </UntisContextProvider>
           </ThemeProvider>
         </WidgetsProvider>
