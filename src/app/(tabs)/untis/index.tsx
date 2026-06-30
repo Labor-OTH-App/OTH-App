@@ -7,8 +7,7 @@ import type { StoredCoursePrefs } from "@/utils/untis-storage";
 import { COURSE_PREFS_QUERY_KEY, saveCoursePrefs } from "@/utils/untis-storage";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Alert, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Alert, StyleSheet, View } from "react-native";
 import {
   useAvailableCourses,
   useStarredCourseMutation,
@@ -75,7 +74,7 @@ export default function CourseSearchScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <CourseSelection
         courses={availableCourses}
         starredIds={starredCourses}
@@ -91,7 +90,7 @@ export default function CourseSearchScreen() {
           }),
         )}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 

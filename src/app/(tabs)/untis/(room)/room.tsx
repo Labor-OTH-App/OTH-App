@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet, View } from "react-native";
 import { RoomSearch } from "@/components/untis/room-search";
 import { useAppTheme } from "@/contexts/theme-context";
 import { useFreeRooms } from "@/utils/untis-roomsearch";
@@ -55,7 +54,7 @@ export default function UntisRoom() {
   };
 
   return (
-    <SafeAreaView edges={["left", "right", "bottom"]} style={styles.container}>
+    <View style={styles.container}>
       <RoomSearch
         date={roomSearchDate}
         startTime={roomStartTime}
@@ -72,7 +71,7 @@ export default function UntisRoom() {
         onEndTimeChange={setRoomEndTime}
         onBuildingChange={setSelectedBuilding}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 

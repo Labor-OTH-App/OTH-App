@@ -2,7 +2,6 @@ import { useAppTheme } from "@/contexts/theme-context";
 import { useAutologin as useUntisAutologin } from "@/utils/untis-autologin";
 import { Stack } from "expo-router";
 import { ActivityIndicator, View, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function UntisLayout() {
   const { colors } = useAppTheme();
@@ -11,11 +10,9 @@ export default function UntisLayout() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.primary} />
-        </View>
-      </SafeAreaView>
+      <View style={[styles.loadingContainer, styles.container]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
     );
   }
 

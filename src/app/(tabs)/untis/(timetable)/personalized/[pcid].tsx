@@ -22,7 +22,6 @@ import { useLocalSearchParams, useRouter, Redirect } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { TimetableEventsProvider } from "@/components/untis/TimetableEventsProvider";
 
 type TimetableEvent = {
@@ -360,14 +359,9 @@ export default function PersonalTimetablePage() {
   // 1. Show loading state if still fetching data
   if (personalizedLoading) {
     return (
-      <SafeAreaView
-        edges={["left", "right", "bottom"]}
-        style={styles.container}
-      >
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.primary} />
-        </View>
-      </SafeAreaView>
+      <View style={[styles.loadingContainer, styles.container]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
     );
   }
 
@@ -378,7 +372,7 @@ export default function PersonalTimetablePage() {
   }
 
   return (
-    <SafeAreaView edges={["left", "right", "bottom"]} style={styles.container}>
+    <View style={styles.container}>
       <TimetableEventsProvider
         classId={parseInt(classId)}
         consumer={({
@@ -467,7 +461,7 @@ export default function PersonalTimetablePage() {
         onSubmit={handleAddSubmit}
         onCancel={() => setAddModal({ ...addModal, visible: false })}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 

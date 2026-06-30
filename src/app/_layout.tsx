@@ -27,6 +27,7 @@ import { useNotificationInit } from "@/hooks/useNotificationInit";
 
 import "@/i18n";
 import { UntisContextProvider } from "@/contexts/untis-client-context";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 // Register background handlers early, outside of React lifecycle
 registerBackgroundHandlers();
@@ -128,18 +129,25 @@ export default function RootLayout() {
             value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
           >
             <UntisContextProvider>
-              <Stack>
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              </Stack>
-              <WhatsNewModal
-                visible={showWhatsNew}
-                onClose={handleCloseWhatsNew}
-              />
-              <NotificationPrimerModal
-                visible={showPrimer}
-                onAccept={handleAcceptPrimer}
-                onDecline={handleDeclinePrimer}
-              />
+              <SafeAreaProvider>
+                <SafeAreaView style={{ flex: 1 }}>
+                  <Stack>
+                    <Stack.Screen
+                      name="(tabs)"
+                      options={{ headerShown: false }}
+                    />
+                  </Stack>
+                  <WhatsNewModal
+                    visible={showWhatsNew}
+                    onClose={handleCloseWhatsNew}
+                  />
+                  <NotificationPrimerModal
+                    visible={showPrimer}
+                    onAccept={handleAcceptPrimer}
+                    onDecline={handleDeclinePrimer}
+                  />
+                </SafeAreaView>
+              </SafeAreaProvider>
               <StatusBar style="auto" />
             </UntisContextProvider>
           </ThemeProvider>
