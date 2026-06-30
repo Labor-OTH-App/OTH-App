@@ -119,6 +119,8 @@ export default function RootLayout() {
     setShowWhatsNew(false);
   };
 
+  const isDark = colorScheme === "dark";
+
   return (
     <PersistQueryClientProvider
       client={queryClient}
@@ -126,9 +128,7 @@ export default function RootLayout() {
     >
       <AppThemeProvider>
         <WidgetsProvider>
-          <ThemeProvider
-            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-          >
+          <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
             <UntisContextProvider>
               <SafeAreaProvider>
                 <RootSafeAreaView>
@@ -149,8 +149,6 @@ export default function RootLayout() {
                   />
                 </RootSafeAreaView>
               </SafeAreaProvider>
-              <StatusBar style="auto" />
-              {Platform.OS === "android" && <NavigationBar style="auto" />}
             </UntisContextProvider>
           </ThemeProvider>
         </WidgetsProvider>
@@ -160,10 +158,17 @@ export default function RootLayout() {
 }
 
 function RootSafeAreaView({ children }: { children: React.ReactNode }) {
-  const { colors } = useAppTheme();
+  const { colors, colorScheme } = useAppTheme();
+
+  const styleInverted = colorScheme === "dark" ? "light" : "dark";
+
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-      {children}
-    </SafeAreaView>
+    <>
+      <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+        {children}
+      </SafeAreaView>
+      <StatusBar style={styleInverted} />
+      {Platform.OS === "android" && <NavigationBar style={styleInverted} />}
+    </>
   );
 }
