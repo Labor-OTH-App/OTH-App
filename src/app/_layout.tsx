@@ -1,5 +1,5 @@
 import { WhatsNewModal } from "@/components/whats-new-modal";
-import { AppThemeProvider } from "@/contexts/theme-context";
+import { AppThemeProvider, useAppTheme } from "@/contexts/theme-context";
 import { WidgetsProvider } from "@/contexts/widgets-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -131,7 +131,7 @@ export default function RootLayout() {
           >
             <UntisContextProvider>
               <SafeAreaProvider>
-                <SafeAreaView style={{ flex: 1 }}>
+                <RootSafeAreaView>
                   <Stack>
                     <Stack.Screen
                       name="(tabs)"
@@ -147,7 +147,7 @@ export default function RootLayout() {
                     onAccept={handleAcceptPrimer}
                     onDecline={handleDeclinePrimer}
                   />
-                </SafeAreaView>
+                </RootSafeAreaView>
               </SafeAreaProvider>
               <StatusBar style="auto" />
               <NavigationBar style="auto" />
@@ -156,5 +156,14 @@ export default function RootLayout() {
         </WidgetsProvider>
       </AppThemeProvider>
     </PersistQueryClientProvider>
+  );
+}
+
+function RootSafeAreaView({ children }: { children: React.ReactNode }) {
+  const { colors } = useAppTheme();
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+      {children}
+    </SafeAreaView>
   );
 }
