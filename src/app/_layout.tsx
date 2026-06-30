@@ -164,10 +164,10 @@ function RootSafeAreaView({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <StatusBar style={styleInverted} />
       <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
         {children}
       </SafeAreaView>
-      <StatusBar style={styleInverted} />
       {Platform.OS === "android" && <NavigationBar style={styleInverted} />}
     </>
   );
