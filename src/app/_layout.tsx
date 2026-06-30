@@ -28,7 +28,11 @@ import { useNotificationInit } from "@/hooks/useNotificationInit";
 
 import "@/i18n";
 import { UntisContextProvider } from "@/contexts/untis-client-context";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+  initialWindowMetrics,
+} from "react-native-safe-area-context";
 
 // Register background handlers early, outside of React lifecycle
 registerBackgroundHandlers();
@@ -130,7 +134,7 @@ export default function RootLayout() {
         <WidgetsProvider>
           <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
             <UntisContextProvider>
-              <SafeAreaProvider>
+              <SafeAreaProvider initialMetrics={initialWindowMetrics}>
                 <RootSafeAreaView>
                   <Stack>
                     <Stack.Screen
