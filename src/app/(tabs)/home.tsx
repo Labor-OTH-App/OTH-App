@@ -22,7 +22,6 @@ import {
   Text,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 function greeting(t: (k: string) => string): string {
   const hour = new Date().getHours();
@@ -114,7 +113,7 @@ export default function HomeScreen() {
   );
 
   return (
-    <SafeAreaView style={s.safe} edges={["top"]}>
+    <View style={s.safe}>
       {/* Header */}
       <View style={s.header}>
         <View>
@@ -261,7 +260,7 @@ export default function HomeScreen() {
           ))}
         </ScrollView>
       )}
-    </SafeAreaView>
+    </View>
   );
 }
 

@@ -17,7 +17,6 @@ import {
   Text,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
 type QuickLinksSectionProps = {
@@ -88,10 +87,7 @@ export function QuickLinksSection({
         presentationStyle="formSheet"
         onRequestClose={() => setOpenUrl(null)}
       >
-        <SafeAreaView
-          edges={["top", "left", "right"]}
-          style={[s.modal, { backgroundColor: colors.background }]}
-        >
+        <View style={[s.modal, { backgroundColor: colors.background }]}>
           <View style={s.modalHeader}>
             <Text style={s.modalTitle} numberOfLines={1}>
               {openTitle}
@@ -111,7 +107,7 @@ export function QuickLinksSection({
               style={{ flex: 1 }}
             />
           )}
-        </SafeAreaView>
+        </View>
       </Modal>
     </>
   );

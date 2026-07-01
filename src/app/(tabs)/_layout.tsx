@@ -21,7 +21,6 @@ export default function TabLayout() {
           backgroundColor: colors.tabBarBackground,
           borderTopColor: colors.tabBarBorder,
           borderTopWidth: StyleSheet.hairlineWidth,
-          height: TabBar.height,
         },
         tabBarLabelStyle: {
           fontSize: 10,

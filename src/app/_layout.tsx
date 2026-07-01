@@ -1,5 +1,5 @@
 import { WhatsNewModal } from "@/components/whats-new-modal";
-import { AppThemeProvider } from "@/contexts/theme-context";
+import { AppThemeProvider, useAppTheme } from "@/contexts/theme-context";
 import { WidgetsProvider } from "@/contexts/widgets-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -14,8 +14,9 @@ import {
   ThemeProvider,
 } from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";
+import { NavigationBar } from "expo-navigation-bar";
 import { useState } from "react";
-import { LogBox, useColorScheme } from "react-native";
+import { LogBox, Platform, useColorScheme } from "react-native";
 import {
   configureReanimatedLogger,
   ReanimatedLogLevel,
@@ -27,6 +28,11 @@ import { useNotificationInit } from "@/hooks/useNotificationInit";
 
 import "@/i18n";
 import { UntisContextProvider } from "@/contexts/untis-client-context";
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+  initialWindowMetrics,
+} from "react-native-safe-area-context";
 
 // Register background handlers early, outside of React lifecycle
 registerBackgroundHandlers();
@@ -117,6 +123,8 @@ export default function RootLayout() {
     setShowWhatsNew(false);
   };
 
+  const isDark = colorScheme === "dark";
+
   return (
     <PersistQueryClientProvider
       client={queryClient}
@@ -124,27 +132,50 @@ export default function RootLayout() {
     >
       <AppThemeProvider>
         <WidgetsProvider>
-          <ThemeProvider
-            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-          >
+          <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
             <UntisContextProvider>
-              <Stack>
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              </Stack>
-              <WhatsNewModal
-                visible={showWhatsNew}
-                onClose={handleCloseWhatsNew}
-              />
-              <NotificationPrimerModal
-                visible={showPrimer}
-                onAccept={handleAcceptPrimer}
-                onDecline={handleDeclinePrimer}
-              />
-              <StatusBar style="auto" />
+              <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+                <RootSafeAreaView>
+                  <Stack>
+                    <Stack.Screen
+                      name="(tabs)"
+                      options={{ headerShown: false }}
+                    />
+                  </Stack>
+                  <WhatsNewModal
+                    visible={showWhatsNew}
+                    onClose={handleCloseWhatsNew}
+                  />
+                  <NotificationPrimerModal
+                    visible={showPrimer}
+                    onAccept={handleAcceptPrimer}
+                    onDecline={handleDeclinePrimer}
+                  />
+                </RootSafeAreaView>
+              </SafeAreaProvider>
             </UntisContextProvider>
           </ThemeProvider>
         </WidgetsProvider>
       </AppThemeProvider>
     </PersistQueryClientProvider>
+  );
+}
+
+function RootSafeAreaView({ children }: { children: React.ReactNode }) {
+  const { colors, colorScheme } = useAppTheme();
+
+  const styleInverted = colorScheme === "dark" ? "light" : "dark";
+
+  return (
+    <>
+      <StatusBar style={styleInverted} />
+      <SafeAreaView
+        style={{ flex: 1, backgroundColor: colors.background }}
+        edges={["top"]}
+      >
+        {children}
+      </SafeAreaView>
+      {Platform.OS === "android" && <NavigationBar style={styleInverted} />}
+    </>
   );
 }

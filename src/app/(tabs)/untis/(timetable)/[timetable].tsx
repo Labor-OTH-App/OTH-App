@@ -14,7 +14,6 @@ import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, StyleSheet, View, Alert } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { TimetableEventsProvider } from "@/components/untis/TimetableEventsProvider";
 import type { OnEventResponse } from "@howljs/calendar-kit";
 
@@ -48,11 +47,9 @@ function CoursePrefsTimetable() {
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.primary} />
-        </View>
-      </SafeAreaView>
+      <View style={[styles.loadingContainer, styles.container]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
     );
   }
 
@@ -81,7 +78,7 @@ function EmptyTimetable() {
   const router = useRouter();
 
   return (
-    <SafeAreaView edges={["left", "right", "bottom"]} style={styles.container}>
+    <View style={styles.container}>
       <TimetableView
         courseName=""
         events={[]}
@@ -95,7 +92,7 @@ function EmptyTimetable() {
         onToggleEdit={() => router.push("/untis")}
         editing={false}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -158,7 +155,7 @@ function Timetable({ classId, courseName }: TimetableProps) {
   );
 
   return (
-    <SafeAreaView edges={["left", "right", "bottom"]} style={styles.container}>
+    <View style={styles.container}>
       <TimetableEventsProvider
         classId={parseInt(classId)}
         consumer={({
@@ -193,7 +190,7 @@ function Timetable({ classId, courseName }: TimetableProps) {
         onSubmit={handlePCNameSubmit}
         onCancel={() => setPcNameModal(false)}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 

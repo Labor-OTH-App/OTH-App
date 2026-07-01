@@ -10,7 +10,6 @@ import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import { SkeletonBlock } from "./SkeletonRow";
 import { WidgetShell } from "./WidgetShell";
@@ -93,7 +92,7 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
         presentationStyle="formSheet"
         onRequestClose={() => setOpenUrl(null)}
       >
-        <SafeAreaView style={[s.modal, { backgroundColor: colors.background }]}>
+        <View style={[s.modal, { backgroundColor: colors.background }]}>
           <View style={s.modalHeader}>
             <Text style={s.modalTitle} numberOfLines={1}>
               {openTitle}
@@ -113,7 +112,7 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
               style={{ flex: 1 }}
             />
           )}
-        </SafeAreaView>
+        </View>
       </Modal>
     </>
   );
