@@ -5,20 +5,19 @@ import { CookiesSection } from "@/components/more/cookies-section";
 import { FeaturesSection } from "@/components/more/features-section";
 import { FeedbackSection } from "@/components/more/feedback-section";
 import { LanguageSection } from "@/components/more/language-section";
+import { NotificationsSection } from "@/components/more/notifications-section";
 import { WebUntisSection } from "@/components/more/webuntis-section";
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
-import React from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, StyleSheet, Text } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function MoreScreen() {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
 
   return (
-    <SafeAreaView style={[s.safe, { backgroundColor: colors.background }]}>
+    <View style={[s.safe, { backgroundColor: colors.background }]}>
       <ScrollView
         contentContainerStyle={s.content}
         showsVerticalScrollIndicator={false}
@@ -28,6 +27,7 @@ export default function MoreScreen() {
         </Text>
 
         <FeaturesSection />
+        <NotificationsSection />
         <AppearanceSection />
         <ColorSection />
         <LanguageSection />
@@ -36,7 +36,7 @@ export default function MoreScreen() {
         <FeedbackSection />
         <AboutSection />
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 

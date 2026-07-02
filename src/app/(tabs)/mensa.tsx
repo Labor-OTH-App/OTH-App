@@ -5,7 +5,6 @@ import i18n from "@/i18n";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
 export const options = {
@@ -126,7 +125,7 @@ export default function MensaScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <View style={styles.container}>
       <View style={styles.dropdownRow}>
         <Pressable
           onPress={() => setDropdownOpen((o) => !o)}
@@ -266,7 +265,7 @@ export default function MensaScreen() {
             `}
         />
       )}
-    </SafeAreaView>
+    </View>
   );
 }
 

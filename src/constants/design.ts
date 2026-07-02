@@ -66,7 +66,6 @@ export const Skeleton = {
 } as const;
 
 export const TabBar = {
-  height: 60,
   iconSize: 24,
   indicatorHeight: 2,
 } as const;

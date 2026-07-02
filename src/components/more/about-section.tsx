@@ -18,7 +18,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import appConfig from "../../app.json";
 import { RowItem, SectionHeader, SettingsCard } from "./shared";
@@ -94,7 +93,7 @@ export function AboutSection() {
         presentationStyle="pageSheet"
         onRequestClose={() => setWebViewUrl(null)}
       >
-        <SafeAreaView style={[s.modal, { backgroundColor: colors.background }]}>
+        <View style={[s.modal, { backgroundColor: colors.background }]}>
           <View style={[s.modalHeader, { borderBottomColor: colors.border }]}>
             <Text
               style={[s.modalTitle, { color: colors.text }]}
@@ -120,7 +119,7 @@ export function AboutSection() {
               }
             />
           )}
-        </SafeAreaView>
+        </View>
       </Modal>
     </>
   );

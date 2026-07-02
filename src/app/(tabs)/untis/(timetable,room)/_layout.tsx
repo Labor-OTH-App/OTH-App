@@ -2,11 +2,9 @@ import type { ActiveView } from "@/components/untis";
 import { ViewSwitch } from "@/components/untis";
 import { Slot, useRouter, usePathname } from "expo-router";
 import { View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAppTheme } from "@/contexts/theme-context";
 
 export default function UntisSeachTimetableLayout() {
-  const insets = useSafeAreaInsets();
   const router = useRouter();
   const pathname = usePathname();
   const { colors } = useAppTheme();
@@ -25,9 +23,7 @@ export default function UntisSeachTimetableLayout() {
 
   return (
     <>
-      <View
-        style={{ height: insets.top, backgroundColor: colors.background }}
-      />
+      <View style={{ backgroundColor: colors.background }} />
       <ViewSwitch activeView={activeView} onViewChange={handleViewChange} />
       <Slot />
     </>
