@@ -42,6 +42,7 @@ export default function NavigatorScreen() {
       <WebView
         key={webViewKey}
         source={{ uri }}
+        geolocationEnabled={true}
         startInLoadingState
         javaScriptEnabled
         domStorageEnabled
