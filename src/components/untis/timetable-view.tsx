@@ -185,7 +185,7 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
     return (
       <>
         <View style={styles.header}>
-          <ExportICSButton onPress={exportIcs} />
+          {events.length > 0 && <ExportICSButton onPress={exportIcs} />}
           <Pressable onPress={onChangeCourse} style={styles.courseButton}>
             <Text style={styles.courseHeaderText}>
               {courseName || t("untis.courseSelection.select_course")}
