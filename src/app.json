@@ -15,9 +15,7 @@
         "aps-environment": "development"
       },
       "infoPlist": {
-        "UIBackgroundModes": [
-          "remote-notification"
-        ]
+        "UIBackgroundModes": ["remote-notification"]
       }
     },
     "android": {
@@ -26,9 +24,7 @@
       "versionCode": 1,
       "predictiveBackGestureEnabled": false,
       "googleServicesFile": "./config/firebase/google-services.json",
-      "permissions": [
-        "android.permission.POST_NOTIFICATIONS"
-      ]
+      "permissions": ["android.permission.POST_NOTIFICATIONS"]
     },
     "web": {
       "output": "static",
@@ -59,6 +55,14 @@
       "expo-status-bar",
       "expo-navigation-bar",
       "expo-web-browser",
+      "expo-sharing",
+      [
+        "expo-file-system",
+        {
+          "supportsOpeningDocumentsInPlace": true,
+          "enableFileSharing": true
+        }
+      ],
       [
         "expo-build-properties",
         {

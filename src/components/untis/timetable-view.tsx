@@ -1,5 +1,8 @@
+import { Radius } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import { getMonday, toIsoDate } from "@/utils/untis-helpers";
+import { writeICSFileFromEvents } from "@/utils/untis-ics";
+import { Feather } from "@expo/vector-icons";
 import type {
   CalendarKitHandle,
   DateOrDateTime,
@@ -172,9 +175,17 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
       onDateChanged(dateStr);
     };
 
+    const exportIcs = async () => {
+      await writeICSFileFromEvents(courseName, {
+        events,
+        header: { calName: courseName },
+      });
+    };
+
     return (
       <>
         <View style={styles.header}>
+          <ExportICSButton onPress={exportIcs} />
           <Pressable onPress={onChangeCourse} style={styles.courseButton}>
             <Text style={styles.courseHeaderText}>
               {courseName || t("untis.courseSelection.select_course")}
@@ -245,6 +256,16 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
   },
 );
 
+type ExportICSButtonProps = { onPress: () => void };
+function ExportICSButton({ onPress, ...rest }: ExportICSButtonProps) {
+  const { colors } = useAppTheme();
+  return (
+    <Pressable onPress={onPress} {...rest}>
+      <Feather name="download" size={24} color={colors.primary} />
+    </Pressable>
+  );
+}
+
 const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     header: {
@@ -254,6 +275,7 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       padding: 12,
       backgroundColor: colors.surface,
       gap: 8,
+      borderRadius: Radius.sm,
     },
     calendarTapWrapper: {
       flex: 1,
