@@ -31,6 +31,13 @@ function logError(...args: unknown[]) {
   console.error(LOG_PREFIX, ...args);
 }
 
+export type UntisSchoolYear = {
+  id: number;
+  name: string;
+  startDate: number;
+  endDate: number;
+};
+
 export type UntisElement = {
   id: number;
   name: string;
@@ -238,6 +245,11 @@ export class WebUntisClient {
 
   async getClasses(): Promise<UntisElement[]> {
     return this.getElements(["getKlassen", "getClasses"], 1);
+  }
+
+  async getSchoolYears(): Promise<UntisSchoolYear[]> {
+    const res = await this.rpcCall("getSchoolyears");
+    return res.result || [];
   }
 
   async getRooms(): Promise<UntisElement[]> {

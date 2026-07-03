@@ -33,6 +33,9 @@ import {
   SafeAreaView,
   initialWindowMetrics,
 } from "react-native-safe-area-context";
+import { polyfillWebCrypto } from "expo-standard-web-crypto";
+
+polyfillWebCrypto();
 
 // Register background handlers early, outside of React lifecycle
 registerBackgroundHandlers();
