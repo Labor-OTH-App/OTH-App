@@ -1,6 +1,6 @@
 import { useAppTheme } from "@/contexts/theme-context";
 import { applyCourseQuery } from "@/utils/untis-courses";
-import React, { useDeferredValue, useState } from "react";
+import { useDeferredValue, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,

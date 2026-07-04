@@ -1,5 +1,5 @@
 export type ChangelogEntry = {
-  version: string;
+  version: Semver;
   changes: {
     en: string[];
     de: string[];
@@ -7,6 +7,21 @@ export type ChangelogEntry = {
 };
 
 export const APP_CHANGELOG = [
+  {
+    version: "3.0.3",
+    changes: {
+      en: [
+        "Added GPS support for 'UR Walking' and buses.",
+        "Optimized app layout for the Android navigation bar.",
+        "WebUntis: Added schedule export in ICS format.",
+      ],
+      de: [
+        "GPS-Unterstützung für 'UR Walking' und Busse hinzugefügt.",
+        "Optimierte Darstellung für die Android-Navigationsleiste.",
+        "WebUntis: Stundenplan-Export im ICS-Format hinzugefügt.",
+      ],
+    },
+  },
   {
     version: "3.0.2",
     changes: {
@@ -55,3 +70,5 @@ export const APP_CHANGELOG = [
     },
   },
 ] as const satisfies ChangelogEntry[];
+
+export type Semver = `${number}.${number}.${number}`;

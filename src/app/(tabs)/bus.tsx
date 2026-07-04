@@ -1,8 +1,7 @@
 import { useAppTheme } from "@/contexts/theme-context";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
 export const options = {
@@ -19,10 +18,7 @@ export default function BusScreen() {
 
   if (hasError) {
     return (
-      <SafeAreaView
-        style={[styles.container, { backgroundColor: colors.background }]}
-        edges={["top"]}
-      >
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.errorContainer}>
           <Text style={[styles.errorText, { color: colors.text }]}>
             Failed to load page. Check your connection.
@@ -37,18 +33,16 @@ export default function BusScreen() {
             <Text style={styles.retryText}>Retry</Text>
           </Pressable>
         </View>
-      </SafeAreaView>
+      </View>
     );
   }
 
   return (
-    <SafeAreaView
-      style={[styles.container, { backgroundColor: colors.background }]}
-      edges={["top"]}
-    >
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
       <WebView
         key={webViewKey}
         source={{ uri }}
+        geolocationEnabled={true}
         startInLoadingState
         javaScriptEnabled
         domStorageEnabled
@@ -62,7 +56,7 @@ export default function BusScreen() {
           true;
         `}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 

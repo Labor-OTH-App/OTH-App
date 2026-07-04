@@ -305,7 +305,6 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      padding: 16,
     },
     headerRow: {
       flexDirection: "row",
@@ -354,7 +353,8 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       fontWeight: "600",
     },
     results: {
-      marginTop: 20,
+      padding: 16,
+      paddingBottom: 48,
     },
     resultsTitle: {
       fontSize: 16,

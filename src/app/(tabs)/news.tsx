@@ -20,7 +20,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
 export default function NewsScreen() {
@@ -52,7 +51,7 @@ function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
   const { t } = useTranslation();
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <View style={styles.container}>
       <Text style={styles.pageTitle}>{t("news.title")}</Text>
       <ScrollView contentContainerStyle={styles.listContent}>
         {FACULTY_ORDER.map((f) => {
@@ -78,7 +77,7 @@ function FacultyList({ onSelect }: { onSelect: (faculty: string) => void }) {
           );
         })}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -134,19 +133,19 @@ function FacultyNewsWebView({
 
   if (!url) {
     return (
-      <SafeAreaView style={styles.container} edges={["top"]}>
+      <View style={styles.container}>
         <View style={styles.centerContainer}>
           <Text style={styles.title}>No website available</Text>
           <TouchableOpacity style={styles.backButton} onPress={onBack}>
             <Text style={styles.backButtonText}>Back</Text>
           </TouchableOpacity>
         </View>
-      </SafeAreaView>
+      </View>
     );
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <View style={styles.container}>
       <View style={styles.flex1}>
         {hasError ? (
           <View style={styles.errorContainer}>
@@ -206,7 +205,7 @@ function FacultyNewsWebView({
           </>
         )}
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
