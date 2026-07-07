@@ -1,147 +1,194 @@
+definitions:
+  # --- Shared Android configuration ---
+  android_environment: &android_environment
+    android_signing:
+      - oth_app_keystore
+    groups:
+      - google_play
+    node: 20
+    vars:
+      PACKAGE_NAME: "oth.oth_app"
+
+  android_cache: &android_cache
+    cache_paths:
+      - $HOME/.npm
+      - $HOME/.gradle/caches
+
+  android_scripts: &android_scripts
+    - name: Install dependencies
+      script: npm ci
+
+    - name: Fetch latest build number
+      script: |
+        LATEST_BUILD_NUMBER=$(google-play get-latest-build-number \
+          --package-name "$PACKAGE_NAME" \
+          --credentials "$GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS")
+        if [ -z "$LATEST_BUILD_NUMBER" ]; then
+          echo "ERROR: Could not fetch build number from Google Play"
+          exit 1
+        fi
+        UPDATED_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+        echo "UPDATED_BUILD_NUMBER=$UPDATED_BUILD_NUMBER" >> $CM_ENV
+
+    - name: Increment version in app.json
+      script: |
+        node -e "
+          const fs = require('fs');
+          const app = JSON.parse(fs.readFileSync('app.json'));
+          app.expo.android = app.expo.android || {};
+          app.expo.android.versionCode = $UPDATED_BUILD_NUMBER;
+          fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
+        "
+        echo "Set Android versionCode to $UPDATED_BUILD_NUMBER"
+
+    - name: Prebuild native project
+      script: npx expo prebuild --platform android --clean
+
+    - name: Set Android SDK location
+      script: echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+
+    - name: Build Android release
+      script: |
+        cd android
+        ./gradlew bundleRelease \
+          -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
+          -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
+          -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
+          -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
+
+  android_artifacts: &android_artifacts
+    - android/app/build/outputs/**/*.aab
+
+  # --- Shared iOS configuration ---
+  ios_environment: &ios_environment
+    ios_signing:
+      distribution_type: app_store
+      bundle_identifier: de.oth-regensburg.oth-app
+    node: 20
+    xcode: latest
+    vars:
+      BUNDLE_ID: "de.oth-regensburg.oth-app"
+
+  ios_cache: &ios_cache
+    cache_paths:
+      - $HOME/.npm
+      - $HOME/Library/Caches/CocoaPods
+
+  ios_scripts: &ios_scripts
+    - name: Install dependencies
+      script: npm ci
+
+    - name: Fetch latest build number
+      script: |
+        LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$BUNDLE_ID")
+        if [ -z "$LATEST_BUILD_NUMBER" ] || [ "$LATEST_BUILD_NUMBER" = "null" ]; then
+          LATEST_BUILD_NUMBER=0
+        fi
+        UPDATED_BUILD_NUMBER=$(($LATEST_BUILD_NUMBER + 1))
+        echo "UPDATED_BUILD_NUMBER=$UPDATED_BUILD_NUMBER" >> $CM_ENV
+
+    - name: Increment version in app.json
+      script: |
+        node -e "
+          const fs = require('fs');
+          const app = JSON.parse(fs.readFileSync('app.json'));
+          app.expo.ios = app.expo.ios || {};
+          app.expo.ios.buildNumber = '$UPDATED_BUILD_NUMBER';
+          app.expo.ios.entitlements = app.expo.ios.entitlements || {};
+          app.expo.ios.entitlements['aps-environment'] = 'production';
+          fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
+        "
+        echo "Set iOS buildNumber to $UPDATED_BUILD_NUMBER, APNs to production"
+
+    - name: Prebuild native project
+      script: npx expo prebuild --platform ios --clean
+
+    - name: Set up code signing
+      script: xcode-project use-profiles --project "ios/*.xcodeproj"
+
+    - name: Build signed IPA
+      script: |
+        cd ios
+
+        WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -n 1)
+        if [ -z "$WORKSPACE" ]; then
+          echo "ERROR: No .xcworkspace found in ios directory"
+          exit 1
+        fi
+
+        SCHEME="${WORKSPACE#./}"
+        SCHEME="${SCHEME%.xcworkspace}"
+
+        echo "Using workspace: $WORKSPACE"
+        echo "Using scheme: $SCHEME"
+
+        xcode-project build-ipa \
+          --workspace "$WORKSPACE" \
+          --scheme "$SCHEME"
+
+  ios_artifacts: &ios_artifacts
+    - ios/build/ios/ipa/*.ipa
+    - /tmp/xcodebuild_logs/*.log
+
+# ============================================================
+# Workflows
+# ============================================================
+# Build workflows:  CI validation only (no publishing)
+# Deploy workflows: tag-triggered releases (with publishing)
+# ============================================================
+
 workflows:
+  # --- Android ---
   expo-android-build:
     name: Expo Android Build
     max_build_duration: 120
     instance_type: mac_mini_m2
     working_directory: src
-    environment:
-      android_signing:
-        - oth_app_keystore
-      groups:
-        - google_play
-      vars:
-        PACKAGE_NAME: "oth.oth_app"
-    scripts:
-      - name: Set Android SDK location
-        script: | 
-          mkdir -p android
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
-      - name: Install npm dependencies
-        script: | 
-          npm install
-      - name: Fetch Latest Build Number & Prebuild
-        script: | 
-          LATEST_GOOGLE_PLAY_BUILD_NUMBER=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" --credentials "$GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS")
-          if [ -z "$LATEST_GOOGLE_PLAY_BUILD_NUMBER" ]; then exit 1; fi
-          UPDATED_BUILD_NUMBER=$(($LATEST_GOOGLE_PLAY_BUILD_NUMBER + 1))
-          
-          # Update app.json before prebuilding
-          node -e "
-            const fs = require('fs');
-            const app = JSON.parse(fs.readFileSync('app.json'));
-            app.expo.android = app.expo.android || {};
-            app.expo.android.versionCode = $UPDATED_BUILD_NUMBER;
-            fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
-          "
-          
-          npx expo prebuild
-      - name: Build Android release
-        script: | 
-          cd android
-          ./gradlew bundleRelease \
-            -PversionCode=$UPDATED_BUILD_NUMBER \
-            -PversionName=1.0.$UPDATED_BUILD_NUMBER \
-            -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
-            -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
-    artifacts:
-      - android/app/build/outputs/**/*.aab
+    environment: *android_environment
+    cache: *android_cache
+    scripts: *android_scripts
+    artifacts: *android_artifacts
+
+  expo-android-deploy:
+    name: Expo Android Deploy
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    working_directory: src
+    environment: *android_environment
+    cache: *android_cache
+    scripts: *android_scripts
+    artifacts: *android_artifacts
     publishing:
       google_play:
         credentials: $GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS
         track: internal
         submit_as_draft: true
 
+  # --- iOS ---
   expo-ios-build:
-    name: Expo iOS Simulator Build (Unsigned)
+    name: Expo iOS Build
     max_build_duration: 120
     instance_type: mac_mini_m2
     working_directory: src
-    environment:
-      node: 20
-      vars:
-        EXPO_NO_TELEMETRY: 1
-    scripts:
-      - name: Install Dependencies
-        script: npm install
+    integrations:
+      app_store_connect: OTH-APP
+    environment: *ios_environment
+    cache: *ios_cache
+    scripts: *ios_scripts
+    artifacts: *ios_artifacts
 
-      - name: Configure Production Entitlements
-        script: |
-          node -e "
-            const fs = require('fs');
-            const app = JSON.parse(fs.readFileSync('app.json'));
-            app.expo.ios = app.expo.ios || {};
-            app.expo.ios.entitlements = app.expo.ios.entitlements || {};
-            app.expo.ios.entitlements['aps-environment'] = 'production';
-            fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
-          "
-
-      - name: Prebuild native projects (Expo)
-        script: |
-          npx expo prebuild --clean
-
-      - name: Build iOS Simulator App (Unsigned)
-        script: |
-          set -e
-          cd ios
-
-          WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -n 1)
-          if [ -z "${WORKSPACE}" ]; then
-            echo "No .xcworkspace found in ios directory"
-            exit 1
-          fi
-
-          WORKSPACE_NAME="${WORKSPACE#./}"
-          WORKSPACE_NAME="${WORKSPACE_NAME%.xcworkspace}"
-          SCHEMES=$(xcodebuild -list -workspace "${WORKSPACE}" | awk '
-            /Schemes:/{flag=1; next}
-            flag {
-              if ($0 ~ /^[[:space:]]*$/) next
-              gsub(/^[[:space:]]+|[[:space:]]+$/, "", $0)
-              print
-            }
-          ')
-
-          SCHEME=$(echo "${SCHEMES}" | awk -v preferred="${WORKSPACE_NAME}" 'BEGIN { IGNORECASE = 1 } $0 == preferred { print; exit }')
-          if [ -z "${SCHEME}" ]; then
-            SCHEME=$(echo "${SCHEMES}" | awk 'BEGIN { IGNORECASE = 1 } $0 !~ /^Pods-/ && $0 !~ /Tests?$/ { print; exit }')
-          fi
-          if [ -z "${SCHEME}" ]; then
-            SCHEME=$(echo "${SCHEMES}" | head -n 1)
-          fi
-
-          if [ -z "${SCHEME}" ]; then
-            echo "No shared scheme found in workspace ${WORKSPACE}"
-            xcodebuild -list -workspace "${WORKSPACE}"
-            exit 1
-          fi
-
-          echo "Using workspace: ${WORKSPACE}"
-          echo "Using scheme: ${SCHEME}"
-
-          # Builds the iOS app for the Simulator (no signing needed)
-          xcodebuild build \
-            -workspace "${WORKSPACE}" \
-            -scheme "${SCHEME}" \
-            -configuration Release \
-            -sdk iphonesimulator \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
-
-          # Zips the .app into a .tar.gz for easy downloading
-          APP_PATH=$(find build/Build/Products -type d -name "*.app" | grep "iphonesimulator" | grep -Ev "(Tests|UITests)\.app$" | head -n 1 || true)
-          if [ -z "${APP_PATH}" ]; then
-            echo "No .app generated for iPhone Simulator"
-            find build/Build/Products -maxdepth 3 -type d | sed 's#^#  #'
-            exit 1
-          fi
-
-          APP_DIR=$(dirname "${APP_PATH}")
-          APP_NAME=$(basename "${APP_PATH}")
-          mkdir -p build/Build/Products/Release-iphonesimulator
-          tar -czf build/Build/Products/Release-iphonesimulator/othapp.tar.gz -C "${APP_DIR}" "${APP_NAME}"
-
-    artifacts:
-      - ios/build/Build/Products/Release-iphonesimulator/*.tar.gz
-      - /tmp/xcodebuild_logs/*.log
+  expo-ios-deploy:
+    name: Expo iOS Deploy
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    working_directory: src
+    integrations:
+      app_store_connect: OTH-APP
+    environment: *ios_environment
+    cache: *ios_cache
+    scripts: *ios_scripts
+    artifacts: *ios_artifacts
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
