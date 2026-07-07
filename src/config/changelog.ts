@@ -8,6 +8,17 @@ export type ChangelogEntry = {
 
 export const APP_CHANGELOG = [
   {
+    version: "3.0.4",
+    changes: {
+      en: [
+        "The app is now available on the Apple App Store for iOS devices.",
+      ],
+      de: [
+        "Die App ist ab sofort im Apple App Store für iOS-Geräte verfügbar.",
+      ],
+    },
+  },
+  {
     version: "3.0.3",
     changes: {
       en: [
