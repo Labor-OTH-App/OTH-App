@@ -157,7 +157,8 @@
       "show_password": "Show password",
       "hide_password": "Hide password",
       "enter_credentials": "Please enter username and password",
-      "login_failed_title": "Login Failed"
+      "login_failed_title": "Login Failed",
+      "login_failed_message": "Please check your login details and try again."
     },
     "courseSelection": {
       "title": "Select Your Course",
