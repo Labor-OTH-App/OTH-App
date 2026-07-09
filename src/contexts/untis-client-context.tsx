@@ -32,13 +32,9 @@ export function UntisContextProvider({ children }: { children: ReactNode }) {
   const client = useMemo(() => new WebUntisClient(logout), [logout]);
 
   const login = async (username: string, password: string) => {
-    try {
-      await client.login(username, password);
-      setIsLoggedIn(true);
-      void queryClient.invalidateQueries({ queryKey: ["courses"] });
-    } catch (error) {
-      console.error("Auto login failed:", error);
-    }
+    await client.login(username, password);
+    setIsLoggedIn(true);
+    void queryClient.invalidateQueries({ queryKey: ["courses"] });
   };
 
   return (

@@ -38,7 +38,11 @@ export default function UntisLogin() {
       }
     },
     onError: (error) => {
-      Alert.alert(t("untis.login.login_failed_title"), error.message);
+      Alert.alert(
+        t("untis.login.login_failed_title"),
+        t("untis.login.login_failed_message"),
+      );
+      console.error("Login failed:", error);
     },
   });
 

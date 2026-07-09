@@ -5,7 +5,7 @@ import { loadCredentials } from "./untis-storage";
 export function useAutologin() {
   const { isLoggedIn, login } = useUntisContext();
 
-  const { isLoading, isError } = useQuery({
+  const { isLoading, isError, error } = useQuery({
     queryKey: ["untis", "autologin"],
     queryFn: async () => {
       const credentials = await loadCredentials();
@@ -20,5 +20,5 @@ export function useAutologin() {
     enabled: !isLoggedIn,
   });
 
-  return { isLoggedIn, isLoading: !isLoggedIn && isLoading, isError };
+  return { isLoggedIn, isLoading: !isLoggedIn && isLoading, isError, error };
 }

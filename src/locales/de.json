@@ -158,7 +158,8 @@
       "show_password": "Passwort zeigen",
       "hide_password": "Passwort verbergen",
       "enter_credentials": "Bitte Benutzername und Passwort eingeben",
-      "login_failed_title": "Anmeldung fehlgeschlagen"
+      "login_failed_title": "Anmeldung fehlgeschlagen",
+      "login_failed_message": "Bitte überprüfe deine Anmeldedaten und versuche es erneut."
     },
     "courseSelection": {
       "title": "Kurs wählen",
