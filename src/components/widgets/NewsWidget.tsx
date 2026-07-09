@@ -13,6 +13,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { WebView } from "react-native-webview";
 import { SkeletonBlock } from "./SkeletonRow";
 import { WidgetShell } from "./WidgetShell";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type NewsWidgetProps = {
   editMode?: boolean;
@@ -25,6 +26,7 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
   const { data, loading } = useNewsData();
   const [openUrl, setOpenUrl] = useState<string | null>(null);
   const [openTitle, setOpenTitle] = useState<string>("");
+  const inset = useSafeAreaInsets();
 
   const isError = !loading && (!data || data.type === "error");
 
@@ -89,10 +91,19 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
       <Modal
         visible={openUrl !== null}
         animationType="slide"
-        presentationStyle="formSheet"
         onRequestClose={() => setOpenUrl(null)}
+        transparent
       >
-        <View style={[s.modal, { backgroundColor: colors.background }]}>
+        <View
+          style={[
+            s.modal,
+            {
+              backgroundColor: colors.background,
+              marginTop: inset.top,
+              marginBottom: inset.bottom,
+            },
+          ]}
+        >
           <View style={s.modalHeader}>
             <Text style={s.modalTitle} numberOfLines={1}>
               {openTitle}
