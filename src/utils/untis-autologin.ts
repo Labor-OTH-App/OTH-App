@@ -15,7 +15,8 @@ export function useAutologin() {
       await login(credentials.username, credentials.password);
       return true;
     },
-    staleTime: Infinity,
+    staleTime: 0,
+    gcTime: 0,
     retry: false,
     enabled: !isLoggedIn,
   });
