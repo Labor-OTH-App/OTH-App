@@ -3,16 +3,15 @@ import { useAppTheme } from "@/contexts/theme-context";
 import { useNewsData } from "@/services/news-service";
 import {
   openUrlWithSystemBrowser,
-  shouldAllowWebViewNavigation,
   shouldOpenInSystemBrowser,
 } from "@/utils/url-opening";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import { WebView } from "react-native-webview";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SkeletonBlock } from "./SkeletonRow";
 import { WidgetShell } from "./WidgetShell";
+import { ModalWebView } from "./ModalWebview";
 
 type NewsWidgetProps = {
   editMode?: boolean;
@@ -85,35 +84,12 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
           </>
         ) : null}
       </WidgetShell>
-
-      <Modal
+      <ModalWebView
         visible={openUrl !== null}
-        animationType="slide"
-        presentationStyle="formSheet"
+        uri={openUrl}
+        title={openTitle}
         onRequestClose={() => setOpenUrl(null)}
-      >
-        <View style={[s.modal, { backgroundColor: colors.background }]}>
-          <View style={s.modalHeader}>
-            <Text style={s.modalTitle} numberOfLines={1}>
-              {openTitle}
-            </Text>
-            <Pressable onPress={() => setOpenUrl(null)} hitSlop={12}>
-              <Ionicons name="close" size={24} color={colors.text} />
-            </Pressable>
-          </View>
-          {openUrl && (
-            <WebView
-              source={{ uri: openUrl }}
-              startInLoadingState
-              javaScriptEnabled
-              onShouldStartLoadWithRequest={(request) =>
-                shouldAllowWebViewNavigation(request.url, openUrl)
-              }
-              style={{ flex: 1 }}
-            />
-          )}
-        </View>
-      </Modal>
+      />
     </>
   );
 }
@@ -151,24 +127,5 @@ const styles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       minWidth: 56,
       textAlign: "right",
       marginTop: 2,
-    },
-    modal: {
-      flex: 1,
-    },
-    modalHeader: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      paddingHorizontal: Spacing.base,
-      paddingVertical: Spacing.sm,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: colors.border,
-    },
-    modalTitle: {
-      flex: 1,
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: colors.text,
-      marginRight: Spacing.sm,
     },
   });
