@@ -8,11 +8,18 @@ export type ChangelogEntry = {
 
 export const APP_CHANGELOG = [
   {
+    version: "3.0.5",
+    changes: {
+      en: ["WebUntis: Improved feedback when entering wrong credentials."],
+      de: [
+        "WebUntis: Verbessertes Feedback bei der Eingabe falscher Anmeldeinformationen.",
+      ],
+    },
+  },
+  {
     version: "3.0.4",
     changes: {
-      en: [
-        "The app is now available on the Apple App Store for iOS devices.",
-      ],
+      en: ["The app is now available on the Apple App Store for iOS devices."],
       de: [
         "Die App ist ab sofort im Apple App Store für iOS-Geräte verfügbar.",
       ],
