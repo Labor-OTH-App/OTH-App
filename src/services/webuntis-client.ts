@@ -53,6 +53,13 @@ export class WebUntisNetworkError extends Error {
   }
 }
 
+export class WebUntisHttpError extends Error {
+  constructor(public readonly status: number) {
+    super(`HTTP error! status: ${status}`);
+    this.name = "WebUntisHttpError";
+  }
+}
+
 export type UntisSchoolYear = {
   id: number;
   name: string;
@@ -141,7 +148,7 @@ export class WebUntisClient {
       logError(
         `API error: ${method} - HTTP ${response.status} (${duration}ms)`,
       );
-      throw new Error(`HTTP error! status: ${response.status}`);
+      throw new WebUntisHttpError(response.status);
     }
 
     const result = await response.json();
