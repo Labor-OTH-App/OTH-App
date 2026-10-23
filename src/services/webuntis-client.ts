@@ -31,6 +31,28 @@ function logError(...args: unknown[]) {
   console.error(LOG_PREFIX, ...args);
 }
 
+async function fetchWithNetworkError(
+  ...args: Parameters<typeof fetch>
+): ReturnType<typeof fetch> {
+  try {
+    return await fetch(...args);
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new WebUntisNetworkError(error);
+    }
+    throw error;
+  }
+}
+
+export class WebUntisNetworkError extends Error {
+  constructor(cause: unknown) {
+    super("WebUntis request failed because the network is unavailable.", {
+      cause,
+    });
+    this.name = "WebUntisNetworkError";
+  }
+}
+
 export type UntisSchoolYear = {
   id: number;
   name: string;
@@ -107,7 +129,7 @@ export class WebUntisClient {
       log(`API call: ${method}`, Object.keys(params).length > 0 ? params : "");
     }
 
-    const response = await fetch(url, {
+    const response = await fetchWithNetworkError(url, {
       method: "POST",
       headers: headers,
       body: JSON.stringify(payload),
