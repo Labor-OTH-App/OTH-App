@@ -4,7 +4,14 @@ import { useAppTheme } from "@/contexts/theme-context";
 import i18n from "@/i18n";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { WebView } from "react-native-webview";
 
 export const options = {
@@ -38,6 +45,31 @@ type LocationKey =
   | "cafeteria_maschinenbau"
   | "cafeteria_seyboth"
   | "cafeteria_architektur";
+
+const VIEWPORT_JS = `
+  (function() {
+    var content = 'width=762, user-scalable=yes';
+    function apply() {
+      var meta = document.querySelector('meta[name="viewport"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.setAttribute('name', 'viewport');
+        (document.head || document.documentElement).appendChild(meta);
+      }
+      if (meta.getAttribute('content') !== content) {
+        meta.setAttribute('content', content);
+      }
+    }
+    apply();
+    var obs = new MutationObserver(apply);
+    obs.observe(document, { childList: true, subtree: true, attributes: true });
+    document.addEventListener('DOMContentLoaded', function() {
+      apply();
+      obs.disconnect();
+    });
+  })();
+  true;
+`;
 
 const LOCATIONS = [
   {
@@ -239,30 +271,23 @@ export default function MensaScreen() {
         <WebView
           key={webViewKey}
           source={{ uri }}
+          injectedJavaScriptBeforeContentLoaded={VIEWPORT_JS}
           startInLoadingState
           javaScriptEnabled
           domStorageEnabled
           onError={() => setHasError(true)}
           onHttpError={() => setHasError(true)}
           injectedJavaScript={`
-              var meta = document.querySelector('meta[name="viewport"]');
-              if (!meta) {
-                meta = document.createElement('meta');
-                meta.setAttribute('name', 'viewport');
-                document.getElementsByTagName('head')[0].appendChild(meta);
-              }
-              meta.setAttribute('content', 'width=762, shrink-to-fit=yes, user-scalable=yes');
-
-              var style = document.createElement('style');
-              style.innerHTML = \`body { margin: 0 !important; padding: 0 !important; font-size:clamp(16px, 1.3em, 22px); }
-                .panel { display: grid !important; grid-template-columns: repeat(3, 1fr); padding: 20px 0 80px 0; }
-                .paItCo-width-5, .paItCo-width-6 { width: auto !important; }
-                .panel_item { height: auto !important; padding: 20px 0px 20px 0px; border: 1px solid #ccc; }
-                td.ph { font-size:clamp(16px, 1.3em, 22px) }
-                table.legende td, td.icontext { font-size:clamp(16px, 1.3em, 22px); }\`;
-              document.getElementsByTagName('head')[0].appendChild(style);
-              true;
-            `}
+            var style = document.createElement('style');
+            style.innerHTML = \`body { margin: 0 !important; padding: 0 !important; font-size:clamp(16px, 1.3em, 22px); }
+              .panel { display: grid !important; grid-template-columns: repeat(3, 1fr); padding: 20px 0 80px 0; }
+              .paItCo-width-5, .paItCo-width-6 { width: auto !important; }
+              .panel_item { height: auto !important; padding: 20px 0px 20px 0px; border: 1px solid #ccc; }
+              td.ph { font-size:clamp(16px, 1.3em, 22px) }
+              table.legende td, td.icontext { font-size:clamp(16px, 1.3em, 22px); }\`;
+            document.getElementsByTagName('head')[0].appendChild(style);
+            true;
+          `}
         />
       )}
     </View>
