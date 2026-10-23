@@ -60,6 +60,13 @@ export class WebUntisHttpError extends Error {
   }
 }
 
+export class WebUntisSessionExpiredError extends Error {
+  constructor() {
+    super("Session expired. Please login again.");
+    this.name = "WebUntisSessionExpiredError";
+  }
+}
+
 export type UntisSchoolYear = {
   id: number;
   name: string;
@@ -162,7 +169,7 @@ export class WebUntisClient {
         if (this.onUnautenticated) {
           this.onUnautenticated();
         }
-        throw new Error("Session expired. Please login again.");
+        throw new WebUntisSessionExpiredError();
       }
     } else {
       const resultSize = Array.isArray(result.result)
