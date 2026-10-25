@@ -39,7 +39,7 @@ export const DEFAULT_QUICK_LINKS: QuickLink[] = [
   {
     id: 'ql_semestercalendar',
     labelKey: 'quicklinks.semestercalendar',
-    url: 'https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Termine_und_Oeffnungszeiten/SoSe2026_-_Semesterkalender.pdf',
+    url: 'https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Termine_und_Oeffnungszeiten/WiSe2026_-_Semesterkalender.pdf',
     icon: 'calendar-outline',
   },
 ];
