@@ -46,6 +46,7 @@ type LocationKey =
   | "cafeteria_seyboth"
   | "cafeteria_architektur";
 
+// Injected JavaScript to set the viewport meta tag for iOS WebView
 const VIEWPORT_JS = `
   (function() {
     var content = 'width=762, user-scalable=yes';
@@ -69,6 +70,17 @@ const VIEWPORT_JS = `
     });
   })();
   true;
+`;
+
+// Android WebView has issues with the viewport meta tag, so we need to inject it after the page has loaded
+const ANDROID_VIEWPORT_JS = `
+  var meta = document.querySelector('meta[name="viewport"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'viewport');
+    document.getElementsByTagName('head')[0].appendChild(meta);
+  }
+  meta.setAttribute('content', 'width=762, shrink-to-fit=yes, user-scalable=yes');
 `;
 
 const LOCATIONS = [
@@ -271,13 +283,16 @@ export default function MensaScreen() {
         <WebView
           key={webViewKey}
           source={{ uri }}
-          injectedJavaScriptBeforeContentLoaded={VIEWPORT_JS}
+          injectedJavaScriptBeforeContentLoaded={
+            Platform.OS === "ios" ? VIEWPORT_JS : undefined
+          }
           startInLoadingState
           javaScriptEnabled
           domStorageEnabled
           onError={() => setHasError(true)}
           onHttpError={() => setHasError(true)}
           injectedJavaScript={`
+            ${Platform.OS === "android" ? ANDROID_VIEWPORT_JS : ""}
             var style = document.createElement('style');
             style.innerHTML = \`body { margin: 0 !important; padding: 0 !important; font-size:clamp(16px, 1.3em, 22px); }
               .panel { display: grid !important; grid-template-columns: repeat(3, 1fr); padding: 20px 0 80px 0; }
