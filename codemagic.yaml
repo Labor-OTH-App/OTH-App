@@ -5,7 +5,7 @@ definitions:
       - oth_app_keystore
     groups:
       - google_play
-    node: 20
+    node: 22
     vars:
       PACKAGE_NAME: "oth.oth_app"
 
@@ -64,7 +64,7 @@ definitions:
     ios_signing:
       distribution_type: app_store
       bundle_identifier: de.oth-regensburg.oth-app
-    node: 20
+    node: 22
     xcode: latest
     vars:
       BUNDLE_ID: "de.oth-regensburg.oth-app"
