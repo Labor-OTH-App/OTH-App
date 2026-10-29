@@ -20,7 +20,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { WebView } from "react-native-webview";
+import WebView, { type WebViewNavigation } from "react-native-webview";
 
 export default function NewsScreen() {
   const [selectedFaculty, setSelectedFaculty] = useState<string>("All");
@@ -188,12 +188,14 @@ function FacultyNewsWebView({
               onResponderRelease={onTouchEnd}
             />
             <CookiesReadyGate>
+              {/* WebView's React Native 0.88 JSX overload is currently incompatible with its published types. */}
+              {/* @ts-expect-error */}
               <WebView
                 key={webViewKey}
                 ref={webviewRef}
                 source={{ uri: url }}
                 sharedCookiesEnabled={true}
-                onNavigationStateChange={(navState) =>
+                onNavigationStateChange={(navState: WebViewNavigation) =>
                   setCanGoBack(navState.canGoBack)
                 }
                 onLoadStart={() => setLoading(true)}

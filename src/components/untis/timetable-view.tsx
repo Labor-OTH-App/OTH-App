@@ -13,7 +13,7 @@ import {
   CalendarContainer,
   CalendarHeader,
 } from "@howljs/calendar-kit";
-import { forwardRef, useCallback, useRef } from "react";
+import { forwardRef, useCallback, useRef, type ComponentRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { GestureResponderEvent } from "react-native";
 import {
@@ -88,7 +88,7 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
       null,
     );
     // Wrapper bounds in screen coords, used to translate pageX/Y into a calendar slot.
-    const wrapperRef = useRef<View | null>(null);
+    const wrapperRef = useRef<ComponentRef<typeof View> | null>(null);
     const boundsRef = useRef<{
       pageX: number;
       pageY: number;
