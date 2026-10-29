@@ -46,6 +46,18 @@ type LocationKey =
   | "cafeteria_seyboth"
   | "cafeteria_architektur";
 
+// Injected JavaScript to restyle the menu page; needs <head> to exist
+const MENU_STYLE_JS = `
+  var style = document.createElement('style');
+  style.innerHTML = \`body { margin: 0 !important; padding: 0 !important; font-size:clamp(16px, 1.3em, 22px); }
+    .panel { display: grid !important; grid-template-columns: repeat(3, 1fr); padding: 20px 0 80px 0; }
+    .paItCo-width-5, .paItCo-width-6 { width: auto !important; }
+    .panel_item { height: auto !important; padding: 20px 0px 20px 0px; border: 1px solid #ccc; }
+    td.ph { font-size:clamp(16px, 1.3em, 22px) }
+    table.legende td, td.icontext { font-size:clamp(16px, 1.3em, 22px); }\`;
+  document.getElementsByTagName('head')[0].appendChild(style);
+`;
+
 // Injected JavaScript to set the viewport meta tag for iOS WebView
 const VIEWPORT_JS = `
   (function() {
@@ -67,6 +79,7 @@ const VIEWPORT_JS = `
     document.addEventListener('DOMContentLoaded', function() {
       apply();
       obs.disconnect();
+      ${MENU_STYLE_JS}
     });
   })();
   true;
@@ -81,6 +94,7 @@ const ANDROID_VIEWPORT_JS = `
     document.getElementsByTagName('head')[0].appendChild(meta);
   }
   meta.setAttribute('content', 'width=762, shrink-to-fit=yes, user-scalable=yes');
+  ${MENU_STYLE_JS}
 `;
 
 const LOCATIONS = [
@@ -293,14 +307,6 @@ export default function MensaScreen() {
           onHttpError={() => setHasError(true)}
           injectedJavaScript={`
             ${Platform.OS === "android" ? ANDROID_VIEWPORT_JS : ""}
-            var style = document.createElement('style');
-            style.innerHTML = \`body { margin: 0 !important; padding: 0 !important; font-size:clamp(16px, 1.3em, 22px); }
-              .panel { display: grid !important; grid-template-columns: repeat(3, 1fr); padding: 20px 0 80px 0; }
-              .paItCo-width-5, .paItCo-width-6 { width: auto !important; }
-              .panel_item { height: auto !important; padding: 20px 0px 20px 0px; border: 1px solid #ccc; }
-              td.ph { font-size:clamp(16px, 1.3em, 22px) }
-              table.legende td, td.icontext { font-size:clamp(16px, 1.3em, 22px); }\`;
-            document.getElementsByTagName('head')[0].appendChild(style);
             true;
           `}
         />
