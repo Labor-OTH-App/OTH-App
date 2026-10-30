@@ -110,8 +110,14 @@ export default function TabLayout() {
         }}
       />
       {/* Hide routes that appear on the More screen  */}
-      <Tabs.Screen name="news" options={{ href: null }} />
-      <Tabs.Screen name="navigator" options={{ href: null }} />
+      <Tabs.Screen
+        name="news"
+        options={{ tabBarItemStyle: { display: "none" } }}
+      />
+      <Tabs.Screen
+        name="navigator"
+        options={{ tabBarItemStyle: { display: "none" } }}
+      />
     </Tabs>
   );
 }
