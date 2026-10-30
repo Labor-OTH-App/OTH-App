@@ -1,6 +1,11 @@
 import { useUntisContext } from "@/contexts/untis-client-context";
 import type { UntisLesson } from "@/services/webuntis-client";
-import { formatDateToUntis, getMonday, toIsoDate } from "@/utils/untis-helpers";
+import {
+  formatDateToUntis,
+  getMonday,
+  parseIsoDate,
+  toIsoDate,
+} from "@/utils/untis-helpers";
 import {
   untisLessonToCalendarEvent,
   type TimetableEvent,
@@ -16,7 +21,7 @@ import {
 import { useState } from "react";
 
 const addWeeks = (dateStr: string, weeks: number) => {
-  const d = new Date(dateStr);
+  const d = parseIsoDate(dateStr);
   d.setDate(d.getDate() + weeks * 7);
   return toIsoDate(d);
 };
@@ -29,7 +34,7 @@ type TimetablePage = {
 type TimetableWeekQueryKey = readonly ["timetable", number, string?];
 
 const getWeekRange = (weekStart: string) => {
-  const monday = new Date(weekStart);
+  const monday = parseIsoDate(weekStart);
   const endDate = new Date(monday);
   endDate.setDate(monday.getDate() + 6);
 
@@ -159,7 +164,7 @@ export function TimetableEventsProvider({
     if (!pages || pages.length === 0) {
       return;
     }
-    const newDate = new Date(date);
+    const newDate = parseIsoDate(date);
     const mondayStr = toIsoDate(getMonday(newDate));
 
     const firstPage = pages[0];

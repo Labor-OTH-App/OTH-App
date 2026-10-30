@@ -1,6 +1,6 @@
 import { Radius } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
-import { getMonday, toIsoDate } from "@/utils/untis-helpers";
+import { getMonday, parseIsoDate, toIsoDate } from "@/utils/untis-helpers";
 import { writeICSFileFromEvents } from "@/utils/untis-ics";
 import { Feather } from "@expo/vector-icons";
 import type {
@@ -168,7 +168,7 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
 
     // Forwards date changes to the parent and tracks the visible week locally.
     const handleDateChangedInternal = (dateStr: string) => {
-      const d = new Date(dateStr);
+      const d = parseIsoDate(dateStr);
       if (!isNaN(d.getTime())) {
         visibleMondayRef.current = getMonday(d);
       }
