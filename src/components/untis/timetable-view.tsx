@@ -1,8 +1,8 @@
-import { Radius } from "@/constants/design";
+import { IconButton } from "@/components/ui/shared";
+import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import { getMonday, parseIsoDate, toIsoDate } from "@/utils/untis-helpers";
 import { writeICSFileFromEvents } from "@/utils/untis-ics";
-import { Feather } from "@expo/vector-icons";
 import type {
   CalendarKitHandle,
   DateOrDateTime,
@@ -185,33 +185,33 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
     return (
       <>
         <View style={styles.header}>
-          {events.length > 0 && <ExportICSButton onPress={exportIcs} />}
           <Pressable onPress={onChangeCourse} style={styles.courseButton}>
-            <Text style={styles.courseHeaderText}>
+            <Text style={styles.courseHeaderText} numberOfLines={2}>
               {courseName || t("untis.courseSelection.select_course")}
             </Text>
           </Pressable>
-          {onMorePC && (
-            <Pressable style={styles.navButton} onPress={onMorePC}>
-              <Text style={styles.navButtonText}>⋯</Text>
-            </Pressable>
+          {events.length > 0 && (
+            <IconButton
+              name="download-outline"
+              onPress={() => void exportIcs()}
+            />
           )}
-          <Pressable
-            style={editing ? styles.navEditActiveButton : styles.navButton}
+          {onMorePC && (
+            <IconButton name="ellipsis-horizontal" onPress={onMorePC} />
+          )}
+          <IconButton
+            name={editing ? "checkmark" : "pencil"}
+            active={editing}
             onPress={onToggleEdit}
-          >
-            <Text style={styles.navButtonText}>{editing ? "✓" : "✎"}</Text>
-          </Pressable>
-          <Pressable style={styles.navButton} onPress={onRefresh}>
-            <Text style={styles.navButtonText}>↻</Text>
-          </Pressable>
+          />
+          <IconButton name="refresh" onPress={onRefresh} />
         </View>
 
         {loading ? (
           <ActivityIndicator
             size="large"
             color={colors.primary}
-            style={{ marginTop: 20 }}
+            style={{ marginTop: Spacing.lg }}
           />
         ) : (
           <View
@@ -256,59 +256,25 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
   },
 );
 
-type ExportICSButtonProps = { onPress: () => void };
-function ExportICSButton({ onPress, ...rest }: ExportICSButtonProps) {
-  const { colors } = useAppTheme();
-  return (
-    <Pressable onPress={onPress} {...rest}>
-      <Feather name="download" size={24} color={colors.primary} />
-    </Pressable>
-  );
-}
-
 const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     header: {
       flexDirection: "row",
-      justifyContent: "center",
       alignItems: "center",
-      padding: 12,
-      backgroundColor: colors.surface,
-      gap: 8,
-      borderRadius: Radius.sm,
+      paddingHorizontal: Spacing.base,
+      paddingVertical: Spacing.md,
+      gap: Spacing.sm,
+      backgroundColor: colors.background,
     },
     calendarTapWrapper: {
       flex: 1,
     },
     courseButton: {
       flex: 1,
-      alignItems: "center",
     },
     courseHeaderText: {
-      fontSize: 14,
-      fontWeight: "600",
-      color: colors.primary,
-      textDecorationLine: "underline",
-    },
-    navButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 8,
-      backgroundColor: colors.primary,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    navEditActiveButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 8,
-      backgroundColor: "#3FAE6A",
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    navButtonText: {
-      color: "#fff",
-      fontSize: 20,
-      fontWeight: "600",
+      fontSize: FontSize.lg,
+      fontWeight: FontWeight.bold,
+      color: colors.text,
     },
   });

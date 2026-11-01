@@ -83,6 +83,5 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     },
     keyboardView: {
       flex: 1,
-      justifyContent: "center",
     },
   });

@@ -1,5 +1,5 @@
 import type { UntisLesson } from "@/services/webuntis-client";
-import { getColorForSubject, parseUntisDateTime } from "./untis-helpers";
+import { parseUntisDateTime } from "./untis-helpers";
 
 export type TimetableEvent = {
   id: string;
@@ -10,6 +10,7 @@ export type TimetableEvent = {
   location: string;
   activityType: string;
   color: string;
+  colorKey?: string;
   subjectId?: number;
   rawName?: string;
 };
@@ -64,7 +65,7 @@ export function untisLessonToCalendarEvent(
     end: formatTimeToEvent(endTime),
     location,
     activityType,
-    color: getColorForSubject(subjectId),
+    color: "",
     subjectId,
     rawName: title,
   };

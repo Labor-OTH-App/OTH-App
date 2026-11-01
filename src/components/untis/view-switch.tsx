@@ -1,3 +1,4 @@
+import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -12,76 +13,75 @@ type ViewSwitchProps = {
 
 export function ViewSwitch({ activeView, onViewChange }: ViewSwitchProps) {
   const { colors } = useAppTheme();
-  const styles = createStyles(colors);
   const { t } = useTranslation();
 
   return (
-    <View style={styles.switchRow}>
-      <Pressable
-        onPress={() => onViewChange("stundenplan")}
-        style={({ pressed }) => [
-          styles.switchButton,
-          activeView === "stundenplan" && styles.switchButtonActive,
-          pressed && styles.switchButtonPressed,
-        ]}
-      >
-        <Text
-          style={[
-            styles.switchText,
-            activeView === "stundenplan" && styles.switchTextActive,
-          ]}
-        >
-          {t("untis.view.stundenplan")}
-        </Text>
-      </Pressable>
-      <Pressable
-        onPress={() => onViewChange("raumsuche")}
-        style={({ pressed }) => [
-          styles.switchButton,
-          activeView === "raumsuche" && styles.switchButtonActive,
-          pressed && styles.switchButtonPressed,
-        ]}
-      >
-        <Text
-          style={[
-            styles.switchText,
-            activeView === "raumsuche" && styles.switchTextActive,
-          ]}
-        >
-          {t("untis.view.raumsuche")}
-        </Text>
-      </Pressable>
+    <View style={[styles.wrap, { backgroundColor: colors.background }]}>
+      <View style={[styles.track, { backgroundColor: colors.surface }]}>
+        <Segment
+          label={t("untis.view.stundenplan")}
+          active={activeView === "stundenplan"}
+          onPress={() => onViewChange("stundenplan")}
+        />
+        <Segment
+          label={t("untis.view.raumsuche")}
+          active={activeView === "raumsuche"}
+          onPress={() => onViewChange("raumsuche")}
+        />
+      </View>
     </View>
   );
 }
 
-const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
-  StyleSheet.create({
-    switchRow: {
-      flexDirection: "row",
-      padding: 8,
-      backgroundColor: colors.headerBackground,
-    },
-    switchButton: {
-      flex: 1,
-      paddingVertical: 10,
-      marginHorizontal: 6,
-      borderRadius: 8,
-      backgroundColor: colors.surface,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    switchButtonActive: {
-      backgroundColor: colors.primary,
-    },
-    switchButtonPressed: {
-      opacity: 0.9,
-    },
-    switchText: {
-      color: colors.text,
-      fontWeight: "600",
-    },
-    switchTextActive: {
-      color: "#fff",
-    },
-  });
+function Segment({
+  label,
+  active,
+  onPress,
+}: {
+  label: string;
+  active: boolean;
+  onPress: () => void;
+}) {
+  const { colors } = useAppTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.segment,
+        active && { backgroundColor: colors.primary },
+        pressed && styles.pressed,
+      ]}
+    >
+      <Text style={[styles.label, { color: active ? "#fff" : colors.text }]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: {
+    paddingHorizontal: Spacing.base,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.sm,
+  },
+  track: {
+    flexDirection: "row",
+    borderRadius: Radius.lg,
+    padding: Spacing.xs,
+  },
+  segment: {
+    flex: 1,
+    paddingVertical: Spacing.sm,
+    borderRadius: Radius.md,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pressed: {
+    opacity: 0.9,
+  },
+  label: {
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
+  },
+});

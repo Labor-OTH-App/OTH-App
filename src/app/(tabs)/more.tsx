@@ -7,10 +7,11 @@ import { FeedbackSection } from "@/components/more/feedback-section";
 import { LanguageSection } from "@/components/more/language-section";
 import { NotificationsSection } from "@/components/more/notifications-section";
 import { WebUntisSection } from "@/components/more/webuntis-section";
-import { FontSize, FontWeight, Spacing } from "@/constants/design";
+import { PageTitle } from "@/components/ui/shared";
+import { Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import { useTranslation } from "react-i18next";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 
 export default function MoreScreen() {
   const { colors } = useAppTheme();
@@ -22,9 +23,7 @@ export default function MoreScreen() {
         contentContainerStyle={s.content}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={[s.pageTitle, { color: colors.text }]}>
-          {t("more.title")}
-        </Text>
+        <PageTitle>{t("more.title")}</PageTitle>
 
         <FeaturesSection />
         <NotificationsSection />
@@ -43,11 +42,4 @@ export default function MoreScreen() {
 const s = StyleSheet.create({
   safe: { flex: 1 },
   content: { paddingBottom: 40, paddingTop: Spacing.sm },
-  pageTitle: {
-    fontSize: FontSize.xxl,
-    fontWeight: FontWeight.bold,
-    marginHorizontal: Spacing.base,
-    marginBottom: Spacing.xs,
-    marginTop: Spacing.md,
-  },
 });

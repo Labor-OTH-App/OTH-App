@@ -370,11 +370,7 @@ export default function PersonalTimetablePage() {
           refetch,
           onDateChanged,
         }) => {
-          const visibleEvents = buildPersonalizedEvents(
-            events,
-            personalized,
-            colors.primary,
-          );
+          const visibleEvents = buildPersonalizedEvents(events, personalized);
 
           return (
             <TimetableView

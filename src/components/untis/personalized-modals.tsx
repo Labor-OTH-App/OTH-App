@@ -1,3 +1,17 @@
+import {
+  PrimaryButton,
+  RowItem,
+  SecondaryButton,
+  SettingsCard,
+  TextField,
+} from "@/components/ui/shared";
+import {
+  FontSize,
+  FontWeight,
+  Radius,
+  Shadow,
+  Spacing,
+} from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,7 +22,6 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
@@ -55,26 +68,22 @@ export function TextPromptModal({
         <View style={styles.card}>
           <Text style={styles.title}>{title}</Text>
           {!!message && <Text style={styles.message}>{message}</Text>}
-          <TextInput
-            style={styles.input}
+          <TextField
+            style={styles.field}
             value={value}
             onChangeText={setValue}
             placeholder={placeholder}
-            placeholderTextColor={colors.textSecondary}
             autoFocus
           />
           <View style={styles.row}>
-            <Pressable style={styles.secondaryButton} onPress={onCancel}>
-              <Text style={styles.secondaryButtonText}>
-                {t("untis.personalize.cancel")}
-              </Text>
-            </Pressable>
-            <Pressable
-              style={styles.primaryButton}
+            <SecondaryButton
+              label={t("untis.personalize.cancel")}
+              onPress={onCancel}
+            />
+            <PrimaryButton
+              label={submitLabel}
               onPress={() => onSubmit(value.trim())}
-            >
-              <Text style={styles.primaryButtonText}>{submitLabel}</Text>
-            </Pressable>
+            />
           </View>
         </View>
       </KeyboardAvoidingView>
@@ -97,8 +106,7 @@ type ActionSheetModalProps = {
   onCancel: () => void;
 };
 
-// Custom action-sheet modal — styled like the other prompt modals (centered
-// card with rounded pill buttons), avoids Android's 3-button Alert.alert limit.
+// Action sheet laid out like a settings card so destructive rows match More.
 export function ActionSheetModal({
   visible,
   title,
@@ -115,29 +123,34 @@ export function ActionSheetModal({
       visible={visible}
       onRequestClose={onCancel}
     >
-      <View style={styles.backdrop}>
-        <View style={styles.card}>
-          {!!title && <Text style={styles.title}>{title}</Text>}
-          <View style={styles.actionStack}>
-            {actions.map((a, i) => (
-              <Pressable
-                key={`${a.label}-${i}`}
-                style={
-                  a.destructive ? styles.dangerButton : styles.primaryButton
-                }
-                onPress={() => {
-                  onCancel();
-                  a.onPress();
-                }}
-              >
-                <Text style={styles.primaryButtonText}>{a.label}</Text>
-              </Pressable>
-            ))}
-            <Pressable style={styles.secondaryButton} onPress={onCancel}>
-              <Text style={styles.secondaryButtonText}>{cancelLabel}</Text>
-            </Pressable>
-          </View>
-        </View>
+      <View style={styles.sheetBackdrop}>
+        <SettingsCard>
+          {!!title && (
+            <Text
+              style={[styles.sheetTitle, { borderBottomColor: colors.border }]}
+            >
+              {title}
+            </Text>
+          )}
+          {actions.map((action, index) => (
+            <RowItem
+              key={`${action.label}-${index}`}
+              label={action.label}
+              danger={action.destructive}
+              hideChevron
+              onPress={() => {
+                onCancel();
+                action.onPress();
+              }}
+            />
+          ))}
+          <RowItem
+            label={cancelLabel}
+            hideChevron
+            hideDivider
+            onPress={onCancel}
+          />
+        </SettingsCard>
       </View>
     </Modal>
   );
@@ -253,20 +266,18 @@ export function AddSubjectModal({
       >
         <View style={styles.card}>
           <Text style={styles.title}>{t("untis.personalize.add_title")}</Text>
-          <TextInput
-            style={styles.input}
+          <TextField
+            style={styles.field}
             value={title}
             onChangeText={setTitle}
             placeholder={t("untis.personalize.add_subject_placeholder")}
-            placeholderTextColor={colors.textSecondary}
             autoFocus
           />
-          <TextInput
-            style={styles.input}
+          <TextField
+            style={styles.field}
             value={location}
             onChangeText={setLocation}
             placeholder={t("untis.personalize.add_location_placeholder")}
-            placeholderTextColor={colors.textSecondary}
           />
           <View style={styles.dayRow}>
             {DAY_KEYS.map((key, i) => {
@@ -275,13 +286,23 @@ export function AddSubjectModal({
               return (
                 <Pressable
                   key={key}
-                  style={[styles.dayButton, active && styles.dayButtonActive]}
+                  style={[
+                    styles.dayButton,
+                    {
+                      borderColor: colors.border,
+                      backgroundColor: colors.surface,
+                    },
+                    active && {
+                      backgroundColor: colors.primary,
+                      borderColor: colors.primary,
+                    },
+                  ]}
                   onPress={() => setDay(idx)}
                 >
                   <Text
                     style={[
                       styles.dayButtonText,
-                      active && styles.dayButtonTextActive,
+                      { color: active ? "#fff" : colors.text },
                     ]}
                   >
                     {t(`untis.personalize.days.${key}`)}
@@ -292,17 +313,35 @@ export function AddSubjectModal({
           </View>
           <View style={styles.timeRow}>
             <Pressable
-              style={[styles.input, styles.timeInput, styles.timeButton]}
+              style={[
+                styles.timeButton,
+                {
+                  borderColor: colors.border,
+                  backgroundColor: colors.surface,
+                },
+              ]}
               onPress={() => setPickerTarget("start")}
             >
-              <Text style={styles.timeButtonText}>{start}</Text>
+              <Text style={[styles.timeButtonText, { color: colors.text }]}>
+                {start}
+              </Text>
             </Pressable>
-            <Text style={styles.timeSeparator}>–</Text>
+            <Text style={[styles.timeSeparator, { color: colors.text }]}>
+              –
+            </Text>
             <Pressable
-              style={[styles.input, styles.timeInput, styles.timeButton]}
+              style={[
+                styles.timeButton,
+                {
+                  borderColor: colors.border,
+                  backgroundColor: colors.surface,
+                },
+              ]}
               onPress={() => setPickerTarget("end")}
             >
-              <Text style={styles.timeButtonText}>{end}</Text>
+              <Text style={[styles.timeButtonText, { color: colors.text }]}>
+                {end}
+              </Text>
             </Pressable>
           </View>
           <DateTimePickerModal
@@ -322,33 +361,32 @@ export function AddSubjectModal({
             onCancel={() => setPickerTarget(null)}
           />
           <View style={styles.recurrenceInlineRow}>
-            <Text style={styles.recurrenceText}>
+            <Text style={[styles.recurrenceText, { color: colors.text }]}>
               {t("untis.personalize.repeat_every")}
             </Text>
-            <TextInput
+            <TextField
               style={styles.recurrenceInput}
               keyboardType="number-pad"
               value={intervalText}
               onChangeText={setIntervalText}
               placeholder={t("untis.personalize.add_interval_placeholder")}
-              placeholderTextColor={colors.textSecondary}
             />
-            <Text style={styles.recurrenceText}>
+            <Text style={[styles.recurrenceText, { color: colors.text }]}>
               {t("untis.personalize.weeks_suffix")}
             </Text>
           </View>
-          {!!error && <Text style={styles.error}>{error}</Text>}
+          {!!error && (
+            <Text style={[styles.error, { color: colors.error }]}>{error}</Text>
+          )}
           <View style={styles.row}>
-            <Pressable style={styles.secondaryButton} onPress={onCancel}>
-              <Text style={styles.secondaryButtonText}>
-                {t("untis.personalize.cancel")}
-              </Text>
-            </Pressable>
-            <Pressable style={styles.primaryButton} onPress={submit}>
-              <Text style={styles.primaryButtonText}>
-                {t("untis.personalize.add_submit")}
-              </Text>
-            </Pressable>
+            <SecondaryButton
+              label={t("untis.personalize.cancel")}
+              onPress={onCancel}
+            />
+            <PrimaryButton
+              label={t("untis.personalize.add_submit")}
+              onPress={submit}
+            />
           </View>
         </View>
       </KeyboardAvoidingView>
@@ -362,151 +400,100 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       flex: 1,
       backgroundColor: "rgba(0,0,0,0.4)",
       justifyContent: "center",
-      paddingHorizontal: 20,
+      paddingHorizontal: Spacing.lg,
+    },
+    sheetBackdrop: {
+      flex: 1,
+      backgroundColor: "rgba(0,0,0,0.4)",
+      justifyContent: "center",
     },
     card: {
-      backgroundColor: colors.surface,
-      borderRadius: 12,
-      padding: 18,
+      backgroundColor: colors.cardBackground,
+      borderRadius: Radius.lg,
+      padding: Spacing.lg,
+      ...Shadow.elevated,
     },
     title: {
-      fontSize: 17,
-      fontWeight: "700",
+      fontSize: FontSize.md,
+      fontWeight: FontWeight.bold,
       color: colors.text,
-      marginBottom: 8,
+      marginBottom: Spacing.sm,
     },
     message: {
-      fontSize: 14,
+      fontSize: FontSize.sm,
       color: colors.textSecondary,
-      marginBottom: 12,
+      marginBottom: Spacing.md,
     },
-    input: {
-      height: 44,
-      borderColor: colors.border,
-      borderWidth: 1,
-      borderRadius: 8,
-      paddingHorizontal: 12,
+    field: {
+      marginBottom: Spacing.md,
+    },
+    sheetTitle: {
+      fontSize: FontSize.md,
+      fontWeight: FontWeight.bold,
       color: colors.text,
-      backgroundColor: colors.background,
-      fontSize: 15,
-      marginBottom: 10,
+      paddingHorizontal: Spacing.base,
+      paddingTop: Spacing.base,
+      paddingBottom: Spacing.md,
+      borderBottomWidth: StyleSheet.hairlineWidth,
     },
     row: {
       flexDirection: "row",
       justifyContent: "flex-end",
-      gap: 10,
-      marginTop: 6,
-    },
-    primaryButton: {
-      backgroundColor: colors.primary,
-      paddingHorizontal: 16,
-      paddingVertical: 10,
-      borderRadius: 8,
-      alignItems: "center",
-    },
-    primaryButtonText: {
-      color: "#fff",
-      fontWeight: "600",
-      fontSize: 15,
-    },
-    secondaryButton: {
-      paddingHorizontal: 16,
-      paddingVertical: 10,
-      borderRadius: 8,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.background,
-      alignItems: "center",
-    },
-    secondaryButtonText: {
-      color: colors.text,
-      fontWeight: "600",
-      fontSize: 15,
+      gap: Spacing.sm,
+      marginTop: Spacing.xs,
     },
     dayRow: {
       flexDirection: "row",
-      gap: 4,
-      marginBottom: 10,
+      gap: Spacing.xs,
+      marginBottom: Spacing.md,
     },
     dayButton: {
       flex: 1,
-      paddingVertical: 8,
-      borderRadius: 6,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.background,
+      paddingVertical: Spacing.sm,
+      borderRadius: Radius.sm,
+      borderWidth: StyleSheet.hairlineWidth,
       alignItems: "center",
     },
-    dayButtonActive: {
-      backgroundColor: colors.primary,
-      borderColor: colors.primary,
-    },
     dayButtonText: {
-      color: colors.text,
-      fontSize: 13,
-      fontWeight: "600",
-    },
-    dayButtonTextActive: {
-      color: "#fff",
+      fontSize: FontSize.sm,
+      fontWeight: FontWeight.semibold,
     },
     timeRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 8,
-    },
-    timeInput: {
-      flex: 1,
+      gap: Spacing.sm,
+      marginBottom: Spacing.md,
     },
     timeButton: {
+      flex: 1,
+      height: 48,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: Radius.md,
       justifyContent: "center",
-      marginBottom: 10,
+      paddingHorizontal: Spacing.md,
     },
     timeButtonText: {
-      color: colors.text,
-      fontSize: 15,
+      fontSize: FontSize.base,
     },
     timeSeparator: {
-      color: colors.text,
-      fontSize: 16,
-      marginBottom: 10,
+      fontSize: FontSize.base,
     },
     error: {
-      color: "#E57373",
-      fontSize: 13,
-      marginBottom: 6,
+      fontSize: FontSize.sm,
+      marginBottom: Spacing.sm,
     },
     recurrenceInlineRow: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 8,
-      marginTop: 2,
-      marginBottom: 8,
+      gap: Spacing.sm,
+      marginBottom: Spacing.sm,
     },
     recurrenceText: {
-      color: colors.text,
-      fontSize: 15,
+      fontSize: FontSize.base,
     },
     recurrenceInput: {
-      minWidth: 56,
-      height: 40,
-      borderColor: colors.border,
-      borderWidth: 1,
-      borderRadius: 8,
-      paddingHorizontal: 10,
-      color: colors.text,
-      backgroundColor: colors.background,
-      fontSize: 15,
+      width: Spacing.xxl * 2,
       textAlign: "center",
-    },
-    actionStack: {
-      gap: 10,
-      marginTop: 4,
-    },
-    dangerButton: {
-      backgroundColor: "#E57373",
-      paddingHorizontal: 16,
-      paddingVertical: 12,
-      borderRadius: 8,
-      alignItems: "center",
+      paddingHorizontal: Spacing.sm,
     },
   });

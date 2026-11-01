@@ -1,29 +1,77 @@
-// Color palette for different courses/subjects
+// One entry per subject in a calendar. A semester timetable is usually under 15
+// subjects, so 24 is enough. A color repeats only when a calendar has more.
 export const COURSE_COLORS = [
-  "#4A90A4", // Teal blue
-  "#7B68EE", // Medium slate blue
-  "#E57373", // Light red
-  "#81C784", // Light green
-  "#FFB74D", // Orange
-  "#64B5F6", // Light blue
-  "#BA68C8", // Light purple
-  "#4DB6AC", // Teal
-  "#FF8A65", // Deep orange
-  "#A1887F", // Brown
-  "#90A4AE", // Blue grey
-  "#F06292", // Pink
+  "#4A90A4",
+  "#7B68EE",
+  "#E57373",
+  "#81C784",
+  "#FFB74D",
+  "#64B5F6",
+  "#BA68C8",
+  "#4DB6AC",
+  "#FF8A65",
+  "#A1887F",
+  "#90A4AE",
+  "#F06292",
+  "#C62828",
+  "#2E7D32",
+  "#1565C0",
+  "#6A1B9A",
+  "#EF6C00",
+  "#00838F",
+  "#AD1457",
+  "#F9A825",
+  "#5D4037",
+  "#3949AB",
+  "#558B2F",
+  "#00897B",
 ] as const;
 
-export type CourseColorIndex = Exclude<
-  keyof typeof COURSE_COLORS,
-  keyof (readonly unknown[])
->;
-
-export const getColorForSubject = (subjectId: number) => {
-  const index = Math.abs(subjectId) % COURSE_COLORS.length;
-  //this is safe since % will always return a number between 0 and COURSE_COLORS.length - 1
-  return COURSE_COLORS[index as unknown as CourseColorIndex];
+type ColorableEvent = {
+  color: string;
+  colorKey?: string;
+  subjectId?: number;
+  title: string;
 };
+
+function subjectColorKey(event: ColorableEvent): string {
+  if (event.colorKey) {
+    return event.colorKey;
+  }
+  if (event.subjectId) {
+    return `subject:${event.subjectId}`;
+  }
+  return `title:${event.title}`;
+}
+
+// First subject in this list gets the first color, and so on.
+// Each call starts over, so another calendar may use the same colors.
+export function assignUniqueSubjectColors<T extends ColorableEvent>(
+  events: T[],
+): T[] {
+  const keys: string[] = [];
+  const seen = new Set<string>();
+  for (const event of events) {
+    const key = subjectColorKey(event);
+    if (!seen.has(key)) {
+      seen.add(key);
+      keys.push(key);
+    }
+  }
+  keys.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  const colorByKey = new Map<string, string>();
+  keys.forEach((key, index) => {
+    const color =
+      COURSE_COLORS[index % COURSE_COLORS.length] ?? COURSE_COLORS[0];
+    colorByKey.set(key, color);
+  });
+
+  return events.map((event) => ({
+    ...event,
+    color: colorByKey.get(subjectColorKey(event)) ?? COURSE_COLORS[0],
+  }));
+}
 
 // Helper to convert untis date/time to Date object
 export function parseUntisDateTime(date: number, time: number): Date {

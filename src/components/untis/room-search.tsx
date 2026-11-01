@@ -1,4 +1,14 @@
 import type { BuildingCode } from "@/config/buildings";
+import { FEEDBACK_EMAIL } from "@/config/feedback";
+import {
+  IconButton,
+  PageTitle,
+  PrimaryButton,
+  RowItem,
+  SectionHeader,
+  SettingsCard,
+} from "@/components/ui/shared";
+import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import {
   formatDateForDisplay,
@@ -8,16 +18,14 @@ import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Alert,
-  FlatList,
   Linking,
-  Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 import { DateTimeInput } from "./date-time-input";
 import { RoomSelection } from "./room-selection";
-import { FEEDBACK_EMAIL } from "@/config/feedback";
 
 export type RoomInfo = {
   id: number;
@@ -67,7 +75,6 @@ export function RoomSearch({
   onRetry,
 }: RoomSearchProps) {
   const { colors } = useAppTheme();
-  const styles = createStyles(colors);
   const { t, i18n } = useTranslation();
   const dateLocale = i18n.language === "de" ? "de-DE" : "en-US";
 
@@ -97,99 +104,76 @@ export function RoomSearch({
   };
 
   return (
-    <FlatList
+    <ScrollView
       style={styles.container}
-      data={displayData ? freeRooms : []}
-      renderItem={({ item }) => <FreeRoom room={item} />}
-      keyExtractor={({ id }) => id.toString()}
-      contentContainerStyle={styles.results}
-      ListHeaderComponent={
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.headerRow}>
+        <PageTitle style={styles.title}>
+          {t("untis.roomSearch.title")}
+        </PageTitle>
+        <IconButton
+          name="information-circle-outline"
+          onPress={showRoomsearchInfo}
+          accessibilityLabel={t("untis.roomSearch.info_alert.title")}
+        />
+      </View>
+      <RoomSearchForm
+        date={date}
+        startTime={startTime}
+        endTime={endTime}
+        selectedBuilding={selectedBuilding}
+        onDateChange={onDateChange}
+        onStartTimeChange={onStartTimeChange}
+        onEndTimeChange={onEndTimeChange}
+        onBuildingChange={onBuildingChange}
+        onSearch={onSearch}
+        loading={loading}
+      />
+      {searchPerformed && loading && (
+        <ActivityIndicator
+          size="large"
+          color={colors.primary}
+          style={styles.loading}
+        />
+      )}
+      {searchPerformed && error && (
+        <SearchError error={error} onRetry={onRetry} />
+      )}
+      {displayData && (
         <>
-          <View style={styles.headerRow}>
-            <Text style={styles.title}>{t("untis.roomSearch.title")}</Text>
-            <Pressable style={styles.infoButton} onPress={showRoomsearchInfo}>
-              <Text style={styles.primaryButtonText}>ⓘ</Text>
-            </Pressable>
-          </View>
-          <RoomSearchForm
-            date={date}
-            startTime={startTime}
-            endTime={endTime}
-            selectedBuilding={selectedBuilding}
-            onDateChange={onDateChange}
-            onStartTimeChange={onStartTimeChange}
-            onEndTimeChange={onEndTimeChange}
-            onBuildingChange={onBuildingChange}
-            onSearch={onSearch}
-            loading={loading}
+          <SectionHeader
+            label={t("untis.roomSearch.results_count", {
+              count: freeRooms.length,
+            })}
           />
-          {displayData && (
-            <>
-              <Text style={styles.resultsTitle}>
-                {t("untis.roomSearch.results_count", {
-                  count: freeRooms.length,
-                })}
-              </Text>
-              <Text style={styles.resultsSubtitle}>
-                {formatDateForDisplay(date, dateLocale)},{" "}
-                {formatTimeForDisplay(
-                  startTime.getHours(),
-                  startTime.getMinutes(),
-                )}{" "}
-                -{" "}
-                {formatTimeForDisplay(endTime.getHours(), endTime.getMinutes())}
-              </Text>
-            </>
+          <Text
+            style={[styles.resultsSubtitle, { color: colors.textSecondary }]}
+          >
+            {formatDateForDisplay(date, dateLocale)},{" "}
+            {formatTimeForDisplay(startTime.getHours(), startTime.getMinutes())}{" "}
+            - {formatTimeForDisplay(endTime.getHours(), endTime.getMinutes())}
+          </Text>
+          {freeRooms.length === 0 ? (
+            <Text style={[styles.noRoomsText, { color: colors.textSecondary }]}>
+              {t("untis.roomSearch.no_rooms")}
+            </Text>
+          ) : (
+            <SettingsCard>
+              {freeRooms.map((room, index) => (
+                <FreeRoom
+                  key={room.id}
+                  room={room}
+                  hideDivider={index === freeRooms.length - 1}
+                />
+              ))}
+            </SettingsCard>
           )}
         </>
-      }
-      ListEmptyComponent={
-        <EmptyComponent
-          searchPerformed={searchPerformed}
-          loading={loading}
-          error={error}
-          onRetry={onRetry}
-        />
-      }
-    />
-  );
-}
-type EmptyComponentProps = {
-  searchPerformed: RoomSearchProps["searchPerformed"];
-  loading: RoomSearchProps["loading"];
-  error: RoomSearchProps["error"];
-  onRetry: RoomSearchProps["onRetry"];
-};
-function EmptyComponent({
-  searchPerformed,
-  loading,
-  error,
-  onRetry,
-}: EmptyComponentProps) {
-  const { colors } = useAppTheme();
-  const styles = createStyles(colors);
-  const { t } = useTranslation();
-
-  if (!searchPerformed) {
-    return null;
-  }
-
-  if (loading) {
-    return (
-      <ActivityIndicator
-        size="large"
-        color={colors.primary}
-        style={{ marginTop: 20 }}
-      />
-    );
-  }
-
-  if (error) {
-    return <SearchError error={error} onRetry={onRetry} />;
-  }
-
-  return (
-    <Text style={styles.noRoomsText}>{t("untis.roomSearch.no_rooms")}</Text>
+      )}
+    </ScrollView>
   );
 }
 
@@ -217,54 +201,51 @@ function RoomSearchForm({
   onSearch,
   loading,
 }: RoomSearchFormProps) {
-  const { colors } = useAppTheme();
-  const styles = createStyles(colors);
   const { t } = useTranslation();
 
   const handleStartTimeConfirm = createTimeConfirmHandler(onStartTimeChange);
   const handleEndTimeConfirm = createTimeConfirmHandler(onEndTimeChange);
 
   return (
-    <View style={styles.form}>
-      <DateTimeInput
-        title={t("untis.roomSearch.date")}
-        date={date}
-        mode="date"
-        onConfirm={onDateChange}
-      />
-
-      <DateTimeInput
-        title={t("untis.roomSearch.from")}
-        date={startTime}
-        mode="time"
-        onConfirm={handleStartTimeConfirm}
-        minuteInterval={15}
-      />
-
-      <DateTimeInput
-        title={t("untis.roomSearch.to")}
-        date={endTime}
-        mode="time"
-        onConfirm={handleEndTimeConfirm}
-        minuteInterval={15}
-      />
-
-      <RoomSelection
-        selectedBuilding={selectedBuilding}
-        onBuildingSelected={onBuildingChange}
-      />
-
-      <Pressable
-        style={[styles.primaryButton, loading && styles.primaryButtonDisabled]}
-        onPress={onSearch}
-        disabled={loading}
-      >
-        <Text style={styles.primaryButtonText}>
-          {loading
-            ? t("untis.roomSearch.searching")
-            : t("untis.roomSearch.search_button")}
-        </Text>
-      </Pressable>
+    <View>
+      <SettingsCard>
+        <DateTimeInput
+          title={t("untis.roomSearch.date")}
+          date={date}
+          mode="date"
+          onConfirm={onDateChange}
+        />
+        <DateTimeInput
+          title={t("untis.roomSearch.from")}
+          date={startTime}
+          mode="time"
+          onConfirm={handleStartTimeConfirm}
+          minuteInterval={15}
+        />
+        <DateTimeInput
+          title={t("untis.roomSearch.to")}
+          date={endTime}
+          mode="time"
+          onConfirm={handleEndTimeConfirm}
+          minuteInterval={15}
+        />
+        <RoomSelection
+          selectedBuilding={selectedBuilding}
+          onBuildingSelected={onBuildingChange}
+          hideDivider
+        />
+      </SettingsCard>
+      <View style={styles.buttonWrap}>
+        <PrimaryButton
+          label={
+            loading
+              ? t("untis.roomSearch.searching")
+              : t("untis.roomSearch.search_button")
+          }
+          onPress={onSearch}
+          disabled={loading}
+        />
+      </View>
     </View>
   );
 }
@@ -272,154 +253,95 @@ function RoomSearchForm({
 type SearchErrorProps = { error: Error; onRetry: () => void };
 function SearchError({ onRetry }: SearchErrorProps) {
   const { colors } = useAppTheme();
-  const styles = createStyles(colors);
   const { t } = useTranslation();
   return (
-    <View style={styles.errorContainer}>
-      <Text style={styles.errorTitle}>{t("untis.roomSearch.error_title")}</Text>
-      <Text style={styles.errorText}>
+    <View
+      style={[
+        styles.errorContainer,
+        { borderColor: colors.error, backgroundColor: colors.cardBackground },
+      ]}
+    >
+      <Text style={[styles.errorTitle, { color: colors.error }]}>
+        {t("untis.roomSearch.error_title")}
+      </Text>
+      <Text style={[styles.errorText, { color: colors.text }]}>
         {t("untis.roomSearch.error_message")}
       </Text>
-      <Pressable style={styles.retryButton} onPress={onRetry}>
-        <Text style={styles.retryButtonText}>
-          {t("untis.roomSearch.retry_button")}
-        </Text>
-      </Pressable>
+      <PrimaryButton
+        label={t("untis.roomSearch.retry_button")}
+        onPress={onRetry}
+        style={styles.retryButton}
+      />
     </View>
   );
 }
 
-type FreeRoomProps = { room: RoomInfo };
-function FreeRoom({ room: { name, longName } }: FreeRoomProps) {
-  const { colors } = useAppTheme();
-  const styles = createStyles(colors);
+type FreeRoomProps = { room: RoomInfo; hideDivider: boolean };
+function FreeRoom({ room: { name, longName }, hideDivider }: FreeRoomProps) {
   return (
-    <View style={styles.roomItem}>
-      <Text style={styles.roomName}>{name}</Text>
-      {longName !== name && <Text style={styles.roomLongName}>{longName}</Text>}
-    </View>
+    <RowItem
+      label={name}
+      subtitle={longName !== name ? longName : undefined}
+      hideDivider={hideDivider}
+    />
   );
 }
 
-const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
-  StyleSheet.create({
-    container: {
-      flex: 1,
-    },
-    headerRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      width: "100%",
-    },
-    title: {
-      fontSize: 20,
-      fontWeight: "600",
-      color: colors.text,
-      textAlign: "center",
-    },
-    form: {
-      marginBottom: 20,
-    },
-    label: {
-      fontSize: 14,
-      color: colors.textSecondary,
-      marginBottom: 8,
-      marginTop: 12,
-    },
-    primaryButton: {
-      backgroundColor: colors.primary,
-      paddingVertical: 14,
-      paddingHorizontal: 20,
-      borderRadius: 8,
-      alignItems: "center",
-      justifyContent: "center",
-      marginTop: 20,
-    },
-    infoButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 8,
-      backgroundColor: colors.primary,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    primaryButtonDisabled: {
-      opacity: 0.6,
-    },
-    primaryButtonText: {
-      color: "#fff",
-      fontSize: 16,
-      fontWeight: "600",
-    },
-    results: {
-      padding: 16,
-      paddingBottom: 48,
-    },
-    resultsTitle: {
-      fontSize: 16,
-      fontWeight: "600",
-      color: colors.text,
-      marginBottom: 4,
-    },
-    resultsSubtitle: {
-      fontSize: 14,
-      color: colors.textSecondary,
-      marginBottom: 16,
-    },
-    roomItem: {
-      paddingVertical: 12,
-      paddingHorizontal: 12,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.border,
-      backgroundColor: colors.cardBackground,
-    },
-    roomName: {
-      fontSize: 16,
-      fontWeight: "600",
-      color: colors.text,
-    },
-    roomLongName: {
-      fontSize: 13,
-      color: colors.textSecondary,
-      marginTop: 2,
-    },
-    noRoomsText: {
-      textAlign: "center",
-      marginTop: 40,
-      color: colors.textSecondary,
-      fontSize: 14,
-    },
-    errorContainer: {
-      marginTop: 20,
-      padding: 16,
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: colors.error + "40",
-      backgroundColor: colors.error + "10",
-    },
-    errorTitle: {
-      fontSize: 16,
-      fontWeight: "700",
-      color: colors.error,
-      marginBottom: 8,
-    },
-    errorText: {
-      fontSize: 14,
-      color: colors.text,
-      lineHeight: 20,
-    },
-    retryButton: {
-      alignSelf: "flex-start",
-      marginTop: 16,
-      paddingHorizontal: 16,
-      paddingVertical: 12,
-      borderRadius: 8,
-      backgroundColor: colors.primary,
-    },
-    retryButtonText: {
-      color: "#fff",
-      fontSize: 16,
-      fontWeight: "600",
-    },
-  });
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  content: {
+    paddingBottom: Spacing.xxl,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingRight: Spacing.base,
+    marginTop: Spacing.md,
+    marginBottom: Spacing.xs,
+  },
+  title: {
+    flex: 1,
+    marginTop: 0,
+    marginBottom: 0,
+    marginRight: 0,
+  },
+  buttonWrap: {
+    marginHorizontal: Spacing.base,
+    marginBottom: Spacing.md,
+  },
+  loading: {
+    marginTop: Spacing.lg,
+  },
+  resultsSubtitle: {
+    fontSize: FontSize.sm,
+    marginHorizontal: Spacing.base,
+    marginBottom: Spacing.sm,
+  },
+  noRoomsText: {
+    textAlign: "center",
+    marginTop: Spacing.xl,
+    fontSize: FontSize.sm,
+  },
+  errorContainer: {
+    marginTop: Spacing.lg,
+    marginHorizontal: Spacing.base,
+    padding: Spacing.base,
+    borderRadius: Radius.lg,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  errorTitle: {
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.bold,
+    marginBottom: Spacing.sm,
+  },
+  errorText: {
+    fontSize: FontSize.sm,
+    lineHeight: 20,
+  },
+  retryButton: {
+    alignSelf: "flex-start",
+    marginTop: Spacing.base,
+  },
+});
