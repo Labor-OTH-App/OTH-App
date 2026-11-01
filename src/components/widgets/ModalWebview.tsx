@@ -4,11 +4,11 @@ import { shouldAllowWebViewNavigation } from "@/utils/url-opening";
 import { Ionicons } from "@expo/vector-icons";
 import {
   Modal,
-  View,
-  Text,
   Pressable,
-  type ModalProps,
   StyleSheet,
+  Text,
+  View,
+  type ModalProps,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import WebView from "react-native-webview";
@@ -17,7 +17,7 @@ export type ModalWebViewProps = {
   uri: string | null;
   title: string;
   visible: ModalProps["visible"];
-  onRequestClose: ModalProps["onRequestClose"];
+  onRequestClose: () => void;
 };
 export function ModalWebView({
   uri,

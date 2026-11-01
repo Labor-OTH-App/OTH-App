@@ -39,7 +39,7 @@ export default function TabLayout() {
               <Ionicons
                 name={focused ? "home" : "home-outline"}
                 size={TabBar.iconSize}
-                color={color}
+                color={String(color ?? primaryColor)}
               />
             </TabIcon>
           ),
@@ -54,7 +54,7 @@ export default function TabLayout() {
               <Ionicons
                 name={focused ? "restaurant" : "restaurant-outline"}
                 size={TabBar.iconSize}
-                color={color}
+                color={String(color ?? primaryColor)}
               />
             </TabIcon>
           ),
@@ -69,7 +69,7 @@ export default function TabLayout() {
               <Ionicons
                 name={focused ? "calendar" : "calendar-outline"}
                 size={TabBar.iconSize}
-                color={color}
+                color={String(color ?? primaryColor)}
               />
             </TabIcon>
           ),
@@ -84,7 +84,7 @@ export default function TabLayout() {
               <Ionicons
                 name={focused ? "bus" : "bus-outline"}
                 size={TabBar.iconSize}
-                color={color}
+                color={String(color ?? primaryColor)}
               />
             </TabIcon>
           ),
@@ -103,15 +103,21 @@ export default function TabLayout() {
                     : "ellipsis-horizontal-circle-outline"
                 }
                 size={TabBar.iconSize}
-                color={color}
+                color={String(color ?? primaryColor)}
               />
             </TabIcon>
           ),
         }}
       />
       {/* Hide routes that appear on the More screen  */}
-      <Tabs.Screen name="news" options={{ href: null }} />
-      <Tabs.Screen name="navigator" options={{ href: null }} />
+      <Tabs.Screen
+        name="news"
+        options={{ tabBarItemStyle: { display: "none" } }}
+      />
+      <Tabs.Screen
+        name="navigator"
+        options={{ tabBarItemStyle: { display: "none" } }}
+      />
     </Tabs>
   );
 }
