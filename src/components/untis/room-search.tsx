@@ -57,6 +57,7 @@ type RoomSearchProps = {
   onBuildingChange: (building: BuildingCode) => void;
   onSearch: () => void;
   onRetry: () => void;
+  onBack?: () => void;
 };
 
 export function RoomSearch({
@@ -74,6 +75,7 @@ export function RoomSearch({
   onBuildingChange,
   onSearch,
   onRetry,
+  onBack,
 }: RoomSearchProps) {
   const { colors } = useAppTheme();
   const { t, i18n } = useTranslation();
@@ -112,6 +114,13 @@ export function RoomSearch({
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.headerRow}>
+        {onBack && (
+          <IconButton
+            name="chevron-back"
+            onPress={onBack}
+            accessibilityLabel={t("untis.back")}
+          />
+        )}
         <PageTitle style={styles.title}>
           {t("untis.roomSearch.title")}
         </PageTitle>
@@ -298,14 +307,17 @@ const styles = StyleSheet.create({
   headerRow: {
     flexDirection: "row",
     alignItems: "center",
+    paddingLeft: Spacing.base,
     paddingRight: Spacing.base,
     marginTop: Spacing.md,
     marginBottom: Spacing.xs,
+    gap: Spacing.sm,
   },
   title: {
     flex: 1,
     marginTop: 0,
     marginBottom: 0,
+    marginLeft: 0,
     marginRight: 0,
   },
   buttonWrap: {

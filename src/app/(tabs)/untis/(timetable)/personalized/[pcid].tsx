@@ -1,6 +1,5 @@
 import {
   type AddSubjectPayload,
-  ActionSheetModal,
   AddSubjectModal,
   TextPromptModal,
   TimetableView,
@@ -63,7 +62,6 @@ export default function PersonalTimetablePage() {
     end: "09:30",
     firstMonday: getMonday(new Date()),
   });
-  const [moreMenuVisible, setMoreMenuVisible] = useState(false);
 
   const { data: personalizedList = [], isLoading: personalizedLoading } =
     useQuery({
@@ -129,7 +127,6 @@ export default function PersonalTimetablePage() {
       renames: {},
       customCourses: [],
     });
-    setMoreMenuVisible(false);
   }, [personalized, persistPersonalized]);
 
   const handleDeletePC = useCallback(() => {
@@ -141,7 +138,6 @@ export default function PersonalTimetablePage() {
     // Clear the course pref so we don't redirect back to the deleted calendar
     void saveCoursePrefs(null as never);
     queryClient.setQueryData([COURSE_PREFS_QUERY_KEY], null);
-    setMoreMenuVisible(false);
     router.replace("/untis");
   }, [
     personalized,
@@ -150,13 +146,6 @@ export default function PersonalTimetablePage() {
     router,
     updatePersonalizedList,
   ]);
-
-  const handleShowMore = useCallback(() => {
-    if (!personalized) {
-      return;
-    }
-    setMoreMenuVisible(true);
-  }, [personalized]);
 
   const handleToggleEdit = useCallback(() => {
     if (!classId || !pcid) {
@@ -383,35 +372,33 @@ export default function PersonalTimetablePage() {
               onRefresh={refetch}
               onPressEvent={handlePressEvent}
               onPressEmpty={handlePressEmpty}
-              onMorePC={handleShowMore}
+              moreActions={[
+                {
+                  label: t("untis.personalize.rename_pc_title"),
+                  icon: "create-outline",
+                  onPress: () =>
+                    setRenamePcModal({
+                      visible: true,
+                      current: personalized.name,
+                    }),
+                },
+                {
+                  label: t("untis.personalize.reset"),
+                  icon: "arrow-undo-outline",
+                  onPress: handleResetPC,
+                },
+                {
+                  label: t("untis.personalize.delete"),
+                  icon: "trash-outline",
+                  onPress: handleDeletePC,
+                  destructive: true,
+                },
+              ]}
               onToggleEdit={handleToggleEdit}
               editing={isEditing && !!personalized}
             />
           );
         }}
-      />
-
-      <ActionSheetModal
-        visible={moreMenuVisible}
-        title={personalized.name}
-        actions={[
-          {
-            label: t("untis.personalize.rename_pc_title"),
-            onPress: () =>
-              setRenamePcModal({
-                visible: true,
-                current: personalized.name,
-              }),
-          },
-          { label: t("untis.personalize.reset"), onPress: handleResetPC },
-          {
-            label: t("untis.personalize.delete"),
-            onPress: handleDeletePC,
-            destructive: true,
-          },
-        ]}
-        cancelLabel={t("untis.personalize.cancel")}
-        onCancel={() => setMoreMenuVisible(false)}
       />
 
       <TextPromptModal

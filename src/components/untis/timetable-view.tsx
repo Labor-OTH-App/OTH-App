@@ -1,4 +1,8 @@
 import { IconButton } from "@/components/ui/shared";
+import {
+  ActionSheetModal,
+  type ActionSheetItem,
+} from "@/components/untis/personalized-modals";
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import de from "@/locales/de.json";
@@ -15,7 +19,8 @@ import {
   CalendarContainer,
   CalendarHeader,
 } from "@howljs/calendar-kit";
-import { forwardRef, useCallback, useRef, type ComponentRef } from "react";
+import { useRouter } from "expo-router";
+import { forwardRef, useCallback, useRef, useState, type ComponentRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { GestureResponderEvent } from "react-native";
 import {
@@ -74,7 +79,7 @@ export type TimetableViewProps = {
   onRefresh: () => void;
   onPressEvent: (event: OnEventResponse) => void;
   onPressEmpty: (date: Date) => void;
-  onMorePC?: () => void;
+  moreActions?: ActionSheetItem[];
   onToggleEdit: () => void;
   editing: boolean;
 };
@@ -91,7 +96,7 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
       onRefresh,
       onPressEvent,
       onPressEmpty,
-      onMorePC,
+      moreActions,
       onToggleEdit,
       editing,
     },
@@ -100,6 +105,8 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
     const { colors } = useAppTheme();
     const styles = createStyles(colors);
     const { t, i18n } = useTranslation();
+    const router = useRouter();
+    const [menuVisible, setMenuVisible] = useState(false);
     const calendarLocale = i18n.language.toLowerCase().startsWith("de")
       ? "de"
       : "en";
@@ -217,27 +224,67 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
     return (
       <>
         <View style={styles.header}>
-          <Pressable onPress={onChangeCourse} style={styles.courseButton}>
-            <Text style={styles.courseHeaderText} numberOfLines={2}>
-              {courseName || t("untis.courseSelection.select_course")}
-            </Text>
-          </Pressable>
-          {events.length > 0 && (
-            <IconButton
-              name="download-outline"
-              onPress={() => void exportIcs()}
-            />
+          <View style={styles.titleBlock}>
+            <Text style={styles.pageTitle}>{t("untis.view.stundenplan")}</Text>
+            <Pressable onPress={onChangeCourse}>
+              <Text style={styles.courseSubtitle} numberOfLines={1}>
+                {courseName || t("untis.courseSelection.select_course")}
+              </Text>
+            </Pressable>
+          </View>
+          {editing ? (
+            <View style={styles.headerActions}>
+              <IconButton
+                name="checkmark"
+                active
+                onPress={onToggleEdit}
+                accessibilityLabel={t("untis.personalize.save")}
+              />
+            </View>
+          ) : (
+            <View style={styles.headerActions}>
+              <IconButton
+                name="ellipsis-horizontal"
+                onPress={() => setMenuVisible(true)}
+                accessibilityLabel={t("untis.menu.more")}
+              />
+              <IconButton
+                name="business-outline"
+                onPress={() => router.push("/untis/room")}
+                accessibilityLabel={t("untis.view.raumsuche")}
+              />
+            </View>
           )}
-          {onMorePC && (
-            <IconButton name="ellipsis-horizontal" onPress={onMorePC} />
-          )}
-          <IconButton
-            name={editing ? "checkmark" : "pencil"}
-            active={editing}
-            onPress={onToggleEdit}
-          />
-          <IconButton name="refresh" onPress={onRefresh} />
         </View>
+
+        <ActionSheetModal
+          visible={menuVisible}
+          title={courseName || t("untis.view.stundenplan")}
+          actions={[
+            {
+              label: t("untis.menu.refresh"),
+              icon: "refresh-outline",
+              onPress: onRefresh,
+            },
+            ...(events.length > 0
+              ? [
+                  {
+                    label: t("untis.menu.export"),
+                    icon: "download-outline",
+                    onPress: () => void exportIcs(),
+                  },
+                ]
+              : []),
+            {
+              label: t("untis.menu.edit"),
+              icon: "pencil-outline",
+              onPress: onToggleEdit,
+            },
+            ...(moreActions ?? []),
+          ]}
+          cancelLabel={t("untis.personalize.cancel")}
+          onCancel={() => setMenuVisible(false)}
+        />
 
         {loading ? (
           <ActivityIndicator
@@ -294,21 +341,35 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     header: {
       flexDirection: "row",
-      alignItems: "center",
+      alignItems: "flex-start",
+      justifyContent: "space-between",
       paddingHorizontal: Spacing.base,
-      paddingVertical: Spacing.md,
-      gap: Spacing.sm,
+      paddingTop: Spacing.md,
+      paddingBottom: Spacing.base,
       backgroundColor: colors.background,
+    },
+    titleBlock: {
+      flex: 1,
+      paddingRight: Spacing.sm,
+    },
+    pageTitle: {
+      fontSize: FontSize.xxl,
+      fontWeight: FontWeight.bold,
+      color: colors.text,
+      lineHeight: 32,
+    },
+    courseSubtitle: {
+      fontSize: FontSize.sm,
+      color: colors.textSecondary,
+      marginTop: 2,
+    },
+    headerActions: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: Spacing.sm,
+      marginTop: 4,
     },
     calendarTapWrapper: {
       flex: 1,
-    },
-    courseButton: {
-      flex: 1,
-    },
-    courseHeaderText: {
-      fontSize: FontSize.lg,
-      fontWeight: FontWeight.bold,
-      color: colors.text,
     },
   });

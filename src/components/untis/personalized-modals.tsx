@@ -96,6 +96,7 @@ export function TextPromptModal({
 export type ActionSheetItem = {
   label: string;
   onPress: () => void;
+  icon?: string;
   destructive?: boolean;
 };
 
@@ -136,6 +137,7 @@ export function ActionSheetModal({
           {actions.map((action, index) => (
             <RowItem
               key={`${action.label}-${index}`}
+              icon={action.icon}
               label={action.label}
               danger={action.destructive}
               hideChevron
@@ -146,7 +148,9 @@ export function ActionSheetModal({
             />
           ))}
           <RowItem
+            icon="close-outline"
             label={cancelLabel}
+            danger
             hideChevron
             hideDivider
             onPress={onCancel}

@@ -203,9 +203,16 @@
 		"close_button": "Schließen"
 	  }
     },
+    "back": "Zurück",
     "view": {
       "stundenplan": "Stundenplan",
       "raumsuche": "Raumsuche"
+    },
+    "menu": {
+      "more": "Mehr",
+      "refresh": "Aktualisieren",
+      "export": "Exportieren",
+      "edit": "Bearbeiten"
     },
     "personalize": {
       "default_name": "Mein Kalender",

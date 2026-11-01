@@ -202,9 +202,16 @@
 		"close_button": "Close"
 	  }
     },
+    "back": "Back",
     "view": {
       "stundenplan": "Timetable",
       "raumsuche": "Room search"
+    },
+    "menu": {
+      "more": "More",
+      "refresh": "Refresh",
+      "export": "Export",
+      "edit": "Edit"
     },
     "personalize": {
       "default_name": "My calendar",
