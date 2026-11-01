@@ -150,6 +150,14 @@
     "reject": "Ablehnen"
   },
   "untis": {
+    "unknown_subject": "Unbekannt",
+    "picker": {
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen"
+    },
+    "calendar": {
+      "more": "{count} weitere"
+    },
     "login": {
       "title": "WebUntis Login",
       "username_placeholder": "Benutzername",

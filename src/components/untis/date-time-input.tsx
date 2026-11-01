@@ -1,5 +1,6 @@
 import { RowItem } from "@/components/ui/shared";
 import {
+  appDateLocale,
   formatDateForDisplay,
   formatTimeForDisplay,
 } from "@/utils/untis-helpers";
@@ -23,10 +24,8 @@ export function DateTimeInput({
   ...rest
 }: DateTimeInputProps) {
   const [open, setIsOpen] = useState(false);
-  const {
-    i18n: { language },
-  } = useTranslation();
-  const dateLocale = language === "de" ? "de-DE" : "en-US";
+  const { t, i18n } = useTranslation();
+  const dateLocale = appDateLocale(i18n.language);
   const value =
     date instanceof Date
       ? mode === "date"
@@ -44,6 +43,9 @@ export function DateTimeInput({
       />
       <DateTimePickerModal
         {...{ mode, date, ...rest }}
+        locale={dateLocale}
+        confirmTextIOS={t("untis.picker.confirm")}
+        cancelTextIOS={t("untis.picker.cancel")}
         isVisible={open}
         onConfirm={(selected) => {
           setIsOpen(false);

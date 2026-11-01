@@ -11,6 +11,7 @@ import {
 import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import {
+  appDateLocale,
   formatDateForDisplay,
   formatTimeForDisplay,
 } from "@/utils/untis-helpers";
@@ -76,7 +77,7 @@ export function RoomSearch({
 }: RoomSearchProps) {
   const { colors } = useAppTheme();
   const { t, i18n } = useTranslation();
-  const dateLocale = i18n.language === "de" ? "de-DE" : "en-US";
+  const dateLocale = appDateLocale(i18n.language);
 
   const displayData = searchPerformed && !loading && !error;
 

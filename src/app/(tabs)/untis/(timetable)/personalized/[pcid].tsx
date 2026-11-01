@@ -6,7 +6,7 @@ import {
   TimetableView,
 } from "@/components/untis";
 import { useAppTheme } from "@/contexts/theme-context";
-import { getMonday } from "@/utils/untis-helpers";
+import { formatTimeForDisplay, getMonday } from "@/utils/untis-helpers";
 import {
   loadPersonalizedList,
   savePersonalizedList,
@@ -260,14 +260,14 @@ export default function PersonalTimetablePage() {
       lastEventPressRef.current = Date.now();
       const startDate = new Date(event.start.dateTime ?? "");
       const endDate = new Date(event.end.dateTime ?? "");
-      const start = startDate.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-      const end = endDate.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
+      const start = formatTimeForDisplay(
+        startDate.getHours(),
+        startDate.getMinutes(),
+      );
+      const end = formatTimeForDisplay(
+        endDate.getHours(),
+        endDate.getMinutes(),
+      );
       const title = event.fullTitle || event.title || "";
       const lines: string[] = [`🕐 ${start} - ${end}`];
       if (event.location) {
@@ -420,7 +420,7 @@ export default function PersonalTimetablePage() {
         message={t("untis.personalize.rename_message")}
         initialValue={renameModal.current}
         placeholder={t("untis.personalize.rename_placeholder")}
-        submitLabel="Save"
+        submitLabel={t("untis.personalize.save")}
         onSubmit={handleRenameSubjectSubmit}
         onCancel={() =>
           setRenameModal({ visible: false, subjectId: 0, current: "" })
@@ -432,7 +432,7 @@ export default function PersonalTimetablePage() {
         title={t("untis.personalize.rename_pc_title")}
         initialValue={renamePcModal.current}
         placeholder={t("untis.personalize.rename_pc_placeholder")}
-        submitLabel="Save"
+        submitLabel={t("untis.personalize.save")}
         onSubmit={handleRenamePcSubmit}
         onCancel={() => setRenamePcModal({ visible: false, current: "" })}
       />

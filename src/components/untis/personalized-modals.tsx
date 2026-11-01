@@ -13,6 +13,7 @@ import {
   Spacing,
 } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
+import { appDateLocale, formatTimeForDisplay } from "@/utils/untis-helpers";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -188,7 +189,7 @@ export function AddSubjectModal({
 }: AddSubjectProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [title, setTitle] = useState("");
   const [location, setLocation] = useState("");
@@ -218,11 +219,7 @@ export function AddSubjectModal({
 
   // Formats a Date to "HH:MM" for display and storage.
   const toTimeString = (date: Date): string =>
-    date.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
+    formatTimeForDisplay(date.getHours(), date.getMinutes());
 
   // Parses a "HH:MM" string into a Date (today's date, time set accordingly).
   const parseTimeString = (s: string): Date => {
@@ -347,6 +344,9 @@ export function AddSubjectModal({
           <DateTimePickerModal
             isVisible={pickerTarget !== null}
             mode="time"
+            locale={appDateLocale(i18n.language)}
+            confirmTextIOS={t("untis.picker.confirm")}
+            cancelTextIOS={t("untis.picker.cancel")}
             date={parseTimeString(pickerTarget === "end" ? end : start)}
             is24Hour
             onConfirm={(date) => {

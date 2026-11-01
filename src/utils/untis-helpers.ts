@@ -108,6 +108,10 @@ export function formatTimeToUntis(hours: number, minutes: number): number {
   return hours * 100 + minutes;
 }
 
+export function appDateLocale(language: string): string {
+  return language.toLowerCase().startsWith("de") ? "de-DE" : "en-US";
+}
+
 export function formatDateForDisplay(d: Date, locale?: string): string {
   const effectiveLocale = locale || "de-DE";
   return d.toLocaleDateString(effectiveLocale, {

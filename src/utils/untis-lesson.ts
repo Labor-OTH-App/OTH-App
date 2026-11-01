@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import type { UntisLesson } from "@/services/webuntis-client";
 import { parseUntisDateTime } from "./untis-helpers";
 
@@ -41,13 +42,14 @@ export function untisLessonToCalendarEvent(
     return { dateTime };
   };
 
-  let title = "Unknown";
-  let fullTitle = "Unknown";
+  const unknownSubject = i18n.t("untis.unknown_subject");
+  let title = unknownSubject;
+  let fullTitle = unknownSubject;
   let subjectId = 0;
   if (subject) {
-    title = subject.name ?? "Subject";
+    title = subject.name ?? unknownSubject;
     fullTitle =
-      subject.longname ?? subject.longName ?? subject.name ?? "Subject";
+      subject.longname ?? subject.longName ?? subject.name ?? unknownSubject;
     subjectId = subject.id;
   }
 

@@ -149,6 +149,14 @@
     "reject": "Reject"
   },
   "untis": {
+    "unknown_subject": "Unknown",
+    "picker": {
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "calendar": {
+      "more": "{count} more"
+    },
     "login": {
       "title": "WebUntis Login",
       "username_placeholder": "Username",

@@ -1,6 +1,8 @@
 import { IconButton } from "@/components/ui/shared";
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
+import de from "@/locales/de.json";
+import en from "@/locales/en.json";
 import { getMonday, parseIsoDate, toIsoDate } from "@/utils/untis-helpers";
 import { writeICSFileFromEvents } from "@/utils/untis-ics";
 import type {
@@ -23,6 +25,33 @@ import {
   Text,
   View,
 } from "react-native";
+
+function shortWeekdays(days: {
+  sun: string;
+  mon: string;
+  tue: string;
+  wed: string;
+  thu: string;
+  fri: string;
+  sat: string;
+}) {
+  return [days.sun, days.mon, days.tue, days.wed, days.thu, days.fri, days.sat];
+}
+
+// Sunday is index 0. Both languages are passed in up front because the
+// calendar reads this map once, then switches with the locale prop.
+const CALENDAR_LOCALES = {
+  en: {
+    weekDayShort: shortWeekdays(en.untis.personalize.days),
+    meridiem: { ante: "am", post: "pm" },
+    more: en.untis.calendar.more,
+  },
+  de: {
+    weekDayShort: shortWeekdays(de.untis.personalize.days),
+    meridiem: { ante: "vorm.", post: "nachm." },
+    more: de.untis.calendar.more,
+  },
+};
 
 export type CalendarEvent = {
   id: string;
@@ -70,7 +99,10 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
   ) {
     const { colors } = useAppTheme();
     const styles = createStyles(colors);
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const calendarLocale = i18n.language.toLowerCase().startsWith("de")
+      ? "de"
+      : "en";
 
     // Forwards a tap on an empty calendar slot to the parent (used to add a subject).
     // calendar-kit v2 passes { date: string } here; some versions pass the string itself.
@@ -230,6 +262,8 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
               start={8 * 60}
               end={21 * 60}
               events={events}
+              locale={calendarLocale}
+              initialLocales={CALENDAR_LOCALES}
               onDateChanged={handleDateChangedInternal}
               onPressEvent={onPressEvent}
               onPressBackground={handlePressBackground}
