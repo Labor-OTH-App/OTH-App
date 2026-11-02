@@ -189,7 +189,11 @@ export function useCurrentLesson(): CurrentLessonResult | null {
     return () => clearInterval(id);
   }, []);
 
-  const { data: timetable, isLoading: isTimetableLoading } = useQuery({
+  const {
+    data: timetable,
+    isLoading: isTimetableLoading,
+    isError: isTimetableError,
+  } = useQuery({
     queryKey: ["timetable-widget", classId],
     queryFn: async () => {
       const monday = getMonday(now);
@@ -207,6 +211,7 @@ export function useCurrentLesson(): CurrentLessonResult | null {
     if (isLoginLoading || resolvedPrefs === null) return null;
     if (resolvedPrefs === "no_prefs") return { type: "no_credentials" };
     if (!isLoggedIn) return { type: "error" };
+    if (isTimetableError) return { type: "error" };
     if (isTimetableLoading || !timetable) return null;
 
     const { pc } = resolvedPrefs;
@@ -252,6 +257,7 @@ export function useCurrentLesson(): CurrentLessonResult | null {
     resolvedPrefs,
     isLoggedIn,
     isTimetableLoading,
+    isTimetableError,
     timetable,
     now,
   ]);

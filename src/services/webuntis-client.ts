@@ -396,18 +396,20 @@ export class WebUntisClient {
     startDate: number,
     endDate: number,
   ): Promise<UntisLesson[]> {
+    let rpcError: WebUntisRpcError;
     try {
       return await this.fetchTimetableRange(classId, startDate, endDate);
     } catch (e) {
       if (!(e instanceof WebUntisRpcError)) {
         throw e;
       }
+      rpcError = e;
     }
 
     const schoolYears = await this.getSchoolYears();
     if (schoolYears.length === 0) {
       logWarn(`No school years available to clamp ${startDate}-${endDate}`);
-      return [];
+      throw rpcError;
     }
 
     const ranges = clampToSchoolYears(startDate, endDate, schoolYears);
@@ -422,8 +424,8 @@ export class WebUntisClient {
       onlyRange?.start === startDate &&
       onlyRange.end === endDate
     ) {
-      // Range lies within a school year, so clamping would not change anything
-      return [];
+      // Range lies within a school year, so the error is not caused by the range
+      throw rpcError;
     }
 
     const clamped = ranges.map(({ start, end }) => `${start}-${end}`);
