@@ -433,12 +433,7 @@ export class WebUntisClient {
 
     const results = await Promise.all(
       ranges.map(({ start, end }) =>
-        this.fetchTimetableRange(classId, start, end).catch((e: unknown) => {
-          if (e instanceof WebUntisRpcError) {
-            return [];
-          }
-          throw e;
-        }),
+        this.fetchTimetableRange(classId, start, end),
       ),
     );
     return results.flat();
