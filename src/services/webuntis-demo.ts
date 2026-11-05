@@ -61,6 +61,7 @@ export function handleDemoRpc(
           kl: [{ id: 1, name: "DEMO-1" }],
           su: [{ id: 10, name: "Math", longname: "Mathematics" }],
           ro: [{ id: 101, name: "D101" }],
+          te: [{ id: 201, name: "Dem" }],
         },
         {
           id: 2,
@@ -70,6 +71,10 @@ export function handleDemoRpc(
           kl: [{ id: 1, name: "DEMO-1" }],
           su: [{ id: 11, name: "Phys", longname: "Physics" }],
           ro: [{ id: 102, name: "D102" }],
+          te: [
+            { id: 202, name: "Lab" },
+            { id: 203, name: "Tes" },
+          ],
         },
       ],
     };

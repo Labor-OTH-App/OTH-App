@@ -14,6 +14,7 @@ export type TimetableEvent = {
   colorKey?: string;
   subjectId?: number;
   rawName?: string;
+  lecturers?: string;
 };
 
 export type TimetableLesson = UntisLesson & {
@@ -34,6 +35,7 @@ export function untisLessonToCalendarEvent(
     endTime,
     su: [subject],
     ro: rooms,
+    te: teachers = [],
     activityType = "",
   } = lesson;
 
@@ -58,6 +60,11 @@ export function untisLessonToCalendarEvent(
     .filter(Boolean)
     .join(", ");
 
+  const lecturers = teachers
+    .map(({ name, longName }) => longName ?? name)
+    .filter(Boolean)
+    .join(", ");
+
   const id = createEventId(lesson);
   return {
     id,
@@ -70,5 +77,6 @@ export function untisLessonToCalendarEvent(
     color: "",
     subjectId,
     rawName: title,
+    lecturers,
   };
 }

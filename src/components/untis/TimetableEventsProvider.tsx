@@ -74,10 +74,16 @@ export function TimetableEventsProvider({
     weekStart: string,
   ): Promise<TimetablePage> => {
     const { start, end } = getWeekRange(weekStart);
-    const lessons = await client.getTimetable(classId, start, end);
+    const [lessons, teachers] = await Promise.all([
+      client.getTimetable(classId, start, end),
+      client.getWeeklyTeachers(classId, weekStart),
+    ]);
     return {
       offsetDate: weekStart,
-      lessons,
+      lessons: lessons.map((lesson) => ({
+        ...lesson,
+        te: teachers.get(lesson.id) ?? lesson.te,
+      })),
     };
   };
 

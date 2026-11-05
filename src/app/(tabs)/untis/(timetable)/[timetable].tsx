@@ -109,6 +109,7 @@ function Timetable({ classId, courseName }: TimetableProps) {
     title: string;
     time: string;
     location?: string;
+    lecturers?: string;
   } | null>(null);
 
   const handlePressEvent = useCallback((event: OnEventResponse) => {
@@ -125,6 +126,10 @@ function Timetable({ classId, courseName }: TimetableProps) {
       title: event.fullTitle || event.title || "",
       time: `${start} - ${end}`,
       location: location || undefined,
+      lecturers:
+        typeof event.lecturers === "string" && event.lecturers
+          ? event.lecturers
+          : undefined,
     });
   }, []);
 
@@ -190,6 +195,7 @@ function Timetable({ classId, courseName }: TimetableProps) {
         title={lecturePopup?.title ?? ""}
         time={lecturePopup?.time ?? ""}
         location={lecturePopup?.location}
+        lecturers={lecturePopup?.lecturers}
         closeLabel={t("untis.personalize.close")}
         onClose={() => setLecturePopup(null)}
       />

@@ -252,6 +252,7 @@ export default function PersonalTimetablePage() {
     title: string;
     time: string;
     location?: string;
+    lecturers?: string;
     actions: LectureDetailAction[];
   } | null>(null);
 
@@ -316,6 +317,10 @@ export default function PersonalTimetablePage() {
         title,
         time: `${start} - ${end}`,
         location: location || undefined,
+        lecturers:
+          typeof event.lecturers === "string" && event.lecturers
+            ? event.lecturers
+            : undefined,
         actions,
       });
     },
@@ -415,6 +420,7 @@ export default function PersonalTimetablePage() {
         title={lecturePopup?.title ?? ""}
         time={lecturePopup?.time ?? ""}
         location={lecturePopup?.location}
+        lecturers={lecturePopup?.lecturers}
         actions={lecturePopup?.actions}
         closeLabel={t("untis.personalize.close")}
         onClose={() => setLecturePopup(null)}

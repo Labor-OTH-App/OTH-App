@@ -8,6 +8,8 @@ import {
 const BASE_URL = "https://othr.webuntis.com";
 const SCHOOL = "othr";
 const CLIENT = "OTH-APP";
+// Cookie the WebUntis website sets for the school: "_" + base64(SCHOOL)
+const SCHOOL_COOKIE = 'schoolname="_b3Rocg=="';
 
 // Client is now mostly pure; caching is handled by react-query.
 
@@ -126,9 +128,17 @@ export type UntisLesson = {
   kl: UntisElementPartial[];
   su: UntisElementPartial[];
   ro: UntisElementPartial[];
-  te: UntisElementPartial[];
+  te?: UntisElementPartial[];
   lsnumber?: number;
   type?: string;
+};
+
+type UntisWeeklyData = {
+  elements?: { type: number; id: number; name?: string; longName?: string }[];
+  elementPeriods?: Record<
+    string,
+    { id: number; elements?: { type: number; id: number; state?: string }[] }[]
+  >;
 };
 
 export class WebUntisClient {
@@ -392,6 +402,58 @@ export class WebUntisClient {
     return allLessons.filter((lesson) =>
       lesson.kl.some((kl) => kl.id === classId),
     );
+  }
+
+  // Get teachers per lesson id for a week (getTimetable returns none for students)
+  async getWeeklyTeachers(
+    classId: number,
+    weekStart: string,
+  ): Promise<Map<number, UntisElementPartial[]>> {
+    const teachersByLesson = new Map<number, UntisElementPartial[]>();
+    if (this.isDemoMode()) {
+      return teachersByLesson;
+    }
+
+    const url = `${BASE_URL}/WebUntis/api/public/timetable/weekly/data?elementType=1&elementId=${classId}&date=${weekStart}&formatId=1`;
+    const headers: Record<string, string> = { "User-Agent": CLIENT };
+    if (this.sessionId) {
+      headers.Cookie = `JSESSIONID=${this.sessionId}; ${SCHOOL_COOKIE}`;
+    }
+
+    const startTime = Date.now();
+    log(`API call: weeklyTimetable ${weekStart}`);
+    try {
+      const response = await fetchWithNetworkError(url, { headers });
+      if (!response.ok) {
+        throw new WebUntisHttpError(response.status);
+      }
+      const json = await response.json();
+      const data: UntisWeeklyData | undefined = json?.data?.result?.data;
+
+      // Element type 2 = teacher
+      const teachers = new Map<number, UntisElementPartial>();
+      for (const element of data?.elements ?? []) {
+        if (element.type === 2) {
+          teachers.set(element.id, element);
+        }
+      }
+
+      for (const period of Object.values(data?.elementPeriods ?? {}).flat()) {
+        const periodTeachers = (period.elements ?? [])
+          .filter((e) => e.type === 2 && e.state !== "ABSENT")
+          .map((e) => teachers.get(e.id))
+          .filter((t): t is UntisElementPartial => t !== undefined);
+        teachersByLesson.set(period.id, periodTeachers);
+      }
+
+      const duration = Date.now() - startTime;
+      log(
+        `API success: weeklyTimetable - ${teachersByLesson.size} items (${duration}ms)`,
+      );
+    } catch (error) {
+      logWarn(`API error: weeklyTimetable - ${error}`);
+    }
+    return teachersByLesson;
   }
 
   // Get timetable for a class over a date range.
