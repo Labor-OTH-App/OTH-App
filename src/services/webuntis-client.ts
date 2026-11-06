@@ -67,12 +67,43 @@ export class WebUntisSessionExpiredError extends Error {
   }
 }
 
+export class WebUntisRpcError extends Error {
+  constructor(
+    public readonly code: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = "WebUntisRpcError";
+  }
+}
+
 export type UntisSchoolYear = {
   id: number;
   name: string;
   startDate: number;
   endDate: number;
 };
+
+export type UntisDateRange = {
+  start: number;
+  end: number;
+};
+
+// Intersects a date range with each school year and returns the non-empty
+// parts. Untis dates are YYYYMMDD numbers, so they compare correctly as numbers.
+export function clampToSchoolYears(
+  startDate: number,
+  endDate: number,
+  schoolYears: UntisSchoolYear[],
+): UntisDateRange[] {
+  return schoolYears
+    .map((sy) => ({
+      start: Math.max(startDate, sy.startDate),
+      end: Math.min(endDate, sy.endDate),
+    }))
+    .filter(({ start, end }) => start <= end)
+    .sort((a, b) => a.start - b.start);
+}
 
 export type UntisElement = {
   id: number;
@@ -161,7 +192,9 @@ export class WebUntisClient {
     const result = await response.json();
 
     if (result.error) {
-      logWarn(`API error: ${method} - ${result.error.message} (${duration}ms)`);
+      logWarn(
+        `API error: ${method} - ${result.error.message} (code ${result.error.code}, ${duration}ms)`,
+      );
       // Handle session expiry (error code -8520)
       if (result.error.code === -8520) {
         log("Session expired, clearing session ID");
@@ -354,8 +387,60 @@ export class WebUntisClient {
     );
   }
 
-  // Get timetable for a class over a date range
+  // Get timetable for a class over a date range.
+  // WebUntis rejects ranges that reach outside a school year (e.g. a week
+  // starting Monday when the semester begins on Thursday). In that case the
+  // school years are loaded fresh and the range is fetched per school year.
   async getTimetable(
+    classId: number,
+    startDate: number,
+    endDate: number,
+  ): Promise<UntisLesson[]> {
+    let rpcError: WebUntisRpcError;
+    try {
+      return await this.fetchTimetableRange(classId, startDate, endDate);
+    } catch (e) {
+      if (!(e instanceof WebUntisRpcError)) {
+        throw e;
+      }
+      rpcError = e;
+    }
+
+    const schoolYears = await this.getSchoolYears();
+    if (schoolYears.length === 0) {
+      logWarn(`No school years available to clamp ${startDate}-${endDate}`);
+      throw rpcError;
+    }
+
+    const ranges = clampToSchoolYears(startDate, endDate, schoolYears);
+    if (ranges.length === 0) {
+      log(`Skipping timetable ${startDate}-${endDate}: outside school years`);
+      return [];
+    }
+
+    const [onlyRange] = ranges;
+    if (
+      ranges.length === 1 &&
+      onlyRange?.start === startDate &&
+      onlyRange.end === endDate
+    ) {
+      // Range lies within a school year, so the error is not caused by the range
+      throw rpcError;
+    }
+
+    const clamped = ranges.map(({ start, end }) => `${start}-${end}`);
+    log(`Clamped timetable ${startDate}-${endDate} to ${clamped.join(", ")}`);
+
+    const results = await Promise.all(
+      ranges.map(({ start, end }) =>
+        this.fetchTimetableRange(classId, start, end),
+      ),
+    );
+    return results.flat();
+  }
+
+  // Throws WebUntisRpcError if WebUntis rejects the request
+  private async fetchTimetableRange(
     classId: number,
     startDate: number,
     endDate: number,
@@ -400,6 +485,9 @@ export class WebUntisClient {
       endDate: endDate,
     });
 
+    if (res.error) {
+      throw new WebUntisRpcError(res.error.code, res.error.message);
+    }
     return res.result || [];
   }
 

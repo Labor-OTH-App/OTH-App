@@ -39,11 +39,14 @@ export function parseUntisDateTime(date: number, time: number): Date {
   return new Date(year, month, day, hour, minute);
 }
 
+// Returns the Monday of the given date's week at local midnight
 export function getMonday(d: Date): Date {
   d = new Date(d);
   const day = d.getDay();
   const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-  return new Date(d.setDate(diff));
+  d.setDate(diff);
+  d.setHours(0, 0, 0, 0);
+  return d;
 }
 
 export function formatDateToUntis(d: Date): number {
@@ -70,10 +73,23 @@ export function formatTimeForDisplay(hours: number, minutes: number): string {
   return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
 }
 
+// Formats the local calendar date as YYYY-MM-DD (no UTC conversion)
 export function toIsoDate(d: Date): string {
-  const iso = d.toISOString().split("T")[0];
-  if (!iso) {
+  if (isNaN(d.getTime())) {
     throw new Error("Failed to convert date to ISO format");
   }
-  return iso;
+  const y = d.getFullYear();
+  const m = (d.getMonth() + 1).toString().padStart(2, "0");
+  const day = d.getDate().toString().padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+// Parses a date string; date-only strings (YYYY-MM-DD) are read as local
+// midnight instead of UTC midnight like `new Date()` would.
+export function parseIsoDate(str: string): Date {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  }
+  return new Date(str);
 }
