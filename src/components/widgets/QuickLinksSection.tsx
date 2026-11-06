@@ -6,6 +6,7 @@ import {
   shouldOpenInSystemBrowser,
 } from "@/utils/url-opening";
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -22,6 +23,7 @@ export function QuickLinksSection({
 }: QuickLinksSectionProps) {
   const { colors, colorScheme } = useAppTheme();
   const { t } = useTranslation();
+  const router = useRouter();
   const { visibleQuickLinks } = useWidgets();
   const [openUrl, setOpenUrl] = useState<string | null>(null);
   const [openTitle, setOpenTitle] = useState<string>("");
@@ -50,15 +52,26 @@ export function QuickLinksSection({
               key={link.id}
               style={({ pressed }) => [s.pill, pressed && s.pillPressed]}
               onPress={async () => {
-                if (!editMode) {
-                  if (shouldOpenInSystemBrowser(link.url)) {
-                    await openUrlWithSystemBrowser(link.url);
-                    return;
-                  }
-
-                  setOpenTitle(t(link.labelKey));
-                  setOpenUrl(link.url);
+                if (editMode) {
+                  return;
                 }
+
+                if (link.href) {
+                  router.push(link.href as never);
+                  return;
+                }
+
+                if (!link.url) {
+                  return;
+                }
+
+                if (shouldOpenInSystemBrowser(link.url)) {
+                  await openUrlWithSystemBrowser(link.url);
+                  return;
+                }
+
+                setOpenTitle(t(link.labelKey));
+                setOpenUrl(link.url);
               }}
             >
               <Ionicons

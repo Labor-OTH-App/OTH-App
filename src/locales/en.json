@@ -31,6 +31,7 @@
     }
   },
   "quicklinks": {
+    "navigator": "Navigator",
     "elearning": "E-Learning",
     "hisinone": "HISinOne",
     "ptp": "Exam schedule",
