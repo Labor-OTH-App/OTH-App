@@ -118,6 +118,10 @@ export default function TabLayout() {
         name="navigator"
         options={{ tabBarItemStyle: { display: "none" } }}
       />
+      <Tabs.Screen
+        name="jobboerse"
+        options={{ tabBarItemStyle: { display: "none" } }}
+      />
     </Tabs>
   );
 }

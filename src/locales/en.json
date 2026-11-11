@@ -36,7 +36,8 @@
     "ptp": "Exam schedule",
     "email": "Email",
     "openinghours": "Opening Hours",
-    "semestercalendar": "Semester Calendar"
+    "semestercalendar": "Semester Calendar",
+    "jobboard": "Job Board"
   },
   "more": {
     "title": "More",
@@ -49,6 +50,11 @@
       "rate_app": "Rate the App",
       "no_mail_client": "No mail app found. Please send us an email at {{email}}."
     }
+  },
+  "jobboard": {
+    "title": "Hochschuljobbörse",
+    "error_loading": "Failed to load the job board. Check your connection.",
+    "error_retry": "Retry"
   },
   "notifications": {
     "title": "Notifications",

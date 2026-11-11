@@ -13,7 +13,14 @@ export function FeaturesSection() {
           <RowItem icon="newspaper-outline" label={t("news.title")} />
         </Link>
         <Link href="/(tabs)/navigator" asChild>
-          <RowItem icon="walk-outline" label="Navigator" hideDivider />
+          <RowItem icon="walk-outline" label="Navigator" />
+        </Link>
+        <Link href="/(tabs)/jobboerse" asChild>
+          <RowItem
+            icon="briefcase-outline"
+            label={t("jobboard.title")}
+            hideDivider
+          />
         </Link>
       </SettingsCard>
     </>
