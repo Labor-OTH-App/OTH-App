@@ -23,7 +23,7 @@ export function QuickLinksSection({
 }: QuickLinksSectionProps) {
   const { colors, colorScheme } = useAppTheme();
   const { t } = useTranslation();
-  const router = useRouter();
+  const { push } = useRouter();
   const { visibleQuickLinks } = useWidgets();
   const [openUrl, setOpenUrl] = useState<string | null>(null);
   const [openTitle, setOpenTitle] = useState<string>("");
@@ -57,7 +57,7 @@ export function QuickLinksSection({
                 }
 
                 if (link.href) {
-                  router.push(link.href as never);
+                  push(link.href);
                   return;
                 }
 

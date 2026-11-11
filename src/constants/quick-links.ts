@@ -1,8 +1,10 @@
+import type { Href } from 'expo-router';
+
 export interface QuickLink {
   id: string;
   labelKey: string;
   url?: string;
-  href?: string;
+  href?: Href;
   icon: string;
 }
 
