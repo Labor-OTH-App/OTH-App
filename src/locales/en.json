@@ -52,7 +52,7 @@
     }
   },
   "jobboard": {
-    "title": "Hochschuljobbörse",
+    "title": "Job Board",
     "error_loading": "Failed to load the job board. Check your connection.",
     "error_retry": "Retry"
   },
