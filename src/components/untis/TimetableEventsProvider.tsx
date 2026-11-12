@@ -4,8 +4,6 @@ import {
   assignUniqueSubjectColors,
   formatDateToUntis,
   getMonday,
-  formatDateToUntis,
-  getMonday,
   parseIsoDate,
   toIsoDate,
 } from "@/utils/untis-helpers";
@@ -15,10 +13,10 @@ import {
   type TimetableLesson,
 } from "@/utils/untis-lesson";
 import {
-  type InfiniteData,
   useInfiniteQuery,
   usePrefetchInfiniteQuery,
   useQueryClient,
+  type InfiniteData,
   type UseInfiniteQueryOptions,
 } from "@tanstack/react-query";
 import { useState } from "react";
