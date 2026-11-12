@@ -1,7 +1,10 @@
+import type { Href } from 'expo-router';
+
 export interface QuickLink {
   id: string;
   labelKey: string;
-  url: string;
+  url?: string;
+  href?: Href;
   icon: string;
 }
 
@@ -41,5 +44,11 @@ export const DEFAULT_QUICK_LINKS: QuickLink[] = [
     labelKey: 'quicklinks.semestercalendar',
     url: 'https://www.oth-regensburg.de/fileadmin/Bereiche/Organisation/Termine_und_Oeffnungszeiten/WiSe2026_-_Semesterkalender.pdf',
     icon: 'calendar-outline',
+  },
+  {
+    id: 'ql_navigator',
+    labelKey: 'quicklinks.navigator',
+    href: '/(tabs)/navigator',
+    icon: 'walk-outline',
   },
 ];
