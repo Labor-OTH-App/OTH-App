@@ -53,7 +53,22 @@ export function LectureDetailModal({
           style={[styles.card, { backgroundColor: colors.cardBackground }]}
           onPress={() => {}}
         >
-          <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+          <View style={styles.header}>
+            <Text
+              style={[styles.title, { color: colors.text }]}
+              numberOfLines={2}
+            >
+              {title}
+            </Text>
+            <Pressable
+              onPress={onClose}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={closeLabel}
+            >
+              <Ionicons name="close" size={22} color={colors.text} />
+            </Pressable>
+          </View>
           <View style={styles.metaRow}>
             <Ionicons
               name="time-outline"
@@ -74,39 +89,36 @@ export function LectureDetailModal({
               </Text>
             </View>
           )}
-          <View style={styles.actions}>
-            {actions?.map((action) =>
-              action.destructive ? (
-                <Pressable
-                  key={action.label}
-                  onPress={() => {
-                    onClose();
-                    action.onPress();
-                  }}
-                  style={styles.dangerButton}
-                >
-                  <Text style={[styles.dangerLabel, { color: colors.error }]}>
-                    {action.label}
-                  </Text>
-                </Pressable>
-              ) : (
-                <SecondaryButton
-                  key={action.label}
-                  label={action.label}
-                  onPress={() => {
-                    onClose();
-                    action.onPress();
-                  }}
-                  style={styles.stretch}
-                />
-              ),
-            )}
-            <SecondaryButton
-              label={closeLabel}
-              onPress={onClose}
-              style={styles.stretch}
-            />
-          </View>
+          {!!actions?.length && (
+            <View style={styles.actions}>
+              {actions.map((action) =>
+                action.destructive ? (
+                  <Pressable
+                    key={action.label}
+                    onPress={() => {
+                      onClose();
+                      action.onPress();
+                    }}
+                    style={styles.dangerButton}
+                  >
+                    <Text style={[styles.dangerLabel, { color: colors.error }]}>
+                      {action.label}
+                    </Text>
+                  </Pressable>
+                ) : (
+                  <SecondaryButton
+                    key={action.label}
+                    label={action.label}
+                    onPress={() => {
+                      onClose();
+                      action.onPress();
+                    }}
+                    style={styles.stretch}
+                  />
+                ),
+              )}
+            </View>
+          )}
         </Pressable>
       </Pressable>
     </Modal>
@@ -126,10 +138,15 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
     ...Shadow.elevated,
   },
+  header: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: Spacing.sm,
+  },
   title: {
+    flex: 1,
     fontSize: FontSize.md,
     fontWeight: FontWeight.bold,
-    marginBottom: Spacing.xs,
   },
   metaRow: {
     flexDirection: "row",

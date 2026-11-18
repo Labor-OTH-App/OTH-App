@@ -21,6 +21,7 @@ import {
   CalendarContainer,
   CalendarHeader,
 } from "@howljs/calendar-kit";
+import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import {
   forwardRef,
@@ -247,10 +248,26 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
         <View style={styles.header}>
           <View style={styles.titleBlock}>
             <Text style={styles.pageTitle}>{t("untis.view.stundenplan")}</Text>
-            <Pressable onPress={onChangeCourse}>
+            <Pressable
+              onPress={onChangeCourse}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={t("untis.courseSelection.change_course", {
+                name: courseName || t("untis.courseSelection.select_course"),
+              })}
+              style={({ pressed }) => [
+                styles.courseButton,
+                pressed && styles.courseButtonPressed,
+              ]}
+            >
               <Text style={styles.courseSubtitle} numberOfLines={1}>
                 {courseName || t("untis.courseSelection.select_course")}
               </Text>
+              <Ionicons
+                name="chevron-down"
+                size={14}
+                color={colors.textTertiary}
+              />
             </Pressable>
           </View>
           {editing ? (
@@ -383,10 +400,26 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       color: colors.text,
       lineHeight: 32,
     },
+    courseButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      alignSelf: "flex-start",
+      maxWidth: "100%",
+      gap: Spacing.xs,
+      marginTop: Spacing.xs,
+      paddingHorizontal: Spacing.sm,
+      paddingVertical: 2,
+      borderRadius: Radius.full,
+      backgroundColor: colors.surface,
+    },
+    courseButtonPressed: {
+      opacity: 0.6,
+    },
     courseSubtitle: {
+      flexShrink: 1,
       fontSize: FontSize.sm,
-      color: colors.textSecondary,
-      marginTop: 2,
+      fontWeight: FontWeight.medium,
+      color: colors.text,
     },
     headerActions: {
       flexDirection: "row",
