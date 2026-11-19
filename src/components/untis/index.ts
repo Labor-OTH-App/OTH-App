@@ -10,5 +10,3 @@ export type { ActionSheetItem, AddSubjectPayload } from "./personalized-modals";
 export { RoomSearch } from "./room-search";
 export type { RoomInfo } from "./room-search";
 export { TimetableView } from "./timetable-view";
-export { ViewSwitch } from "./view-switch";
-export type { ActiveView } from "./view-switch";

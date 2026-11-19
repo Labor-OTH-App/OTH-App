@@ -149,6 +149,14 @@
     "reject": "Reject"
   },
   "untis": {
+    "unknown_subject": "Unknown",
+    "picker": {
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "calendar": {
+      "more": "{count} more"
+    },
     "login": {
       "title": "WebUntis Login",
       "username_placeholder": "Username",
@@ -168,6 +176,7 @@
       "all_courses": "All Courses",
       "no_courses": "No courses found",
       "select_course": "Select Course",
+      "change_course": "Change calendar, {{name}}",
       "personalized": "My Personalized Calendars",
       "personalized_subtitle": "Your saved hides, renames and added subjects"
     },
@@ -194,9 +203,16 @@
 		"close_button": "Close"
 	  }
     },
+    "back": "Back",
     "view": {
       "stundenplan": "Timetable",
       "raumsuche": "Room search"
+    },
+    "menu": {
+      "more": "More",
+      "refresh": "Refresh",
+      "export": "Export",
+      "edit": "Edit"
     },
     "personalize": {
       "default_name": "My calendar",

@@ -1,5 +1,6 @@
+import i18n from "@/i18n";
 import type { UntisLesson } from "@/services/webuntis-client";
-import { getColorForSubject, parseUntisDateTime } from "./untis-helpers";
+import { parseUntisDateTime } from "./untis-helpers";
 
 export type TimetableEvent = {
   id: string;
@@ -10,6 +11,7 @@ export type TimetableEvent = {
   location: string;
   activityType: string;
   color: string;
+  colorKey?: string;
   subjectId?: number;
   rawName?: string;
 };
@@ -40,13 +42,14 @@ export function untisLessonToCalendarEvent(
     return { dateTime };
   };
 
-  let title = "Unknown";
-  let fullTitle = "Unknown";
+  const unknownSubject = i18n.t("untis.unknown_subject");
+  let title = unknownSubject;
+  let fullTitle = unknownSubject;
   let subjectId = 0;
   if (subject) {
-    title = subject.name ?? "Subject";
+    title = subject.name ?? unknownSubject;
     fullTitle =
-      subject.longname ?? subject.longName ?? subject.name ?? "Subject";
+      subject.longname ?? subject.longName ?? subject.name ?? unknownSubject;
     subjectId = subject.id;
   }
 
@@ -64,7 +67,7 @@ export function untisLessonToCalendarEvent(
     end: formatTimeToEvent(endTime),
     location,
     activityType,
-    color: getColorForSubject(subjectId),
+    color: "",
     subjectId,
     rawName: title,
   };

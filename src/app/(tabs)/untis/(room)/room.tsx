@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
+import { useRouter } from "expo-router";
 import { RoomSearch } from "@/components/untis/room-search";
 import { useAppTheme } from "@/contexts/theme-context";
 import { useFreeRooms } from "@/utils/untis-roomsearch";
@@ -9,6 +10,7 @@ import type { BuildingCode } from "@/config/buildings";
 export default function UntisRoom() {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
+  const router = useRouter();
 
   const [roomSearchDate, setRoomSearchDate] = useState(new Date());
   const [roomStartTime, setRoomStartTime] = useState(() => {
@@ -70,6 +72,13 @@ export default function UntisRoom() {
         onStartTimeChange={setRoomStartTime}
         onEndTimeChange={setRoomEndTime}
         onBuildingChange={setSelectedBuilding}
+        onBack={() => {
+          if (router.canGoBack()) {
+            router.back();
+          } else {
+            router.navigate("/untis/timetable");
+          }
+        }}
       />
     </View>
   );

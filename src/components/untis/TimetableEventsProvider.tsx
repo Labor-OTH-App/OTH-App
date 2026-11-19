@@ -1,6 +1,7 @@
 import { useUntisContext } from "@/contexts/untis-client-context";
 import type { UntisLesson } from "@/services/webuntis-client";
 import {
+  assignUniqueSubjectColors,
   formatDateToUntis,
   getMonday,
   parseIsoDate,
@@ -12,10 +13,10 @@ import {
   type TimetableLesson,
 } from "@/utils/untis-lesson";
 import {
-  type InfiniteData,
   useInfiniteQuery,
   usePrefetchInfiniteQuery,
   useQueryClient,
+  type InfiniteData,
   type UseInfiniteQueryOptions,
 } from "@tanstack/react-query";
 import { useState } from "react";
@@ -203,19 +204,20 @@ function dataToEvents(data?: InfiniteData<TimetablePage>) {
   }
 
   const existingIds = new Set<string>();
-  return data.pages.flatMap(({ lessons }) =>
-    lessons.reduce<TimetableEvent[]>((events, lesson: TimetableLesson) => {
+  const events = data.pages.flatMap(({ lessons }) =>
+    lessons.reduce<TimetableEvent[]>((pageEvents, lesson: TimetableLesson) => {
       const event = untisLessonToCalendarEvent(lesson);
       const { id } = event;
 
       if (existingIds.has(id)) {
-        return events;
+        return pageEvents;
       }
 
       existingIds.add(id);
-      events.push(event);
+      pageEvents.push(event);
 
-      return events;
+      return pageEvents;
     }, []),
   );
+  return assignUniqueSubjectColors(events);
 }
