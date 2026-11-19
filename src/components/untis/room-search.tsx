@@ -19,8 +19,8 @@ import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Alert,
+  FlatList,
   Linking,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -107,83 +107,97 @@ export function RoomSearch({
   };
 
   return (
-    <ScrollView
+    <FlatList
       style={styles.container}
       contentContainerStyle={styles.content}
+      data={[]}
+      renderItem={() => null}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-    >
-      <View style={styles.headerRow}>
-        {onBack && (
-          <IconButton
-            name="chevron-back"
-            onPress={onBack}
-            accessibilityLabel={t("untis.back")}
-          />
-        )}
-        <PageTitle style={styles.title}>
-          {t("untis.roomSearch.title")}
-        </PageTitle>
-        <IconButton
-          name="information-circle-outline"
-          onPress={showRoomsearchInfo}
-          accessibilityLabel={t("untis.roomSearch.info_alert.title")}
-        />
-      </View>
-      <RoomSearchForm
-        date={date}
-        startTime={startTime}
-        endTime={endTime}
-        selectedBuilding={selectedBuilding}
-        onDateChange={onDateChange}
-        onStartTimeChange={onStartTimeChange}
-        onEndTimeChange={onEndTimeChange}
-        onBuildingChange={onBuildingChange}
-        onSearch={onSearch}
-        loading={loading}
-      />
-      {searchPerformed && loading && (
-        <ActivityIndicator
-          size="large"
-          color={colors.primary}
-          style={styles.loading}
-        />
-      )}
-      {searchPerformed && error && (
-        <SearchError error={error} onRetry={onRetry} />
-      )}
-      {displayData && (
+      ListHeaderComponent={
         <>
-          <SectionHeader
-            label={t("untis.roomSearch.results_count", {
-              count: freeRooms.length,
-            })}
+          <View style={styles.headerRow}>
+            {onBack && (
+              <IconButton
+                name="chevron-back"
+                onPress={onBack}
+                accessibilityLabel={t("untis.back")}
+              />
+            )}
+            <PageTitle style={styles.title}>
+              {t("untis.roomSearch.title")}
+            </PageTitle>
+            <IconButton
+              name="information-circle-outline"
+              onPress={showRoomsearchInfo}
+              accessibilityLabel={t("untis.roomSearch.info_alert.title")}
+            />
+          </View>
+          <RoomSearchForm
+            date={date}
+            startTime={startTime}
+            endTime={endTime}
+            selectedBuilding={selectedBuilding}
+            onDateChange={onDateChange}
+            onStartTimeChange={onStartTimeChange}
+            onEndTimeChange={onEndTimeChange}
+            onBuildingChange={onBuildingChange}
+            onSearch={onSearch}
+            loading={loading}
           />
-          <Text
-            style={[styles.resultsSubtitle, { color: colors.textSecondary }]}
-          >
-            {formatDateForDisplay(date, dateLocale)},{" "}
-            {formatTimeForDisplay(startTime.getHours(), startTime.getMinutes())}{" "}
-            - {formatTimeForDisplay(endTime.getHours(), endTime.getMinutes())}
-          </Text>
-          {freeRooms.length === 0 ? (
-            <Text style={[styles.noRoomsText, { color: colors.textSecondary }]}>
-              {t("untis.roomSearch.no_rooms")}
-            </Text>
-          ) : (
-            <SettingsCard>
-              {freeRooms.map((room, index) => (
-                <FreeRoom
-                  key={room.id}
-                  room={room}
-                  hideDivider={index === freeRooms.length - 1}
-                />
-              ))}
-            </SettingsCard>
+          {searchPerformed && loading && (
+            <ActivityIndicator
+              size="large"
+              color={colors.primary}
+              style={styles.loading}
+            />
+          )}
+          {searchPerformed && error && (
+            <SearchError error={error} onRetry={onRetry} />
+          )}
+          {displayData && (
+            <>
+              <SectionHeader
+                label={t("untis.roomSearch.results_count", {
+                  count: freeRooms.length,
+                })}
+              />
+              <Text
+                style={[
+                  styles.resultsSubtitle,
+                  { color: colors.textSecondary },
+                ]}
+              >
+                {formatDateForDisplay(date, dateLocale)},{" "}
+                {formatTimeForDisplay(
+                  startTime.getHours(),
+                  startTime.getMinutes(),
+                )}{" "}
+                -{" "}
+                {formatTimeForDisplay(endTime.getHours(), endTime.getMinutes())}
+              </Text>
+              {freeRooms.length === 0 ? (
+                <Text
+                  style={[styles.noRoomsText, { color: colors.textSecondary }]}
+                >
+                  {t("untis.roomSearch.no_rooms")}
+                </Text>
+              ) : (
+                <SettingsCard>
+                  {freeRooms.map((room, index) => (
+                    <FreeRoom
+                      key={room.id}
+                      room={room}
+                      hideDivider={index === freeRooms.length - 1}
+                    />
+                  ))}
+                </SettingsCard>
+              )}
+            </>
           )}
         </>
-      )}
-    </ScrollView>
+      }
+    />
   );
 }
 

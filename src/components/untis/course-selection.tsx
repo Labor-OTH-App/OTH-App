@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
   Pressable,
-  ScrollView,
+  SectionList,
   StyleSheet,
   Text,
   View,
@@ -184,7 +184,6 @@ function CoursesSearchResultDisplay({
   }
 
   const searchResult = applyCourseQuery(searchQuery, starredIds, courses);
-
   const sections = createSections(
     searchResult,
     personalizedList,
@@ -200,47 +199,53 @@ function CoursesSearchResultDisplay({
   }
 
   return (
-    <ScrollView
+    <SectionList
       style={styles.list}
       contentContainerStyle={styles.listContent}
+      sections={sections.map((section) => ({
+        title: section.title,
+        rows: section.data,
+        data: [{ key: section.title }],
+      }))}
+      keyExtractor={(item) => item.key}
+      stickySectionHeadersEnabled={false}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-    >
-      {sections.map((section) => (
-        <View key={section.title}>
-          <SectionHeader label={t(section.title)} />
-          <SettingsCard>
-            {section.data.map((item, index) => {
-              const hideDivider = index === section.data.length - 1;
-              if (item.type === "personalized") {
-                if (!onSelectPersonalized) {
-                  return null;
-                }
-                return (
-                  <PersonalizedItem
-                    key={item.key}
-                    personalized={item.personalized}
-                    hideDivider={hideDivider}
-                    onSelectPersonalized={onSelectPersonalized}
-                  />
-                );
+      renderSectionHeader={({ section }) => (
+        <SectionHeader label={t(section.title)} />
+      )}
+      renderItem={({ section }) => (
+        <SettingsCard>
+          {section.rows.map((item, index) => {
+            const hideDivider = index === section.rows.length - 1;
+            if (item.type === "personalized") {
+              if (!onSelectPersonalized) {
+                return null;
               }
-
               return (
-                <CourseItem
+                <PersonalizedItem
                   key={item.key}
-                  course={item.course}
-                  isStarred={item.isStarred}
+                  personalized={item.personalized}
                   hideDivider={hideDivider}
-                  onSelectCourse={onSelectCourse}
-                  onToggleStar={onToggleStar}
+                  onSelectPersonalized={onSelectPersonalized}
                 />
               );
-            })}
-          </SettingsCard>
-        </View>
-      ))}
-    </ScrollView>
+            }
+
+            return (
+              <CourseItem
+                key={item.key}
+                course={item.course}
+                isStarred={item.isStarred}
+                hideDivider={hideDivider}
+                onSelectCourse={onSelectCourse}
+                onToggleStar={onToggleStar}
+              />
+            );
+          })}
+        </SettingsCard>
+      )}
+    />
   );
 }
 
