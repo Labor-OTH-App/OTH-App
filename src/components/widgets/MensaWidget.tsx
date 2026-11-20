@@ -1,5 +1,6 @@
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
+import type { LocationKey } from "@/components/mensa/locations";
 import { useMensaData, type MensaLocation } from "@/services/mensa-service";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
@@ -7,6 +8,12 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, View } from "react-native";
 import { SkeletonBlock } from "./SkeletonRow";
 import { WidgetShell } from "./WidgetShell";
+
+// Maps the widget's OpenMensa location to the matching Mensa tab route
+const ROUTE_LOCATION: Record<MensaLocation, LocationKey> = {
+  seyboth: "seyboth",
+  pruefening: "cafeteria_pruefening",
+};
 
 type MensaWidgetProps = {
   location?: MensaLocation;
@@ -53,7 +60,7 @@ export function MensaWidget({
           color={colors.textSecondary}
         />
       }
-      targetRoute="/mensa"
+      targetRoute={`/mensa/${ROUTE_LOCATION[location]}`}
       editMode={editMode}
       dragHandle={dragHandle}
       isQuickLink={isError}
