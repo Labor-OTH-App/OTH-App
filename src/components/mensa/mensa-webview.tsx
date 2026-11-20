@@ -17,7 +17,6 @@ export function MensaWebView({ uri, ...injected }: MensaWebViewProps) {
   const { colors } = useAppTheme();
   const styles = createStyles(colors);
   const [hasError, setHasError] = useState(false);
-  const [webViewKey, setWebViewKey] = useState(0);
 
   if (hasError) {
     return (
@@ -25,10 +24,7 @@ export function MensaWebView({ uri, ...injected }: MensaWebViewProps) {
         <Text style={styles.errorText}>{t("mensa.error_loading")}</Text>
         <Pressable
           style={styles.retryButton}
-          onPress={() => {
-            setHasError(false);
-            setWebViewKey((k) => k + 1);
-          }}
+          onPress={() => setHasError(false)}
         >
           <Text style={styles.retryText}>{t("mensa.error_retry")}</Text>
         </Pressable>
@@ -38,7 +34,6 @@ export function MensaWebView({ uri, ...injected }: MensaWebViewProps) {
 
   return (
     <WebView
-      key={webViewKey}
       source={{ uri }}
       startInLoadingState
       javaScriptEnabled
