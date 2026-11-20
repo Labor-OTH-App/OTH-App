@@ -56,7 +56,6 @@ type InjectedScripts = {
   injectedJavaScriptBeforeContentLoaded?: string;
 };
 
-/** Platform-specific scripts that set the viewport and restyle the menu page. */
 export const getMenuScripts = (): InjectedScripts =>
   Platform.select({
     ios: {
@@ -69,7 +68,7 @@ export const getMenuScripts = (): InjectedScripts =>
     default: { injectedJavaScript: "true;" },
   });
 
-// Injected JavaScript to hide the stwno.de page chrome on the opening hours page
+// Injected JavaScript to hide the stwno.de page chrome
 export const HOURS_STYLE_JS = `
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) {

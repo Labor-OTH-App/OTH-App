@@ -9,7 +9,6 @@ import { StyleSheet, Text, View } from "react-native";
 import { SkeletonBlock } from "./SkeletonRow";
 import { WidgetShell } from "./WidgetShell";
 
-// Maps the widget's OpenMensa location to the matching Mensa tab route
 const ROUTE_LOCATION: Record<MensaLocation, LocationKey> = {
   seyboth: "seyboth",
   pruefening: "cafeteria_pruefening",

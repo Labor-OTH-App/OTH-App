@@ -16,7 +16,6 @@ export type DropdownItem = {
   label: string;
   infoUrl: InfoKey;
   url?: string;
-  /** i18n key shown instead of the menu when there is no `url` */
   noMenuText?: string;
 };
 

@@ -11,7 +11,6 @@ type MensaWebViewProps = Pick<
   uri: string;
 };
 
-/** WebView with the shared Mensa error / retry handling. */
 export function MensaWebView({ uri, ...injected }: MensaWebViewProps) {
   const { t } = useTranslation();
   const { colors } = useAppTheme();

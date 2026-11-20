@@ -11,20 +11,9 @@ import {
 } from "react-native";
 import { ITEMS_BY_KEY, LOCATIONS, type LocationKey } from "./locations";
 
-// Same pressed feedback as the Pressable's `styles.pressed` (opacity 0.9).
-// Link's asChild Slot can't handle style functions, so linked items use this.
+// Link's asChild Slot drops Pressable style functions, so linked items use TouchableOpacity
 const PRESSED_OPACITY = 0.9;
 
-/**
- * Header row of the Mensa routes. Compose it from the parts below:
- *
- * ```tsx
- * <MensaHeader>
- *   <MensaHeaderDropdown location={location} hrefFor={(key) => …} />
- *   <MensaHeaderLink href={…} label="🕒" />
- * </MensaHeader>
- * ```
- */
 export function MensaHeader({ children }: { children: ReactNode }) {
   const styles = useStyles();
   return <View style={styles.row}>{children}</View>;
@@ -32,11 +21,9 @@ export function MensaHeader({ children }: { children: ReactNode }) {
 
 type MensaHeaderDropdownProps = {
   location: LocationKey;
-  /** Target route for each location entry. */
   hrefFor: (key: LocationKey) => Href;
 };
 
-/** Location picker. Each entry links to `hrefFor(key)`. */
 export function MensaHeaderDropdown({
   location,
   hrefFor,
@@ -46,8 +33,7 @@ export function MensaHeaderDropdown({
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
-  // Fragment: the button and the absolutely positioned list are laid out
-  // directly in the header row, so the list spans the full row width.
+  // Fragment so the absolute list spans the whole header row
   return (
     <>
       <Pressable
@@ -93,7 +79,6 @@ export function MensaHeaderDropdown({
                   </TouchableOpacity>
                 );
 
-                // The current location only closes the dropdown
                 if (active) {
                   return <Fragment key={key}>{item}</Fragment>;
                 }
@@ -117,7 +102,6 @@ type MensaHeaderLinkProps = {
   label: string;
 };
 
-/** Square icon button in the header row that links to `href`. */
 export function MensaHeaderLink({ href, label }: MensaHeaderLinkProps) {
   const styles = useStyles();
   return (
@@ -145,7 +129,6 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
       padding: 8,
       gap: 8,
       backgroundColor: colors.headerBackground,
-      // Keep the absolutely positioned dropdown above the route content below
       zIndex: 100,
     },
     pressed: {

@@ -5,24 +5,20 @@ import { StyleSheet, View } from "react-native";
 import { DEFAULT_LOCATION, isLocationKey, type LocationKey } from "./locations";
 import { MensaHeader, MensaHeaderDropdown } from "./mensa-header";
 
-/** Returns the `[location]` route param if it is a known location, else null. */
 export function useMensaLocation(): LocationKey | null {
   const { location } = useLocalSearchParams<{ location: string }>();
   return isLocationKey(location) ? location : null;
 }
 
-/** Redirects to the default Mensa location. */
 export function MensaDefaultRedirect() {
   return <Redirect href={menuHref(DEFAULT_LOCATION)} />;
 }
 
-/** Route of a location's menu. */
 export const menuHref = (location: LocationKey): Href => ({
   pathname: "/mensa/[location]",
   params: { location },
 });
 
-/** Route of a location's opening hours. */
 export const hoursHref = (location: LocationKey): Href => ({
   pathname: "/mensa/[location]/hours",
   params: { location },
@@ -30,14 +26,11 @@ export const hoursHref = (location: LocationKey): Href => ({
 
 type MensaScreenProps = {
   location: LocationKey;
-  /** Where a dropdown entry links to, so each route keeps its own view. */
   hrefFor: (key: LocationKey) => Href;
-  /** Route-specific button(s) next to the dropdown. */
   action: ReactNode;
   children: ReactNode;
 };
 
-/** Shared Mensa screen frame: location header above the route's content. */
 export function MensaScreen({
   location,
   hrefFor,
