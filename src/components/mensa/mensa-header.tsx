@@ -19,14 +19,16 @@ export function MensaHeader({ children }: { children: ReactNode }) {
   return <View style={styles.row}>{children}</View>;
 }
 
+export type MensaPathname = "/mensa/[location]" | "/mensa/[location]/hours";
+
 type MensaHeaderDropdownProps = {
   location: LocationKey;
-  hrefFor: (key: LocationKey) => Href;
+  pathname: MensaPathname;
 };
 
 export function MensaHeaderDropdown({
   location,
-  hrefFor,
+  pathname,
 }: MensaHeaderDropdownProps) {
   const { t } = useTranslation();
   const styles = useStyles();
@@ -84,7 +86,12 @@ export function MensaHeaderDropdown({
                 }
 
                 return (
-                  <Link key={key} href={hrefFor(key)} replace asChild>
+                  <Link
+                    key={key}
+                    href={{ pathname, params: { location: key } }}
+                    replace
+                    asChild
+                  >
                     {item}
                   </Link>
                 );

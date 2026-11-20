@@ -1,10 +1,8 @@
 import { ITEMS_BY_KEY } from "@/components/mensa/locations";
 import { MensaHeaderLink } from "@/components/mensa/mensa-header";
 import {
-  hoursHref,
   MensaDefaultRedirect,
   MensaScreen,
-  menuHref,
   useMensaLocation,
 } from "@/components/mensa/mensa-screen";
 import { MensaWebView } from "@/components/mensa/mensa-webview";
@@ -21,8 +19,8 @@ export default function MensaHoursScreen() {
   return (
     <MensaScreen
       location={location}
-      hrefFor={hoursHref}
-      action={<MensaHeaderLink href={menuHref(location)} label="✕" />}
+      pathname="/mensa/[location]/hours"
+      action={<MensaHeaderLink href={`/mensa/${location}`} label="✕" />}
     >
       <MensaWebView
         uri={getMensaInfoUrl(ITEMS_BY_KEY[location].infoUrl)}

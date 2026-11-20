@@ -1,9 +1,13 @@
 import { useAppTheme } from "@/contexts/theme-context";
-import { type Href, Redirect, useLocalSearchParams } from "expo-router";
+import { Redirect, useLocalSearchParams } from "expo-router";
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { DEFAULT_LOCATION, isLocationKey, type LocationKey } from "./locations";
-import { MensaHeader, MensaHeaderDropdown } from "./mensa-header";
+import {
+  MensaHeader,
+  MensaHeaderDropdown,
+  type MensaPathname,
+} from "./mensa-header";
 
 export function useMensaLocation(): LocationKey | null {
   const { location } = useLocalSearchParams<{ location: string }>();
@@ -11,29 +15,19 @@ export function useMensaLocation(): LocationKey | null {
 }
 
 export function MensaDefaultRedirect() {
-  return <Redirect href={menuHref(DEFAULT_LOCATION)} />;
+  return <Redirect href={`/mensa/${DEFAULT_LOCATION}`} />;
 }
-
-export const menuHref = (location: LocationKey): Href => ({
-  pathname: "/mensa/[location]",
-  params: { location },
-});
-
-export const hoursHref = (location: LocationKey): Href => ({
-  pathname: "/mensa/[location]/hours",
-  params: { location },
-});
 
 type MensaScreenProps = {
   location: LocationKey;
-  hrefFor: (key: LocationKey) => Href;
+  pathname: MensaPathname;
   action: ReactNode;
   children: ReactNode;
 };
 
 export function MensaScreen({
   location,
-  hrefFor,
+  pathname,
   action,
   children,
 }: MensaScreenProps) {
@@ -43,7 +37,7 @@ export function MensaScreen({
   return (
     <View style={styles.container}>
       <MensaHeader>
-        <MensaHeaderDropdown location={location} hrefFor={hrefFor} />
+        <MensaHeaderDropdown location={location} pathname={pathname} />
         {action}
       </MensaHeader>
       <View style={styles.content}>{children}</View>
