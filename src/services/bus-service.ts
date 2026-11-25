@@ -1,9 +1,9 @@
-// Bus departure data via EFA (Elektronische Fahrplanauskunft) JSON API
-// Endpoint: https://efa.rvv.de/efa/XML_DM_REQUEST
+// Bus departure data via the shared EFA client (XML_DM_REQUEST)
 // Stop ID 4014025 = OTH Regensburg (Seybothstraße)
 // Response encoding: UTF-8
 
 import { useQuery } from '@tanstack/react-query';
+import { efaRequest } from './efa-client';
 
 // TechCampus/OTH
 export const OTH_STOP_ID = '4014030'; // Note: 4014025 (Seybothstraße)
@@ -22,7 +22,15 @@ export type BusResult =
   | { type: 'departures'; departures: Departure[] }
   | { type: 'error' };
 
-const EFA_URL = 'https://efa.rvv.de/efa/XML_DM_REQUEST';
+type RawDeparture = {
+  stopName?: string;
+  countdown?: string | number;
+  dateTime?: { hour?: string; minute?: string };
+  realDateTime?: { hour?: string; minute?: string };
+  servingLine?: { number?: string; direction?: string; delay?: string };
+  platform?: string;
+};
+
 const STALE_TIME_MS = 60 * 1000; // 1 minute
 const REFETCH_INTERVAL_MS = 60 * 1000; // re-fetch every 60s so countdowns stay current
 
@@ -35,8 +43,7 @@ async function fetchDepartures(): Promise<Exclude<BusResult, { type: 'error' }>>
   log(`Fetching departures for stop ${OTH_STOP_ID}`);
   const start = Date.now();
 
-  const params = new URLSearchParams({
-    outputFormat: 'JSON',
+  const json = (await efaRequest('XML_DM_REQUEST', {
     coordOutputFormat: 'WGS84',
     name_dm: OTH_STOP_ID,
     type_dm: 'stopID',
@@ -44,24 +51,9 @@ async function fetchDepartures(): Promise<Exclude<BusResult, { type: 'error' }>>
     mode: 'direct',
     dmLineSelection: 'ALLLINES',
     limit: '8',
-  });
+  })) as { departureList?: RawDeparture[] } | null;
 
-  const res = await fetch(`${EFA_URL}?${params}`, {
-    headers: { Accept: '*/*' },
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-  const text = await res.text();
-  const json = JSON.parse(text);
-
-  const raw: Array<{
-    stopName?: string;
-    countdown?: string | number;
-    dateTime?: { hour?: string; minute?: string };
-    realDateTime?: { hour?: string; minute?: string };
-    servingLine?: { number?: string; direction?: string; delay?: string };
-    platform?: string;
-  }> = json?.departureList ?? [];
+  const raw = json?.departureList ?? [];
 
   const departures: Departure[] = raw.slice(0, 6).map((d) => {
     const planned = d.dateTime
