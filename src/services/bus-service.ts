@@ -2,8 +2,8 @@
 // Stop ID 4014025 = OTH Regensburg (Seybothstraße)
 // Response encoding: UTF-8
 
-import { useQuery } from '@tanstack/react-query';
-import { efaRequest } from './efa-client';
+import { useQuery } from "@tanstack/react-query";
+import { efaRequest } from "./efa-client";
 
 // TechCampus/OTH
 export const OTH_STOP_ID = "4014030"; // Note: 4014025 (Seybothstraße)
@@ -50,14 +50,14 @@ async function fetchDepartures(): Promise<
   log(`Fetching departures for stop ${OTH_STOP_ID}`);
   const start = Date.now();
 
-  const json = (await efaRequest('XML_DM_REQUEST', {
-    coordOutputFormat: 'WGS84',
+  const json = (await efaRequest("XML_DM_REQUEST", {
+    coordOutputFormat: "WGS84",
     name_dm: OTH_STOP_ID,
-    type_dm: 'stopID',
-    useRealtime: '1',
-    mode: 'direct',
-    dmLineSelection: 'ALLLINES',
-    limit: '8',
+    type_dm: "stopID",
+    useRealtime: "1",
+    mode: "direct",
+    dmLineSelection: "ALLLINES",
+    limit: "8",
   })) as { departureList?: RawDeparture[] } | null;
 
   const raw = json?.departureList ?? [];
