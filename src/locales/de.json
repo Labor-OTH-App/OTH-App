@@ -37,7 +37,8 @@
     "ptp": "Prüfungstermine",
     "email": "E-Mail",
     "openinghours": "Öffnungszeiten",
-    "semestercalendar": "Semesterkalender"
+    "semestercalendar": "Semesterkalender",
+    "jobboard": "Jobbörse"
   },
   "more": {
     "title": "Mehr",
@@ -50,6 +51,11 @@
       "rate_app": "App bewerten",
       "no_mail_client": "Keine Mail-App gefunden. Bitte sende uns eine E-Mail an {{email}}."
     }
+  },
+  "jobboard": {
+    "title": "Hochschuljobbörse",
+    "error_loading": "Die Hochschuljobbörse konnte nicht geladen werden. Bitte prüfe deine Internetverbindung.",
+    "error_retry": "Erneut versuchen"
   },
   "notifications": {
     "title": "Benachrichtigungen",
