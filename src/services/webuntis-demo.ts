@@ -14,13 +14,15 @@ export function isDemoLogin(user: string, pass: string): boolean {
   return user.toLowerCase() === DEMO_USERNAME && pass === DEMO_PASSWORD;
 }
 
+export type DemoRpcResponse = { result: unknown[] };
+
 /**
  * Handles RPC calls in demo mode by returning mock data.
  */
 export function handleDemoRpc(
   method: string,
   params: Record<string, unknown>,
-): any {
+): DemoRpcResponse {
   // We don't use log here to avoid dependency on webuntis-client's internal logger
   // The caller can log if needed.
 
@@ -43,10 +45,12 @@ export function handleDemoRpc(
   }
 
   if (method === "getTimetable") {
-    const date =
-      (params.startDate as number) ||
-      (params.options as any)?.startDate ||
-      20260101;
+    const options = params.options;
+    const optionsStartDate =
+      typeof options === "object" && options !== null && "startDate" in options
+        ? options.startDate
+        : undefined;
+    const date = (params.startDate as number) || optionsStartDate || 20260101;
     return {
       result: [
         {

@@ -77,11 +77,8 @@ export async function requestUserPermission(interactive = false) {
         return true;
       }
 
-      if (
-        interactive &&
-        (granted === PermissionsAndroid.RESULTS.DENIED ||
-          granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN)
-      ) {
+      // Not GRANTED at this point, so the status is DENIED or NEVER_ASK_AGAIN.
+      if (interactive) {
         Alert.alert(
           "Notifications Disabled",
           "Please enable notifications in your device settings to receive updates.",

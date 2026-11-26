@@ -214,12 +214,15 @@ export function useCurrentLesson(): CurrentLessonResult | null {
   } = useQuery({
     queryKey: ["timetable-widget", classId],
     queryFn: async () => {
+      if (classId == null) {
+        throw new Error("No class selected for timetable");
+      }
       const monday = getMonday(now);
       const startDate = formatDateToUntis(monday);
       const friday = new Date(monday);
       friday.setDate(monday.getDate() + 4);
       const endDate = formatDateToUntis(friday);
-      return client.getTimetable(classId!, startDate, endDate);
+      return client.getTimetable(classId, startDate, endDate);
     },
     enabled: isLoggedIn && classId != null,
     staleTime: 5 * 60 * 1000,

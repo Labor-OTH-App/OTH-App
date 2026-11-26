@@ -43,13 +43,13 @@ function logError(...args: unknown[]) {
 }
 
 function todayISO(): string {
-  return new Date().toISOString().split("T")[0]!;
+  return new Date().toISOString().split("T")[0] ?? "";
 }
 
 function addDays(dateISO: string, days: number): string {
   const d = new Date(dateISO);
   d.setDate(d.getDate() + days);
-  return d.toISOString().split("T")[0]!;
+  return d.toISOString().split("T")[0] ?? "";
 }
 
 async function fetchMealsForDate(
@@ -83,7 +83,7 @@ async function fetchMealsForDate(
       employees: number | null;
       others: number | null;
     };
-    notes: string[];
+    notes: string[] | null;
   }[] = await mealRes.json();
 
   if (!Array.isArray(raw) || raw.length === 0) {

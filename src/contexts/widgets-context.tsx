@@ -46,7 +46,7 @@ export function WidgetsProvider({ children }: { children: React.ReactNode }) {
   >({});
 
   useEffect(() => {
-    (async () => {
+    void (async () => {
       try {
         const [stored, qlStored] = await Promise.all([
           AsyncStorage.getItem(STORAGE_KEY),
@@ -86,7 +86,7 @@ export function WidgetsProvider({ children }: { children: React.ReactNode }) {
         const next = prev.map((item) =>
           item.id === id ? { ...item, visible } : item,
         );
-        persist(next);
+        void persist(next);
         return next;
       });
     },
@@ -97,7 +97,7 @@ export function WidgetsProvider({ children }: { children: React.ReactNode }) {
     (newOrder: HomeItem[]) => {
       const reindexed = newOrder.map((item, idx) => ({ ...item, order: idx }));
       setItems(reindexed);
-      persist(reindexed);
+      void persist(reindexed);
     },
     [persist],
   );
