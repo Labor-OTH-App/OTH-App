@@ -31,6 +31,7 @@
     }
   },
   "quicklinks": {
+    "navigator": "Navigator",
     "elearning": "E-Learning",
     "hisinone": "HISinOne",
     "ptp": "Prüfungstermine",
@@ -155,6 +156,14 @@
     "reject": "Ablehnen"
   },
   "untis": {
+    "unknown_subject": "Unbekannt",
+    "picker": {
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen"
+    },
+    "calendar": {
+      "more": "{count} weitere"
+    },
     "login": {
       "title": "WebUntis Login",
       "username_placeholder": "Benutzername",
@@ -174,6 +183,7 @@
       "all_courses": "Alle Kurse",
       "no_courses": "Keine Kurse gefunden",
       "select_course": "Kurs auswählen",
+      "change_course": "Kalender wechseln, {{name}}",
       "personalized": "Meine personalisierten Kalender",
       "personalized_subtitle": "Deine gespeicherten Ausblendungen, Umbenennungen und Fächer"
     },
@@ -200,9 +210,16 @@
 		"close_button": "Schließen"
 	  }
     },
+    "back": "Zurück",
     "view": {
       "stundenplan": "Stundenplan",
       "raumsuche": "Raumsuche"
+    },
+    "menu": {
+      "more": "Mehr",
+      "refresh": "Aktualisieren",
+      "export": "Exportieren",
+      "edit": "Bearbeiten"
     },
     "personalize": {
       "default_name": "Mein Kalender",

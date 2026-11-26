@@ -1,11 +1,11 @@
 import type { CustomCourse, PersonalizedCalendar } from "@/utils/untis-storage";
 
+import { assignUniqueSubjectColors } from "./untis-helpers";
 import type { TimetableEvent } from "./untis-lesson";
 
 export function buildPersonalizedEvents(
   rawEvents: TimetableEvent[],
   pc: PersonalizedCalendar,
-  defaultColor: string,
 ): TimetableEvent[] {
   const hidden = new Set(pc.hiddenSubjectIds);
   const filtered = rawEvents
@@ -18,14 +18,11 @@ export function buildPersonalizedEvents(
       return { ...e, title: override, fullTitle: override };
     });
 
-  const custom = generateCustomEvents(pc.customCourses, defaultColor);
-  return [...filtered, ...custom];
+  const custom = generateCustomEvents(pc.customCourses);
+  return assignUniqueSubjectColors([...filtered, ...custom]);
 }
 
-function generateCustomEvents(
-  customCourses: CustomCourse[],
-  defaultColor: string,
-): TimetableEvent[] {
+function generateCustomEvents(customCourses: CustomCourse[]): TimetableEvent[] {
   if (customCourses.length === 0) {
     return [];
   }
@@ -70,7 +67,8 @@ function generateCustomEvents(
         end: { dateTime: end.toISOString() },
         location: c.location ?? "",
         activityType: "custom",
-        color: c.color ?? defaultColor,
+        color: "",
+        colorKey: `custom:${c.id}`,
       });
     }
   }
