@@ -7,7 +7,10 @@ import {
   getInstallationId,
   subscribeToTopic,
 } from "@/services/notification-service";
-import { NOTIFICATION_TOPICS, STORAGE_KEY_PREFIX } from "@/constants/notifications";
+import {
+  NOTIFICATION_TOPICS,
+  STORAGE_KEY_PREFIX,
+} from "@/constants/notifications";
 
 const PRIMER_STORAGE_KEY = "has_seen_notification_primer";
 

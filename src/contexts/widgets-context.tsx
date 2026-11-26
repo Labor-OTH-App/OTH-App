@@ -1,52 +1,49 @@
-import { DEFAULT_QUICK_LINKS, type QuickLink } from '@/constants/quick-links';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DEFAULT_QUICK_LINKS, type QuickLink } from "@/constants/quick-links";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, {
   createContext,
   useCallback,
   useContext,
   useEffect,
   useState,
-} from 'react';
+} from "react";
 
-export type WidgetId =
-  | 'untis'
-  | 'mensa'
-  | 'bus'
-  | 'news'
-  | 'quicklinks';
+export type WidgetId = "untis" | "mensa" | "bus" | "news" | "quicklinks";
 
-export interface HomeItem {
+export type HomeItem = {
   id: WidgetId;
   visible: boolean;
   order: number;
-}
+};
 
-const STORAGE_KEY = 'home_items_config';
+const STORAGE_KEY = "home_items_config";
 
 const DEFAULT_ITEMS: HomeItem[] = [
-  { id: 'untis', visible: true, order: 0 },
-  { id: 'mensa', visible: true, order: 1 },
-  { id: 'bus', visible: true, order: 2 },
-  { id: 'news', visible: true, order: 3 },
-  { id: 'quicklinks', visible: true, order: 4 },
+  { id: "untis", visible: true, order: 0 },
+  { id: "mensa", visible: true, order: 1 },
+  { id: "bus", visible: true, order: 2 },
+  { id: "news", visible: true, order: 3 },
+  { id: "quicklinks", visible: true, order: 4 },
 ];
 
-interface WidgetsContextType {
+type WidgetsContextType = {
   items: HomeItem[];
   setVisible: (id: WidgetId, visible: boolean) => void;
   reorder: (newOrder: HomeItem[]) => void;
   visibleQuickLinks: QuickLink[];
   setQuickLinkVisible: (id: string, visible: boolean) => void;
   quickLinkConfig: Record<string, boolean>;
-}
+};
 
 const WidgetsContext = createContext<WidgetsContextType | undefined>(undefined);
 
-const QUICK_LINK_STORAGE_KEY = 'home_quicklinks_config';
+const QUICK_LINK_STORAGE_KEY = "home_quicklinks_config";
 
 export function WidgetsProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<HomeItem[]>(DEFAULT_ITEMS);
-  const [quickLinkConfig, setQuickLinkConfig] = useState<Record<string, boolean>>({});
+  const [quickLinkConfig, setQuickLinkConfig] = useState<
+    Record<string, boolean>
+  >({});
 
   useEffect(() => {
     (async () => {
@@ -73,14 +70,14 @@ export function WidgetsProvider({ children }: { children: React.ReactNode }) {
         if (qlStored) {
           setQuickLinkConfig(JSON.parse(qlStored));
         }
-      } catch { }
+      } catch {}
     })();
   }, []);
 
   const persist = useCallback(async (newItems: HomeItem[]) => {
     try {
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newItems));
-    } catch { }
+    } catch {}
   }, []);
 
   const setVisible = useCallback(
@@ -105,16 +102,15 @@ export function WidgetsProvider({ children }: { children: React.ReactNode }) {
     [persist],
   );
 
-  const setQuickLinkVisible = useCallback(
-    (id: string, visible: boolean) => {
-      setQuickLinkConfig((prev) => {
-        const next = { ...prev, [id]: visible };
-        AsyncStorage.setItem(QUICK_LINK_STORAGE_KEY, JSON.stringify(next)).catch(() => { });
-        return next;
-      });
-    },
-    [],
-  );
+  const setQuickLinkVisible = useCallback((id: string, visible: boolean) => {
+    setQuickLinkConfig((prev) => {
+      const next = { ...prev, [id]: visible };
+      AsyncStorage.setItem(QUICK_LINK_STORAGE_KEY, JSON.stringify(next)).catch(
+        () => {},
+      );
+      return next;
+    });
+  }, []);
 
   const visibleQuickLinks = DEFAULT_QUICK_LINKS.filter(
     (ql) => quickLinkConfig[ql.id] !== false,
@@ -122,7 +118,14 @@ export function WidgetsProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <WidgetsContext.Provider
-      value={{ items, setVisible, reorder, visibleQuickLinks, setQuickLinkVisible, quickLinkConfig }}
+      value={{
+        items,
+        setVisible,
+        reorder,
+        visibleQuickLinks,
+        setQuickLinkVisible,
+        quickLinkConfig,
+      }}
     >
       {children}
     </WidgetsContext.Provider>
@@ -131,6 +134,8 @@ export function WidgetsProvider({ children }: { children: React.ReactNode }) {
 
 export function useWidgets() {
   const ctx = useContext(WidgetsContext);
-  if (!ctx) throw new Error('useWidgets must be used within WidgetsProvider');
+  if (!ctx) {
+    throw new Error("useWidgets must be used within WidgetsProvider");
+  }
   return ctx;
 }

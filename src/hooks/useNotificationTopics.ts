@@ -1,11 +1,22 @@
 import { useState, useEffect, useCallback } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { NOTIFICATION_TOPICS, STORAGE_KEY_PREFIX } from "../constants/notifications";
-import { subscribeToTopic, unsubscribeFromTopic, requestUserPermission } from "../services/notification-service";
+import {
+  NOTIFICATION_TOPICS,
+  STORAGE_KEY_PREFIX,
+} from "../constants/notifications";
+import {
+  subscribeToTopic,
+  unsubscribeFromTopic,
+  requestUserPermission,
+} from "../services/notification-service";
 
 export function useNotificationTopics() {
-  const [subscriptions, setSubscriptions] = useState<Record<string, boolean>>({});
-  const [loadingStates, setLoadingStates] = useState<Record<string, boolean>>({});
+  const [subscriptions, setSubscriptions] = useState<Record<string, boolean>>(
+    {},
+  );
+  const [loadingStates, setLoadingStates] = useState<Record<string, boolean>>(
+    {},
+  );
 
   useEffect(() => {
     const loadSubscriptions = async () => {
@@ -39,7 +50,7 @@ export function useNotificationTopics() {
 
     try {
       await AsyncStorage.setItem(STORAGE_KEY_PREFIX + topicId, String(value));
-      
+
       if (value) {
         await subscribeToTopic(topicId);
         console.log(`[FCM] Subscribed to topic: ${topicId}`);

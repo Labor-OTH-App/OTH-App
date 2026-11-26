@@ -46,8 +46,12 @@ export function useUntisTargetRoute(): string {
     networkMode: "always",
   });
 
-  if (!isLoggedIn || !prefs) return "/untis";
-  if ("pcid" in prefs) return `/untis/personalized/${prefs.pcid}`;
+  if (!isLoggedIn || !prefs) {
+    return "/untis";
+  }
+  if ("pcid" in prefs) {
+    return `/untis/personalized/${prefs.pcid}`;
+  }
   return `/untis/${prefs.classId}`;
 }
 
@@ -85,7 +89,9 @@ function customCourseToCandidate(
 ): LessonCandidate | null {
   const jsDay = now.getDay();
   const dotw = jsDay === 0 ? 7 : jsDay; // 1 = Mon … 7 = Sun
-  if (cc.dayOfWeek !== dotw) return null;
+  if (cc.dayOfWeek !== dotw) {
+    return null;
+  }
 
   const interval = cc.weekInterval && cc.weekInterval > 0 ? cc.weekInterval : 1;
   if (interval > 1 && cc.firstDate) {
@@ -101,13 +107,17 @@ function customCourseToCandidate(
         (toMonday(now).getTime() - toMonday(first).getTime()) /
           (7 * 24 * 60 * 60 * 1000),
       );
-      if (diffWeeks < 0 || diffWeeks % interval !== 0) return null;
+      if (diffWeeks < 0 || diffWeeks % interval !== 0) {
+        return null;
+      }
     }
   }
 
   const [sh, sm] = cc.startTime.split(":").map(Number);
   const [eh, em] = cc.endTime.split(":").map(Number);
-  if ([sh, sm, eh, em].some((v) => isNaN(v ?? NaN))) return null;
+  if ([sh, sm, eh, em].some((v) => isNaN(v ?? NaN))) {
+    return null;
+  }
   return {
     subjectName: cc.title,
     room: cc.location ?? "",
@@ -167,12 +177,20 @@ export function useCurrentLesson(): CurrentLessonResult | null {
   });
 
   const resolvedPrefs = useMemo(() => {
-    if (isPrefsLoading) return null;
-    if (!prefs) return "no_prefs" as const;
+    if (isPrefsLoading) {
+      return null;
+    }
+    if (!prefs) {
+      return "no_prefs" as const;
+    }
     if ("pcid" in prefs) {
-      if (isPcListLoading) return null;
+      if (isPcListLoading) {
+        return null;
+      }
       const pc = personalizedList.find((p) => p.id === prefs.pcid) ?? null;
-      if (!pc) return "no_prefs" as const;
+      if (!pc) {
+        return "no_prefs" as const;
+      }
       return { classId: parseInt(pc.baseClassId), pc };
     }
     return { classId: parseInt(prefs.classId), pc: null };
@@ -208,11 +226,21 @@ export function useCurrentLesson(): CurrentLessonResult | null {
   });
 
   return useMemo<CurrentLessonResult | null>(() => {
-    if (isLoginLoading || resolvedPrefs === null) return null;
-    if (resolvedPrefs === "no_prefs") return { type: "no_credentials" };
-    if (!isLoggedIn) return { type: "error" };
-    if (isTimetableError) return { type: "error" };
-    if (isTimetableLoading || !timetable) return null;
+    if (isLoginLoading || resolvedPrefs === null) {
+      return null;
+    }
+    if (resolvedPrefs === "no_prefs") {
+      return { type: "no_credentials" };
+    }
+    if (!isLoggedIn) {
+      return { type: "error" };
+    }
+    if (isTimetableError) {
+      return { type: "error" };
+    }
+    if (isTimetableLoading || !timetable) {
+      return null;
+    }
 
     const { pc } = resolvedPrefs;
     const hiddenIds = pc ? new Set(pc.hiddenSubjectIds) : null;

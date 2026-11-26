@@ -23,11 +23,16 @@ const getMessagingInstance = () => getMessaging(getApp());
  */
 export async function checkUserPermission() {
   if (Platform.OS === "web") {
-    return typeof Notification !== "undefined" && Notification.permission === "granted";
+    return (
+      typeof Notification !== "undefined" &&
+      Notification.permission === "granted"
+    );
   }
 
   if (Platform.OS === "android" && Platform.Version >= 33) {
-    return await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+    return await PermissionsAndroid.check(
+      PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+    );
   }
 
   const authStatus = await getMessagingInstance().hasPermission();
@@ -42,7 +47,9 @@ export async function requestUserPermission(interactive = false) {
     if (typeof Notification === "undefined") {
       return false;
     }
-    if (Notification.permission === "granted") return true;
+    if (Notification.permission === "granted") {
+      return true;
+    }
     if (Notification.permission !== "denied") {
       const permission = await Notification.requestPermission();
       return permission === "granted";
@@ -56,14 +63,16 @@ export async function requestUserPermission(interactive = false) {
   if (Platform.OS === "android" && Platform.Version >= 33) {
     try {
       const hasPermission = await PermissionsAndroid.check(
-        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS
+        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
       );
-      if (hasPermission) return true;
+      if (hasPermission) {
+        return true;
+      }
 
       const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS
+        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
       );
-      
+
       if (granted === PermissionsAndroid.RESULTS.GRANTED) {
         return true;
       }
@@ -71,15 +80,18 @@ export async function requestUserPermission(interactive = false) {
       if (
         interactive &&
         (granted === PermissionsAndroid.RESULTS.DENIED ||
-         granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN)
+          granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN)
       ) {
         Alert.alert(
           "Notifications Disabled",
           "Please enable notifications in your device settings to receive updates.",
           [
             { text: "Cancel", style: "cancel" },
-            { text: "Open Settings", onPress: () => void Linking.openSettings() },
-          ]
+            {
+              text: "Open Settings",
+              onPress: () => void Linking.openSettings(),
+            },
+          ],
         );
       }
       return false;
@@ -98,7 +110,7 @@ export async function requestUserPermission(interactive = false) {
         [
           { text: "Cancel", style: "cancel" },
           { text: "Open Settings", onPress: () => void Linking.openSettings() },
-        ]
+        ],
       );
       return false;
     }
@@ -107,7 +119,7 @@ export async function requestUserPermission(interactive = false) {
     const enabled =
       authStatus === AuthorizationStatus.AUTHORIZED ||
       authStatus === AuthorizationStatus.PROVISIONAL;
-      
+
     if (!enabled && interactive) {
       Alert.alert(
         "Notifications Disabled",
@@ -115,7 +127,7 @@ export async function requestUserPermission(interactive = false) {
         [
           { text: "Cancel", style: "cancel" },
           { text: "Open Settings", onPress: () => void Linking.openSettings() },
-        ]
+        ],
       );
     }
     return enabled;
@@ -182,23 +194,30 @@ export function listenToNotifications(
   }
 
   // Handle foreground notifications
-  const unsubscribeMessage = onMessage(getMessagingInstance(), async (remoteMessage) => {
-    console.log(
-      "[FCM] Foreground message received:",
-      JSON.stringify(remoteMessage, null, 2),
-    );
-  });
+  const unsubscribeMessage = onMessage(
+    getMessagingInstance(),
+    async (remoteMessage) => {
+      console.log(
+        "[FCM] Foreground message received:",
+        JSON.stringify(remoteMessage, null, 2),
+      );
+    },
+  );
 
   // Handle token refreshes
-  const unsubscribeTokenRefresh = fcmOnTokenRefresh(getMessagingInstance(), (token) => {
-    console.log("[FCM] Registration Token refreshed:", token);
-    if (onTokenRefresh) {
-      onTokenRefresh(token);
-    }
-  });
+  const unsubscribeTokenRefresh = fcmOnTokenRefresh(
+    getMessagingInstance(),
+    (token) => {
+      console.log("[FCM] Registration Token refreshed:", token);
+      if (onTokenRefresh) {
+        onTokenRefresh(token);
+      }
+    },
+  );
 
   // Handle user interaction with notifications from background state
-  const unsubscribeNotificationOpened = onNotificationOpenedApp(getMessagingInstance(),
+  const unsubscribeNotificationOpened = onNotificationOpenedApp(
+    getMessagingInstance(),
     (remoteMessage) => {
       console.log(
         "[FCM] Notification caused app to open from background state:",
@@ -208,15 +227,14 @@ export function listenToNotifications(
   );
 
   // Check if app was launched from a quit state via a notification
-  void getInitialNotification(getMessagingInstance())
-    .then((remoteMessage) => {
-      if (remoteMessage) {
-        console.log(
-          "[FCM] Notification caused app to open from quit state:",
-          remoteMessage.notification,
-        );
-      }
-    });
+  void getInitialNotification(getMessagingInstance()).then((remoteMessage) => {
+    if (remoteMessage) {
+      console.log(
+        "[FCM] Notification caused app to open from quit state:",
+        remoteMessage.notification,
+      );
+    }
+  });
 
   return () => {
     unsubscribeMessage();
@@ -226,21 +244,28 @@ export function listenToNotifications(
 }
 
 export async function subscribeToTopic(topic: string) {
-  if (Platform.OS === "web") return;
+  if (Platform.OS === "web") {
+    return;
+  }
   await fcmSubscribeToTopic(getMessagingInstance(), topic);
 }
 
 export async function unsubscribeFromTopic(topic: string) {
-  if (Platform.OS === "web") return;
+  if (Platform.OS === "web") {
+    return;
+  }
   await fcmUnsubscribeFromTopic(getMessagingInstance(), topic);
 }
 
 export function registerBackgroundHandlers() {
   if (Platform.OS !== "web") {
     try {
-      setBackgroundMessageHandler(getMessagingInstance(), async (remoteMessage) => {
-        console.log("[FCM] Background message received:", remoteMessage);
-      });
+      setBackgroundMessageHandler(
+        getMessagingInstance(),
+        async (remoteMessage) => {
+          console.log("[FCM] Background message received:", remoteMessage);
+        },
+      );
     } catch (error) {
       console.warn("Could not register background message handler:", error);
     }
