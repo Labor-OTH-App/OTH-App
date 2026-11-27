@@ -30,24 +30,24 @@ export const FontSize = {
 } as const;
 
 export const FontWeight = {
-  regular: '400' as const,
-  medium: '500' as const,
-  semibold: '600' as const,
-  bold: '700' as const,
+  regular: "400" as const,
+  medium: "500" as const,
+  semibold: "600" as const,
+  bold: "700" as const,
 };
 
 export const Shadow = {
   card: {
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.06,
     shadowRadius: 4,
     elevation: 2,
   },
   elevated: {
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.10,
+    shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 4,
   },
@@ -55,12 +55,12 @@ export const Shadow = {
 
 export const Skeleton = {
   baseColor: {
-    light: '#E8E8E8',
-    dark: '#2A2A2A',
+    light: "#E8E8E8",
+    dark: "#2A2A2A",
   },
   highlightColor: {
-    light: '#F0F0F0',
-    dark: '#333333',
+    light: "#F0F0F0",
+    dark: "#333333",
   },
   duration: 1200,
 } as const;

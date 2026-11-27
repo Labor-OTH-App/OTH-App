@@ -2,13 +2,13 @@
 // Stop ID 4014025 = OTH Regensburg (Seybothstraße)
 // Response encoding: UTF-8
 
-import { useQuery } from '@tanstack/react-query';
-import { efaRequest } from './efa-client';
+import { useQuery } from "@tanstack/react-query";
+import { efaRequest } from "./efa-client";
 
 // TechCampus/OTH
-export const OTH_STOP_ID = '4014030'; // Note: 4014025 (Seybothstraße)
+export const OTH_STOP_ID = "4014030"; // Note: 4014025 (Seybothstraße)
 
-export interface Departure {
+export type Departure = {
   line: string;
   direction: string;
   countdown: number; // minutes
@@ -16,11 +16,10 @@ export interface Departure {
   realTime: string | null; // "HH:MM" or null if no realtime
   delay: number; // minutes, 0 = on time
   platform: string | null;
-}
+};
 
 export type BusResult =
-  | { type: 'departures'; departures: Departure[] }
-  | { type: 'error' };
+  { type: "departures"; departures: Departure[] } | { type: "error" };
 
 type RawDeparture = {
   stopName?: string;
@@ -34,39 +33,47 @@ type RawDeparture = {
 const STALE_TIME_MS = 60 * 1000; // 1 minute
 const REFETCH_INTERVAL_MS = 60 * 1000; // re-fetch every 60s so countdowns stay current
 
-const LOG_PREFIX = '[Bus]';
+const LOG_PREFIX = "[Bus]";
 const DEBUG = __DEV__;
-function log(...args: unknown[]) { if (DEBUG) console.log(LOG_PREFIX, ...args); }
-function logError(...args: unknown[]) { console.error(LOG_PREFIX, ...args); }
+function log(...args: unknown[]) {
+  if (DEBUG) {
+    console.log(LOG_PREFIX, ...args);
+  }
+}
+function logError(...args: unknown[]) {
+  console.error(LOG_PREFIX, ...args);
+}
 
-async function fetchDepartures(): Promise<Exclude<BusResult, { type: 'error' }>> {
+async function fetchDepartures(): Promise<
+  Exclude<BusResult, { type: "error" }>
+> {
   log(`Fetching departures for stop ${OTH_STOP_ID}`);
   const start = Date.now();
 
-  const json = (await efaRequest('XML_DM_REQUEST', {
-    coordOutputFormat: 'WGS84',
+  const json = (await efaRequest("XML_DM_REQUEST", {
+    coordOutputFormat: "WGS84",
     name_dm: OTH_STOP_ID,
-    type_dm: 'stopID',
-    useRealtime: '1',
-    mode: 'direct',
-    dmLineSelection: 'ALLLINES',
-    limit: '8',
+    type_dm: "stopID",
+    useRealtime: "1",
+    mode: "direct",
+    dmLineSelection: "ALLLINES",
+    limit: "8",
   })) as { departureList?: RawDeparture[] } | null;
 
   const raw = json?.departureList ?? [];
 
   const departures: Departure[] = raw.slice(0, 6).map((d) => {
     const planned = d.dateTime
-      ? `${String(d.dateTime.hour ?? '').padStart(2, '0')}:${String(d.dateTime.minute ?? '').padStart(2, '0')}`
-      : '--:--';
+      ? `${String(d.dateTime.hour ?? "").padStart(2, "0")}:${String(d.dateTime.minute ?? "").padStart(2, "0")}`
+      : "--:--";
     const real = d.realDateTime
-      ? `${String(d.realDateTime.hour ?? '').padStart(2, '0')}:${String(d.realDateTime.minute ?? '').padStart(2, '0')}`
+      ? `${String(d.realDateTime.hour ?? "").padStart(2, "0")}:${String(d.realDateTime.minute ?? "").padStart(2, "0")}`
       : null;
-    const delay = parseInt(String(d.servingLine?.delay ?? '0'), 10) || 0;
+    const delay = parseInt(String(d.servingLine?.delay ?? "0"), 10) || 0;
     return {
-      line: d.servingLine?.number ?? '?',
-      direction: d.servingLine?.direction ?? '',
-      countdown: parseInt(String(d.countdown ?? '0'), 10) || 0,
+      line: d.servingLine?.number ?? "?",
+      direction: d.servingLine?.direction ?? "",
+      countdown: parseInt(String(d.countdown ?? "0"), 10) || 0,
       plannedTime: planned,
       realTime: real,
       delay,
@@ -75,21 +82,23 @@ async function fetchDepartures(): Promise<Exclude<BusResult, { type: 'error' }>>
   });
 
   log(`Fetched ${departures.length} departures (${Date.now() - start}ms)`);
-  return { type: 'departures', departures };
+  return { type: "departures", departures };
 }
 
 export function useBusData() {
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['bus', OTH_STOP_ID],
+    queryKey: ["bus", OTH_STOP_ID],
     queryFn: fetchDepartures,
     staleTime: STALE_TIME_MS,
     refetchInterval: REFETCH_INTERVAL_MS,
   });
 
-  if (isError) logError('Query error');
+  if (isError) {
+    logError("Query error");
+  }
 
   return {
-    data: isError ? ({ type: 'error' } as BusResult) : (data ?? null),
+    data: isError ? ({ type: "error" } as BusResult) : (data ?? null),
     loading: isLoading,
     refresh: refetch,
   };

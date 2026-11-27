@@ -1,12 +1,12 @@
 import type { Href } from "expo-router";
 
-export interface QuickLink {
+export type QuickLink = {
   id: string;
   labelKey: string;
   url?: string;
   href?: Href;
   icon: string;
-}
+};
 
 export const DEFAULT_QUICK_LINKS: QuickLink[] = [
   {

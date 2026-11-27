@@ -3,9 +3,7 @@ import CookieManager from "@preeternal/react-native-cookie-manager";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export type CookieSelectionEntry =
-  | "essential"
-  | "analytics"
-  | "externalContent";
+  "essential" | "analytics" | "externalContent";
 
 export type CookieSelection = Readonly<Record<CookieSelectionEntry, boolean>>;
 

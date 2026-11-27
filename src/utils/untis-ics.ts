@@ -26,7 +26,7 @@ export async function writeICSFileFromEvents(
 
   try {
     file.create({ overwrite: true });
-    file.write(value, { encoding: EncodingType.UTF8 });
+    await file.write(value, { encoding: EncodingType.UTF8 });
     if (Platform.OS === "android") {
       await IntentLauncher.startActivityAsync("android.intent.action.VIEW", {
         data: file.contentUri,

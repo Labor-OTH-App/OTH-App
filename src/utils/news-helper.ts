@@ -43,7 +43,11 @@ export function useAskForCookieConsent() {
           {
             text: t("cookieConsent.accept"),
             onPress: async () => {
-              const sel: CookieSelection = { essential: true, analytics: false, externalContent: true };
+              const sel: CookieSelection = {
+                essential: true,
+                analytics: false,
+                externalContent: true,
+              };
               await Promise.all([
                 await saveCookieConsent("accept"),
                 await saveCookieSelection(sel),
