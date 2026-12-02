@@ -1,12 +1,23 @@
 import { useUntisContext } from "@/contexts/untis-client-context";
 import { useMemo, useState } from "react";
 import { type BuildingCode, BUILDINGS_MAP } from "@/config/buildings";
-import { usePrefetchQuery, useQuery } from "@tanstack/react-query";
-import type {
-  UntisLesson,
-  WebUntisClient,
-  UntisElement,
+import {
+  type QueryClient,
+  usePrefetchQuery,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import {
+  type UntisLesson,
+  type WebUntisClient,
+  type UntisElement,
+  UntisElementType,
 } from "@/services/webuntis-client";
+import {
+  formatDateToUntis,
+  getMonday,
+  parseUntisDateTime,
+} from "@/utils/untis-helpers";
 import { Platform } from "react-native";
 
 export type UseFreeRoomsOptions = {
@@ -29,6 +40,8 @@ export type UseFreeRoomsResult = {
 
 type RoomOccupancy = { startTime: number; endTime: number }[];
 
+const ROOM_TIMETABLE_STALE_TIME = 10 * 60 * 1000;
+
 function applyBuildingFilter(
   rooms: UntisElement[],
   selectedBuilding: BuildingCode,
@@ -50,61 +63,57 @@ function isPublicRoom({ longName }: UntisElement): boolean {
   );
 }
 
-function selectOccupiedRooms(
-  lessons: readonly UntisLesson[],
-): ReadonlyMap<number, RoomOccupancy> {
-  const map = new Map<number, RoomOccupancy>();
-  const seen = new Set<number>();
-  for (const { id, ro: room, startTime, endTime } of lessons) {
-    if (seen.has(id)) {
-      continue;
-    }
-    seen.add(id);
-    for (const { id: roomId } of room) {
-      if (!roomId) {
-        continue;
-      }
-      const occupiedSlots = map.get(roomId);
-      const slot = { startTime, endTime };
-      if (occupiedSlots) {
-        occupiedSlots.push(slot);
-      } else {
-        map.set(roomId, [slot]);
-      }
-    }
-  }
-  return map;
+// Monday and Sunday (YYYYMMDD) of the week containing `date`
+function getWeekBounds(date: number) {
+  const monday = getMonday(parseUntisDateTime(date, 0));
+  const sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  return {
+    monday: formatDateToUntis(monday),
+    sunday: formatDateToUntis(sunday),
+  };
 }
 
-async function fetchTimetables(
+// Fetches the timetable of every room for the week containing `date`.
+// Each room week is cached on its own, so other days of the same week and
+// other building filters reuse it.
+async function fetchRoomOccupancy(
   client: WebUntisClient,
-  classes: readonly UntisElement[],
+  queryClient: QueryClient,
+  rooms: readonly UntisElement[],
   date: number,
-  batchSize = 1,
-) {
-  const results: UntisLesson[] = [];
-  if (classes.length === 0) {
-    return results;
+  batchSize: number,
+): Promise<Map<number, RoomOccupancy>> {
+  const { monday, sunday } = getWeekBounds(date);
+  const occupancy = new Map<number, RoomOccupancy>();
+
+  for (let i = 0; i < rooms.length; i += batchSize) {
+    const batch = rooms.slice(i, i + batchSize);
+    const results = await Promise.all(
+      batch.map(({ id }) =>
+        queryClient.fetchQuery({
+          queryKey: ["roomTimetable", id, monday],
+          queryFn: () =>
+            client.getTimetable(id, monday, sunday, UntisElementType.Room),
+          staleTime: ROOM_TIMETABLE_STALE_TIME,
+        }),
+      ),
+    );
+
+    batch.forEach(({ id }, index) => {
+      const lessons: UntisLesson[] = results[index] ?? [];
+      occupancy.set(
+        id,
+        lessons
+          .filter(
+            (lesson) => lesson.date === date && lesson.type !== "CANCELLED",
+          )
+          .map(({ startTime, endTime }) => ({ startTime, endTime })),
+      );
+    });
   }
 
-  if (batchSize <= 1) {
-    for (const { id } of classes) {
-      const res = await client.getTimetable(id, date, date);
-      results.push(...res);
-    }
-    return results;
-  }
-
-  for (let i = 0; i < classes.length; i += batchSize) {
-    const batch = classes.slice(i, i + batchSize);
-    const promises = batch.map(({ id }) => client.getTimetable(id, date, date));
-    const batchResults = await Promise.all(promises);
-    for (const res of batchResults) {
-      results.push(...res);
-    }
-  }
-
-  return results;
+  return occupancy;
 }
 
 export function useFreeRooms(
@@ -133,6 +142,7 @@ export function useFreeRooms(
   }
 
   const { client } = useUntisContext();
+  const queryClient = useQueryClient();
 
   const roomsQueryOption = {
     queryKey: ["rooms"],
@@ -142,61 +152,54 @@ export function useFreeRooms(
     refetchOnWindowFocus: false,
   };
 
-  const classesQueryOption = {
-    queryKey: ["classes"],
-    queryFn: () => client.getClasses(),
-    staleTime: 30_000 * 60,
-    enabled,
-    refetchOnWindowFocus: false,
-  };
-
   usePrefetchQuery(roomsQueryOption);
-  usePrefetchQuery(classesQueryOption);
 
   const roomsQuery = useQuery(roomsQueryOption);
-  const classesQuery = useQuery(classesQueryOption);
 
-  const classes = classesQuery.data ?? [];
+  const candidateRooms = useMemo(
+    () =>
+      applyBuildingFilter(
+        roomsQuery.data ?? [],
+        appliedSelectedBuilding,
+      ).filter(isPublicRoom),
+    [roomsQuery.data, appliedSelectedBuilding],
+  );
 
   const occupiedRoomsQuery = useQuery({
-    queryKey: ["timetables", appliedRoomSearchDate],
+    queryKey: [
+      "roomOccupancy",
+      appliedRoomSearchDate,
+      candidateRooms.map(({ id }) => id),
+    ],
     queryFn: () =>
-      fetchTimetables(
+      fetchRoomOccupancy(
         client,
-        classes,
+        queryClient,
+        candidateRooms,
         appliedRoomSearchDate,
         Platform.OS === "ios" ? 5 : 15,
       ),
-    select: selectOccupiedRooms,
-    enabled,
-    staleTime: 10_000 * 60,
+    enabled: enabled && roomsQuery.isSuccess,
+    staleTime: ROOM_TIMETABLE_STALE_TIME,
+    // Map is not JSON-serializable, keep it out of the persisted cache
+    gcTime: 0,
     refetchOnWindowFocus: false,
   });
 
-  const isLoading =
-    roomsQuery.isLoading ||
-    classesQuery.isLoading ||
-    occupiedRoomsQuery.isLoading;
-  const isFetching =
-    roomsQuery.isFetching ||
-    classesQuery.isFetching ||
-    occupiedRoomsQuery.isFetching;
-  const error =
-    roomsQuery.error ?? classesQuery.error ?? occupiedRoomsQuery.error;
+  const isLoading = roomsQuery.isLoading || occupiedRoomsQuery.isLoading;
+  const isFetching = roomsQuery.isFetching || occupiedRoomsQuery.isFetching;
+  const error = roomsQuery.error ?? occupiedRoomsQuery.error;
 
   async function retry() {
-    await Promise.all([
-      roomsQuery.refetch(),
-      classesQuery.refetch(),
-      occupiedRoomsQuery.refetch(),
-    ]);
+    await Promise.all([roomsQuery.refetch(), occupiedRoomsQuery.refetch()]);
   }
 
   const freeRooms = useMemo(() => {
-    const occupiedRooms =
-      occupiedRoomsQuery.data ?? new Map<number, RoomOccupancy>();
-    const allRooms = roomsQuery.data ?? [];
-    const rooms = allRooms.filter(({ id }) => {
+    const occupiedRooms = occupiedRoomsQuery.data;
+    if (!occupiedRooms) {
+      return [];
+    }
+    return candidateRooms.filter(({ id }) => {
       const occupiedSlots = occupiedRooms.get(id) ?? [];
       const hasConflict = occupiedSlots.some(
         ({ startTime, endTime }) =>
@@ -204,13 +207,9 @@ export function useFreeRooms(
       );
       return !hasConflict;
     });
-    return applyBuildingFilter(rooms, appliedSelectedBuilding).filter(
-      isPublicRoom,
-    );
   }, [
     occupiedRoomsQuery.data,
-    roomsQuery.data,
-    appliedSelectedBuilding,
+    candidateRooms,
     appliedRoomStartTime,
     appliedRoomEndTime,
   ]);

@@ -1,6 +1,5 @@
 import { useUntisContext } from "@/contexts/untis-client-context";
 import type { UntisLesson } from "@/services/webuntis-client";
-import { useAutologin } from "@/utils/untis-autologin";
 import { PERSONALIZED_LIST_QUERY_KEY } from "@/utils/untis-courses";
 import {
   formatDateToUntis,
@@ -28,17 +27,15 @@ export type CurrentLesson = {
 export type CurrentLessonResult =
   | { type: "lesson"; lesson: CurrentLesson }
   | { type: "free" }
-  | { type: "no_credentials" }
+  | { type: "no_course" }
   | { type: "error" };
 
 /**
  * Returns the route to navigate to when tapping the Untis widget.
- * Resolves to the timetable (plain or personalized) when a course is selected
- * and the user is logged in, otherwise falls back to the course selection screen.
+ * Resolves to the timetable (plain or personalized) when a course is selected,
+ * otherwise falls back to the course selection screen.
  */
 export function useUntisTargetRoute(): string {
-  const { isLoggedIn } = useAutologin();
-
   const { data: prefs } = useQuery({
     queryKey: [COURSE_PREFS_QUERY_KEY],
     queryFn: loadCoursePrefs,
@@ -46,7 +43,7 @@ export function useUntisTargetRoute(): string {
     networkMode: "always",
   });
 
-  if (!isLoggedIn || !prefs) {
+  if (!prefs) {
     return "/untis";
   }
   if ("pcid" in prefs) {
@@ -157,7 +154,6 @@ function candidateToResult(
  */
 export function useCurrentLesson(): CurrentLessonResult | null {
   const { client } = useUntisContext();
-  const { isLoggedIn, isLoading: isLoginLoading } = useAutologin();
 
   const { data: prefs, isLoading: isPrefsLoading } = useQuery({
     queryKey: [COURSE_PREFS_QUERY_KEY],
@@ -224,19 +220,16 @@ export function useCurrentLesson(): CurrentLessonResult | null {
       const endDate = formatDateToUntis(friday);
       return client.getTimetable(classId, startDate, endDate);
     },
-    enabled: isLoggedIn && classId != null,
+    enabled: classId != null,
     staleTime: 5 * 60 * 1000,
   });
 
   return useMemo<CurrentLessonResult | null>(() => {
-    if (isLoginLoading || resolvedPrefs === null) {
+    if (resolvedPrefs === null) {
       return null;
     }
     if (resolvedPrefs === "no_prefs") {
-      return { type: "no_credentials" };
-    }
-    if (!isLoggedIn) {
-      return { type: "error" };
+      return { type: "no_course" };
     }
     if (isTimetableError) {
       return { type: "error" };
@@ -283,13 +276,5 @@ export function useCurrentLesson(): CurrentLessonResult | null {
     }
 
     return candidateToResult(target, !!current);
-  }, [
-    isLoginLoading,
-    resolvedPrefs,
-    isLoggedIn,
-    isTimetableLoading,
-    isTimetableError,
-    timetable,
-    now,
-  ]);
+  }, [resolvedPrefs, isTimetableLoading, isTimetableError, timetable, now]);
 }

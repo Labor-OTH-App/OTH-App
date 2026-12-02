@@ -2,14 +2,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
 
 // Storage keys
-const CREDENTIALS_KEY = "webuntis_credentials";
+// Legacy: WebUntis login credentials from before the app used the public API
+const LEGACY_CREDENTIALS_KEY = "webuntis_credentials";
 const COURSE_PREFS_KEY = "webuntis_course_prefs";
 const STARRED_COURSES_KEY = "webuntis_starred_courses";
-
-export type StoredCredentials = {
-  username: string;
-  password: string;
-};
 
 export type StoredCoursePrefs =
   | {
@@ -18,69 +14,22 @@ export type StoredCoursePrefs =
     }
   | { pcid: string };
 
-export async function deleteAllUntisData() {
+// Removes WebUntis passwords saved by older app versions (login no longer exists).
+// TODO: remove together with expo-secure-store once most users have updated.
+export async function deleteLegacyCredentials(): Promise<void> {
   try {
-    await Promise.all([
-      SecureStore.deleteItemAsync(CREDENTIALS_KEY),
-      AsyncStorage.removeItem(COURSE_PREFS_KEY),
-    ]);
+    await SecureStore.deleteItemAsync(LEGACY_CREDENTIALS_KEY);
   } catch (e) {
-    console.error("Failed to delete WebUntis data:", e);
+    console.error("Failed to delete legacy WebUntis credentials:", e);
+  }
+}
+
+export async function deleteCoursePrefs(): Promise<void> {
+  try {
+    await AsyncStorage.removeItem(COURSE_PREFS_KEY);
+  } catch (e) {
+    console.error("Failed to delete course preferences:", e);
     throw e;
-  }
-}
-
-// Helper to check if credentials exist (used by settings)
-export async function hasStoredCredentials(): Promise<{
-  hasCredentials: boolean;
-  username: string | null;
-}> {
-  try {
-    const credentials = await SecureStore.getItemAsync(CREDENTIALS_KEY);
-
-    let username = null;
-    if (credentials) {
-      const parsed = JSON.parse(credentials);
-      username = parsed.username || null;
-    }
-
-    return { hasCredentials: !!credentials, username };
-  } catch (e) {
-    console.error("Failed to check credentials:", e);
-    return { hasCredentials: false, username: null };
-  }
-}
-
-// Credentials (secure storage)
-export async function loadCredentials(): Promise<StoredCredentials | null> {
-  try {
-    const saved = await SecureStore.getItemAsync(CREDENTIALS_KEY);
-    return saved ? JSON.parse(saved) : null;
-  } catch (e) {
-    console.error("Failed to load credentials:", e);
-    return null;
-  }
-}
-
-export async function saveCredentials(
-  username: string,
-  password: string,
-): Promise<void> {
-  try {
-    await SecureStore.setItemAsync(
-      CREDENTIALS_KEY,
-      JSON.stringify({ username, password }),
-    );
-  } catch (e) {
-    console.error("Failed to save credentials:", e);
-  }
-}
-
-export async function clearCredentials(): Promise<void> {
-  try {
-    await SecureStore.deleteItemAsync(CREDENTIALS_KEY);
-  } catch (e) {
-    console.error("Failed to clear credentials:", e);
   }
 }
 

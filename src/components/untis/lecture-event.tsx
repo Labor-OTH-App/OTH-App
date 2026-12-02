@@ -2,6 +2,8 @@ import { FontSize, FontWeight } from "@/constants/design";
 import { StyleSheet, Text, View } from "react-native";
 
 const SHORT_SLOT_MINUTES = 45;
+// From this length there is space for a lecturer line below the room
+const LONG_SLOT_MINUTES = 90;
 
 type EventEndpoint = {
   dateTime?: string;
@@ -11,6 +13,7 @@ type EventEndpoint = {
 type LectureEventProps = {
   title?: string;
   location?: string;
+  lecturers?: string;
   color?: string;
   start: EventEndpoint;
   end: EventEndpoint;
@@ -29,12 +32,14 @@ function durationMinutes(start: EventEndpoint, end: EventEndpoint): number {
 export function LectureEvent({
   title,
   location,
+  lecturers,
   color,
   start,
   end,
 }: LectureEventProps) {
-  const showRoom =
-    !!location && durationMinutes(start, end) >= SHORT_SLOT_MINUTES;
+  const duration = durationMinutes(start, end);
+  const showRoom = !!location && duration >= SHORT_SLOT_MINUTES;
+  const showLecturers = !!lecturers && duration >= LONG_SLOT_MINUTES;
 
   return (
     <View style={[styles.fill, { backgroundColor: color || "#1565C0" }]}>
@@ -44,6 +49,11 @@ export function LectureEvent({
       {showRoom ? (
         <Text numberOfLines={1} style={styles.room}>
           {location}
+        </Text>
+      ) : null}
+      {showLecturers ? (
+        <Text numberOfLines={1} style={styles.lecturers}>
+          {lecturers}
         </Text>
       ) : null}
     </View>
@@ -64,5 +74,10 @@ const styles = StyleSheet.create({
   room: {
     fontSize: FontSize.xs,
     color: "#fff",
+  },
+  lecturers: {
+    fontSize: FontSize.xs,
+    color: "#fff",
+    opacity: 0.85,
   },
 });

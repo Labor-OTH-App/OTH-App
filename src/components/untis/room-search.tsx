@@ -27,6 +27,7 @@ import {
 } from "react-native";
 import { DateTimeInput } from "./date-time-input";
 import { RoomSelection } from "./room-selection";
+import { WebUntisPublicAccessError } from "@/services/webuntis-client";
 
 export type RoomInfo = {
   id: number;
@@ -275,7 +276,7 @@ function RoomSearchForm({
 }
 
 type SearchErrorProps = { error: Error; onRetry: () => void };
-function SearchError({ onRetry }: SearchErrorProps) {
+function SearchError({ error, onRetry }: SearchErrorProps) {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
   return (
@@ -289,7 +290,9 @@ function SearchError({ onRetry }: SearchErrorProps) {
         {t("untis.roomSearch.error_title")}
       </Text>
       <Text style={[styles.errorText, { color: colors.text }]}>
-        {t("untis.roomSearch.error_message")}
+        {error instanceof WebUntisPublicAccessError
+          ? t("errors.public_access_disabled")
+          : t("untis.roomSearch.error_message")}
       </Text>
       <PrimaryButton
         label={t("untis.roomSearch.retry_button")}
