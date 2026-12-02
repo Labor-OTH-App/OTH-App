@@ -98,16 +98,16 @@
     "description": "Choose a primary color for the app"
   },
   "webuntis": {
-    "title": "WebUntis Data",
-    "saved": "Login credentials are saved",
-    "no_data": "No saved login data. Login in the WebUntis tab to save your credentials.",
-    "delete_button": "Delete WebUntis Login Data",
-    "delete_confirm_title": "Delete WebUntis Data",
-    "delete_confirm_message": "This will delete your saved login credentials and course selection. You will need to login again.",
+    "title": "WebUntis",
+    "selected_course": "Selected course",
+    "no_data": "No course selected. Choose a course in the WebUntis tab.",
+    "delete_button": "Reset course selection",
+    "delete_confirm_title": "Reset course selection",
+    "delete_confirm_message": "This resets your selected course. Starred courses and personalized calendars are kept.",
     "delete_success_title": "Success",
-    "delete_success_message": "WebUntis data has been deleted. Please login again in the WebUntis tab.",
+    "delete_success_message": "Your course selection has been reset.",
     "delete_error_title": "Error",
-    "delete_error_message": "Failed to delete WebUntis data."
+    "delete_error_message": "Failed to reset the course selection."
   },
   "about": {
     "title": "About",
@@ -162,18 +162,6 @@
     },
     "calendar": {
       "more": "{count} more"
-    },
-    "login": {
-      "title": "WebUntis Login",
-      "username_placeholder": "Username",
-      "password_placeholder": "Password",
-      "save_credentials": "Save credentials",
-      "login_button": "Login",
-      "show_password": "Show password",
-      "hide_password": "Hide password",
-      "enter_credentials": "Please enter username and password",
-      "login_failed_title": "Login Failed",
-      "login_failed_message": "Please check your login details and try again."
     },
     "courseSelection": {
       "title": "Select Your Course",
@@ -281,7 +269,8 @@
   "errors": {
     "failed_to_load_courses": "Failed to load courses",
     "fetch_failed": "Fetch Failed",
-    "search_failed": "Search Failed"
+    "search_failed": "Search Failed",
+    "public_access_disabled": "WebUntis timetables are currently not publicly available at OTH. Please try again later."
   },
   "whatsNew": {
     "title": "What's New",
