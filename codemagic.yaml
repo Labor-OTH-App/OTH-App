@@ -81,7 +81,9 @@ definitions:
       distribution_type: app_store
       bundle_identifier: de.oth-regensburg.oth-app
     node: 26
-    xcode: latest
+    # Expo SDK 58 requires Xcode 26.4+ (https://docs.expo.dev/versions/latest/).
+    # Pinned so caches stay valid across Codemagic image updates; bump together with Expo SDK upgrades.
+    xcode: "27.2"
     vars:
       BUNDLE_ID: "de.oth-regensburg.oth-app"
 
