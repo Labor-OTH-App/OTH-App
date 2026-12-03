@@ -5,7 +5,7 @@ definitions:
 
   # --- Shared build limits ---
   # Hard cap per build: a hung build would otherwise be billed for the full duration
-  max_build_duration: &max_build_duration 35
+  max_build_duration: &max_build_duration 60
 
   # --- Shared steps ---
   install_dependencies: &install_dependencies
