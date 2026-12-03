@@ -13,15 +13,23 @@ definitions:
     script: npm ci --prefer-offline --no-audit --no-fund
 
   # --- Shared Android configuration ---
+  # ABIs passed to Gradle via -PreactNativeArchitectures:
+  # CI builds only need to compile; releases cover all real phones (Play requires 64-bit)
+  # plus x86_64 for Intel/AMD Chromebooks
+  android_abis_build: &android_abis_build "arm64-v8a"
+  android_abis_deploy: &android_abis_deploy "armeabi-v7a,arm64-v8a,x86_64"
+
+  android_vars: &android_vars
+    PACKAGE_NAME: "oth.oth_app"
+    GRADLE_JVM_ARGS: "-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError"
+
   android_environment: &android_environment
     android_signing:
       - oth_app_keystore
     groups:
       - google_play
     node: 26
-    vars:
-      PACKAGE_NAME: "oth.oth_app"
-      GRADLE_JVM_ARGS: "-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError"
+    vars: *android_vars
 
   android_cache: &android_cache
     cache_paths:
@@ -67,6 +75,7 @@ definitions:
         ./gradlew bundleRelease \
           --build-cache \
           -Dorg.gradle.jvmargs="$GRADLE_JVM_ARGS" \
+          -PreactNativeArchitectures="${ANDROID_ABIS:?ANDROID_ABIS must be set per workflow}" \
           -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
           -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
           -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
@@ -166,7 +175,11 @@ workflows:
     max_build_duration: *max_build_duration
     instance_type: *android_instance
     working_directory: src
-    environment: *android_environment
+    environment:
+      <<: *android_environment
+      vars:
+        <<: *android_vars
+        ANDROID_ABIS: *android_abis_build
     cache: *android_cache
     scripts: *android_scripts
     artifacts: *android_artifacts
@@ -176,7 +189,11 @@ workflows:
     max_build_duration: *max_build_duration
     instance_type: *android_instance
     working_directory: src
-    environment: *android_environment
+    environment:
+      <<: *android_environment
+      vars:
+        <<: *android_vars
+        ANDROID_ABIS: *android_abis_deploy
     cache: *android_cache
     scripts: *android_scripts
     artifacts: *android_artifacts
