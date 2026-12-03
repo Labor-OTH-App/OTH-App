@@ -21,6 +21,7 @@ definitions:
     node: 26
     vars:
       PACKAGE_NAME: "oth.oth_app"
+      GRADLE_JVM_ARGS: "-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError"
 
   android_cache: &android_cache
     cache_paths:
@@ -65,6 +66,7 @@ definitions:
         cd android
         ./gradlew bundleRelease \
           --build-cache \
+          -Dorg.gradle.jvmargs="$GRADLE_JVM_ARGS" \
           -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
           -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
           -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
