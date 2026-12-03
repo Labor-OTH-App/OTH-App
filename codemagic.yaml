@@ -3,6 +3,10 @@ definitions:
   android_instance: &android_instance linux_x2
   ios_instance: &ios_instance mac_mini_m2
 
+  # --- Shared build limits ---
+  # Hard cap per build: a hung build would otherwise be billed for the full duration
+  max_build_duration: &max_build_duration 35
+
   # --- Shared Android configuration ---
   android_environment: &android_environment
     android_signing:
@@ -145,7 +149,7 @@ workflows:
   # --- Android ---
   expo-android-build:
     name: Expo Android Build
-    max_build_duration: 120
+    max_build_duration: *max_build_duration
     instance_type: *android_instance
     working_directory: src
     environment: *android_environment
@@ -155,7 +159,7 @@ workflows:
 
   expo-android-deploy:
     name: Expo Android Deploy
-    max_build_duration: 120
+    max_build_duration: *max_build_duration
     instance_type: *android_instance
     working_directory: src
     environment: *android_environment
@@ -171,7 +175,7 @@ workflows:
   # --- iOS ---
   expo-ios-build:
     name: Expo iOS Build
-    max_build_duration: 120
+    max_build_duration: *max_build_duration
     instance_type: *ios_instance
     working_directory: src
     integrations:
@@ -183,7 +187,7 @@ workflows:
 
   expo-ios-deploy:
     name: Expo iOS Deploy
-    max_build_duration: 120
+    max_build_duration: *max_build_duration
     instance_type: *ios_instance
     working_directory: src
     integrations:
