@@ -7,6 +7,11 @@ definitions:
   # Hard cap per build: a hung build would otherwise be billed for the full duration
   max_build_duration: &max_build_duration 35
 
+  # --- Shared steps ---
+  install_dependencies: &install_dependencies
+    name: Install dependencies
+    script: npm ci --prefer-offline --no-audit --no-fund
+
   # --- Shared Android configuration ---
   android_environment: &android_environment
     android_signing:
@@ -23,8 +28,7 @@ definitions:
       - $HOME/.gradle/caches
 
   android_scripts: &android_scripts
-    - name: Install dependencies
-      script: npm ci
+    - *install_dependencies
 
     - name: Fetch latest build number
       script: |
@@ -83,8 +87,7 @@ definitions:
       - $HOME/Library/Caches/CocoaPods
 
   ios_scripts: &ios_scripts
-    - name: Install dependencies
-      script: npm ci
+    - *install_dependencies
 
     - name: Fetch latest build number
       script: |
