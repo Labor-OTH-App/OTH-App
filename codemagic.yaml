@@ -1,22 +1,44 @@
 definitions:
+  # --- Shared instance types ---
+  android_instance: &android_instance linux_x2
+  ios_instance: &ios_instance mac_mini_m2
+
+  # --- Shared build limits ---
+  # Hard cap per build: a hung build would otherwise be billed for the full duration
+  max_build_duration: &max_build_duration 60
+
+  # --- Shared steps ---
+  install_dependencies: &install_dependencies
+    name: Install dependencies
+    script: npm ci --prefer-offline --no-audit --no-fund
+
   # --- Shared Android configuration ---
+  # ABIs passed to Gradle via -PreactNativeArchitectures:
+  # CI builds only need to compile; releases cover all real phones (Play requires 64-bit)
+  # plus x86_64 for Intel/AMD Chromebooks
+  android_abis_build: &android_abis_build "arm64-v8a"
+  android_abis_deploy: &android_abis_deploy "armeabi-v7a,arm64-v8a,x86_64"
+
+  android_vars: &android_vars
+    PACKAGE_NAME: "oth.oth_app"
+    GRADLE_JVM_ARGS: "-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError"
+
   android_environment: &android_environment
     android_signing:
       - oth_app_keystore
     groups:
       - google_play
     node: 26
-    vars:
-      PACKAGE_NAME: "oth.oth_app"
+    vars: *android_vars
 
   android_cache: &android_cache
     cache_paths:
       - $HOME/.npm
       - $HOME/.gradle/caches
+      - $HOME/.gradle/wrapper
 
   android_scripts: &android_scripts
-    - name: Install dependencies
-      script: npm ci
+    - *install_dependencies
 
     - name: Fetch latest build number
       script: |
@@ -51,10 +73,18 @@ definitions:
       script: |
         cd android
         ./gradlew bundleRelease \
+          --build-cache \
+          -Dorg.gradle.jvmargs="$GRADLE_JVM_ARGS" \
+          -PreactNativeArchitectures="${ANDROID_ABIS:?ANDROID_ABIS must be set per workflow}" \
           -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
           -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
           -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
-          -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
+          -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD" \
+          && BUILD_STATUS=0 || BUILD_STATUS=$?
+
+        # Stop the daemon so it releases locks on ~/.gradle/caches before Codemagic saves the cache
+        ./gradlew --stop
+        exit $BUILD_STATUS
 
   android_artifacts: &android_artifacts
     - android/app/build/outputs/**/*.aab
@@ -65,7 +95,9 @@ definitions:
       distribution_type: app_store
       bundle_identifier: de.oth-regensburg.oth-app
     node: 26
-    xcode: latest
+    # Expo SDK 58 requires Xcode 26.4+ (https://docs.expo.dev/versions/latest/).
+    # Pinned so caches stay valid across Codemagic image updates; bump together with Expo SDK upgrades.
+    xcode: "27.2"
     vars:
       BUNDLE_ID: "de.oth-regensburg.oth-app"
 
@@ -75,8 +107,7 @@ definitions:
       - $HOME/Library/Caches/CocoaPods
 
   ios_scripts: &ios_scripts
-    - name: Install dependencies
-      script: npm ci
+    - *install_dependencies
 
     - name: Fetch latest build number
       script: |
@@ -141,20 +172,28 @@ workflows:
   # --- Android ---
   expo-android-build:
     name: Expo Android Build
-    max_build_duration: 120
-    instance_type: mac_mini_m2
+    max_build_duration: *max_build_duration
+    instance_type: *android_instance
     working_directory: src
-    environment: *android_environment
+    environment:
+      <<: *android_environment
+      vars:
+        <<: *android_vars
+        ANDROID_ABIS: *android_abis_build
     cache: *android_cache
     scripts: *android_scripts
     artifacts: *android_artifacts
 
   expo-android-deploy:
     name: Expo Android Deploy
-    max_build_duration: 120
-    instance_type: mac_mini_m2
+    max_build_duration: *max_build_duration
+    instance_type: *android_instance
     working_directory: src
-    environment: *android_environment
+    environment:
+      <<: *android_environment
+      vars:
+        <<: *android_vars
+        ANDROID_ABIS: *android_abis_deploy
     cache: *android_cache
     scripts: *android_scripts
     artifacts: *android_artifacts
@@ -167,8 +206,8 @@ workflows:
   # --- iOS ---
   expo-ios-build:
     name: Expo iOS Build
-    max_build_duration: 120
-    instance_type: mac_mini_m2
+    max_build_duration: *max_build_duration
+    instance_type: *ios_instance
     working_directory: src
     integrations:
       app_store_connect: OTH-APP
@@ -179,8 +218,8 @@ workflows:
 
   expo-ios-deploy:
     name: Expo iOS Deploy
-    max_build_duration: 120
-    instance_type: mac_mini_m2
+    max_build_duration: *max_build_duration
+    instance_type: *ios_instance
     working_directory: src
     integrations:
       app_store_connect: OTH-APP
