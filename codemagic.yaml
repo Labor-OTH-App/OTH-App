@@ -70,7 +70,12 @@ definitions:
           -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
           -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
           -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
-          -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
+          -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD" \
+          && BUILD_STATUS=0 || BUILD_STATUS=$?
+
+        # Stop the daemon so it releases locks on ~/.gradle/caches before Codemagic saves the cache
+        ./gradlew --stop
+        exit $BUILD_STATUS
 
   android_artifacts: &android_artifacts
     - android/app/build/outputs/**/*.aab
