@@ -26,6 +26,7 @@ definitions:
     cache_paths:
       - $HOME/.npm
       - $HOME/.gradle/caches
+      - $HOME/.gradle/wrapper
 
   android_scripts: &android_scripts
     - *install_dependencies
@@ -63,6 +64,7 @@ definitions:
       script: |
         cd android
         ./gradlew bundleRelease \
+          --build-cache \
           -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
           -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
           -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
