@@ -54,8 +54,11 @@ export class WebUntisNetworkError extends Error {
 }
 
 export class WebUntisHttpError extends Error {
-  constructor(public readonly status: number) {
+  readonly status: number;
+
+  constructor(status: number) {
     super(`HTTP error! status: ${status}`);
+    this.status = status;
     this.name = "WebUntisHttpError";
   }
 }
@@ -68,11 +71,11 @@ export class WebUntisSessionExpiredError extends Error {
 }
 
 export class WebUntisRpcError extends Error {
-  constructor(
-    public readonly code: number,
-    message: string,
-  ) {
+  readonly code: number;
+
+  constructor(code: number, message: string) {
     super(message);
+    this.code = code;
     this.name = "WebUntisRpcError";
   }
 }
@@ -132,7 +135,11 @@ export class WebUntisClient {
   private sessionId: string | null = null;
   private username: string = "";
 
-  constructor(private onUnautenticated?: () => void) {}
+  private onUnautenticated?: () => void;
+
+  constructor(onUnautenticated?: () => void) {
+    this.onUnautenticated = onUnautenticated;
+  }
 
   private isDemoMode(): boolean {
     return this.sessionId === DEMO_SESSION_ID;
