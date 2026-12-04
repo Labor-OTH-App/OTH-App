@@ -62,7 +62,6 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
-    "@react-native/babel-preset": "0.83.10",
     "@types/react": "19.3.0",
     "@typescript-eslint/eslint-plugin": "8.72.1",
     "@typescript-eslint/parser": "8.72.1",
