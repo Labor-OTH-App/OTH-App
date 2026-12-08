@@ -7,40 +7,36 @@ import { initReactI18next } from "react-i18next";
 
 const LANGUAGE_STORAGE_KEY = "user-language";
 const SUPPORTED_LANGUAGES = ["de", "en"];
+const DEFAULT_LANGUAGE = "en";
 
 const resources = { en: { translation: en }, de: { translation: de } };
 
+function getDeviceLocale(): string {
+  return (
+    Localization.getLocales().at(0)?.languageTag ||
+    Intl.DateTimeFormat().resolvedOptions().locale
+  );
+}
+
 async function getInitialLanguage(): Promise<string> {
-  try {
-    const saved = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (saved) {
-      return saved;
-    }
-  } catch {
-    // Storage unavailable: fall back to the device language.
-  }
-  try {
-    const localeStr =
-      Localization.getLocales()[0].languageTag ||
-      Intl.DateTimeFormat().resolvedOptions().locale;
-    const device = localeStr.split(/[-_]/)[0] ?? "en";
-    return SUPPORTED_LANGUAGES.includes(device) ? device : "en";
-  } catch {
-    return "en";
-  }
+  const saved = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY).catch(
+    () => null,
+  );
+  return saved || getDeviceLocale();
 }
 
 const i18n = createInstance();
 
 void i18n.use(initReactI18next).init({
   resources,
-  lng: "en",
-  fallbackLng: "en",
+  lng: DEFAULT_LANGUAGE,
+  fallbackLng: DEFAULT_LANGUAGE,
+  supportedLngs: SUPPORTED_LANGUAGES,
   interpolation: { escapeValue: false },
   react: { useSuspense: false },
 });
 
-void getInitialLanguage().then((lang) => i18n.changeLanguage(lang));
+void getInitialLanguage().then(i18n.changeLanguage);
 
 export function setAppLanguage(lang: string) {
   void i18n.changeLanguage(lang);
