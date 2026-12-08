@@ -6,10 +6,10 @@ import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 
 const LANGUAGE_STORAGE_KEY = "user-language";
-const SUPPORTED_LANGUAGES = ["de", "en"];
 const DEFAULT_LANGUAGE = "en";
 
 const resources = { en: { translation: en }, de: { translation: de } };
+const SUPPORTED_LANGUAGES = Object.keys(resources);
 
 function getDeviceLocale(): string {
   return (
