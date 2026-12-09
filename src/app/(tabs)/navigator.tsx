@@ -10,7 +10,7 @@ export const options = {
 
 export default function NavigatorScreen() {
   const { colors } = useAppTheme();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [hasError, setHasError] = useState(false);
   const [webViewKey, setWebViewKey] = useState(0);
 
@@ -21,7 +21,7 @@ export default function NavigatorScreen() {
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.errorContainer}>
           <Text style={[styles.errorText, { color: colors.text }]}>
-            Failed to load page. Check your connection.
+            {t("common.error_loading")}
           </Text>
           <Pressable
             style={[styles.retryButton, { backgroundColor: colors.primary }]}
@@ -30,7 +30,7 @@ export default function NavigatorScreen() {
               setWebViewKey((k) => k + 1);
             }}
           >
-            <Text style={styles.retryText}>Retry</Text>
+            <Text style={styles.retryText}>{t("common.retry")}</Text>
           </Pressable>
         </View>
       </View>

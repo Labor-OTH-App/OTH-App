@@ -1,4 +1,8 @@
 {
+  "common": {
+    "error_loading": "Failed to load page. Check your connection.",
+    "retry": "Retry"
+  },
   "home": {
     "greeting": {
       "morning": "Good morning",
@@ -57,8 +61,17 @@
     "error_loading": "Failed to load the job board. Check your connection.",
     "error_retry": "Retry"
   },
+  "notificationPrimer": {
+    "title": "Stay up to date",
+    "description": "Get notified about mensa menus, campus news, events and more.",
+    "accept": "Enable notifications",
+    "decline": "Not now"
+  },
   "notifications": {
     "title": "Notifications",
+    "subscribed": "Subscribed successfully",
+    "unsubscribed": "Unsubscribed successfully",
+    "error": "Failed to update subscription",
     "topics": {
       "news": "General News",
       "mensa": "Mensa Updates",
@@ -82,7 +95,8 @@
     "webuntis": "WebUntis",
     "news": "News",
     "settings": "Settings",
-    "more": "More"
+    "more": "More",
+    "bus": "Bus"
   },
   "appearance": {
     "title": "Appearance",

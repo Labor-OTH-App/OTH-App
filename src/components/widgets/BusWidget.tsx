@@ -24,7 +24,7 @@ export function BusWidget({ editMode, dragHandle }: BusWidgetProps) {
 
   return (
     <WidgetShell
-      title="Bus"
+      title={t("tabs.bus")}
       icon={
         <Ionicons name="bus-outline" size={18} color={colors.textSecondary} />
       }
