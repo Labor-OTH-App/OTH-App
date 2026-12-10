@@ -1,6 +1,12 @@
 // Client for the public WebUntis REST API used by the WebUntis website.
 // Caching is handled by react-query.
 
+import {
+  getMonday,
+  parseUntisDateTime,
+  toIsoDate,
+} from "@/utils/untis-helpers";
+
 const API_URL =
   "https://othr.webuntis.com/WebUntis/api/public/timetable/weekly";
 const CLIENT = "OTH-APP";
@@ -84,12 +90,15 @@ export type UntisLesson = {
   type?: string;
 };
 
-export enum UntisElementType {
-  Class = 1,
-  Teacher = 2,
-  Subject = 3,
-  Room = 4,
-}
+export const UntisElementType = {
+  Class: 1,
+  Teacher: 2,
+  Subject: 3,
+  Room: 4,
+} as const;
+
+export type UntisElementType =
+  (typeof UntisElementType)[keyof typeof UntisElementType];
 
 type PageConfigResponse = {
   data?: {
@@ -125,30 +134,16 @@ type WeeklyDataResponse = {
   };
 };
 
-// Date as YYYYMMDD int -> local Date (midnight)
-function untisDateToDate(date: number): Date {
-  return new Date(
-    Math.floor(date / 10000),
-    (Math.floor(date / 100) % 100) - 1,
-    date % 100,
-  );
-}
-
-function toIsoDateString(d: Date): string {
-  const y = d.getFullYear();
-  const m = (d.getMonth() + 1).toString().padStart(2, "0");
-  const day = d.getDate().toString().padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-
 // ISO dates of the Mondays of every week overlapping [startDate, endDate]
 function weekStartsInRange(startDate: number, endDate: number): string[] {
-  const monday = untisDateToDate(startDate);
-  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-  const end = untisDateToDate(endDate);
+  const end = parseUntisDateTime(endDate, 0);
   const weeks: string[] = [];
-  for (const d = monday; d <= end; d.setDate(d.getDate() + 7)) {
-    weeks.push(toIsoDateString(d));
+  for (
+    const d = getMonday(parseUntisDateTime(startDate, 0));
+    d <= end;
+    d.setDate(d.getDate() + 7)
+  ) {
+    weeks.push(toIsoDate(d));
   }
   return weeks;
 }

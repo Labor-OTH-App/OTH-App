@@ -1,7 +1,8 @@
 import { TextPromptModal, TimetableView } from "@/components/untis";
 import { LectureDetailModal } from "@/components/untis/lecture-detail-modal";
 import { useAppTheme } from "@/contexts/theme-context";
-import { formatTimeForDisplay, getMonday } from "@/utils/untis-helpers";
+import { getMonday } from "@/utils/untis-helpers";
+import { getLectureDetails, type LectureDetails } from "@/utils/untis-lesson";
 import {
   loadCoursePrefs,
   makePersonalized,
@@ -105,32 +106,10 @@ function Timetable({ classId, courseName }: TimetableProps) {
   const queryClient = useQueryClient();
 
   const [pcNameModal, setPcNameModal] = useState(false);
-  const [lecturePopup, setLecturePopup] = useState<{
-    title: string;
-    time: string;
-    location?: string;
-    lecturers?: string;
-  } | null>(null);
+  const [lecturePopup, setLecturePopup] = useState<LectureDetails | null>(null);
 
   const handlePressEvent = useCallback((event: OnEventResponse) => {
-    const startDate = new Date(event.start.dateTime ?? "");
-    const endDate = new Date(event.end.dateTime ?? "");
-    const start = formatTimeForDisplay(
-      startDate.getHours(),
-      startDate.getMinutes(),
-    );
-    const end = formatTimeForDisplay(endDate.getHours(), endDate.getMinutes());
-    const location =
-      typeof event.location === "string" ? event.location : undefined;
-    setLecturePopup({
-      title: event.fullTitle || event.title || "",
-      time: `${start} - ${end}`,
-      location: location || undefined,
-      lecturers:
-        typeof event.lecturers === "string" && event.lecturers
-          ? event.lecturers
-          : undefined,
-    });
+    setLecturePopup(getLectureDetails(event));
   }, []);
 
   const handlePCNameSubmit = useCallback(

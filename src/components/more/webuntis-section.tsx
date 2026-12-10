@@ -42,7 +42,6 @@ export function WebUntisSection() {
             try {
               await deleteCoursePrefs();
               queryClient.setQueryData([COURSE_PREFS_QUERY_KEY], null);
-              queryClient.removeQueries({ queryKey: ["courses"] });
               Alert.alert(
                 t("webuntis.delete_success_title"),
                 t("webuntis.delete_success_message"),

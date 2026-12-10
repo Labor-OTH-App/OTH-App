@@ -1,23 +1,23 @@
-import { useUntisContext } from "@/contexts/untis-client-context";
-import { useMemo, useState } from "react";
 import { type BuildingCode, BUILDINGS_MAP } from "@/config/buildings";
+import { useUntisContext } from "@/contexts/untis-client-context";
 import {
-  type QueryClient,
-  usePrefetchQuery,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
-import {
-  type UntisLesson,
-  type WebUntisClient,
   type UntisElement,
   UntisElementType,
+  type UntisLesson,
+  type WebUntisClient,
 } from "@/services/webuntis-client";
 import {
   formatDateToUntis,
   getMonday,
   parseUntisDateTime,
 } from "@/utils/untis-helpers";
+import {
+  type QueryClient,
+  usePrefetchQuery,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import { Platform } from "react-native";
 
 export type UseFreeRoomsOptions = {
@@ -39,6 +39,8 @@ export type UseFreeRoomsResult = {
 };
 
 type RoomOccupancy = { startTime: number; endTime: number }[];
+
+type OccupancyByRoom = Record<number, RoomOccupancy>;
 
 const ROOM_TIMETABLE_STALE_TIME = 10 * 60 * 1000;
 
@@ -83,11 +85,17 @@ async function fetchRoomOccupancy(
   rooms: readonly UntisElement[],
   date: number,
   batchSize: number,
-): Promise<Map<number, RoomOccupancy>> {
+  signal: AbortSignal,
+): Promise<OccupancyByRoom> {
   const { monday, sunday } = getWeekBounds(date);
-  const occupancy = new Map<number, RoomOccupancy>();
+  const occupancy: OccupancyByRoom = {};
 
   for (let i = 0; i < rooms.length; i += batchSize) {
+    // A newer search replaced this one: stop before sending the next batch
+    if (signal.aborted) {
+      throw new Error("Room search was cancelled");
+    }
+
     const batch = rooms.slice(i, i + batchSize);
     const results = await Promise.all(
       batch.map(({ id }) =>
@@ -96,20 +104,17 @@ async function fetchRoomOccupancy(
           queryFn: () =>
             client.getTimetable(id, monday, sunday, UntisElementType.Room),
           staleTime: ROOM_TIMETABLE_STALE_TIME,
+          // A room week is large: keep it out of the 24h persisted cache
+          gcTime: ROOM_TIMETABLE_STALE_TIME,
         }),
       ),
     );
 
     batch.forEach(({ id }, index) => {
       const lessons: UntisLesson[] = results[index] ?? [];
-      occupancy.set(
-        id,
-        lessons
-          .filter(
-            (lesson) => lesson.date === date && lesson.type !== "CANCELLED",
-          )
-          .map(({ startTime, endTime }) => ({ startTime, endTime })),
-      );
+      occupancy[id] = lessons
+        .filter((lesson) => lesson.date === date && lesson.type !== "CANCELLED")
+        .map(({ startTime, endTime }) => ({ startTime, endTime }));
     });
   }
 
@@ -171,18 +176,17 @@ export function useFreeRooms(
       appliedRoomSearchDate,
       candidateRooms.map(({ id }) => id),
     ],
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       fetchRoomOccupancy(
         client,
         queryClient,
         candidateRooms,
         appliedRoomSearchDate,
         Platform.OS === "ios" ? 5 : 15,
+        signal,
       ),
     enabled: enabled && roomsQuery.isSuccess,
     staleTime: ROOM_TIMETABLE_STALE_TIME,
-    // Map is not JSON-serializable, keep it out of the persisted cache
-    gcTime: 0,
     refetchOnWindowFocus: false,
   });
 
@@ -200,7 +204,7 @@ export function useFreeRooms(
       return [];
     }
     return candidateRooms.filter(({ id }) => {
-      const occupiedSlots = occupiedRooms.get(id) ?? [];
+      const occupiedSlots = occupiedRooms[id] ?? [];
       const hasConflict = occupiedSlots.some(
         ({ startTime, endTime }) =>
           !(endTime <= appliedRoomStartTime || startTime >= appliedRoomEndTime),

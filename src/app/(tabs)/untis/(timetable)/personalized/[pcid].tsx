@@ -9,7 +9,8 @@ import {
   type LectureDetailAction,
 } from "@/components/untis/lecture-detail-modal";
 import { useAppTheme } from "@/contexts/theme-context";
-import { formatTimeForDisplay, getMonday } from "@/utils/untis-helpers";
+import { getMonday } from "@/utils/untis-helpers";
+import { getLectureDetails, type LectureDetails } from "@/utils/untis-lesson";
 import {
   loadPersonalizedList,
   savePersonalizedList,
@@ -248,30 +249,13 @@ export default function PersonalTimetablePage() {
     [personalized, persistPersonalized],
   );
 
-  const [lecturePopup, setLecturePopup] = useState<{
-    title: string;
-    time: string;
-    location?: string;
-    lecturers?: string;
-    actions: LectureDetailAction[];
-  } | null>(null);
+  const [lecturePopup, setLecturePopup] = useState<
+    (LectureDetails & { actions: LectureDetailAction[] }) | null
+  >(null);
 
   const handlePressEvent = useCallback(
     (event: OnEventResponse) => {
       lastEventPressRef.current = Date.now();
-      const startDate = new Date(event.start.dateTime ?? "");
-      const endDate = new Date(event.end.dateTime ?? "");
-      const start = formatTimeForDisplay(
-        startDate.getHours(),
-        startDate.getMinutes(),
-      );
-      const end = formatTimeForDisplay(
-        endDate.getHours(),
-        endDate.getMinutes(),
-      );
-      const title = event.fullTitle || event.title || "";
-      const location =
-        typeof event.location === "string" ? event.location : undefined;
       const actions: LectureDetailAction[] = [];
 
       if (isEditing && personalized) {
@@ -313,16 +297,7 @@ export default function PersonalTimetablePage() {
         }
       }
 
-      setLecturePopup({
-        title,
-        time: `${start} - ${end}`,
-        location: location || undefined,
-        lecturers:
-          typeof event.lecturers === "string" && event.lecturers
-            ? event.lecturers
-            : undefined,
-        actions,
-      });
+      setLecturePopup({ ...getLectureDetails(event), actions });
     },
     [isEditing, personalized, persistPersonalized, removeCustomCourse, t],
   );

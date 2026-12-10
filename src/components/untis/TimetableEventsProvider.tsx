@@ -10,7 +10,6 @@ import {
 import {
   untisLessonToCalendarEvent,
   type TimetableEvent,
-  type TimetableLesson,
 } from "@/utils/untis-lesson";
 import {
   useInfiniteQuery,
@@ -205,7 +204,7 @@ function dataToEvents(data?: InfiniteData<TimetablePage>) {
 
   const existingIds = new Set<string>();
   const events = data.pages.flatMap(({ lessons }) =>
-    lessons.reduce<TimetableEvent[]>((pageEvents, lesson: TimetableLesson) => {
+    lessons.reduce<TimetableEvent[]>((pageEvents, lesson) => {
       const event = untisLessonToCalendarEvent(lesson);
       const { id } = event;
 
