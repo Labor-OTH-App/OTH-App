@@ -11,13 +11,13 @@ export const APP_CHANGELOG = [
     version: "3.0.6",
     changes: {
       en: [
-        "WebUntis: No login needed anymore, saved login data is removed.",
+        "WebUntis: No login needed anymore.",
         "WebUntis: Lecturers are shown for each lesson.",
         "Job Board available in the More tab.",
         "Mensa: Fixed layout on iOS.",
       ],
       de: [
-        "WebUntis: Keine Anmeldung mehr nötig, gespeicherte Anmeldedaten werden gelöscht.",
+        "WebUntis: Keine Anmeldung mehr nötig.",
         "WebUntis: Dozierende werden bei jeder Veranstaltung angezeigt.",
         "Hochschuljobbörse unter „Mehr“ verfügbar.",
         "Mensa: Darstellung unter iOS korrigiert.",
