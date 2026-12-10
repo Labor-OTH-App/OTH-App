@@ -121,11 +121,12 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
       : "en";
 
     const renderEvent = useCallback((event: PackedEvent) => {
-      const location = event.location;
+      const { location, lecturers } = event;
       return (
         <LectureEvent
           title={event.title}
           location={typeof location === "string" ? location : undefined}
+          lecturers={typeof lecturers === "string" ? lecturers : undefined}
           color={event.color}
           start={event.start}
           end={event.end}

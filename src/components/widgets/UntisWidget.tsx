@@ -21,8 +21,8 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
 
   const loading = result === null;
 
-  // Hidden when no credentials/course set up
-  if (!loading && result.type === "no_credentials") {
+  // Hidden when no course is set up
+  if (!loading && result.type === "no_course") {
     return null;
   }
 

@@ -21,6 +21,7 @@ type LectureDetailModalProps = {
   title: string;
   time: string;
   location?: string;
+  lecturers?: string;
   actions?: LectureDetailAction[];
   closeLabel: string;
   onClose: () => void;
@@ -31,6 +32,7 @@ export function LectureDetailModal({
   title,
   time,
   location,
+  lecturers,
   actions,
   closeLabel,
   onClose,
@@ -86,6 +88,18 @@ export function LectureDetailModal({
               />
               <Text style={[styles.meta, { color: colors.text }]}>
                 {location}
+              </Text>
+            </View>
+          )}
+          {!!lecturers && (
+            <View style={styles.metaRow}>
+              <Ionicons
+                name="person-outline"
+                size={18}
+                color={colors.textSecondary}
+              />
+              <Text style={[styles.meta, { color: colors.text }]}>
+                {lecturers}
               </Text>
             </View>
           )}

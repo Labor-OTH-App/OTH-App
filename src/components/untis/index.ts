@@ -1,6 +1,5 @@
 export { CourseSelection } from "./course-selection";
 export type { CourseInfo } from "./course-selection";
-export { LoginForm } from "./login-form";
 export {
   ActionSheetModal,
   AddSubjectModal,

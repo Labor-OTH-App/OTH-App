@@ -8,6 +8,23 @@ export type ChangelogEntry = {
 
 export const APP_CHANGELOG = [
   {
+    version: "3.0.6",
+    changes: {
+      en: [
+        "WebUntis: No login needed anymore. Timetables and room search work without an account, and saved login data is deleted from your device.",
+        "WebUntis: Lecturers are now shown for each lesson.",
+        "WebUntis: Free room search is much faster.",
+        "WebUntis: Clear message when OTH timetables are not publicly available.",
+      ],
+      de: [
+        "WebUntis: Keine Anmeldung mehr nötig. Stundenpläne und Raumsuche funktionieren ohne Account, gespeicherte Anmeldedaten werden vom Gerät gelöscht.",
+        "WebUntis: Die Dozierenden werden jetzt bei jeder Veranstaltung angezeigt.",
+        "WebUntis: Die Suche nach freien Räumen ist deutlich schneller.",
+        "WebUntis: Klarer Hinweis, wenn die OTH-Stundenpläne nicht öffentlich verfügbar sind.",
+      ],
+    },
+  },
+  {
     version: "3.0.5",
     changes: {
       en: ["WebUntis: Improved feedback when entering wrong credentials."],

@@ -1,36 +1,35 @@
 import {
-  deleteAllUntisData,
-  hasStoredCredentials,
+  COURSE_PREFS_QUERY_KEY,
+  deleteCoursePrefs,
+  loadCoursePrefs,
 } from "@/utils/untis-storage";
-
-import { useUntisContext } from "@/contexts/untis-client-context";
+import { usePersonalizedList } from "@/utils/untis-courses";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
 import { RowItem, SectionHeader, SettingsCard } from "./shared";
 
 export function WebUntisSection() {
-  const { logout } = useUntisContext();
-  const [hasWebUntisData, setHasWebUntisData] = useState(false);
-  const [username, setUsername] = useState<string | null>(null);
   const { t } = useTranslation();
   const router = useRouter();
+  const queryClient = useQueryClient();
 
-  useEffect(() => {
-    let cancelled = false;
-    void hasStoredCredentials().then(({ hasCredentials, username: name }) => {
-      if (!cancelled) {
-        setHasWebUntisData(hasCredentials);
-        setUsername(name);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { data: prefs } = useQuery({
+    queryKey: [COURSE_PREFS_QUERY_KEY],
+    queryFn: loadCoursePrefs,
+    staleTime: Infinity,
+    networkMode: "always",
+  });
+  const { data: personalizedList = [] } = usePersonalizedList();
 
-  const handleDelete = () => {
+  const courseName = !prefs
+    ? null
+    : "pcid" in prefs
+      ? (personalizedList.find(({ id }) => id === prefs.pcid)?.name ?? "")
+      : prefs.courseName;
+
+  const handleReset = () => {
     Alert.alert(
       t("webuntis.delete_confirm_title"),
       t("webuntis.delete_confirm_message"),
@@ -41,9 +40,8 @@ export function WebUntisSection() {
           style: "destructive",
           onPress: async () => {
             try {
-              await Promise.all([deleteAllUntisData(), logout()]);
-              setHasWebUntisData(false);
-              setUsername(null);
+              await deleteCoursePrefs();
+              queryClient.setQueryData([COURSE_PREFS_QUERY_KEY], null);
               Alert.alert(
                 t("webuntis.delete_success_title"),
                 t("webuntis.delete_success_message"),
@@ -64,25 +62,25 @@ export function WebUntisSection() {
     <>
       <SectionHeader label={t("webuntis.title")} />
       <SettingsCard>
-        {hasWebUntisData ? (
+        {courseName !== null ? (
           <>
             <RowItem
-              icon="person-outline"
-              label={t("webuntis.saved")}
-              value={username ?? ""}
+              icon="calendar-outline"
+              label={t("webuntis.selected_course")}
+              value={courseName}
               hideDivider={false}
             />
             <RowItem
               icon="trash-outline"
               label={t("webuntis.delete_button")}
-              onPress={handleDelete}
+              onPress={handleReset}
               danger
               hideDivider
             />
           </>
         ) : (
           <RowItem
-            icon="log-in-outline"
+            icon="calendar-outline"
             label={t("webuntis.no_data")}
             onPress={() => router.push("/untis")}
             hideDivider
