@@ -1,6 +1,5 @@
 import { useUntisContext } from "@/contexts/untis-client-context";
 import type { UntisLesson } from "@/services/webuntis-client";
-import { useAutologin } from "@/utils/untis-autologin";
 import { PERSONALIZED_LIST_QUERY_KEY } from "@/utils/untis-courses";
 import {
   formatDateToUntis,
@@ -28,17 +27,15 @@ export type CurrentLesson = {
 export type CurrentLessonResult =
   | { type: "lesson"; lesson: CurrentLesson }
   | { type: "free" }
-  | { type: "no_credentials" }
+  | { type: "no_course" }
   | { type: "error" };
 
 /**
  * Returns the route to navigate to when tapping the Untis widget.
- * Resolves to the timetable (plain or personalized) when a course is selected
- * and the user is logged in, otherwise falls back to the course selection screen.
+ * Resolves to the timetable (plain or personalized) when a course is selected,
+ * otherwise falls back to the course selection screen.
  */
 export function useUntisTargetRoute(): string {
-  const { isLoggedIn } = useAutologin();
-
   const { data: prefs } = useQuery({
     queryKey: [COURSE_PREFS_QUERY_KEY],
     queryFn: loadCoursePrefs,
@@ -46,8 +43,12 @@ export function useUntisTargetRoute(): string {
     networkMode: "always",
   });
 
-  if (!isLoggedIn || !prefs) return "/untis";
-  if ("pcid" in prefs) return `/untis/personalized/${prefs.pcid}`;
+  if (!prefs) {
+    return "/untis";
+  }
+  if ("pcid" in prefs) {
+    return `/untis/personalized/${prefs.pcid}`;
+  }
   return `/untis/${prefs.classId}`;
 }
 
@@ -85,7 +86,9 @@ function customCourseToCandidate(
 ): LessonCandidate | null {
   const jsDay = now.getDay();
   const dotw = jsDay === 0 ? 7 : jsDay; // 1 = Mon … 7 = Sun
-  if (cc.dayOfWeek !== dotw) return null;
+  if (cc.dayOfWeek !== dotw) {
+    return null;
+  }
 
   const interval = cc.weekInterval && cc.weekInterval > 0 ? cc.weekInterval : 1;
   if (interval > 1 && cc.firstDate) {
@@ -101,13 +104,17 @@ function customCourseToCandidate(
         (toMonday(now).getTime() - toMonday(first).getTime()) /
           (7 * 24 * 60 * 60 * 1000),
       );
-      if (diffWeeks < 0 || diffWeeks % interval !== 0) return null;
+      if (diffWeeks < 0 || diffWeeks % interval !== 0) {
+        return null;
+      }
     }
   }
 
   const [sh, sm] = cc.startTime.split(":").map(Number);
   const [eh, em] = cc.endTime.split(":").map(Number);
-  if ([sh, sm, eh, em].some((v) => isNaN(v ?? NaN))) return null;
+  if ([sh, sm, eh, em].some((v) => isNaN(v ?? NaN))) {
+    return null;
+  }
   return {
     subjectName: cc.title,
     room: cc.location ?? "",
@@ -147,7 +154,6 @@ function candidateToResult(
  */
 export function useCurrentLesson(): CurrentLessonResult | null {
   const { client } = useUntisContext();
-  const { isLoggedIn, isLoading: isLoginLoading } = useAutologin();
 
   const { data: prefs, isLoading: isPrefsLoading } = useQuery({
     queryKey: [COURSE_PREFS_QUERY_KEY],
@@ -167,12 +173,20 @@ export function useCurrentLesson(): CurrentLessonResult | null {
   });
 
   const resolvedPrefs = useMemo(() => {
-    if (isPrefsLoading) return null;
-    if (!prefs) return "no_prefs" as const;
+    if (isPrefsLoading) {
+      return null;
+    }
+    if (!prefs) {
+      return "no_prefs" as const;
+    }
     if ("pcid" in prefs) {
-      if (isPcListLoading) return null;
+      if (isPcListLoading) {
+        return null;
+      }
       const pc = personalizedList.find((p) => p.id === prefs.pcid) ?? null;
-      if (!pc) return "no_prefs" as const;
+      if (!pc) {
+        return "no_prefs" as const;
+      }
       return { classId: parseInt(pc.baseClassId), pc };
     }
     return { classId: parseInt(prefs.classId), pc: null };
@@ -189,25 +203,40 @@ export function useCurrentLesson(): CurrentLessonResult | null {
     return () => clearInterval(id);
   }, []);
 
-  const { data: timetable, isLoading: isTimetableLoading } = useQuery({
+  const {
+    data: timetable,
+    isLoading: isTimetableLoading,
+    isError: isTimetableError,
+  } = useQuery({
     queryKey: ["timetable-widget", classId],
     queryFn: async () => {
+      if (classId == null) {
+        throw new Error("No class selected for timetable");
+      }
       const monday = getMonday(now);
       const startDate = formatDateToUntis(monday);
       const friday = new Date(monday);
       friday.setDate(monday.getDate() + 4);
       const endDate = formatDateToUntis(friday);
-      return client.getTimetable(classId!, startDate, endDate);
+      return client.getTimetable(classId, startDate, endDate);
     },
-    enabled: isLoggedIn && classId != null,
+    enabled: classId != null,
     staleTime: 5 * 60 * 1000,
   });
 
   return useMemo<CurrentLessonResult | null>(() => {
-    if (isLoginLoading || resolvedPrefs === null) return null;
-    if (resolvedPrefs === "no_prefs") return { type: "no_credentials" };
-    if (!isLoggedIn) return { type: "error" };
-    if (isTimetableLoading || !timetable) return null;
+    if (resolvedPrefs === null) {
+      return null;
+    }
+    if (resolvedPrefs === "no_prefs") {
+      return { type: "no_course" };
+    }
+    if (isTimetableError) {
+      return { type: "error" };
+    }
+    if (isTimetableLoading || !timetable) {
+      return null;
+    }
 
     const { pc } = resolvedPrefs;
     const hiddenIds = pc ? new Set(pc.hiddenSubjectIds) : null;
@@ -247,12 +276,5 @@ export function useCurrentLesson(): CurrentLessonResult | null {
     }
 
     return candidateToResult(target, !!current);
-  }, [
-    isLoginLoading,
-    resolvedPrefs,
-    isLoggedIn,
-    isTimetableLoading,
-    timetable,
-    now,
-  ]);
+  }, [resolvedPrefs, isTimetableLoading, isTimetableError, timetable, now]);
 }

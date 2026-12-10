@@ -1,55 +1,45 @@
-/* eslint-disable */
 import de from "@/locales/de.json";
 import en from "@/locales/en.json";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Localization from "expo-localization";
-import i18n from "i18next";
+import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 
 const LANGUAGE_STORAGE_KEY = "user-language";
+const DEFAULT_LANGUAGE = "en";
 
 const resources = { en: { translation: en }, de: { translation: de } };
+const SUPPORTED_LANGUAGES = Object.keys(resources);
 
-async function getInitialLanguage() {
-  try {
-    const saved = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (saved) {
-      return saved;
-    }
-  } catch {}
-  try {
-    // expo-localization >= 15 exposes getLocales() instead of .locale/.locales
-    let localeStr: string | undefined = undefined;
-    const locales = Localization.getLocales();
-    if (locales.length > 0) {
-      localeStr = locales[0]?.languageTag;
-    }
-    // Fallback to Intl if expo-localization is unavailable
-    if (!localeStr && typeof Intl !== "undefined" && Intl.DateTimeFormat) {
-      const resolved = Intl.DateTimeFormat().resolvedOptions();
-      localeStr = resolved?.locale;
-    }
-
-    const device = (localeStr || "en").toString().split(/[-_]/)[0] ?? "en";
-    return ["de", "en"].includes(device) ? device : "en";
-  } catch (e) {
-    return "en";
-  }
+function getDeviceLocale(): string {
+  return (
+    Localization.getLocales().at(0)?.languageTag ||
+    Intl.DateTimeFormat().resolvedOptions().locale
+  );
 }
+
+async function getInitialLanguage(): Promise<string> {
+  const saved = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY).catch(
+    () => null,
+  );
+  return saved || getDeviceLocale();
+}
+
+const i18n = createInstance();
 
 void i18n.use(initReactI18next).init({
   resources,
-  lng: "en",
-  fallbackLng: "en",
-  compatibilityJSON: "v4",
+  lng: DEFAULT_LANGUAGE,
+  fallbackLng: DEFAULT_LANGUAGE,
+  supportedLngs: SUPPORTED_LANGUAGES,
   interpolation: { escapeValue: false },
   react: { useSuspense: false },
 });
 
-getInitialLanguage().then((lang) => i18n.changeLanguage(lang));
+void getInitialLanguage().then(i18n.changeLanguage);
 
 export function setAppLanguage(lang: string) {
-  i18n.changeLanguage(lang);
+  void i18n.changeLanguage(lang);
   AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, lang).catch(() => {});
 }
 

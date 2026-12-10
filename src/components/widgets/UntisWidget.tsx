@@ -1,5 +1,6 @@
 import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
+import { localizeTime } from "@/utils/untis-helpers";
 import { useCurrentLesson, useUntisTargetRoute } from "@/utils/untis-timetable";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
@@ -15,14 +16,14 @@ type UntisWidgetProps = {
 
 export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
   const { colors } = useAppTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const result = useCurrentLesson();
   const targetRoute = useUntisTargetRoute();
 
   const loading = result === null;
 
-  // Hidden when no credentials/course set up
-  if (!loading && result.type === "no_credentials") {
+  // Hidden when no course is set up
+  if (!loading && result.type === "no_course") {
     return null;
   }
 
@@ -68,7 +69,8 @@ export function UntisWidget({ editMode, dragHandle }: UntisWidgetProps) {
             )}
           </View>
           <Text style={s.time}>
-            {result.lesson.startTime} – {result.lesson.endTime}
+            {localizeTime(result.lesson.startTime, i18n.language)} –{" "}
+            {localizeTime(result.lesson.endTime, i18n.language)}
           </Text>
         </View>
       ) : result.type === "free" ? (

@@ -1,4 +1,8 @@
 {
+  "common": {
+    "error_loading": "Die Seite konnte nicht geladen werden. Bitte prüfe deine Internetverbindung.",
+    "retry": "Erneut versuchen"
+  },
   "home": {
     "greeting": {
       "morning": "Guten Morgen",
@@ -31,12 +35,14 @@
     }
   },
   "quicklinks": {
+    "navigator": "Navigator",
     "elearning": "E-Learning",
     "hisinone": "HISinOne",
     "ptp": "Prüfungstermine",
     "email": "E-Mail",
     "openinghours": "Öffnungszeiten",
-    "semestercalendar": "Semesterkalender"
+    "semestercalendar": "Semesterkalender",
+    "jobboard": "Jobbörse"
   },
   "more": {
     "title": "Mehr",
@@ -50,8 +56,22 @@
       "no_mail_client": "Keine Mail-App gefunden. Bitte sende uns eine E-Mail an {{email}}."
     }
   },
+  "jobboard": {
+    "title": "Hochschuljobbörse",
+    "error_loading": "Die Hochschuljobbörse konnte nicht geladen werden. Bitte prüfe deine Internetverbindung.",
+    "error_retry": "Erneut versuchen"
+  },
+  "notificationPrimer": {
+    "title": "Bleib auf dem Laufenden",
+    "description": "Erhalte Benachrichtigungen zu Speiseplänen, Campus-News, Veranstaltungen und mehr.",
+    "accept": "Benachrichtigungen aktivieren",
+    "decline": "Nicht jetzt"
+  },
   "notifications": {
     "title": "Benachrichtigungen",
+    "subscribed": "Erfolgreich abonniert",
+    "unsubscribed": "Erfolgreich abbestellt",
+    "error": "Abo konnte nicht aktualisiert werden",
     "topics": {
       "news": "Allgemeine News",
       "mensa": "Mensa Updates",
@@ -76,7 +96,8 @@
     "webuntis": "WebUntis",
     "news": "News",
     "settings": "Einstellungen",
-    "more": "Mehr"
+    "more": "Mehr",
+    "bus": "Bus"
   },
   "appearance": {
     "title": "Darstellung",
@@ -92,16 +113,16 @@
     "description": "Wähle eine Primärfarbe für die App"
   },
   "webuntis": {
-    "title": "WebUntis Daten",
-    "saved": "Anmeldedaten sind gespeichert",
-    "no_data": "Keine gespeicherten Anmeldedaten. Melde dich im WebUntis-Tab an, um die Daten zu speichern.",
-    "delete_button": "WebUntis Anmeldedaten löschen",
-    "delete_confirm_title": "WebUntis Daten löschen",
-    "delete_confirm_message": "Dies löscht deine gespeicherten Login-Daten und Kurse. Du musst dich danach erneut anmelden.",
+    "title": "WebUntis",
+    "selected_course": "Ausgewählter Kurs",
+    "no_data": "Kein Kurs ausgewählt. Wähle im WebUntis-Tab einen Kurs aus.",
+    "delete_button": "Kursauswahl zurücksetzen",
+    "delete_confirm_title": "Kursauswahl zurücksetzen",
+    "delete_confirm_message": "Dies setzt deinen ausgewählten Kurs zurück. Favoriten und personalisierte Kalender bleiben erhalten.",
     "delete_success_title": "Erfolg",
-    "delete_success_message": "WebUntis-Daten wurden gelöscht. Bitte melde dich im WebUntis-Tab erneut an.",
+    "delete_success_message": "Die Kursauswahl wurde zurückgesetzt.",
     "delete_error_title": "Fehler",
-    "delete_error_message": "Löschen der WebUntis-Daten fehlgeschlagen."
+    "delete_error_message": "Zurücksetzen der Kursauswahl fehlgeschlagen."
   },
   "about": {
     "title": "Über",
@@ -149,17 +170,13 @@
     "reject": "Ablehnen"
   },
   "untis": {
-    "login": {
-      "title": "WebUntis Login",
-      "username_placeholder": "Benutzername",
-      "password_placeholder": "Passwort",
-      "save_credentials": "Anmeldedaten speichern",
-      "login_button": "Anmelden",
-      "show_password": "Passwort zeigen",
-      "hide_password": "Passwort verbergen",
-      "enter_credentials": "Bitte Benutzername und Passwort eingeben",
-      "login_failed_title": "Anmeldung fehlgeschlagen",
-      "login_failed_message": "Bitte überprüfe deine Anmeldedaten und versuche es erneut."
+    "unknown_subject": "Unbekannt",
+    "picker": {
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen"
+    },
+    "calendar": {
+      "more": "{count} weitere"
     },
     "courseSelection": {
       "title": "Kurs wählen",
@@ -168,6 +185,7 @@
       "all_courses": "Alle Kurse",
       "no_courses": "Keine Kurse gefunden",
       "select_course": "Kurs auswählen",
+      "change_course": "Kalender wechseln, {{name}}",
       "personalized": "Meine personalisierten Kalender",
       "personalized_subtitle": "Deine gespeicherten Ausblendungen, Umbenennungen und Fächer"
     },
@@ -194,9 +212,16 @@
 		"close_button": "Schließen"
 	  }
     },
+    "back": "Zurück",
     "view": {
       "stundenplan": "Stundenplan",
       "raumsuche": "Raumsuche"
+    },
+    "menu": {
+      "more": "Mehr",
+      "refresh": "Aktualisieren",
+      "export": "Exportieren",
+      "edit": "Bearbeiten"
     },
     "personalize": {
       "default_name": "Mein Kalender",
@@ -259,7 +284,8 @@
   "errors": {
     "failed_to_load_courses": "Laden der Kurse fehlgeschlagen",
     "fetch_failed": "Abruf fehlgeschlagen",
-    "search_failed": "Suche fehlgeschlagen"
+    "search_failed": "Suche fehlgeschlagen",
+    "public_access_disabled": "WebUntis-Stundenpläne sind an der OTH derzeit nicht öffentlich verfügbar. Bitte versuche es später erneut."
   },
   "whatsNew": {
     "title": "Neuerungen",

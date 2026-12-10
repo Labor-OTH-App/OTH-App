@@ -37,7 +37,7 @@ export type ThemeColors = {
   success: string;
   tabBarBackground: string;
   tabBarBorder: string;
-}
+};
 
 type ThemeContextType = {
   primaryColor: string;
@@ -59,7 +59,9 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
   // Determine effective color scheme based on preference
   const colorScheme: "light" | "dark" =
     colorSchemePreference === "system"
-      ? (systemColorScheme === "dark" ? "dark" : "light")
+      ? systemColorScheme === "dark"
+        ? "dark"
+        : "light"
       : colorSchemePreference;
 
   useEffect(() => {
@@ -102,41 +104,42 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const colors: ThemeColors = colorScheme === 'dark'
-    ? {
-        primary: primaryColor,
-        background: '#000000',
-        surface: '#111111',
-        surfaceSecondary: '#1A1A1A',
-        text: '#FFFFFF',
-        textSecondary: '#8E8E93',
-        textTertiary: '#48484A',
-        border: '#2C2C2E',
-        borderLight: '#1C1C1E',
-        headerBackground: '#000000',
-        cardBackground: '#111111',
-        error: '#FF453A',
-        success: '#30D158',
-        tabBarBackground: '#000000',
-        tabBarBorder: '#2C2C2E',
-      }
-    : {
-        primary: primaryColor,
-        background: '#FFFFFF',
-        surface: '#F2F2F7',
-        surfaceSecondary: '#E5E5EA',
-        text: '#000000',
-        textSecondary: '#6C6C70',
-        textTertiary: '#AEAEB2',
-        border: '#E5E5EA',
-        borderLight: '#F2F2F7',
-        headerBackground: '#FFFFFF',
-        cardBackground: '#FFFFFF',
-        error: '#FF3B30',
-        success: '#34C759',
-        tabBarBackground: '#FFFFFF',
-        tabBarBorder: '#E5E5EA',
-      };
+  const colors: ThemeColors =
+    colorScheme === "dark"
+      ? {
+          primary: primaryColor,
+          background: "#000000",
+          surface: "#111111",
+          surfaceSecondary: "#1A1A1A",
+          text: "#FFFFFF",
+          textSecondary: "#8E8E93",
+          textTertiary: "#48484A",
+          border: "#2C2C2E",
+          borderLight: "#1C1C1E",
+          headerBackground: "#000000",
+          cardBackground: "#111111",
+          error: "#FF453A",
+          success: "#30D158",
+          tabBarBackground: "#000000",
+          tabBarBorder: "#2C2C2E",
+        }
+      : {
+          primary: primaryColor,
+          background: "#FFFFFF",
+          surface: "#F2F2F7",
+          surfaceSecondary: "#E5E5EA",
+          text: "#000000",
+          textSecondary: "#6C6C70",
+          textTertiary: "#AEAEB2",
+          border: "#E5E5EA",
+          borderLight: "#F2F2F7",
+          headerBackground: "#FFFFFF",
+          cardBackground: "#FFFFFF",
+          error: "#FF3B30",
+          success: "#34C759",
+          tabBarBackground: "#FFFFFF",
+          tabBarBorder: "#E5E5EA",
+        };
 
   return (
     <ThemeContext.Provider

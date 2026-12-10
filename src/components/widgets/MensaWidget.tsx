@@ -1,12 +1,19 @@
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
+import type { LocationKey } from "@/components/mensa/locations";
 import { useMensaData, type MensaLocation } from "@/services/mensa-service";
+import { appDateLocale } from "@/utils/untis-helpers";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, View } from "react-native";
 import { SkeletonBlock } from "./SkeletonRow";
 import { WidgetShell } from "./WidgetShell";
+
+const ROUTE_LOCATION: Record<MensaLocation, LocationKey> = {
+  seyboth: "seyboth",
+  pruefening: "cafeteria_pruefening",
+};
 
 type MensaWidgetProps = {
   location?: MensaLocation;
@@ -53,7 +60,7 @@ export function MensaWidget({
           color={colors.textSecondary}
         />
       }
-      targetRoute="/mensa"
+      targetRoute={`/mensa/${ROUTE_LOCATION[location]}`}
       editMode={editMode}
       dragHandle={dragHandle}
       isQuickLink={isError}
@@ -93,7 +100,10 @@ export function MensaWidget({
                     </View>
                     {meal.prices.students != null && (
                       <Text style={s.price}>
-                        {meal.prices.students.toFixed(2).replace(".", ",")} €
+                        {meal.prices.students.toLocaleString(
+                          appDateLocale(i18n.language),
+                          { style: "currency", currency: "EUR" },
+                        )}
                       </Text>
                     )}
                   </View>

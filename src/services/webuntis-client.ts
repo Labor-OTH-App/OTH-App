@@ -1,15 +1,17 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+// Client for the public WebUntis REST API used by the WebUntis website.
+// Caching is handled by react-query.
+
 import {
-  DEMO_SESSION_ID,
-  handleDemoRpc as demoRpcHandler,
-  isDemoLogin,
-} from "./webuntis-demo";
+  getMonday,
+  parseUntisDateTime,
+  toIsoDate,
+} from "@/utils/untis-helpers";
 
-const BASE_URL = "https://othr.webuntis.com";
-const SCHOOL = "othr";
+const API_URL =
+  "https://othr.webuntis.com/WebUntis/api/public/timetable/weekly";
 const CLIENT = "OTH-APP";
-
-// Client is now mostly pure; caching is handled by react-query.
+// Cookie the WebUntis website sets for the school: "_" + base64("othr")
+const SCHOOL_COOKIE = 'schoolname="_b3Rocg=="';
 
 // Logging configuration
 const LOG_PREFIX = "[WebUntis]";
@@ -21,22 +23,49 @@ function log(...args: unknown[]) {
   }
 }
 
-function logWarn(...args: unknown[]) {
-  if (DEBUG) {
-    console.warn(LOG_PREFIX, ...args);
-  }
-}
-
 function logError(...args: unknown[]) {
   console.error(LOG_PREFIX, ...args);
 }
 
-export type UntisSchoolYear = {
-  id: number;
-  name: string;
-  startDate: number;
-  endDate: number;
-};
+async function fetchWithNetworkError(
+  ...args: Parameters<typeof fetch>
+): ReturnType<typeof fetch> {
+  try {
+    return await fetch(...args);
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new WebUntisNetworkError(error);
+    }
+    throw error;
+  }
+}
+
+export class WebUntisNetworkError extends Error {
+  constructor(cause: unknown) {
+    super("WebUntis request failed because the network is unavailable.", {
+      cause,
+    });
+    this.name = "WebUntisNetworkError";
+  }
+}
+
+export class WebUntisHttpError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`HTTP error! status: ${status}`);
+    this.status = status;
+    this.name = "WebUntisHttpError";
+  }
+}
+
+// Thrown when the OTH has disabled anonymous access to public timetables
+export class WebUntisPublicAccessError extends Error {
+  constructor() {
+    super("WebUntis timetables are not publicly available.");
+    this.name = "WebUntisPublicAccessError";
+  }
+}
 
 export type UntisElement = {
   id: number;
@@ -56,372 +85,179 @@ export type UntisLesson = {
   kl: UntisElementPartial[];
   su: UntisElementPartial[];
   ro: UntisElementPartial[];
-  te: UntisElementPartial[];
+  te?: UntisElementPartial[];
   lsnumber?: number;
   type?: string;
 };
 
+export const UntisElementType = {
+  Class: 1,
+  Teacher: 2,
+  Subject: 3,
+  Room: 4,
+} as const;
+
+export type UntisElementType =
+  (typeof UntisElementType)[keyof typeof UntisElementType];
+
+type PageConfigResponse = {
+  data?: {
+    elements?: { id: number; name?: string; longName?: string }[];
+  };
+};
+
+type WeeklyElement = {
+  type: number;
+  id: number;
+  name?: string;
+  longName?: string;
+};
+
+type WeeklyPeriod = {
+  id: number;
+  lessonNumber?: number;
+  date: number;
+  startTime: number;
+  endTime: number;
+  elements?: { type: number; id: number; state?: string }[];
+  is?: { cancelled?: boolean };
+};
+
+type WeeklyDataResponse = {
+  data?: {
+    result?: {
+      data?: {
+        elements?: WeeklyElement[];
+        elementPeriods?: Record<string, WeeklyPeriod[]>;
+      };
+    };
+  };
+};
+
+// ISO dates of the Mondays of every week overlapping [startDate, endDate]
+function weekStartsInRange(startDate: number, endDate: number): string[] {
+  const end = parseUntisDateTime(endDate, 0);
+  const weeks: string[] = [];
+  for (
+    const d = getMonday(parseUntisDateTime(startDate, 0));
+    d <= end;
+    d.setDate(d.getDate() + 7)
+  ) {
+    weeks.push(toIsoDate(d));
+  }
+  return weeks;
+}
+
+function toLesson(
+  period: WeeklyPeriod,
+  elementsByKey: Map<string, WeeklyElement>,
+): UntisLesson {
+  const refs = (type: UntisElementType): UntisElementPartial[] =>
+    (period.elements ?? [])
+      .filter((e) => e.type === type && e.state !== "ABSENT")
+      .map((e) => {
+        const element = elementsByKey.get(`${type}-${e.id}`);
+        return {
+          id: e.id,
+          name: element?.name,
+          longName: element?.longName,
+        };
+      });
+
+  return {
+    id: period.id,
+    date: period.date,
+    startTime: period.startTime,
+    endTime: period.endTime,
+    kl: refs(UntisElementType.Class),
+    su: refs(UntisElementType.Subject),
+    ro: refs(UntisElementType.Room),
+    te: refs(UntisElementType.Teacher),
+    lsnumber: period.lessonNumber,
+    type: period.is?.cancelled ? "CANCELLED" : undefined,
+  };
+}
+
 export class WebUntisClient {
-  private sessionId: string | null = null;
-  private username: string = "";
-
-  constructor(private onUnautenticated?: () => void) {}
-
-  private isDemoMode(): boolean {
-    return this.sessionId === DEMO_SESSION_ID;
-  }
-
-  private handleDemoRpc(method: string, params: Record<string, unknown>): any {
-    log(`Demo RPC: ${method}`);
-    return demoRpcHandler(method, params);
-  }
-
-  private async rpcCall(
-    method: string,
-    params: Record<string, unknown> = {},
-    skipParamLog = false,
-  ): Promise<any> {
-    if (this.isDemoMode()) {
-      return this.handleDemoRpc(method, params);
-    }
-    const url = `${BASE_URL}/WebUntis/jsonrpc.do?school=${SCHOOL}`;
-    const headers: Record<string, string> = {
-      "Content-Type": "application/json",
-      "User-Agent": CLIENT,
-    };
-    if (this.sessionId) {
-      headers.Cookie = `JSESSIONID=${this.sessionId}`;
-    }
-
-    const payload = {
-      id: method,
-      method: method,
-      params: params,
-      jsonrpc: "2.0",
-    };
-
+  private async get<T>(path: string, label: string): Promise<T> {
     const startTime = Date.now();
-    if (skipParamLog) {
-      log(`API call: ${method}`);
-    } else {
-      log(`API call: ${method}`, Object.keys(params).length > 0 ? params : "");
-    }
+    log(`API call: ${label}`);
 
-    const response = await fetch(url, {
-      method: "POST",
-      headers: headers,
-      body: JSON.stringify(payload),
+    const response = await fetchWithNetworkError(`${API_URL}/${path}`, {
+      headers: { "User-Agent": CLIENT, Cookie: SCHOOL_COOKIE },
     });
-
     const duration = Date.now() - startTime;
 
+    if (response.status === 403) {
+      logError(`API error: ${label} - public access denied (${duration}ms)`);
+      throw new WebUntisPublicAccessError();
+    }
     if (!response.ok) {
-      logError(
-        `API error: ${method} - HTTP ${response.status} (${duration}ms)`,
-      );
-      throw new Error(`HTTP error! status: ${response.status}`);
+      logError(`API error: ${label} - HTTP ${response.status} (${duration}ms)`);
+      throw new WebUntisHttpError(response.status);
     }
 
-    const result = await response.json();
-
-    if (result.error) {
-      logWarn(`API error: ${method} - ${result.error.message} (${duration}ms)`);
-      // Handle session expiry (error code -8520)
-      if (result.error.code === -8520) {
-        log("Session expired, clearing session ID");
-        this.sessionId = null;
-        if (this.onUnautenticated) {
-          this.onUnautenticated();
-        }
-        throw new Error("Session expired. Please login again.");
-      }
-    } else {
-      const resultSize = Array.isArray(result.result)
-        ? result.result.length
-        : 1;
-      log(`API success: ${method} - ${resultSize} items (${duration}ms)`);
-    }
-
-    return result;
+    const json = (await response.json()) as T;
+    log(`API success: ${label} (${duration}ms)`);
+    return json;
   }
 
-  async login(user: string, pass: string): Promise<string> {
-    log(`Login attempt for user: ${user}`);
-    this.username = user;
-
-    // Demo mode for app reviewers (Google Play / App Store)
-    if (isDemoLogin(user, pass)) {
-      log("Demo mode activated");
-      this.sessionId = DEMO_SESSION_ID;
-      return this.sessionId;
-    }
-
-    const result = await this.rpcCall(
-      "authenticate",
-      {
-        user: user,
-        password: pass,
-        client: CLIENT,
-      },
-      true,
-    ); // Skip param logging for auth
-
-    if (result.error) {
-      logError(`Login failed: ${result.error.message}`);
-      throw new Error(`Auth failed: ${result.error.message}`);
-    }
-
-    if (result.result?.sessionId) {
-      this.sessionId = result.result.sessionId;
-      log(`Login successful, session established`);
-      return this.sessionId as string;
-    }
-    throw new Error("No session ID returned");
-  }
-
-  private parseResponse(data: any): any[] {
-    if (Array.isArray(data)) {
-      return data;
-    }
-    if (typeof data === "object") {
-      for (const k of ["elements", "classes", "subjects", "courses", "data"]) {
-        if (Array.isArray(data[k])) {
-          return data[k];
-        }
-      }
-      const values = Object.values(data);
-      if (values.length > 0 && typeof values[0] === "object") {
-        return values as any[];
-      }
-    }
-    return [];
-  }
-
-  private extractElements(items: any[]): UntisElement[] {
-    const seenIds = new Set<number>();
-    const results: UntisElement[] = [];
-
-    for (const item of items) {
-      const iId = item.id || item.elementId;
-      const iName = item.name || item.longName || item.text;
-
-      if (iId && iName && !seenIds.has(iId)) {
-        seenIds.add(iId);
-        results.push({
-          id: iId,
-          name: iName,
-          longName: item.longName || iName,
-        });
-      }
-    }
-    return results;
-  }
-
-  async getElements(
-    methods: string[],
-    typeId: number,
-  ): Promise<UntisElement[]> {
-    const paramsList = [{}, { elementType: typeId }];
-
-    for (const method of methods) {
-      for (const params of paramsList) {
-        try {
-          const res = await this.rpcCall(method, params);
-          if (!res?.result) {
-            continue;
-          }
-          const items = this.parseResponse(res.result);
-          const results = this.extractElements(items);
-          if (results.length > 0) {
-            return results;
-          }
-        } catch {
-          // ignore and try next
-        }
-      }
-    }
-    return [];
+  private async getElements(type: UntisElementType): Promise<UntisElement[]> {
+    const json = await this.get<PageConfigResponse>(
+      `pageconfig?type=${type}`,
+      `elements type=${type}`,
+    );
+    return (json.data?.elements ?? []).flatMap(({ id, name, longName }) => {
+      const displayName = name || longName;
+      return displayName
+        ? [{ id, name: displayName, longName: longName || displayName }]
+        : [];
+    });
   }
 
   async getClasses(): Promise<UntisElement[]> {
-    return this.getElements(["getKlassen", "getClasses"], 1);
-  }
-
-  async getSchoolYears(): Promise<UntisSchoolYear[]> {
-    const res = await this.rpcCall("getSchoolyears");
-    return res.result || [];
+    return this.getElements(UntisElementType.Class);
   }
 
   async getRooms(): Promise<UntisElement[]> {
-    return this.getElements(["getRooms", "getLocations"], 4);
+    return this.getElements(UntisElementType.Room);
   }
 
-  private async fetchAllLessonsForDate(date: number): Promise<UntisLesson[]> {
-    const startTime = Date.now();
-    const classes = await this.getClasses();
-    const allLessons: UntisLesson[] = [];
-    const seenIds = new Set<number>();
-    const BATCH_SIZE = 15;
-    let apiCalls = 0;
-
-    log(
-      `Fetching timetables for ${classes.length} classes (batch size: ${BATCH_SIZE})`,
+  // Get all lessons of one week for a class or room
+  private async getWeek(
+    elementType: UntisElementType,
+    elementId: number,
+    weekDate: string,
+  ): Promise<UntisLesson[]> {
+    const json = await this.get<WeeklyDataResponse>(
+      `data?elementType=${elementType}&elementId=${elementId}&date=${weekDate}&formatId=1`,
+      `timetable type=${elementType} id=${elementId} week=${weekDate}`,
     );
+    const data = json.data?.result?.data;
 
-    for (let i = 0; i < classes.length; i += BATCH_SIZE) {
-      const batch = classes.slice(i, i + BATCH_SIZE);
-      const batchNum = Math.floor(i / BATCH_SIZE) + 1;
-      const totalBatches = Math.ceil(classes.length / BATCH_SIZE);
-      log(`Processing batch ${batchNum}/${totalBatches}`);
-
-      const results = await Promise.all(
-        batch.map(async (cls) => {
-          try {
-            apiCalls++;
-            const res = await this.rpcCall("getTimetable", {
-              id: cls.id,
-              type: 1,
-              startDate: date,
-              endDate: date,
-            });
-            return res?.result || [];
-          } catch {
-            return [];
-          }
-        }),
-      );
-
-      for (const lessons of results) {
-        for (const lesson of lessons) {
-          if (lesson.id && !seenIds.has(lesson.id)) {
-            seenIds.add(lesson.id);
-            allLessons.push(lesson);
-          }
-        }
-      }
+    const elementsByKey = new Map<string, WeeklyElement>();
+    for (const element of data?.elements ?? []) {
+      elementsByKey.set(`${element.type}-${element.id}`, element);
     }
 
-    const duration = Date.now() - startTime;
-    log(
-      `Fetched ${allLessons.length} lessons for ${date} (${apiCalls} API calls, ${duration}ms)`,
-    );
-    return allLessons;
+    const periods = data?.elementPeriods?.[String(elementId)] ?? [];
+    return periods.map((period) => toLesson(period, elementsByKey));
   }
 
-  async getLessonsForClass(
-    classId: number,
-    date: number,
-  ): Promise<UntisLesson[]> {
-    const allLessons = await this.fetchAllLessonsForDate(date);
-    return allLessons.filter((lesson) =>
-      lesson.kl.some((kl) => kl.id === classId),
-    );
-  }
-
-  // Get timetable for a class over a date range
+  // Get the timetable of a class (or room) between two YYYYMMDD dates
   async getTimetable(
-    classId: number,
+    elementId: number,
     startDate: number,
     endDate: number,
+    elementType: UntisElementType = UntisElementType.Class,
   ): Promise<UntisLesson[]> {
-    // Fetch with extended options first
-    try {
-      const res = await this.rpcCall("getTimetable", {
-        options: {
-          element: {
-            id: classId,
-            type: 1,
-          },
-          startDate: startDate,
-          endDate: endDate,
-          showLsText: true,
-          showStudentgroup: true,
-          showLsNumber: true,
-          showSubstText: true,
-          showInfo: true,
-          showBooking: true,
-          klasseFields: ["id", "name", "longname"],
-          roomFields: ["id", "name", "longname"],
-          subjectFields: ["id", "name", "longname"],
-          teacherFields: ["id", "name", "longname"],
-        },
-      });
-
-      if (res.result) {
-        return res.result;
-      }
-    } catch {
-      console.log(
-        "Extended timetable request failed, falling back to simple request",
-      );
-    }
-
-    // Fallback to simple request
-    const res = await this.rpcCall("getTimetable", {
-      id: classId,
-      type: 1,
-      startDate: startDate,
-      endDate: endDate,
-    });
-
-    return res.result || [];
-  }
-
-  // Get occupied rooms from the lesson store (loads if needed)
-  async getOccupiedRooms(
-    date: number,
-  ): Promise<Map<number, { startTime: number; endTime: number }[]>> {
-    const occupiedRooms = new Map<
-      number,
-      { startTime: number; endTime: number }[]
-    >();
-    const allLessons = await this.fetchAllLessonsForDate(date);
-
-    for (const lesson of allLessons) {
-      const rooms = lesson.ro;
-      for (const room of rooms) {
-        const roomId = typeof room === "number" ? room : room.id;
-        if (!roomId) {
-          continue;
-        }
-
-        if (!occupiedRooms.has(roomId)) {
-          occupiedRooms.set(roomId, []);
-        }
-        occupiedRooms.get(roomId)?.push({
-          startTime: lesson.startTime,
-          endTime: lesson.endTime,
-        });
-      }
-    }
-
-    return occupiedRooms;
-  }
-
-  async findFreeRooms(
-    date: number,
-    startTime: number,
-    endTime: number,
-  ): Promise<UntisElement[]> {
-    log(`Finding free rooms for ${date} ${startTime}-${endTime}`);
-    const fetchStart = Date.now();
-    const [allRooms, occupiedRooms] = await Promise.all([
-      this.getRooms(),
-      this.getOccupiedRooms(date),
-    ]);
-
-    const freeRooms = allRooms.filter((room) => {
-      const occupiedSlots = occupiedRooms.get(room.id) ?? [];
-      const hasConflict = occupiedSlots.some(
-        (slot) => !(slot.endTime <= startTime || slot.startTime >= endTime),
-      );
-      return !hasConflict;
-    });
-
-    const duration = Date.now() - fetchStart;
-    log(
-      `Found ${freeRooms.length}/${allRooms.length} free rooms (${duration}ms)`,
+    const weeks = await Promise.all(
+      weekStartsInRange(startDate, endDate).map((week) =>
+        this.getWeek(elementType, elementId, week),
+      ),
     );
-    return freeRooms;
+    return weeks
+      .flat()
+      .filter((lesson) => lesson.date >= startDate && lesson.date <= endDate);
   }
 }

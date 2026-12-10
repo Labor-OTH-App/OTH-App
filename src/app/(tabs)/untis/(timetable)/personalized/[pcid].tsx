@@ -1,12 +1,16 @@
 import {
   type AddSubjectPayload,
-  ActionSheetModal,
   AddSubjectModal,
   TextPromptModal,
   TimetableView,
 } from "@/components/untis";
+import {
+  LectureDetailModal,
+  type LectureDetailAction,
+} from "@/components/untis/lecture-detail-modal";
 import { useAppTheme } from "@/contexts/theme-context";
 import { getMonday } from "@/utils/untis-helpers";
+import { getLectureDetails, type LectureDetails } from "@/utils/untis-lesson";
 import {
   loadPersonalizedList,
   savePersonalizedList,
@@ -63,7 +67,6 @@ export default function PersonalTimetablePage() {
     end: "09:30",
     firstMonday: getMonday(new Date()),
   });
-  const [moreMenuVisible, setMoreMenuVisible] = useState(false);
 
   const { data: personalizedList = [], isLoading: personalizedLoading } =
     useQuery({
@@ -129,7 +132,6 @@ export default function PersonalTimetablePage() {
       renames: {},
       customCourses: [],
     });
-    setMoreMenuVisible(false);
   }, [personalized, persistPersonalized]);
 
   const handleDeletePC = useCallback(() => {
@@ -141,7 +143,6 @@ export default function PersonalTimetablePage() {
     // Clear the course pref so we don't redirect back to the deleted calendar
     void saveCoursePrefs(null as never);
     queryClient.setQueryData([COURSE_PREFS_QUERY_KEY], null);
-    setMoreMenuVisible(false);
     router.replace("/untis");
   }, [
     personalized,
@@ -150,13 +151,6 @@ export default function PersonalTimetablePage() {
     router,
     updatePersonalizedList,
   ]);
-
-  const handleShowMore = useCallback(() => {
-    if (!personalized) {
-      return;
-    }
-    setMoreMenuVisible(true);
-  }, [personalized]);
 
   const handleToggleEdit = useCallback(() => {
     if (!classId || !pcid) {
@@ -255,71 +249,55 @@ export default function PersonalTimetablePage() {
     [personalized, persistPersonalized],
   );
 
+  const [lecturePopup, setLecturePopup] = useState<
+    (LectureDetails & { actions: LectureDetailAction[] }) | null
+  >(null);
+
   const handlePressEvent = useCallback(
     (event: OnEventResponse) => {
       lastEventPressRef.current = Date.now();
-      const startDate = new Date(event.start.dateTime ?? "");
-      const endDate = new Date(event.end.dateTime ?? "");
-      const start = startDate.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-      const end = endDate.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-      const title = event.fullTitle || event.title || "";
-      const lines: string[] = [`🕐 ${start} - ${end}`];
-      if (event.location) {
-        lines.push(`📍 ${event.location}`);
-      }
+      const actions: LectureDetailAction[] = [];
 
-      if (!isEditing || !personalized) {
-        Alert.alert(title, lines.join("\n"));
-        return;
-      }
-
-      if (event.activityType === "custom") {
-        Alert.alert(title, lines.join("\n"), [
-          { text: t("untis.personalize.close"), style: "cancel" },
-          {
-            text: t("untis.personalize.remove_custom"),
-            style: "destructive",
+      if (isEditing && personalized) {
+        if (event.activityType === "custom") {
+          actions.push({
+            label: t("untis.personalize.remove_custom"),
+            destructive: true,
             onPress: () => removeCustomCourse(event.id),
-          },
-        ]);
-        return;
+          });
+        } else {
+          const subjectId = event.subjectId as number | undefined;
+          if (subjectId) {
+            const abbreviation = (event.rawName as string) || event.title || "";
+            const currentName = personalized.renames[subjectId] ?? abbreviation;
+            actions.push(
+              {
+                label: t("untis.personalize.rename"),
+                onPress: () =>
+                  setRenameModal({
+                    visible: true,
+                    subjectId,
+                    current: currentName,
+                  }),
+              },
+              {
+                label: t("untis.personalize.hide"),
+                destructive: true,
+                onPress: () => {
+                  persistPersonalized({
+                    ...personalized,
+                    hiddenSubjectIds: Array.from(
+                      new Set([...personalized.hiddenSubjectIds, subjectId]),
+                    ),
+                  });
+                },
+              },
+            );
+          }
+        }
       }
 
-      const subjectId = event.subjectId as number | undefined;
-      if (subjectId) {
-        const abbreviation = (event.rawName as string) || event.title || "";
-        const currentName = personalized.renames[subjectId] ?? abbreviation;
-        Alert.alert(title, lines.join("\n"), [
-          { text: t("untis.personalize.close"), style: "cancel" },
-          {
-            text: t("untis.personalize.hide"),
-            style: "destructive",
-            onPress: () => {
-              persistPersonalized({
-                ...personalized,
-                hiddenSubjectIds: Array.from(
-                  new Set([...personalized.hiddenSubjectIds, subjectId]),
-                ),
-              });
-            },
-          },
-          {
-            text: t("untis.personalize.rename"),
-            onPress: () =>
-              setRenameModal({
-                visible: true,
-                subjectId,
-                current: currentName,
-              }),
-          },
-        ]);
-      }
+      setLecturePopup({ ...getLectureDetails(event), actions });
     },
     [isEditing, personalized, persistPersonalized, removeCustomCourse, t],
   );
@@ -370,11 +348,7 @@ export default function PersonalTimetablePage() {
           refetch,
           onDateChanged,
         }) => {
-          const visibleEvents = buildPersonalizedEvents(
-            events,
-            personalized,
-            colors.primary,
-          );
+          const visibleEvents = buildPersonalizedEvents(events, personalized);
 
           return (
             <TimetableView
@@ -387,7 +361,28 @@ export default function PersonalTimetablePage() {
               onRefresh={refetch}
               onPressEvent={handlePressEvent}
               onPressEmpty={handlePressEmpty}
-              onMorePC={handleShowMore}
+              moreActions={[
+                {
+                  label: t("untis.personalize.rename_pc_title"),
+                  icon: "create-outline",
+                  onPress: () =>
+                    setRenamePcModal({
+                      visible: true,
+                      current: personalized.name,
+                    }),
+                },
+                {
+                  label: t("untis.personalize.reset"),
+                  icon: "arrow-undo-outline",
+                  onPress: handleResetPC,
+                },
+                {
+                  label: t("untis.personalize.delete"),
+                  icon: "trash-outline",
+                  onPress: handleDeletePC,
+                  destructive: true,
+                },
+              ]}
               onToggleEdit={handleToggleEdit}
               editing={isEditing && !!personalized}
             />
@@ -395,27 +390,15 @@ export default function PersonalTimetablePage() {
         }}
       />
 
-      <ActionSheetModal
-        visible={moreMenuVisible}
-        title={personalized.name}
-        actions={[
-          {
-            label: t("untis.personalize.rename_pc_title"),
-            onPress: () =>
-              setRenamePcModal({
-                visible: true,
-                current: personalized.name,
-              }),
-          },
-          { label: t("untis.personalize.reset"), onPress: handleResetPC },
-          {
-            label: t("untis.personalize.delete"),
-            onPress: handleDeletePC,
-            destructive: true,
-          },
-        ]}
-        cancelLabel={t("untis.personalize.cancel")}
-        onCancel={() => setMoreMenuVisible(false)}
+      <LectureDetailModal
+        visible={lecturePopup !== null}
+        title={lecturePopup?.title ?? ""}
+        time={lecturePopup?.time ?? ""}
+        location={lecturePopup?.location}
+        lecturers={lecturePopup?.lecturers}
+        actions={lecturePopup?.actions}
+        closeLabel={t("untis.personalize.close")}
+        onClose={() => setLecturePopup(null)}
       />
 
       <TextPromptModal
@@ -424,7 +407,7 @@ export default function PersonalTimetablePage() {
         message={t("untis.personalize.rename_message")}
         initialValue={renameModal.current}
         placeholder={t("untis.personalize.rename_placeholder")}
-        submitLabel="Save"
+        submitLabel={t("untis.personalize.save")}
         onSubmit={handleRenameSubjectSubmit}
         onCancel={() =>
           setRenameModal({ visible: false, subjectId: 0, current: "" })
@@ -436,7 +419,7 @@ export default function PersonalTimetablePage() {
         title={t("untis.personalize.rename_pc_title")}
         initialValue={renamePcModal.current}
         placeholder={t("untis.personalize.rename_pc_placeholder")}
-        submitLabel="Save"
+        submitLabel={t("untis.personalize.save")}
         onSubmit={handleRenamePcSubmit}
         onCancel={() => setRenamePcModal({ visible: false, current: "" })}
       />

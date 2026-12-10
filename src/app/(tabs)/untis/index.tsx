@@ -3,6 +3,7 @@ import {
   CourseSelection,
 } from "@/components/untis/course-selection";
 import { useAppTheme } from "@/contexts/theme-context";
+import { WebUntisPublicAccessError } from "@/services/webuntis-client";
 import type { StoredCoursePrefs } from "@/utils/untis-storage";
 import { COURSE_PREFS_QUERY_KEY, saveCoursePrefs } from "@/utils/untis-storage";
 import { useRouter } from "expo-router";
@@ -36,7 +37,12 @@ export default function CourseSearchScreen() {
     usePersonalizedList();
 
   if (isError) {
-    Alert.alert(t("errors.failed_to_load_courses"), error.message);
+    Alert.alert(
+      t("errors.failed_to_load_courses"),
+      error instanceof WebUntisPublicAccessError
+        ? t("errors.public_access_disabled")
+        : error.message,
+    );
   }
 
   const toggleStarMutation = useStarredCourseMutation();

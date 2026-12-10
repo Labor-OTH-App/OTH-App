@@ -1,4 +1,8 @@
 {
+  "common": {
+    "error_loading": "Failed to load page. Check your connection.",
+    "retry": "Retry"
+  },
   "home": {
     "greeting": {
       "morning": "Good morning",
@@ -31,12 +35,14 @@
     }
   },
   "quicklinks": {
+    "navigator": "Navigator",
     "elearning": "E-Learning",
     "hisinone": "HISinOne",
     "ptp": "Exam schedule",
     "email": "Email",
     "openinghours": "Opening Hours",
-    "semestercalendar": "Semester Calendar"
+    "semestercalendar": "Semester Calendar",
+    "jobboard": "Job Board"
   },
   "more": {
     "title": "More",
@@ -50,8 +56,22 @@
       "no_mail_client": "No mail app found. Please send us an email at {{email}}."
     }
   },
+  "jobboard": {
+    "title": "Job Board",
+    "error_loading": "Failed to load the job board. Check your connection.",
+    "error_retry": "Retry"
+  },
+  "notificationPrimer": {
+    "title": "Stay up to date",
+    "description": "Get notified about mensa menus, campus news, events and more.",
+    "accept": "Enable notifications",
+    "decline": "Not now"
+  },
   "notifications": {
     "title": "Notifications",
+    "subscribed": "Subscribed successfully",
+    "unsubscribed": "Unsubscribed successfully",
+    "error": "Failed to update subscription",
     "topics": {
       "news": "General News",
       "mensa": "Mensa Updates",
@@ -75,7 +95,8 @@
     "webuntis": "WebUntis",
     "news": "News",
     "settings": "Settings",
-    "more": "More"
+    "more": "More",
+    "bus": "Bus"
   },
   "appearance": {
     "title": "Appearance",
@@ -91,16 +112,16 @@
     "description": "Choose a primary color for the app"
   },
   "webuntis": {
-    "title": "WebUntis Data",
-    "saved": "Login credentials are saved",
-    "no_data": "No saved login data. Login in the WebUntis tab to save your credentials.",
-    "delete_button": "Delete WebUntis Login Data",
-    "delete_confirm_title": "Delete WebUntis Data",
-    "delete_confirm_message": "This will delete your saved login credentials and course selection. You will need to login again.",
+    "title": "WebUntis",
+    "selected_course": "Selected course",
+    "no_data": "No course selected. Choose a course in the WebUntis tab.",
+    "delete_button": "Reset course selection",
+    "delete_confirm_title": "Reset course selection",
+    "delete_confirm_message": "This resets your selected course. Starred courses and personalized calendars are kept.",
     "delete_success_title": "Success",
-    "delete_success_message": "WebUntis data has been deleted. Please login again in the WebUntis tab.",
+    "delete_success_message": "Your course selection has been reset.",
     "delete_error_title": "Error",
-    "delete_error_message": "Failed to delete WebUntis data."
+    "delete_error_message": "Failed to reset the course selection."
   },
   "about": {
     "title": "About",
@@ -148,17 +169,13 @@
     "reject": "Reject"
   },
   "untis": {
-    "login": {
-      "title": "WebUntis Login",
-      "username_placeholder": "Username",
-      "password_placeholder": "Password",
-      "save_credentials": "Save credentials",
-      "login_button": "Login",
-      "show_password": "Show password",
-      "hide_password": "Hide password",
-      "enter_credentials": "Please enter username and password",
-      "login_failed_title": "Login Failed",
-      "login_failed_message": "Please check your login details and try again."
+    "unknown_subject": "Unknown",
+    "picker": {
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "calendar": {
+      "more": "{count} more"
     },
     "courseSelection": {
       "title": "Select Your Course",
@@ -167,6 +184,7 @@
       "all_courses": "All Courses",
       "no_courses": "No courses found",
       "select_course": "Select Course",
+      "change_course": "Change calendar, {{name}}",
       "personalized": "My Personalized Calendars",
       "personalized_subtitle": "Your saved hides, renames and added subjects"
     },
@@ -193,9 +211,16 @@
 		"close_button": "Close"
 	  }
     },
+    "back": "Back",
     "view": {
       "stundenplan": "Timetable",
       "raumsuche": "Room search"
+    },
+    "menu": {
+      "more": "More",
+      "refresh": "Refresh",
+      "export": "Export",
+      "edit": "Edit"
     },
     "personalize": {
       "default_name": "My calendar",
@@ -258,7 +283,8 @@
   "errors": {
     "failed_to_load_courses": "Failed to load courses",
     "fetch_failed": "Fetch Failed",
-    "search_failed": "Search Failed"
+    "search_failed": "Search Failed",
+    "public_access_disabled": "WebUntis timetables are currently not publicly available at OTH. Please try again later."
   },
   "whatsNew": {
     "title": "What's New",

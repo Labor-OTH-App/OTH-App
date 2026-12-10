@@ -1,6 +1,8 @@
 import { TextPromptModal, TimetableView } from "@/components/untis";
+import { LectureDetailModal } from "@/components/untis/lecture-detail-modal";
 import { useAppTheme } from "@/contexts/theme-context";
 import { getMonday } from "@/utils/untis-helpers";
+import { getLectureDetails, type LectureDetails } from "@/utils/untis-lesson";
 import {
   loadCoursePrefs,
   makePersonalized,
@@ -13,7 +15,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, StyleSheet, View, Alert } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { TimetableEventsProvider } from "@/components/untis/TimetableEventsProvider";
 import type { OnEventResponse } from "@howljs/calendar-kit";
 
@@ -104,24 +106,10 @@ function Timetable({ classId, courseName }: TimetableProps) {
   const queryClient = useQueryClient();
 
   const [pcNameModal, setPcNameModal] = useState(false);
+  const [lecturePopup, setLecturePopup] = useState<LectureDetails | null>(null);
 
   const handlePressEvent = useCallback((event: OnEventResponse) => {
-    const startDate = new Date(event.start.dateTime ?? "");
-    const endDate = new Date(event.end.dateTime ?? "");
-    const start = startDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const end = endDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const title = event.fullTitle || event.title || "";
-    const lines: string[] = [`🕐 ${start} - ${end}`];
-    if (event.location) {
-      lines.push(`📍 ${event.location}`);
-    }
-    Alert.alert(title, lines.join("\n"));
+    setLecturePopup(getLectureDetails(event));
   }, []);
 
   const handlePCNameSubmit = useCallback(
@@ -179,6 +167,16 @@ function Timetable({ classId, courseName }: TimetableProps) {
             editing={false}
           />
         )}
+      />
+
+      <LectureDetailModal
+        visible={lecturePopup !== null}
+        title={lecturePopup?.title ?? ""}
+        time={lecturePopup?.time ?? ""}
+        location={lecturePopup?.location}
+        lecturers={lecturePopup?.lecturers}
+        closeLabel={t("untis.personalize.close")}
+        onClose={() => setLecturePopup(null)}
       />
 
       <TextPromptModal

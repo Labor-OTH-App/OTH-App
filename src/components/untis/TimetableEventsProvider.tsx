@@ -1,22 +1,27 @@
 import { useUntisContext } from "@/contexts/untis-client-context";
 import type { UntisLesson } from "@/services/webuntis-client";
-import { formatDateToUntis, getMonday, toIsoDate } from "@/utils/untis-helpers";
+import {
+  assignUniqueSubjectColors,
+  formatDateToUntis,
+  getMonday,
+  parseIsoDate,
+  toIsoDate,
+} from "@/utils/untis-helpers";
 import {
   untisLessonToCalendarEvent,
   type TimetableEvent,
-  type TimetableLesson,
 } from "@/utils/untis-lesson";
 import {
-  type InfiniteData,
   useInfiniteQuery,
   usePrefetchInfiniteQuery,
   useQueryClient,
+  type InfiniteData,
   type UseInfiniteQueryOptions,
 } from "@tanstack/react-query";
 import { useState } from "react";
 
 const addWeeks = (dateStr: string, weeks: number) => {
-  const d = new Date(dateStr);
+  const d = parseIsoDate(dateStr);
   d.setDate(d.getDate() + weeks * 7);
   return toIsoDate(d);
 };
@@ -29,7 +34,7 @@ type TimetablePage = {
 type TimetableWeekQueryKey = readonly ["timetable", number, string?];
 
 const getWeekRange = (weekStart: string) => {
-  const monday = new Date(weekStart);
+  const monday = parseIsoDate(weekStart);
   const endDate = new Date(monday);
   endDate.setDate(monday.getDate() + 6);
 
@@ -159,7 +164,7 @@ export function TimetableEventsProvider({
     if (!pages || pages.length === 0) {
       return;
     }
-    const newDate = new Date(date);
+    const newDate = parseIsoDate(date);
     const mondayStr = toIsoDate(getMonday(newDate));
 
     const firstPage = pages[0];
@@ -198,19 +203,20 @@ function dataToEvents(data?: InfiniteData<TimetablePage>) {
   }
 
   const existingIds = new Set<string>();
-  return data.pages.flatMap(({ lessons }) =>
-    lessons.reduce<TimetableEvent[]>((events, lesson: TimetableLesson) => {
+  const events = data.pages.flatMap(({ lessons }) =>
+    lessons.reduce<TimetableEvent[]>((pageEvents, lesson) => {
       const event = untisLessonToCalendarEvent(lesson);
       const { id } = event;
 
       if (existingIds.has(id)) {
-        return events;
+        return pageEvents;
       }
 
       existingIds.add(id);
-      events.push(event);
+      pageEvents.push(event);
 
-      return events;
+      return pageEvents;
     }, []),
   );
+  return assignUniqueSubjectColors(events);
 }

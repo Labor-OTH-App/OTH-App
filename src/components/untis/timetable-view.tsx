@@ -1,19 +1,35 @@
-import { Radius } from "@/constants/design";
+import { IconButton } from "@/components/ui/shared";
+import { LectureEvent } from "@/components/untis/lecture-event";
+import {
+  ActionSheetModal,
+  type ActionSheetItem,
+} from "@/components/untis/personalized-modals";
+import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
-import { getMonday, toIsoDate } from "@/utils/untis-helpers";
+import de from "@/locales/de.json";
+import en from "@/locales/en.json";
+import { getMonday, parseIsoDate, toIsoDate } from "@/utils/untis-helpers";
 import { writeICSFileFromEvents } from "@/utils/untis-ics";
-import { Feather } from "@expo/vector-icons";
 import type {
   CalendarKitHandle,
   DateOrDateTime,
   OnEventResponse,
+  PackedEvent,
 } from "@howljs/calendar-kit";
 import {
   CalendarBody,
   CalendarContainer,
   CalendarHeader,
 } from "@howljs/calendar-kit";
-import { forwardRef, useCallback, useRef } from "react";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import {
+  forwardRef,
+  useCallback,
+  useRef,
+  useState,
+  type ComponentRef,
+} from "react";
 import { useTranslation } from "react-i18next";
 import type { GestureResponderEvent } from "react-native";
 import {
@@ -23,6 +39,33 @@ import {
   Text,
   View,
 } from "react-native";
+
+function shortWeekdays(days: {
+  sun: string;
+  mon: string;
+  tue: string;
+  wed: string;
+  thu: string;
+  fri: string;
+  sat: string;
+}) {
+  return [days.sun, days.mon, days.tue, days.wed, days.thu, days.fri, days.sat];
+}
+
+// Sunday is index 0. Both languages are passed in up front because the
+// calendar reads this map once, then switches with the locale prop.
+const CALENDAR_LOCALES = {
+  en: {
+    weekDayShort: shortWeekdays(en.untis.personalize.days),
+    meridiem: { ante: "am", post: "pm" },
+    more: en.untis.calendar.more,
+  },
+  de: {
+    weekDayShort: shortWeekdays(de.untis.personalize.days),
+    meridiem: { ante: "vorm.", post: "nachm." },
+    more: de.untis.calendar.more,
+  },
+};
 
 export type CalendarEvent = {
   id: string;
@@ -45,7 +88,7 @@ export type TimetableViewProps = {
   onRefresh: () => void;
   onPressEvent: (event: OnEventResponse) => void;
   onPressEmpty: (date: Date) => void;
-  onMorePC?: () => void;
+  moreActions?: ActionSheetItem[];
   onToggleEdit: () => void;
   editing: boolean;
 };
@@ -62,7 +105,7 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
       onRefresh,
       onPressEvent,
       onPressEmpty,
-      onMorePC,
+      moreActions,
       onToggleEdit,
       editing,
     },
@@ -70,7 +113,26 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
   ) {
     const { colors } = useAppTheme();
     const styles = createStyles(colors);
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const router = useRouter();
+    const [menuVisible, setMenuVisible] = useState(false);
+    const calendarLocale = i18n.language.toLowerCase().startsWith("de")
+      ? "de"
+      : "en";
+
+    const renderEvent = useCallback((event: PackedEvent) => {
+      const { location, lecturers } = event;
+      return (
+        <LectureEvent
+          title={event.title}
+          location={typeof location === "string" ? location : undefined}
+          lecturers={typeof lecturers === "string" ? lecturers : undefined}
+          color={event.color}
+          start={event.start}
+          end={event.end}
+        />
+      );
+    }, []);
 
     // Forwards a tap on an empty calendar slot to the parent (used to add a subject).
     // calendar-kit v2 passes { date: string } here; some versions pass the string itself.
@@ -88,7 +150,7 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
       null,
     );
     // Wrapper bounds in screen coords, used to translate pageX/Y into a calendar slot.
-    const wrapperRef = useRef<View | null>(null);
+    const wrapperRef = useRef<ComponentRef<typeof View> | null>(null);
     const boundsRef = useRef<{
       pageX: number;
       pageY: number;
@@ -168,7 +230,7 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
 
     // Forwards date changes to the parent and tracks the visible week locally.
     const handleDateChangedInternal = (dateStr: string) => {
-      const d = new Date(dateStr);
+      const d = parseIsoDate(dateStr);
       if (!isNaN(d.getTime())) {
         visibleMondayRef.current = getMonday(d);
       }
@@ -185,33 +247,89 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
     return (
       <>
         <View style={styles.header}>
-          {events.length > 0 && <ExportICSButton onPress={exportIcs} />}
-          <Pressable onPress={onChangeCourse} style={styles.courseButton}>
-            <Text style={styles.courseHeaderText}>
-              {courseName || t("untis.courseSelection.select_course")}
-            </Text>
-          </Pressable>
-          {onMorePC && (
-            <Pressable style={styles.navButton} onPress={onMorePC}>
-              <Text style={styles.navButtonText}>⋯</Text>
+          <View style={styles.titleBlock}>
+            <Text style={styles.pageTitle}>{t("untis.view.stundenplan")}</Text>
+            <Pressable
+              onPress={onChangeCourse}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={t("untis.courseSelection.change_course", {
+                name: courseName || t("untis.courseSelection.select_course"),
+              })}
+              style={({ pressed }) => [
+                styles.courseButton,
+                pressed && styles.courseButtonPressed,
+              ]}
+            >
+              <Text style={styles.courseSubtitle} numberOfLines={1}>
+                {courseName || t("untis.courseSelection.select_course")}
+              </Text>
+              <Ionicons
+                name="chevron-down"
+                size={14}
+                color={colors.textTertiary}
+              />
             </Pressable>
+          </View>
+          {editing ? (
+            <View style={styles.headerActions}>
+              <IconButton
+                name="checkmark"
+                active
+                onPress={onToggleEdit}
+                accessibilityLabel={t("untis.personalize.save")}
+              />
+            </View>
+          ) : (
+            <View style={styles.headerActions}>
+              <IconButton
+                name="ellipsis-horizontal"
+                onPress={() => setMenuVisible(true)}
+                accessibilityLabel={t("untis.menu.more")}
+              />
+              <IconButton
+                name="business-outline"
+                onPress={() => router.push("/untis/room")}
+                accessibilityLabel={t("untis.view.raumsuche")}
+              />
+            </View>
           )}
-          <Pressable
-            style={editing ? styles.navEditActiveButton : styles.navButton}
-            onPress={onToggleEdit}
-          >
-            <Text style={styles.navButtonText}>{editing ? "✓" : "✎"}</Text>
-          </Pressable>
-          <Pressable style={styles.navButton} onPress={onRefresh}>
-            <Text style={styles.navButtonText}>↻</Text>
-          </Pressable>
         </View>
+
+        <ActionSheetModal
+          visible={menuVisible}
+          title={courseName || t("untis.view.stundenplan")}
+          actions={[
+            {
+              label: t("untis.menu.refresh"),
+              icon: "refresh-outline",
+              onPress: onRefresh,
+            },
+            ...(events.length > 0
+              ? [
+                  {
+                    label: t("untis.menu.export"),
+                    icon: "download-outline",
+                    onPress: () => void exportIcs(),
+                  },
+                ]
+              : []),
+            {
+              label: t("untis.menu.edit"),
+              icon: "pencil-outline",
+              onPress: onToggleEdit,
+            },
+            ...(moreActions ?? []),
+          ]}
+          cancelLabel={t("untis.personalize.cancel")}
+          onCancel={() => setMenuVisible(false)}
+        />
 
         {loading ? (
           <ActivityIndicator
             size="large"
             color={colors.primary}
-            style={{ marginTop: 20 }}
+            style={{ marginTop: Spacing.lg }}
           />
         ) : (
           <View
@@ -230,6 +348,8 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
               start={8 * 60}
               end={21 * 60}
               events={events}
+              locale={calendarLocale}
+              initialLocales={CALENDAR_LOCALES}
               onDateChanged={handleDateChangedInternal}
               onPressEvent={onPressEvent}
               onPressBackground={handlePressBackground}
@@ -244,10 +364,14 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
                   text: colors.text,
                   surface: colors.surface,
                 },
+                eventContainerStyle: {
+                  borderRadius: Radius.sm,
+                  overflow: "hidden",
+                },
               }}
             >
               <CalendarHeader />
-              <CalendarBody />
+              <CalendarBody renderEvent={renderEvent} />
             </CalendarContainer>
           </View>
         )}
@@ -256,59 +380,55 @@ export const TimetableView = forwardRef<CalendarKitHandle, TimetableViewProps>(
   },
 );
 
-type ExportICSButtonProps = { onPress: () => void };
-function ExportICSButton({ onPress, ...rest }: ExportICSButtonProps) {
-  const { colors } = useAppTheme();
-  return (
-    <Pressable onPress={onPress} {...rest}>
-      <Feather name="download" size={24} color={colors.primary} />
-    </Pressable>
-  );
-}
-
 const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
   StyleSheet.create({
     header: {
       flexDirection: "row",
-      justifyContent: "center",
+      alignItems: "flex-start",
+      justifyContent: "space-between",
+      paddingHorizontal: Spacing.base,
+      paddingTop: Spacing.md,
+      paddingBottom: Spacing.base,
+      backgroundColor: colors.background,
+    },
+    titleBlock: {
+      flex: 1,
+      paddingRight: Spacing.sm,
+    },
+    pageTitle: {
+      fontSize: FontSize.xxl,
+      fontWeight: FontWeight.bold,
+      color: colors.text,
+      lineHeight: 32,
+    },
+    courseButton: {
+      flexDirection: "row",
       alignItems: "center",
-      padding: 12,
+      alignSelf: "flex-start",
+      maxWidth: "100%",
+      gap: Spacing.xs,
+      marginTop: Spacing.xs,
+      paddingHorizontal: Spacing.sm,
+      paddingVertical: 2,
+      borderRadius: Radius.full,
       backgroundColor: colors.surface,
-      gap: 8,
-      borderRadius: Radius.sm,
+    },
+    courseButtonPressed: {
+      opacity: 0.6,
+    },
+    courseSubtitle: {
+      flexShrink: 1,
+      fontSize: FontSize.sm,
+      fontWeight: FontWeight.medium,
+      color: colors.text,
+    },
+    headerActions: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: Spacing.sm,
+      marginTop: 4,
     },
     calendarTapWrapper: {
       flex: 1,
-    },
-    courseButton: {
-      flex: 1,
-      alignItems: "center",
-    },
-    courseHeaderText: {
-      fontSize: 14,
-      fontWeight: "600",
-      color: colors.primary,
-      textDecorationLine: "underline",
-    },
-    navButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 8,
-      backgroundColor: colors.primary,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    navEditActiveButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 8,
-      backgroundColor: "#3FAE6A",
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    navButtonText: {
-      color: "#fff",
-      fontSize: 20,
-      fontWeight: "600",
     },
   });

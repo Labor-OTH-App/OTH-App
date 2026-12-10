@@ -2,7 +2,7 @@
   "expo": {
     "name": "OTH App",
     "slug": "oth-app",
-    "version": "3.0.5",
+    "version": "3.0.6",
     "orientation": "portrait",
     "icon": "./assets/icons/app_icon.png",
     "scheme": "othapp",
@@ -15,7 +15,9 @@
         "aps-environment": "development"
       },
       "infoPlist": {
-        "UIBackgroundModes": ["remote-notification"],
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -25,7 +27,9 @@
       "versionCode": 1,
       "predictiveBackGestureEnabled": false,
       "googleServicesFile": "./config/firebase/google-services.json",
-      "permissions": ["android.permission.POST_NOTIFICATIONS"]
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ]
     },
     "web": {
       "output": "static",
@@ -68,14 +72,15 @@
         "expo-build-properties",
         {
           "android": {
-            "compileSdkVersion": 36,
+            "compileSdkVersion": 37,
             "targetSdkVersion": 36
           },
           "ios": {
-            "useFrameworks": "static"
+            "useFrameworks": "dynamic"
           }
         }
-      ]
+      ],
+      "@preeternal/react-native-cookie-manager"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -13,6 +13,6 @@ export function showToastOrAlert(message: string) {
     // For web, you might want a different implementation or just console.log
     // console.log(message);
     // Alternatively alert(message) for web if needed
-    window.alert?.(message);
+    window.alert(message);
   }
 }
