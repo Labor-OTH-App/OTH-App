@@ -17,24 +17,12 @@ export function NotificationsSection() {
       await toggleTopic(topicId, value);
 
       if (value) {
-        showToastOrAlert(
-          t("notifications.subscribed", {
-            defaultValue: "Subscribed successfully",
-          }),
-        );
+        showToastOrAlert(t("notifications.subscribed"));
       } else {
-        showToastOrAlert(
-          t("notifications.unsubscribed", {
-            defaultValue: "Unsubscribed successfully",
-          }),
-        );
+        showToastOrAlert(t("notifications.unsubscribed"));
       }
     } catch {
-      showToastOrAlert(
-        t("notifications.error", {
-          defaultValue: "Failed to update subscription",
-        }),
-      );
+      showToastOrAlert(t("notifications.error"));
     }
   };
 

@@ -89,6 +89,7 @@ function FacultyNewsWebView({
   onBack: () => void;
 }) {
   const { colors } = useAppTheme();
+  const { t } = useTranslation();
   const styles = createStyles(colors);
   const url = NEWS_FEEDS[faculty];
   const [loading, setLoading] = useState(false);
@@ -135,9 +136,9 @@ function FacultyNewsWebView({
     return (
       <View style={styles.container}>
         <View style={styles.centerContainer}>
-          <Text style={styles.title}>No website available</Text>
+          <Text style={styles.title}>{t("news.no_website")}</Text>
           <TouchableOpacity style={styles.backButton} onPress={onBack}>
-            <Text style={styles.backButtonText}>Back</Text>
+            <Text style={styles.backButtonText}>{t("news.back")}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -150,7 +151,7 @@ function FacultyNewsWebView({
         {hasError ? (
           <View style={styles.errorContainer}>
             <Text style={[styles.title, { marginBottom: 8 }]}>
-              Failed to load page. Check your connection.
+              {t("common.error_loading")}
             </Text>
             <TouchableOpacity
               style={styles.backButton}
@@ -159,7 +160,7 @@ function FacultyNewsWebView({
                 setWebViewKey((k) => k + 1);
               }}
             >
-              <Text style={styles.backButtonText}>Retry</Text>
+              <Text style={styles.backButtonText}>{t("common.retry")}</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[
@@ -168,7 +169,7 @@ function FacultyNewsWebView({
               ]}
               onPress={onBack}
             >
-              <Text style={styles.backButtonText}>Back</Text>
+              <Text style={styles.backButtonText}>{t("news.back")}</Text>
             </TouchableOpacity>
           </View>
         ) : (

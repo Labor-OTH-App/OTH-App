@@ -1,6 +1,7 @@
 import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import { useNewsData } from "@/services/news-service";
+import { appDateLocale, formatDateForDisplay } from "@/utils/untis-helpers";
 import {
   openUrlWithSystemBrowser,
   shouldOpenInSystemBrowser,
@@ -20,7 +21,7 @@ type NewsWidgetProps = {
 
 export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
   const { colors } = useAppTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data, loading } = useNewsData();
   const [openUrl, setOpenUrl] = useState<string | null>(null);
   const [openTitle, setOpenTitle] = useState<string>("");
@@ -78,7 +79,14 @@ export function NewsWidget({ editMode, dragHandle }: NewsWidgetProps) {
                     </Text>
                   )}
                 </View>
-                <Text style={s.date}>{item.pubDateFormatted}</Text>
+                <Text style={s.date}>
+                  {item.pubDate
+                    ? formatDateForDisplay(
+                        new Date(item.pubDate),
+                        appDateLocale(i18n.language),
+                      )
+                    : ""}
+                </Text>
               </Pressable>
             ))}
           </>

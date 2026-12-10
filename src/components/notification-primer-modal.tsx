@@ -37,16 +37,11 @@ export function NotificationPrimerModal({
           </View>
 
           <Text style={[styles.title, { color: colors.text }]}>
-            {t("notificationPrimer.title", {
-              defaultValue: "Stay up to date",
-            })}
+            {t("notificationPrimer.title")}
           </Text>
 
           <Text style={[styles.description, { color: colors.textSecondary }]}>
-            {t("notificationPrimer.description", {
-              defaultValue:
-                "Get notified about mensa menus, campus news, events and more.",
-            })}
+            {t("notificationPrimer.description")}
           </Text>
 
           <View style={styles.buttonContainer}>
@@ -55,9 +50,7 @@ export function NotificationPrimerModal({
               onPress={onAccept}
             >
               <Text style={styles.buttonTextLight}>
-                {t("notificationPrimer.accept", {
-                  defaultValue: "Enable notifications",
-                })}
+                {t("notificationPrimer.accept")}
               </Text>
             </Pressable>
 
@@ -65,9 +58,7 @@ export function NotificationPrimerModal({
               <Text
                 style={[styles.declineText, { color: colors.textSecondary }]}
               >
-                {t("notificationPrimer.decline", {
-                  defaultValue: "Not now",
-                })}
+                {t("notificationPrimer.decline")}
               </Text>
             </Pressable>
           </View>

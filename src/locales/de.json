@@ -1,4 +1,8 @@
 {
+  "common": {
+    "error_loading": "Die Seite konnte nicht geladen werden. Bitte prüfe deine Internetverbindung.",
+    "retry": "Erneut versuchen"
+  },
   "home": {
     "greeting": {
       "morning": "Guten Morgen",
@@ -57,8 +61,17 @@
     "error_loading": "Die Hochschuljobbörse konnte nicht geladen werden. Bitte prüfe deine Internetverbindung.",
     "error_retry": "Erneut versuchen"
   },
+  "notificationPrimer": {
+    "title": "Bleib auf dem Laufenden",
+    "description": "Erhalte Benachrichtigungen zu Speiseplänen, Campus-News, Veranstaltungen und mehr.",
+    "accept": "Benachrichtigungen aktivieren",
+    "decline": "Nicht jetzt"
+  },
   "notifications": {
     "title": "Benachrichtigungen",
+    "subscribed": "Erfolgreich abonniert",
+    "unsubscribed": "Erfolgreich abbestellt",
+    "error": "Abo konnte nicht aktualisiert werden",
     "topics": {
       "news": "Allgemeine News",
       "mensa": "Mensa Updates",
@@ -83,7 +96,8 @@
     "webuntis": "WebUntis",
     "news": "News",
     "settings": "Einstellungen",
-    "more": "Mehr"
+    "more": "Mehr",
+    "bus": "Bus"
   },
   "appearance": {
     "title": "Darstellung",

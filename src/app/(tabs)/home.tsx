@@ -9,6 +9,7 @@ import { FontSize, FontWeight, Radius, Spacing } from "@/constants/design";
 import { DEFAULT_QUICK_LINKS } from "@/constants/quick-links";
 import { useAppTheme } from "@/contexts/theme-context";
 import { type WidgetId, useWidgets } from "@/contexts/widgets-context";
+import { appDateLocale } from "@/utils/untis-helpers";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -34,8 +35,8 @@ function greeting(t: (k: string) => string): string {
   return t("home.greeting.evening");
 }
 
-function dateString(): string {
-  return new Date().toLocaleDateString("de-DE", {
+function dateString(language: string): string {
+  return new Date().toLocaleDateString(appDateLocale(language), {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -62,7 +63,7 @@ function widgetLabel(id: WidgetId, t: (k: string) => string): string {
   const map: Record<WidgetId, string> = {
     untis: t("tabs.webuntis"),
     mensa: t("tabs.mensa"),
-    bus: "Bus",
+    bus: t("tabs.bus"),
     news: t("tabs.news"),
     quicklinks: t("widgets.quicklinks.title"),
   };
@@ -71,7 +72,7 @@ function widgetLabel(id: WidgetId, t: (k: string) => string): string {
 
 export default function HomeScreen() {
   const { colors, colorScheme } = useAppTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { items, setVisible, reorder, setQuickLinkVisible, quickLinkConfig } =
     useWidgets();
   const [editMode, setEditMode] = useState(false);
@@ -118,7 +119,7 @@ export default function HomeScreen() {
       <View style={s.header}>
         <View>
           <Text style={s.greeting}>{greeting(t)}</Text>
-          <Text style={s.date}>{dateString()}</Text>
+          <Text style={s.date}>{dateString(i18n.language)}</Text>
         </View>
         <Pressable
           onPress={() => setEditMode((e) => !e)}

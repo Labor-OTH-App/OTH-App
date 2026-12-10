@@ -78,7 +78,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="bus"
         options={{
-          title: "Bus",
+          title: t("tabs.bus"),
           tabBarIcon: ({ color, focused }) => (
             <TabIcon focused={focused} primaryColor={primaryColor}>
               <Ionicons

@@ -122,6 +122,19 @@ export function formatDateForDisplay(d: Date, locale?: string): string {
   });
 }
 
+// Renders an "HH:MM" string in the user's language (24h for de, 12h AM/PM for en).
+export function localizeTime(hhmm: string, language: string): string {
+  const [h, m] = hhmm.split(":").map(Number);
+  if (h === undefined || m === undefined || isNaN(h) || isNaN(m)) {
+    return hhmm;
+  }
+  const locale = appDateLocale(language);
+  return new Date(2000, 0, 1, h, m).toLocaleTimeString(locale, {
+    hour: locale === "de-DE" ? "2-digit" : "numeric",
+    minute: "2-digit",
+  });
+}
+
 export function formatTimeForDisplay(hours: number, minutes: number): string {
   return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
 }

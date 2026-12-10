@@ -2,6 +2,7 @@ import { FontSize, FontWeight, Spacing } from "@/constants/design";
 import { useAppTheme } from "@/contexts/theme-context";
 import type { LocationKey } from "@/components/mensa/locations";
 import { useMensaData, type MensaLocation } from "@/services/mensa-service";
+import { appDateLocale } from "@/utils/untis-helpers";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -99,7 +100,10 @@ export function MensaWidget({
                     </View>
                     {meal.prices.students != null && (
                       <Text style={s.price}>
-                        {meal.prices.students.toFixed(2).replace(".", ",")} €
+                        {meal.prices.students.toLocaleString(
+                          appDateLocale(i18n.language),
+                          { style: "currency", currency: "EUR" },
+                        )}
                       </Text>
                     )}
                   </View>

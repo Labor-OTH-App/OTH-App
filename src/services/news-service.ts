@@ -11,7 +11,6 @@ export type NewsItem = {
   link: string;
   description: string;
   pubDate: string; // ISO string
-  pubDateFormatted: string; // human-readable
 };
 
 export type NewsResult =
@@ -58,15 +57,9 @@ function parseRssItems(xml: string): NewsItem[] {
     }
 
     let pubDate = "";
-    let pubDateFormatted = "";
     try {
       const d = new Date(pubDateRaw);
       pubDate = d.toISOString();
-      pubDateFormatted = d.toLocaleDateString("de-DE", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      });
     } catch {}
 
     // Strip HTML tags from description
@@ -78,7 +71,6 @@ function parseRssItems(xml: string): NewsItem[] {
       link,
       description: cleanDesc,
       pubDate,
-      pubDateFormatted,
     });
     if (items.length >= 5) {
       break;
