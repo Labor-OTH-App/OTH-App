@@ -8,14 +8,14 @@ description: Build and run the OTH app on an iOS simulator, Android emulator or 
 The app uses custom native modules, so **Expo Go does not work**; always do a native dev build. Full setup: [docs/getting-started.md](../../../docs/getting-started.md).
 
 **Android prerequisites** (see [getting-started](../../../docs/getting-started.md)):
-- `ANDROID_HOME` must point to the Android SDK (macOS default `~/Library/Android/sdk`), with `platform-tools` and `emulator` on `PATH`. Check with `echo $ANDROID_HOME` in the shell you run commands from; it may be set only in the user's interactive shell (e.g. fish), so export it for the command if it is empty.
-- Use a JDK version compatible with the project's Gradle and Android Gradle Plugin. If the build fails because of the Java version, set `JAVA_HOME` to a compatible JDK for the build (`/usr/libexec/java_home -V` lists installed ones on macOS).
+- `ANDROID_HOME` must point to the Android SDK, with `platform-tools` and `emulator` on `PATH`. Check with `echo $ANDROID_HOME` in the shell you run commands from; it may be set only in the user's interactive shell, so export it for the command if it is empty.
+- Use a JDK version compatible with the project's Gradle and Android Gradle Plugin. If the build fails because of the Java version, set `JAVA_HOME` to a compatible JDK for the build.
 
 All commands from `src/` (run `npm install` first if `node_modules` is missing or `package-lock.json` changed).
 
 | Target | Command |
 | --- | --- |
-| iOS simulator (macOS) | `npx expo run:ios` |
+| iOS simulator | `npx expo run:ios` |
 | iOS device | `npx expo run:ios --device` |
 | Android emulator/device | `npx expo run:android` |
 | JS-only changes, app already installed | `npm start` |
