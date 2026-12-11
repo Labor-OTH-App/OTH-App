@@ -18,7 +18,7 @@ OTH Regensburg campus app: Expo (SDK 58) + React Native, TypeScript, expo-router
 - **WebUntis**: anonymous public REST API (`othr.webuntis.com/.../api/public/timetable/weekly`) via `services/webuntis-client.ts`, shared through `contexts/untis-client-context.tsx`. Timetable selection, starred courses and personalized calendars are persisted in `utils/untis-storage.ts`.
 - **Push notifications**: Firebase Cloud Messaging topics (`services/notification-service.ts`, `hooks/useNotification*.ts`); Firebase config in `src/config/firebase/`.
 - **WebViews** for news, bus, mensa hours, navigator and Jobbörse; `components/cookies-ready-gate.tsx` syncs native cookies into them.
-- CI (`.gitlab/`): analyze (lint + typecheck) → mirror to GitHub → build (Android AAB on MRs; iOS via Codemagic from the mirror) → deploy to stores via Codemagic on tags (`codemagic.yaml`).
+- CI (`.gitlab/`): analyze (lint + typecheck) → mirror to GitHub → build (Android AAB on MRs; iOS via Codemagic from the mirror) → deploy to stores via Codemagic on tags (`codemagic.yaml`). No EAS (no `eas.json`, no EAS Build/Update); don't suggest EAS commands.
 
 ## Commands (in `src/`)
 
