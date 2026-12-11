@@ -39,6 +39,7 @@ There is no test suite; `lint` and `typecheck` are the CI gate.
 - Formatting: [`src/.prettierrc`](src/.prettierrc), enforced through [`src/eslint.config.mjs`](src/eslint.config.mjs).
 - User-facing strings go through i18n; add keys to both `src/locales/de.json` and `en.json`.
 - Branches: `<issue-id>-<short-name>` off `development`; MRs target `development`.
+- Force-push only your own feature branches, and only with `git push --force-with-lease`. Never force-push `development`, `master` or `release/*`.
 
 ## Expo docs
 
