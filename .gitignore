@@ -13,7 +13,8 @@
 /src/ios/
 
 # editor / tooling
-/.claude
+/.claude/settings.local.json
+/.claude/worktrees/
 /.github
 
 # environment variables
