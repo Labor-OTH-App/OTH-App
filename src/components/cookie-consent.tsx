@@ -90,6 +90,8 @@ function CookieConsentSelection({
 
   return (
     <View style={styles.container}>
+      <Text style={[styles.small, styles.scope]}>{t("cookies.scope")}</Text>
+
       <View style={styles.row}>
         <Text style={styles.label}>{t("cookies.essential", "Essential")}</Text>
         <Switch
@@ -145,6 +147,9 @@ const createStyles = (colors: ReturnType<typeof useAppTheme>["colors"]) =>
     },
     small: {
       color: colors.textSecondary,
+    },
+    scope: {
+      marginBottom: 4,
     },
     saveButton: {
       marginTop: 12,

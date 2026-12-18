@@ -10,8 +10,9 @@ type Props = {
 
 export default function CookiesReadyGate({ children, fallback }: Props) {
   const { isLoading } = useQuery({
-    queryKey: ["cookiesReady"],
+    queryKey: ["cookieSelectionApplied"],
     queryFn: () => applyStoredCookieSelection(),
+    meta: { persist: false },
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     retry: false,
