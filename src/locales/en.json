@@ -155,7 +155,8 @@
     "back": "Back"
   },
   "cookies": {
-    "title": "Cookie Preferences",
+    "title": "Cookie Preferences (News)",
+    "scope": "These settings only apply to the News page.",
     "essential": "Essential cookies",
     "analytics": "Analytics cookies",
     "externalContent": "External content",
@@ -163,8 +164,8 @@
     "decline": "Decline"
   },
   "cookieConsent": {
-    "title": "Cookie consent",
-    "message": "This app uses cookies to improve functionality.\nDo you accept cookies?\n(You can change this at any time in the settings.)",
+    "title": "Cookies on the News pages",
+    "message": "The News pages are loaded from the OTH faculty websites, which use cookies.\nDo you accept essential cookies and external content for these pages? Analytics cookies stay off.\n(You can change this at any time under More → Cookie Preferences (News).)",
     "accept": "Accept",
     "reject": "Reject"
   },

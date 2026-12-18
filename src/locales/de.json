@@ -156,7 +156,8 @@
     "back": "Zurück"
   },
   "cookies": {
-    "title": "Cookie-Einstellungen",
+    "title": "Cookie-Einstellungen (News)",
+    "scope": "Diese Einstellungen gelten nur für die News-Seite.",
     "essential": "Notwendige Cookies",
     "analytics": "Analyse-Cookies",
     "externalContent": "Externe Inhalte",
@@ -164,8 +165,8 @@
     "decline": "Ablehnen"
   },
   "cookieConsent": {
-    "title": "Cookie-Zustimmung",
-    "message": "Diese App verwendet Cookies, um die Funktionalität zu verbessern.\nAkzeptieren Sie Cookies?\n (Diese Entscheidung kann jederzeit in den Einstellungen geändert werden.)",
+    "title": "Cookies auf den News-Seiten",
+    "message": "Die News-Seiten werden von den Websites der OTH-Fakultäten geladen, die Cookies verwenden.\nAkzeptieren Sie notwendige Cookies und externe Inhalte für diese Seiten? Analyse-Cookies bleiben deaktiviert.\n(Diese Entscheidung kann jederzeit unter Mehr → Cookie-Einstellungen (News) geändert werden.)",
     "accept": "Akzeptieren",
     "reject": "Ablehnen"
   },
