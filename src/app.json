@@ -23,6 +23,11 @@
     },
     "android": {
       "icon": "./assets/icons/app_icon.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icons/app_icon_foreground.png",
+        "monochromeImage": "./assets/icons/app_icon_foreground.png",
+        "backgroundColor": "#000000"
+      },
       "package": "oth.oth_app",
       "versionCode": 1,
       "predictiveBackGestureEnabled": false,
